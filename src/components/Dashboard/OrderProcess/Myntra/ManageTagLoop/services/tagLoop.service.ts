@@ -35,15 +35,11 @@ export const getTagLoopDashboard = () => {
 };
 
 export const exportTagLoop = async (loopId: string) => {
-  const token = localStorage.getItem("accessToken");
-
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/tag-loops/${loopId}/export`,
     {
       method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      credentials: "include",
     },
   );
 

@@ -50,6 +50,15 @@ export interface LoginRequest {
   remember?: boolean;
 }
 
+export interface VerifyLoginOtpRequest {
+  otpChallengeToken: string;
+  otp: string;
+}
+
+export interface ResendLoginOtpRequest {
+  otpChallengeToken: string;
+}
+
 export interface SendOtpRequest {
   email: string;
   purpose: "EMAIL_VERIFICATION" | "FORGOT_PASSWORD";
@@ -85,6 +94,9 @@ export interface LoginResponse {
   user: User;
   authMethod?: string;
   requiresStepUp?: boolean;
+  requiresOtp?: boolean;
+  email?: string;
+  otpChallengeToken?: string;
 }
 
 export interface RefreshTokenResponse {

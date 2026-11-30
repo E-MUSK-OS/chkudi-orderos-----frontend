@@ -5,39 +5,20 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import { socket } from "@/lib/socket";
 import { notificationKeys } from "./useNotifications";
+import { getCurrentUser } from "@/utils/pagePermissions";
 
 export const useNotificationSocket = () => {
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    if (!process.env.NEXT_PUBLIC_SOCKET_URL) {
-      return;
-    }
-
-    const userData = localStorage.getItem("user");
-
-    if (!userData) {
-      console.log("⚠️ No user found in localStorage");
-      return;
-    }
-
-    let user;
-
-    try {
-      user = JSON.parse(userData);
-    } catch (error) {
-      console.error("❌ Failed to parse user:", error);
-      return;
-    }
-
-    const userId = user?.id;
-
-    if (!userId) {
-      console.log("⚠️ User ID not found");
+    if (!process.env.NEXT_PUBLIC_SOCKET_URL && !process.env.NEXT_PUBLIC_API_URL) {
       return;
     }
 
     const handleConnect = () => {
+      const userId = getCurrentUser()?.id;
+      if (!userId) return;
+
       console.log(
         "🟢 Notification Socket Connected:",
         socket.id,
@@ -68,6 +49,7 @@ export const useNotificationSocket = () => {
     };
 
     socket.on("connect", handleConnect);
+    window.addEventListener("user_permissions_updated", handleConnect);
 
     socket.on(
       "notification:new",
@@ -82,6 +64,7 @@ export const useNotificationSocket = () => {
 
     return () => {
       socket.off("connect", handleConnect);
+      window.removeEventListener("user_permissions_updated", handleConnect);
 
       socket.off(
         "notification:new",

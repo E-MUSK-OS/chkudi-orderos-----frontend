@@ -18,7 +18,6 @@ import {
 } from "@/components/Dashboard/Notification/hooks/useNotifications";
 import NotificationDropdown from "../Notification/components/NotificationDropdown";
 import { useNotificationSound } from "@/components/Dashboard/Notification/hooks/useNotificationSound";
-import { useBrowserNotification } from "@/components/Dashboard/Notification/hooks/useBrowserNotification";
 import { useNotificationSocket } from "@/components/Dashboard/Notification/hooks/useNotificationSocket";
 
 import ThemeToggle from "./ThemeToggle";
@@ -147,11 +146,6 @@ export default function Header({
       )[0] ?? null;
 
   useNotificationSound(unreadCount);
-
-  useBrowserNotification({
-    unreadCount,
-    notification: latestNotification,
-  });
 
   const hasAutoOpened = useRef(false);
 

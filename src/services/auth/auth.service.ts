@@ -6,6 +6,8 @@ import {
   ApiResponseWithData,
   SignupRequest,
   LoginRequest,
+  VerifyLoginOtpRequest,
+  ResendLoginOtpRequest,
   LoginResponse,
   SendOtpRequest,
   VerifyOtpRequest,
@@ -27,6 +29,17 @@ export const authService = {
 
   login(data: LoginRequest) {
     return api.post<ApiResponseWithData<LoginResponse>>("/auth/login", data);
+  },
+
+  verifyLoginOtp(data: VerifyLoginOtpRequest) {
+    return api.post<ApiResponseWithData<LoginResponse>>(
+      "/auth/verify-login-otp",
+      data
+    );
+  },
+
+  resendLoginOtp(data: ResendLoginOtpRequest) {
+    return api.post<ApiResponse>("/auth/resend-login-otp", data);
   },
 
   async rememberLogin() {

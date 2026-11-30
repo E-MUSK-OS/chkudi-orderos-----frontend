@@ -4,6 +4,7 @@ import { ShieldCheck, UserCheck, Calendar, Shield, Mail, Phone } from "lucide-re
 import { useEffect, useState } from "react";
 import type { User } from "@/services/auth/auth.types";
 import { profileService } from "@/services/profile.service";
+import { getCurrentUser } from "@/utils/pagePermissions";
 
 function formatDisplayDate(rawDob: any): string {
   if (!rawDob) return "Not Set";
@@ -32,18 +33,7 @@ function formatDisplayDate(rawDob: any): string {
 }
 
 function getStoredUser(): User | null {
-  if (typeof window === "undefined") {
-    return null;
-  }
-  const savedUser = localStorage.getItem("user");
-  if (!savedUser) {
-    return null;
-  }
-  try {
-    return JSON.parse(savedUser) as User;
-  } catch {
-    return null;
-  }
+  return getCurrentUser() as User | null;
 }
 
 export default function AccountStatus() {

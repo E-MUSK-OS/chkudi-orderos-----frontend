@@ -1073,13 +1073,12 @@ export async function handleDownloadFilteredData({
           rowCount++;
         });
       } else if (profile === "productAnalytics") {
-        const token = typeof window !== "undefined" ? localStorage.getItem("token") || "" : "";
         const params = new URLSearchParams();
         if (filters.day && filters.day !== "All") params.append("day", String(filters.day));
         if (filters.operator && filters.operator !== "All") params.append("operator", String(filters.operator));
 
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/amazon-analytics?${params.toString()}`, {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
+          credentials: "include",
         });
         if (res.ok) {
           const json = await res.json();
@@ -2454,12 +2453,11 @@ export async function handleUploadFile({
           throw new Error("No valid data rows found in the uploaded file. Please provide at least one record with a Seller SKU.");
         }
 
-        const token = typeof window !== "undefined" ? localStorage.getItem("token") || "" : "";
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/amazon-analytics/upload`, {
           method: "POST",
+          credentials: "include",
           headers: {
             "Content-Type": "application/json",
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
           },
           body: JSON.stringify({ data: parsedData }),
         });

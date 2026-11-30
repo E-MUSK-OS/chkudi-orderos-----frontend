@@ -15,6 +15,7 @@ import {
 } from "@/components/Dashboard/OrderProcess/Flipkart/OrderProcess/services/flipkartOrder.service";
 import { getTodayDateStringIST } from "./timeUtils";
 import { socket } from "@/lib/socket";
+import { getCurrentUser } from "@/utils/pagePermissions";
 import * as XLSX from "xlsx";
 import { toast } from "sonner";
 
@@ -191,22 +192,16 @@ export default function FlipkartAwbScan() {
     }
 
     const emitJoin = () => {
-      const userData = localStorage.getItem("user");
-      if (userData) {
-        try {
-          const user = JSON.parse(userData);
-          if (user?.id) {
-            socket.emit("join:user", user.id);
-            console.log(`👤 Flipkart AwbScan joined socket room user:${user.id}`);
-          }
-        } catch (error) {
-          console.error("Failed to parse user for socket in Flipkart AwbScan:", error);
-        }
+      const user = getCurrentUser();
+      if (user?.id) {
+        socket.emit("join:user", user.id);
+        console.log(`👤 Flipkart AwbScan joined socket room user:${user.id}`);
       }
     };
 
     emitJoin();
     socket.on("connect", emitJoin);
+    window.addEventListener("user_permissions_updated", emitJoin);
 
     const handleOrderPrinted = (data: {
       userId?: string;
@@ -217,13 +212,7 @@ export default function FlipkartAwbScan() {
     }) => {
       console.log("⚡ [Socket] flipkartOrderPrinted received on AwbScan:", data);
 
-      const userData = localStorage.getItem("user");
-      let currentUserId: string | null = null;
-      if (userData) {
-        try {
-          currentUserId = JSON.parse(userData)?.id || null;
-        } catch { }
-      }
+      const currentUserId = getCurrentUser()?.id || null;
 
       if (data.userId && currentUserId && data.userId !== currentUserId) {
         return;
@@ -247,13 +236,7 @@ export default function FlipkartAwbScan() {
     }) => {
       console.log("⚡ [Socket] flipkartOrderStatusUpdated received on AwbScan:", data);
 
-      const userData = localStorage.getItem("user");
-      let currentUserId: string | null = null;
-      if (userData) {
-        try {
-          currentUserId = JSON.parse(userData)?.id || null;
-        } catch { }
-      }
+      const currentUserId = getCurrentUser()?.id || null;
 
       if (data.userId && currentUserId && data.userId !== currentUserId) {
         return;
@@ -284,6 +267,7 @@ export default function FlipkartAwbScan() {
         clearTimeout(fetchTimerRef.current);
       }
       socket.off("connect", emitJoin);
+      window.removeEventListener("user_permissions_updated", emitJoin);
       socket.off("flipkartOrderPrinted", handleOrderPrinted);
       socket.off("flipkartOrderStatusUpdated", handleOrderStatusUpdated);
       socket.off("flipkartBatchDeleted", handleBatchDeleted);

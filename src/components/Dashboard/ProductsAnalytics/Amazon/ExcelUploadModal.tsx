@@ -152,18 +152,11 @@ export default function ExcelUploadModal({
         return;
       }
 
-      const token = getToken();
-      if (!token) {
-        toast.error("Not authenticated");
-        setIsUploading(false);
-        return;
-      }
-
       const res = await fetch(`${BASE_URL}/amazon-analytics/upload`, {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ data: parsedData }),
       });

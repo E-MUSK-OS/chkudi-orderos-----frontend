@@ -6,7 +6,7 @@ import { ArrowLeft, Users } from "lucide-react";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import UserProfileForm from "@/components/Dashboard/Settings/ManageUsers/components/UserProfileForm";
 import { useUser } from "@/components/Dashboard/Settings/ManageUsers/hooks/useManageUsers";
-import { usePagePermissions, getCurrentUser } from "@/utils/pagePermissions";
+import { usePagePermissions } from "@/utils/pagePermissions";
 
 export default function EditUserPage() {
   const router = useRouter();
@@ -14,8 +14,7 @@ export default function EditUserPage() {
   const id = Array.isArray(params?.id) ? params.id[0] : (params?.id as string);
   const returnPath = "/dashboard/settings/manage-users/user-profile";
 
-  const currentUser = React.useMemo(() => getCurrentUser(), []);
-  const { canUpdate } = usePagePermissions("settings/manage-users");
+  const { canUpdate, user: currentUser } = usePagePermissions("settings/manage-users");
   const { data: response, isLoading, error } = useUser(id);
   const user = response?.data;
 

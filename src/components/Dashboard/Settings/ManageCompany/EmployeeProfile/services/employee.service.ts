@@ -67,12 +67,11 @@ export const employeeService = {
     formData.append("subfolder", subfolder);
     formData.append("prefix", prefix);
 
-    let accessToken = typeof window !== "undefined" ? localStorage.getItem("accessToken") : null;
     const res = await fetch(`${API_BASE_URL}/media/upload-company-media`, {
       method: "POST",
+      credentials: "include",
       headers: {
         "ngrok-skip-browser-warning": "true",
-        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
       },
       body: formData,
     });

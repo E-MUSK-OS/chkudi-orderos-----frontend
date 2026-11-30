@@ -73,17 +73,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 4. Any other page is protected (e.g. /dashboard, /settings, /challan, etc.)
-  // Unauthenticated visitors are immediately redirected to /login with redirect parameter
-  if (!hasValidToken) {
-    const fullTarget = pathname + search;
-    const loginUrl = new URL("/login", request.url);
-    if (fullTarget && fullTarget !== "/") {
-      loginUrl.searchParams.set("redirect", fullTarget);
-    }
-    return NextResponse.redirect(loginUrl);
-  }
-
+  // 4. Protected routes are verified by DashboardLayout via /auth/me (supports cross-origin/subdomain HttpOnly cookies)
   return NextResponse.next();
 }
 

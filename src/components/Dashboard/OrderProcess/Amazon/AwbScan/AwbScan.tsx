@@ -12,6 +12,7 @@ import { useAwbScanner } from "./hooks/useAwbScanner";
 import { amazonOrderService, AmazonOrderItem } from "@/components/Dashboard/OrderProcess/Amazon/OrderProcess/services/amazonOrder.service";
 import { getTodayDateStringIST } from "./timeUtils";
 import { socket } from "@/lib/socket";
+import { getCurrentUser } from "@/utils/pagePermissions";
 import * as XLSX from "xlsx";
 import { toast } from "sonner";
 
@@ -189,22 +190,16 @@ export default function AwbScan() {
     }
 
     const emitJoin = () => {
-      const userData = localStorage.getItem("user");
-      if (userData) {
-        try {
-          const user = JSON.parse(userData);
-          if (user?.id) {
-            socket.emit("join:user", user.id);
-            console.log(`👤 AwbScan joined socket room user:${user.id}`);
-          }
-        } catch (error) {
-          console.error("Failed to parse user for socket in AwbScan:", error);
-        }
+      const user = getCurrentUser();
+      if (user?.id) {
+        socket.emit("join:user", user.id);
+        console.log(`👤 AwbScan joined socket room user:${user.id}`);
       }
     };
 
     emitJoin();
     socket.on("connect", emitJoin);
+    window.addEventListener("user_permissions_updated", emitJoin);
 
     const handleOrderPrinted = (data: {
       userId?: string;
@@ -215,13 +210,7 @@ export default function AwbScan() {
     }) => {
       console.log("⚡ [Socket] amazonOrderPrinted received on AwbScan:", data);
 
-      const userData = localStorage.getItem("user");
-      let currentUserId: string | null = null;
-      if (userData) {
-        try {
-          currentUserId = JSON.parse(userData)?.id || null;
-        } catch {}
-      }
+      const currentUserId = getCurrentUser()?.id || null;
 
       if (data.userId && currentUserId && data.userId !== currentUserId) {
         return;
@@ -246,13 +235,7 @@ export default function AwbScan() {
     }) => {
       console.log("⚡ [Socket] amazonOrderStatusUpdated received on AwbScan:", data);
 
-      const userData = localStorage.getItem("user");
-      let currentUserId: string | null = null;
-      if (userData) {
-        try {
-          currentUserId = JSON.parse(userData)?.id || null;
-        } catch {}
-      }
+      const currentUserId = getCurrentUser()?.id || null;
 
       if (data.userId && currentUserId && data.userId !== currentUserId) {
         return;
@@ -285,6 +268,7 @@ export default function AwbScan() {
         clearTimeout(fetchTimerRef.current);
       }
       socket.off("connect", emitJoin);
+      window.removeEventListener("user_permissions_updated", emitJoin);
       socket.off("amazonOrderPrinted", handleOrderPrinted);
       socket.off("amazonOrderStatusUpdated", handleOrderStatusUpdated);
       socket.off("amazonBatchDeleted", handleBatchDeleted);

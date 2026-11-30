@@ -6,6 +6,7 @@ import { handleAuthFailure } from "@/utils/auth";
 
 const axiosInstance = axios.create({
   baseURL: API_BASE_URL,
+  withCredentials: true,
   headers: {
     "Bypass-Tunnel-Reminder": "true",
     "ngrok-skip-browser-warning": "true",
@@ -19,11 +20,6 @@ axiosInstance.interceptors.request.use((config) => {
     return Promise.reject(
       new Error(`Access denied. You do not have '${method}' permission for this module.`)
     );
-  }
-
-  const token = typeof window !== "undefined" ? localStorage.getItem("accessToken") : null;
-  if (token && !config.headers.Authorization) {
-    config.headers.Authorization = `Bearer ${token}`;
   }
 
   return config;

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { socket } from "@/lib/socket";
+import { getCurrentUser } from "@/utils/pagePermissions";
 import {
   DROPDOWN_BROADCAST_CHANNEL,
   DROPDOWN_STORAGE_SYNC_KEY,
@@ -39,14 +40,10 @@ export default function DropdownRealtimeSync() {
 
     const joinUserRoom = () => {
       if (typeof window === "undefined") return;
-      try {
-        const rawUser = window.localStorage.getItem("user");
-        if (!rawUser) return;
-        const parsed = JSON.parse(rawUser);
-        if (parsed?.id) {
-          socket.emit("join:user", parsed.id);
-        }
-      } catch {}
+      const userId = getCurrentUser()?.id;
+      if (userId) {
+        socket.emit("join:user", userId);
+      }
     };
 
     const handleSocketUpdate = (payload: DropdownSyncDetail) => {
@@ -59,6 +56,7 @@ export default function DropdownRealtimeSync() {
 
     socket.on("connect", joinUserRoom);
     socket.on("setting_masters:updated", handleSocketUpdate);
+    window.addEventListener("user_permissions_updated", joinUserRoom);
 
     let channel: BroadcastChannel | null = null;
     try {
@@ -95,6 +93,7 @@ export default function DropdownRealtimeSync() {
         } catch {}
       }
       window.removeEventListener("storage", handleStorage);
+      window.removeEventListener("user_permissions_updated", joinUserRoom);
     };
   }, [queryClient]);
 

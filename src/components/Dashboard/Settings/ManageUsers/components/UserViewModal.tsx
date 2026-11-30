@@ -5,7 +5,7 @@ import Image from "next/image";
 import { X, Mail, Phone, Calendar, Shield, UserCheck } from "lucide-react";
 import type { ManagedUser } from "../types/userManagement.types";
 import { getAvatarUrl } from "../utils/avatarUrl";
-import { getCurrentUser } from "@/utils/pagePermissions";
+import { getCurrentUser, usePagePermissions } from "@/utils/pagePermissions";
 import { getInitials } from "@/components/Dashboard/profile/ProfileForm";
 
 interface Props {
@@ -17,11 +17,12 @@ interface Props {
 
 export default function UserViewModal({ user, open, onClose, onEdit }: Props) {
   const currentUser = React.useMemo(() => getCurrentUser(), []);
+  const { canUpdate } = usePagePermissions("settings/manage-users");
   if (!open || !user) return null;
 
   const [imgError, setImgError] = useState(false);
   const isSuperAdminCard = user.role === "SUPERADMIN";
-  const canEdit = !(currentUser?.role === "ADMIN" && isSuperAdminCard);
+  const canEdit = canUpdate && !(currentUser?.role === "ADMIN" && isSuperAdminCard);
 
   useEffect(() => {
     setImgError(false);

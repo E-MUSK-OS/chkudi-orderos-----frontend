@@ -66,13 +66,6 @@ let refreshPromise: Promise<string | null> | null = null;
 
 async function refreshAccessToken(): Promise<string | null> {
   if (typeof window === "undefined") return null;
-  const refreshToken = localStorage.getItem("refreshToken");
-  if (!refreshToken) {
-    const restored = await tryRememberMeRestore();
-    if (restored) return restored;
-    handleAuthFailure();
-    return null;
-  }
 
   if (isRefreshing && refreshPromise) {
     return refreshPromise;
@@ -83,27 +76,21 @@ async function refreshAccessToken(): Promise<string | null> {
     try {
       const res = await fetch(`${BASE_URL}/auth/refresh-token`, {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
           "ngrok-skip-browser-warning": "true",
         },
-        body: JSON.stringify({ refreshToken }),
+        body: JSON.stringify({}),
       });
 
       if (!res.ok) {
         throw new Error("Refresh token expired or invalid");
       }
 
-      const json = await res.json();
-      const newAccessToken = json?.data?.accessToken;
-      if (newAccessToken) {
-        setToken(newAccessToken);
-        if (json?.data?.refreshToken) {
-          localStorage.setItem("refreshToken", json.data.refreshToken);
-        }
-        return newAccessToken;
-      }
-      throw new Error("No access token returned from refresh");
+      await res.json().catch(() => null);
+      setToken("");
+      return "cookie-session";
     } catch (err) {
       const restored = await tryRememberMeRestore();
       if (restored) return restored;
@@ -129,18 +116,14 @@ async function request<T>(
     throw new Error(`Access denied. You do not have '${method}' permission for this module.`);
   }
 
-  let effectiveToken = options.token;
-  if (!effectiveToken && typeof window !== "undefined") {
-    effectiveToken = localStorage.getItem("accessToken") || undefined;
-  }
+  const effectiveToken =
+    options.token && options.token !== "cookie-session" ? options.token : undefined;
 
   const { token, headers, body, credentials, ...rest } = options;
-  const shouldIncludeCredentials =
-    endpoint.startsWith("/auth/") || endpoint.startsWith("/profile");
 
   let response = await fetch(`${BASE_URL}${endpoint}`, {
     ...rest,
-    credentials: credentials ?? (shouldIncludeCredentials ? "include" : "same-origin"),
+    credentials: credentials ?? "include",
     body,
     headers: {
       ...(body instanceof FormData

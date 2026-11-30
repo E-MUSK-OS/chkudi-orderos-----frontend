@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { clientConfigurationService } from "@/components/Dashboard/Settings/Configuration/services/clientConfiguration.service";
 
 export interface UserPermissions {
   id?: string;
@@ -21,19 +22,26 @@ export interface NavItem {
   external?: boolean;
 }
 
+let inMemoryPermissionsUser: UserPermissions | null = null;
+
 /**
- * Safely retrieves the current logged-in user from localStorage.
+ * Stores the server-verified user & permissions in memory (never in localStorage)
+ * and notifies all active permission hooks and layout guards.
+ */
+export function setCurrentUserPermissions(user: UserPermissions | null): void {
+  inMemoryPermissionsUser = user;
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("user_permissions_updated"));
+    window.dispatchEvent(new Event("storage"));
+  }
+}
+
+/**
+ * Safely retrieves the current logged-in user's server-verified permissions from memory.
  */
 export function getCurrentUser(): UserPermissions | null {
   if (typeof window === "undefined") return null;
-  try {
-    const raw = localStorage.getItem("user");
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch (err) {
-    console.error("Failed to parse user from localStorage:", err);
-    return null;
-  }
+  return inMemoryPermissionsUser;
 }
 
 /**
@@ -63,10 +71,9 @@ export function isRouteAllowed(
   // 0. Workspace-level Client Configuration enforcement (SuperAdmin is exempt)
   if (typeof window !== "undefined") {
     try {
-      const rawConfig = localStorage.getItem("client_configuration");
-      if (rawConfig) {
-        const clientConfig = JSON.parse(rawConfig);
-        const configData: Record<string, boolean> | null = clientConfig.configurationData || null;
+      const clientConfig = clientConfigurationService.getLocalCachedConfig();
+      if (clientConfig) {
+        const configData: Record<string, boolean> | null = (clientConfig.configurationData as Record<string, boolean> | null) || null;
         const enabledSections: string[] = clientConfig.enabledSections || [];
 
         // Never lock SuperAdmin or Admin out of Client Configuration page
@@ -401,16 +408,15 @@ export function filterNavItemsForUser(
 
   if (typeof window !== "undefined") {
     try {
-      const rawConfig = localStorage.getItem("client_configuration");
-      if (rawConfig) {
-        const parsed = JSON.parse(rawConfig);
+      const parsed = clientConfigurationService.getLocalCachedConfig();
+      if (parsed) {
         if (Array.isArray(parsed.enabledSections)) {
           clientEnabledSections = parsed.enabledSections.map((s: string) =>
             s.toLowerCase().replace(/_/g, "-")
           );
         }
         if (parsed.configurationData && typeof parsed.configurationData === "object") {
-          clientConfigData = parsed.configurationData;
+          clientConfigData = parsed.configurationData as unknown as Record<string, boolean>;
         }
       }
     } catch {
@@ -700,11 +706,15 @@ export function usePagePermissions(pageSlug: string) {
   useEffect(() => {
     setCurrentUser(getCurrentUser());
 
-    const handleStorage = () => {
+    const handleUpdate = () => {
       setCurrentUser(getCurrentUser());
     };
-    window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
+    window.addEventListener("user_permissions_updated", handleUpdate);
+    window.addEventListener("storage", handleUpdate);
+    return () => {
+      window.removeEventListener("user_permissions_updated", handleUpdate);
+      window.removeEventListener("storage", handleUpdate);
+    };
   }, []);
 
   const perms = getPagePermission(pageSlug, currentUser);

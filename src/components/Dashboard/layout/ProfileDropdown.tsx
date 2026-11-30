@@ -41,22 +41,18 @@ export default function ProfileDropdown({ setLogoutOpen }: Props) {
 
   useEffect(() => {
     const updateUser = () => {
-      const storedUser = localStorage.getItem("user");
-      if (storedUser) {
-        try {
-          setUser(JSON.parse(storedUser));
-        } catch (err) {
-          console.error("Failed to parse user from localStorage", err);
-        }
-      }
-      setCurrentUser(getCurrentUser());
+      const memUser = getCurrentUser();
+      setCurrentUser(memUser);
+      setUser(memUser as User | null);
     };
 
     updateUser();
+    window.addEventListener("user_permissions_updated", updateUser);
     window.addEventListener("storage", updateUser);
     window.addEventListener("client_configuration_updated", updateUser);
     window.addEventListener("user_profile_updated", updateUser);
     return () => {
+      window.removeEventListener("user_permissions_updated", updateUser);
       window.removeEventListener("storage", updateUser);
       window.removeEventListener("client_configuration_updated", updateUser);
       window.removeEventListener("user_profile_updated", updateUser);

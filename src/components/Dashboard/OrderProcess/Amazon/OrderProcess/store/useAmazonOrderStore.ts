@@ -509,6 +509,27 @@ export const useAmazonOrderStore = create<AmazonOrderState>((set, get) => ({
         unmatchedZplPdfUrl: unmatchZplUrl,
       });
 
+      // Background refresh of printedIndices from backend DB on reload
+      if (restoredBatchId) {
+        amazonOrderService
+          .getBatchById(restoredBatchId)
+          .then((res) => {
+            const dbPrinted = res?.data?.summary?.printedIndices;
+            if (Array.isArray(dbPrinted)) {
+              set((prev) => ({
+                summary: prev.summary
+                  ? {
+                      ...prev.summary,
+                      printedIndices: dbPrinted,
+                      printedCount: dbPrinted.length,
+                    }
+                  : prev.summary,
+              }));
+            }
+          })
+          .catch(() => {});
+      }
+
       // Background re-hydration for historical batches on refresh
       if (restoredBatchId && !currentFiles?.combinedPdfBase64) {
         amazonOrderService

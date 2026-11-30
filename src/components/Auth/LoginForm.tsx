@@ -13,13 +13,20 @@ import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 
 import { authService } from "@/services/auth/auth.service";
+import { User } from "@/services/auth/auth.types";
 import { SKIP_AUTO_LOGIN_KEY, setToken, tryRememberMeRestore } from "@/utils/auth";
+import { setCurrentUserPermissions } from "@/utils/pagePermissions";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import LoginOtpForm from "./LoginOtpForm";
 
 export default function LoginForm() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const [otpChallenge, setOtpChallenge] = useState<{
+    email: string;
+    otpChallengeToken: string;
+  } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -59,6 +66,21 @@ export default function LoginForm() {
     defaultValues: { remember: false },
   });
 
+  const completeLogin = (user?: User | null, message = "Login successful") => {
+    toast.success(message);
+
+    setToken("");
+    if (user) {
+      setCurrentUserPermissions(user);
+    }
+
+    const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+    const target = params?.get("redirect");
+    const safeTarget = target && target.startsWith("/") && !target.startsWith("//") ? target : "/dashboard";
+
+    router.push(safeTarget);
+  };
+
   const onSubmit = async (data: LoginFormData) => {
     try {
       const response = await authService.login({
@@ -72,17 +94,16 @@ export default function LoginForm() {
         return;
       }
 
-      toast.success(response.message);
+      if (response.data.requiresOtp && response.data.otpChallengeToken) {
+        toast.success(response.message || "OTP sent to your email");
+        setOtpChallenge({
+          email: response.data.email || data.email,
+          otpChallengeToken: response.data.otpChallengeToken,
+        });
+        return;
+      }
 
-      setToken(response.data.accessToken);
-      localStorage.setItem("refreshToken", response.data.refreshToken);
-      localStorage.setItem("user", JSON.stringify(response.data.user));
-
-      const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
-      const target = params?.get("redirect");
-      const safeTarget = target && target.startsWith("/") && !target.startsWith("//") ? target : "/dashboard";
-
-      router.push(safeTarget);
+      completeLogin(response.data.user, response.message);
     } catch (error) {
       if (error instanceof Error) {
         toast.error(error.message);
@@ -91,6 +112,17 @@ export default function LoginForm() {
       }
     }
   };
+
+  if (otpChallenge) {
+    return (
+      <LoginOtpForm
+        email={otpChallenge.email}
+        otpChallengeToken={otpChallenge.otpChallengeToken}
+        onVerified={(user, message) => completeLogin(user, message)}
+        onBack={() => setOtpChallenge(null)}
+      />
+    );
+  }
 
   return (
     <div className="flex items-center justify-center bg-[#FCFBF9] px-4 py-8 sm:px-8 sm:py-12 md:px-10 lg:px-12 xl:px-16 w-full h-full dark:bg-[#0F1626]">

@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "@/lib/config";
+import { getCurrentUser, setCurrentUserPermissions } from "@/utils/pagePermissions";
 
 let isRedirecting = false;
 let isExplicitLogout = false;
@@ -63,16 +64,13 @@ export const tryRememberMeRestore = async (): Promise<string | null> => {
       if (!res.ok) return null;
       const json = await res.json().catch(() => null);
       const data = json?.data;
-      if (!data?.accessToken) return null;
+      if (!data?.accessToken && !data?.user) return null;
 
-      setToken(data.accessToken);
-      if (data.refreshToken) {
-        localStorage.setItem("refreshToken", data.refreshToken);
-      }
+      setToken("");
       if (data.user) {
-        localStorage.setItem("user", JSON.stringify(data.user));
+        setCurrentUserPermissions(data.user);
       }
-      return data.accessToken as string;
+      return (data.accessToken as string) || "cookie-session";
     } catch {
       return null;
     } finally {
@@ -120,28 +118,26 @@ const PUBLIC_AUTH_PATHS = [
   "/printbridge",
 ];
 
-const setAuthCookie = (token: string) => {
-  if (typeof document === "undefined") return;
-  // Expire in 7 days, SameSite=Lax
-  document.cookie = `accessToken=${encodeURIComponent(token)}; path=/; max-age=604800; SameSite=Lax`;
-};
-
 const clearAuthCookie = () => {
   if (typeof document === "undefined") return;
   document.cookie = "accessToken=; path=/; max-age=0; SameSite=Lax";
 };
 
-export const getToken = (): string => {
-  if (typeof window === "undefined") {
-    return "";
-  }
-
-  const token = localStorage.getItem("accessToken") ?? "";
-  if (token === "null" || token === "undefined") return "";
-  return token;
+const clearLegacyLocalAuth = () => {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+    localStorage.removeItem("user");
+  } catch {}
+  clearAuthCookie();
 };
 
-export const setToken = (token: string) => {
+export const getToken = (): string => {
+  return "";
+};
+
+export const setToken = (_token?: string) => {
   if (typeof window === "undefined") {
     return;
   }
@@ -150,8 +146,7 @@ export const setToken = (token: string) => {
   try {
     sessionStorage.removeItem(SKIP_AUTO_LOGIN_KEY);
   } catch {}
-  localStorage.setItem("accessToken", token);
-  setAuthCookie(token);
+  clearLegacyLocalAuth();
 };
 
 export const removeToken = () => {
@@ -159,8 +154,8 @@ export const removeToken = () => {
     return;
   }
 
-  localStorage.removeItem("accessToken");
-  clearAuthCookie();
+  setCurrentUserPermissions(null);
+  clearLegacyLocalAuth();
 };
 
 export const logout = async () => {
@@ -174,8 +169,6 @@ export const logout = async () => {
   } catch {}
 
   try {
-    const refreshToken = localStorage.getItem("refreshToken") || "";
-    const accessToken = localStorage.getItem("accessToken") || "";
     const csrfToken = await ensureCsrfToken();
     await fetch(`${API_BASE_URL}/auth/logout`, {
       method: "POST",
@@ -183,19 +176,14 @@ export const logout = async () => {
       headers: {
         "Content-Type": "application/json",
         "ngrok-skip-browser-warning": "true",
-        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
         ...(csrfToken ? { "X-CSRF-Token": csrfToken } : {}),
       },
-      body: JSON.stringify({ refreshToken }),
+      body: JSON.stringify({}),
     }).catch(() => null);
   } catch {}
 
-  try {
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
-    localStorage.removeItem("user");
-    clearAuthCookie();
-  } catch {}
+  setCurrentUserPermissions(null);
+  clearLegacyLocalAuth();
 
   window.location.replace("/login");
 };
@@ -214,12 +202,8 @@ export const handleAuthFailure = () => {
 
   isRedirecting = true;
 
-  try {
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
-    localStorage.removeItem("user");
-    clearAuthCookie();
-  } catch {}
+  setCurrentUserPermissions(null);
+  clearLegacyLocalAuth();
 
   const currentPath = window.location.pathname + window.location.search;
   const redirectTarget = currentPath && currentPath !== "/" ? `/login?redirect=${encodeURIComponent(currentPath)}` : "/login";
@@ -236,17 +220,11 @@ export const getCurrentUserName = (fallback = "TOPLOT CK"): string => {
     return fallback;
   }
 
-  try {
-    const raw = localStorage.getItem("user");
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw);
-    const name =
-      parsed?.fullName?.trim() ||
-      parsed?.username?.trim() ||
-      parsed?.name?.trim() ||
-      "";
-    return name || fallback;
-  } catch {
-    return fallback;
-  }
+  const user = getCurrentUser() as (Record<string, unknown> | null);
+  const name =
+    (typeof user?.fullName === "string" && user.fullName.trim()) ||
+    (typeof user?.username === "string" && user.username.trim()) ||
+    (typeof user?.name === "string" && user.name.trim()) ||
+    "";
+  return name || fallback;
 };

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Package, Sun, Moon, Lock, ArrowRight, Menu, X } from "lucide-react";
 import { useTheme } from "@/providers/ThemeProvider";
+import { API_BASE_URL } from "@/lib/config";
 
 export default function LandingHeader() {
   const pathname = usePathname();
@@ -15,10 +16,18 @@ export default function LandingHeader() {
 
   useEffect(() => {
     setMounted(true);
-    const token = localStorage.getItem("accessToken");
-    if (token) {
-      setIsLoggedIn(true);
-    }
+    let active = true;
+    fetch(`${API_BASE_URL}/auth/me`, {
+      credentials: "include",
+      headers: { "ngrok-skip-browser-warning": "true" },
+    })
+      .then((res) => {
+        if (active && res.ok) setIsLoggedIn(true);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (

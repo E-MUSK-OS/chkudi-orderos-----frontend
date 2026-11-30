@@ -6,6 +6,7 @@ import { coordinateTableWheelScroll } from "@/utils/tableScrollCoordinator";
 import MissingSkuModal from "./MissingSkuModal";
 import Pagination from "@/components/ui/Pagination";
 import { socket } from "@/lib/socket";
+import { getCurrentUser } from "@/utils/pagePermissions";
 import {
   CheckCircle2,
   AlertTriangle,
@@ -140,6 +141,7 @@ export interface OrderItemRequirement {
   sku: string;
   requiredQty: number;
   scannedQty: number;
+  orderTotalRequired?: number;
 }
 
 function renderItemListCell(val?: string) {
@@ -672,6 +674,34 @@ export default function ComparisonResultView({
   const [autoPrintQuery, setAutoPrintQuery] = useState("");
   const autoPrintInputRef = useRef<HTMLInputElement>(null);
   const orderScanProgressRef = useRef<Map<number, OrderItemRequirement[]>>(new Map());
+  const [, setScanProgressTick] = useState(0);
+  const scanStorageKey = `amazon_scan_progress_${activeHistoryBatchId || batchKey || "current"}`;
+
+  const syncScanProgressStorage = useCallback(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const entries = Array.from(orderScanProgressRef.current.entries());
+      if (entries.length > 0) {
+        sessionStorage.setItem(scanStorageKey, JSON.stringify(entries));
+      } else {
+        sessionStorage.removeItem(scanStorageKey);
+      }
+    } catch {}
+  }, [scanStorageKey]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const raw = sessionStorage.getItem(scanStorageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          orderScanProgressRef.current = new Map(parsed);
+          setScanProgressTick((t) => t + 1);
+        }
+      }
+    } catch {}
+  }, [scanStorageKey]);
   const [selectedRows, setSelectedRows] = useState<Set<number>>(new Set());
   const [printedRows, setPrintedRows] = useState<Set<number>>(() =>
     getStoredPrintedRows(batchKey, activeHistoryBatchId, summary)
@@ -691,6 +721,11 @@ export default function ComparisonResultView({
       clearCachedAmazonDocs();
       orderPrintPdfCacheRef.current.clear();
       orderScanProgressRef.current.clear();
+    if (typeof window !== "undefined") {
+      try {
+        sessionStorage.removeItem(scanStorageKey);
+      } catch {}
+    }
       loadedPdfDocsRef.current = null;
       revokeAllTrackedBlobUrls();
     };
@@ -731,16 +766,29 @@ export default function ComparisonResultView({
       setPrintedRows(newSet);
       savePrintedRowsToStorage(batchKey, newSet, activeHistoryBatchId, results);
 
-      // Keep Zustand store summary synchronized with newly printed indices
-      useAmazonOrderStore.setState((state) => ({
-        summary: state.summary
+      // Keep Zustand store summary and session metadata synchronized with newly printed indices
+      useAmazonOrderStore.setState((state) => {
+        const nextSummary = state.summary
           ? {
-            ...state.summary,
-            printedIndices: Array.from(newSet),
-            printedCount: newSet.size,
-          }
-          : state.summary,
-      }));
+              ...state.summary,
+              printedIndices: Array.from(newSet),
+              printedCount: newSet.size,
+            }
+          : state.summary;
+        if (typeof window !== "undefined" && nextSummary) {
+          try {
+            const rawSession = sessionStorage.getItem("amazon_order_process_data_v1");
+            if (rawSession) {
+              const parsed = JSON.parse(rawSession);
+              sessionStorage.setItem(
+                "amazon_order_process_data_v1",
+                JSON.stringify({ ...parsed, summary: nextSummary })
+              );
+            }
+          } catch {}
+        }
+        return { summary: nextSummary };
+      });
     },
     [batchKey, activeHistoryBatchId, results]
   );
@@ -755,15 +803,28 @@ export default function ComparisonResultView({
       setPrintedRows(newSet);
       savePrintedRowsToStorage(batchKey, newSet, activeHistoryBatchId, results);
 
-      useAmazonOrderStore.setState((state) => ({
-        summary: state.summary
+      useAmazonOrderStore.setState((state) => {
+        const nextSummary = state.summary
           ? {
-            ...state.summary,
-            printedIndices: Array.from(newSet),
-            printedCount: newSet.size,
-          }
-          : state.summary,
-      }));
+              ...state.summary,
+              printedIndices: Array.from(newSet),
+              printedCount: newSet.size,
+            }
+          : state.summary;
+        if (typeof window !== "undefined" && nextSummary) {
+          try {
+            const rawSession = sessionStorage.getItem("amazon_order_process_data_v1");
+            if (rawSession) {
+              const parsed = JSON.parse(rawSession);
+              sessionStorage.setItem(
+                "amazon_order_process_data_v1",
+                JSON.stringify({ ...parsed, summary: nextSummary })
+              );
+            }
+          } catch {}
+        }
+        return { summary: nextSummary };
+      });
     },
     [batchKey, activeHistoryBatchId, results]
   );
@@ -1097,21 +1158,15 @@ export default function ComparisonResultView({
     }
 
     const emitJoin = () => {
-      const userData = localStorage.getItem("user");
-      if (userData) {
-        try {
-          const user = JSON.parse(userData);
-          if (user?.id) {
-            socket.emit("join:user", user.id);
-          }
-        } catch (error) {
-          console.error("Failed to parse user for socket", error);
-        }
+      const user = getCurrentUser();
+      if (user?.id) {
+        socket.emit("join:user", user.id);
       }
     };
 
     emitJoin();
     socket.on("connect", emitJoin);
+    window.addEventListener("user_permissions_updated", emitJoin);
 
     const handlePrinted = (data: { batchId?: string, awbs: string[] }) => {
       let targetBatchId = activeHistoryBatchId || (summary as any)?.id || (summary as any)?.batchId;
@@ -1726,6 +1781,11 @@ export default function ComparisonResultView({
     setOrderTypeFilter("single_quantity");
     setPage(1);
     orderScanProgressRef.current.clear();
+    if (typeof window !== "undefined") {
+      try {
+        sessionStorage.removeItem(scanStorageKey);
+      } catch {}
+    }
     if (onReset) {
       onReset();
     } else {
@@ -1740,6 +1800,11 @@ export default function ComparisonResultView({
       clearCachedAmazonDocs();
       orderPrintPdfCacheRef.current.clear();
       orderScanProgressRef.current.clear();
+    if (typeof window !== "undefined") {
+      try {
+        sessionStorage.removeItem(scanStorageKey);
+      } catch {}
+    }
       loadedPdfDocsRef.current = null;
       setPage(1);
     }
@@ -2696,6 +2761,34 @@ export default function ComparisonResultView({
 
   // Helper to construct order requirements for scanning verification
   const buildOrderRequirements = (item: (typeof mappedResults)[0]): OrderItemRequirement[] => {
+    if (item.items && item.items.length > 0) {
+      const reqMap = new Map<string, OrderItemRequirement>();
+      item.items.forEach((it) => {
+        const cleanAsin = (it.asin && it.asin !== "N/A" ? it.asin : "").trim().toUpperCase();
+        const mappedSku = cleanAsin ? asinToSkuMap.get(cleanAsin) : undefined;
+        const cleanSku =
+          mappedSku && mappedSku !== "N/A" && mappedSku !== "-"
+            ? mappedSku
+            : cleanAsin || "N/A";
+        const key = cleanAsin || cleanSku.toUpperCase();
+        const qty = Math.max(it.qty || 1, 1);
+        const existing = reqMap.get(key);
+        if (existing) {
+          existing.requiredQty += qty;
+        } else {
+          reqMap.set(key, {
+            asin: cleanAsin || "N/A",
+            sku: cleanSku,
+            requiredQty: qty,
+            scannedQty: 0,
+          });
+        }
+      });
+      if (reqMap.size > 0) {
+        return Array.from(reqMap.values());
+      }
+    }
+
     const rawAsins = (item.asin && item.asin !== "N/A" ? item.asin : "")
       .split(/[\r\n]+|\s+\/\s+/)
       .map((s) => s.trim().toUpperCase())
@@ -2754,8 +2847,12 @@ export default function ComparisonResultView({
       });
 
       const currentSum = reqs.reduce((sum, r) => sum + r.requiredQty, 0);
-      if (totalQty > currentSum && reqs.length > 0) {
-        reqs[0].requiredQty += totalQty - currentSum;
+      if (totalQty > currentSum && reqs.length === 1) {
+        reqs[0].requiredQty = totalQty;
+      } else if (totalQty > currentSum && reqs.length > 1) {
+        reqs.forEach((r) => {
+          r.orderTotalRequired = totalQty;
+        });
       }
 
       return reqs;
@@ -3000,6 +3097,7 @@ export default function ComparisonResultView({
     if (!reqs) {
       reqs = buildOrderRequirements(targetItem);
       orderScanProgressRef.current.set(targetItem.index, reqs);
+      syncScanProgressStorage();
     }
 
     const orderType = getOrderTypeForItem(targetItem);
@@ -3007,6 +3105,7 @@ export default function ComparisonResultView({
     // 4. If single quantity order, immediately print
     if (orderType === "single_quantity") {
       orderScanProgressRef.current.delete(targetItem.index);
+      syncScanProgressStorage();
       try {
         await enqueuePrint(targetItem);
         if (seqNotice) {
@@ -3028,9 +3127,15 @@ export default function ComparisonResultView({
     // If user scanned an order-level identifier (Invoice #, Order ID, AWB) directly:
     const isOrderScan = isOrderLevelMatch(targetItem, q);
     if (isOrderScan) {
-      const allScanned = reqs.every((r) => r.scannedQty >= r.requiredQty);
+      const orderTotalReq = reqs[0]?.orderTotalRequired;
+      const totalRequired = orderTotalReq
+        ? Math.max(orderTotalReq, reqs.reduce((sum, r) => sum + r.requiredQty, 0))
+        : reqs.reduce((sum, r) => sum + r.requiredQty, 0);
+      const totalScanned = reqs.reduce((sum, r) => sum + r.scannedQty, 0);
+      const allScanned = reqs.every((r) => r.scannedQty >= r.requiredQty) && totalScanned >= totalRequired;
       if (allScanned) {
         orderScanProgressRef.current.delete(targetItem.index);
+        syncScanProgressStorage();
         try {
           await enqueuePrint(targetItem);
           if (seqNotice) {
@@ -3057,18 +3162,12 @@ export default function ComparisonResultView({
           return r.asin !== "N/A" ? r.asin : "SKU";
         };
 
-        const remainingReqs = reqs.filter((r) => r.scannedQty < r.requiredQty);
-        const remainingSkus = Array.from(
-          new Set(remainingReqs.map((r) => getReqSellerSku(r)).filter(Boolean))
-        );
-        const remainingPieces = remainingReqs.reduce(
-          (sum, r) => sum + (r.requiredQty - r.scannedQty),
-          0
-        );
+        const totalRequired = reqs.reduce((sum, r) => sum + r.requiredQty, 0);
+        const totalScanned = reqs.reduce((sum, r) => sum + r.scannedQty, 0);
 
         toast.warning(
-          `Cannot print Invoice ${targetItem.pdfInvoice || targetItem.zplInvoice || targetItem.orderNumber}: Seller SKU is remaining: ${remainingSkus.join(", ")} (${remainingPieces} piece(s) remain). Please scan all Seller SKUs first.`,
-          { duration: 7000 }
+          `Scan items first (${totalScanned}/${totalRequired} scanned)`,
+          { duration: 4000 }
         );
         return;
       }
@@ -3083,6 +3182,12 @@ export default function ComparisonResultView({
       return r.asin !== "N/A" ? r.asin : "SKU";
     };
 
+    const orderTotalReq = reqs[0]?.orderTotalRequired;
+    const totalRequired = orderTotalReq
+      ? Math.max(orderTotalReq, reqs.reduce((sum, r) => sum + r.requiredQty, 0))
+      : reqs.reduce((sum, r) => sum + r.requiredQty, 0);
+    const currentTotalScanned = reqs.reduce((sum, r) => sum + r.scannedQty, 0);
+
     // 6. User scanned an ASIN / SKU / Barcode:
     // Find requirement matching query (preferring one that still needs scans)
     let matchingReq = reqs.find((r) => r.scannedQty < r.requiredQty && isReqMatch(r, q));
@@ -3092,71 +3197,50 @@ export default function ComparisonResultView({
     }
 
     if (!matchingReq) {
-      toast.error(
-        `Scanned item "${q}" does not match any Seller SKU/Barcode for Order ${targetItem.orderNumber || targetItem.pdfInvoice}`
-      );
+      toast.error(`No match: "${q}"`);
       return;
     }
 
-    // Check if this specific item is already fully scanned
-    if (matchingReq.scannedQty >= matchingReq.requiredQty) {
-      const remainingReqs = reqs.filter((r) => r.scannedQty < r.requiredQty);
-      const remainingSkus = Array.from(
-        new Set(remainingReqs.map((r) => getReqSellerSku(r)).filter(Boolean))
-      );
-      const remainingPieces = remainingReqs.reduce(
-        (sum, r) => sum + (r.requiredQty - r.scannedQty),
-        0
-      );
+    // Check if this specific item is already fully scanned (unless legacy multi-ASIN flexible total still has remaining pieces)
+    const allowFlexibleLegacyScan = Boolean(orderTotalReq && currentTotalScanned < totalRequired);
+    if (matchingReq.scannedQty >= matchingReq.requiredQty && !allowFlexibleLegacyScan) {
+      const totalScanned = currentTotalScanned;
       const currentItemSku = getReqSellerSku(matchingReq);
 
       toast.info(
-        `Seller SKU ${currentItemSku} is already fully scanned for this order. Seller SKU is remaining: ${remainingSkus.join(", ")} (${remainingPieces} piece(s) remain). Please scan remaining Seller SKU.`,
-        { duration: 6000 }
+        `Already scanned: ${currentItemSku} (${totalScanned}/${totalRequired})`,
+        { duration: 3500 }
       );
       return;
     }
 
-    // Record the scan for this requirement
+    // Record the scan for this requirement and trigger instant table re-render
     matchingReq.scannedQty++;
+    syncScanProgressStorage();
+    setScanProgressTick((t) => t + 1);
 
     const remainingReqs = reqs.filter((r) => r.scannedQty < r.requiredQty);
-    const totalRequired = reqs.reduce((sum, r) => sum + r.requiredQty, 0);
     const totalScanned = reqs.reduce((sum, r) => sum + r.scannedQty, 0);
 
-    // If items still remain, do NOT print -> show toast of remaining Seller SKU(s)
-    if (remainingReqs.length > 0) {
-      const remainingSkus = Array.from(
-        new Set(remainingReqs.map((r) => getReqSellerSku(r)).filter(Boolean))
+    // If items still remain, do NOT print -> show short scanned toast
+    if (remainingReqs.length > 0 || totalScanned < totalRequired) {
+      const scannedLabel = getReqSellerSku(matchingReq);
+      toast.success(
+        `Scanned: ${scannedLabel} (${totalScanned}/${totalRequired})`,
+        { duration: 3500 }
       );
-      const remainingPieces = remainingReqs.reduce(
-        (sum, r) => sum + (r.requiredQty - r.scannedQty),
-        0
-      );
-
-      if (orderType === "multiple_asin") {
-        toast.warning(
-          `Seller SKU is remaining: ${remainingSkus.join(", ")} (${totalScanned}/${totalRequired} scanned for Order ${targetItem.orderNumber || targetItem.pdfInvoice}). Scan remaining Seller SKU to print.`,
-          { duration: 7000 }
-        );
-      } else {
-        // multiple_pieces
-        toast.warning(
-          `Seller SKU is remaining: ${remainingSkus.join(", ")} (${remainingPieces} piece(s) remaining, ${totalScanned}/${totalRequired} scanned for Order ${targetItem.orderNumber || targetItem.pdfInvoice}). Scan remaining piece to print.`,
-          { duration: 7000 }
-        );
-      }
       return;
     }
 
     // ALL items/pieces for this order have been scanned!
     toast.success(
-      `All Seller SKUs scanned (${totalScanned}/${totalRequired}) for Order ${targetItem.orderNumber || targetItem.pdfInvoice}! Printing shipping label and invoice...`,
-      { duration: 4000 }
+      `Scanned (${totalScanned}/${totalRequired}) — Printing...`,
+      { duration: 3000 }
     );
 
     // Clear progress for completed order
     orderScanProgressRef.current.delete(targetItem.index);
+    syncScanProgressStorage();
 
     // Trigger print
     try {
@@ -3958,13 +4042,51 @@ export default function ComparisonResultView({
                               {item.items.map((i, idx) => {
                                 const isNotLast = idx < (item.items?.length || 1) - 1;
                                 const displayAsin = i.asin !== "N/A" ? i.asin : "--";
+                                const activeReqs = orderScanProgressRef.current.get(item.index);
+                                const matchedReq = activeReqs?.find(
+                                  (r) =>
+                                    (i.asin && r.asin?.toUpperCase() === i.asin.toUpperCase()) ||
+                                    (i.sku && r.sku?.toUpperCase() === i.sku.toUpperCase())
+                                );
+                                const isFullyScanned = Boolean(
+                                  matchedReq && matchedReq.scannedQty >= matchedReq.requiredQty
+                                );
+                                const isPartialScanned = Boolean(
+                                  matchedReq && matchedReq.scannedQty > 0 && matchedReq.scannedQty < matchedReq.requiredQty
+                                );
+                                const reqQty = matchedReq?.requiredQty ?? (i.qty || 1);
                                 return (
                                   <div
                                     key={idx}
                                     className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-center gap-1"
                                   >
-                                    <span>{displayAsin}</span>
+                                    <span
+                                      className={
+                                        isFullyScanned
+                                          ? "font-bold text-emerald-600 dark:text-emerald-400"
+                                          : isPartialScanned
+                                            ? "font-semibold text-amber-600 dark:text-amber-400"
+                                            : undefined
+                                      }
+                                    >
+                                      {displayAsin}
+                                    </span>
                                     {displayAsin !== "--" && <CopyButton text={displayAsin} />}
+                                    {reqQty > 1 && (
+                                      <span className="inline-flex items-center rounded bg-amber-100 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-800 dark:text-amber-300">
+                                        {reqQty} Pieces
+                                      </span>
+                                    )}
+                                    {isFullyScanned && matchedReq && (
+                                      <span className="inline-flex items-center gap-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                                        ✓ {matchedReq.scannedQty}/{matchedReq.requiredQty}
+                                      </span>
+                                    )}
+                                    {isPartialScanned && matchedReq && (
+                                      <span className="inline-flex items-center rounded bg-blue-100 dark:bg-blue-950/50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300">
+                                        {matchedReq.scannedQty}/{matchedReq.requiredQty}
+                                      </span>
+                                    )}
                                     {isNotLast ? (
                                        <span className="font-bold text-slate-400 dark:text-slate-500 text-[11px] ml-1">/</span>
                                     ) : null}
@@ -3973,7 +4095,36 @@ export default function ComparisonResultView({
                               })}
                             </div>
                           ) : (
-                            renderItemListCell(item.asin)
+                            <div className="flex flex-col items-center justify-center gap-0.5">
+                              {renderItemListCell(item.asin)}
+                              {(() => {
+                                const activeReqs = orderScanProgressRef.current.get(item.index);
+                                const totalS = activeReqs ? activeReqs.reduce((s, r) => s + r.scannedQty, 0) : 0;
+                                const totalR = activeReqs
+                                  ? activeReqs.reduce((s, r) => s + r.requiredQty, 0)
+                                  : item.totalQuantity || 1;
+                                return (
+                                  <div className="flex flex-wrap items-center justify-center gap-1">
+                                    {totalR > 1 && (
+                                      <span className="inline-flex items-center rounded bg-amber-100 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-800 dark:text-amber-300">
+                                        {totalR} Pieces
+                                      </span>
+                                    )}
+                                    {totalS > 0 && (
+                                      <span
+                                        className={`inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                                          totalS >= totalR
+                                            ? "bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300"
+                                            : "bg-blue-100 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300"
+                                        }`}
+                                      >
+                                        {totalS >= totalR ? `✓ ${totalS}/${totalR}` : `${totalS}/${totalR}`}
+                                      </span>
+                                    )}
+                                  </div>
+                                );
+                              })()}
+                            </div>
                           )}
                         </td>
                         <td className="w-40 min-w-[140px] px-3 sm:px-4 py-3.5 text-center font-medium text-slate-900 dark:text-white">
@@ -3983,16 +4134,48 @@ export default function ComparisonResultView({
                                 const isNotLast = idx < (item.items?.length || 1) - 1;
                                 const dbSku = i.asin && i.asin !== "N/A" ? asinToSkuMap.get(i.asin.toUpperCase()) : undefined;
                                 const displaySku = dbSku && dbSku !== "N/A" && dbSku !== "-" ? dbSku : i.asin !== "N/A" ? i.asin : "UNKNOWN-SKU";
+                                const activeReqs = orderScanProgressRef.current.get(item.index);
+                                const matchedReq = activeReqs?.find(
+                                  (r) =>
+                                    (i.asin && r.asin?.toUpperCase() === i.asin.toUpperCase()) ||
+                                    (displaySku && r.sku?.toUpperCase() === displaySku.toUpperCase())
+                                );
+                                const isFullyScanned = Boolean(
+                                  matchedReq && matchedReq.scannedQty >= matchedReq.requiredQty
+                                );
+                                const isPartialScanned = Boolean(
+                                  matchedReq && matchedReq.scannedQty > 0 && matchedReq.scannedQty < matchedReq.requiredQty
+                                );
                                 return (
                                   <div
                                     key={idx}
                                     className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-center gap-1"
                                   >
-                                    <span>{displaySku}</span>
+                                    <span
+                                      className={
+                                        isFullyScanned
+                                          ? "font-bold text-emerald-600 dark:text-emerald-400"
+                                          : isPartialScanned
+                                            ? "font-semibold text-amber-600 dark:text-amber-400"
+                                            : undefined
+                                      }
+                                    >
+                                      {displaySku}
+                                    </span>
                                     {displaySku !== "UNKNOWN-SKU" && <CopyButton text={displaySku} />}
                                     {i.qty > 1 && (
                                       <span className="inline-flex items-center rounded bg-amber-100 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-800 dark:text-amber-300 ml-0.5">
                                         {i.qty} Pieces
+                                      </span>
+                                    )}
+                                    {isFullyScanned && matchedReq && (
+                                      <span className="inline-flex items-center gap-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                                        ✓ {matchedReq.scannedQty}/{matchedReq.requiredQty}
+                                      </span>
+                                    )}
+                                    {isPartialScanned && matchedReq && (
+                                      <span className="inline-flex items-center rounded bg-amber-100 dark:bg-amber-950/50 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
+                                        {matchedReq.scannedQty}/{matchedReq.requiredQty}
                                       </span>
                                     )}
                                     {isNotLast ? (

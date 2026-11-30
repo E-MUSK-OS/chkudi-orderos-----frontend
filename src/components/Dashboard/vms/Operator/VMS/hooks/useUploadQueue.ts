@@ -1,6 +1,7 @@
 "use client";
 
 import { useVMSStore } from "../store/vmsStore";
+import { getCurrentUser } from "@/utils/pagePermissions";
 import { uploadRecording } from "../services/vms.service";
 import { UploadItem } from "../types/vms.types";
 import { useEffect } from "react";
@@ -72,7 +73,7 @@ export const useUploadQueue = () => {
       //     });
       //   },
       // );
-      const userId = JSON.parse(localStorage.getItem("user") || "{}")?.id;
+      const userId = getCurrentUser()?.id;
       const operatorId = JSON.parse(
         localStorage.getItem("operator") || "{}",
       )?.id;

@@ -429,9 +429,9 @@ export default function UserProfileDetailView({ userId }: Props) {
         },
       });
       await refetch();
-      toast.success("Rights saved successfully.");
     } catch (e: any) {
-      toast.error(e?.message || "Failed to save rights.");
+      // Error toast is already handled by useUpdateUser's onError callback
+      console.error(e);
     }
   };
 

@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { useConnectionStore } from "@/store/useConnectionStore";
 import { socket } from "@/lib/socket";
+import { isPublicRoute } from "@/utils/auth";
 
 export default function GlobalConnectionOverlay() {
   const { isOffline, isBackendDown, setOffline, setBackendDown } = useConnectionStore();
+  const downTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // 1. Monitor Browser Network Connectivity (Offline / Online)
   useEffect(() => {
@@ -16,8 +18,8 @@ export default function GlobalConnectionOverlay() {
     const handleOffline = () => setOffline(true);
     const handleOnline = () => {
       setOffline(false);
-      // Immediately retry socket connection when browser network restores
-      if (!socket.connected) {
+      // Immediately retry socket connection when browser network restores (on protected routes)
+      if (!isPublicRoute(window.location.pathname) && !socket.connected) {
         socket.connect();
       }
     };
@@ -33,33 +35,73 @@ export default function GlobalConnectionOverlay() {
 
   // 2. Monitor Backend / NAS Connectivity via Socket.io
   useEffect(() => {
+    const clearDownTimer = () => {
+      if (downTimerRef.current) {
+        clearTimeout(downTimerRef.current);
+        downTimerRef.current = null;
+      }
+    };
+
+    const scheduleBackendDown = () => {
+      if (typeof window !== "undefined" && isPublicRoute(window.location.pathname)) {
+        setBackendDown(false);
+        return;
+      }
+      clearDownTimer();
+      // Brief 1200ms grace window so fast millisecond reconnects don't flash the overlay
+      downTimerRef.current = setTimeout(() => {
+        if (!socket.connected && !isPublicRoute(window.location.pathname)) {
+          setBackendDown(true);
+        }
+      }, 1200);
+    };
+
     const handleConnect = () => {
+      clearDownTimer();
       setBackendDown(false);
     };
 
     const handleDisconnect = (reason: string) => {
-      // Mark backend down unless manually disconnected by the client
-      if (reason !== "io client disconnect") {
-        setBackendDown(true);
+      if (reason === "io client disconnect") return;
+      // Reconnect within a few milliseconds if server closed the socket
+      if (reason === "io server disconnect" && !isPublicRoute(window.location.pathname)) {
+        setTimeout(() => {
+          if (!socket.connected) {
+            socket.connect();
+          }
+        }, 250);
       }
+      scheduleBackendDown();
     };
 
-    const handleConnectError = () => {
-      setBackendDown(true);
+    const handleConnectError = (err: Error) => {
+      const msg = String(err?.message || "").toLowerCase();
+      // Auth rejection means the server IS reachable (user just isn't logged in yet)
+      if (msg.includes("unauthorized")) {
+        clearDownTimer();
+        setBackendDown(false);
+        return;
+      }
+      scheduleBackendDown();
     };
 
     socket.on("connect", handleConnect);
     socket.on("disconnect", handleDisconnect);
     socket.on("connect_error", handleConnectError);
 
-    // Initial connection attempt if not already active
-    if (!socket.connected) {
-      socket.connect();
+    // Only auto-connect on protected routes (public routes have no auth cookie yet)
+    if (typeof window !== "undefined" && !isPublicRoute(window.location.pathname)) {
+      if (!socket.connected) {
+        socket.connect();
+      } else {
+        setBackendDown(false);
+      }
     } else {
       setBackendDown(false);
     }
 
     return () => {
+      clearDownTimer();
       socket.off("connect", handleConnect);
       socket.off("disconnect", handleDisconnect);
       socket.off("connect_error", handleConnectError);

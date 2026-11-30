@@ -6,6 +6,7 @@ import ThemeSelectDropdown, { type ThemeSelectOption } from "@/components/ui/The
 import DatePicker from "@/components/ui/DatePicker";
 import axiosInstance from "@/services/axios";
 import { cashVoucherService } from "../services/cashVoucher.service";
+import { getCurrentUser } from "@/utils/pagePermissions";
 import type {
   CashBookOption,
   CashVoucher,
@@ -70,15 +71,8 @@ function getTodayYMD(): string {
 }
 
 function getCurrentUserName(): string {
-  if (typeof window === "undefined") return "";
-  try {
-    const raw = localStorage.getItem("user");
-    if (!raw) return "";
-    const parsed = JSON.parse(raw);
-    return parsed?.fullName || parsed?.email || "";
-  } catch {
-    return "";
-  }
+  const user = getCurrentUser();
+  return user?.fullName || user?.email || "";
 }
 
 export default function CashVoucherForm({

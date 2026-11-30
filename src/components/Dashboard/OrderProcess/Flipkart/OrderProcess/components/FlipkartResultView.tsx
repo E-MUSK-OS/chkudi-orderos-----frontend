@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from "react"
 import { useRouter } from "next/navigation";
 import { coordinateTableWheelScroll } from "@/utils/tableScrollCoordinator";
 import { useTheme } from "@/providers/ThemeProvider";
+import { getCurrentUser } from "@/utils/pagePermissions";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import Button from "@/components/ui/Button";
 import ReactSelect, { SelectOption } from "@/components/ui/ReactSelect";
@@ -196,6 +197,34 @@ export default function FlipkartResultView() {
   const printQueuePromiseRef = useRef<Promise<void>>(Promise.resolve());
   const orderPrintPdfCacheRef = useRef<Map<number, string>>(new Map());
   const orderScanProgressRef = useRef<Map<number, OrderItemRequirement[]>>(new Map());
+  const [, setScanProgressTick] = useState(0);
+  const scanStorageKey = `flipkart_scan_progress_${summary?.batchId || summary?.fileName || "current"}`;
+
+  const syncScanProgressStorage = useCallback(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const entries = Array.from(orderScanProgressRef.current.entries());
+      if (entries.length > 0) {
+        sessionStorage.setItem(scanStorageKey, JSON.stringify(entries));
+      } else {
+        sessionStorage.removeItem(scanStorageKey);
+      }
+    } catch {}
+  }, [scanStorageKey]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const raw = sessionStorage.getItem(scanStorageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          orderScanProgressRef.current = new Map(parsed);
+          setScanProgressTick((t) => t + 1);
+        }
+      }
+    } catch {}
+  }, [scanStorageKey]);
 
   // Check and restore data on initial mount (runs once on mount)
   const isRestoringRef = useRef(false);
@@ -1017,21 +1046,15 @@ export default function FlipkartResultView() {
     }
 
     const emitJoin = () => {
-      const userData = localStorage.getItem("user");
-      if (userData) {
-        try {
-          const user = JSON.parse(userData);
-          if (user?.id) {
-            socket.emit("join:user", user.id);
-          }
-        } catch (error) {
-          console.error("Failed to parse user for socket in FlipkartResultView:", error);
-        }
+      const user = getCurrentUser();
+      if (user?.id) {
+        socket.emit("join:user", user.id);
       }
     };
 
     emitJoin();
     socket.on("connect", emitJoin);
+    window.addEventListener("user_permissions_updated", emitJoin);
 
     const handlePrinted = (data: { batchId?: string; awbs?: string[]; orderIds?: string[] }) => {
       let targetBatchId = activeHistoryBatchId || (summary as any)?.id || (summary as any)?.batchId;
@@ -2026,6 +2049,7 @@ export default function FlipkartResultView() {
     if (!reqs) {
       reqs = buildOrderRequirements(targetOrder);
       orderScanProgressRef.current.set(targetOrder.pageIndex, reqs);
+      syncScanProgressStorage();
     }
 
     const orderType = getOrderTypeForItem(targetOrder);
@@ -2033,6 +2057,7 @@ export default function FlipkartResultView() {
     // 7. If single quantity order, immediately print!
     if (orderType === "single_quantity") {
       orderScanProgressRef.current.delete(targetOrder.pageIndex);
+      syncScanProgressStorage();
       try {
         await enqueuePrint(targetOrder);
         if (seqNotice) {
@@ -2057,6 +2082,7 @@ export default function FlipkartResultView() {
       const allScanned = reqs.every((r) => r.scannedQty >= r.requiredQty);
       if (allScanned) {
         orderScanProgressRef.current.delete(targetOrder.pageIndex);
+        syncScanProgressStorage();
         try {
           await enqueuePrint(targetOrder);
           if (seqNotice) {
@@ -2073,18 +2099,12 @@ export default function FlipkartResultView() {
         }, 50);
         return;
       } else {
-        const remainingReqs = reqs.filter((r) => r.scannedQty < r.requiredQty);
-        const remainingSkus = Array.from(
-          new Set(remainingReqs.map((r) => r.sku || r.fsn || "SKU").filter(Boolean))
-        );
-        const remainingPieces = remainingReqs.reduce(
-          (sum, r) => sum + (r.requiredQty - r.scannedQty),
-          0
-        );
+        const totalRequired = reqs.reduce((sum, r) => sum + r.requiredQty, 0);
+        const totalScanned = reqs.reduce((sum, r) => sum + r.scannedQty, 0);
 
         toast.warning(
-          `Cannot print Order ${targetOrder.orderId}: SKU is remaining: ${remainingSkus.join(", ")} (${remainingPieces} piece(s) remain). Please scan all SKUs first.`,
-          { duration: 7000 }
+          `Scan items first (${totalScanned}/${totalRequired} scanned)`,
+          { duration: 4000 }
         );
         return;
       }
@@ -2097,67 +2117,49 @@ export default function FlipkartResultView() {
     }
 
     if (!matchingReq) {
-      toast.error(
-        `Scanned item "${q}" does not match any SKU/FSN for Order ${targetOrder.orderId}`
-      );
+      toast.error(`No match: "${q}"`);
       return;
     }
 
     // If this item is already fully scanned:
     if (matchingReq.scannedQty >= matchingReq.requiredQty) {
-      const remainingReqs = reqs.filter((r) => r.scannedQty < r.requiredQty);
-      const remainingSkus = Array.from(
-        new Set(remainingReqs.map((r) => r.sku || r.fsn || "SKU").filter(Boolean))
-      );
-      const remainingPieces = remainingReqs.reduce(
-        (sum, r) => sum + (r.requiredQty - r.scannedQty),
-        0
-      );
+      const totalRequired = reqs.reduce((sum, r) => sum + r.requiredQty, 0);
+      const totalScanned = reqs.reduce((sum, r) => sum + r.scannedQty, 0);
+      const scannedLabel = matchingReq.sku || matchingReq.fsn || "SKU";
 
       toast.info(
-        `SKU ${matchingReq.sku} is already fully scanned for this order. SKU is remaining: ${remainingSkus.join(", ")} (${remainingPieces} piece(s) remain). Please scan remaining SKU.`,
-        { duration: 6000 }
+        `Already scanned: ${scannedLabel} (${totalScanned}/${totalRequired})`,
+        { duration: 3500 }
       );
       return;
     }
 
-    // Record the scan for this requirement:
+    // Record the scan for this requirement and trigger instant table re-render:
     matchingReq.scannedQty++;
+    syncScanProgressStorage();
+    setScanProgressTick((t) => t + 1);
 
     const remainingReqs = reqs.filter((r) => r.scannedQty < r.requiredQty);
     const totalRequired = reqs.reduce((sum, r) => sum + r.requiredQty, 0);
     const totalScanned = reqs.reduce((sum, r) => sum + r.scannedQty, 0);
 
     if (remainingReqs.length > 0) {
-      const remainingSkus = Array.from(
-        new Set(remainingReqs.map((r) => r.sku || r.fsn || "SKU").filter(Boolean))
+      const scannedLabel = matchingReq.sku || matchingReq.fsn || "SKU";
+      toast.success(
+        `Scanned: ${scannedLabel} (${totalScanned}/${totalRequired})`,
+        { duration: 3500 }
       );
-      const remainingPieces = remainingReqs.reduce(
-        (sum, r) => sum + (r.requiredQty - r.scannedQty),
-        0
-      );
-
-      if (orderType === "multiple_sku") {
-        toast.warning(
-          `SKU is remaining: ${remainingSkus.join(", ")} (${totalScanned}/${totalRequired} scanned for Order ${targetOrder.orderId}). Scan remaining SKU to print.`,
-          { duration: 7000 }
-        );
-      } else {
-        toast.warning(
-          `SKU is remaining: ${remainingSkus.join(", ")} (${remainingPieces} piece(s) remaining, ${totalScanned}/${totalRequired} scanned for Order ${targetOrder.orderId}). Scan remaining piece to print.`,
-          { duration: 7000 }
-        );
-      }
       return;
     }
 
     // ALL items/pieces scanned!
     toast.success(
-      `All SKUs scanned (${totalScanned}/${totalRequired}) for Order ${targetOrder.orderId}! Printing shipping label...`,
-      { duration: 4000 }
+      `Scanned (${totalScanned}/${totalRequired}) — Printing...`,
+      { duration: 3000 }
     );
 
     orderScanProgressRef.current.delete(targetOrder.pageIndex);
+    syncScanProgressStorage();
 
     try {
       await enqueuePrint(targetOrder);
@@ -3181,13 +3183,51 @@ export default function FlipkartResultView() {
                                       i.fsn ||
                                       skuDetailsMap.get((i.sku || "").trim().toLowerCase())?.fsn ||
                                       "—";
+                                    const activeReqs = orderScanProgressRef.current.get(item.pageIndex);
+                                    const matchedReq = activeReqs?.find(
+                                      (r) =>
+                                        (displayFsn !== "—" && r.fsn?.toUpperCase() === displayFsn.toUpperCase()) ||
+                                        (i.sku && r.sku?.toUpperCase() === i.sku.trim().toUpperCase())
+                                    );
+                                    const isFullyScanned = Boolean(
+                                      matchedReq && matchedReq.scannedQty >= matchedReq.requiredQty
+                                    );
+                                    const isPartialScanned = Boolean(
+                                      matchedReq && matchedReq.scannedQty > 0 && matchedReq.scannedQty < matchedReq.requiredQty
+                                    );
+                                    const reqQty = matchedReq?.requiredQty ?? (i.quantity || 1);
                                     return (
                                       <div
                                         key={idx}
                                         className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-center gap-1"
                                       >
-                                        <span>{displayFsn}</span>
+                                        <span
+                                          className={
+                                            isFullyScanned
+                                              ? "font-bold text-emerald-600 dark:text-emerald-400"
+                                              : isPartialScanned
+                                                ? "font-semibold text-amber-600 dark:text-amber-400"
+                                                : undefined
+                                          }
+                                        >
+                                          {displayFsn}
+                                        </span>
                                         {displayFsn !== "—" && <CopyButton text={displayFsn} />}
+                                        {reqQty > 1 && (
+                                          <span className="inline-flex items-center rounded bg-amber-100 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-800 dark:text-amber-300">
+                                            {reqQty} Pieces
+                                          </span>
+                                        )}
+                                        {isFullyScanned && matchedReq && (
+                                          <span className="inline-flex items-center gap-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                                            ✓ {matchedReq.scannedQty}/{matchedReq.requiredQty}
+                                          </span>
+                                        )}
+                                        {isPartialScanned && matchedReq && (
+                                          <span className="inline-flex items-center rounded bg-blue-100 dark:bg-blue-950/50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300">
+                                            {matchedReq.scannedQty}/{matchedReq.requiredQty}
+                                          </span>
+                                        )}
                                         {isNotLast ? (
                                           <span className="font-bold text-slate-400 dark:text-slate-500 text-[11px] ml-1">/</span>
                                         ) : null}
@@ -3196,9 +3236,38 @@ export default function FlipkartResultView() {
                                   })}
                                 </div>
                               ) : (
-                                <div className="inline-flex items-center justify-center gap-1">
-                                  <span>{item.fsn || "—"}</span>
-                                  {item.fsn && item.fsn !== "—" && <CopyButton text={item.fsn} />}
+                                <div className="flex flex-col items-center justify-center gap-0.5">
+                                  <div className="inline-flex items-center justify-center gap-1">
+                                    <span>{item.fsn || "—"}</span>
+                                    {item.fsn && item.fsn !== "—" && <CopyButton text={item.fsn} />}
+                                  </div>
+                                  {(() => {
+                                    const activeReqs = orderScanProgressRef.current.get(item.pageIndex);
+                                    const totalS = activeReqs ? activeReqs.reduce((s, r) => s + r.scannedQty, 0) : 0;
+                                    const totalR = activeReqs
+                                      ? activeReqs.reduce((s, r) => s + r.requiredQty, 0)
+                                      : item.totalQuantity || 1;
+                                    return (
+                                      <div className="flex flex-wrap items-center justify-center gap-1">
+                                        {totalR > 1 && (
+                                          <span className="inline-flex items-center rounded bg-amber-100 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-800 dark:text-amber-300">
+                                            {totalR} Pieces
+                                          </span>
+                                        )}
+                                        {totalS > 0 && (
+                                          <span
+                                            className={`inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                                              totalS >= totalR
+                                                ? "bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300"
+                                                : "bg-blue-100 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300"
+                                            }`}
+                                          >
+                                            {totalS >= totalR ? `✓ ${totalS}/${totalR}` : `${totalS}/${totalR}`}
+                                          </span>
+                                        )}
+                                      </div>
+                                    );
+                                  })()}
                                 </div>
                               )}
                             </td>
@@ -3210,16 +3279,48 @@ export default function FlipkartResultView() {
                                   item.items.map((i, idx) => {
                                     const isNotLast = idx < (item.items?.length || 1) - 1;
                                     const itemQty = i.quantity || 1;
+                                    const activeReqs = orderScanProgressRef.current.get(item.pageIndex);
+                                    const matchedReq = activeReqs?.find(
+                                      (r) =>
+                                        (i.sku && r.sku?.toUpperCase() === i.sku.trim().toUpperCase()) ||
+                                        (i.fsn && r.fsn?.toUpperCase() === i.fsn.toUpperCase())
+                                    );
+                                    const isFullyScanned = Boolean(
+                                      matchedReq && matchedReq.scannedQty >= matchedReq.requiredQty
+                                    );
+                                    const isPartialScanned = Boolean(
+                                      matchedReq && matchedReq.scannedQty > 0 && matchedReq.scannedQty < matchedReq.requiredQty
+                                    );
                                     return (
                                       <div
                                         key={idx}
                                         className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-center gap-1"
                                       >
-                                        <span>{i.sku}</span>
+                                        <span
+                                          className={
+                                            isFullyScanned
+                                              ? "font-bold text-emerald-600 dark:text-emerald-400"
+                                              : isPartialScanned
+                                                ? "font-semibold text-amber-600 dark:text-amber-400"
+                                                : undefined
+                                          }
+                                        >
+                                          {i.sku}
+                                        </span>
                                         {i.sku && <CopyButton text={i.sku} />}
                                         {itemQty > 1 && (
                                           <span className="inline-flex items-center rounded bg-amber-100 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-800 dark:text-amber-300 ml-0.5">
                                             {itemQty} Pieces
+                                          </span>
+                                        )}
+                                        {isFullyScanned && matchedReq && (
+                                          <span className="inline-flex items-center gap-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                                            ✓ {matchedReq.scannedQty}/{matchedReq.requiredQty}
+                                          </span>
+                                        )}
+                                        {isPartialScanned && matchedReq && (
+                                          <span className="inline-flex items-center rounded bg-amber-100 dark:bg-amber-950/50 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
+                                            {matchedReq.scannedQty}/{matchedReq.requiredQty}
                                           </span>
                                         )}
                                         {isNotLast ? (

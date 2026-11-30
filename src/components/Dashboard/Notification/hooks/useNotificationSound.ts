@@ -20,7 +20,9 @@ export function useNotificationSound(unreadCount: number) {
       const audio = new Audio("/sounds/notification.wav");
 
       audio.play().catch((err) => {
-        console.error(err);
+        if (err?.name !== "NotAllowedError") {
+          console.warn("Notification sound playback failed:", err);
+        }
       });
     }
 

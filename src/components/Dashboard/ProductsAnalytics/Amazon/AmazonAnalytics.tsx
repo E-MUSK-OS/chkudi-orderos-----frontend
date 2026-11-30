@@ -191,14 +191,11 @@ export default function AmazonAnalytics() {
     if (selectedIds.length === 0) return;
     setIsDeleting(true);
     try {
-      const token = getToken();
-      if (!token) return;
-
       const res = await fetch(`${BASE_URL}/amazon-analytics/bulk`, {
         method: "DELETE",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ ids: selectedIds }),
       });
@@ -223,13 +220,8 @@ export default function AmazonAnalytics() {
   const fetchData = async (showLoader = true) => {
     if (showLoader) setIsLoading(true);
     try {
-      const token = getToken();
-      if (!token) return;
-
       const res = await fetch(`${BASE_URL}/amazon-analytics`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        credentials: "include",
       });
       const resData = await res.json();
       if (res.ok) {

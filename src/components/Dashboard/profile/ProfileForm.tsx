@@ -25,6 +25,7 @@ import { format, parseISO, isValid } from "date-fns";
 
 import type { User } from "@/services/auth/auth.types";
 import { profileService } from "@/services/profile.service";
+import { getCurrentUser } from "@/utils/pagePermissions";
 import { userManagementService } from "@/components/Dashboard/Settings/ManageUsers/services/userManagement.service";
 import { useUserDropdownOptions } from "@/components/Dashboard/Settings/ManageUsers/hooks/useManageUsers";
 import { getAvatarUrl } from "@/components/Dashboard/Settings/ManageUsers/utils/avatarUrl";
@@ -95,18 +96,7 @@ function formatDobForInput(rawDob: any): string {
 }
 
 function getStoredUser(): User | null {
-  if (typeof window === "undefined") {
-    return null;
-  }
-  const savedUser = localStorage.getItem("user");
-  if (!savedUser) {
-    return null;
-  }
-  try {
-    return JSON.parse(savedUser) as User;
-  } catch {
-    return null;
-  }
+  return getCurrentUser() as User | null;
 }
 
 export default function ProfileForm() {

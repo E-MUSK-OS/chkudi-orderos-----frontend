@@ -5,22 +5,22 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { getUserVMS, deleteVMS as deleteVMSApi } from "../services/vms.service";
 import { socket } from "@/lib/socket";
+import { getCurrentUser } from "@/utils/pagePermissions";
 import type { VMSItem, GetVMSResponse } from "../types";
 
 export const useVMS = () => {
   const queryClient = useQueryClient();
 
-  const [userId, setUserId] = useState<string>("");
+  const [userId, setUserId] = useState<string>(() => getCurrentUser()?.id || "");
 
   useEffect(() => {
-    try {
-      const user = JSON.parse(localStorage.getItem("user") || "{}");
-      if (user?.id) {
-        setUserId(user.id);
-      }
-    } catch (error) {
-      console.error("Failed to read user from localStorage:", error);
-    }
+    const syncUser = () => {
+      const id = getCurrentUser()?.id || "";
+      if (id) setUserId(id);
+    };
+    syncUser();
+    window.addEventListener("user_permissions_updated", syncUser);
+    return () => window.removeEventListener("user_permissions_updated", syncUser);
   }, []);
 
   const query = useQuery({

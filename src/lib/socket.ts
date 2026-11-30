@@ -14,6 +14,12 @@ if (!SOCKET_URL) {
 export const socket: Socket = io(SOCKET_URL || "http://localhost:invalid-port-to-prevent-connection", {
   withCredentials: true,
   autoConnect: false,
+  reconnection: true,
+  reconnectionAttempts: Infinity,
+  reconnectionDelay: 250,
+  reconnectionDelayMax: 1000,
+  randomizationFactor: 0.2,
+  timeout: 5000,
   transports: ["polling", "websocket"],
   extraHeaders: {
     "ngrok-skip-browser-warning": "true"

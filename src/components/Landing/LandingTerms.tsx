@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 
 export default function LandingTerms() {
-  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "2383elonmusk@gmail.com";
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "netuorderos@gmail.com";
 
   const pillars = [
     {
@@ -418,14 +418,14 @@ export default function LandingTerms() {
                     type="button"
                     onClick={() => scrollToSection(item.id)}
                     className={`w-full text-left flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${isActive
-                        ? "bg-[#EEF2F6] dark:bg-white/10 text-[#B88728] dark:text-[#E8C170] font-bold shadow-xs"
-                        : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.03] hover:text-[#B88728] dark:hover:text-[#E8C170] font-medium"
+                      ? "bg-[#EEF2F6] dark:bg-white/10 text-[#B88728] dark:text-[#E8C170] font-bold shadow-xs"
+                      : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.03] hover:text-[#B88728] dark:hover:text-[#E8C170] font-medium"
                       }`}
                   >
                     <span
                       className={`w-5 h-5 rounded-full border text-[10px] font-bold flex items-center justify-center shrink-0 transition-colors ${isActive
-                          ? "border-[#B88728] dark:border-[#E8C170] text-[#B88728] dark:text-[#E8C170] bg-[#FFF9EC] dark:bg-[#E8C170]/15"
-                          : "border-[#C89B3C]/40 text-[#B88728] dark:text-[#E8C170] bg-transparent"
+                        ? "border-[#B88728] dark:border-[#E8C170] text-[#B88728] dark:text-[#E8C170] bg-[#FFF9EC] dark:bg-[#E8C170]/15"
+                        : "border-[#C89B3C]/40 text-[#B88728] dark:text-[#E8C170] bg-transparent"
                         }`}
                     >
                       {idx + 1}

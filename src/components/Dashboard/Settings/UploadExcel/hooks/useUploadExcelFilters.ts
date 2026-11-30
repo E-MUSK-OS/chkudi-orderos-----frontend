@@ -290,9 +290,8 @@ export function useUploadExcelFilters(profile: ProfileKey) {
           }
         } else if (profile === "productAnalytics") {
           try {
-            const token = typeof window !== "undefined" ? localStorage.getItem("token") || "" : "";
             const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/amazon-analytics`, {
-              headers: token ? { Authorization: `Bearer ${token}` } : {},
+              credentials: "include",
             });
             if (res.ok) {
               const json = await res.json();

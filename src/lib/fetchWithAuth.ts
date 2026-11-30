@@ -16,57 +16,31 @@ export const fetchWithAuth = async (
     throw new Error(`Access denied. You do not have '${method}' permission for this module.`);
   }
 
-  let accessToken = localStorage.getItem("accessToken");
-
-  const makeRequest = (token: string | null) =>
+  const makeRequest = () =>
     fetch(url, {
       ...options,
+      credentials: options.credentials ?? "include",
       headers: {
         "Content-Type": "application/json",
         "ngrok-skip-browser-warning": "true",
         ...(options.headers || {}),
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
     });
 
-  let response = await makeRequest(accessToken);
+  let response = await makeRequest();
 
   if (response.status === 401) {
-    const refreshToken = localStorage.getItem("refreshToken");
-
-    if (!refreshToken) {
-      const restored = await tryRememberMeRestore();
-      if (restored) {
-        return makeRequest(restored);
-      }
-      handleAuthFailure();
-      throw new Error("Refresh token not found");
-    }
-
     try {
-      const refreshResponse = await authService.refreshToken({
-        refreshToken,
-      });
-
-      const newAccessToken = refreshResponse.data.accessToken;
-
-      setToken(newAccessToken);
-
-      if (refreshResponse.data.refreshToken) {
-        localStorage.setItem(
-          "refreshToken",
-          refreshResponse.data.refreshToken
-        );
-      }
-
-      response = await makeRequest(newAccessToken);
+      await authService.refreshToken({ refreshToken: "" });
+      setToken("");
+      response = await makeRequest();
       if (response.status === 401) {
         handleAuthFailure();
       }
     } catch (error) {
       const restored = await tryRememberMeRestore();
       if (restored) {
-        return makeRequest(restored);
+        return makeRequest();
       }
       handleAuthFailure();
       throw error;
@@ -79,7 +53,7 @@ export const fetchWithAuth = async (
     if (errJson?.code === "STEP_UP_REQUIRED") {
       const freshToken = await requestStepUpAuth();
       if (freshToken) {
-        return makeRequest(freshToken);
+        return makeRequest();
       }
     }
   }

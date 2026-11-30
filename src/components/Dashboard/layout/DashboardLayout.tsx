@@ -12,8 +12,10 @@ import DynamicActionShield from "./DynamicActionShield";
 import { authService } from "@/services/auth/auth.service";
 import { clientConfigurationService } from "@/components/Dashboard/Settings/Configuration/services/clientConfiguration.service";
 import { handleAuthFailure } from "@/utils/auth";
+import { socket } from "@/lib/socket";
 import {
   getCurrentUser,
+  setCurrentUserPermissions,
   isRouteAllowed,
   getFirstAllowedRoute,
   type UserPermissions,
@@ -37,59 +39,75 @@ export default function DashboardLayout({
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
 
   useEffect(() => {
-    // Direct check: Verify valid token exists in localStorage
-    const token = typeof window !== "undefined" ? localStorage.getItem("accessToken") : null;
-    const refreshToken = typeof window !== "undefined" ? localStorage.getItem("refreshToken") : null;
-
-    const hasValidToken = Boolean(
-      token && token !== "null" && token !== "undefined" && token.trim() !== ""
-    );
-    const hasValidRefresh = Boolean(
-      refreshToken && refreshToken !== "null" && refreshToken !== "undefined" && refreshToken.trim() !== ""
-    );
-
-    if (!hasValidToken && !hasValidRefresh) {
-      setIsAuthenticated(false);
-      handleAuthFailure();
-      return;
+    const existingMemUser = getCurrentUser();
+    if (existingMemUser) {
+      setIsAuthenticated(true);
+      setCurrentUser(existingMemUser);
     }
 
-    setIsAuthenticated(true);
-    setCurrentUser(getCurrentUser());
+    const refreshCurrentUser = () => {
+      return authService
+        .getMe("")
+        .then((res) => {
+          if (res?.success && res?.data) {
+            const serverUser: UserPermissions = {
+              ...res.data,
+              allowedPages: res.data.allowedPages || [],
+            };
+            // Store user & permissions in memory only; clear any legacy localStorage items
+            setCurrentUserPermissions(serverUser);
+            setCurrentUser(serverUser);
+            setIsAuthenticated(true);
 
-    // Fetch fresh profile from server so permissions are always up-to-date
-    authService
-      .getMe(token || "")
-      .then((res) => {
-        if (res?.success && res?.data) {
-          const existing = getCurrentUser() || {};
-          const updated: UserPermissions = {
-            ...existing,
-            ...res.data,
-            allowedPages: res.data.allowedPages || [],
-          };
-          localStorage.setItem("user", JSON.stringify(updated));
-          setCurrentUser(updated);
-          window.dispatchEvent(new Event("storage"));
-        }
-      })
-      .catch((err) => {
-        const msg = String(err?.message || "").toLowerCase();
-        if (
-          msg.includes("401") ||
-          msg.includes("unauthorized") ||
-          msg.includes("jwt") ||
-          msg.includes("token") ||
-          msg.includes("session expired")
-        ) {
-          setIsAuthenticated(false);
-          handleAuthFailure();
-          return;
-        }
-        console.debug("Background user permissions refresh:", err);
-      });
+            if (!socket.connected) {
+              socket.connect();
+            }
 
-    // Silently refresh workspace client configuration
+            try {
+              localStorage.removeItem("user");
+              localStorage.removeItem("accessToken");
+              localStorage.removeItem("refreshToken");
+            } catch {}
+          } else {
+            setCurrentUserPermissions(null);
+            setIsAuthenticated(false);
+            handleAuthFailure();
+          }
+        })
+        .catch((err) => {
+          const msg = String(err?.message || "").toLowerCase();
+          if (
+            msg.includes("401") ||
+            msg.includes("unauthorized") ||
+            msg.includes("jwt") ||
+            msg.includes("token") ||
+            msg.includes("session expired")
+          ) {
+            setCurrentUserPermissions(null);
+            setIsAuthenticated(false);
+            handleAuthFailure();
+            return;
+          }
+          console.debug("Background user permissions refresh:", err);
+        });
+    };
+
+    refreshCurrentUser();
+
+    const handlePermissionsSocket = (payload?: { userId?: string }) => {
+      const activeUser = getCurrentUser();
+      if (!payload?.userId || !activeUser?.id || payload.userId === activeUser.id) {
+        refreshCurrentUser();
+      }
+    };
+    socket.on("user:permissionsUpdated", handlePermissionsSocket);
+
+    const handleClientConfigSocket = () => {
+      clientConfigurationService.getClientConfig().catch(() => {});
+    };
+    socket.on("clientConfig:updated", handleClientConfigSocket);
+
+    // Silently refresh workspace client configuration in memory
     clientConfigurationService.getClientConfig().catch(() => {});
 
     // Silently run 7-day auto-cleanup for IndexedDB (Amazon, Flipkart, Myntra & legacy IDB)
@@ -100,9 +118,13 @@ export default function DashboardLayout({
     const handleStorage = () => {
       setCurrentUser(getCurrentUser());
     };
+    window.addEventListener("user_permissions_updated", handleStorage);
     window.addEventListener("storage", handleStorage);
     window.addEventListener("client_configuration_updated", handleStorage);
     return () => {
+      socket.off("user:permissionsUpdated", handlePermissionsSocket);
+      socket.off("clientConfig:updated", handleClientConfigSocket);
+      window.removeEventListener("user_permissions_updated", handleStorage);
       window.removeEventListener("storage", handleStorage);
       window.removeEventListener("client_configuration_updated", handleStorage);
     };

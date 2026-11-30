@@ -1,5 +1,6 @@
 import { api } from "@/services/api";
 import type { User } from "@/services/auth/auth.types";
+import { getCurrentUser, setCurrentUserPermissions } from "@/utils/pagePermissions";
 
 export interface ProfileApiResponse {
   success: boolean;
@@ -12,11 +13,8 @@ export const profileService = {
     const res = await api.get<ProfileApiResponse>("/profile");
     if (res?.data) {
       if (typeof window !== "undefined") {
-        const existing = localStorage.getItem("user");
-        const parsed = existing ? JSON.parse(existing) : {};
-        const merged = { ...parsed, ...res.data };
-        localStorage.setItem("user", JSON.stringify(merged));
-        window.dispatchEvent(new Event("storage"));
+        const current = getCurrentUser() || {};
+        setCurrentUserPermissions({ ...current, ...res.data });
         window.dispatchEvent(new Event("user_profile_updated"));
       }
       return res.data;
@@ -35,11 +33,8 @@ export const profileService = {
     const res = await api.patch<ProfileApiResponse>("/profile", payload);
     if (res?.data) {
       if (typeof window !== "undefined") {
-        const existing = localStorage.getItem("user");
-        const parsed = existing ? JSON.parse(existing) : {};
-        const merged = { ...parsed, ...res.data };
-        localStorage.setItem("user", JSON.stringify(merged));
-        window.dispatchEvent(new Event("storage"));
+        const current = getCurrentUser() || {};
+        setCurrentUserPermissions({ ...current, ...res.data });
         window.dispatchEvent(new Event("user_profile_updated"));
       }
       return res.data;

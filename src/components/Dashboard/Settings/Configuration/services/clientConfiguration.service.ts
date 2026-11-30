@@ -33,6 +33,20 @@ export const DEFAULT_CLIENT_CONFIG: ClientConfigurationData = {
 };
 
 let inFlightPromise: Promise<ClientConfigurationData> | null = null;
+let inMemoryClientConfig: ClientConfigurationData | null = null;
+
+function setInMemoryClientConfig(config: ClientConfigurationData | null) {
+  inMemoryClientConfig = config;
+  if (typeof window !== "undefined") {
+    try {
+      // Remove any legacy localStorage copy
+      localStorage.removeItem(CLIENT_CONFIG_STORAGE_KEY);
+    } catch {
+      // ignore storage error
+    }
+    window.dispatchEvent(new Event("client_configuration_updated"));
+  }
+}
 
 export const clientConfigurationService = {
   async getClientConfig(): Promise<ClientConfigurationData> {
@@ -44,14 +58,7 @@ export const clientConfigurationService = {
       try {
         const response = await api.get<ClientConfigApiResponse>(BASE_URL);
         if (response?.data) {
-          if (typeof window !== "undefined") {
-            try {
-              localStorage.setItem(CLIENT_CONFIG_STORAGE_KEY, JSON.stringify(response.data));
-              window.dispatchEvent(new Event("client_configuration_updated"));
-            } catch {
-              // ignore storage error
-            }
-          }
+          setInMemoryClientConfig(response.data);
           return response.data;
         }
       } catch (err: any) {
@@ -62,23 +69,11 @@ export const clientConfigurationService = {
         }
       }
 
-      // Fallback to local storage cache if network is unavailable or endpoint is missing
-      if (typeof window !== "undefined") {
-        try {
-          const cached = localStorage.getItem(CLIENT_CONFIG_STORAGE_KEY);
-          if (cached) return JSON.parse(cached);
-        } catch {
-          // ignore parse error
-        }
-
-        // Cache default config so subsequent mounts don't repeatedly hit fallback
-        try {
-          localStorage.setItem(CLIENT_CONFIG_STORAGE_KEY, JSON.stringify(DEFAULT_CLIENT_CONFIG));
-        } catch {
-          // ignore storage error
-        }
+      if (inMemoryClientConfig) {
+        return inMemoryClientConfig;
       }
 
+      setInMemoryClientConfig(DEFAULT_CLIENT_CONFIG);
       return DEFAULT_CLIENT_CONFIG;
     })().finally(() => {
       inFlightPromise = null;
@@ -91,52 +86,24 @@ export const clientConfigurationService = {
     try {
       const response = await api.put<ClientConfigApiResponse>(BASE_URL, data);
       if (response?.data) {
-        if (typeof window !== "undefined") {
-          try {
-            localStorage.setItem(CLIENT_CONFIG_STORAGE_KEY, JSON.stringify(response.data));
-            window.dispatchEvent(new Event("client_configuration_updated"));
-          } catch {
-            // ignore storage error
-          }
-        }
+        setInMemoryClientConfig(response.data);
         return response.data;
       }
     } catch {
-      // If remote update fails, still update localStorage so client features remain consistent
-      if (typeof window !== "undefined") {
-        const current = clientConfigurationService.getLocalCachedConfig() || DEFAULT_CLIENT_CONFIG;
-        const updated = { ...current, ...data, updatedAt: new Date().toISOString() };
-        try {
-          localStorage.setItem(CLIENT_CONFIG_STORAGE_KEY, JSON.stringify(updated));
-          window.dispatchEvent(new Event("client_configuration_updated"));
-        } catch {
-          // ignore storage error
-        }
-        return updated;
-      }
+      const current = inMemoryClientConfig || DEFAULT_CLIENT_CONFIG;
+      const updated = { ...current, ...data, updatedAt: new Date().toISOString() };
+      setInMemoryClientConfig(updated);
+      return updated;
     }
 
-    const current = clientConfigurationService.getLocalCachedConfig() || DEFAULT_CLIENT_CONFIG;
+    const current = inMemoryClientConfig || DEFAULT_CLIENT_CONFIG;
     const updated = { ...current, ...data, updatedAt: new Date().toISOString() };
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem(CLIENT_CONFIG_STORAGE_KEY, JSON.stringify(updated));
-        window.dispatchEvent(new Event("client_configuration_updated"));
-      } catch {
-        // ignore storage error
-      }
-    }
+    setInMemoryClientConfig(updated);
     return updated;
   },
 
   getLocalCachedConfig(): ClientConfigurationData | null {
-    if (typeof window === "undefined") return null;
-    try {
-      const raw = localStorage.getItem(CLIENT_CONFIG_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
+    return inMemoryClientConfig;
   },
 };
 

@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 
 export default function LandingAbout() {
-  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "2383elonmusk@gmail.com";
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "netuorderos@gmail.com";
 
   return (
     <div className="py-8 sm:py-16 max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 xl:px-12 transition-colors">

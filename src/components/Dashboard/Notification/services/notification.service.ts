@@ -11,15 +11,10 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 // Headers
 // =====================================
 
-const getHeaders = () => {
-  const token = localStorage.getItem("accessToken");
-
-  return {
-    "Content-Type": "application/json",
-    "ngrok-skip-browser-warning": "true",
-    Authorization: `Bearer ${token}`,
-  };
-};
+const getHeaders = () => ({
+  "Content-Type": "application/json",
+  "ngrok-skip-browser-warning": "true",
+});
 
 // =====================================
 // Get Notifications
@@ -27,6 +22,7 @@ const getHeaders = () => {
 
 export const getNotifications = async (): Promise<GetNotificationsResponse> => {
   const response = await fetch(`${BASE_URL}/notifications`, {
+    credentials: "include",
     headers: getHeaders(),
   });
 
@@ -48,6 +44,7 @@ export const getUnreadNotificationCount =
     const response = await fetch(
       `${BASE_URL}/notifications/unread-count`,
       {
+        credentials: "include",
         headers: getHeaders(),
       },
     );
@@ -74,6 +71,7 @@ export const markNotificationRead = async (
     `${BASE_URL}/notifications/${notificationId}/read`,
     {
       method: "PATCH",
+      credentials: "include",
       headers: getHeaders(),
     },
   );
@@ -100,6 +98,7 @@ export const dismissNotification = async (
     `${BASE_URL}/notifications/${notificationId}/dismiss`,
     {
       method: "PATCH",
+      credentials: "include",
       headers: getHeaders(),
     },
   );
@@ -124,6 +123,7 @@ export const markAllNotificationsRead = async (): Promise<void> => {
     `${BASE_URL}/notifications/read-all`,
     {
       method: "PATCH",
+      credentials: "include",
       headers: getHeaders(),
     },
   );
