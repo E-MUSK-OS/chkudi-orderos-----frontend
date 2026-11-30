@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, Check } from "lucide-react";
+import { ChevronDown, Check, Search } from "lucide-react";
 import { cn, getAvailableVerticalSpace } from "@/lib/utils";
 
 export interface ThemeSelectOption {
@@ -26,6 +26,8 @@ export interface ThemeSelectDropdownProps {
   onOpenChange?: (isOpen: boolean) => void;
   usePortal?: boolean;
   showAllLabel?: boolean;
+  searchable?: boolean;
+  searchPlaceholder?: string;
 }
 
 export default function ThemeSelectDropdown({
@@ -43,9 +45,12 @@ export default function ThemeSelectDropdown({
   dropDirection = "auto",
   onOpenChange,
   usePortal = false,
+  searchable = false,
+  searchPlaceholder = "Search select...",
   showAllLabel = false,
 }: ThemeSelectDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [openUpward, setOpenUpward] = useState(false);
   const [effectiveAlign, setEffectiveAlign] = useState<"left" | "right">(align);
   const [maxMenuHeight, setMaxMenuHeight] = useState<number | undefined>(undefined);
@@ -241,7 +246,29 @@ export default function ThemeSelectDropdown({
                 maxHeight: `${maxMenuHeight || 240}px`,
               }}
             >
-              {options.map((opt) => {
+              {searchable && (
+                <div className="sticky top-0 z-10 bg-white dark:bg-[#0F1626] pb-1.5 mb-1 border-b border-[#E7E0D2]/70 dark:border-white/[0.08]">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      onClick={(e) => e.stopPropagation()}
+                      placeholder={searchPlaceholder}
+                      className="w-full h-8 pl-8 pr-2.5 text-xs rounded-lg border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/40 dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                    />
+                  </div>
+                </div>
+              )}
+              {options
+                .filter(
+                  (opt) =>
+                    !searchable ||
+                    !searchQuery.trim() ||
+                    opt.label.toLowerCase().includes(searchQuery.trim().toLowerCase())
+                )
+                .map((opt) => {
                 const isSelected = opt.value.toLowerCase() === (value || "").toLowerCase();
                 return (
                   <button
@@ -249,6 +276,7 @@ export default function ThemeSelectDropdown({
                     type="button"
                     onClick={() => {
                       onChange(opt.value);
+                      setSearchQuery("");
                       setIsOpen(false);
                       onOpenChange?.(false);
                     }}

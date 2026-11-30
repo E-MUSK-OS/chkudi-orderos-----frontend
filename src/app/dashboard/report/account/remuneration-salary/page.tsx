@@ -1,5 +1,5 @@
 "use client";
-import AccountReportView from "@/components/Dashboard/Report/components/AccountReportView";
+import RemunerationSalaryReportView from "@/components/Dashboard/Report/components/RemunerationSalaryReportView";
 export default function RemunerationSalaryReportPage() {
-  return <AccountReportView type="remuneration-salary" />;
+  return <RemunerationSalaryReportView />;
 }

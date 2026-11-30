@@ -1,5 +1,11 @@
 "use client";
-import AccountReportView from "@/components/Dashboard/Report/components/AccountReportView";
+import { Suspense } from "react";
+import SalesReportView from "@/components/Dashboard/Report/components/SalesReportView";
+
 export default function SalesAccountReportPage() {
-  return <AccountReportView type="sales-report" />;
+  return (
+    <Suspense fallback={null}>
+      <SalesReportView />
+    </Suspense>
+  );
 }
