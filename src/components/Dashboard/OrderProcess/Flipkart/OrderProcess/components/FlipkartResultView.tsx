@@ -198,7 +198,7 @@ export default function FlipkartResultView() {
   const orderPrintPdfCacheRef = useRef<Map<number, string>>(new Map());
   const orderScanProgressRef = useRef<Map<number, OrderItemRequirement[]>>(new Map());
   const [, setScanProgressTick] = useState(0);
-  const scanStorageKey = `flipkart_scan_progress_${summary?.batchId || summary?.fileName || "current"}`;
+  const scanStorageKey = `flipkart_scan_progress_${summary?.pdfFileName || summary?.processedAt || "current"}`;
 
   const syncScanProgressStorage = useCallback(() => {
     if (typeof window === "undefined") return;

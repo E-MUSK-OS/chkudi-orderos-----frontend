@@ -66,7 +66,7 @@ export const useUpdateUser = () => {
             ...updatedData,
             fullName: updatedData.fullName || currentUser.fullName,
             email: updatedData.email || currentUser.email,
-            avatar: updatedData.avatar !== undefined ? updatedData.avatar : currentUser.avatar,
+            avatar: (updatedData.avatar !== undefined ? updatedData.avatar : currentUser.avatar) ?? undefined,
           });
           window.dispatchEvent(new Event("user_profile_updated"));
         }
