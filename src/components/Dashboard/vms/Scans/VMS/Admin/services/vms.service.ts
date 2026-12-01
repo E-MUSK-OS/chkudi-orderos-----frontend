@@ -1,16 +1,10 @@
 import { GetVMSResponse } from "../types";
 import { API_ENDPOINTS } from "../../vms.service";
+import { fetchWithAuth } from "@/lib/fetchWithAuth";
 
 export const getUserVMS = async (userId: string): Promise<GetVMSResponse> => {
-  const response = await fetch(API_ENDPOINTS.GET_USER_VMS, {
+  const response = await fetchWithAuth(API_ENDPOINTS.GET_USER_VMS, {
     method: "POST",
-    credentials: "include",
-
-    headers: {
-      "Content-Type": "application/json",
-      "ngrok-skip-browser-warning": "true",
-    },
-
     body: JSON.stringify({
       userId,
     }),
@@ -26,12 +20,8 @@ export const getUserVMS = async (userId: string): Promise<GetVMSResponse> => {
 };
 
 export const deleteVMS = async (id: string) => {
-  const response = await fetch(`${API_ENDPOINTS.DELETE_VMS}/${id}`, {
+  const response = await fetchWithAuth(`${API_ENDPOINTS.DELETE_VMS}/${id}`, {
     method: "DELETE",
-    credentials: "include",
-    headers: {
-      "ngrok-skip-browser-warning": "true",
-    }
   });
 
   const data = await response.json();

@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "@/lib/config";
+import { fetchWithAuth } from "@/lib/fetchWithAuth";
 
 export const API_ENDPOINTS = {
   GET_USER_VMS: `${API_BASE_URL}/vms/user`,
@@ -13,17 +14,10 @@ export const updatePackingScan = async ({
   trackingId: string;
   userId: string;
 }) => {
-  const response = await fetch(
+  const response = await fetchWithAuth(
     API_ENDPOINTS.UPDATE_PACKING_SCAN,
     {
       method: "PATCH",
-      credentials: "include",
-
-      headers: {
-        "Content-Type": "application/json",
-        "ngrok-skip-browser-warning": "true",
-      },
-
       body: JSON.stringify({
         trackingId,
         userId,

@@ -4,6 +4,7 @@ import React, { useState, useRef } from "react";
 import { X, UploadCloud, FileSpreadsheet, FileDown } from "lucide-react";
 import ExcelJS from "exceljs";
 import { getToken } from "@/utils/auth";
+import { fetchWithAuth } from "@/lib/fetchWithAuth";
 import { toast } from "sonner";
 import { downloadAmazonAnalyticsDemoSheet } from "./utils/downloadDemoSheet";
 
@@ -152,12 +153,8 @@ export default function ExcelUploadModal({
         return;
       }
 
-      const res = await fetch(`${BASE_URL}/amazon-analytics/upload`, {
+      const res = await fetchWithAuth(`${BASE_URL}/amazon-analytics/upload`, {
         method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
         body: JSON.stringify({ data: parsedData }),
       });
 

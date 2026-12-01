@@ -8,6 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { format, parseISO } from "date-fns";
 import { toast } from "sonner";
+import { fetchWithAuth } from "@/lib/fetchWithAuth";
 import { getToken } from "@/utils/auth";
 import ExcelUploadModal from "./ExcelUploadModal";
 import DashboardLayout from "../../layout/DashboardLayout";
@@ -191,12 +192,8 @@ export default function AmazonAnalytics() {
     if (selectedIds.length === 0) return;
     setIsDeleting(true);
     try {
-      const res = await fetch(`${BASE_URL}/amazon-analytics/bulk`, {
+      const res = await fetchWithAuth(`${BASE_URL}/amazon-analytics/bulk`, {
         method: "DELETE",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
         body: JSON.stringify({ ids: selectedIds }),
       });
 
@@ -220,9 +217,7 @@ export default function AmazonAnalytics() {
   const fetchData = async (showLoader = true) => {
     if (showLoader) setIsLoading(true);
     try {
-      const res = await fetch(`${BASE_URL}/amazon-analytics`, {
-        credentials: "include",
-      });
+      const res = await fetchWithAuth(`${BASE_URL}/amazon-analytics`);
       const resData = await res.json();
       if (res.ok) {
         setData(resData.data);

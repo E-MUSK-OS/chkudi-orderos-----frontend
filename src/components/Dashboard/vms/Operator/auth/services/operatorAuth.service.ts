@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "@/lib/config";
+import { ensureCsrfToken } from "@/utils/auth";
 import {
   OperatorLoginPayload,
   OperatorLoginResponse,
@@ -25,15 +26,25 @@ const getHeaders = (customToken?: string): HeadersInit => {
 export const login = async (
   payload: OperatorLoginPayload,
 ): Promise<OperatorLoginResponse> => {
-  const adminToken = localStorage.getItem("accessToken");
+  const adminToken =
+    typeof window !== "undefined" ? localStorage.getItem("accessToken") : null;
+  const csrfToken = await ensureCsrfToken();
+
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "ngrok-skip-browser-warning": "true",
+  };
+  if (adminToken) {
+    headers.Authorization = `Bearer ${adminToken}`;
+  }
+  if (csrfToken) {
+    headers["X-CSRF-Token"] = csrfToken;
+  }
 
   const response = await fetch(`${BASE_URL}/login`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "ngrok-skip-browser-warning": "true",
-      Authorization: `Bearer ${adminToken}`,
-    },
+    credentials: "include",
+    headers,
     body: JSON.stringify(payload),
   });
 

@@ -1,8 +1,11 @@
 import { verifyClientActionPermission } from "@/services/api";
 import {
+  ensureCsrfToken,
   refreshAuthSession,
   requestStepUpAuth,
 } from "@/utils/auth";
+
+const CSRF_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 export const fetchWithAuth = async (
   url: string,
@@ -17,6 +20,14 @@ export const fetchWithAuth = async (
   const isFormData =
     typeof FormData !== "undefined" && options.body instanceof FormData;
 
+  const extraHeaders: Record<string, string> = {};
+  if (CSRF_METHODS.has(method)) {
+    const csrfToken = await ensureCsrfToken();
+    if (csrfToken) {
+      extraHeaders["X-CSRF-Token"] = csrfToken;
+    }
+  }
+
   const makeRequest = () =>
     fetch(url, {
       ...options,
@@ -24,6 +35,7 @@ export const fetchWithAuth = async (
       headers: {
         ...(isFormData ? {} : { "Content-Type": "application/json" }),
         "ngrok-skip-browser-warning": "true",
+        ...extraHeaders,
         ...(options.headers || {}),
       },
     });

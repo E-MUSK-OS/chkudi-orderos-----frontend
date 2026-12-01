@@ -4,27 +4,16 @@ import {
   MarkNotificationReadResponse,
   UnreadNotificationCountResponse,
 } from "../types/notification";
+import { fetchWithAuth } from "@/lib/fetchWithAuth";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
-
-// =====================================
-// Headers
-// =====================================
-
-const getHeaders = () => ({
-  "Content-Type": "application/json",
-  "ngrok-skip-browser-warning": "true",
-});
 
 // =====================================
 // Get Notifications
 // =====================================
 
 export const getNotifications = async (): Promise<GetNotificationsResponse> => {
-  const response = await fetch(`${BASE_URL}/notifications`, {
-    credentials: "include",
-    headers: getHeaders(),
-  });
+  const response = await fetchWithAuth(`${BASE_URL}/notifications`);
 
   const data = await response.json();
 
@@ -41,12 +30,8 @@ export const getNotifications = async (): Promise<GetNotificationsResponse> => {
 
 export const getUnreadNotificationCount =
   async (): Promise<UnreadNotificationCountResponse> => {
-    const response = await fetch(
+    const response = await fetchWithAuth(
       `${BASE_URL}/notifications/unread-count`,
-      {
-        credentials: "include",
-        headers: getHeaders(),
-      },
     );
 
     const data = await response.json();
@@ -67,12 +52,10 @@ export const getUnreadNotificationCount =
 export const markNotificationRead = async (
   notificationId: string,
 ): Promise<MarkNotificationReadResponse> => {
-  const response = await fetch(
+  const response = await fetchWithAuth(
     `${BASE_URL}/notifications/${notificationId}/read`,
     {
       method: "PATCH",
-      credentials: "include",
-      headers: getHeaders(),
     },
   );
 
@@ -94,12 +77,10 @@ export const markNotificationRead = async (
 export const dismissNotification = async (
   notificationId: string,
 ): Promise<DismissNotificationResponse> => {
-  const response = await fetch(
+  const response = await fetchWithAuth(
     `${BASE_URL}/notifications/${notificationId}/dismiss`,
     {
       method: "PATCH",
-      credentials: "include",
-      headers: getHeaders(),
     },
   );
 
@@ -119,12 +100,10 @@ export const dismissNotification = async (
 // =====================================
 
 export const markAllNotificationsRead = async (): Promise<void> => {
-  const response = await fetch(
+  const response = await fetchWithAuth(
     `${BASE_URL}/notifications/read-all`,
     {
       method: "PATCH",
-      credentials: "include",
-      headers: getHeaders(),
     },
   );
 
