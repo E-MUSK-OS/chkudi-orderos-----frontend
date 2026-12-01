@@ -389,7 +389,7 @@ export default function BankVoucherTable({
   return (
     <div
       ref={menuContainerRef}
-      className="flex flex-col min-h-0 max-h-full overflow-hidden w-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-sm font-sans"
+      className="flex-1 flex flex-col min-h-0 max-h-full overflow-hidden w-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-sm font-sans"
     >
       <div
         ref={resolvedTableRef}

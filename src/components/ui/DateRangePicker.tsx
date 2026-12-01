@@ -155,17 +155,19 @@ export default function DateRangePicker({
       <PopoverContent
         align={isMobile ? "center" : "start"}
         sideOffset={6}
-        className="w-auto max-w-[calc(100vw-24px)] overflow-x-auto border border-[#E7E0D2] bg-white p-2 sm:p-3 shadow-2xl rounded-2xl sm:rounded-3xl dark:bg-[#0F1626] dark:border-white/[0.08] dark:shadow-black/50"
+        className="w-fit max-w-[calc(100vw-24px)] sm:w-auto sm:max-w-none max-h-[min(var(--available-height,calc(100dvh-160px)),520px)] sm:max-h-none overflow-y-auto overflow-x-auto border border-[#E7E0D2] bg-white p-2 sm:p-3 shadow-2xl rounded-2xl sm:rounded-3xl dark:bg-[#0F1626] dark:border-white/[0.08] dark:shadow-black/50 custom-scrollbar"
       >
-        <Calendar
-          mode="range"
-          numberOfMonths={isMobile ? 1 : 2}
-          selected={range}
-          onSelect={handleSelect}
-        />
+        <div className="flex justify-center">
+          <Calendar
+            mode="range"
+            numberOfMonths={isMobile ? 1 : 2}
+            selected={range}
+            onSelect={handleSelect}
+          />
+        </div>
 
         {/* Action bar with status and manual Apply / Reset options */}
-        <div className="flex items-center justify-between border-t border-[#E7E0D2] dark:border-white/[0.08] pt-2 px-2 mt-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E7E0D2] dark:border-white/[0.08] pt-2 px-2 mt-1">
           <div className="text-xs text-slate-500 dark:text-slate-400">
             {pendingStart ? (
               <span className="text-[#B88728] dark:text-[#E8C16D] font-medium">

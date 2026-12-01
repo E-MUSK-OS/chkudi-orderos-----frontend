@@ -21,6 +21,16 @@ export default function Dashboard() {
   const [selectedChannel, setSelectedChannel] = useState<OrderProcessChannel>("all");
   const [selectedDate, setSelectedDate] = useState<string>(getTodayDateStringIST);
   const [isDatePopoverOpen, setIsDatePopoverOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(typeof window !== "undefined" && window.innerWidth < 640);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
   const [summaryCounts, setSummaryCounts] = useState({
     totalOrders: 0,
     todayOrders: 0,
@@ -184,7 +194,7 @@ export default function Dashboard() {
             {/* Channel Tabs & Date Filter Controls */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
               {/* Channel Switcher: All (Default) | Amazon | Flipkart */}
-              <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-100 dark:bg-white/[0.04] p-1 rounded-xl sm:rounded-2xl border border-slate-200/60 dark:border-white/[0.06] shrink-0">
+              <div className="grid grid-cols-3 sm:flex items-center gap-0.5 sm:gap-1 bg-slate-100 dark:bg-white/[0.04] p-1 rounded-xl sm:rounded-2xl border border-slate-200/60 dark:border-white/[0.06] w-full sm:w-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => setSelectedChannel("all")}
@@ -220,91 +230,99 @@ export default function Dashboard() {
                 </button>
               </div>
 
-              {/* Date Filter Popover */}
-              <div className="relative flex items-center shrink-0">
-                <Popover open={isDatePopoverOpen} onOpenChange={setIsDatePopoverOpen}>
-                  <PopoverTrigger className="inline-flex h-9 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-2.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 dark:hover:bg-white/[0.06] dark:hover:border-[#F5C451]/50 focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
-                    <div className="grid h-4 w-4 sm:h-5 sm:w-5 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#F5C451] shrink-0 border border-[#E8C16D]/30 dark:border-[#E8C16D]/20">
-                      <CalendarIcon className="h-3 sm:h-3.5 w-3 sm:w-3.5" />
-                    </div>
-                    <span className="text-left font-bold whitespace-nowrap min-w-[75px] sm:min-w-[95px]">
-                      {formattedDate}
-                    </span>
-                    {selectedDate !== todayStr && (
-                      <span
-                        role="button"
-                        tabIndex={0}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedDate(todayStr);
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
+              {/* Date Filter Popover + Refresh Button (equal width on mobile) */}
+              <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 sm:gap-3 w-full sm:w-auto">
+                {/* Date Filter Popover */}
+                <div className="relative flex items-center w-full sm:w-auto">
+                  <Popover open={isDatePopoverOpen} onOpenChange={setIsDatePopoverOpen}>
+                    <PopoverTrigger className="inline-flex w-full sm:w-auto h-9 sm:h-11 items-center justify-between sm:justify-start gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-2.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 dark:hover:bg-white/[0.06] dark:hover:border-[#F5C451]/50 focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
+                      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                        <div className="grid h-4 w-4 sm:h-5 sm:w-5 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#F5C451] shrink-0 border border-[#E8C16D]/30 dark:border-[#E8C16D]/20">
+                          <CalendarIcon className="h-3 sm:h-3.5 w-3 sm:w-3.5" />
+                        </div>
+                        <span className="text-left font-bold whitespace-nowrap truncate sm:min-w-[95px]">
+                          {formattedDate}
+                        </span>
+                      </div>
+                      {selectedDate !== todayStr && (
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          onClick={(e) => {
                             e.stopPropagation();
                             setSelectedDate(todayStr);
-                          }
-                        }}
-                        className="ml-0.5 sm:ml-1 p-0.5 text-slate-400 dark:text-slate-500 hover:text-amber-600 transition cursor-pointer rounded-full hover:bg-slate-100 dark:hover:bg-white/[0.05]"
-                        title="Reset to today"
-                      >
-                        <X className="h-3 sm:h-3.5 w-3 sm:w-3.5" />
-                      </span>
-                    )}
-                  </PopoverTrigger>
-                  <PopoverContent
-                    align="end"
-                    className="w-auto p-3 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xl z-50"
-                  >
-                    <Calendar
-                      mode="single"
-                      selected={parsedSelected}
-                      onSelect={(date) => {
-                        if (date) {
-                          setSelectedDate(format(date, "yyyy-MM-dd"));
-                          setIsDatePopoverOpen(false);
-                        }
-                      }}
-                    />
-                    <div className="mt-2 pt-2 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedDate("");
-                          setIsDatePopoverOpen(false);
-                        }}
-                        className="text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-red-600 transition cursor-pointer px-2.5 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10"
-                      >
-                        All Dates
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedDate(todayStr);
-                          setIsDatePopoverOpen(false);
-                        }}
-                        className="text-[11px] font-bold text-[#B88728] dark:text-[#F5C451] hover:text-[#0A0E1A] dark:hover:text-white transition cursor-pointer px-2.5 py-1 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-[#E8C16D]/10"
-                      >
-                        Today
-                      </button>
-                    </div>
-                  </PopoverContent>
-                </Popover>
-              </div>
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.stopPropagation();
+                              setSelectedDate(todayStr);
+                            }
+                          }}
+                          className="ml-0.5 sm:ml-1 p-0.5 text-slate-400 dark:text-slate-500 hover:text-amber-600 transition cursor-pointer rounded-full hover:bg-slate-100 dark:hover:bg-white/[0.05] shrink-0"
+                          title="Reset to today"
+                        >
+                          <X className="h-3 sm:h-3.5 w-3 sm:w-3.5" />
+                        </span>
+                      )}
+                    </PopoverTrigger>
+                    <PopoverContent
+                      align={isMobile ? "center" : "end"}
+                      sideOffset={6}
+                      className="w-[calc(100vw-24px)] max-w-[340px] sm:w-auto sm:max-w-none max-h-[min(var(--available-height,calc(100dvh-160px)),520px)] sm:max-h-none overflow-y-auto p-3 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xl z-50 custom-scrollbar"
+                    >
+                      <div className="flex justify-center">
+                        <Calendar
+                          mode="single"
+                          selected={parsedSelected}
+                          onSelect={(date) => {
+                            if (date) {
+                              setSelectedDate(format(date, "yyyy-MM-dd"));
+                              setIsDatePopoverOpen(false);
+                            }
+                          }}
+                        />
+                      </div>
+                      <div className="mt-2 pt-2 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedDate("");
+                            setIsDatePopoverOpen(false);
+                          }}
+                          className="text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-red-600 transition cursor-pointer px-2.5 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10"
+                        >
+                          All Dates
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedDate(todayStr);
+                            setIsDatePopoverOpen(false);
+                          }}
+                          className="text-[11px] font-bold text-[#B88728] dark:text-[#F5C451] hover:text-[#0A0E1A] dark:hover:text-white transition cursor-pointer px-2.5 py-1 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-[#E8C16D]/10"
+                        >
+                          Today
+                        </button>
+                      </div>
+                    </PopoverContent>
+                  </Popover>
+                </div>
 
-              {/* Refresh Button */}
-              <button
-                type="button"
-                onClick={handleRefresh}
-                disabled={isLoading}
-                className="group inline-flex h-9 sm:h-11 items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#131926] px-3 sm:px-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#F5C451] transition-all duration-200 shadow-xs hover:border-[#E8C16D] hover:bg-[#FDF2D1] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 hover:shadow-md active:scale-[0.98] cursor-pointer disabled:opacity-50 shrink-0"
-              >
-                <RefreshCw
-                  className={`h-3.5 sm:h-4 w-3.5 sm:w-4 text-[#6A4D1D] dark:text-[#E8C16D] transition-colors group-hover:text-[#4A3514] dark:group-hover:text-[#0A0E1A] ${
-                    isLoading ? "animate-spin" : ""
-                  }`}
-                />
-                <span>Refresh</span>
-              </button>
+                {/* Refresh Button */}
+                <button
+                  type="button"
+                  onClick={handleRefresh}
+                  disabled={isLoading}
+                  className="group inline-flex w-full sm:w-auto h-9 sm:h-11 items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#131926] px-3 sm:px-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#F5C451] transition-all duration-200 shadow-xs hover:border-[#E8C16D] hover:bg-[#FDF2D1] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 hover:shadow-md active:scale-[0.98] cursor-pointer disabled:opacity-50"
+                >
+                  <RefreshCw
+                    className={`h-3.5 sm:h-4 w-3.5 sm:w-4 text-[#6A4D1D] dark:text-[#E8C16D] transition-colors group-hover:text-[#4A3514] dark:group-hover:text-[#0A0E1A] ${
+                      isLoading ? "animate-spin" : ""
+                    }`}
+                  />
+                  <span>Refresh</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -35,19 +35,7 @@ export const getTagLoopDashboard = () => {
 };
 
 export const exportTagLoop = async (loopId: string) => {
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/tag-loops/${loopId}/export`,
-    {
-      method: "GET",
-      credentials: "include",
-    },
-  );
-
-  if (!response.ok) {
-    throw new Error("Failed to download TAG Loop.");
-  }
-
-  return response.blob();
+  return api.download(`/tag-loops/${loopId}/export`);
 };
 
 export const deleteTagLoop = (id: string) => {

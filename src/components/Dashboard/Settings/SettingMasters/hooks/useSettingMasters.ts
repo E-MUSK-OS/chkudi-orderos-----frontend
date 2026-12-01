@@ -76,8 +76,8 @@ export function useFieldGroups() {
   return useQuery({
     queryKey: SETTING_MASTERS_GROUPS_KEY,
     queryFn: () => settingMastersService.getFieldGroups(),
-    staleTime: 0,
-    refetchOnMount: "always",
+    staleTime: 30 * 1000,
+    refetchOnMount: true,
     refetchOnWindowFocus: true,
   });
 }
@@ -87,8 +87,8 @@ export function useFieldOptions(field: string) {
     queryKey: SETTING_MASTERS_OPTIONS_KEY(field),
     queryFn: () => settingMastersService.getFieldOptions(field),
     enabled: Boolean(field),
-    staleTime: 0,
-    refetchOnMount: "always",
+    staleTime: 30 * 1000,
+    refetchOnMount: true,
     refetchOnWindowFocus: true,
   });
 }

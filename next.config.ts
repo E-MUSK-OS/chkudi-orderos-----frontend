@@ -14,6 +14,13 @@ for (const name of Object.keys(nets)) {
 const nextConfig: NextConfig = {
   allowedDevOrigins: allowedIPs,
   experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "framer-motion",
+      "date-fns",
+      "@tanstack/react-table",
+      "@base-ui/react",
+    ],
     serverActions: {
       bodySizeLimit: "100mb",
     },

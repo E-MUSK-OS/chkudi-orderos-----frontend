@@ -369,10 +369,14 @@ export default function Webstore() {
     <DashboardLayout title="Webstore">
       <div
         ref={containerRef}
-        className="space-y-4 font-sans text-slate-900 dark:text-slate-100 max-w-[1600px] w-full max-w-full min-w-0 mx-auto"
+        className={`flex flex-col gap-4 font-sans text-slate-900 dark:text-slate-100 max-w-[1600px] w-full max-w-full min-w-0 mx-auto ${
+          viewMode === "list"
+            ? "lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
+            : ""
+        }`}
       >
         {/* Header with Title & Action Buttons */}
-        <div ref={headerRef}>
+        <div ref={headerRef} className="shrink-0">
           <WebstoreHeader
             viewMode={viewMode}
             onAddNew={handleAddNew}
@@ -385,14 +389,14 @@ export default function Webstore() {
 
         {/* List View */}
         {viewMode === "list" && (
-          <div className="space-y-4">
+          <div className="flex-1 min-h-0 flex flex-col gap-4">
             {/* Quick KPI Stats Banner */}
-            <div ref={statsBannerRef}>
+            <div ref={statsBannerRef} className="shrink-0">
               <WebstoreStatsBanner stores={stores} />
             </div>
 
             {/* Filter & Sort Bar */}
-            <div ref={filterBarRef}>
+            <div ref={filterBarRef} className="shrink-0">
               <WebstoreFilterSortBar
                 filters={filters}
                 onFilterChange={handleFilterChange}
@@ -406,16 +410,10 @@ export default function Webstore() {
 
             {/* Cards Grid or Tabular List depending on layoutMode */}
             {layoutMode === "grid" ? (
-              <div className="flex flex-col gap-3 min-h-0">
+              <div className="flex-1 min-h-0 flex flex-col gap-3">
                 <div
                   ref={gridScrollRef}
-                  style={{
-                    maxHeight:
-                      contentMaxHeight && isDesktop
-                        ? `${Math.max(150, contentMaxHeight - (stores.length > 0 ? 64 : 0))}px`
-                        : undefined,
-                  }}
-                  className="overflow-y-auto custom-scrollbar pr-1"
+                  className="flex-1 min-h-0 max-h-[65dvh] lg:max-h-none overflow-y-auto custom-scrollbar pr-1"
                 >
                   <WebstoreCardGrid
                     stores={stores}

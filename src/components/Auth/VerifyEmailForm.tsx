@@ -18,6 +18,8 @@ export default function VerifyEmailForm() {
   const email = searchParams.get("email") || "";
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [timer, setTimer] = useState(60);
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [isResending, setIsResending] = useState(false);
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -41,6 +43,10 @@ export default function VerifyEmailForm() {
   ) => {
     if (e.key === "Backspace" && !otp[index] && index > 0) {
       inputRefs.current[index - 1]?.focus();
+    }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleVerify();
     }
   };
 
@@ -75,6 +81,12 @@ export default function VerifyEmailForm() {
   }, [timer]);
 
   const handleVerify = async () => {
+    if (isVerifying) return;
+    if (!email) {
+      toast.error("Email is missing. Please sign up again.");
+      return;
+    }
+
     const code = otp.join("");
 
     if (code.length !== 6) {
@@ -83,6 +95,7 @@ export default function VerifyEmailForm() {
     }
 
     try {
+      setIsVerifying(true);
       const response = await authService.verifyOtp({
         email,
         otp: code,
@@ -98,11 +111,20 @@ export default function VerifyEmailForm() {
       } else {
         toast.error("Something went wrong.");
       }
+    } finally {
+      setIsVerifying(false);
     }
   };
 
   const handleResendOtp = async () => {
+    if (isResending) return;
+    if (!email) {
+      toast.error("Email is missing. Please sign up again.");
+      return;
+    }
+
     try {
+      setIsResending(true);
       const response = await authService.sendOtp({
         email,
         purpose: "EMAIL_VERIFICATION",
@@ -117,6 +139,8 @@ export default function VerifyEmailForm() {
       } else {
         toast.error("Something went wrong.");
       }
+    } finally {
+      setIsResending(false);
     }
   };
 
@@ -210,6 +234,7 @@ export default function VerifyEmailForm() {
           <Button
             type="button"
             onClick={handleVerify}
+            loading={isVerifying}
             rightIcon={<span className="text-[#E8C170] dark:text-[#080B11]">→</span>}
           >
             Verify Email
@@ -228,10 +253,8 @@ export default function VerifyEmailForm() {
           ) : (
             <button
               type="button"
-              onClick={() => {
-                setTimer(60);
-                handleResendOtp();
-              }}
+              disabled={isResending}
+              onClick={handleResendOtp}
               className="
                 text-xs sm:text-sm font-semibold
                 text-[#C89B3C]
@@ -239,10 +262,11 @@ export default function VerifyEmailForm() {
                 hover:text-[#B88A2C]
                 dark:text-[#F5C451]
                 dark:hover:text-[#F5C451]/80
+                disabled:opacity-50
                 cursor-pointer
               "
             >
-              Resend OTP
+              {isResending ? "Sending..." : "Resend OTP"}
             </button>
           )}
         </div>

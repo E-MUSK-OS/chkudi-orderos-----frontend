@@ -22,6 +22,8 @@ import {
   ActiveDeviceSession,
 } from "./auth.types";
 
+const inFlightGetMe = new Map<string, Promise<ApiResponseWithData<User>>>();
+
 export const authService = {
   signup(data: SignupRequest) {
     return api.post<ApiResponse>("/auth/signup", data);
@@ -123,6 +125,16 @@ export const authService = {
   },
 
   getMe(token: string) {
-    return api.get<ApiResponseWithData<User>>("/auth/me", token);
+    const key = token || "__cookie__";
+    const existing = inFlightGetMe.get(key);
+    if (existing) return existing;
+
+    const req = api
+      .get<ApiResponseWithData<User>>("/auth/me", token)
+      .finally(() => {
+        inFlightGetMe.delete(key);
+      });
+    inFlightGetMe.set(key, req);
+    return req;
   },
 };

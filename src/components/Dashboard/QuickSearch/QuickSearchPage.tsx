@@ -473,11 +473,11 @@ export default function QuickSearchPage() {
           className="flex flex-col lg:flex-row lg:items-center gap-3 px-4 py-3.5 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-sm"
         >
           {/* Type */}
-          <div className="flex items-center gap-2.5 w-full lg:w-auto">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-1.5 lg:gap-2.5 w-full lg:w-auto">
             <span className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
               Type
             </span>
-            <div className="w-full sm:w-[190px]">
+            <div className="w-full lg:w-[190px]">
               <ThemeSelectDropdown
                 value={searchType}
                 onChange={handleTypeChange}
@@ -492,11 +492,11 @@ export default function QuickSearchPage() {
 
           {/* Barcode Input (shown when Barcode type is selected) */}
           {searchType === "Barcode" && (
-            <div className="flex items-center gap-2.5 w-full lg:w-[250px]">
+            <div className="flex flex-col lg:flex-row lg:items-center gap-1.5 lg:gap-2.5 w-full lg:w-[250px]">
               <span className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
                 Barcode
               </span>
-              <div className="relative flex-1">
+              <div className="relative flex-1 w-full">
                 <Barcode className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451] pointer-events-none" />
                 <input
                   type="text"
@@ -510,11 +510,11 @@ export default function QuickSearchPage() {
           )}
 
           {/* Product / Material Searchable Dropdown */}
-          <div className="flex items-center gap-2.5 flex-1 min-w-0">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-1.5 lg:gap-2.5 w-full lg:flex-1 min-w-0">
             <span className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
               Product / Material
             </span>
-            <div ref={dropdownRef} className="relative flex-1 min-w-0 max-w-md">
+            <div ref={dropdownRef} className="relative w-full lg:flex-1 min-w-0 lg:max-w-md">
               <button
                 type="button"
                 onClick={() => setDropdownOpen((o) => !o)}

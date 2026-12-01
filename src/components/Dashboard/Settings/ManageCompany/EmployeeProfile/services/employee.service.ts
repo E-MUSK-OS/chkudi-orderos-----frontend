@@ -67,12 +67,8 @@ export const employeeService = {
     formData.append("subfolder", subfolder);
     formData.append("prefix", prefix);
 
-    const res = await fetch(`${API_BASE_URL}/media/upload-company-media`, {
+    const res = await fetchWithAuth(`${API_BASE_URL}/media/upload-company-media`, {
       method: "POST",
-      credentials: "include",
-      headers: {
-        "ngrok-skip-browser-warning": "true",
-      },
       body: formData,
     });
     if (!res.ok) {

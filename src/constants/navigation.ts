@@ -422,6 +422,24 @@ export const navItems: NavItem[] = [
         keywords: ["report", "amazon", "dispatch", "sku", "sales", "vms"],
       },
       {
+        label: "Sales",
+        icon: ShoppingBag,
+        children: [
+          {
+            label: "Sales & Stock Forecasting Report",
+            href: "/dashboard/report/sales/stock-forecasting",
+            defaultTimeAgo: "Just now",
+            keywords: ["sales", "stock", "forecasting", "report", "sku", "inventory", "required"],
+          },
+          {
+            label: "Product Sales Rate",
+            href: "/dashboard/report/sales/product-sales-rate",
+            defaultTimeAgo: "Just now",
+            keywords: ["product", "sales", "rate", "mrp", "cost", "dealer", "retail", "margin", "report"],
+          },
+        ],
+      },
+      {
         label: "Account",
         icon: Wallet,
         children: [

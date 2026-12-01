@@ -1,59 +1,50 @@
-import { authService } from "@/services/auth/auth.service";
 import { verifyClientActionPermission } from "@/services/api";
 import {
-  handleAuthFailure,
+  refreshAuthSession,
   requestStepUpAuth,
-  setToken,
-  tryRememberMeRestore,
 } from "@/utils/auth";
 
 export const fetchWithAuth = async (
   url: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
+  isRetry = false
 ): Promise<Response> => {
   const method = (options.method || "GET").toUpperCase();
   if (!verifyClientActionPermission(url, method)) {
     throw new Error(`Access denied. You do not have '${method}' permission for this module.`);
   }
 
+  const isFormData =
+    typeof FormData !== "undefined" && options.body instanceof FormData;
+
   const makeRequest = () =>
     fetch(url, {
       ...options,
       credentials: options.credentials ?? "include",
       headers: {
-        "Content-Type": "application/json",
+        ...(isFormData ? {} : { "Content-Type": "application/json" }),
         "ngrok-skip-browser-warning": "true",
         ...(options.headers || {}),
       },
     });
 
-  let response = await makeRequest();
+  const response = await makeRequest();
 
-  if (response.status === 401) {
-    try {
-      await authService.refreshToken({ refreshToken: "" });
-      setToken("");
-      response = await makeRequest();
-      if (response.status === 401) {
-        handleAuthFailure();
-      }
-    } catch (error) {
-      const restored = await tryRememberMeRestore();
-      if (restored) {
-        return makeRequest();
-      }
-      handleAuthFailure();
-      throw error;
+  if (response.status === 401 && !isRetry) {
+    const freshToken = await refreshAuthSession();
+    if (freshToken) {
+      return fetchWithAuth(url, options, true);
     }
+    throw new Error("Session expired. Please log in again.");
   }
 
-  if (response.status === 403) {
+  if (response.status === 403 && !isRetry) {
     const cloned = response.clone();
     const errJson = await cloned.json().catch(() => null);
     if (errJson?.code === "STEP_UP_REQUIRED") {
       const freshToken = await requestStepUpAuth();
       if (freshToken) {
-        return makeRequest();
+        return fetchWithAuth(url, options, true);
       }
     }
   }

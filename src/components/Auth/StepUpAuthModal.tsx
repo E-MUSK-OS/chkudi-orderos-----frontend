@@ -42,10 +42,8 @@ export default function StepUpAuthModal() {
     try {
       setIsSubmitting(true);
       const res = await authService.stepUp(password);
-      const freshToken = res?.data?.accessToken || null;
-      if (freshToken) {
-        setToken(freshToken);
-      }
+      const freshToken = res?.data?.accessToken || "cookie-session";
+      setToken(freshToken);
       toast.success("Identity verified");
       setIsOpen(false);
       setPassword("");

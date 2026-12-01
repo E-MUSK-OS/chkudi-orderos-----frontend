@@ -235,10 +235,7 @@ export default function EmployeeProfile() {
     <DashboardLayout title="Employee Profile">
       <div
         ref={containerRef}
-        className="w-full flex flex-col gap-4 font-sans text-slate-900 dark:text-slate-100 min-h-0 max-w-[1600px] mx-auto"
-        style={{
-          maxHeight: isDesktop && targetHeight ? `${targetHeight}px` : undefined,
-        }}
+        className="w-full flex flex-col gap-3 sm:gap-4 font-sans text-slate-900 dark:text-slate-100 max-w-[1600px] mx-auto lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
       >
         {/* Header */}
         <div ref={headerCardRef} className="shrink-0">
@@ -264,12 +261,7 @@ export default function EmployeeProfile() {
         )}
 
         {/* Employees Table */}
-        <div
-          className="flex flex-col min-h-0"
-          style={{
-            maxHeight: isDesktop && tableMaxHeight ? `${tableMaxHeight}px` : undefined,
-          }}
-        >
+        <div className="flex-1 min-h-0 flex flex-col max-h-[65dvh] lg:max-h-none">
           <EmployeeProfileTable
             employees={employees}
             isLoading={isLoading}

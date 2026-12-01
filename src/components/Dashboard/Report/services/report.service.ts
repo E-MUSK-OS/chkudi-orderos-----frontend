@@ -447,4 +447,160 @@ export const reportService = {
       throw new Error(json?.message || "Failed to delete report");
     }
   },
+
+  async getSalesStockForecastingReport(params: {
+    startDate?: string;
+    endDate?: string;
+    category?: string;
+    masterSku?: string;
+    productSku?: string;
+    includeAllCompany?: boolean;
+  }): Promise<SalesStockForecastingResponse> {
+    const qs = new URLSearchParams();
+    if (params.startDate) qs.set("startDate", params.startDate);
+    if (params.endDate) qs.set("endDate", params.endDate);
+    if (params.category && params.category !== "All") qs.set("category", params.category);
+    if (params.masterSku && params.masterSku !== "All") qs.set("masterSku", params.masterSku);
+    if (params.productSku && params.productSku !== "All") qs.set("productSku", params.productSku);
+    qs.set("includeAllCompany", params.includeAllCompany ? "true" : "false");
+
+    const res = await fetchWithAuth(
+      `${API_BASE_URL}/reports/sales/stock-forecasting?${qs.toString()}`
+    );
+    const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json?.message || "Failed to load Sales & Stock Forecasting Report");
+    }
+    return json.data;
+  },
+
+  async getProductRateReport(params: {
+    masterSku?: string;
+    search?: string;
+    category?: string;
+  }): Promise<ProductRateReportResponse> {
+    const qs = new URLSearchParams();
+    if (params.masterSku && params.masterSku !== "All") qs.set("masterSku", params.masterSku);
+    if (params.search) qs.set("search", params.search);
+    if (params.category && params.category !== "All") qs.set("category", params.category);
+
+    const res = await fetchWithAuth(
+      `${API_BASE_URL}/reports/sales/product-sales-rate?${qs.toString()}`
+    );
+    const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json?.message || "Failed to load Product Rate Report");
+    }
+    return json.data;
+  },
+
+  async setProductSalesRates(payload: {
+    productId: string;
+    dealerRate: number;
+    retailRate: number;
+  }): Promise<void> {
+    const res = await fetchWithAuth(`${API_BASE_URL}/products/revise-prices`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        items: [
+          {
+            productId: payload.productId,
+            dealerRate: payload.dealerRate,
+            retailRate: payload.retailRate,
+          },
+        ],
+      }),
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json?.message || "Failed to update sales rates");
+    }
+  },
 };
+
+export interface ForecastingHorizonMap {
+  15: number;
+  30: number;
+  45: number;
+  60: number;
+  90: number;
+  120: number;
+}
+
+export interface ForecastingSizeRow {
+  id: string;
+  variantSku: string;
+  size: string;
+  sale: number;
+  avgPerDay: number;
+  stock: number;
+  inProd: number;
+  stockDays: number;
+  requiredIn: ForecastingHorizonMap;
+}
+
+export interface ForecastingProductRow {
+  id: string;
+  productSku: string;
+  masterSku: string;
+  productName: string;
+  category: string;
+  totalSale: number;
+  avgSalePerDay: number;
+  stock: number;
+  inProd: number;
+  stockDays: number;
+  prodDay: number;
+  requiredIn: ForecastingHorizonMap;
+  sizesCount: number;
+  sizes: ForecastingSizeRow[];
+}
+
+export interface SalesStockForecastingResponse {
+  meta: {
+    startDate: string;
+    endDate: string;
+    days: number;
+    includeAllCompany: boolean;
+    totalRows: number;
+  };
+  filterOptions: {
+    categories: string[];
+    masterSkus: string[];
+    productSkus: string[];
+  };
+  rows: ForecastingProductRow[];
+}
+
+export interface SizeRatePair {
+  dealerRate: number;
+  retailRate: number;
+}
+
+export interface ProductRateChildRow {
+  id: string;
+  productSku: string;
+  rateBySize: Record<string, SizeRatePair>;
+}
+
+export interface ProductRateMasterRow {
+  id: string;
+  masterSku: string;
+  productName: string;
+  category: string;
+  sizes: string[];
+  avgDealerRate: number;
+  avgRetailRate: number;
+  rateBySize: Record<string, SizeRatePair>;
+  children: ProductRateChildRow[];
+}
+
+export interface ProductRateReportResponse {
+  filterOptions: {
+    masterSkus: string[];
+    categories: string[];
+  };
+  allSizes: string[];
+  rows: ProductRateMasterRow[];
+}

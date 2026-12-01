@@ -36,22 +36,30 @@ export default function SignupForm() {
   });
 
   const onSubmit = async (data: SignupFormData) => {
+    const cleanEmail = data.email.trim().toLowerCase();
     try {
-      const signupResponse = await authService.signup({
-        fullName: data.firstName,
-        email: data.email,
+      await authService.signup({
+        fullName: data.firstName.trim(),
+        email: cleanEmail,
         password: data.password,
         confirmPassword: data.confirmPassword,
       });
 
-      const otpResponse = await authService.sendOtp({
-        email: data.email,
-        purpose: "EMAIL_VERIFICATION",
-      });
+      try {
+        const otpResponse = await authService.sendOtp({
+          email: cleanEmail,
+          purpose: "EMAIL_VERIFICATION",
+        });
+        toast.success(otpResponse.message);
+      } catch (otpError) {
+        const msg =
+          otpError instanceof Error
+            ? otpError.message
+            : "Account created, but failed to send OTP. Please use Resend OTP.";
+        toast.warning(msg);
+      }
 
-      toast.success(otpResponse.message);
-
-      router.push(`/verify-email?email=${encodeURIComponent(data.email)}`);
+      router.push(`/verify-email?email=${encodeURIComponent(cleanEmail)}`);
     } catch (error) {
       if (error instanceof Error) {
         toast.error(error.message);
@@ -177,14 +185,14 @@ export default function SignupForm() {
             <p className="text-xs sm:text-sm leading-5 sm:leading-6 text-[#64748B] dark:text-slate-400">
               I agree to the{" "}
               <Link
-                href="#"
+                href="/terms"
                 className="font-medium text-[#C89B3C] hover:underline dark:text-[#F5C451]"
               >
                 Terms of Service
               </Link>{" "}
               and{" "}
               <Link
-                href="#"
+                href="/privacy"
                 className="font-medium text-[#C89B3C] hover:underline dark:text-[#F5C451]"
               >
                 Privacy Policy

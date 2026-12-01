@@ -108,7 +108,7 @@ const InventoryToolbar = ({
     </div>
   );
 
-  const renderWarehouse = (className = "shrink-0") => (
+  const renderWarehouse = (className = "shrink-0", fullWidthMobile = false) => (
     <div className={className}>
       <ThemeSelectDropdown
         ariaLabel="Filter by Warehouse"
@@ -122,11 +122,13 @@ const InventoryToolbar = ({
         }
         options={warehouseOptions}
         icon={<Warehouse className="h-3.5 w-3.5" />}
+        className={fullWidthMobile ? "w-full sm:w-auto" : ""}
+        buttonClassName={fullWidthMobile ? "w-full sm:w-auto justify-between" : ""}
       />
     </div>
   );
 
-  const renderStatus = (className = "shrink-0") => (
+  const renderStatus = (className = "shrink-0", fullWidthMobile = false) => (
     <div className={className}>
       <ThemeSelectDropdown
         ariaLabel="Filter by Status"
@@ -140,17 +142,24 @@ const InventoryToolbar = ({
         }
         options={statusOptions}
         icon={<Boxes className="h-3.5 w-3.5" />}
+        className={fullWidthMobile ? "w-full sm:w-auto" : ""}
+        buttonClassName={fullWidthMobile ? "w-full sm:w-auto justify-between" : ""}
       />
     </div>
   );
 
-  const renderActions = (className = "flex items-center gap-1.5 sm:gap-2.5 shrink-0") => (
+  const renderActions = (
+    className = "flex items-center gap-1.5 sm:gap-2.5 shrink-0",
+    mobileStacked = false
+  ) => (
     <div className={className}>
       {/* Transfer Button */}
       <button
         type="button"
         onClick={() => setTransferOpen(true)}
-        className="inline-flex items-center gap-1.5 sm:gap-2 rounded-2xl border border-slate-200 bg-white px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 focus-within:border-[#E8C16D] active:scale-[0.98] shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-white dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04]"
+        className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-slate-200 bg-white px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 focus-within:border-[#E8C16D] active:scale-[0.98] shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-white dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] ${
+          mobileStacked ? "w-full sm:w-auto" : ""
+        }`}
       >
         <div className="grid h-4.5 w-4.5 sm:h-5 sm:w-5 place-items-center rounded-md bg-[#FFF9EC] text-[#B88728] shrink-0 dark:bg-[#F5C451]/15 dark:text-[#F5C451]">
           <ArrowRightLeft className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
@@ -158,52 +167,64 @@ const InventoryToolbar = ({
         <span>Transfer</span>
       </button>
 
-      {/* Import Button */}
-      {canCreate && (
+      <div
+        className={
+          mobileStacked
+            ? "flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto"
+            : "flex items-center gap-1.5 sm:gap-2.5 shrink-0"
+        }
+      >
+        {/* Import Button */}
+        {canCreate && (
+          <button
+            type="button"
+            onClick={() => setImportOpen(true)}
+            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-slate-200 bg-white px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 focus-within:border-[#E8C16D] active:scale-[0.98] shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-white dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] ${
+              mobileStacked ? "flex-1 sm:flex-none" : ""
+            }`}
+          >
+            <div className="grid h-4.5 w-4.5 sm:h-5 sm:w-5 place-items-center rounded-md bg-slate-100 text-slate-700 shrink-0 dark:bg-white/[0.06] dark:text-slate-300">
+              <Upload className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            </div>
+            <span>Import</span>
+          </button>
+        )}
+
+        {/* Export Button */}
         <button
           type="button"
-          onClick={() => setImportOpen(true)}
-          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-2xl border border-slate-200 bg-white px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 focus-within:border-[#E8C16D] active:scale-[0.98] shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-white dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04]"
+          onClick={onExport}
+          disabled={isExporting}
+          className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#FFF3D6] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer disabled:opacity-50 shrink-0 dark:border-[#F5C451]/50 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:ring-[#F5C451]/20 dark:hover:bg-[#F5C451]/25 ${
+            mobileStacked ? "flex-1 sm:flex-none" : ""
+          }`}
+          title="Export inventory"
         >
-          <div className="grid h-4.5 w-4.5 sm:h-5 sm:w-5 place-items-center rounded-md bg-slate-100 text-slate-700 shrink-0 dark:bg-white/[0.06] dark:text-slate-300">
-            <Upload className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+          <div className="grid h-4.5 w-4.5 sm:h-5 sm:w-5 place-items-center rounded-md bg-[#FFF3D6] text-[#B88728] shrink-0 dark:bg-[#F5C451]/20 dark:text-[#F5C451]">
+            <Download className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
           </div>
-          <span>Import</span>
+          <span>{isExporting ? "Exporting..." : "Export"}</span>
         </button>
-      )}
 
-      {/* Export Button */}
-      <button
-        type="button"
-        onClick={onExport}
-        disabled={isExporting}
-        className="inline-flex items-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#FFF3D6] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer disabled:opacity-50 shrink-0 dark:border-[#F5C451]/50 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:ring-[#F5C451]/20 dark:hover:bg-[#F5C451]/25"
-        title="Export inventory"
-      >
-        <div className="grid h-4.5 w-4.5 sm:h-5 sm:w-5 place-items-center rounded-md bg-[#FFF3D6] text-[#B88728] shrink-0 dark:bg-[#F5C451]/20 dark:text-[#F5C451]">
-          <Download className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-        </div>
-        <span>{isExporting ? "Exporting..." : "Export"}</span>
-      </button>
-
-      {/* Refresh / Reset Button */}
-      <button
-        type="button"
-        onClick={() => {
-          setFilters((prev) => ({
-            ...prev,
-            page: 1,
-            search: "",
-            warehouseId: "",
-            status: "",
-          }));
-          onRefresh();
-        }}
-        className="inline-flex items-center justify-center h-8.5 sm:h-10 w-8.5 sm:w-10 rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-100 text-slate-700 transition-all shadow-xs active:scale-[0.98] cursor-pointer shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
-        title="Reset & Refresh Inventory"
-      >
-        <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-      </button>
+        {/* Refresh / Reset Button */}
+        <button
+          type="button"
+          onClick={() => {
+            setFilters((prev) => ({
+              ...prev,
+              page: 1,
+              search: "",
+              warehouseId: "",
+              status: "",
+            }));
+            onRefresh();
+          }}
+          className="inline-flex items-center justify-center h-9 sm:h-10 w-9 sm:w-10 rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-100 text-slate-700 transition-all shadow-xs active:scale-[0.98] cursor-pointer shrink-0 ml-auto sm:ml-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
+          title="Reset & Refresh Inventory"
+        >
+          <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+        </button>
+      </div>
     </div>
   );
 
@@ -220,20 +241,23 @@ const InventoryToolbar = ({
           </div>
         </div>
 
-        {/* Laptop / Tablet / Mobile View (< xl, e.g. 1024px): 2 Balanced Rows */}
-        <div className="xl:hidden space-y-2.5 sm:space-y-3">
+        {/* Laptop / Tablet / Mobile View (< xl, e.g. 1024px) */}
+        <div className="xl:hidden space-y-2 sm:space-y-3">
           {/* Row 1: Search + Warehouse + Status */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
-            {renderSearch("flex-1 min-w-[200px]")}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-              {renderWarehouse()}
-              {renderStatus()}
+            {renderSearch("w-full sm:flex-1 sm:min-w-[200px]")}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-2.5">
+              {renderWarehouse("w-full sm:w-auto shrink-0", true)}
+              {renderStatus("w-full sm:w-auto shrink-0", true)}
             </div>
           </div>
 
-          {/* Row 2: Action Buttons (left-aligned across tablet & laptop views) */}
-          <div className="flex items-center justify-start">
-            {renderActions("flex flex-wrap items-center gap-1.5 sm:gap-2.5")}
+          {/* Row 2: Action Buttons */}
+          <div className="flex items-center justify-start w-full">
+            {renderActions(
+              "flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-2.5 w-full sm:w-auto",
+              true
+            )}
           </div>
         </div>
       </div>

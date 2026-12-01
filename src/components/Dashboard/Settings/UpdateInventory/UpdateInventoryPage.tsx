@@ -608,8 +608,7 @@ export default function UpdateInventoryPage() {
     <DashboardLayout title="Update Inventory">
       <div
         ref={containerRef}
-        style={isDesktop && targetHeight ? { height: targetHeight } : undefined}
-        className="w-full space-y-4 sm:space-y-5 font-sans pb-8 lg:pb-0 lg:flex lg:flex-col lg:overflow-hidden"
+        className="w-full flex flex-col gap-4 sm:gap-5 font-sans max-w-[1600px] mx-auto pb-8 lg:pb-0 lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
       >
         {/* Header + Scanner Card */}
         <section className="w-full shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 shadow-sm space-y-4">

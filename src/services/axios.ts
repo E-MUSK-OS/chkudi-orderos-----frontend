@@ -2,7 +2,7 @@ import axios from "axios";
 
 import { API_BASE_URL } from "@/lib/config";
 import { verifyClientActionPermission } from "./api";
-import { handleAuthFailure } from "@/utils/auth";
+import { handleAuthFailure, refreshAuthSession, requestStepUpAuth } from "@/utils/auth";
 
 const axiosInstance = axios.create({
   baseURL: API_BASE_URL,
@@ -36,10 +36,37 @@ axiosInstance.interceptors.response.use(
     return response;
   },
   async (error) => {
-    if (error.response?.status === 401) {
-      const url = error.config?.url || "";
-      if (!url.includes("/auth/login")) {
+    const originalRequest = error.config as (typeof error.config & { _retry?: boolean }) | undefined;
+    const url = originalRequest?.url || "";
+    const isAuthAttempt =
+      url.includes("/auth/login") ||
+      url.includes("/auth/verify-login-otp") ||
+      url.includes("/auth/remember-login") ||
+      url.includes("/auth/step-up") ||
+      url.includes("/auth/refresh-token");
+
+    if (error.response?.status === 401 && !isAuthAttempt) {
+      if (originalRequest && !originalRequest._retry) {
+        originalRequest._retry = true;
+        const freshToken = await refreshAuthSession();
+        if (freshToken) {
+          return axiosInstance(originalRequest);
+        }
+      } else {
         handleAuthFailure();
+      }
+    }
+
+    if (
+      error.response?.status === 403 &&
+      error.response?.data?.code === "STEP_UP_REQUIRED" &&
+      originalRequest &&
+      !originalRequest._retry
+    ) {
+      originalRequest._retry = true;
+      const freshToken = await requestStepUpAuth();
+      if (freshToken) {
+        return axiosInstance(originalRequest);
       }
     }
 

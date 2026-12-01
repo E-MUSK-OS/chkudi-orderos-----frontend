@@ -4,6 +4,7 @@ import { getCurrentUser, setCurrentUserPermissions } from "@/utils/pagePermissio
 let isRedirecting = false;
 let isExplicitLogout = false;
 let rememberRestorePromise: Promise<string | null> | null = null;
+let refreshSessionPromise: Promise<string | null> | null = null;
 
 export const STEP_UP_EVENT = "orderos:step-up-required";
 export const SKIP_AUTO_LOGIN_KEY = "orderos_skip_auto_login";
@@ -22,9 +23,7 @@ const readCsrfFromDocument = (): string => {
   return "";
 };
 
-export const ensureCsrfToken = async (): Promise<string> => {
-  const existing = readCsrfFromDocument();
-  if (existing) return existing;
+const fetchFreshCsrfToken = async (): Promise<string> => {
   if (typeof window === "undefined") return "";
   try {
     const res = await fetch(`${API_BASE_URL}/auth/csrf-token`, {
@@ -39,6 +38,12 @@ export const ensureCsrfToken = async (): Promise<string> => {
   }
 };
 
+export const ensureCsrfToken = async (): Promise<string> => {
+  const existing = readCsrfFromDocument();
+  if (existing) return existing;
+  return fetchFreshCsrfToken();
+};
+
 /**
  * Attempts to restore a session once using the HttpOnly Remember Me cookie.
  * Uses an in-flight singleton mutex so parallel 401 requests never trigger duplicate rotations.
@@ -49,17 +54,26 @@ export const tryRememberMeRestore = async (): Promise<string | null> => {
 
   rememberRestorePromise = (async () => {
     try {
-      const csrfToken = await ensureCsrfToken();
-      const res = await fetch(`${API_BASE_URL}/auth/remember-login`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          "ngrok-skip-browser-warning": "true",
-          ...(csrfToken ? { "X-CSRF-Token": csrfToken } : {}),
-        },
-        body: JSON.stringify({}),
-      });
+      let csrfToken = await ensureCsrfToken();
+      const postRememberLogin = (token: string) =>
+        fetch(`${API_BASE_URL}/auth/remember-login`, {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+            "ngrok-skip-browser-warning": "true",
+            ...(token ? { "X-CSRF-Token": token } : {}),
+          },
+          body: JSON.stringify({}),
+        });
+
+      let res = await postRememberLogin(csrfToken);
+      if (res.status === 403) {
+        csrfToken = await fetchFreshCsrfToken();
+        if (csrfToken) {
+          res = await postRememberLogin(csrfToken);
+        }
+      }
 
       if (!res.ok) return null;
       const json = await res.json().catch(() => null);
@@ -79,6 +93,46 @@ export const tryRememberMeRestore = async (): Promise<string | null> => {
   })();
 
   return rememberRestorePromise;
+};
+
+/**
+ * Shared singleton session-refresh mutex used by api.ts, fetchWithAuth, and axios.ts.
+ * Prevents parallel 401 responses from racing against single-use refresh token rotation.
+ */
+export const refreshAuthSession = async (): Promise<string | null> => {
+  if (typeof window === "undefined" || isExplicitLogout) return null;
+  if (refreshSessionPromise) return refreshSessionPromise;
+
+  refreshSessionPromise = (async () => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/auth/refresh-token`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "true",
+        },
+        body: JSON.stringify({}),
+      });
+
+      if (!res.ok) {
+        throw new Error("Refresh token expired or invalid");
+      }
+
+      await res.json().catch(() => null);
+      setToken("");
+      return "cookie-session";
+    } catch {
+      const restored = await tryRememberMeRestore();
+      if (restored) return restored;
+      handleAuthFailure();
+      return null;
+    } finally {
+      refreshSessionPromise = null;
+    }
+  })();
+
+  return refreshSessionPromise;
 };
 
 /**
@@ -169,17 +223,26 @@ export const logout = async () => {
   } catch {}
 
   try {
-    const csrfToken = await ensureCsrfToken();
-    await fetch(`${API_BASE_URL}/auth/logout`, {
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-        "ngrok-skip-browser-warning": "true",
-        ...(csrfToken ? { "X-CSRF-Token": csrfToken } : {}),
-      },
-      body: JSON.stringify({}),
-    }).catch(() => null);
+    let csrfToken = await ensureCsrfToken();
+    const postLogout = (token: string) =>
+      fetch(`${API_BASE_URL}/auth/logout`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "true",
+          ...(token ? { "X-CSRF-Token": token } : {}),
+        },
+        body: JSON.stringify({}),
+      });
+
+    const res = await postLogout(csrfToken).catch(() => null);
+    if (res && res.status === 403) {
+      csrfToken = await fetchFreshCsrfToken();
+      if (csrfToken) {
+        await postLogout(csrfToken).catch(() => null);
+      }
+    }
   } catch {}
 
   setCurrentUserPermissions(null);

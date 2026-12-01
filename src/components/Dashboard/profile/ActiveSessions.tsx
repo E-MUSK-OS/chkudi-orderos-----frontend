@@ -55,6 +55,10 @@ export default function ActiveSessions() {
     }
   };
 
+  if (sessions.length === 0) {
+    return null;
+  }
+
   return (
     <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-5 sm:p-7 shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-white/[0.06]">
@@ -95,56 +99,46 @@ export default function ActiveSessions() {
       </div>
 
       <div className="mt-5 space-y-3">
-        {loading ? (
-          <p className="text-xs text-slate-400 py-4 text-center">
-            Loading active persistent devices...
-          </p>
-        ) : sessions.length === 0 ? (
-          <p className="text-xs text-slate-500 dark:text-slate-400 py-4 text-center">
-            No persistent &ldquo;Remember me&rdquo; devices are currently active for this account.
-          </p>
-        ) : (
-          sessions.map((s) => (
-            <div
-              key={s.id}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-slate-100 dark:border-white/[0.06] bg-slate-50/60 dark:bg-[#0B0F17]/60"
-            >
-              <div className="flex items-start gap-3">
-                <Laptop
-                  size={18}
-                  className="mt-0.5 shrink-0 text-[#B88728] dark:text-[#F5C451]"
-                />
-                <div className="space-y-0.5">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-[#0A0E1A] dark:text-white">
-                      {s.deviceLabel}
+        {sessions.map((s) => (
+          <div
+            key={s.id}
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-slate-100 dark:border-white/[0.06] bg-slate-50/60 dark:bg-[#0B0F17]/60"
+          >
+            <div className="flex items-start gap-3">
+              <Laptop
+                size={18}
+                className="mt-0.5 shrink-0 text-[#B88728] dark:text-[#F5C451]"
+              />
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-bold text-[#0A0E1A] dark:text-white">
+                    {s.deviceLabel}
+                  </span>
+                  {s.isCurrentDevice && (
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20">
+                      This Device
                     </span>
-                    {s.isCurrentDevice && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20">
-                        This Device
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    IP: {s.ipTruncated} · Last active:{" "}
-                    {new Date(s.lastUsedAt).toLocaleString()} · Expires:{" "}
-                    {new Date(s.expiresAt).toLocaleDateString()}
-                  </p>
+                  )}
                 </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  IP: {s.ipTruncated} · Last active:{" "}
+                  {new Date(s.lastUsedAt).toLocaleString()} · Expires:{" "}
+                  {new Date(s.expiresAt).toLocaleDateString()}
+                </p>
               </div>
-
-              <button
-                type="button"
-                onClick={() => handleRevokeOne(s)}
-                disabled={revokingId === s.id}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10 border border-rose-200/70 dark:border-rose-500/20 cursor-pointer self-start sm:self-center"
-              >
-                <Trash2 size={13} />
-                {revokingId === s.id ? "Revoking..." : "Revoke"}
-              </button>
             </div>
-          ))
-        )}
+
+            <button
+              type="button"
+              onClick={() => handleRevokeOne(s)}
+              disabled={revokingId === s.id}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10 border border-rose-200/70 dark:border-rose-500/20 cursor-pointer self-start sm:self-center"
+            >
+              <Trash2 size={13} />
+              {revokingId === s.id ? "Revoking..." : "Revoke"}
+            </button>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { API_BASE_URL } from "@/lib/config";
 import { getCurrentUser, getPagePermission, getSlugFromPathname } from "@/utils/pagePermissions";
-import { handleAuthFailure, requestStepUpAuth, setToken, tryRememberMeRestore } from "@/utils/auth";
+import { handleAuthFailure, refreshAuthSession, requestStepUpAuth, tryRememberMeRestore } from "@/utils/auth";
 import { toast } from "sonner";
 
 export function verifyClientActionPermission(endpoint: string, method: string): boolean {
@@ -59,51 +59,6 @@ const BASE_URL = API_BASE_URL;
 interface ApiOptions extends RequestInit {
   token?: string;
   signal?: AbortSignal;
-}
-
-let isRefreshing = false;
-let refreshPromise: Promise<string | null> | null = null;
-
-async function refreshAccessToken(): Promise<string | null> {
-  if (typeof window === "undefined") return null;
-
-  if (isRefreshing && refreshPromise) {
-    return refreshPromise;
-  }
-
-  isRefreshing = true;
-  refreshPromise = (async () => {
-    try {
-      const res = await fetch(`${BASE_URL}/auth/refresh-token`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          "ngrok-skip-browser-warning": "true",
-        },
-        body: JSON.stringify({}),
-      });
-
-      if (!res.ok) {
-        throw new Error("Refresh token expired or invalid");
-      }
-
-      await res.json().catch(() => null);
-      setToken("");
-      return "cookie-session";
-    } catch (err) {
-      const restored = await tryRememberMeRestore();
-      if (restored) return restored;
-      console.warn("Session expired. Please log in again:", err);
-      handleAuthFailure();
-      return null;
-    } finally {
-      isRefreshing = false;
-      refreshPromise = null;
-    }
-  })();
-
-  return refreshPromise;
 }
 
 async function request<T>(
@@ -165,7 +120,7 @@ async function request<T>(
 
     // 3. For any other protected endpoint: try refresh (or remember-me restore) if not already retrying
     if (!isRetry) {
-      const freshToken = await refreshAccessToken();
+      const freshToken = await refreshAuthSession();
       if (freshToken) {
         return request<T>(endpoint, { ...options, token: freshToken }, true);
       }
@@ -242,14 +197,13 @@ export const api = {
       headers: extraHeaders,
     }),
 
-  download: async (url: string, token?: string): Promise<Blob> => {
-    let effectiveToken = token;
-    if (!effectiveToken && typeof window !== "undefined") {
-      effectiveToken = localStorage.getItem("accessToken") || undefined;
-    }
+  download: async (url: string, token?: string, isRetry = false): Promise<Blob> => {
+    const effectiveToken =
+      token && token !== "cookie-session" ? token : undefined;
 
-    let response = await fetch(`${BASE_URL}${url}`, {
+    const response = await fetch(`${BASE_URL}${url}`, {
       method: "GET",
+      credentials: "include",
       headers: {
         "ngrok-skip-browser-warning": "true",
         ...(effectiveToken && {
@@ -259,12 +213,25 @@ export const api = {
     });
 
     if (response.status === 401) {
-      const freshToken = await refreshAccessToken();
-      if (freshToken) {
-        return api.download(url, freshToken);
+      if (!isRetry) {
+        const freshToken = await refreshAuthSession();
+        if (freshToken) {
+          return api.download(url, freshToken, true);
+        }
       }
       handleAuthFailure();
       throw new Error("Session expired. Please log in again.");
+    }
+
+    if (response.status === 403 && !isRetry) {
+      const cloned = response.clone();
+      const errJson = await cloned.json().catch(() => null);
+      if (errJson?.code === "STEP_UP_REQUIRED") {
+        const freshToken = await requestStepUpAuth();
+        if (freshToken) {
+          return api.download(url, freshToken, true);
+        }
+      }
     }
 
     if (!response.ok) {

@@ -463,7 +463,7 @@ export default function Sidebar({
                 paddingRight: "10px",
               }}
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex min-w-0 flex-1 items-center gap-2.5">
                 {item.icon && (
                   <item.icon
                     size={iconSize}
@@ -475,7 +475,9 @@ export default function Sidebar({
                 )}
 
                 {!sidebarCollapsed && (
-                  <span className={`truncate ${itemFontSize}`}>{item.label}</span>
+                  <span title={item.label} className={`truncate ${itemFontSize}`}>
+                    {item.label}
+                  </span>
                 )}
               </div>
 
@@ -548,7 +550,7 @@ export default function Sidebar({
             paddingRight: "10px",
           }}
         >
-          <div className="flex items-center gap-2.5">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
             {item.icon && (
               <item.icon
                 size={iconSize}
@@ -560,7 +562,9 @@ export default function Sidebar({
             )}
 
             {!sidebarCollapsed && (
-              <span className={`truncate ${itemFontSize}`}>{item.label}</span>
+              <span title={item.label} className={`truncate ${itemFontSize}`}>
+                {item.label}
+              </span>
             )}
           </div>
         </button>

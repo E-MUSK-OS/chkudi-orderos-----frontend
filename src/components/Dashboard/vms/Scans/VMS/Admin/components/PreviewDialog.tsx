@@ -38,6 +38,7 @@ export default function PreviewDialog({ open, onOpenChange, item }: Props) {
 
     try {
       const response = await fetch(getFullUrl(item.videoUrl)!, {
+        credentials: "include",
         headers: {
           "ngrok-skip-browser-warning": "true",
         },

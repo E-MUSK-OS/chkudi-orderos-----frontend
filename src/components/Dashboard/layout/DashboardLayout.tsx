@@ -20,7 +20,6 @@ import {
   getFirstAllowedRoute,
   type UserPermissions,
 } from "@/utils/pagePermissions";
-import { pruneExpiredIndexedDB } from "@/utils/indexedDbPruner";
 
 interface DashboardLayoutProps {
   title: string;
@@ -35,8 +34,12 @@ export default function DashboardLayout({
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
-  const [currentUser, setCurrentUser] = useState<UserPermissions | null>(null);
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+  const [currentUser, setCurrentUser] = useState<UserPermissions | null>(() =>
+    getCurrentUser()
+  );
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(() =>
+    getCurrentUser() ? true : null
+  );
 
   useEffect(() => {
     const existingMemUser = getCurrentUser();
@@ -107,13 +110,10 @@ export default function DashboardLayout({
     };
     socket.on("clientConfig:updated", handleClientConfigSocket);
 
-    // Silently refresh workspace client configuration in memory
-    clientConfigurationService.getClientConfig().catch(() => {});
-
-    // Silently run 7-day auto-cleanup for IndexedDB (Amazon, Flipkart, Myntra & legacy IDB)
-    pruneExpiredIndexedDB().catch((err) => {
-      console.debug("IndexedDB 7-day auto-prune notice:", err);
-    });
+    // Fetch workspace client configuration once into memory (socket listener keeps it fresh)
+    if (!clientConfigurationService.getLocalCachedConfig()) {
+      clientConfigurationService.getClientConfig().catch(() => {});
+    }
 
     const handleStorage = () => {
       setCurrentUser(getCurrentUser());

@@ -661,9 +661,9 @@ export default function MasterMaterialProfile() {
 
   return (
     <DashboardLayout title="Master Material Profile">
-      <div className="space-y-4 sm:space-y-6 font-sans text-slate-900 dark:text-slate-100 max-w-[1600px] mx-auto">
+      <div className="flex flex-col gap-4 sm:gap-5 font-sans text-slate-900 dark:text-slate-100 max-w-[1600px] mx-auto lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
         {/* Header Card */}
-        <div className="rounded-3xl border border-[#E7E0D2] bg-white p-4 sm:p-7 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
+        <div className="shrink-0 rounded-3xl border border-[#E7E0D2] bg-white p-4 sm:p-7 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
           <div className="space-y-1.5 min-w-0 max-w-2xl">
             <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
               Master Material Profile
@@ -677,8 +677,7 @@ export default function MasterMaterialProfile() {
         {/* Main Table Card Container (stops at top when Global Search reaches top) */}
         <div
           ref={containerRef}
-          style={isDesktop && targetHeight ? { height: targetHeight } : undefined}
-          className="flex flex-col rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-visible"
+          className="flex-1 min-h-0 max-h-[65dvh] lg:max-h-none flex flex-col rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden"
         >
           {/* Toolbar */}
           <div className="shrink-0 p-3.5 sm:p-5 border-b border-[#EAE4D8] dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">

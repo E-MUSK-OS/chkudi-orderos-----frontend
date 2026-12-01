@@ -21,6 +21,8 @@ export default function ForgotPasswordOtpForm({
 }: ForgotPasswordOtpFormProps) {
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [timer, setTimer] = useState(60);
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [isResending, setIsResending] = useState(false);
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -44,6 +46,10 @@ export default function ForgotPasswordOtpForm({
   ) => {
     if (e.key === "Backspace" && !otp[index] && index > 0) {
       inputRefs.current[index - 1]?.focus();
+    }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleVerify();
     }
   };
 
@@ -78,6 +84,7 @@ export default function ForgotPasswordOtpForm({
   }, [timer]);
 
   const handleVerify = async () => {
+    if (isVerifying) return;
     const code = otp.join("");
 
     if (code.length !== 6) {
@@ -86,6 +93,7 @@ export default function ForgotPasswordOtpForm({
     }
 
     try {
+      setIsVerifying(true);
       const response = await authService.verifyOtp({
         email,
         otp: code,
@@ -108,11 +116,15 @@ export default function ForgotPasswordOtpForm({
       } else {
         toast.error("Something went wrong.");
       }
+    } finally {
+      setIsVerifying(false);
     }
   };
 
   const handleResend = async () => {
+    if (isResending) return;
     try {
+      setIsResending(true);
       const response = await authService.sendOtp({
         email,
         purpose: "FORGOT_PASSWORD",
@@ -125,6 +137,8 @@ export default function ForgotPasswordOtpForm({
       if (error instanceof Error) {
         toast.error(error.message);
       }
+    } finally {
+      setIsResending(false);
     }
   };
 
@@ -206,6 +220,7 @@ export default function ForgotPasswordOtpForm({
           <Button
             type="button"
             onClick={handleVerify}
+            loading={isVerifying}
             rightIcon={<span className="text-[#E8C170] dark:text-[#080B11]">→</span>}
           >
             Verify OTP
@@ -222,6 +237,8 @@ export default function ForgotPasswordOtpForm({
             </p>
           ) : (
             <button
+              type="button"
+              disabled={isResending}
               onClick={handleResend}
               className="
                 text-xs sm:text-sm font-semibold
@@ -229,10 +246,11 @@ export default function ForgotPasswordOtpForm({
                 hover:text-[#B88A2C]
                 dark:text-[#F5C451]
                 dark:hover:text-[#F5C451]/80
+                disabled:opacity-50
                 cursor-pointer
               "
             >
-              Resend OTP
+              {isResending ? "Sending..." : "Resend OTP"}
             </button>
           )}
         </div>

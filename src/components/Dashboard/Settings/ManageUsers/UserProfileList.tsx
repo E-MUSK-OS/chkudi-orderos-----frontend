@@ -192,7 +192,10 @@ export default function UserProfileList() {
   };
 
   return (
-    <div ref={containerRef} className="flex flex-col gap-4 sm:gap-6 font-sans text-slate-900 dark:text-slate-100">
+    <div
+      ref={containerRef}
+      className="flex flex-col gap-3 sm:gap-4 font-sans text-slate-900 dark:text-slate-100 max-w-[1600px] mx-auto lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
+    >
       {/* Top Header Card matching Material Profile & Company Profile */}
       <div
         ref={headerCardRef}
@@ -227,12 +230,7 @@ export default function UserProfileList() {
       </div>
 
       {/* Lower Section (Toolbar + Cards Grid Container) - stops scrolling from Toolbar as shown in img-1 */}
-      <div
-        className="flex flex-col gap-4 sm:gap-6 min-h-0"
-        style={{
-          maxHeight: isDesktop && targetHeight ? `${targetHeight}px` : undefined,
-        }}
-      >
+      <div className="flex-1 min-h-0 flex flex-col gap-3 sm:gap-4">
         {/* Toolbar: Global Search + Sort */}
         <div ref={toolbarRef} className="shrink-0">
           <UserToolbar
@@ -255,13 +253,8 @@ export default function UserProfileList() {
         </div>
 
         {/* Cards Grid Container matching OrderOS layout */}
-        <div
-          className="flex flex-col min-h-0 flex-1"
-          style={{
-            maxHeight: isDesktop && tableMaxHeight ? `${tableMaxHeight}px` : undefined,
-          }}
-        >
-          <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm flex flex-col min-h-0 max-h-full overflow-hidden">
+        <div className="flex flex-col min-h-0 flex-1 max-h-[65dvh] lg:max-h-none">
+          <div className="flex-1 rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm flex flex-col min-h-0 max-h-full overflow-hidden">
             <div
               ref={cardsContainerRef}
               className="w-full min-h-0 sm:overflow-y-auto custom-scrollbar flex-1 p-4 sm:p-7"

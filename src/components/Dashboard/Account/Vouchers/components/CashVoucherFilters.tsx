@@ -135,7 +135,7 @@ export default function CashVoucherFilters({
       </div>
 
       {/* Right Columns & Table Options */}
-      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0 w-full sm:w-auto justify-start sm:justify-end">
         <div ref={columnsRef} className="relative">
           <button
             type="button"
@@ -147,7 +147,7 @@ export default function CashVoucherFilters({
           </button>
 
           {columnsOpen && (
-            <div className="absolute right-0 mt-2 w-52 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 z-50">
+            <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-52 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 z-50">
               <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D]">
                 Visible Columns
               </div>
@@ -180,7 +180,7 @@ export default function CashVoucherFilters({
           </button>
 
           {settingsOpen && (
-            <div className="absolute right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 z-50">
+            <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 z-50">
               <button
                 type="button"
                 onClick={() => {

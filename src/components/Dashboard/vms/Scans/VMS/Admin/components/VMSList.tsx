@@ -219,6 +219,7 @@ const VMSList: React.FC<VMSListProps> = ({ tableContainerRef }) => {
     if (item.videoUrl) {
       try {
         const response = await fetch(getFullUrl(item.videoUrl)!, {
+          credentials: "include",
           headers: {
             "ngrok-skip-browser-warning": "true",
           },

@@ -201,18 +201,20 @@ export default function SettingMasters() {
 
   return (
     <DashboardLayout title="Setting Masters">
-      <div className="space-y-4 sm:space-y-5 w-full">
+      <div className="flex flex-col gap-4 sm:gap-5 w-full max-w-[1600px] mx-auto lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
         {/* Header */}
-        <SettingMastersHeader
-          activeGroupName={selectedGroup?.label}
-          totalGroupsCount={groups.length}
-          totalOptionsCount={options.length}
-        />
+        <div className="shrink-0">
+          <SettingMastersHeader
+            activeGroupName={selectedGroup?.label}
+            totalGroupsCount={groups.length}
+            totalOptionsCount={options.length}
+          />
+        </div>
 
         {/* Two-Panel Layout matching user reference image */}
-        <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 items-start w-full">
+        <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-4 sm:gap-5 items-stretch w-full">
           {/* Left Panel: Values for selected group - expanded width */}
-          <div className="flex-1 w-full min-w-0 h-auto lg:h-[680px]">
+          <div className="flex-1 w-full min-w-0 min-h-0 h-[520px] lg:h-full">
             <GroupValuesPanel
               selectedGroup={selectedGroup}
               options={options}
@@ -226,7 +228,7 @@ export default function SettingMasters() {
           </div>
 
           {/* Right Panel: Field Groups - compact width */}
-          <div className="w-full lg:w-[320px] xl:w-[350px] shrink-0 h-auto lg:h-[680px]">
+          <div className="w-full lg:w-[320px] xl:w-[350px] shrink-0 min-h-0 h-[420px] lg:h-full">
             <FieldGroupsPanel
               groups={liveGroups}
               selectedGroup={selectedGroup}

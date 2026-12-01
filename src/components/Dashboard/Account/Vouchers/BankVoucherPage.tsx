@@ -258,10 +258,7 @@ export default function BankVoucherPage() {
     <DashboardLayout title="Bank Voucher">
       <div
         ref={containerRef}
-        className="flex flex-col gap-4 font-sans max-w-[1600px] mx-auto min-h-0"
-        style={{
-          maxHeight: isDesktop && targetHeight ? `${targetHeight}px` : undefined,
-        }}
+        className="flex flex-col gap-3 sm:gap-4 font-sans max-w-[1600px] mx-auto lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
       >
         {/* Page Header Card matching OrderOS theme */}
         <div ref={headerCardRef} className="shrink-0">
@@ -281,7 +278,7 @@ export default function BankVoucherPage() {
                 type="button"
                 onClick={handleDownloadExcel}
                 disabled={downloading}
-                className="inline-flex min-h-[38px] sm:h-11 items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs disabled:opacity-60"
+                className="inline-flex w-full sm:w-auto min-h-[38px] sm:h-11 items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs disabled:opacity-60"
               >
                 {downloading ? (
                   <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
@@ -303,7 +300,7 @@ export default function BankVoucherPage() {
               <button
                 type="button"
                 onClick={() => router.push(`${BASE_ROUTE}/new`)}
-                className="inline-flex min-h-[38px] sm:h-11 items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
+                className="inline-flex flex-1 sm:flex-none min-h-[38px] sm:h-11 items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
               >
                 <PlusCircle className="h-4 w-4 shrink-0 stroke-[2.5]" />
                 <span>Create</span>
@@ -334,12 +331,7 @@ export default function BankVoucherPage() {
           />
         </div>
 
-        <div
-          className="flex flex-col min-h-0"
-          style={{
-            maxHeight: isDesktop && tableMaxHeight ? `${tableMaxHeight}px` : undefined,
-          }}
-        >
+        <div className="flex-1 min-h-0 flex flex-col max-h-[65dvh] lg:max-h-none">
           <BankVoucherTable
             vouchers={vouchers}
             loading={loading}

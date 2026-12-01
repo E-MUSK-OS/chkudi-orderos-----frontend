@@ -24,18 +24,19 @@ export default function AccountLockChecker() {
       } catch (error) {
         const message =
           error instanceof Error ? error.message : "Something went wrong";
+        const lowerMsg = message.toLowerCase();
 
-        if (message === "Your account has been locked by administrator.") {
+        if (lowerMsg.includes("locked") || lowerMsg.includes("account is inactive")) {
           toast.error(message);
           setTimeout(() => {
             logout();
           }, 1000);
         } else if (
-          message.includes("401") ||
-          message.includes("Unauthorized") ||
-          message.includes("jwt") ||
-          message.includes("token") ||
-          message.includes("Session expired")
+          lowerMsg.includes("401") ||
+          lowerMsg.includes("unauthorized") ||
+          lowerMsg.includes("jwt") ||
+          lowerMsg.includes("token") ||
+          lowerMsg.includes("session expired")
         ) {
           handleAuthFailure();
         }
