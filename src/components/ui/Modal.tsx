@@ -10,7 +10,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 
-type ModalSize = "sm" | "md" | "lg" | "xl" | "2xl" | "4xl";
+type ModalSize = "sm" | "md" | "lg" | "xl" | "2xl" | "4xl" | "full";
 
 interface ModalProps {
   open: boolean;
@@ -38,6 +38,7 @@ const sizeClasses: Record<ModalSize, string> = {
   xl: "w-full max-w-[calc(100vw-24px)] sm:max-w-4xl",
   "2xl": "w-full max-w-[calc(100vw-24px)] sm:max-w-5xl",
   "4xl": "w-full max-w-[calc(100vw-24px)] sm:max-w-6xl",
+  full: "w-full max-w-[calc(100vw-24px)] sm:max-w-[94vw]",
 };
 
 export default function Modal({

@@ -72,8 +72,8 @@ export default function SalesReportView() {
     return found ? found.key : null;
   }, [searchParams]);
 
-  // Automatically open Reports List drawer on page load
-  const [drawerOpen, setDrawerOpen] = useState(true);
+  // Open Reports List drawer on load only when no report is selected
+  const [drawerOpen, setDrawerOpen] = useState(() => !resolveKeyFromUrl());
   const [selectedKey, setSelectedKey] = useState<SalesReportKey | null>(() =>
     resolveKeyFromUrl()
   );
@@ -88,6 +88,7 @@ export default function SalesReportView() {
   const [expandedParties, setExpandedParties] = useState<Record<string, boolean>>({});
   const [activePartyModal, setActivePartyModal] = useState<SalesReportPartyGroup | null>(null);
   const [modalStatusFilter, setModalStatusFilter] = useState("All");
+  const [modalExportOpen, setModalExportOpen] = useState(false);
 
   // Sales Summary specific states
   const [selectedParty, setSelectedParty] = useState("All");
@@ -497,6 +498,9 @@ export default function SalesReportView() {
   const handleSelectReport = (key: SalesReportKey) => {
     const next = selectedKey === key ? null : key;
     setSelectedKey(next);
+    if (next) {
+      setDrawerOpen(false);
+    }
     if (!next) {
       router.replace(pathname, { scroll: false });
     } else {
@@ -1293,35 +1297,235 @@ export default function SalesReportView() {
     );
   }, [activePartyModal, modalStatusFilter]);
 
-  const handleExportPartyModalExcel = () => {
+  const handleExportPartyModalExcel = async () => {
     if (!activePartyModal || filteredModalItems.length === 0) {
       toast.info("No invoice records to export.");
       return;
     }
-    const rows = filteredModalItems.map((it, idx) => ({
-      "Sr No": idx + 1,
-      "Invoice No": it.invoiceNo,
-      "Invoice Type": it.invoiceType,
-      Date: fmtDate(it.date),
-      Qty: it.qty,
-      "Taxable Amount": it.taxableAmount,
-      "GST Amount": it.gstAmount,
-      "Credit Note": it.creditNoteAmount || 0,
-      "TDS Amount": it.tdsAmount || 0,
-      "Net Amount": it.netAmount,
-      "Received Amount": it.receivedAmount,
-      "Pending Amount": it.pendingAmount,
-      "Payment Status": it.paymentStatus || "Due",
-      "Due Date": fmtDate(it.dueDate),
-    }));
-    const ws = XLSX.utils.json_to_sheet(rows);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Invoices");
-    XLSX.writeFile(
-      wb,
-      `${activePartyModal.partyName.replace(/\s+/g, "_")}-invoices-${format(new Date(), "yyyy-MM-dd")}.xlsx`
-    );
-    toast.success("Exported party invoices Excel.");
+    try {
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet("Invoices");
+      const headers = [
+        "Date",
+        "Invoice No",
+        "Invoice Type",
+        "Qty",
+        "Taxable Amount",
+        "GST Amount",
+        "Credit Note",
+        "TDS Amount",
+        "Net Amount",
+        "Received Amount",
+        "Pending Amount",
+        "Payment Status",
+      ];
+      const numFmt = "#,##,##0.00";
+      const headerRow = ws.addRow(headers);
+      headerRow.font = { bold: true, size: 11 };
+      headerRow.height = 22;
+      headerRow.eachCell((cell) => {
+        cell.fill = {
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: "FFF3F4F6" },
+        };
+        cell.border = {
+          top: { style: "thin", color: { argb: "FFD1D5DB" } },
+          bottom: { style: "thin", color: { argb: "FF9CA3AF" } },
+          left: { style: "thin", color: { argb: "FFE5E7EB" } },
+          right: { style: "thin", color: { argb: "FFE5E7EB" } },
+        };
+      });
+      ws.autoFilter = {
+        from: { row: 1, column: 1 },
+        to: { row: 1, column: headers.length },
+      };
+
+      let sumQty = 0;
+      let sumTax = 0;
+      let sumGst = 0;
+      let sumCn = 0;
+      let sumTds = 0;
+      let sumNet = 0;
+      let sumRec = 0;
+      let sumPend = 0;
+
+      filteredModalItems.forEach((it) => {
+        const qty = Number(it.qty || 0);
+        const tax = Number(it.taxableAmount || 0);
+        const gst = Number(it.gstAmount || 0);
+        const cn = Number(it.creditNoteAmount || 0);
+        const tds = Number(it.tdsAmount || 0);
+        const net = Number(it.netAmount || 0);
+        const rec = Number(it.receivedAmount || 0);
+        const pend = Number(it.pendingAmount || 0);
+        sumQty += qty;
+        sumTax += tax;
+        sumGst += gst;
+        sumCn += cn;
+        sumTds += tds;
+        sumNet += net;
+        sumRec += rec;
+        sumPend += pend;
+
+        const r = ws.addRow([
+          fmtDate(it.date),
+          it.invoiceNo,
+          it.invoiceType || "",
+          qty,
+          tax,
+          gst,
+          cn,
+          tds,
+          net,
+          rec,
+          pend,
+          it.paymentStatus || "Due",
+        ]);
+        r.eachCell((cell, colNumber) => {
+          cell.border = {
+            top: { style: "thin", color: { argb: "FFE5E7EB" } },
+            bottom: { style: "thin", color: { argb: "FFE5E7EB" } },
+            left: { style: "thin", color: { argb: "FFE5E7EB" } },
+            right: { style: "thin", color: { argb: "FFE5E7EB" } },
+          };
+          if (colNumber >= 4 && colNumber <= 11) {
+            cell.numFmt = numFmt;
+            cell.alignment = { vertical: "middle", horizontal: "right" };
+          } else {
+            cell.alignment = { vertical: "middle", horizontal: "left" };
+          }
+        });
+      });
+
+      const totalRow = ws.addRow([
+        "TOTAL",
+        `${filteredModalItems.length} invoice(s)`,
+        "",
+        sumQty,
+        sumTax,
+        sumGst,
+        sumCn,
+        sumTds,
+        sumNet,
+        sumRec,
+        sumPend,
+        "",
+      ]);
+      totalRow.font = { bold: true, size: 11 };
+      totalRow.eachCell((cell, colNumber) => {
+        cell.fill = {
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: "FFFEF3C7" },
+        };
+        cell.border = {
+          top: { style: "thin", color: { argb: "FF9CA3AF" } },
+          bottom: { style: "medium", color: { argb: "FF4B5563" } },
+          left: { style: "thin", color: { argb: "FFE5E7EB" } },
+          right: { style: "thin", color: { argb: "FFE5E7EB" } },
+        };
+        if (colNumber >= 4 && colNumber <= 11) {
+          cell.numFmt = numFmt;
+          cell.alignment = { vertical: "middle", horizontal: "right" };
+        }
+      });
+
+      ws.columns.forEach((col, i) => {
+        col.width = i === 1 ? 22 : i >= 3 && i <= 10 ? 16 : 14;
+      });
+
+      const buffer = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buffer], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${activePartyModal.partyName.replace(/\s+/g, "_")}-invoices-${format(new Date(), "yyyy-MM-dd")}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success("Exported party invoices Excel.");
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to export Excel");
+    }
+  };
+
+  const handleExportPartyModalPdf = () => {
+    if (!activePartyModal || filteredModalItems.length === 0) {
+      toast.info("No invoice records to export.");
+      return;
+    }
+    const esc = (v: string) =>
+      String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    const fmtNum = (n: number) =>
+      Number(n || 0).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+
+    const rowsHtml = filteredModalItems
+      .map(
+        (it, idx) => `<tr>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td><div><strong>${esc(it.invoiceNo)}</strong></div><div style="font-size:7px;color:#6b7280;">${esc(it.invoiceType || "")}</div></td>
+          <td style="white-space:nowrap;">${esc(fmtDate(it.date))}</td>
+          <td class="num">${Number(it.qty || 0)}</td>
+          <td class="num">&#8377;${fmtNum(it.taxableAmount)}</td>
+          <td class="num">&#8377;${fmtNum(it.gstAmount)}</td>
+          <td class="num">&#8377;${fmtNum(it.creditNoteAmount || 0)}</td>
+          <td class="num">&#8377;${fmtNum(it.tdsAmount || 0)}</td>
+          <td class="num">&#8377;${fmtNum(it.netAmount)}</td>
+          <td class="num">&#8377;${fmtNum(it.receivedAmount)}</td>
+          <td class="num">&#8377;${fmtNum(it.pendingAmount)}</td>
+          <td style="text-align:center;"><div>${esc(it.paymentStatus || "Due")}</div>${
+            it.dueDate ? `<div style="font-size:7px;color:#6b7280;">Due Date: ${esc(fmtDate(it.dueDate))}</div>` : ""
+          }</td>
+        </tr>`
+      )
+      .join("");
+
+    const sum = (fn: (i: Record<string, any>) => number) =>
+      filteredModalItems.reduce((s, i) => s + fn(i), 0);
+
+    const tableHtml = `<table>
+      <thead>
+        <tr>
+          <th style="text-align:center;">Sr No</th>
+          <th>Invoice No</th>
+          <th>Date</th>
+          <th class="num">Qty</th>
+          <th class="num">Taxable Amount</th>
+          <th class="num">GST Amount</th>
+          <th class="num">Credit Note</th>
+          <th class="num">TDS Amount</th>
+          <th class="num">Net Amount</th>
+          <th class="num">Received Amount</th>
+          <th class="num">Pending Amount</th>
+          <th style="text-align:center;">Payment Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rowsHtml}
+        <tr class="total-row">
+          <td colspan="3"></td>
+          <td class="num">${sum((i) => Number(i.qty || 0))}</td>
+          <td class="num">&#8377;${fmtNum(sum((i) => Number(i.taxableAmount || 0)))}</td>
+          <td class="num">&#8377;${fmtNum(sum((i) => Number(i.gstAmount || 0)))}</td>
+          <td class="num">&#8377;${fmtNum(sum((i) => Number(i.creditNoteAmount || 0)))}</td>
+          <td class="num">&#8377;${fmtNum(sum((i) => Number(i.tdsAmount || 0)))}</td>
+          <td class="num">&#8377;${fmtNum(sum((i) => Number(i.netAmount || 0)))}</td>
+          <td class="num">&#8377;${fmtNum(sum((i) => Number(i.receivedAmount || 0)))}</td>
+          <td class="num">&#8377;${fmtNum(sum((i) => Number(i.pendingAmount || 0)))}</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>`;
+
+    openSalesPrintHtml(activePartyModal.partyName, "Outstanding invoices", tableHtml);
   };
 
   const filteredReportItems = useMemo(() => {
@@ -1488,16 +1692,16 @@ export default function SalesReportView() {
                       </div>
                     ) : selectedKey === "sales-detail" ? (
                       <div
-                        className={`flex flex-wrap items-start justify-between gap-3 ${
-                          !drawerOpen ? "xl:flex-nowrap xl:items-center" : ""
+                        className={`flex flex-col 2xl:flex-row 2xl:flex-wrap items-stretch 2xl:items-center justify-between gap-2.5 ${
+                          !drawerOpen ? "2xl:flex-nowrap" : ""
                         }`}
                       >
                         <div
-                          className={`flex flex-wrap items-center gap-2.5 flex-1 min-w-0 ${
-                            !drawerOpen ? "xl:flex-nowrap" : ""
+                          className={`grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 2xl:flex 2xl:items-center gap-2.5 w-full 2xl:w-auto 2xl:flex-1 min-w-0 ${
+                            !drawerOpen ? "2xl:flex-nowrap" : ""
                           }`}
                         >
-                          <div className="flex items-center gap-1.5 min-w-0 xl:flex-1">
+                          <div className="flex items-center gap-1.5 w-full min-w-0 xl:flex-1">
                             <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0">
                               Party
                             </span>
@@ -1515,7 +1719,7 @@ export default function SalesReportView() {
                               searchable
                               searchPlaceholder="Search select..."
                               usePortal
-                              className="w-28 xl:w-full xl:min-w-0"
+                              className="flex-1 min-w-0 xl:w-full"
                               buttonClassName={`w-full justify-between h-9 px-2.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
                                 !detailParty
                                   ? "font-normal text-slate-400"
@@ -1524,7 +1728,7 @@ export default function SalesReportView() {
                             />
                           </div>
 
-                          <div className="flex items-center gap-1.5 min-w-0 xl:flex-1">
+                          <div className="flex items-center gap-1.5 w-full min-w-0 xl:flex-1">
                             <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0">
                               Material SKU
                             </span>
@@ -1542,7 +1746,7 @@ export default function SalesReportView() {
                               searchable
                               searchPlaceholder="Search select..."
                               usePortal
-                              className="w-28 xl:w-full xl:min-w-0"
+                              className="flex-1 min-w-0 xl:w-full"
                               buttonClassName={`w-full justify-between h-9 px-2.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
                                 !detailMaterialSku
                                   ? "font-normal text-slate-400"
@@ -1551,7 +1755,7 @@ export default function SalesReportView() {
                             />
                           </div>
 
-                          <div className="flex items-center gap-1.5 min-w-0 xl:flex-1">
+                          <div className="flex items-center gap-1.5 w-full min-w-0 xl:flex-1">
                             <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0">
                               Product SKU
                             </span>
@@ -1569,7 +1773,7 @@ export default function SalesReportView() {
                               searchable
                               searchPlaceholder="Search select..."
                               usePortal
-                              className="w-28 xl:w-full xl:min-w-0"
+                              className="flex-1 min-w-0 xl:w-full"
                               buttonClassName={`w-full justify-between h-9 px-2.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
                                 !detailProductSku
                                   ? "font-normal text-slate-400"
@@ -1578,7 +1782,7 @@ export default function SalesReportView() {
                             />
                           </div>
 
-                          <div className="flex items-center gap-1.5 min-w-0 xl:flex-1">
+                          <div className="flex items-center gap-1.5 w-full min-w-0 xl:flex-1">
                             <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0">
                               Invoice Type
                             </span>
@@ -1591,13 +1795,13 @@ export default function SalesReportView() {
                               }))}
                               showAllLabel
                               usePortal
-                              className="w-28 xl:w-full xl:min-w-0"
+                              className="flex-1 min-w-0 xl:w-full"
                               buttonClassName="w-full justify-between h-9 px-2.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] font-semibold text-[#0A0E1A] dark:text-white"
                             />
                           </div>
+                        </div>
 
-                          {drawerOpen && <div className="basis-full h-0" />}
-
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 w-full 2xl:w-auto 2xl:justify-end shrink-0">
                           <DateRangePicker
                             from={parseFilterDate(detailStartDate)}
                             to={parseFilterDate(detailEndDate)}
@@ -1614,12 +1818,11 @@ export default function SalesReportView() {
                               setDetailEndDate("");
                             }}
                             placeholder="Select date range"
-                            className="w-52 shrink-0"
-                            triggerClassName="w-52 sm:w-52 min-w-0 sm:min-w-0 h-9 sm:h-9 py-0 px-2.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                            className="w-full sm:w-64 2xl:w-56 shrink-0"
+                            triggerClassName="w-full sm:w-64 2xl:w-56 min-w-0 sm:min-w-0 h-9 sm:h-9 py-0 px-2.5 text-xs sm:text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                           />
-                        </div>
 
-                        <div className="flex items-center gap-1.5 shrink-0">
+                          <div className="flex items-center justify-end sm:justify-start gap-1.5 shrink-0">
                           <button
                             type="button"
                             onClick={() => setDetailExportBarOpen((prev) => !prev)}
@@ -1650,6 +1853,7 @@ export default function SalesReportView() {
                           >
                             <span>{loading ? "Searching..." : "Search"}</span>
                           </button>
+                          </div>
                         </div>
                       </div>
                     ) : (
@@ -2163,14 +2367,17 @@ export default function SalesReportView() {
         {/* Party Outstanding Invoices Modal */}
         <Modal
           open={Boolean(activePartyModal)}
-          onClose={() => setActivePartyModal(null)}
-          size="4xl"
+          onClose={() => {
+            setActivePartyModal(null);
+            setModalExportOpen(false);
+          }}
+          size="full"
           showHeader={false}
           bodyClassName="p-0"
         >
           {activePartyModal && (
             <div className="flex flex-col">
-              <div className="px-5 py-4 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#0F1626]">
+              <div className="px-5 pr-12 py-4 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#0F1626]">
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-[#0A0E1A] dark:text-white">
                     {activePartyModal.partyName}
@@ -2191,36 +2398,32 @@ export default function SalesReportView() {
                       { value: "Due", label: "Due" },
                       { value: "Paid", label: "Paid" },
                     ]}
+                    showAllLabel
                     usePortal
-                    className="w-32"
-                    buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                    className="w-48"
+                    buttonClassName="w-full justify-between h-9 px-3.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                   />
 
                   <button
                     type="button"
-                    onClick={handleExportPartyModalExcel}
-                    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+                    onClick={() => setModalExportOpen((prev) => !prev)}
+                    className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border text-xs font-bold cursor-pointer transition ${
+                      modalExportOpen
+                        ? "border-[#E8C16D] bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#6A4D1D] dark:text-[#E8C16D]"
+                        : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
+                    }`}
                   >
                     <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                     <span>Export</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setActivePartyModal(null)}
-                    className="grid h-9 w-9 place-items-center rounded-xl text-slate-400 hover:text-[#0A0E1A] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] cursor-pointer transition"
-                    aria-label="Close modal"
-                  >
-                    <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
               <div className="p-4 sm:p-5 bg-[#FEFAEE]/25 dark:bg-[#0B0F1A]">
                 <div className="overflow-x-auto custom-scrollbar rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626]">
-                  <table className="w-full text-left border-collapse min-w-[980px]">
+                  <table className="w-full text-left border-collapse min-w-[1160px]">
                     <thead>
-                      <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+                      <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                         <th className="py-2.5 px-3 text-center w-14">Sr No</th>
                         <th className="py-2.5 px-3">Invoice No</th>
                         <th className="py-2.5 px-3">Date</th>
@@ -2351,6 +2554,39 @@ export default function SalesReportView() {
             </div>
           )}
         </Modal>
+
+        {/* Floating 3-Option Export Bar inside Party Modal */}
+        {activePartyModal && modalExportOpen && filteredModalItems.length > 0 && (
+          <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-1.5 px-2.5 py-2 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white/95 dark:bg-[#0F1626]/95 backdrop-blur-md shadow-xl">
+            <button
+              type="button"
+              onClick={() => setModalExportOpen(false)}
+              className="inline-flex items-center gap-2 h-8 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE]/60 dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+              title="Close export bar"
+            >
+              <span>{filteredModalItems.length} invoice(s)</span>
+              <X className="w-3.5 h-3.5 text-slate-400" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportPartyModalExcel}
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+            >
+              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>Export Excel</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportPartyModalPdf}
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Export PDF</span>
+            </button>
+          </div>
+        )}
 
         {/* Floating 3-Option Export Bar for Sales Summary */}
         {selectedKey === "sales-summary" && exportBarOpen && (

@@ -5,12 +5,13 @@ import {
   Check,
   Copy,
   Download,
+  FileSpreadsheet,
   Search,
   TrendingUp,
   X,
 } from "lucide-react";
 import { format } from "date-fns";
-import * as XLSX from "xlsx";
+import ExcelJS from "exceljs";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import ThemeSelectDropdown, {
@@ -21,8 +22,8 @@ import { ProfitLossResponse, reportService } from "../services/report.service";
 
 const MISSING_COST_OPTIONS: ThemeSelectOption[] = [
   { value: "All", label: "All" },
-  { value: "WithCost", label: "With Cost Only" },
-  { value: "MissingCost", label: "Missing Cost Only" },
+  { value: "Yes", label: "Yes" },
+  { value: "No", label: "No" },
 ];
 
 const LIMIT_OPTIONS: ThemeSelectOption[] = [
@@ -61,6 +62,7 @@ export default function ProfitLossAnalysisView() {
   const [limit, setLimit] = useState(20);
 
   const [hasSearched, setHasSearched] = useState(false);
+  const [downloadBarOpen, setDownloadBarOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<ProfitLossResponse | null>(null);
 
@@ -118,33 +120,137 @@ export default function ProfitLossAnalysisView() {
     setIncludeAllCompany(true);
     setPage(1);
     setHasSearched(false);
+    setDownloadBarOpen(false);
   };
 
-  const handleDownload = () => {
-    const rows = data?.rows || [];
-    if (!hasSearched || rows.length === 0) {
+  const handleDownloadClick = () => {
+    const currentRows = data?.rows || [];
+    if (!hasSearched || currentRows.length === 0) {
       toast.info("Search and load data first before downloading.");
       return;
     }
-    const exportRows = rows.map((r, idx) => ({
-      "No.": idx + 1,
-      "Product SKU": r.productSku,
-      "Master SKU": r.masterSku,
-      Category: r.category,
-      Units: r.units,
-      "Avg Sales Rate": r.avgSalesRate,
-      "Sales Amount": r.salesAmount,
-      "Avg Cost": r.avgCost,
-      "Cost Amount": r.costAmount,
-      "P/L Amount": r.plAmount,
-      "P/L %": `${r.plPercent}%`,
-      "P/L Amount / Pcs": r.plPerPcs,
-    }));
-    const ws = XLSX.utils.json_to_sheet(exportRows);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Profit & Loss");
-    XLSX.writeFile(wb, `profit-loss-offline-sales-${format(new Date(), "yyyy-MM-dd")}.xlsx`);
-    toast.success("Profit & Loss Excel downloaded.");
+    setDownloadBarOpen((prev) => !prev);
+  };
+
+  const handleExportProfitLossExcel = async (mode: "profit-loss" | "missing-cost") => {
+    const currentRows = data?.rows || [];
+    if (!hasSearched || currentRows.length === 0) {
+      toast.info("Search and load data first before downloading.");
+      return;
+    }
+    const targetRows =
+      mode === "missing-cost"
+        ? currentRows.filter((r) => r.missingCost || Number(r.avgCost || 0) <= 0)
+        : currentRows;
+
+    if (targetRows.length === 0) {
+      toast.info("No missing cost records found in the current results.");
+      return;
+    }
+
+    try {
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet(
+        mode === "missing-cost" ? "Missing Cost" : "Profit And Loss Analysis"
+      );
+      const headers = [
+        "Product SKU",
+        "Master Product SKU",
+        "Category",
+        "Qty",
+        "Units",
+        "Avg Rate",
+        "Sales Amount",
+        "Avg Cost",
+        "Cost Amount",
+        "Net Profit",
+        "Profit %",
+      ];
+      const currencyFmt = '"₹"#,##,##0.00;-"₹"#,##,##0.00;"₹"0.00';
+      const qtyFmt = "#,##0.##";
+
+      const headerRow = ws.addRow(headers);
+      headerRow.font = { bold: true, size: 11, color: { argb: "FF0F172A" } };
+      headerRow.height = 22;
+      headerRow.eachCell((cell, colNumber) => {
+        cell.fill = {
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: "FFBFDBFE" },
+        };
+        cell.border = {
+          top: { style: "thin", color: { argb: "FF94A3B8" } },
+          bottom: { style: "thin", color: { argb: "FF64748B" } },
+          left: { style: "thin", color: { argb: "FFCBD5E1" } },
+          right: { style: "thin", color: { argb: "FFCBD5E1" } },
+        };
+        cell.alignment = {
+          vertical: "middle",
+          horizontal: colNumber === 4 || colNumber >= 6 ? "right" : "left",
+        };
+      });
+
+      targetRows.forEach((r) => {
+        const row = ws.addRow([
+          r.productSku || "",
+          r.masterSku || "",
+          r.category || "Uncategorized",
+          Number(r.units || 0),
+          "Pcs",
+          Number(r.avgSalesRate || 0),
+          Number(r.salesAmount || 0),
+          Number(r.avgCost || 0),
+          Number(r.costAmount || 0),
+          Number(r.plAmount || 0),
+          Number(r.plPercent || 0) / 100,
+        ]);
+        row.eachCell((cell, colNumber) => {
+          cell.border = {
+            top: { style: "thin", color: { argb: "FFE2E8F0" } },
+            bottom: { style: "thin", color: { argb: "FFE2E8F0" } },
+            left: { style: "thin", color: { argb: "FFE2E8F0" } },
+            right: { style: "thin", color: { argb: "FFE2E8F0" } },
+          };
+          if (colNumber === 4) {
+            cell.numFmt = qtyFmt;
+            cell.alignment = { vertical: "middle", horizontal: "right" };
+          } else if (colNumber >= 6 && colNumber <= 10) {
+            cell.numFmt = currencyFmt;
+            cell.alignment = { vertical: "middle", horizontal: "right" };
+          } else if (colNumber === 11) {
+            cell.numFmt = "0.00%";
+            cell.alignment = { vertical: "middle", horizontal: "right" };
+          } else {
+            cell.alignment = { vertical: "middle", horizontal: "left" };
+          }
+        });
+      });
+
+      const widths = [28, 24, 18, 10, 8, 13, 16, 13, 16, 16, 12];
+      ws.columns.forEach((col, i) => {
+        col.width = widths[i] || 15;
+      });
+
+      const buffer = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buffer], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${
+        mode === "missing-cost" ? "missing-cost" : "profit-loss-analysis"
+      }-${format(new Date(), "yyyy-MM-dd")}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success(
+        mode === "missing-cost"
+          ? "Missing Cost Excel downloaded."
+          : "Profit & Loss Excel downloaded."
+      );
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to export Excel");
+    }
   };
 
   const handleCopy = (txt: string) => {
@@ -185,36 +291,42 @@ export default function ProfitLossAnalysisView() {
 
   return (
     <DashboardLayout title="Profit & Loss Analysis [ Offline Sales ]">
-      <div className="w-full space-y-4">
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex flex-col min-h-[calc(100vh-140px)]">
-          {/* Header */}
-          <div className="px-4 sm:px-6 py-4 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3.5 min-w-0">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
-                <TrendingUp className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <h1 className="text-base sm:text-xl font-bold text-[#0A0E1A] dark:text-white leading-snug">
-                  Profit &amp; Loss Analysis [ Offline Sales ]
-                </h1>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Product wise profit and loss analysis of offline sales.
-                </p>
-              </div>
+      <div className="w-full p-4 sm:p-6 space-y-4">
+        {/* Top Page Header */}
+        <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-4 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="grid h-10 w-10 place-items-center rounded-full bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+              <TrendingUp className="h-5 w-5" />
             </div>
-
-            <button
-              type="button"
-              onClick={handleDownload}
-              className="inline-flex items-center gap-2 h-9 sm:h-10 px-4 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition shrink-0"
-            >
-              <Download className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
-              <span>Download</span>
-            </button>
+            <div className="min-w-0">
+              <h1 className="text-base sm:text-xl font-bold text-[#0A0E1A] dark:text-white leading-snug">
+                Profit &amp; Loss Analysis{" "}
+                <span className="inline-block whitespace-nowrap">[ Offline Sales ]</span>
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Product wise profit and loss analysis of offline sales.
+              </p>
+            </div>
           </div>
 
+          <button
+            type="button"
+            onClick={handleDownloadClick}
+            className={`inline-flex items-center gap-2 h-9 sm:h-10 px-4 rounded-xl border text-xs sm:text-sm font-bold cursor-pointer transition shrink-0 ${
+              downloadBarOpen
+                ? "border-[#E8C16D] bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#6A4D1D] dark:text-[#E8C16D]"
+                : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0B0F1A] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
+            }`}
+          >
+            <Download className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
+            <span>Download</span>
+          </button>
+        </div>
+
+        {/* Main Card */}
+        <section className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] shadow-sm overflow-hidden flex flex-col min-h-[calc(100vh-285px)]">
           {/* Filter Strip */}
-          <div className="px-4 sm:px-6 py-4 border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/40 dark:bg-[#080B11]/60">
+          <div className="px-4 sm:px-5 py-4 border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/40 dark:bg-[#080B11]/60">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:flex xl:items-end gap-2.5">
               {/* Date Range */}
               <div className="space-y-1 min-w-0 xl:flex-1">
@@ -234,7 +346,7 @@ export default function ProfitLossAnalysisView() {
                   }}
                   placeholder="Select date range"
                   className="w-full"
-                  triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-9 sm:h-9 py-0 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626]"
+                  triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-9 sm:h-9 py-0 px-2.5 xl:px-3 text-xs sm:text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626]"
                 />
               </div>
 
@@ -250,7 +362,7 @@ export default function ProfitLossAnalysisView() {
                   placeholder="Select category"
                   showAllLabel
                   className="w-full"
-                  buttonClassName={`w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] ${
+                  buttonClassName={`w-full justify-between h-9 px-2.5 xl:px-3 text-xs sm:text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] ${
                     !category
                       ? "font-normal text-slate-400"
                       : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -270,7 +382,7 @@ export default function ProfitLossAnalysisView() {
                   placeholder="Select master SKU"
                   showAllLabel
                   className="w-full"
-                  buttonClassName={`w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] ${
+                  buttonClassName={`w-full justify-between h-9 px-2.5 xl:px-3 text-xs sm:text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] ${
                     !masterSku
                       ? "font-normal text-slate-400"
                       : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -290,7 +402,7 @@ export default function ProfitLossAnalysisView() {
                   placeholder="Select product SKU"
                   showAllLabel
                   className="w-full"
-                  buttonClassName={`w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] ${
+                  buttonClassName={`w-full justify-between h-9 px-2.5 xl:px-3 text-xs sm:text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] ${
                     !productSku
                       ? "font-normal text-slate-400"
                       : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -309,7 +421,7 @@ export default function ProfitLossAnalysisView() {
                   options={MISSING_COST_OPTIONS}
                   showAllLabel
                   className="w-full"
-                  buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] font-semibold text-[#0A0E1A] dark:text-white"
+                  buttonClassName="w-full justify-between h-9 px-2.5 xl:px-3 text-xs sm:text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] font-semibold text-[#0A0E1A] dark:text-white"
                 />
               </div>
 
@@ -370,12 +482,12 @@ export default function ProfitLossAnalysisView() {
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col justify-between">
-              <div className="overflow-x-auto custom-scrollbar">
+            <div className="flex-1 flex flex-col justify-between p-4 sm:p-5 gap-4">
+              <div className="overflow-x-auto custom-scrollbar rounded-xl border border-[#E7E0D2] dark:border-white/[0.08]">
                 <table className="w-full text-left border-collapse min-w-[1050px]">
                   <thead>
-                    <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                      <th className="py-3 px-3 w-12">No.</th>
+                    <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
+                      <th className="py-3 px-3 w-12 text-center">No.</th>
                       <th className="py-3 px-3 min-w-[260px]">SKUs &amp; Category.</th>
                       <th className="py-3 px-3 text-right">Units.</th>
                       <th className="py-3 px-3 text-right">Avg Sales Rate.</th>
@@ -387,7 +499,7 @@ export default function ProfitLossAnalysisView() {
                       <th className="py-3 px-3 text-right">P/L Amount / Pcs.</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
                     {loading ? (
                       <tr>
                         <td colSpan={10} className="py-16 text-center text-slate-400">
@@ -414,9 +526,9 @@ export default function ProfitLossAnalysisView() {
                         return (
                           <tr
                             key={r.id || idx}
-                            className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02] transition-colors"
+                            className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02] transition-colors divide-x divide-[#E7E0D2]/50 dark:divide-white/[0.06]"
                           >
-                            <td className="py-3 px-3 font-mono text-slate-500">
+                            <td className="py-3 px-3 text-center font-mono text-slate-500">
                               {(page - 1) * limit + idx + 1}
                             </td>
                             <td className="py-3 px-3">
@@ -425,10 +537,10 @@ export default function ProfitLossAnalysisView() {
                                   <img
                                     src={r.imageUrl}
                                     alt={r.productSku}
-                                    className="h-10 w-10 rounded-xl object-cover border border-[#E8C16D]/30 shrink-0"
+                                    className="h-10 w-10 rounded-full object-cover border border-[#E8C16D]/30 shrink-0"
                                   />
                                 ) : (
-                                  <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 font-bold text-[11px] shrink-0">
+                                  <div className="grid h-10 w-10 place-items-center rounded-full bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 font-bold text-[11px] shrink-0">
                                     {monogram}
                                   </div>
                                 )}
@@ -494,7 +606,7 @@ export default function ProfitLossAnalysisView() {
                   </tbody>
                   {summary && rows.length > 0 && (
                     <tfoot>
-                      <tr className="border-t border-[#E8C16D]/40 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold">
+                      <tr className="border-t border-[#E8C16D]/40 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
                         <td colSpan={2} className="py-3 px-3 text-[#0A0E1A] dark:text-white">
                           Total. {total}
                         </td>
@@ -595,6 +707,38 @@ export default function ProfitLossAnalysisView() {
             </div>
           )}
         </section>
+
+        {/* Floating Download Bar */}
+        {downloadBarOpen && hasSearched && rows.length > 0 && (
+          <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1.5 px-2.5 py-2 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white/95 dark:bg-[#0F1626]/95 backdrop-blur-md shadow-xl">
+            <button
+              type="button"
+              onClick={() => handleExportProfitLossExcel("profit-loss")}
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+            >
+              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>Excel (Profit &amp; Loss)</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleExportProfitLossExcel("missing-cost")}
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+            >
+              <FileSpreadsheet className="w-3.5 h-3.5 text-amber-500" />
+              <span>Excel (Missing Cost)</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setDownloadBarOpen(false)}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE]/60 dark:bg-[#080B11] text-slate-400 hover:text-[#0A0E1A] dark:hover:text-white hover:border-[#E8C16D] cursor-pointer transition"
+              title="Close export bar"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
       </div>
     </DashboardLayout>
   );

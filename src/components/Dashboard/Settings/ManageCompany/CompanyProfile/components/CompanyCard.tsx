@@ -49,7 +49,7 @@ export default function CompanyCard({
 
           {/* Title, Status, and Code */}
           <div className="min-w-0 flex-1">
-            <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-2">
               <h3
                 className="text-sm sm:text-base font-bold text-[#0A0E1A] dark:text-white tracking-wide leading-tight break-words"
                 title={company.companyName || "Untitled Company"}
@@ -58,7 +58,7 @@ export default function CompanyCard({
               </h3>
 
               {/* Status Badge */}
-              <div className="shrink-0 mt-0.5 flex items-center gap-1.5">
+              <div className="shrink-0 sm:mt-0.5 flex items-center gap-1.5 flex-wrap">
                 {company.isBranch && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800/40">
                     Branch
@@ -86,29 +86,36 @@ export default function CompanyCard({
             </div>
 
             <p
-              className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium truncate"
+              className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium break-words sm:truncate"
               title={
                 company.isBranch && company.parentCompanyName
                   ? `Code: ${company.companyCode || "—"} • Company: ${company.parentCompanyName}`
                   : `Code: ${company.companyCode || "—"}`
               }
             >
-              Code: <span className="text-slate-800 dark:text-slate-200 font-semibold">{company.companyCode || "—"}</span>
+              <span>
+                Code:{" "}
+                <span className="text-slate-800 dark:text-slate-200 font-semibold">
+                  {company.companyCode || "—"}
+                </span>
+              </span>
               {Boolean(company.isBranch) && (
-                <>
-                  <span className="mx-1.5 text-slate-300 dark:text-slate-600 font-bold">•</span>
+                <span className="block sm:inline mt-0.5 sm:mt-0">
+                  <span className="hidden sm:inline mx-1.5 text-slate-300 dark:text-slate-600 font-bold">
+                    •
+                  </span>
                   Company:{" "}
                   <span className="text-slate-800 dark:text-slate-200 font-semibold">
                     {company.parentCompanyName || "—"}
                   </span>
-                </>
+                </span>
               )}
             </p>
           </div>
         </div>
 
         {/* Middle Details: Owner & GSTN */}
-        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/[0.06] grid grid-cols-2 gap-3 sm:gap-4">
+        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/[0.06] grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           {/* Owner Details */}
           <div className="flex items-start gap-2 sm:gap-2.5 min-w-0">
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FFF9EC] border border-[#E8C16D]/30 dark:bg-[#1A160E] dark:border-white/[0.08] flex items-center justify-center shrink-0 text-[#B88728] dark:text-[#E8C16D] mt-0.5">

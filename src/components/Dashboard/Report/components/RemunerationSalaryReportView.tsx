@@ -302,8 +302,8 @@ export default function RemunerationSalaryReportView() {
               <div />
             )}
 
-            <div className="flex items-center gap-2 ml-auto">
-              <div className="relative w-52 sm:w-60">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto sm:ml-auto">
+              <div className="relative flex-1 min-w-[140px] sm:flex-none sm:w-60">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -426,8 +426,18 @@ export default function RemunerationSalaryReportView() {
                       <td className="py-2.5 px-3.5 text-center font-mono text-slate-500 dark:text-slate-400">
                         {(page - 1) * limit + idx + 1}
                       </td>
-                      <td className="py-2.5 px-3.5 font-medium whitespace-nowrap text-[#0A0E1A] dark:text-white">
-                        {run.periodLabel}
+                      <td className="py-2.5 px-3.5 font-medium whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            router.push(
+                              `/dashboard/report/account/remuneration-salary/${run.id}`
+                            )
+                          }
+                          className="text-[#0A0E1A] dark:text-white hover:text-[#B88728] dark:hover:text-[#E8C16D] hover:underline font-medium cursor-pointer transition-colors"
+                        >
+                          {run.periodLabel}
+                        </button>
                       </td>
                       {visibleCols.parties && (
                         <td className="py-2.5 px-3.5 text-center font-mono font-semibold text-[#0A0E1A] dark:text-white">
@@ -559,8 +569,8 @@ export default function RemunerationSalaryReportView() {
               <span className="font-bold text-[#0A0E1A] dark:text-white">{total}</span> entries
             </div>
 
-            <div className="flex items-center gap-2">
-              <span>Rows:</span>
+            <div className="flex flex-nowrap items-center gap-1 sm:gap-2 text-[11px] sm:text-xs">
+              <span className="shrink-0">Rows:</span>
               <ThemeSelectDropdown
                 value={String(limit)}
                 onChange={(v) => {
@@ -568,29 +578,29 @@ export default function RemunerationSalaryReportView() {
                   setPage(1);
                 }}
                 options={LIMIT_OPTIONS}
-                className="w-16"
-                buttonClassName="h-8 px-2.5 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
+                className="w-14 sm:w-16 shrink-0"
+                buttonClassName="h-7 sm:h-8 px-2 sm:px-2.5 text-[11px] sm:text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
               <button
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-[#E8C16D]/80 hover:bg-[#E8C16D] text-[#0A0E1A] font-bold disabled:opacity-40 cursor-pointer transition"
+                className="inline-flex items-center gap-0.5 sm:gap-1 h-7 sm:h-8 px-2 sm:px-3 rounded-full bg-[#E8C16D]/80 hover:bg-[#E8C16D] text-[#0A0E1A] font-bold disabled:opacity-40 cursor-pointer transition whitespace-nowrap shrink-0"
               >
-                <ChevronLeft className="w-3.5 h-3.5" />
+                <ChevronLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 <span>Prev</span>
               </button>
-              <span className="inline-flex items-center justify-center h-8 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] font-mono font-bold text-[#0A0E1A] dark:text-white">
+              <span className="inline-flex items-center justify-center h-7 sm:h-8 px-2 sm:px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap shrink-0">
                 {page} / {totalPages}
               </span>
               <button
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-[#E8C16D]/80 hover:bg-[#E8C16D] text-[#0A0E1A] font-bold disabled:opacity-40 cursor-pointer transition"
+                className="inline-flex items-center gap-0.5 sm:gap-1 h-7 sm:h-8 px-2 sm:px-3 rounded-full bg-[#E8C16D]/80 hover:bg-[#E8C16D] text-[#0A0E1A] font-bold disabled:opacity-40 cursor-pointer transition whitespace-nowrap shrink-0"
               >
                 <span>Next</span>
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               </button>
             </div>
           </div>

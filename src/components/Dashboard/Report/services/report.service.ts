@@ -280,6 +280,40 @@ export interface RemunerationGenerateResponse {
   items: RemunerationSalaryItem[];
 }
 
+export interface CustomReportColumn {
+  key: string;
+  label: string;
+  align?: "left" | "right";
+  currency?: boolean;
+  date?: boolean;
+}
+
+export interface LedgerOption {
+  value: string;
+  label: string;
+  code: string;
+  ledgerType: string;
+  openingBalance: number;
+  balanceType: string;
+}
+
+export interface LedgerAccountInfo {
+  accountName: string;
+  accountCode: string;
+  ledgerType: string;
+  openingBalanceText: string;
+}
+
+export interface CustomReportResponse {
+  reportKey: string;
+  ledgerOptions?: LedgerOption[];
+  partyOptions?: string[];
+  accountInfo?: LedgerAccountInfo | null;
+  columns: CustomReportColumn[];
+  rows: Record<string, any>[];
+  totalRow: Record<string, any> | null;
+}
+
 export const reportService = {
   async getReport(
     marketplace: ReportMarketplace,
@@ -516,6 +550,46 @@ export const reportService = {
     if (!res.ok) {
       throw new Error(json?.message || "Failed to update sales rates");
     }
+  },
+
+  async getCustomReport(params: {
+    reportKey: string;
+    search?: string;
+    startDate?: string;
+    endDate?: string;
+    asOnDate?: string;
+    party?: string;
+    voucherType?: string;
+    ledgerKey?: string;
+    taxInvoice?: boolean;
+    retailInvoice?: boolean;
+    allCompanies?: boolean;
+    inHouse?: boolean;
+    jobWork?: boolean;
+    purchase?: boolean;
+  }): Promise<CustomReportResponse> {
+    const qs = new URLSearchParams();
+    if (params.reportKey) qs.set("reportKey", params.reportKey);
+    if (params.search) qs.set("search", params.search);
+    if (params.startDate) qs.set("startDate", params.startDate);
+    if (params.endDate) qs.set("endDate", params.endDate);
+    if (params.asOnDate) qs.set("asOnDate", params.asOnDate);
+    if (params.party) qs.set("party", params.party);
+    if (params.voucherType) qs.set("voucherType", params.voucherType);
+    if (params.ledgerKey) qs.set("ledgerKey", params.ledgerKey);
+    if (params.taxInvoice !== undefined) qs.set("taxInvoice", String(params.taxInvoice));
+    if (params.retailInvoice !== undefined) qs.set("retailInvoice", String(params.retailInvoice));
+    if (params.allCompanies !== undefined) qs.set("allCompanies", String(params.allCompanies));
+    if (params.inHouse !== undefined) qs.set("inHouse", String(params.inHouse));
+    if (params.jobWork !== undefined) qs.set("jobWork", String(params.jobWork));
+    if (params.purchase !== undefined) qs.set("purchase", String(params.purchase));
+
+    const res = await fetchWithAuth(`${API_BASE_URL}/reports/custom?${qs.toString()}`);
+    const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json?.message || "Failed to load custom report");
+    }
+    return json.data;
   },
 };
 

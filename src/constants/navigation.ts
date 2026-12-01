@@ -475,6 +475,13 @@ export const navItems: NavItem[] = [
           },
         ],
       },
+      {
+        label: "Custom Reports",
+        href: "/dashboard/report/custom-reports",
+        icon: FileSpreadsheet,
+        defaultTimeAgo: "Just now",
+        keywords: ["custom", "reports", "ledger", "payable", "receivable", "collection", "indirect expense"],
+      },
     ],
   },
   {
