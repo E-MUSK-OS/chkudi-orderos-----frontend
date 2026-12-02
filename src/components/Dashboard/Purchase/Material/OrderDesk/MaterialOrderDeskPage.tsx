@@ -166,7 +166,11 @@ export default function MaterialOrderDeskPage() {
         </div>
 
         {/* Content & Drawer Container */}
-        <div className="relative min-h-[580px] space-y-4 overflow-x-clip">
+        <div
+          className={`relative min-h-[calc(100vh-190px)] space-y-4 overflow-x-clip ${
+            lotDrawerOpen ? "h-[calc(100vh-190px)] overflow-y-hidden" : ""
+          }`}
+        >
           {/* Search & Table Card */}
           <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 shadow-sm space-y-4">
             <div className="flex items-center justify-end gap-2">

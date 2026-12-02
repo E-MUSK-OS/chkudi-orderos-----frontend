@@ -158,7 +158,7 @@ export default function LotDetailsDrawer({
 
       {/* Slide-over Drawer */}
       <div
-        className={`absolute top-0 right-0 bottom-0 z-40 w-full bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-white/[0.08] rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out overflow-hidden ${
+        className={`absolute top-0 right-0 bottom-0 z-40 w-full lg:w-[78%] sm:max-w-[820px] bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-white/[0.08] rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out overflow-hidden ${
           isOpen ? "translate-x-0 pointer-events-auto" : "translate-x-full pointer-events-none"
         }`}
       >
@@ -174,6 +174,10 @@ export default function LotDetailsDrawer({
                 onChange={onMasterSkuChange}
                 options={masterSkuOptions}
                 placeholder="Select master SKU"
+                searchable
+                searchPlaceholder="Search master SKU..."
+                showAllLabel
+                usePortal
                 className="w-full"
                 buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#141A29] text-[#0A0E1A] dark:text-white"
               />
@@ -188,6 +192,10 @@ export default function LotDetailsDrawer({
                 onChange={onProductSkuChange}
                 options={productSkuOptions}
                 placeholder="Select product SKU"
+                searchable
+                searchPlaceholder="Search product SKU..."
+                showAllLabel
+                usePortal
                 className="w-full"
                 buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#141A29] text-[#0A0E1A] dark:text-white"
               />
@@ -196,7 +204,7 @@ export default function LotDetailsDrawer({
             <button
               type="button"
               onClick={onSearch}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-5 rounded-xl bg-white dark:bg-slate-100 hover:bg-slate-200 text-[#0A0E1A] text-xs font-bold shadow-xs transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-5 rounded-full text-xs font-semibold border border-[#E8C16D] bg-[#E8C16D] hover:bg-[#d9b25d] text-[#0A0E1A] shadow-sm transition cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
               <span>Search</span>
@@ -205,7 +213,7 @@ export default function LotDetailsDrawer({
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl border border-slate-200 dark:border-white/[0.12] bg-white dark:bg-[#141A29] text-slate-700 dark:text-slate-200 hover:border-[#E8C16D] text-xs font-semibold transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full text-xs font-semibold border border-[#E7E0D2] dark:border-[#E8C16D]/40 bg-white dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>

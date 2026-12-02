@@ -30,6 +30,7 @@ import {
   CheckCircle,
   Sliders,
   SlidersHorizontal,
+  BookOpen,
   Landmark,
   Search,
 } from "lucide-react";
@@ -618,6 +619,28 @@ export const navItems: NavItem[] = [
         href: "/dashboard/settings/courier-partner",
         defaultTimeAgo: "Just now",
         keywords: ["courier", "courier partner", "tracking", "service priority", "dor", "shipping"],
+      },
+      {
+        label: "Marketplace Policy",
+        icon: ClipboardCheck,
+        children: [
+          {
+            label: "Marketplace",
+            href: "/dashboard/settings/marketplace-policy/marketplace",
+            defaultTimeAgo: "Just now",
+          },
+          {
+            label: "Seller Discount",
+            href: "/dashboard/settings/marketplace-policy/seller-discount",
+            defaultTimeAgo: "Just now",
+          },
+        ],
+      },
+      {
+        label: "Dictionary",
+        icon: BookOpen,
+        href: "/dashboard/settings/dictionary",
+        defaultTimeAgo: "Just now",
       },
       {
         label: "Update Inventory",
