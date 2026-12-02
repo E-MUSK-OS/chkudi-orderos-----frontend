@@ -29,6 +29,7 @@ interface ModalProps {
   footer?: React.ReactNode;
 
   bodyClassName?: string;
+  contentClassName?: string;
 }
 
 const sizeClasses: Record<ModalSize, string> = {
@@ -52,6 +53,7 @@ export default function Modal({
   showHeader = true,
   footer,
   bodyClassName,
+  contentClassName,
 }: ModalProps) {
   return (
     <Dialog
@@ -74,6 +76,7 @@ export default function Modal({
     max-h-[92dvh] sm:max-h-[90vh]
     flex
     flex-col
+    ${contentClassName || ""}
   `}
       >
         {showHeader && (

@@ -74,25 +74,45 @@ const IDB_NAME = "chkudi_orderos_idb_v2";
 const IDB_STORE = "flipkart_files";
 const IDB_KEY = "latest_flipkart_files";
 
+function ensureFlipkartObjectStores(db: IDBDatabase) {
+  if (!db.objectStoreNames.contains(IDB_STORE)) {
+    db.createObjectStore(IDB_STORE);
+  }
+  if (!db.objectStoreNames.contains("flipkart_batch_blobs")) {
+    db.createObjectStore("flipkart_batch_blobs");
+  }
+  if (!db.objectStoreNames.contains("amazon_files")) {
+    db.createObjectStore("amazon_files");
+  }
+}
+
 function openIDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (typeof window === "undefined" || !window.indexedDB) {
       return reject("IndexedDB not available");
     }
-    const request = indexedDB.open(IDB_NAME, 2);
+    const request = indexedDB.open(IDB_NAME);
     request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains(IDB_STORE)) {
-        db.createObjectStore(IDB_STORE);
-      }
-      if (!db.objectStoreNames.contains("flipkart_batch_blobs")) {
-        db.createObjectStore("flipkart_batch_blobs");
-      }
-      if (!db.objectStoreNames.contains("amazon_files")) {
-        db.createObjectStore("amazon_files");
-      }
+      ensureFlipkartObjectStores(request.result);
     };
-    request.onsuccess = () => resolve(request.result);
+    request.onsuccess = () => {
+      const db = request.result;
+      if (
+        !db.objectStoreNames.contains(IDB_STORE) ||
+        !db.objectStoreNames.contains("flipkart_batch_blobs")
+      ) {
+        const nextVersion = (db.version || 1) + 1;
+        db.close();
+        const upgradeReq = indexedDB.open(IDB_NAME, nextVersion);
+        upgradeReq.onupgradeneeded = () => {
+          ensureFlipkartObjectStores(upgradeReq.result);
+        };
+        upgradeReq.onsuccess = () => resolve(upgradeReq.result);
+        upgradeReq.onerror = () => reject(upgradeReq.error);
+        return;
+      }
+      resolve(db);
+    };
     request.onerror = () => reject(request.error);
   });
 }

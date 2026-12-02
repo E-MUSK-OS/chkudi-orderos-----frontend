@@ -131,6 +131,7 @@ export const PAGE_ACCESS_OPTIONS = [
   { id: "inventory/material", label: "Inventory - Material" },
   { id: "inventory/product", label: "Inventory - Product" },
   { id: "settings/manage-product", label: "Products - Product Profile" },
+  { id: "settings/manage-product/rack-structure", label: "Products - Rack Structure" },
   { id: "order-process", label: "Order Process - Dashboard" },
   { id: "order-process/myntra/manage-tag-loop", label: "Myntra - Manage Tag Loop" },
   { id: "order-process/myntra/myntra-order", label: "Myntra - Myntra Order" },
@@ -150,6 +151,9 @@ export const PAGE_ACCESS_OPTIONS = [
   { id: "settings/webstore", label: "Settings - Webstore" },
   { id: "settings/labels/label-config", label: "Settings - Label Config" },
   { id: "settings/labels/label-print", label: "Settings - Label Print" },
+  { id: "settings/tax-class/product-tax-class", label: "Settings - Product Tax Class" },
+  { id: "settings/tax-class/services-tds", label: "Settings - Service & TDS" },
+  { id: "settings/courier-partner", label: "Settings - Courier Partner" },
   { id: "settings/manage-users", label: "Settings - Manage Users" },
 ];
 

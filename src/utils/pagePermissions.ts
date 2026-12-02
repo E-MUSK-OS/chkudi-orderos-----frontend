@@ -277,11 +277,47 @@ export function isRouteAllowed(
     if (subPath.startsWith("settings/labels")) {
       return allowed.includes("labels") || allowed.includes("settings/labels") || allowed.includes("settings");
     }
+    if (subPath.startsWith("settings/manage-product/rack-structure")) {
+      return (
+        allowed.includes("settings/manage-product/rack-structure") ||
+        allowed.includes("settings/manage-product") ||
+        allowed.includes("products") ||
+        allowed.includes("settings")
+      );
+    }
     if (subPath.startsWith("settings/manage-product")) {
       return allowed.includes("products") || allowed.includes("settings/manage-product") || allowed.includes("settings");
     }
     if (subPath.startsWith("settings/webstore")) {
       return allowed.includes("webstore") || allowed.includes("settings/webstore") || allowed.includes("settings");
+    }
+    if (subPath.startsWith("settings/courier-partner")) {
+      return allowed.includes("courier-partner") || allowed.includes("settings/courier-partner") || allowed.includes("settings");
+    }
+    if (subPath.startsWith("settings/tax-class/product-tax-class")) {
+      return (
+        allowed.includes("settings/tax-class/product-tax-class") ||
+        allowed.includes("settings/tax-class") ||
+        allowed.includes("tax-class") ||
+        allowed.includes("settings")
+      );
+    }
+    if (subPath.startsWith("settings/tax-class/services-tds")) {
+      return (
+        allowed.includes("settings/tax-class/services-tds") ||
+        allowed.includes("settings/tax-class") ||
+        allowed.includes("tax-class") ||
+        allowed.includes("settings")
+      );
+    }
+    if (subPath.startsWith("settings/tax-class")) {
+      return (
+        allowed.includes("tax-class") ||
+        allowed.includes("settings/tax-class") ||
+        allowed.includes("settings/tax-class/product-tax-class") ||
+        allowed.includes("settings/tax-class/services-tds") ||
+        allowed.includes("settings")
+      );
     }
     return allowed.includes("settings");
   }
@@ -544,6 +580,7 @@ const PERMISSION_ID_TO_PAGE_SLUG: Record<string, string> = {
   "inventory/product": "inventory/product",
   "products/inventory": "inventory/product",
   "settings/manage-product": "settings/manage-product",
+  "settings/manage-product/rack-structure": "settings/manage-product/rack-structure",
   "order-process": "order-process",
   "order-process/myntra/manage-tag-loop": "order-process/myntra/manage-tag-loop",
   "order-process/myntra/myntra-order": "order-process/myntra/myntra-order",
@@ -748,6 +785,9 @@ export function getSlugFromPathname(pathname: string): string {
   // Normalize sub-action routes to their parent resource IDs
   if (clean.startsWith("settings/manage-users")) {
     return "settings/manage-users";
+  }
+  if (clean.startsWith("settings/manage-product/rack-structure")) {
+    return "settings/manage-product/rack-structure";
   }
   if (clean.startsWith("settings/manage-product")) {
     return "settings/manage-product";

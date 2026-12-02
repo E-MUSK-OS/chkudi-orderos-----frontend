@@ -104,25 +104,42 @@ const IDB_NAME = "chkudi_orderos_idb_v2";
 const IDB_STORE = "amazon_files";
 const IDB_KEY = "latest_files";
 
+function ensureObjectStores(db: IDBDatabase) {
+  if (!db.objectStoreNames.contains(IDB_STORE)) {
+    db.createObjectStore(IDB_STORE);
+  }
+  if (!db.objectStoreNames.contains("flipkart_files")) {
+    db.createObjectStore("flipkart_files");
+  }
+  if (!db.objectStoreNames.contains("flipkart_batch_blobs")) {
+    db.createObjectStore("flipkart_batch_blobs");
+  }
+}
+
 function openIDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (typeof window === "undefined" || !window.indexedDB) {
       return reject("IndexedDB not available");
     }
-    const request = indexedDB.open(IDB_NAME, 2);
+    const request = indexedDB.open(IDB_NAME);
     request.onupgradeneeded = () => {
+      ensureObjectStores(request.result);
+    };
+    request.onsuccess = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(IDB_STORE)) {
-        db.createObjectStore(IDB_STORE);
+        const nextVersion = (db.version || 1) + 1;
+        db.close();
+        const upgradeReq = indexedDB.open(IDB_NAME, nextVersion);
+        upgradeReq.onupgradeneeded = () => {
+          ensureObjectStores(upgradeReq.result);
+        };
+        upgradeReq.onsuccess = () => resolve(upgradeReq.result);
+        upgradeReq.onerror = () => reject(upgradeReq.error);
+        return;
       }
-      if (!db.objectStoreNames.contains("flipkart_files")) {
-        db.createObjectStore("flipkart_files");
-      }
-      if (!db.objectStoreNames.contains("flipkart_batch_blobs")) {
-        db.createObjectStore("flipkart_batch_blobs");
-      }
+      resolve(db);
     };
-    request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   });
 }

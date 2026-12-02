@@ -286,7 +286,7 @@ export async function pruneExpiredIndexedDB(force = false): Promise<void> {
     pruneLegacyDatabases();
 
     // 2. Prune Amazon & Flipkart stores in chkudi_orderos_idb_v2
-    const mainDb = await openDatabase("chkudi_orderos_idb_v2", 2);
+    const mainDb = await openDatabase("chkudi_orderos_idb_v2");
     if (mainDb) {
       const stores = ["amazon_files", "flipkart_files", "flipkart_batch_blobs"];
       for (const storeName of stores) {

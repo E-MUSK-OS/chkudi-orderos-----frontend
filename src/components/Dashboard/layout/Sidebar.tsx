@@ -243,7 +243,8 @@ export const isItemActive = (item: NavItem, path: string): boolean => {
     if (
       (itemCanon === "/settings/manage-product" || itemCanon === "/settings/manage-product/product-profile") &&
       currCanon.startsWith("/settings/manage-product") &&
-      !currCanon.startsWith("/settings/manage-product/master-product-profile")
+      !currCanon.startsWith("/settings/manage-product/master-product-profile") &&
+      !currCanon.startsWith("/settings/manage-product/rack-structure")
     ) {
       return true;
     }

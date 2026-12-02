@@ -559,6 +559,11 @@ export const navItems: NavItem[] = [
             defaultTimeAgo: "10m ago",
             isCore: true,
           },
+          {
+            label: "Rack Structure",
+            href: "/dashboard/settings/manage-product/rack-structure",
+            defaultTimeAgo: "10m ago",
+          },
         ],
       },
       {
@@ -578,6 +583,24 @@ export const navItems: NavItem[] = [
         ],
       },
       {
+        label: "Tax Class",
+        icon: FileText,
+        children: [
+          {
+            label: "Product Tax Class",
+            href: "/dashboard/settings/tax-class/product-tax-class",
+            defaultTimeAgo: "Just now",
+            keywords: ["tax class", "product tax class", "gst", "vat", "cst", "additional tax", "state"],
+          },
+          {
+            label: "Service & TDS",
+            href: "/dashboard/settings/tax-class/services-tds",
+            defaultTimeAgo: "Just now",
+            keywords: ["service", "services", "tds", "tds rate", "tds section", "tax class"],
+          },
+        ],
+      },
+      {
         label: "Configuration",
         icon: Sliders,
         children: [
@@ -588,6 +611,13 @@ export const navItems: NavItem[] = [
             isCore: true,
           },
         ],
+      },
+      {
+        label: "Courier Partner",
+        icon: Truck,
+        href: "/dashboard/settings/courier-partner",
+        defaultTimeAgo: "Just now",
+        keywords: ["courier", "courier partner", "tracking", "service priority", "dor", "shipping"],
       },
       {
         label: "Update Inventory",
@@ -665,6 +695,15 @@ export const standalonePages: SearchPageItem[] = [
     icon: PlusCircle,
     defaultTimeAgo: "12h ago",
     keywords: ["add product", "create product", "new product", "new sku"],
+  },
+  {
+    id: "rack-structure",
+    title: "Rack Structure",
+    path: "Setting > Manage Product > Rack Structure",
+    href: "/dashboard/settings/manage-product/rack-structure",
+    icon: Package,
+    defaultTimeAgo: "10m ago",
+    keywords: ["rack", "rack structure", "bin", "rack address", "capacity", "warehouse rack", "storage"],
   },
   {
     id: "create-user",

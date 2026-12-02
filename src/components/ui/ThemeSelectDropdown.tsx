@@ -100,19 +100,22 @@ export default function ThemeSelectDropdown({
     setEffectiveAlign(nextAlign);
 
     if (usePortal) {
+      const matchTriggerWidth = menuClassName?.includes("w-full");
       setPortalStyle({
         position: "fixed",
         zIndex: 9999,
         minWidth: rect.width,
+        maxWidth: "calc(100vw - 24px)",
+        ...(matchTriggerWidth ? { width: rect.width } : {}),
         ...(up
           ? { bottom: window.innerHeight - rect.top + 6 }
           : { top: rect.bottom + 6 }),
         ...(nextAlign === "right"
-          ? { right: window.innerWidth - rect.right }
-          : { left: rect.left }),
+          ? { right: Math.max(12, window.innerWidth - rect.right) }
+          : { left: Math.max(12, rect.left) }),
       });
     }
-  }, [dropDirection, options.length, align, usePortal]);
+  }, [dropDirection, options.length, align, usePortal, menuClassName]);
 
   // Recalculate on scroll or resize while open
   useEffect(() => {
@@ -235,7 +238,9 @@ export default function ThemeSelectDropdown({
                 : effectiveAlign === "right"
                 ? "right-0"
                 : "left-0"),
-              menuClassName || (usePortal ? "w-max max-w-[280px]" : "min-w-full w-max max-w-[280px]")
+              usePortal
+                ? (menuClassName ? menuClassName.replace(/\bw-full\b/g, "").trim() : "w-max max-w-[calc(100vw-24px)]")
+                : (menuClassName || "min-w-full w-max max-w-[280px]")
             )}
           >
             <div
