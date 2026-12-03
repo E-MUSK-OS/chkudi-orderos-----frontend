@@ -33,6 +33,8 @@ import {
   BookOpen,
   Landmark,
   Search,
+  Factory,
+  Target,
 } from "lucide-react";
 import { isRouteAllowed, type UserPermissions } from "@/utils/pagePermissions";
 
@@ -179,6 +181,24 @@ export const navItems: NavItem[] = [
             isCore: true,
           },
         ],
+      },
+    ],
+  },
+  {
+    label: "Production",
+    icon: Factory,
+    children: [
+      {
+        label: "Production Target (PT)",
+        href: "/dashboard/production/production-target",
+        defaultTimeAgo: "Just now",
+        keywords: ["production", "production target", "pt", "target"],
+      },
+      {
+        label: "Stock Transfer Order",
+        href: "/dashboard/production/stock-transfer-order",
+        defaultTimeAgo: "Just now",
+        keywords: ["stock transfer", "stock transfer order", "stn", "production"],
       },
     ],
   },

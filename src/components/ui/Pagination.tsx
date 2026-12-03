@@ -388,10 +388,10 @@ export default function Pagination({
       </div>
 
       {/* Right controls */}
-      <div className="flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-end gap-1.5 sm:gap-3 w-full sm:w-auto">
+      <div className="flex flex-nowrap items-center justify-center sm:justify-end gap-1 sm:gap-3 w-full sm:w-auto overflow-x-auto">
         {/* Rows Per Page dropdown */}
-        <div className="flex items-center gap-1.5">
-          <span className={`text-xs sm:text-sm font-medium ${rowsLabelColor}`}>
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <span className={`text-[11px] sm:text-sm font-medium ${rowsLabelColor}`}>
             Rows:
           </span>
           <RowsPerPageDropdown
@@ -412,12 +412,13 @@ export default function Pagination({
             h-8 sm:h-9
             items-center
             justify-center
-            gap-1
+            gap-0.5 sm:gap-1
             rounded-xl
             border
-            px-2 sm:px-3
-            text-xs
+            px-1.5 sm:px-3
+            text-[11px] sm:text-xs
             font-bold
+            shrink-0
             transition-all
             cursor-pointer
             shadow-2xs
@@ -436,14 +437,15 @@ export default function Pagination({
           className={`
             inline-flex
             h-8 sm:h-9
-            min-w-[46px] sm:min-w-[65px]
+            min-w-[40px] sm:min-w-[65px]
             items-center
             justify-center
             rounded-xl
             border
             px-1.5 sm:px-2.5
-            text-xs
+            text-[11px] sm:text-xs
             font-bold
+            shrink-0
             shadow-2xs
             whitespace-nowrap
             ${pageIndicatorClass}
@@ -466,12 +468,13 @@ export default function Pagination({
             h-8 sm:h-9
             items-center
             justify-center
-            gap-1
+            gap-0.5 sm:gap-1
             rounded-xl
             border
-            px-2 sm:px-3
-            text-xs
+            px-1.5 sm:px-3
+            text-[11px] sm:text-xs
             font-bold
+            shrink-0
             transition-all
             cursor-pointer
             shadow-2xs

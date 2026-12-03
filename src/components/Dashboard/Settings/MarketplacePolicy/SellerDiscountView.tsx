@@ -222,8 +222,8 @@ export default function SellerDiscountView() {
           onSubmit={handleAdd}
           className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 shadow-xs"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
-            <div className="lg:col-span-2">
+          <div className="grid grid-cols-1 sm:grid-cols-6 2xl:grid-cols-12 gap-3 items-end">
+            <div className="sm:col-span-3 2xl:col-span-2">
               <label className="block text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] mb-1.5">
                 Marketplace Name
               </label>
@@ -241,7 +241,7 @@ export default function SellerDiscountView() {
               />
             </div>
 
-            <div className="lg:col-span-3">
+            <div className="sm:col-span-3 2xl:col-span-3">
               <label className="block text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] mb-1.5">
                 Marketplace Sub SKU
               </label>
@@ -259,23 +259,7 @@ export default function SellerDiscountView() {
               />
             </div>
 
-            <div className="lg:col-span-1 flex flex-col items-start lg:items-center">
-              <label className="block text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] mb-1.5">
-                Active
-              </label>
-              <label className="inline-flex items-center justify-center h-9 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={form.isActive}
-                  onChange={(e) =>
-                    setForm((prev) => ({ ...prev, isActive: e.target.checked }))
-                  }
-                  className="w-4 h-4 rounded border-[#E7E0D2] dark:border-white/[0.2] accent-[#E8C16D] cursor-pointer"
-                />
-              </label>
-            </div>
-
-            <div className="lg:col-span-2">
+            <div className="sm:col-span-3 2xl:col-span-2">
               <label className="block text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] mb-1.5">
                 From Date
               </label>
@@ -292,7 +276,7 @@ export default function SellerDiscountView() {
               />
             </div>
 
-            <div className="lg:col-span-2">
+            <div className="sm:col-span-3 2xl:col-span-2">
               <label className="block text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] mb-1.5">
                 To Date
               </label>
@@ -309,11 +293,11 @@ export default function SellerDiscountView() {
               />
             </div>
 
-            <div className="lg:col-span-1">
+            <div className="sm:col-span-2 2xl:col-span-1">
               <label className="block text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] mb-1.5 whitespace-nowrap">
                 Discount %
               </label>
-              <input
+              <input 
                 type="number"
                 step="any"
                 min="0"
@@ -330,7 +314,26 @@ export default function SellerDiscountView() {
               />
             </div>
 
-            <div className="lg:col-span-1">
+            <div className="sm:col-span-2 2xl:col-span-1">
+              <label className="hidden 2xl:block text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] mb-1.5 text-center">
+                Active
+              </label>
+              <label className="w-full inline-flex items-center justify-center gap-2 h-9 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={form.isActive}
+                  onChange={(e) =>
+                    setForm((prev) => ({ ...prev, isActive: e.target.checked }))
+                  }
+                  className="w-4 h-4 rounded border-[#E7E0D2] dark:border-white/[0.2] accent-[#E8C16D] cursor-pointer"
+                />
+                <span className="2xl:hidden text-xs font-semibold text-[#0A0E1A] dark:text-white">
+                  Active
+                </span>
+              </label>
+            </div>
+
+            <div className="sm:col-span-2 2xl:col-span-1">
               <button
                 type="submit"
                 disabled={saving}

@@ -64,8 +64,12 @@ export default function ThemeSelectDropdown({
     const { rect, viewportWidth, spaceBelow, spaceAbove } =
       getAvailableVerticalSpace(containerRef.current);
 
-    // Estimate menu height: ~36px per option + ~14px padding + border, capped at 280px
-    const estimatedMenuHeight = Math.min(Math.max(options.length * 36 + 14, 50), 280);
+    // Estimate menu height: ~38px per option + padding + optional search bar, capped at 280px
+    const searchExtra = searchable ? 48 : 0;
+    const estimatedMenuHeight = Math.min(
+      Math.max(options.length * 38 + 16 + searchExtra, 56 + searchExtra),
+      280
+    );
 
     let up = false;
     if (dropDirection === "up") {
