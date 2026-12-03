@@ -167,6 +167,10 @@ export default function ThemeSelectDropdown({
   const selectedOption = options.find(
     (opt) => opt.value.toLowerCase() === (value || "").toLowerCase()
   );
+  const hasSelectedValue = Boolean(
+    selectedOption &&
+      (showAllLabel || selectedOption.value !== "All" || selectedOption.label !== "All")
+  );
 
   const handleToggle = () => {
     if (disabled) return;
@@ -208,11 +212,13 @@ export default function ThemeSelectDropdown({
             {icon}
           </div>
         )}
-        <span className="truncate flex-1 min-w-0 text-left whitespace-nowrap">
-          {selectedOption &&
-          (showAllLabel || selectedOption.value !== "All" || selectedOption.label !== "All")
-            ? selectedOption.label
-            : placeholder}
+        <span
+          className={cn(
+            "truncate flex-1 min-w-0 text-left whitespace-nowrap",
+            !hasSelectedValue && "font-medium text-slate-400 dark:text-slate-500"
+          )}
+        >
+          {hasSelectedValue ? selectedOption!.label : placeholder}
         </span>
         <ChevronDown
           className={`h-3.5 w-3.5 shrink-0 text-[#B88728] dark:text-[#F5C451] transition-transform duration-200 ${

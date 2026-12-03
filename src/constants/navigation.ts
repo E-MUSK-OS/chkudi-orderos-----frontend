@@ -138,6 +138,31 @@ export const navItems: NavItem[] = [
         label: "Material",
         children: [
           {
+            label: "Quality Check",
+            children: [
+              {
+                label: "Pending",
+                href: "/dashboard/inventory/material/quality-check/pending",
+                defaultTimeAgo: "Just now",
+              },
+              {
+                label: "Completed",
+                href: "/dashboard/inventory/material/quality-check/completed",
+                defaultTimeAgo: "Just now",
+              },
+            ],
+          },
+          {
+            label: "MIN",
+            href: "/dashboard/inventory/material/min",
+            defaultTimeAgo: "Just now",
+          },
+          {
+            label: "MRN",
+            href: "/dashboard/inventory/material/mrn",
+            defaultTimeAgo: "Just now",
+          },
+          {
             label: "Material Inventory",
             href: "/dashboard/inventory/material/material-inventory",
             defaultTimeAgo: "25m ago",

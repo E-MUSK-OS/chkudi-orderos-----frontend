@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { format, isValid } from "date-fns";
 import { Calendar as CalendarIcon, X } from "lucide-react";
 
@@ -147,6 +148,14 @@ export default function DatePicker({
   error = false,
 }: DatePickerProps) {
   const [open, setOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 640);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   const dateObj = parseDateValue(value);
   const hasValue = Boolean(dateObj);
@@ -235,6 +244,56 @@ export default function DatePicker({
 
   const label = dateObj ? format(dateObj, targetFormat) : placeholder;
 
+  const calendarPanel = (
+    <>
+      <Calendar
+        mode="single"
+        captionLayout={captionLayout}
+        selected={dateObj}
+        onSelect={handleSelect}
+      />
+
+      <div className="mt-2 pt-2 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between text-xs">
+        <button
+          type="button"
+          onClick={handleClear}
+          className="text-slate-500 hover:text-rose-500 dark:text-slate-400 dark:hover:text-rose-400 transition-colors px-2 py-1 rounded cursor-pointer font-medium"
+        >
+          Clear
+        </button>
+        <button
+          type="button"
+          onClick={handleToday}
+          className="text-[#B88728] hover:text-[#976a17] dark:text-[#E8C16D] dark:hover:text-[#F5C451] transition-colors px-2 py-1 rounded cursor-pointer font-bold"
+        >
+          Today
+        </button>
+      </div>
+    </>
+  );
+
+  const mobileModal =
+    isMobile && open && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-3 backdrop-blur-xs"
+            onClick={() => setOpen(false)}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className={cn(
+                "w-fit max-w-[calc(100vw-24px)] border border-[#E7E0D2] bg-white p-3 shadow-2xl rounded-2xl",
+                "dark:border-white/[0.1] dark:bg-[#0F1626] dark:text-slate-100 animate-in fade-in-0 zoom-in-95",
+                popoverClassName
+              )}
+            >
+              {calendarPanel}
+            </div>
+          </div>,
+          document.body
+        )
+      : null;
+
   // --- ALLOW INPUT MODE: direct typing + auto hyphens + right-side calendar icon ---
   if (allowInput) {
     return (
@@ -257,56 +316,102 @@ export default function DatePicker({
             )}
           />
 
-          <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger
+          {isMobile ? (
+            <button
               type="button"
               disabled={disabled}
+              onClick={() => setOpen((prev) => !prev)}
               className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
               title="Open calendar picker"
             >
               <CalendarIcon size={16} />
-            </PopoverTrigger>
+            </button>
+          ) : (
+            <Popover open={open} onOpenChange={setOpen}>
+              <PopoverTrigger
+                type="button"
+                disabled={disabled}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                title="Open calendar picker"
+              >
+                <CalendarIcon size={16} />
+              </PopoverTrigger>
 
-            <PopoverContent
-              align={align || "end"}
-              sideOffset={6}
-              className={cn(
-                "w-auto border border-[#E7E0D2] bg-white p-3 shadow-2xl rounded-2xl",
-                "dark:border-white/[0.1] dark:bg-[#0F1626] dark:text-slate-100 animate-in fade-in-0 zoom-in-95 z-50",
-                popoverClassName
-              )}
-            >
-              <Calendar
-                mode="single"
-                captionLayout={captionLayout}
-                selected={dateObj}
-                onSelect={handleSelect}
-              />
-
-              <div className="mt-2 pt-2 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between text-xs">
-                <button
-                  type="button"
-                  onClick={handleClear}
-                  className="text-slate-500 hover:text-rose-500 dark:text-slate-400 dark:hover:text-rose-400 transition-colors px-2 py-1 rounded cursor-pointer font-medium"
-                >
-                  Clear
-                </button>
-                <button
-                  type="button"
-                  onClick={handleToday}
-                  className="text-[#B88728] hover:text-[#976a17] dark:text-[#E8C16D] dark:hover:text-[#F5C451] transition-colors px-2 py-1 rounded cursor-pointer font-bold"
-                >
-                  Today
-                </button>
-              </div>
-            </PopoverContent>
-          </Popover>
+              <PopoverContent
+                align={align || "end"}
+                sideOffset={6}
+                className={cn(
+                  "w-auto border border-[#E7E0D2] bg-white p-3 shadow-2xl rounded-2xl",
+                  "dark:border-white/[0.1] dark:bg-[#0F1626] dark:text-slate-100 animate-in fade-in-0 zoom-in-95 z-50",
+                  popoverClassName
+                )}
+              >
+                {calendarPanel}
+              </PopoverContent>
+            </Popover>
+          )}
         </div>
+        {mobileModal}
       </div>
     );
   }
 
   // --- BUTTON MODE (Existing behaviour for filters & compact buttons) ---
+  if (isMobile) {
+    return (
+      <div className={cn("relative w-full", className)}>
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => setOpen((prev) => !prev)}
+          className={cn(
+            "flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-2xl border px-3.5 text-xs sm:text-sm transition-all outline-none select-none",
+            "border-slate-200 bg-white text-slate-800 hover:border-slate-300",
+            "dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white dark:hover:border-white/[0.15]",
+            open && "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 dark:border-[#E8C16D]",
+            disabled && "opacity-50 cursor-not-allowed pointer-events-none",
+            buttonClassName
+          )}
+        >
+          <div className="flex items-center gap-2 min-w-0 truncate">
+            <CalendarIcon
+              size={15}
+              className={cn(
+                "shrink-0 transition-colors",
+                hasValue
+                  ? "text-[#B88728] dark:text-[#E8C16D]"
+                  : "text-slate-400 dark:text-slate-500"
+              )}
+            />
+            <span
+              className={cn(
+                "truncate",
+                hasValue
+                  ? "font-medium text-slate-900 dark:text-white"
+                  : "text-slate-400 dark:text-slate-500 font-normal"
+              )}
+            >
+              {label}
+            </span>
+          </div>
+
+          {hasValue && (
+            <span
+              role="button"
+              tabIndex={0}
+              onClick={handleClear}
+              title="Clear date"
+              className="p-1 -mr-1 rounded-full text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+            >
+              <X size={14} />
+            </span>
+          )}
+        </button>
+        {mobileModal}
+      </div>
+    );
+  }
+
   return (
     <div className={cn("relative w-full", className)}>
       <Popover open={open} onOpenChange={setOpen}>
@@ -365,29 +470,7 @@ export default function DatePicker({
             popoverClassName
           )}
         >
-          <Calendar
-            mode="single"
-            captionLayout={captionLayout}
-            selected={dateObj}
-            onSelect={handleSelect}
-          />
-
-          <div className="mt-2 pt-2 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between text-xs">
-            <button
-              type="button"
-              onClick={handleClear}
-              className="text-slate-500 hover:text-rose-500 dark:text-slate-400 dark:hover:text-rose-400 transition-colors px-2 py-1 rounded cursor-pointer font-medium"
-            >
-              Clear
-            </button>
-            <button
-              type="button"
-              onClick={handleToday}
-              className="text-[#B88728] hover:text-[#976a17] dark:text-[#E8C16D] dark:hover:text-[#F5C451] transition-colors px-2 py-1 rounded cursor-pointer font-bold"
-            >
-              Today
-            </button>
-          </div>
+          {calendarPanel}
         </PopoverContent>
       </Popover>
     </div>

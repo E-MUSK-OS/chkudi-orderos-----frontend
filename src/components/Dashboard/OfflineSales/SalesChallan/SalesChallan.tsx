@@ -28,6 +28,12 @@ import { toast } from "sonner";
 export default function SalesChallan() {
   const router = useRouter();
   const [viewMode, setViewMode] = useState<"list" | "create" | "edit">("list");
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && sessionStorage.getItem("qc_prefill_sales_challan")) {
+      setViewMode("create");
+    }
+  }, []);
   const [challans, setChallans] = useState<ISalesChallan[]>([]);
   const [loading, setLoading] = useState(false);
   const [selectedChallan, setSelectedChallan] = useState<ISalesChallan | null>(

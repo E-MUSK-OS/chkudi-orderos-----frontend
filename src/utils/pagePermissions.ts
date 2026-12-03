@@ -206,6 +206,7 @@ export function isRouteAllowed(
       allowed.includes("inventory/product") ||
       allowed.includes("inventory/product/product-inventory") ||
       allowed.includes("inventory/material") ||
+      allowed.includes("inventory/material/min") ||
       allowed.includes("inventory/material/material-inventory")
     ) {
       return true;
@@ -809,6 +810,9 @@ export function getSlugFromPathname(pathname: string): string {
   }
   if (clean.startsWith("inventory/product") || clean.startsWith("products/inventory")) {
     return "inventory/product/product-inventory";
+  }
+  if (clean.startsWith("inventory/material/min")) {
+    return "inventory/material/min";
   }
   if (clean.startsWith("inventory/material")) {
     return "inventory/material/material-inventory";

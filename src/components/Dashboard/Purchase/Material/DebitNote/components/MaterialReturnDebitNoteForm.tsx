@@ -229,7 +229,63 @@ export default function MaterialReturnDebitNoteForm({
     materialOrderService
       .getParties()
       .then((list) => {
-        if (active) setParties(list);
+        if (!active) return;
+        setParties(list);
+        if (!isEdit && !initialInvoiceId && typeof window !== "undefined") {
+          const rawQc = sessionStorage.getItem("qc_prefill_debit_note");
+          if (rawQc) {
+            try {
+              const qcRows = JSON.parse(rawQc);
+              sessionStorage.removeItem("qc_prefill_debit_note");
+              if (Array.isArray(qcRows) && qcRows.length > 0) {
+                const firstParty = String(qcRows[0]?.partyName || "").trim().toLowerCase();
+                if (firstParty) {
+                  const matched = list.find(
+                    (p: any) => String(p.partyName || "").trim().toLowerCase() === firstParty
+                  );
+                  if (matched?.id) setSelectedPartyId(matched.id);
+                }
+                setItems(
+                  qcRows.map((q: any, idx: number) =>
+                    computeRow({
+                      itemNo: idx + 1,
+                      materialId: q.materialId || null,
+                      sku: q.sku || "",
+                      hsnCode: "",
+                      refInvoiceId: null,
+                      refInvoiceNo: q.refNo || "",
+                      qty: Number(q.failedQty) > 0 ? Number(q.failedQty) : Number(q.passedQty || q.originalQty || 0),
+                      unit: q.unit || "MTR",
+                      rate: Number(q.finalRate || q.originalRate || 0),
+                      amount: 0,
+                      discPercent: 0,
+                      discAmount: 0,
+                      taxableAmount: 0,
+                      sgstPercent: 0,
+                      sgstAmount: 0,
+                      cgstPercent: 0,
+                      cgstAmount: 0,
+                      igstPercent: 0,
+                      igstAmount: 0,
+                      netAmount: 0,
+                      rollDetails: [
+                        {
+                          itemNo: 1,
+                          rolls: 1,
+                          qty: Number(q.failedQty) > 0 ? Number(q.failedQty) : Number(q.passedQty || q.originalQty || 0),
+                          rate: Number(q.finalRate || q.originalRate || 0),
+                          realQty: Number(q.failedQty) > 0 ? Number(q.failedQty) : Number(q.passedQty || q.originalQty || 0),
+                        },
+                      ],
+                    })
+                  )
+                );
+              }
+            } catch {
+              // ignore invalid JSON
+            }
+          }
+        }
       })
       .catch((err) => console.error("Failed to fetch parties", err))
       .finally(() => {

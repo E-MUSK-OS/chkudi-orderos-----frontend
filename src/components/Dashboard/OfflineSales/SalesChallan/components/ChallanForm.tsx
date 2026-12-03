@@ -221,6 +221,44 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
         ]
     );
 
+    useEffect(() => {
+      if (challan?.id || typeof window === "undefined") return;
+      const rawQc = sessionStorage.getItem("qc_prefill_sales_challan");
+      if (!rawQc) return;
+      try {
+        const qcRows = JSON.parse(rawQc);
+        sessionStorage.removeItem("qc_prefill_sales_challan");
+        if (Array.isArray(qcRows) && qcRows.length > 0) {
+          if (qcRows[0]?.refNo) setChallanRefNo(qcRows[0].refNo);
+          setItems(
+            qcRows.map((q: any, idx: number) => {
+              const qty = Number(q.passedQty || q.originalQty || 0);
+              const rate = Number(q.finalRate || q.originalRate || 0);
+              return {
+                itemNo: idx + 1,
+                sku: q.sku || "",
+                name: q.sku || "",
+                size: "",
+                soNo: q.refNo || "",
+                realStock: qty,
+                orderQty: qty,
+                deliveredQty: 0,
+                quantity: qty,
+                rate,
+                amount: Math.round(qty * rate * 100) / 100,
+                dispatchDate: "1",
+                subCn: q.takaNo || "",
+                remarks: q.takaNo ? `Taka No: ${q.takaNo}` : "",
+                printBarcode: true,
+              };
+            })
+          );
+        }
+      } catch {
+        // ignore invalid JSON
+      }
+    }, [challan?.id]);
+
     // Fetch next Challan No if creating new
     useEffect(() => {
       if (!challan?.id) {
