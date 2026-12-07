@@ -310,23 +310,29 @@ export default function StockTransferOrderView() {
 
         {/* Card 2: Filters & Toolbar */}
         <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
-          <div className="flex flex-col 2xl:flex-row 2xl:items-center 2xl:justify-between gap-2.5">
-            <div className="flex items-start 2xl:items-center gap-2 w-full 2xl:w-auto 2xl:flex-1 min-w-0">
+          <div className="flex flex-wrap 2xl:flex-nowrap items-center justify-between gap-2">
+            <div className="contents 2xl:flex 2xl:flex-nowrap 2xl:items-center 2xl:gap-2 2xl:flex-1 min-w-0">
               <span className="grid h-9 w-9 place-items-center rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
                 <Filter className="w-3.5 h-3.5" />
               </span>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 2xl:flex 2xl:flex-wrap 2xl:items-center gap-2 flex-1 min-w-0">
+              <div className="contents 2xl:flex 2xl:flex-wrap 2xl:items-center gap-2 flex-1 min-w-0">
                 {[
                   { val: materialFilter, set: setMaterialFilter, ph: "Material SKU" },
                   { val: productSkuFilter, set: setProductSkuFilter, ph: "Product SKU" },
                   { val: lotFilter, set: setLotFilter, ph: "Lot No" },
                   { val: partyFilter, set: setPartyFilter, ph: "Party Name" },
                   { val: deptFilter, set: setDeptFilter, ph: "Department" },
-                ].map((f) => (
+                ].map((f, idx) => (
                   <div
                     key={f.ph}
-                    className="relative w-full min-w-0 2xl:flex-1 2xl:min-w-[115px] 2xl:max-w-[175px]"
+                    className={`relative min-w-0 2xl:flex-1 2xl:min-w-[115px] 2xl:max-w-[175px] ${
+                      idx < 2
+                        ? "flex-1 min-w-[95px] sm:min-w-[160px]"
+                        : idx === 2
+                          ? "w-[calc(50%-4px)] sm:w-auto sm:flex-1 sm:min-w-[140px]"
+                          : "w-[calc(50%-4px)] sm:w-auto sm:flex-1 sm:min-w-[175px]"
+                    }`}
                   >
                     <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input aria-label="Input field"
@@ -351,14 +357,14 @@ export default function StockTransferOrderView() {
                   }}
                   onClear={() => setDateRange({})}
                   placeholder="Order Date"
-                  className="w-full sm:w-full min-w-0 sm:min-w-0 2xl:w-auto 2xl:min-w-[150px]"
-                  triggerClassName="w-full min-w-0 sm:min-w-0 h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                  className="w-[calc(50%-4px)] sm:w-auto sm:flex-1 min-w-0 2xl:w-auto 2xl:min-w-[150px]"
+                  triggerClassName="w-[calc(50%-4px)] sm:w-auto sm:flex-1 min-w-0 sm:min-w-[175px] 2xl:min-w-[150px] h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 />
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-2 w-full 2xl:w-auto">
-              <div className="relative flex-1 sm:flex-none sm:w-56 2xl:w-48">
+            <div className="flex flex-wrap items-center justify-end gap-2 w-full 2xl:w-auto shrink-0">
+              <div className="relative flex-1 min-w-[145px] 2xl:min-w-0 2xl:flex-none 2xl:w-48">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input aria-label="Global search.."
                   type="text"

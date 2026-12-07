@@ -71,7 +71,10 @@ function computeProgress(target: ProductionTargetRecord) {
   const totalDays = Math.max(0, Math.round((exp.getTime() - start.getTime()) / msDay));
   const elapsedDays = Math.max(0, Math.round((now.getTime() - start.getTime()) / msDay));
   const isCompleted = target.status === "Completed";
-  const isOverdue = !isCompleted && now.getTime() > exp.getTime() + msDay;
+  const isOverdue =
+    !isCompleted &&
+    Boolean(target.expCompletionDate) &&
+    now.getTime() > exp.getTime() + msDay;
   const pct = isCompleted
     ? 100
     : totalDays > 0
@@ -410,125 +413,131 @@ export default function ProductionTargetView() {
 
   return (
     <DashboardLayout title="Production Target">
-      <div className="xl:h-[calc(100dvh-148px)] flex flex-col">
-        {/* Main Card Container */}
-        <div className="flex-1 min-h-0 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] shadow-xs overflow-hidden flex flex-col">
-          {/* Top Header */}
-          <div className="px-4 sm:px-6 py-3 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 shrink-0">
-            <div>
-              <h1 className="text-lg sm:text-xl font-bold text-[#0A0E1A] dark:text-white leading-tight">
-                Production Target
-              </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Manage Product Production Target
-              </p>
+      <div className="space-y-4 font-sans min-w-0 w-full xl:h-[calc(100dvh-148px)] flex flex-col">
+        {/* Card 1: Top Header */}
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
+                <ClipboardList className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-lg sm:text-xl font-black text-[#0A0E1A] dark:text-white tracking-tight leading-tight">
+                  Production Target
+                </h1>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Manage Product Production Target
+                </p>
+              </div>
             </div>
+
             <button
               type="button"
               onClick={() => {
                 setSelectedTarget(null);
                 setDrawerOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#F5C451] hover:bg-[#E8B83D] !text-[#0A0E1A] text-xs font-bold cursor-pointer transition shadow-xs"
+              className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold !text-[#0A0E1A] shadow-sm transition-all active:scale-95 cursor-pointer"
             >
-              <Plus className="w-4 h-4 !text-[#0A0E1A]" />
+              <Plus className="w-4 h-4 stroke-[2.75] !text-[#0A0E1A]" />
               <span className="!text-[#0A0E1A]">Create</span>
             </button>
           </div>
+        </section>
 
-          {/* Split Body: Left List + Right Slider Drawer */}
-          <div className="flex-1 min-h-0 flex flex-col xl:flex-row items-stretch overflow-hidden">
-            <div className="flex-1 min-w-0 min-h-0 flex flex-col">
-              <div className="flex-1 min-h-0 flex flex-col">
-                {/* Filters Row */}
-                <div className="px-4 sm:px-6 py-3 border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F4]/50 dark:bg-[#0F1626]/50">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {[
-                      { val: lotFilter, set: setLotFilter, ph: "Lot No." },
-                      { val: masterSkuFilter, set: setMasterSkuFilter, ph: "Master SKU." },
-                      { val: productSkuFilter, set: setProductSkuFilter, ph: "Product SKU." },
-                      { val: colorFilter, set: setColorFilter, ph: "Color." },
-                      { val: categoryFilter, set: setCategoryFilter, ph: "Category." },
-                    ].map((f) => (
-                      <div key={f.ph} className="relative flex-1 min-w-[125px]">
-                        <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-                        <input aria-label="Input field"
-                          type="text"
-                          value={f.val}
-                          onChange={(e) => {
-                            f.set(e.target.value);
-                            setPage(1);
-                          }}
-                          placeholder={f.ph}
-                          className="w-full h-8 pl-7 pr-2.5 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
-                        />
-                      </div>
-                    ))}
+        {/* Card 2: Filters & Toolbar */}
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-3.5 shadow-sm space-y-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="grid h-9 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
+              <Filter className="w-4 h-4" />
+            </div>
 
-                    <ThemeSelectDropdown
-                      value={statusFilter}
-                      onChange={(v) => {
-                        setStatusFilter(v);
-                        setPage(1);
-                      }}
-                      options={STATUS_OPTIONS}
-                      className="flex-1 min-w-[125px]"
-                      buttonClassName="w-full justify-between h-8 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
-                    />
+            {[
+              { val: lotFilter, set: setLotFilter, ph: "Lot No." },
+              { val: masterSkuFilter, set: setMasterSkuFilter, ph: "Master SKU." },
+              { val: productSkuFilter, set: setProductSkuFilter, ph: "Product SKU." },
+              { val: colorFilter, set: setColorFilter, ph: "Color." },
+              { val: categoryFilter, set: setCategoryFilter, ph: "Category." },
+            ].map((f) => (
+              <div key={f.ph} className="relative flex-1 min-w-[120px]">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  aria-label="Input field"
+                  type="text"
+                  value={f.val}
+                  onChange={(e) => {
+                    f.set(e.target.value);
+                    setPage(1);
+                  }}
+                  placeholder={f.ph}
+                  className="w-full h-9 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                />
+              </div>
+            ))}
 
-                    <ThemeSelectDropdown
-                      value={modeFilter}
-                      onChange={(v) => {
-                        setModeFilter(v);
-                        setPage(1);
-                      }}
-                      options={MODE_OPTIONS}
-                      className="flex-1 min-w-[125px]"
-                      buttonClassName="w-full justify-between h-8 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
-                    />
+            <ThemeSelectDropdown
+              value={statusFilter}
+              onChange={(v) => {
+                setStatusFilter(v);
+                setPage(1);
+              }}
+              options={STATUS_OPTIONS}
+              className="flex-1 min-w-[120px]"
+              buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+            />
 
-                    <DateRangePicker
-                      from={dateRange.from}
-                      to={dateRange.to}
-                      onChange={(r) => {
-                        setDateRange(r);
-                        setPage(1);
-                      }}
-                      onClear={() => setDateRange({})}
-                      placeholder="Select Date Range"
-                      className="min-w-[190px]"
-                      triggerClassName="w-full h-8 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
-                    />
-                  </div>
-                </div>
+            <ThemeSelectDropdown
+              value={modeFilter}
+              onChange={(v) => {
+                setModeFilter(v);
+                setPage(1);
+              }}
+              options={MODE_OPTIONS}
+              className="flex-1 min-w-[120px]"
+              buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+            />
 
-                {/* Search & Toolbar Bar */}
-                {viewMode === "sets" ? (
-                  <div className="px-4 sm:px-6 py-2.5 border-b border-[#E7E0D2] dark:border-white/[0.08] flex items-center justify-end gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 font-semibold">
-                      <Layers className="w-3.5 h-3.5 text-slate-400" />
-                      <span>{groupedSets.length} sets</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 font-semibold">
-                      <Package className="w-3.5 h-3.5 text-slate-400" />
-                      <span>{filteredTargets.length} items</span>
-                    </span>
-                  </div>
-                ) : viewMode === "table" ? (
-                  <div className="px-4 sm:px-6 py-2.5 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-end gap-2">
-                    <div className="relative w-full sm:w-56">
-                      <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                      <input aria-label="Global search"
-                        type="text"
-                        value={globalSearch}
-                        onChange={(e) => {
-                          setGlobalSearch(e.target.value);
-                          setPage(1);
-                        }}
-                        placeholder="Global search..."
-                        className="w-full h-8 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
-                      />
-                    </div>
+            <DateRangePicker
+              from={dateRange.from}
+              to={dateRange.to}
+              onChange={(r) => {
+                setDateRange(r);
+                setPage(1);
+              }}
+              onClear={() => setDateRange({})}
+              placeholder="Select Date Range"
+              className="flex-1 sm:flex-none min-w-[180px]"
+              triggerClassName="w-full h-9 sm:h-9 py-0 px-3.5 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+            />
+          </div>
+
+          {viewMode === "sets" ? (
+            <div className="pt-2 border-t border-[#E7E0D2]/60 dark:border-white/[0.06] flex items-center justify-end gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 font-semibold">
+                <Layers className="w-3.5 h-3.5 text-slate-400" />
+                <span>{groupedSets.length} sets</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 font-semibold">
+                <Package className="w-3.5 h-3.5 text-slate-400" />
+                <span>{filteredTargets.length} items</span>
+              </span>
+            </div>
+          ) : viewMode === "table" ? (
+            <div className="pt-2 border-t border-[#E7E0D2]/60 dark:border-white/[0.06] flex flex-wrap items-center justify-end gap-2">
+              <div className="relative w-full sm:w-56">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  aria-label="Global search"
+                  type="text"
+                  value={globalSearch}
+                  onChange={(e) => {
+                    setGlobalSearch(e.target.value);
+                    setPage(1);
+                  }}
+                  placeholder="Global search..."
+                  className="w-full h-9 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                />
+              </div>
 
                     {/* Aggregations Dropdown */}
                     <div ref={aggMenuRef} className="relative">
@@ -821,7 +830,7 @@ export default function ProductionTargetView() {
                     </div>
                   </div>
                 ) : (
-                  <div className="px-4 sm:px-6 py-2.5 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-end gap-2">
+                  <div className="pt-2 border-t border-[#E7E0D2]/60 dark:border-white/[0.06] flex flex-wrap items-center justify-end gap-2">
                     <div className="relative w-full sm:w-56">
                       <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                       <input aria-label="Global search"
@@ -832,7 +841,7 @@ export default function ProductionTargetView() {
                           setPage(1);
                         }}
                         placeholder="Global search..."
-                        className="w-full h-8 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                        className="w-full h-9 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </div>
 
@@ -841,10 +850,17 @@ export default function ProductionTargetView() {
                       onChange={setSortBy}
                       options={SORT_OPTIONS}
                       className="w-36"
-                      buttonClassName="w-full justify-between h-8 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                      buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                     />
                   </div>
                 )}
+        </section>
+
+        {/* Card 3: Content & Footer */}
+        <div className="flex-1 min-h-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex flex-col">
+          <div className="flex-1 min-h-0 flex flex-col xl:flex-row items-stretch overflow-hidden">
+            <div className="flex-1 min-w-0 min-h-0 flex flex-col">
+              <div className="flex-1 min-h-0 flex flex-col">
 
           {/* Optional Aggregations Strip (for Grid / Sets view) */}
           {viewMode !== "table" && aggregationMode === "summary" && (
@@ -889,7 +905,7 @@ export default function ProductionTargetView() {
                       <th className="py-3 px-2 w-10 text-center" />
                       {visibleCols.ImageUrl && <th className="py-3 px-2 w-14 text-center" />}
                       {visibleCols.ProductSKU && (
-                        <th className="py-3 px-3">
+                        <th className="py-3 px-3 min-w-[230px]">
                           <button
                             type="button"
                             onClick={() =>
@@ -991,7 +1007,7 @@ export default function ProductionTargetView() {
                               </td>
                             )}
                             {visibleCols.ProductSKU && (
-                              <td className="py-2.5 px-3">
+                              <td className="py-2.5 px-3 whitespace-nowrap">
                                 <div className="space-y-0.5">
                                   <div className="flex items-center gap-1.5">
                                     <span className="text-[11px] text-slate-400">SKU.</span>
@@ -1498,7 +1514,7 @@ export default function ProductionTargetView() {
                 className={`p-4 grid gap-3 ${
                   drawerOpen || selectedTarget
                     ? "grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3"
-                    : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                    : "grid-cols-1 sm:grid-cols-2 xl:grid-cols-4"
                 }`}
               >
                 {paginatedTargets.map((t) => {
@@ -1524,7 +1540,7 @@ export default function ProductionTargetView() {
                             ? "bg-emerald-500/10"
                             : t.isUrgent
                             ? "bg-[#E8C16D]/15"
-                            : "bg-sky-500/10 dark:bg-sky-500/[0.08]"
+                            : "bg-[#FEFAEE] dark:bg-[#1A160E]"
                         }`}
                       >
                         <button
@@ -1537,9 +1553,7 @@ export default function ProductionTargetView() {
                           className={`inline-flex items-center gap-1.5 text-[11px] font-bold cursor-pointer truncate ${
                             prog.isCompleted
                               ? "text-emerald-600 dark:text-emerald-400"
-                              : t.isUrgent
-                              ? "text-[#B88728] dark:text-[#E8C16D]"
-                              : "text-sky-600 dark:text-sky-300"
+                              : "text-[#B88728] dark:text-[#E8C16D]"
                           }`}
                         >
                           {prog.isCompleted ? (

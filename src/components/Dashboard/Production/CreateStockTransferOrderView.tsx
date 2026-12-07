@@ -316,23 +316,23 @@ export default function CreateStockTransferOrderView() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 ml-auto">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto sm:ml-auto">
               <button
                 type="button"
                 onClick={() =>
                   router.push("/dashboard/production/stock-transfer-order")
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px]"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px] w-full sm:w-auto whitespace-nowrap"
               >
-                <ArrowLeft className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
+                <ArrowLeft className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
                 <span>Back to List</span>
               </button>
 
-              <div className="h-9 sm:h-10 px-3.5 rounded-xl sm:rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center select-all">
+              <div className="h-10 px-2 sm:px-3.5 rounded-xl sm:rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-[10.5px] sm:text-sm flex items-center justify-center whitespace-nowrap select-all w-full sm:w-auto">
                 {stnOrderNo}
               </div>
 
-              <div className="w-36">
+              <div className="w-full sm:w-36">
                 <DatePicker
                   allowInput
                   value={orderDate}
@@ -352,7 +352,7 @@ export default function CreateStockTransferOrderView() {
                       `/dashboard/production/stock-transfer-order/create?id=${orderId}`
                     )
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[40px] shrink-0"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-3 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[40px] w-full sm:w-auto shrink-0"
                 >
                   <Pencil className="w-4 h-4" />
                   <span>Edit Order</span>
@@ -362,7 +362,7 @@ export default function CreateStockTransferOrderView() {
                   type="button"
                   onClick={handleCreate}
                   disabled={saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[40px] shrink-0 disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-3 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[40px] w-full sm:w-auto shrink-0 disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />
                   <span>
@@ -381,9 +381,9 @@ export default function CreateStockTransferOrderView() {
         {/* 2. Meta Bar */}
         <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 lg:gap-4 min-w-0 w-full sm:w-auto">
-              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 xl:gap-4 min-w-0 w-full sm:w-auto">
+              <div className="flex items-center gap-2 min-w-0 w-full sm:w-auto">
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap w-24 sm:w-auto shrink-0">
                   Department
                 </label>
                 <ThemeSelectDropdown
@@ -394,13 +394,13 @@ export default function CreateStockTransferOrderView() {
                   searchable
                   searchPlaceholder="Search department..."
                   usePortal
-                  className="w-40 sm:w-36 lg:w-44"
+                  className="flex-1 sm:flex-none sm:w-36 xl:w-44 min-w-0"
                   buttonClassName="w-full justify-between h-9 px-2.5 sm:px-3 text-xs font-semibold rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
 
-              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+              <div className="flex items-center gap-2 min-w-0 w-full sm:w-auto">
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap w-24 sm:w-auto shrink-0">
                   Lots
                 </label>
                 <ThemeSelectDropdown
@@ -411,13 +411,13 @@ export default function CreateStockTransferOrderView() {
                   searchable
                   searchPlaceholder="Search lot..."
                   usePortal
-                  className="w-32 sm:w-28 lg:w-36"
+                  className="flex-1 sm:flex-none sm:w-28 xl:w-36 min-w-0"
                   buttonClassName="w-full justify-between h-9 px-2.5 sm:px-3 text-xs font-semibold rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
 
-              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+              <div className="flex items-center gap-2 min-w-0 w-full sm:w-auto">
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap w-24 sm:w-auto shrink-0">
                   Reference No.
                 </label>
                 <input aria-label="Reference No."
@@ -425,16 +425,16 @@ export default function CreateStockTransferOrderView() {
                   value={referenceNo}
                   onChange={(e) => setReferenceNo(e.target.value)}
                   placeholder="Reference No."
-                  className="h-9 w-36 sm:w-28 md:w-32 lg:w-40 px-2.5 sm:px-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="h-9 flex-1 sm:flex-none sm:w-28 md:w-32 xl:w-40 min-w-0 px-2.5 sm:px-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
             </div>
 
-            <div className="flex items-center gap-2 ml-auto">
+            <div className="flex items-center gap-2 w-full sm:w-auto sm:ml-auto">
               <button
                 type="button"
                 onClick={() => setPartyDrawerOpen(true)}
-                className={`inline-flex items-center gap-2 h-9 px-4 rounded-full text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer ${
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 h-9 px-4 rounded-full text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer ${
                   selectedParty
                     ? "bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30"
                     : "border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20"
@@ -799,41 +799,41 @@ export default function CreateStockTransferOrderView() {
                 </div>
 
                 {/* Row 2: Avatar Box on Left + 4 Info Cards */}
-                <div className="flex items-stretch gap-3">
-                  <div className="w-20 sm:w-24 rounded-xl bg-white dark:bg-[#1D253B] border border-slate-200 dark:border-white/[0.06] flex items-center justify-center shrink-0 text-slate-700 dark:text-white">
+                <div className="flex flex-col sm:flex-row items-stretch gap-2.5 sm:gap-3">
+                  <div className="h-20 w-full sm:h-auto sm:w-24 rounded-xl bg-white dark:bg-[#1D253B] border border-slate-200 dark:border-white/[0.06] flex items-center justify-center shrink-0 text-slate-700 dark:text-white">
                     <User className="w-8 h-8 sm:w-10 sm:h-10 stroke-[1.5]" />
                   </div>
 
-                  <div className="flex-1 grid grid-cols-2 gap-2 text-xs">
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D253B] border border-slate-200 dark:border-white/[0.06]">
+                  <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D253B] border border-slate-200 dark:border-white/[0.06] min-w-0">
                       <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                         Name
                       </p>
-                      <p className="font-bold text-slate-900 dark:text-white truncate mt-0.5">
+                      <p className="font-bold text-slate-900 dark:text-white break-words sm:truncate mt-0.5">
                         {selectedParty?.partyName || "—"}
                       </p>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D253B] border border-slate-200 dark:border-white/[0.06]">
+                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D253B] border border-slate-200 dark:border-white/[0.06] min-w-0">
                       <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                         Mobile
                       </p>
-                      <p className="font-mono font-semibold text-slate-700 dark:text-slate-300 truncate mt-0.5">
+                      <p className="font-mono font-semibold text-slate-700 dark:text-slate-300 break-words sm:truncate mt-0.5">
                         {selectedParty?.mobile || "—"}
                       </p>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D253B] border border-slate-200 dark:border-white/[0.06]">
+                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D253B] border border-slate-200 dark:border-white/[0.06] min-w-0">
                       <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                         Address
                       </p>
-                      <p className="text-slate-700 dark:text-slate-300 truncate mt-0.5">
+                      <p className="text-slate-700 dark:text-slate-300 break-words sm:truncate mt-0.5">
                         {selectedParty?.address || "—"}
                       </p>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D253B] border border-slate-200 dark:border-white/[0.06]">
+                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D253B] border border-slate-200 dark:border-white/[0.06] min-w-0">
                       <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                         GST
                       </p>
-                      <p className="font-mono font-semibold text-slate-700 dark:text-slate-300 truncate mt-0.5">
+                      <p className="font-mono font-semibold text-slate-700 dark:text-slate-300 break-words sm:truncate mt-0.5">
                         {selectedParty?.gstin || "—"}
                       </p>
                     </div>

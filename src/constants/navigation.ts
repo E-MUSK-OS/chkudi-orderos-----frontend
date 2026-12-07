@@ -236,10 +236,73 @@ export const navItems: NavItem[] = [
         keywords: ["production", "production target", "pt", "target"],
       },
       {
+        label: "In House",
+        children: [
+          {
+            label: "Cutting",
+            children: [
+              {
+                label: "Order",
+                href: "/dashboard/production/in-house/cutting/order",
+                defaultTimeAgo: "Just now",
+                keywords: ["cutting", "cutting order", "in house", "production"],
+              },
+              {
+                label: "Layer & Return",
+                href: "/dashboard/production/in-house/cutting/layer-return",
+                defaultTimeAgo: "Just now",
+                keywords: [
+                  "layer",
+                  "return",
+                  "layer & return",
+                  "cplr",
+                  "cutting",
+                  "in house",
+                  "production",
+                ],
+              },
+              {
+                label: "Return",
+                href: "/dashboard/production/in-house/cutting/return",
+                defaultTimeAgo: "Just now",
+                keywords: [
+                  "return",
+                  "cutting return",
+                  "cpr",
+                  "cutting",
+                  "in house",
+                  "production",
+                ],
+              },
+              {
+                label: "Status",
+                href: "/dashboard/production/in-house/cutting/status",
+                defaultTimeAgo: "Just now",
+                keywords: [
+                  "status",
+                  "cutting status",
+                  "lot wise",
+                  "master wise",
+                  "cutting",
+                  "in house",
+                  "production",
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
         label: "Stock Transfer Order",
         href: "/dashboard/production/stock-transfer-order",
         defaultTimeAgo: "Just now",
         keywords: ["stock transfer", "stock transfer order", "stn", "production"],
+      },
+      {
+        label: "Material Issue Order",
+        href: "/dashboard/production/material-issue-order",
+        defaultTimeAgo: "Just now",
+        keywords: ["material issue", "material issue order", "mio", "production"],
       },
     ],
   },
