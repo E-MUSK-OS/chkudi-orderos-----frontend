@@ -258,7 +258,7 @@ export default function BankVoucherPage() {
     <DashboardLayout title="Bank Voucher">
       <div
         ref={containerRef}
-        className="flex flex-col gap-3 sm:gap-4 font-sans max-w-[1600px] mx-auto lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
+        className="flex flex-col gap-3 sm:gap-4 font-sans w-full lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
       >
         {/* Page Header Card matching OrderOS theme */}
         <div ref={headerCardRef} className="shrink-0">

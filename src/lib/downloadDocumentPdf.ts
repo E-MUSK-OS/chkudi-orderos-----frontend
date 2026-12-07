@@ -1,6 +1,7 @@
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import type { Company } from "@/components/Dashboard/Settings/ManageCompany/CompanyProfile/types/company.types";
+import { userHistoryService } from "@/components/Dashboard/UserHistory/services/userHistory.service";
 
 export interface DocumentPdfItem {
   srNo: number;
@@ -241,6 +242,13 @@ export function downloadDocumentPdf(payload: DocumentPdfPayload): void {
   );
   doc.text(payload.company?.website || "https://netuorderos.io", pageW / 2, footerY + 8.5, {
     align: "center",
+  });
+
+  userHistoryService.trackActivity({
+    action: "EXPORT",
+    module: payload.documentTitle || "Document",
+    entityNo: payload.docNo || undefined,
+    description: `Downloaded ${payload.documentTitle || "Document"}${payload.docNo ? ` (${payload.docNo})` : ""} PDF`,
   });
 
   doc.save(payload.fileName.endsWith(".pdf") ? payload.fileName : `${payload.fileName}.pdf`);

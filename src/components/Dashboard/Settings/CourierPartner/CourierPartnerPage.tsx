@@ -117,7 +117,7 @@ export default function CourierPartnerPage() {
 
   return (
     <DashboardLayout title="Courier Partner">
-      <div className="flex flex-col gap-3 sm:gap-4 font-sans max-w-[1600px] mx-auto lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
+      <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
         {/* Page Header Card matching UI.md */}
         <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 lg:p-7 shadow-sm">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">

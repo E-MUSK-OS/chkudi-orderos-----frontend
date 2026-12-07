@@ -78,7 +78,7 @@ export default function JournalVoucherFormPage({
 
   return (
     <DashboardLayout title={pageTitle}>
-      <div className="flex flex-col gap-4 font-sans max-w-[1600px] mx-auto min-h-0">
+      <div className="flex flex-col gap-4 font-sans w-full min-h-0">
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 lg:p-7 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 min-w-0">
             <div className="flex items-start gap-3 sm:gap-4 min-w-0">

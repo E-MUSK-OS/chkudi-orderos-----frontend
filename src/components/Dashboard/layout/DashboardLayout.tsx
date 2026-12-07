@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useState, useEffect } from "react";
+import { ReactNode, useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ShieldAlert } from "lucide-react";
@@ -10,6 +10,7 @@ import Header from "./Header";
 import LogoutModal from "./LogoutModal";
 import DynamicActionShield from "./DynamicActionShield";
 import { authService } from "@/services/auth/auth.service";
+import { userHistoryService } from "@/components/Dashboard/UserHistory/services/userHistory.service";
 import { clientConfigurationService } from "@/components/Dashboard/Settings/Configuration/services/clientConfiguration.service";
 import { handleAuthFailure } from "@/utils/auth";
 import { socket } from "@/lib/socket";
@@ -25,6 +26,8 @@ interface DashboardLayoutProps {
   title: string;
   children: ReactNode;
 }
+
+let lastGlobalTrackedRoute: { path: string; at: number } | null = null;
 
 export default function DashboardLayout({
   title,
@@ -131,6 +134,115 @@ export default function DashboardLayout({
   }, []);
 
   const allowed = isRouteAllowed(pathname, currentUser);
+  const lastTrackedPathRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!isAuthenticated || !currentUser || !allowed || !pathname) return;
+    if (pathname.startsWith("/dashboard/user-history")) return;
+    if (lastTrackedPathRef.current === pathname) return;
+    const now = Date.now();
+    if (
+      lastGlobalTrackedRoute &&
+      lastGlobalTrackedRoute.path === pathname &&
+      now - lastGlobalTrackedRoute.at < 15000
+    ) {
+      lastTrackedPathRef.current = pathname;
+      return;
+    }
+    lastTrackedPathRef.current = pathname;
+    lastGlobalTrackedRoute = { path: pathname, at: now };
+
+    userHistoryService.trackActivity({
+      action: "VIEW",
+      module: title || "Dashboard",
+      path: pathname,
+      description: `Viewed ${title || pathname}`,
+    });
+  }, [isAuthenticated, currentUser, allowed, pathname, title]);
+
+  // Global non-intrusive tracking for all client-side file downloads & window.print() across all pages
+  useEffect(() => {
+    if (!isAuthenticated || !currentUser) return;
+
+    const getFileFormatLabel = (fileName: string) => {
+      const lower = fileName.toLowerCase();
+      if (lower.endsWith(".xlsx") || lower.endsWith(".xls")) return "Excel";
+      if (lower.endsWith(".csv")) return "CSV";
+      if (lower.endsWith(".pdf")) return "PDF";
+      if (lower.endsWith(".zip")) return "ZIP";
+      if (lower.endsWith(".json")) return "JSON";
+      return "File";
+    };
+
+    const trackDownloadName = (fileName?: string | null) => {
+      const cleanName = (fileName || "").trim();
+      if (!cleanName) return;
+      const fmt = getFileFormatLabel(cleanName);
+      userHistoryService.trackActivity({
+        action: "EXPORT",
+        module: title || "Dashboard",
+        entityNo: cleanName,
+        path: pathname || undefined,
+        description: `Downloaded ${fmt} — ${cleanName}`,
+      });
+    };
+
+    const origAnchorClick = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = function (...args: any[]) {
+      try {
+        const dl = this.getAttribute("download") ?? this.download;
+        if (dl || (typeof this.href === "string" && this.href.startsWith("blob:") && this.hasAttribute("download"))) {
+          trackDownloadName(dl || "export-file");
+        }
+      } catch {}
+      return origAnchorClick.apply(this, args as any);
+    };
+
+    const origDispatchEvent = HTMLAnchorElement.prototype.dispatchEvent;
+    HTMLAnchorElement.prototype.dispatchEvent = function (event: Event) {
+      try {
+        if (event?.type === "click") {
+          const dl = this.getAttribute("download") ?? this.download;
+          if (dl || (typeof this.href === "string" && this.href.startsWith("blob:") && this.hasAttribute("download"))) {
+            trackDownloadName(dl || "export-file");
+          }
+        }
+      } catch {}
+      return origDispatchEvent.call(this, event);
+    };
+
+    const handleAnchorClickCapture = (e: MouseEvent) => {
+      try {
+        const target = e.target as HTMLElement | null;
+        const anchor = target?.closest?.("a[download]") as HTMLAnchorElement | null;
+        if (anchor) {
+          const dl = anchor.getAttribute("download") ?? anchor.download;
+          trackDownloadName(dl || "export-file");
+        }
+      } catch {}
+    };
+    document.addEventListener("click", handleAnchorClickCapture, true);
+
+    const origPrint = window.print;
+    window.print = function () {
+      try {
+        userHistoryService.trackActivity({
+          action: "PRINT",
+          module: title || "Dashboard",
+          path: pathname || undefined,
+          description: `Printed ${title || pathname || "Document"}`,
+        });
+      } catch {}
+      return origPrint.call(window);
+    };
+
+    return () => {
+      HTMLAnchorElement.prototype.click = origAnchorClick;
+      HTMLAnchorElement.prototype.dispatchEvent = origDispatchEvent;
+      document.removeEventListener("click", handleAnchorClickCapture, true);
+      window.print = origPrint;
+    };
+  }, [isAuthenticated, currentUser, pathname, title]);
 
   if (isAuthenticated === false) {
     return null;

@@ -47,6 +47,7 @@ export default function QcCompletedPage() {
   const [showSumRow, setShowSumRow] = useState(true);
   const [historyRow, setHistoryRow] = useState<QualityCheckRecord | null>(null);
   const [printModalOpen, setPrintModalOpen] = useState(false);
+  const [barcodeOpen, setBarcodeOpen] = useState(false);
 
   const [filters, setFilters] = useState<QcFiltersState>({
     category: "All",
@@ -181,7 +182,7 @@ export default function QcCompletedPage() {
 
   return (
     <DashboardLayout title="Quality Check - Completed">
-      <div className="flex flex-col gap-3 sm:gap-4 font-sans max-w-[1600px] mx-auto xl:h-[calc(100dvh-135px)] xl:min-h-[520px] xl:overflow-hidden">
+      <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full xl:h-[calc(100dvh-135px)] xl:min-h-[520px] xl:overflow-hidden">
         {/* Header Card */}
         <div className="shrink-0">
           <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 lg:p-7 shadow-sm">
@@ -194,12 +195,46 @@ export default function QcCompletedPage() {
                   Manage quality check records
                 </p>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 w-full md:w-auto shrink-0">
+                {barcodeOpen && (
+                  <div className="relative flex-1 md:w-64 min-w-0 animate-in fade-in slide-in-from-right-2 duration-150">
+                    <Barcode className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      autoFocus
+                      value={filters.search}
+                      onChange={(e) =>
+                        setFilters((p) => ({
+                          ...p,
+                          search: e.target.value,
+                          page: 1,
+                        }))
+                      }
+                      placeholder="Scan or enter barcode..."
+                      className="w-full h-10 pl-10 pr-8 text-xs font-medium rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/50 bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFilters((p) => ({ ...p, search: "", page: 1 }));
+                        setBarcodeOpen(false);
+                      }}
+                      title="Close barcode search"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0A0E1A] dark:hover:text-white cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
                 <button
                   type="button"
-                  onClick={() => toast.info("Scan or type barcode in Global search.")}
+                  onClick={() => setBarcodeOpen((prev) => !prev)}
                   title="Scan Barcode"
-                  className="inline-flex h-10 w-12 items-center justify-center rounded-xl sm:rounded-2xl border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#262014] shadow-xs cursor-pointer"
+                  className={`inline-flex h-10 w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl border shadow-xs cursor-pointer transition-colors ${
+                    barcodeOpen
+                      ? "border-[#E8C16D] bg-[#E8C16D] text-[#0A0E1A]"
+                      : "border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#262014]"
+                  }`}
                 >
                   <Barcode className="w-5 h-5" />
                 </button>

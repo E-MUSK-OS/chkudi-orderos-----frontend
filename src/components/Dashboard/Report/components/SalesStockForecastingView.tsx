@@ -201,7 +201,7 @@ export default function SalesStockForecastingView() {
 
   return (
     <DashboardLayout title="Sales & Stock Forecasting Report">
-      <div className="flex flex-col gap-3 sm:gap-4 font-sans max-w-[1600px] mx-auto lg:h-[calc(100dvh-135px)] lg:min-h-[540px] lg:overflow-hidden">
+      <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full lg:h-[calc(100dvh-135px)] lg:min-h-[540px] lg:overflow-hidden">
         {/* Page Header Card */}
         <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="space-y-1 min-w-0">

@@ -262,7 +262,7 @@ export default function EditProductVariant({
   if (isDataLoading) {
     return (
       <DashboardLayout title="Edit Product Variant">
-        <div className="space-y-3 font-sans text-slate-900 dark:text-slate-100 py-0 max-w-[1600px] mx-auto">
+        <div className="space-y-3 font-sans text-slate-900 dark:text-slate-100 py-0 w-full">
           <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 animate-pulse space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="h-56 bg-slate-100 dark:bg-white/[0.04] rounded-2xl" />
@@ -1644,7 +1644,7 @@ function EditVariantForm({
 
   return (
     <DashboardLayout title="Edit Product Variant">
-      <div className="space-y-3 font-sans text-slate-900 dark:text-slate-100 py-0 max-w-[1600px] mx-auto">
+      <div className="space-y-3 font-sans text-slate-900 dark:text-slate-100 py-0 w-full">
         {/* Top Header Card */}
         <div className="w-full rounded-2xl sm:rounded-3xl border border-[#EAE4D8] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 sm:px-6 py-3 sm:py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shadow-sm">
           <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">

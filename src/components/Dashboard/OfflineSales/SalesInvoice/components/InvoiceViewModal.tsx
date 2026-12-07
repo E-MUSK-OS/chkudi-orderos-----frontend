@@ -9,6 +9,7 @@ import { salesInvoiceService } from "../services/salesInvoice.service";
 import { companyService } from "@/components/Dashboard/Settings/ManageCompany/CompanyProfile/services/company.service";
 import type { Company } from "@/components/Dashboard/Settings/ManageCompany/CompanyProfile/types/company.types";
 import { downloadDocumentPdf } from "@/lib/downloadDocumentPdf";
+import { userHistoryService } from "@/components/Dashboard/UserHistory/services/userHistory.service";
 
 interface InvoiceViewModalProps {
   isOpen: boolean;
@@ -47,6 +48,12 @@ function formatDate(dateVal: any): string {
 }
 
 export function printHtmlInIframe(htmlContent: string, title = "Tax Invoice") {
+  userHistoryService.trackActivity({
+    action: "PRINT",
+    module: title,
+    description: `Printed ${title}`,
+  });
+
   const iframe = document.createElement("iframe");
   iframe.style.position = "fixed";
   iframe.style.right = "0";

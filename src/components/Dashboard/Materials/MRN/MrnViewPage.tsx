@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Download, Loader2, Package, Printer, Share2, X } from "lucide-react";
+import { ArrowLeft, Download, Loader2, Package, Printer, Share2, X } from "lucide-react";
 import { toast } from "sonner";
+import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import { companyService } from "@/components/Dashboard/Settings/ManageCompany/CompanyProfile/services/company.service";
 import type { Company } from "@/components/Dashboard/Settings/ManageCompany/CompanyProfile/types/company.types";
 import { downloadMrnPdf } from "./utils/downloadMrnPdf";
@@ -116,51 +117,63 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
   const companyGst = company?.gstNumber || "-";
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-[#FAF7F0] dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-100 print:h-auto print:overflow-visible print:bg-white print:text-black">
-      {/* Floating Action Toolbar */}
-      <div className="shrink-0 flex items-center justify-center gap-2 py-3 px-4 md:py-0 md:fixed md:top-4 md:right-5 z-50 print:hidden">
-        <button
-          type="button"
-          onClick={() => window.print()}
-          disabled={!note}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] hover:bg-[#FEFAEE] dark:hover:bg-[#131B2E] shadow-md transition-all cursor-pointer disabled:opacity-50"
-        >
-          <Printer className="w-3.5 h-3.5" />
-          <span>Print</span>
-        </button>
+    <DashboardLayout title={note ? `MRN - ${note.mrnNo}` : "Material Return Note"}>
+      <div className="w-full space-y-3 sm:space-y-4 print:max-w-full print:m-0">
+        {/* Top Action Toolbar */}
+        <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-2.5 print:hidden">
+          <button
+            type="button"
+            onClick={handleClose}
+            className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+            <span>Back</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={handleDownloadPdf}
-          disabled={!note}
-          title="Download PDF"
-          className="h-8 w-8 rounded-lg bg-white dark:bg-[#0F1626] hover:bg-[#FEFAEE] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-md transition-all cursor-pointer disabled:opacity-50"
-        >
-          <Download className="w-3.5 h-3.5" />
-        </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              disabled={!note}
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              <span>Print</span>
+            </button>
 
-        <button
-          type="button"
-          onClick={handleShare}
-          disabled={!note}
-          title="Share"
-          className="h-8 w-8 rounded-lg bg-white dark:bg-[#0F1626] hover:bg-[#FEFAEE] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-md transition-all cursor-pointer disabled:opacity-50"
-        >
-          <Share2 className="w-3.5 h-3.5" />
-        </button>
+            <button
+              type="button"
+              onClick={handleDownloadPdf}
+              disabled={!note}
+              title="Download PDF"
+              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+            >
+              <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+            </button>
 
-        <button
-          type="button"
-          onClick={handleClose}
-          title="Close (Esc)"
-          className="h-8 w-8 rounded-full bg-white dark:bg-[#0F1626] hover:bg-[#FEFAEE] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-md transition-all cursor-pointer ml-1"
-        >
-          <X className="w-4 h-4" />
-        </button>
-      </div>
+            <button
+              type="button"
+              onClick={handleShare}
+              disabled={!note}
+              title="Share"
+              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+            >
+              <Share2 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+            </button>
 
-      {/* Scrollable Sheet */}
-      <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar py-3 sm:py-6 px-3 sm:px-6 print:overflow-visible print:p-0">
+            <button
+              type="button"
+              onClick={handleClose}
+              title="Close (Esc)"
+              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Sheet Area */}
+        <div className="print:p-0">
         <div className="flex justify-center">
           {loading ? (
             <div className="w-full max-w-[794px] min-h-[360px] bg-white dark:bg-[#0F1626] rounded-md shadow-2xl flex items-center justify-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
@@ -339,6 +352,7 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
           )}
         </div>
       </div>
-    </div>
+      </div>
+    </DashboardLayout>
   );
 }

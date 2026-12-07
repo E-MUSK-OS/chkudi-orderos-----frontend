@@ -184,7 +184,7 @@ export default function QcPendingPage() {
 
   return (
     <DashboardLayout title="Quality Check - Pending">
-      <div className="flex flex-col gap-3 sm:gap-4 font-sans max-w-[1600px] mx-auto xl:h-[calc(100dvh-135px)] xl:min-h-[520px] xl:overflow-hidden">
+      <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full xl:h-[calc(100dvh-135px)] xl:min-h-[520px] xl:overflow-hidden">
         {/* Header Card */}
         <div className="shrink-0">
           <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 lg:p-7 shadow-sm">

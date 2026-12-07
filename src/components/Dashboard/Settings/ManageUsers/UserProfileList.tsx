@@ -194,7 +194,7 @@ export default function UserProfileList() {
   return (
     <div
       ref={containerRef}
-      className="flex flex-col gap-3 sm:gap-4 font-sans text-slate-900 dark:text-slate-100 max-w-[1600px] mx-auto lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
+      className="flex flex-col gap-3 sm:gap-4 font-sans text-slate-900 dark:text-slate-100 w-full lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
     >
       {/* Top Header Card matching Material Profile & Company Profile */}
       <div

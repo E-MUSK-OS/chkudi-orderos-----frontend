@@ -49,6 +49,90 @@ export default function QcPrintLabelsModal({
     return out;
   }, [labelRows]);
 
+  const handlePrintLabels = () => {
+    if (expandedLabels.length === 0) return;
+    const labelsHtml = expandedLabels
+      .map((row) => {
+        const canvas = document.getElementById(
+          `qc-label-qr-${row.id}`
+        ) as HTMLCanvasElement | null;
+        const qrSrc = canvas ? canvas.toDataURL("image/png") : "";
+        const partyShort = getPartyShort(row.partyName);
+        const widthVal = row.width || 0;
+        const qtyVal = Number(row.passedQty || 0);
+        const skuVal = String(row.sku || "");
+        return `
+          <div class="label-card">
+            <div class="top-row">
+              ${qrSrc ? `<img class="qr" src="${qrSrc}" alt="QR" />` : `<div class="qr"></div>`}
+              <div class="info">
+                <div class="party">${partyShort}</div>
+                <div class="metrics">
+                  <span class="width">${widthVal}</span>
+                  <span class="qty">${qtyVal}</span>
+                </div>
+              </div>
+            </div>
+            <div class="sku">${skuVal}</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    const iframe = document.createElement("iframe");
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow?.document;
+    if (!doc) return;
+    doc.open();
+    doc.write(`
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <title>Material Labels</title>
+          <style>
+            @page { size: 60mm 40mm; margin: 0; }
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #000; }
+            .label-card {
+              width: 60mm;
+              height: 40mm;
+              padding: 4mm 5mm;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              page-break-after: always;
+            }
+            .label-card:last-child { page-break-after: auto; }
+            .top-row { display: flex; align-items: flex-start; gap: 3.5mm; }
+            .qr { width: 18mm; height: 18mm; flex-shrink: 0; }
+            .info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 18mm; }
+            .party { font-size: 13pt; font-weight: 400; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .metrics { display: flex; align-items: baseline; justify-content: space-between; padding-left: 4mm; padding-top: 2mm; }
+            .width { font-family: Georgia, "Times New Roman", serif; font-size: 10.5pt; font-weight: 700; }
+            .qty { font-size: 16pt; font-weight: 900; line-height: 1; }
+            .sku { font-size: 9.5pt; font-weight: 400; word-break: break-word; }
+          </style>
+        </head>
+        <body>${labelsHtml}</body>
+      </html>
+    `);
+    doc.close();
+    setTimeout(() => {
+      iframe.contentWindow?.focus();
+      iframe.contentWindow?.print();
+      setTimeout(() => {
+        document.body.removeChild(iframe);
+      }, 1000);
+    }, 200);
+  };
+
   const handleDownloadPdf = () => {
     if (expandedLabels.length === 0) return;
     try {
@@ -185,7 +269,7 @@ export default function QcPrintLabelsModal({
               </button>
               <button
                 type="button"
-                onClick={handleDownloadPdf}
+                onClick={handlePrintLabels}
                 className="inline-flex h-9 items-center gap-1.5 px-5 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-sm cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
@@ -202,7 +286,7 @@ export default function QcPrintLabelsModal({
           <div className="shrink-0 flex items-center justify-end gap-2 p-4 print:hidden">
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={handlePrintLabels}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#0A0E1A] border border-slate-200 shadow-md cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />

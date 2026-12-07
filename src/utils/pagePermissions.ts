@@ -53,10 +53,15 @@ export function isRouteAllowed(
 ): boolean {
   if (!user) return true; // Let auth guard handle unauthenticated state
 
+  const cleanPath = pathname.split("?")[0].replace(/\/+$/, "") || "/";
+
+  // User History is strictly restricted to SUPERADMIN and ADMIN only
+  if (cleanPath === "/dashboard/user-history" || cleanPath.startsWith("/dashboard/user-history/")) {
+    return user.role === "SUPERADMIN" || user.role === "ADMIN";
+  }
+
   // Super Admin has unrestricted access to all pages
   if (user.role === "SUPERADMIN") return true;
-
-  const cleanPath = pathname.split("?")[0].replace(/\/+$/, "") || "/";
 
   // Extract relative subPath under /dashboard
   let subPath = cleanPath;
@@ -82,29 +87,6 @@ export function isRouteAllowed(
           subPath.startsWith("settings/configuration/");
 
         if (!isClientConfigRoute) {
-          // Check root section suppression
-          if (Array.isArray(enabledSections) && enabledSections.length > 0) {
-            const lowerSections = enabledSections.map((s: string) =>
-              s.toLowerCase().replace(/_/g, "-")
-            );
-            const firstSegment = subPath.split("/")[0].toLowerCase().replace(/_/g, "-");
-
-            let mappedSegment = firstSegment;
-            if (firstSegment === "setting") mappedSegment = "settings";
-
-            if (["profile", "warehouse", "wallet", "notification"].includes(firstSegment)) {
-              mappedSegment = "account";
-              // If "account" is not in enabledSections because this configuration was saved before Account was introduced, pass unless explicitly disabled
-              if (!lowerSections.includes("account") && (!configData || configData["account"] === undefined)) {
-                mappedSegment = "";
-              }
-            }
-
-            if (mappedSegment && !lowerSections.includes(mappedSegment)) {
-              return false;
-            }
-          }
-
           // Check granular route suppression if configurationData map exists
           if (configData && typeof configData === "object") {
             const routeNodeId = cleanPath
@@ -117,6 +99,36 @@ export function isRouteAllowed(
               return false;
             }
             if (configData[`account_${routeNodeId}`] === false) {
+              return false;
+            }
+          }
+
+          // Check root section suppression only if user does NOT have explicit granular rights
+          if (!user.rights && Array.isArray(enabledSections) && enabledSections.length > 0) {
+            const lowerSections = enabledSections.map((s: string) =>
+              s.toLowerCase().replace(/_/g, "-")
+            );
+            const firstSegment = subPath.split("/")[0].toLowerCase().replace(/_/g, "-");
+
+            let mappedSegment = firstSegment;
+            if (firstSegment === "setting") mappedSegment = "settings";
+
+            if (["profile", "warehouse", "wallet", "notification"].includes(firstSegment)) {
+              mappedSegment = "account";
+              if (!lowerSections.includes("account") && (!configData || configData["account"] === undefined)) {
+                mappedSegment = "";
+              }
+            }
+
+            if (firstSegment === "quick-search" && !lowerSections.includes("quick-search") && (!configData || configData["quick_search"] !== false)) {
+              mappedSegment = "";
+            }
+
+            if (firstSegment === "inventory" && !lowerSections.includes("inventory") && (!configData || configData["inventory"] !== false)) {
+              mappedSegment = "";
+            }
+
+            if (mappedSegment && !lowerSections.includes(mappedSegment)) {
               return false;
             }
           }
@@ -356,6 +368,9 @@ export function isNavItemAllowed(
   user?: UserPermissions | null
 ): boolean {
   if (!user) return true;
+  if (item.href === "/dashboard/user-history") {
+    return user.role === "SUPERADMIN" || user.role === "ADMIN";
+  }
   if (user.role === "SUPERADMIN") return true;
 
   // Check based on href first if present
@@ -433,10 +448,15 @@ export function filterNavItemsForUser(
   if (!user) return items;
   if (user.role === "SUPERADMIN") return items;
 
+  const isPrivilegedRole = user.role === "SUPERADMIN" || user.role === "ADMIN";
+  const roleScopedItems = isPrivilegedRole
+    ? items
+    : items.filter((item) => item.href !== "/dashboard/user-history");
+
   const allowed = user.allowedPages || [];
   if (!user.rights) {
-    if (allowed.includes("ALL")) return items;
-    if (user.role === "ADMIN" && allowed.length === 0) return items;
+    if (allowed.includes("ALL")) return roleScopedItems;
+    if (user.role === "ADMIN" && allowed.length === 0) return roleScopedItems;
   }
 
   // Workspace-level Client Configuration check for non-SuperAdmins
@@ -461,8 +481,12 @@ export function filterNavItemsForUser(
     }
   }
 
-  return items
+  return roleScopedItems
     .map((item) => {
+      if (item.href === "/dashboard/user-history") {
+        return isPrivilegedRole ? item : null;
+      }
+
       const isClientConfigItem =
         item.label.toLowerCase().includes("configuration") ||
         (item.href && item.href.includes("settings/configuration"));
@@ -477,8 +501,15 @@ export function filterNavItemsForUser(
         : labelKey.replace(/-/g, "_");
 
       if (!isClientConfigItem) {
-        // Top-level section suppression applies ONLY to root navigation items
-        if (isRoot && clientEnabledSections && clientEnabledSections.length > 0) {
+        // Top-level section suppression applies ONLY to root navigation items when user has no granular rights
+        const hasExplicitRights = Boolean(user?.rights);
+        const isLegacyExemptSection =
+          ((labelKey === "quick-search" || nodeId === "quick_search") &&
+            (!clientConfigData || clientConfigData["quick_search"] !== false)) ||
+          ((labelKey === "inventory" || nodeId === "inventory") &&
+            (!clientConfigData || clientConfigData["inventory"] !== false));
+
+        if (!hasExplicitRights && !isLegacyExemptSection && isRoot && clientEnabledSections && clientEnabledSections.length > 0) {
           if (!clientEnabledSections.includes(labelKey) && !clientEnabledSections.includes(nodeId.replace(/_/g, "-"))) {
             return null;
           }

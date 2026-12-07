@@ -79,38 +79,41 @@ export default function MrnFilters({
   const hasHiddenColumns = columns.some((c) => !c.visible);
 
   return (
-    <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
-      {/* Row 1 (Mobile/Tablet) / Left (Laptop+): Global Searchbar */}
-      <div className="relative w-full lg:flex-1 lg:max-w-md min-w-0">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D] pointer-events-none" />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Global search MRN No, Material SKU, Party, Department..."
-          className="w-full h-10 pl-10 pr-8 text-xs font-medium rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D] transition-all shadow-2xs"
-        />
-        {search && (
-          <button
-            type="button"
-            onClick={() => onSearchChange("")}
-            title="Clear search"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        )}
-      </div>
+    <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+      {/* Left: Global Searchbar + Date just to its right */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto flex-1 min-w-0">
+        <div className="relative w-full sm:flex-1 sm:max-w-md min-w-0">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D] pointer-events-none" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="Global search MRN No, Material SKU, Party, Department..."
+            className="w-full h-10 pl-10 pr-8 text-xs font-medium rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D] transition-all shadow-2xs"
+          />
+          {search && (
+            <button
+              type="button"
+              onClick={() => onSearchChange("")}
+              title="Clear search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
 
-      {/* Row 2 (Mobile/Tablet) / Right (Laptop+): Date + Columns + Table Settings */}
-      <div className="flex items-center gap-2 w-full lg:w-auto shrink-0">
-        <div className="flex-1 lg:flex-none min-w-0">
+        <div className="shrink-0">
           <MinDateRangePicker
             startDate={startDate}
             endDate={endDate}
             onChange={onDateRangeChange}
           />
         </div>
+      </div>
+
+      {/* Right: Columns + Table Settings */}
+      <div className="flex items-center justify-end gap-2 w-full sm:w-auto shrink-0">
 
         {/* Columns Toggle */}
         <div className="relative shrink-0" ref={columnsRef}>

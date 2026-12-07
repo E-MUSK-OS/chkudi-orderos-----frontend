@@ -1,6 +1,7 @@
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
 import { toast } from "sonner";
+import { userHistoryService } from "@/components/Dashboard/UserHistory/services/userHistory.service";
 
 /**
  * Generates and downloads a demo Excel sheet styled
@@ -239,6 +240,13 @@ export async function downloadAmazonAnalyticsDemoSheet() {
     }
 
     const buffer = await workbook.xlsx.writeBuffer();
+    userHistoryService.trackActivity({
+      action: "EXPORT",
+      module: "Amazon Analytics",
+      entityNo: "amazon-analytics-demo-sheet.xlsx",
+      description: "Downloaded Excel — Amazon Analytics Demo Sheet",
+    });
+
     saveAs(
       new Blob([buffer], {
         type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

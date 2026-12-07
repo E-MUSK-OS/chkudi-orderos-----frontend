@@ -618,7 +618,7 @@ export default function MasterProductProfile() {
 
   return (
     <DashboardLayout title="Master Product Profile">
-      <div className="flex flex-col gap-4 sm:gap-5 font-sans text-slate-900 dark:text-slate-100 max-w-[1600px] mx-auto lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
+      <div className="flex flex-col gap-4 sm:gap-5 font-sans text-slate-900 dark:text-slate-100 w-full lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
         {/* Header Card matching OrderOS Light/Dark Theme */}
         <div className="shrink-0 rounded-3xl border border-[#E7E0D2] bg-white p-4 sm:p-7 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
           <div className="space-y-1.5 min-w-0 max-w-2xl">

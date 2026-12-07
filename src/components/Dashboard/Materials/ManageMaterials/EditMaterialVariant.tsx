@@ -411,7 +411,7 @@ export default function EditMaterialVariant({
   if (isLoading) {
     return (
       <DashboardLayout title="Edit Material Variant">
-        <div className="space-y-4 max-w-[1600px] mx-auto">
+        <div className="space-y-4 w-full">
           <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-6 sm:p-8 animate-pulse space-y-6">
             <div className="h-7 w-56 bg-slate-200 dark:bg-white/[0.06] rounded-xl" />
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -429,7 +429,7 @@ export default function EditMaterialVariant({
   if (variantError || !variant) {
     return (
       <DashboardLayout title="Edit Material Variant">
-        <div className="rounded-3xl border border-red-200 dark:border-red-500/20 bg-red-50/40 dark:bg-red-500/5 p-8 text-center space-y-3 max-w-[1600px] mx-auto">
+        <div className="rounded-3xl border border-red-200 dark:border-red-500/20 bg-red-50/40 dark:bg-red-500/5 p-8 text-center space-y-3 w-full">
           <div className="grid h-12 w-12 mx-auto place-items-center rounded-2xl bg-red-100 text-red-600 dark:bg-red-500/20 dark:text-red-400">
             <AlertCircle size={24} />
           </div>
@@ -462,7 +462,7 @@ export default function EditMaterialVariant({
 
   return (
     <DashboardLayout title="Edit Material Variant">
-      <div className="space-y-3 font-sans text-slate-900 dark:text-slate-100 py-0 max-w-[1600px] mx-auto">
+      <div className="space-y-3 font-sans text-slate-900 dark:text-slate-100 py-0 w-full">
         {/* Top Header Card */}
         <div className="w-full rounded-2xl sm:rounded-3xl border border-[#EAE4D8] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 sm:px-6 py-3 sm:py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shadow-sm">
           <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">

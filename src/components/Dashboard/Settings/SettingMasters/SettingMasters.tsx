@@ -201,7 +201,7 @@ export default function SettingMasters() {
 
   return (
     <DashboardLayout title="Setting Masters">
-      <div className="flex flex-col gap-4 sm:gap-5 w-full max-w-[1600px] mx-auto lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
+      <div className="flex flex-col gap-4 sm:gap-5 w-full w-full lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
         {/* Header */}
         <div className="shrink-0">
           <SettingMastersHeader

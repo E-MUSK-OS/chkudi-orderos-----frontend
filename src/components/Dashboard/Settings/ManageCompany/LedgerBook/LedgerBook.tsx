@@ -259,7 +259,7 @@ export default function LedgerBook() {
     <DashboardLayout title="Ledger Book">
       <div
         ref={containerRef}
-        className="flex flex-col gap-3 sm:gap-4 font-sans text-slate-100 max-w-[1600px] mx-auto lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
+        className="flex flex-col gap-3 sm:gap-4 font-sans text-slate-100 w-full lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
       >
         {/* Header with Title & Action Buttons matching Image 5 */}
         <div ref={headerCardRef} className="shrink-0">

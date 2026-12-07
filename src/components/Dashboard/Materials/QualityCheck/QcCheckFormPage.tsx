@@ -305,7 +305,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
           </div>
         </div>
       ) : (
-        <div className="flex flex-col gap-3 sm:gap-4 font-sans max-w-[1600px] mx-auto xl:h-[calc(100dvh-135px)] xl:min-h-[520px] xl:overflow-hidden">
+        <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full xl:h-[calc(100dvh-135px)] xl:min-h-[520px] xl:overflow-hidden">
           {/* 1. Header Card */}
           <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

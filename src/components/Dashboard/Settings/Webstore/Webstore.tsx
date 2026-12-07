@@ -369,7 +369,7 @@ export default function Webstore() {
     <DashboardLayout title="Webstore">
       <div
         ref={containerRef}
-        className={`flex flex-col gap-4 font-sans text-slate-900 dark:text-slate-100 max-w-[1600px] w-full max-w-full min-w-0 mx-auto ${
+        className={`flex flex-col gap-4 font-sans text-slate-900 dark:text-slate-100 w-full w-full max-w-full min-w-0 mx-auto ${
           viewMode === "list"
             ? "lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
             : ""

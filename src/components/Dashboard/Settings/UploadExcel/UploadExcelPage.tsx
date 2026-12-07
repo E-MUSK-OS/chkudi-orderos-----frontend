@@ -39,7 +39,7 @@ export default function UploadExcelPage() {
 
   return (
     <DashboardLayout title="Upload Excel">
-      <div className="flex flex-col gap-4 sm:gap-5 max-w-[1600px] mx-auto font-sans lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
+      <div className="flex flex-col gap-4 sm:gap-5 w-full font-sans lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
         {/* Header Banner matching Client, Profile & Wallet pages */}
         <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] bg-white p-4 sm:p-7 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

@@ -33,13 +33,13 @@ interface ModalProps {
 }
 
 const sizeClasses: Record<ModalSize, string> = {
-  sm: "w-full max-w-[calc(100vw-24px)] sm:max-w-md",
-  md: "w-full max-w-[calc(100vw-24px)] sm:max-w-lg",
-  lg: "w-full max-w-[calc(100vw-24px)] sm:max-w-2xl",
-  xl: "w-full max-w-[calc(100vw-24px)] sm:max-w-4xl",
-  "2xl": "w-full max-w-[calc(100vw-24px)] sm:max-w-5xl",
-  "4xl": "w-full max-w-[calc(100vw-24px)] sm:max-w-6xl",
-  full: "w-full max-w-[calc(100vw-24px)] sm:max-w-[94vw]",
+  sm: "w-[calc(100vw-24px)] sm:w-[calc(100vw-48px)] max-w-md",
+  md: "w-[calc(100vw-24px)] sm:w-[calc(100vw-48px)] max-w-lg",
+  lg: "w-[calc(100vw-24px)] sm:w-[calc(100vw-48px)] max-w-2xl",
+  xl: "w-[calc(100vw-24px)] sm:w-[calc(100vw-48px)] max-w-4xl",
+  "2xl": "w-[calc(100vw-24px)] sm:w-[calc(100vw-48px)] max-w-5xl",
+  "4xl": "w-[calc(100vw-24px)] sm:w-[calc(100vw-48px)] max-w-6xl",
+  full: "w-[calc(100vw-24px)] sm:w-[calc(100vw-48px)] max-w-[94vw]",
 };
 
 export default function Modal({
@@ -65,7 +65,6 @@ export default function Modal({
       <DialogContent
         className={`
     ${sizeClasses[size]}
-    w-[95vw] sm:w-[92vw] md:w-full
     p-0
     overflow-hidden
     !rounded-2xl sm:!rounded-[32px]

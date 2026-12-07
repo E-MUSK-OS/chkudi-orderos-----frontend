@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Download, Printer, Share2, X } from "lucide-react";
+import { ArrowLeft, Download, Printer, Share2, X } from "lucide-react";
 import { toast } from "sonner";
+import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import { companyService } from "@/components/Dashboard/Settings/ManageCompany/CompanyProfile/services/company.service";
 import type { Company } from "@/components/Dashboard/Settings/ManageCompany/CompanyProfile/types/company.types";
 import { printHtmlInIframe } from "@/components/Dashboard/OfflineSales/SalesInvoice/components/InvoiceViewModal";
@@ -156,53 +157,59 @@ export default function ViewStockTransferOrderModal({
   };
 
   return (
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      onWheel={(e) => e.stopPropagation()}
-      className="fixed inset-0 z-50 bg-[#232529] overflow-y-auto overscroll-contain animate-in fade-in duration-150 py-14 px-3 sm:px-6"
-    >
-      {/* Floating Top-Right Toolbar */}
-      <div className="fixed top-4 right-5 z-50 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={handlePrint}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 hover:bg-slate-100 shadow-md transition-all cursor-pointer"
-        >
-          <Printer className="w-3.5 h-3.5" />
-          <span>Print</span>
-        </button>
-        <button
-          type="button"
-          onClick={handleDownload}
-          title="Download PDF"
-          className="h-8 w-8 rounded-lg bg-[#3A3D42] hover:bg-[#4A4E54] text-white flex items-center justify-center shadow-md transition-all cursor-pointer"
-        >
-          <Download className="w-3.5 h-3.5" />
-        </button>
-        <button
-          type="button"
-          onClick={handleShare}
-          title="Share"
-          className="h-8 w-8 rounded-lg bg-[#3A3D42] hover:bg-[#4A4E54] text-white flex items-center justify-center shadow-md transition-all cursor-pointer"
-        >
-          <Share2 className="w-3.5 h-3.5" />
-        </button>
+    <DashboardLayout title={`Stock Transfer Order - ${order.stnOrderNo || order.id}`}>
+      <div className="w-full space-y-3 sm:space-y-4 print:max-w-full print:m-0">
+      {/* Top Action Bar */}
+      <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-2.5 print:hidden">
         <button
           type="button"
           onClick={onClose}
-          title="Close"
-          className="h-8 w-8 rounded-full bg-[#3A3D42] hover:bg-[#4A4E54] text-white flex items-center justify-center shadow-md transition-all cursor-pointer ml-1"
+          className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
         >
-          <X className="w-4 h-4" />
+          <ArrowLeft className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+          <span>Back</span>
         </button>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handlePrint}
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer"
+          >
+            <Printer className="w-3.5 h-3.5" />
+            <span>Print</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleDownload}
+            title="Download PDF"
+            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+          </button>
+          <button
+            type="button"
+            onClick={handleShare}
+            title="Share"
+            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+          >
+            <Share2 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            title="Close"
+            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
       </div>
 
       {/* Printable Sheet */}
       <div
         ref={printAreaRef}
-        className="print-invoice-sheet mx-auto max-w-[794px] bg-white text-slate-900 rounded-md shadow-xl border border-slate-200 px-7 py-6 text-[12px] leading-relaxed flex flex-col"
+        className="print-invoice-sheet mx-auto max-w-[794px] bg-white text-slate-900 rounded-2xl shadow-xl border border-[#E7E0D2] dark:border-white/[0.08] px-7 py-6 text-[12px] leading-relaxed flex flex-col print:border-none print:shadow-none print:rounded-none"
       >
         {/* Top Title */}
         <div className="text-center mb-5">
@@ -372,6 +379,7 @@ export default function ViewStockTransferOrderModal({
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </DashboardLayout>
   );
 }

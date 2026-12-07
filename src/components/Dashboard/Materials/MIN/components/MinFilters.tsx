@@ -80,9 +80,9 @@ export default function MinFilters({
   const hasHiddenColumns = columns.some((c) => !c.visible);
 
   return (
-    <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
-      {/* Row 1 (Mobile/Tablet) / Left (Laptop+): Global Searchbar */}
-      <div className="relative w-full lg:flex-1 lg:max-w-md min-w-0">
+    <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+      {/* Row 1 (Mobile) / Left (Tablet+): Global Searchbar */}
+      <div className="relative w-full md:flex-1 md:max-w-md min-w-0">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D] pointer-events-none" />
         <input
           type="text"
@@ -103,9 +103,9 @@ export default function MinFilters({
         )}
       </div>
 
-      {/* Row 2 (Mobile/Tablet) / Right (Laptop+): Date + Columns + Table Settings in one row */}
-      <div className="flex items-center gap-2 w-full lg:w-auto shrink-0">
-        <div className="flex-1 lg:flex-none min-w-0">
+      {/* Row 2 (Mobile) / Right (Tablet+): Date + Columns + Table Settings in one row */}
+      <div className="flex items-center gap-2 w-full md:w-auto shrink-0">
+        <div className="flex-1 md:flex-none min-w-0">
           <MinDateRangePicker
             startDate={startDate}
             endDate={endDate}

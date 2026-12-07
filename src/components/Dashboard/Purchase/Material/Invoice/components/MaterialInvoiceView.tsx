@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Check, Download, Printer, Share2, Truck, X } from "lucide-react";
+import { ArrowLeft, Check, Download, Printer, Share2, Truck, X } from "lucide-react";
 import { toast } from "sonner";
+import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import { API_BASE_URL } from "@/lib/config";
 import { fetchWithAuth } from "@/lib/fetchWithAuth";
 import { downloadDocumentPdf } from "@/lib/downloadDocumentPdf";
@@ -81,7 +82,8 @@ export default function MaterialInvoiceView({
     .join(", ");
 
   return (
-    <div className="min-h-screen bg-[#1f2023] overflow-y-auto p-4 sm:p-8 print:min-h-0 print:bg-white print:p-0">
+    <DashboardLayout title={`Material Purchase Invoice - ${invoice.invoiceNo || invoice.id}`}>
+      <div className="w-full space-y-3 sm:space-y-4 print:max-w-full print:m-0">
       <style jsx global>{`
         @media print {
           @page {
@@ -96,91 +98,102 @@ export default function MaterialInvoiceView({
         }
       `}</style>
 
-      {/* Top-Right Action Bar */}
-      <div className="w-full flex items-center justify-end gap-2 mb-4 print:hidden">
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-white text-slate-900 text-xs font-bold hover:bg-slate-100 shadow-sm cursor-pointer"
-        >
-          <Printer className="w-4 h-4" />
-          <span>Print</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            const invAny = invoice as any;
-            downloadDocumentPdf({
-              fileName: `material-invoice-${invoice.invoiceNo || invoice.id}.pdf`,
-              documentTitle: "Material Purchase Invoice",
-              docNo: invoice.invoiceNo || "-",
-              docDate: invoice.invoiceDate || invoice.createdAt,
-              company: company as any,
-              partySectionTitle: "Supplier.",
-              partyName: invoice.supplier?.partyName || invoice.supplierName || "-",
-              partyAddress: invoice.supplier?.addressLine1 || "",
-              partyGstin: (invoice.supplier as any)?.gstin || "",
-              partyPhone: invoice.supplier?.phone || "",
-              items: (invoice.items || []).map((it: any, idx: number) => ({
-                srNo: idx + 1,
-                name: it.materialName || it.particular || it.sku || "-",
-                subText: it.sku || undefined,
-                hsn: it.hsn || "-",
-                qty: Number(it.quantity || it.receivedQty || 0),
-                rate: Number(it.rate || 0),
-                discount: Number(it.discountAmount || 0),
-                taxable: Number(it.taxableAmount || 0),
-                sgst: Number(it.sgstAmount || 0),
-                cgst: Number(it.cgstAmount || 0),
-                igst: Number(it.igstAmount || 0),
-                total: Number(it.total || 0),
-              })),
-              totals: [
-                { label: "Gross Amount", value: Number(invAny.totalAmount ?? invAny.grossAmount ?? 0) },
-                { label: "Net Amount", value: Number(invoice.netAmount || 0), bold: true },
-              ],
-            });
-            toast.success("Material Invoice PDF downloaded.");
-          }}
-          className="grid h-9 w-9 place-items-center rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer"
-          title="Download PDF"
-        >
-          <Download className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onClick={async () => {
-            const shareText = `Purchase Invoice ${invoice.invoiceNo} - ${
-              invoice.supplier?.partyName || invoice.supplierName
-            } (Net: ₹${Number(invoice.netAmount || 0).toFixed(2)})`;
-            if (navigator.share) {
-              try {
-                await navigator.share({ title: `Invoice ${invoice.invoiceNo}`, text: shareText });
-                return;
-              } catch {
-                // fallback
-              }
-            }
-            await navigator.clipboard?.writeText(shareText);
-            toast.success("Invoice details copied to clipboard.");
-          }}
-          className="grid h-9 w-9 place-items-center rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer"
-          title="Share"
-        >
-          <Share2 className="w-4 h-4" />
-        </button>
+      {/* Top Action Bar */}
+      <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-2.5 print:hidden">
         <button
           type="button"
           onClick={onClose}
-          className="grid h-9 w-9 place-items-center rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer"
-          title="Close"
+          className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
         >
-          <X className="w-4 h-4" />
+          <ArrowLeft className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+          <span>Back</span>
         </button>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer"
+          >
+            <Printer className="w-3.5 h-3.5" />
+            <span>Print</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const invAny = invoice as any;
+              downloadDocumentPdf({
+                fileName: `material-invoice-${invoice.invoiceNo || invoice.id}.pdf`,
+                documentTitle: "Material Purchase Invoice",
+                docNo: invoice.invoiceNo || "-",
+                docDate: invoice.invoiceDate || invoice.createdAt,
+                company: company as any,
+                partySectionTitle: "Supplier.",
+                partyName: invoice.supplier?.partyName || invoice.supplierName || "-",
+                partyAddress: invoice.supplier?.addressLine1 || "",
+                partyGstin: (invoice.supplier as any)?.gstin || "",
+                partyPhone: invoice.supplier?.phone || "",
+                items: (invoice.items || []).map((it: any, idx: number) => ({
+                  srNo: idx + 1,
+                  name: it.materialName || it.particular || it.sku || "-",
+                  subText: it.sku || undefined,
+                  hsn: it.hsn || "-",
+                  qty: Number(it.quantity || it.receivedQty || 0),
+                  rate: Number(it.rate || 0),
+                  discount: Number(it.discountAmount || 0),
+                  taxable: Number(it.taxableAmount || 0),
+                  sgst: Number(it.sgstAmount || 0),
+                  cgst: Number(it.cgstAmount || 0),
+                  igst: Number(it.igstAmount || 0),
+                  total: Number(it.total || 0),
+                })),
+                totals: [
+                  { label: "Gross Amount", value: Number(invAny.totalAmount ?? invAny.grossAmount ?? 0) },
+                  { label: "Net Amount", value: Number(invoice.netAmount || 0), bold: true },
+                ],
+              });
+              toast.success("Material Invoice PDF downloaded.");
+            }}
+            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            title="Download PDF"
+          >
+            <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+          </button>
+          <button
+            type="button"
+            onClick={async () => {
+              const shareText = `Purchase Invoice ${invoice.invoiceNo} - ${
+                invoice.supplier?.partyName || invoice.supplierName
+              } (Net: ₹${Number(invoice.netAmount || 0).toFixed(2)})`;
+              if (navigator.share) {
+                try {
+                  await navigator.share({ title: `Invoice ${invoice.invoiceNo}`, text: shareText });
+                  return;
+                } catch {
+                  // fallback
+                }
+              }
+              await navigator.clipboard?.writeText(shareText);
+              toast.success("Invoice details copied to clipboard.");
+            }}
+            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            title="Share"
+          >
+            <Share2 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            title="Close"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
       </div>
 
       {/* Printable White Sheet */}
-      <div className="max-w-4xl mx-auto bg-white text-slate-900 rounded-2xl shadow-2xl p-6 sm:p-10 print:shadow-none print:rounded-none">
+      <div className="max-w-4xl mx-auto bg-white text-slate-900 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl p-6 sm:p-10 print:border-none print:shadow-none print:rounded-none">
         {/* Top Title */}
         <div className="relative flex items-center justify-center mb-5">
           <h2 className="text-base sm:text-lg font-extrabold tracking-wide uppercase text-slate-900">
@@ -484,6 +497,7 @@ export default function MaterialInvoiceView({
           {company?.email ? ` or ${company.email}` : ""}.
         </div>
       </div>
-    </div>
+      </div>
+    </DashboardLayout>
   );
 }

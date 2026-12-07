@@ -2,6 +2,7 @@ import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
 import { toast } from "sonner";
 import { format, parseISO } from "date-fns";
+import { userHistoryService } from "@/components/Dashboard/UserHistory/services/userHistory.service";
 
 export interface AnalyticsDownloadItem {
   id: string;
@@ -241,6 +242,13 @@ export async function downloadAmazonAnalyticsInsights({
 
     const buffer = await workbook.xlsx.writeBuffer();
     const fileName = `amazon-insights-${selectedDate || "all"}.xlsx`;
+
+    userHistoryService.trackActivity({
+      action: "EXPORT",
+      module: "Amazon Analytics",
+      entityNo: fileName,
+      description: `Exported Excel — Amazon Product Insights (${data.length} SKU(s))`,
+    });
 
     saveAs(
       new Blob([buffer], {

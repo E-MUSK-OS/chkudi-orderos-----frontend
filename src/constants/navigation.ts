@@ -35,6 +35,7 @@ import {
   Search,
   Factory,
   Target,
+  History,
 } from "lucide-react";
 import { isRouteAllowed, type UserPermissions } from "@/utils/pagePermissions";
 
@@ -163,6 +164,46 @@ export const navItems: NavItem[] = [
             label: "MRN",
             href: "/dashboard/inventory/material/mrn",
             defaultTimeAgo: "Just now",
+          },
+          {
+            label: "Stock Management",
+            children: [
+              {
+                label: "Set Opening Stock",
+                children: [
+                  {
+                    label: "Material",
+                    href: "/dashboard/inventory/material/stock-management/set-opening-stock/material",
+                    defaultTimeAgo: "Just now",
+                  },
+                  {
+                    label: "Product",
+                    href: "/dashboard/inventory/material/stock-management/set-opening-stock/product",
+                    defaultTimeAgo: "Just now",
+                  },
+                ],
+              },
+              {
+                label: "Stock Assessment",
+                href: "/dashboard/inventory/material/stock-management/stock-assessment",
+                defaultTimeAgo: "Just now",
+              },
+            ],
+          },
+          {
+            label: "Remnant Management",
+            children: [
+              {
+                label: "Inward",
+                href: "/dashboard/inventory/material/remnant-management/inward",
+                defaultTimeAgo: "Just now",
+              },
+              {
+                label: "Outward",
+                href: "/dashboard/inventory/material/remnant-management/outward",
+                defaultTimeAgo: "Just now",
+              },
+            ],
           },
           {
             label: "Material Inventory",
@@ -721,6 +762,13 @@ export const navItems: NavItem[] = [
     ],
   },
   {
+    label: "User History",
+    href: "/dashboard/user-history",
+    icon: History,
+    defaultTimeAgo: "Just now",
+    keywords: ["user history", "activity log", "audit log", "history", "tracking", "actions"],
+  },
+  {
     label: "Quick Search",
     href: "/dashboard/quick-search",
     icon: Search,
@@ -1017,16 +1065,13 @@ export function getDynamicPermissionDefinitions(): PagePermission[] {
     const cleanId =
       page.href.replace(/^\/dashboard\/?/, "").replace(/\/+$/, "") || "dashboard";
 
+    // User History is strictly restricted to SUPERADMIN & ADMIN and must not appear in Permission Management
+    if (cleanId === "user-history" || cleanId.startsWith("user-history/")) continue;
+
     if (seenIds.has(cleanId)) continue;
     seenIds.add(cleanId);
 
     const name = page.path ? page.path.replace(/ > /g, " - ") : page.title;
-
-    // Manage Users defaults to read-only when creating permissions
-    const isManageUsers =
-      cleanId.includes("manage-users") ||
-      cleanId.includes("user-profile") ||
-      (page.path && page.path.toLowerCase().includes("manage users"));
 
     result.push({
       id: cleanId,
@@ -1034,10 +1079,10 @@ export function getDynamicPermissionDefinitions(): PagePermission[] {
       description: `Access, create, edit and delete permissions for ${page.title}`,
       category: "dashboard" as const,
       path: page.href,
-      create: isManageUsers ? false : true,
-      read: true,
-      update: isManageUsers ? false : true,
-      delete: isManageUsers ? false : true,
+      create: false,
+      read: false,
+      update: false,
+      delete: false,
     });
   }
 
