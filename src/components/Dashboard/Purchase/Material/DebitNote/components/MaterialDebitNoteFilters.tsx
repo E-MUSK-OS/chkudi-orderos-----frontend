@@ -121,7 +121,7 @@ export default function MaterialDebitNoteFilters({
             </div>
             <div className="relative flex-1 min-w-0">
               <Building2 className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
+              <input aria-label="Supplier"
                 type="text"
                 value={supplier}
                 onChange={(e) => onSupplierChange(e.target.value)}
@@ -134,7 +134,7 @@ export default function MaterialDebitNoteFilters({
           {/* 2. Debit Note No */}
           <div className="relative min-w-0">
             <FileText className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+            <input aria-label="Input field"
               type="text"
               value={debitNoteNo}
               onChange={(e) => onDebitNoteNoChange(e.target.value)}
@@ -199,7 +199,7 @@ export default function MaterialDebitNoteFilters({
         <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full 2xl:w-auto 2xl:shrink-0 2xl:flex-nowrap">
           <div className="relative flex-1 sm:w-44 lg:w-52 2xl:w-48">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+            <input aria-label="Global search"
               type="text"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
@@ -249,6 +249,16 @@ export default function MaterialDebitNoteFilters({
               </button>
               {settingsOpen && (
                 <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] shadow-xl p-1.5 z-50">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClearFilters();
+                      setSettingsOpen(false);
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-xl text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 cursor-pointer"
+                  >
+                    Reset All Filters
+                  </button>
                   {onToggleAggregations && (
                     <button
                       type="button"
@@ -261,16 +271,6 @@ export default function MaterialDebitNoteFilters({
                       Toggle Summary Row
                     </button>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClearFilters();
-                      setSettingsOpen(false);
-                    }}
-                    className="w-full text-left px-3 py-2 rounded-xl text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 cursor-pointer"
-                  >
-                    Reset All Filters
-                  </button>
                 </div>
               )}
             </div>

@@ -265,7 +265,7 @@ export default function ThemeSelectDropdown({
                 <div className="sticky top-0 z-10 bg-white dark:bg-[#0F1626] pb-1.5 mb-1 border-b border-[#E7E0D2]/70 dark:border-white/[0.08]">
                   <div className="relative">
                     <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
+                    <input aria-label="Input field"
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}

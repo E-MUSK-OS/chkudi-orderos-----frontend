@@ -578,7 +578,7 @@ export default function InvoiceFormatter() {
             </div>
 
             <div className="relative group flex min-h-[185px] sm:min-h-[220px] w-full flex-col items-center justify-center rounded-xl sm:rounded-3xl border-2 border-dashed border-[#E8C16D]/60 bg-[#E8C16D]/[0.02] dark:bg-white/[0.01] hover:bg-[#E8C16D]/5 dark:hover:bg-white/[0.03] hover:border-[#E8C16D] p-5 sm:p-8 text-center transition-all duration-300">
-              <input
+              <input aria-label="Upload file"
                 type="file"
                 accept=".pdf"
                 onChange={handleFileChange}
@@ -764,7 +764,7 @@ export default function InvoiceFormatter() {
                         </button>
                       ))}
                       <div className="relative w-16">
-                        <input
+                        <input aria-label="Custom batch size"
                           type="number"
                           min="1"
                           max="200"
@@ -897,7 +897,7 @@ export default function InvoiceFormatter() {
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                         Page Numbers or Range
                       </label>
-                      <input 
+                      <input aria-label="Page Numbers or Range" 
                         type="text" 
                         autoFocus
                         value={pageInput}

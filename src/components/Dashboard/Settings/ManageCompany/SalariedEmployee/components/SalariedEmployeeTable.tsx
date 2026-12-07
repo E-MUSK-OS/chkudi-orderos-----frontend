@@ -92,7 +92,7 @@ export default function SalariedEmployeeTable({
               {/* Checkbox */}
               {isVisible("checkbox") && (
                 <th className="whitespace-nowrap py-3 sm:py-3.5 px-3 w-10 text-center">
-                  <input
+                  <input aria-label="Select item"
                     type="checkbox"
                     checked={allSelected}
                     ref={(el) => {
@@ -205,7 +205,7 @@ export default function SalariedEmployeeTable({
                     {/* Checkbox */}
                     {isVisible("checkbox") && (
                       <td className="whitespace-nowrap py-2.5 sm:py-3 px-3 text-center">
-                        <input
+                        <input aria-label="Select item"
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => onToggleSelect(emp.id)}

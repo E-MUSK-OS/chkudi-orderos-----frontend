@@ -191,7 +191,7 @@ export default function PurchaseChallanFilters({
             <div className="relative flex-1 min-w-0">
               <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-2.5 py-1.5 h-9 sm:h-10 transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
                 <Search className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
-                <input
+                <input aria-label="Product SKU"
                   type="text"
                   value={filters.productSku || ""}
                   onChange={(e) => onChange("productSku", e.target.value)}
@@ -216,7 +216,7 @@ export default function PurchaseChallanFilters({
           <div className="relative min-w-0">
             <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-2.5 py-1.5 h-9 sm:h-10 transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
               <Hash className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
-              <input
+              <input aria-label="Lot No"
                 type="text"
                 value={filters.lotNo || ""}
                 onChange={(e) => onChange("lotNo", e.target.value)}
@@ -240,7 +240,7 @@ export default function PurchaseChallanFilters({
           <div className="relative min-w-0">
             <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-2.5 py-1.5 h-9 sm:h-10 transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
               <Building2 className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
-              <input
+              <input aria-label="Party"
                 type="text"
                 value={filters.party || filters.supplierName || ""}
                 onChange={(e) => onChange("party", e.target.value)}
@@ -264,7 +264,7 @@ export default function PurchaseChallanFilters({
           <div className="relative min-w-0">
             <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-2.5 py-1.5 h-9 sm:h-10 transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
               <FileText className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
-              <input
+              <input aria-label="Party Challan No"
                 type="text"
                 value={filters.partyChallanNo || ""}
                 onChange={(e) => onChange("partyChallanNo", e.target.value)}
@@ -347,7 +347,7 @@ export default function PurchaseChallanFilters({
           <div className="relative w-full sm:flex-1 2xl:flex-none 2xl:w-44">
             <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-2.5 py-1.5 h-9 sm:h-10 transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
               <Search className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
-              <input
+              <input aria-label="Global search"
                 type="text"
                 value={filters.search || ""}
                 onChange={(e) => onChange("search", e.target.value)}

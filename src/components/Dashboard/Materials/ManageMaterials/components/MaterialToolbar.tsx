@@ -162,7 +162,7 @@ export default function MaterialToolbar({
         {/* Left side: Searchbar matching OrderOS pill theme */}
         <div className="relative flex-1 min-w-[200px] max-w-md w-full">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-          <input
+          <input aria-label="Search Material / SKU"
             type="text"
             placeholder="Search Material / SKU..."
             value={search}
@@ -197,7 +197,7 @@ export default function MaterialToolbar({
           {/* Category Search Pill */}
           <div className="relative flex-1 sm:flex-initial min-w-[140px] sm:max-w-[220px]">
             <Layers className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-            <input
+            <input aria-label="Search Category"
               type="text"
               placeholder="Search Category..."
               value={category}
@@ -274,7 +274,7 @@ export default function MaterialToolbar({
         </div>
       </div>
 
-      <input
+      <input aria-label="Upload file"
         type="file"
         ref={fileInputRef}
         onChange={handleFileChange}

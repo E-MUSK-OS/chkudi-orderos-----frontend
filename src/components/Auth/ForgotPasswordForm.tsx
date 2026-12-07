@@ -96,7 +96,7 @@ export default function ForgotPasswordForm({
           verification code.
         </p>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-6 sm:mt-8 space-y-5 sm:space-y-6">
+        <form name="forgot-password-form" onSubmit={handleSubmit(onSubmit)} className="mt-6 sm:mt-8 space-y-5 sm:space-y-6">
           <Input
             label="Email Address"
             type="email"

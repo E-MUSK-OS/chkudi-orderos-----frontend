@@ -125,7 +125,7 @@ export default function GallerySelectedProductsSidebar({
                   <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">
                     ₹
                   </span>
-                  <input
+                  <input aria-label="0"
                     type="number"
                     min="0"
                     value={inputVal}

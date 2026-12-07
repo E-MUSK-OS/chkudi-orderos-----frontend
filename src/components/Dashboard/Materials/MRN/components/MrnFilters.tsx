@@ -84,7 +84,7 @@ export default function MrnFilters({
       <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto flex-1 min-w-0">
         <div className="relative w-full sm:flex-1 sm:max-w-md min-w-0">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D] pointer-events-none" />
-          <input
+          <input aria-label="Global search MRN No, Material SKU, Party, Department"
             type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
@@ -219,21 +219,6 @@ export default function MrnFilters({
                 </span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  onToggleSumRow();
-                  setSettingsOpen(false);
-                }}
-                className="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer transition-colors"
-              >
-                <span className="flex items-center gap-2">
-                  <Calculator className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                  {showSumRow ? "Hide Sum Row" : "Show Sum Row"}
-                </span>
-                {showSumRow && <Check className="h-3.5 w-3.5 text-emerald-500" />}
-              </button>
-
               <div className="my-1 border-t border-[#F0EAE0] dark:border-white/[0.06]" />
 
               <button
@@ -247,6 +232,21 @@ export default function MrnFilters({
               >
                 <X className="h-3.5 w-3.5" />
                 Reset all filters
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleSumRow();
+                  setSettingsOpen(false);
+                }}
+                className="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer transition-colors"
+              >
+                <span className="flex items-center gap-2">
+                  <Calculator className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+                  {showSumRow ? "Hide Sum Row" : "Show Sum Row"}
+                </span>
+                {showSumRow && <Check className="h-3.5 w-3.5 text-emerald-500" />}
               </button>
             </div>
           )}

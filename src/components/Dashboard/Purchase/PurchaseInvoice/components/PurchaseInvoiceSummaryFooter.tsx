@@ -152,7 +152,7 @@ export default function PurchaseInvoiceSummaryFooter({
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
               Remarks
             </label>
-            <textarea
+            <textarea aria-label="Remarks"
               rows={2}
               value={formData.remarks || ""}
               disabled={disabled}
@@ -167,7 +167,7 @@ export default function PurchaseInvoiceSummaryFooter({
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
               Eway Bill No.
             </label>
-            <input
+            <input aria-label="Eway Bill No."
               type="text"
               value={formData.ewayBillNo || ""}
               disabled={disabled}
@@ -224,7 +224,7 @@ export default function PurchaseInvoiceSummaryFooter({
           {/* Total Amount */}
           <div className="flex items-center justify-between text-xs gap-4">
             <span className="font-semibold text-slate-700 dark:text-slate-300">Total Amount</span>
-            <input
+            <input aria-label="0.00"
               type="text"
               value={cleanDisplay(computedTotals.totalAmount)}
               placeholder="0.00"
@@ -236,7 +236,7 @@ export default function PurchaseInvoiceSummaryFooter({
           {/* Discount */}
           <div className="flex items-center justify-between text-xs gap-4">
             <span className="font-semibold text-slate-700 dark:text-slate-300">Discount</span>
-            <input
+            <input aria-label="0.00"
               type="text"
               value={cleanDisplay(computedTotals.totalDiscount)}
               placeholder="0.00"
@@ -250,7 +250,7 @@ export default function PurchaseInvoiceSummaryFooter({
             <span className="font-bold text-slate-900 dark:text-white">
               Total Amount Before Tax
             </span>
-            <input
+            <input aria-label="0.00"
               type="text"
               value={cleanDisplay(computedTotals.amountBeforeTax)}
               placeholder="0.00"
@@ -263,7 +263,7 @@ export default function PurchaseInvoiceSummaryFooter({
           <div className="flex flex-wrap items-center justify-between gap-2 py-1">
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400">Add : SGST</span>
-              <input
+              <input aria-label="0.00"
                 type="text"
                 value={cleanDisplay(computedTotals.sgstAmount)}
                 placeholder="0.00"
@@ -273,7 +273,7 @@ export default function PurchaseInvoiceSummaryFooter({
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400">CGST</span>
-              <input
+              <input aria-label="0.00"
                 type="text"
                 value={cleanDisplay(computedTotals.cgstAmount)}
                 placeholder="0.00"
@@ -283,7 +283,7 @@ export default function PurchaseInvoiceSummaryFooter({
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400">IGST</span>
-              <input
+              <input aria-label="0.00"
                 type="text"
                 value={cleanDisplay(computedTotals.igstAmount)}
                 placeholder="0.00"
@@ -293,7 +293,7 @@ export default function PurchaseInvoiceSummaryFooter({
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-[#B88728] dark:text-[#E8C16D]">Total GST</span>
-              <input
+              <input aria-label="0.00"
                 type="text"
                 value={cleanDisplay(computedTotals.totalGst)}
                 placeholder="0.00"
@@ -308,7 +308,7 @@ export default function PurchaseInvoiceSummaryFooter({
             <span className="font-semibold text-slate-700 dark:text-slate-300">
               Total Amount After Tax
             </span>
-            <input
+            <input aria-label="0.00"
               type="text"
               value={cleanDisplay(computedTotals.amountAfterTax)}
               placeholder="0.00"
@@ -331,7 +331,7 @@ export default function PurchaseInvoiceSummaryFooter({
               />
               <span>Round Off(%)</span>
             </label>
-            <input
+            <input aria-label="Round Off(%)"
               type="text"
               value={cleanDisplay(computedTotals.roundOff)}
               placeholder="0.00"
@@ -375,7 +375,7 @@ export default function PurchaseInvoiceSummaryFooter({
                     <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400">
                       ₹
                     </span>
-                    <input
+                    <input aria-label="Received Amount"
                       type="number"
                       min="0"
                       step="any"
@@ -512,7 +512,7 @@ export default function PurchaseInvoiceSummaryFooter({
                       >
                         {getTransactionRefLabel(formData.transactionType)}
                       </label>
-                      <input
+                      <input aria-label="Date"
                         type="text"
                         value={formData.chequeNo || ""}
                         disabled={disabled}
@@ -527,7 +527,7 @@ export default function PurchaseInvoiceSummaryFooter({
                       <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                         Bank Name
                       </label>
-                      <input
+                      <input aria-label="Bank Name"
                         type="text"
                         value={formData.bankName || ""}
                         disabled={disabled}

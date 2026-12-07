@@ -86,13 +86,13 @@ export default function StepUpAuthModal() {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <form name="step-up-auth-modal-form" onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div className="relative">
             <Lock
               size={16}
               className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
             />
-            <input
+            <input aria-label="Enter current password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}

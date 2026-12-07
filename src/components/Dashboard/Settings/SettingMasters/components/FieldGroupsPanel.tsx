@@ -61,7 +61,7 @@ export default function FieldGroupsPanel({
             <div className="grid h-5 w-5 place-items-center rounded-full bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
               <Search className="h-3 w-3" />
             </div>
-            <input
+            <input aria-label="Search groups"
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}

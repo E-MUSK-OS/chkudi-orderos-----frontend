@@ -255,7 +255,7 @@ export default function UploadOrderModal({
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
               Order File (.xlsx, .csv, .tsv, .txt) *
             </label>
-            <input
+            <input aria-label="Order File (.xlsx, .csv, .tsv, .txt)"
               type="file"
               ref={fileInputRef}
               onChange={handleFileChange}
@@ -319,7 +319,7 @@ export default function UploadOrderModal({
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
               Batch Note / Remark (Optional)
             </label>
-            <input
+            <input aria-label="Batch Note / Remark (Optional)"
               type="text"
               value={batchNote}
               onChange={(e) => setBatchNote(e.target.value)}

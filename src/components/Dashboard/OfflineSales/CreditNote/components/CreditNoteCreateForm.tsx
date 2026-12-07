@@ -256,7 +256,7 @@ function ProductSkuDropdown({
           >
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
+              <input aria-label="Search"
                 type="text"
                 autoFocus
                 value={search}
@@ -880,7 +880,7 @@ export default function CreditNoteCreateForm({
                         />
                       </td>
                       <td className="py-2.5 px-2.5">
-                        <input
+                        <input aria-label="Ref Inv"
                           type="text"
                           value={row.refInvoiceNo || ""}
                           onChange={(e) =>
@@ -891,7 +891,7 @@ export default function CreditNoteCreateForm({
                         />
                       </td>
                       <td className="py-2.5 px-2.5">
-                        <input
+                        <input aria-label="Size"
                           type="text"
                           value={row.size || ""}
                           onChange={(e) =>
@@ -902,7 +902,7 @@ export default function CreditNoteCreateForm({
                         />
                       </td>
                       <td className="py-2.5 px-2.5">
-                        <input
+                        <input aria-label="Enter number"
                           type="number"
                           min={0}
                           value={row.quantity}
@@ -913,7 +913,7 @@ export default function CreditNoteCreateForm({
                         />
                       </td>
                       <td className="py-2.5 px-2.5">
-                        <input
+                        <input aria-label="Enter number"
                           type="number"
                           min={0}
                           step="0.01"
@@ -926,7 +926,7 @@ export default function CreditNoteCreateForm({
                         {Number(row.amount || 0).toFixed(2)}
                       </td>
                       <td className="py-2.5 px-2.5">
-                        <input
+                        <input aria-label="Enter number"
                           type="number"
                           min={0}
                           max={100}
@@ -947,7 +947,7 @@ export default function CreditNoteCreateForm({
                       {isInterstate ? (
                         <>
                           <td className="py-2.5 px-2.5">
-                            <input
+                            <input aria-label="Enter number"
                               type="number"
                               min={0}
                               step="0.01"
@@ -966,7 +966,7 @@ export default function CreditNoteCreateForm({
                       ) : (
                         <>
                           <td className="py-2.5 px-2.5">
-                            <input
+                            <input aria-label="Enter number"
                               type="number"
                               min={0}
                               step="0.01"
@@ -982,7 +982,7 @@ export default function CreditNoteCreateForm({
                             {Number(row.sgstAmount || 0).toFixed(2)}
                           </td>
                           <td className="py-2.5 px-2.5">
-                            <input
+                            <input aria-label="Enter number"
                               type="number"
                               min={0}
                               step="0.01"
@@ -1106,7 +1106,7 @@ export default function CreditNoteCreateForm({
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                     Prepared By
                   </label>
-                  <input
+                  <input aria-label="Prepared By"
                     type="text"
                     value={preparedBy}
                     readOnly
@@ -1117,7 +1117,7 @@ export default function CreditNoteCreateForm({
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                     Remarks
                   </label>
-                  <input
+                  <input aria-label="Remarks"
                     type="text"
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
@@ -1193,7 +1193,7 @@ export default function CreditNoteCreateForm({
               <div className="flex items-center justify-between gap-3 pt-1">
                 <div className="flex items-center gap-2">
                   <span className="text-slate-500 dark:text-slate-400 w-12">TDS %</span>
-                  <input
+                  <input aria-label="Enter number"
                     type="number"
                     min={0}
                     step="0.01"
@@ -1214,7 +1214,7 @@ export default function CreditNoteCreateForm({
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <span className="text-slate-500 dark:text-slate-400 w-12">TCS %</span>
-                  <input
+                  <input aria-label="Enter number"
                     type="number"
                     min={0}
                     step="0.01"
@@ -1338,7 +1338,7 @@ export default function CreditNoteCreateForm({
                   <div className="absolute top-full left-0 right-0 mt-1 z-50 p-2 bg-white dark:bg-[#171C28] border border-slate-200 dark:border-white/[0.1] rounded-2xl shadow-xl max-h-64 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-100">
                     <div className="relative mb-2 shrink-0">
                       <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                      <input
+                      <input aria-label="Search party"
                         type="text"
                         autoFocus
                         value={partySearch}

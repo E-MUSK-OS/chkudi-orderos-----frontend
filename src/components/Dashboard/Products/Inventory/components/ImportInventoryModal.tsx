@@ -113,7 +113,7 @@ export default function ImportInventoryModal({ open, onClose }: Props) {
           </p>
         </div>
 
-        <input
+        <input aria-label="Upload file"
           ref={inputRef}
           type="file"
           hidden

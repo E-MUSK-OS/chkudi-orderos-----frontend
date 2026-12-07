@@ -239,7 +239,7 @@ export default function GalleryCartSidebar({
                   size={12}
                   className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"
                 />
-                <input
+                <input aria-label="Search party"
                   type="text"
                   value={partySearch}
                   onChange={(e) => setPartySearch(e.target.value)}
@@ -287,12 +287,12 @@ export default function GalleryCartSidebar({
         </div>
 
         {/* Scan SKU input */}
-        <form onSubmit={handleScanSubmit} className="relative w-[86px] sm:w-[92px] shrink-0">
+        <form name="gallery-cart-sidebar-form" onSubmit={handleScanSubmit} className="relative w-[86px] sm:w-[92px] shrink-0">
           <ScanBarcode
             size={13}
             className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
           />
-          <input
+          <input aria-label="scan"
             type="text"
             value={scanInput}
             onChange={(e) => setScanInput(e.target.value)}
@@ -379,7 +379,7 @@ export default function GalleryCartSidebar({
                       <span className="absolute left-2 text-[10px] font-bold text-slate-400">
                         ₹
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min="0"
                         value={item.rate}

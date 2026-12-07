@@ -137,7 +137,7 @@ export default function RollDetailsModal({
                 <tr key={idx}>
                   <td className="py-2 px-3 font-mono text-slate-500">{row.itemNo}</td>
                   <td className="py-2 px-3">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       step="any"
@@ -147,7 +147,7 @@ export default function RollDetailsModal({
                     />
                   </td>
                   <td className="py-2 px-3">
-                    <input
+                    <input aria-label="Qty"
                       ref={(el) => {
                         qtyRefs.current[idx] = el;
                       }}
@@ -167,7 +167,7 @@ export default function RollDetailsModal({
                     />
                   </td>
                   <td className="py-2 px-3">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       step="any"

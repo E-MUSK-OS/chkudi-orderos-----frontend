@@ -129,7 +129,7 @@ export default function PurchaseOrderFilters({
 
             <div className="relative flex-1 min-w-0">
               <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
+              <input aria-label="Product SKU"
                 type="text"
                 value={sku}
                 onChange={(e) => onSkuChange(e.target.value)}
@@ -142,7 +142,7 @@ export default function PurchaseOrderFilters({
           {/* 2. Lot No Search */}
           <div className="relative min-w-0">
             <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
+            <input aria-label="Lot No"
               type="text"
               value={lotNo}
               onChange={(e) => onLotNoChange(e.target.value)}
@@ -154,7 +154,7 @@ export default function PurchaseOrderFilters({
           {/* 3. Party Search */}
           <div className="relative min-w-0">
             <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
+            <input aria-label="Party"
               type="text"
               value={party}
               onChange={(e) => onPartyChange(e.target.value)}
@@ -193,7 +193,7 @@ export default function PurchaseOrderFilters({
           {/* Global search */}
           <div className="relative w-full sm:flex-1 2xl:flex-none 2xl:w-48">
             <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
+            <input aria-label="Global search"
               type="text"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}

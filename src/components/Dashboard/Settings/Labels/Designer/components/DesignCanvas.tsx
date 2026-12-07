@@ -102,7 +102,7 @@ export function DesignCanvas({
           {backgroundImageUrl && (
             <img
               src={(settings.colorMode === 'monochrome' && monoBgUrl) ? monoBgUrl : backgroundImageUrl}
-              alt=""
+              alt="Label background"
               style={{
                 position: 'absolute', inset: 0, width: '100%', height: '100%',
                 objectFit: 'fill', pointerEvents: 'none',

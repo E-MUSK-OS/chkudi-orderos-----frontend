@@ -455,7 +455,7 @@ export default function SizeMultiSelect({
             <div className="p-2 border-t border-slate-100 dark:border-white/[0.06] bg-slate-50/70 dark:bg-[#0B0F17]/50">
               {isAddingCustom ? (
                 <div className="flex items-center gap-1.5">
-                  <input
+                  <input aria-label="Enter custom size (e.g. Free Size, 5XL)"
                     ref={addInputRef}
                     type="text"
                     value={newSizeName}

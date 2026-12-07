@@ -69,7 +69,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             </div>
           )}
 
-          <input
+          <input aria-label="Input field"
             ref={ref}
             id={inputId}
             placeholder={

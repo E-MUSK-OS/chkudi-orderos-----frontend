@@ -141,7 +141,7 @@ export default function ImportRackExcelModal({
         </div>
       }
     >
-      <form id="import-rack-excel-form" onSubmit={handleUpload} className="space-y-4">
+      <form name="import-rack-excel-modal-form" id="import-rack-excel-form" onSubmit={handleUpload} className="space-y-4">
         <div
           role="button"
           tabIndex={0}

@@ -118,7 +118,7 @@ export default function PageAccessSelect({ value = [], onChange, error, maxAllow
                 size={14}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
               />
-              <input
+              <input aria-label="Search Pages"
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}

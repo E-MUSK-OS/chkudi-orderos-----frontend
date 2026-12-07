@@ -107,7 +107,7 @@ export default function MaterialSkuDropdown({
           >
             <div className="relative mb-2">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
+              <input aria-label="Search material"
                 type="text"
                 autoFocus
                 value={query}

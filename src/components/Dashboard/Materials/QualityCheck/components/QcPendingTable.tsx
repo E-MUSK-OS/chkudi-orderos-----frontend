@@ -216,7 +216,7 @@ export default function QcPendingTable({
       case "select":
         return (
           <td key={col.id} style={pinStyle} className={`${tdClass} ${pinCls} text-center`}>
-            <input
+            <input aria-label="Select item"
               type="checkbox"
               checked={selectedIds.includes(row.id)}
               onChange={() => onToggleSelect(row.id)}
@@ -335,7 +335,7 @@ export default function QcPendingTable({
                       style={stickyOffsets[col.id]}
                       className={`${thClass} ${col.minWidthClass} ${getPinHeaderClass(col.id)} text-center`}
                     >
-                      <input
+                      <input aria-label="Select item"
                         type="checkbox"
                         checked={allSelected}
                         onChange={onToggleSelectAll}

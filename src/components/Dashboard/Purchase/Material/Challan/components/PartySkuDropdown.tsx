@@ -105,7 +105,7 @@ export default function PartySkuDropdown({
           >
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
+              <input aria-label="Search or type"
                 type="text"
                 autoFocus
                 value={query}

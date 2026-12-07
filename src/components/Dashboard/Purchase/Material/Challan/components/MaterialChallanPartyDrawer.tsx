@@ -213,7 +213,7 @@ export default function MaterialChallanPartyDrawer({
                 <div className="absolute top-full left-0 right-0 mt-2 z-30 p-2 bg-white dark:bg-[#171C28] border border-slate-200 dark:border-white/[0.1] rounded-2xl shadow-2xl max-h-64 overflow-hidden flex flex-col">
                   <div className="relative mb-2 shrink-0">
                     <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
+                    <input aria-label="Search party"
                       type="text"
                       autoFocus
                       value={partySearch}
@@ -321,7 +321,7 @@ export default function MaterialChallanPartyDrawer({
                   <tr className="bg-[#FFF9EC] dark:bg-[#1D253B] text-[#6A4D1D] dark:text-slate-300 border-b border-slate-200 dark:border-white/[0.06] text-[11px] font-bold">
                     <th className="py-2.5 px-3 w-12">No.</th>
                     <th className="py-2.5 px-2 w-8 text-center">
-                      <input
+                      <input aria-label="Select item"
                         type="checkbox"
                         checked={
                           pendingOrders.length > 0 &&

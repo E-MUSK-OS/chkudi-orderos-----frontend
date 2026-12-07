@@ -179,7 +179,7 @@ function ProductSkuDropdown({
           >
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
+              <input aria-label="Search"
                 type="text"
                 autoFocus
                 value={search}
@@ -635,7 +635,7 @@ export default function SalesOrderCreateForm({
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                 PO No.
               </label>
-              <input
+              <input aria-label="PO No."
                 type="text"
                 value={poNo}
                 onChange={(e) => setPoNo(e.target.value)}
@@ -737,7 +737,7 @@ export default function SalesOrderCreateForm({
                         </div>
                       </td>
                       <td className="py-2 px-3">
-                        <input
+                        <input aria-label="Size"
                           type="text"
                           value={row.size || ""}
                           onChange={(e) => updateRowField(idx, "size", e.target.value)}
@@ -746,7 +746,7 @@ export default function SalesOrderCreateForm({
                         />
                       </td>
                       <td className="py-2 px-3 text-right">
-                        <input
+                        <input aria-label="Enter number"
                           type="number"
                           min={0}
                           value={row.quantity}
@@ -757,7 +757,7 @@ export default function SalesOrderCreateForm({
                         />
                       </td>
                       <td className="py-2 px-3 text-right">
-                        <input
+                        <input aria-label="Enter number"
                           type="number"
                           min={0}
                           step="0.01"
@@ -797,7 +797,7 @@ export default function SalesOrderCreateForm({
                 <span>Add</span>
               </button>
 
-              <input
+              <input aria-label="Upload file"
                 ref={uploadInputRef}
                 type="file"
                 accept=".xlsx,.xls,.csv"
@@ -840,7 +840,7 @@ export default function SalesOrderCreateForm({
                 <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Remarks.
                 </label>
-                <input
+                <input aria-label="Remarks."
                   type="text"
                   value={remarks}
                   onChange={(e) => setRemarks(e.target.value)}
@@ -855,7 +855,7 @@ export default function SalesOrderCreateForm({
                 <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Exp. Required Days
                 </label>
-                <input
+                <input aria-label="Exp. Required Days"
                   type="number"
                   min={0}
                   value={expRequiredDays}
@@ -907,7 +907,7 @@ export default function SalesOrderCreateForm({
                 <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Prepared By.
                 </label>
-                <input
+                <input aria-label="Prepared By."
                   type="text"
                   value={preparedBy}
                   readOnly
@@ -919,7 +919,7 @@ export default function SalesOrderCreateForm({
                 <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   SO Days.
                 </label>
-                <input
+                <input aria-label="SO Days."
                   type="number"
                   min={0}
                   value={soDays}
@@ -1007,7 +1007,7 @@ export default function SalesOrderCreateForm({
                   <div className="absolute top-full left-0 right-0 mt-1 z-50 p-2 bg-white dark:bg-[#171C28] border border-slate-200 dark:border-white/[0.1] rounded-2xl shadow-xl max-h-64 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-100">
                     <div className="relative mb-2 shrink-0">
                       <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                      <input
+                      <input aria-label="Search party"
                         type="text"
                         autoFocus
                         value={partySearch}

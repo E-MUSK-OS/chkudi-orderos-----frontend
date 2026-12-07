@@ -137,7 +137,7 @@ export default function StockAssessmentModal({
                 <label className="block text-xs font-bold text-[#0A0E1A] dark:text-slate-200 mb-1.5 text-right">
                   Party Real (Physical) Stock. <span className="text-red-500">*</span>
                 </label>
-                <input
+                <input aria-label="Party Real (Physical) Stock."
                   type="number"
                   step="0.01"
                   value={partyRealStock}
@@ -168,7 +168,7 @@ export default function StockAssessmentModal({
               <label className="block text-xs font-bold text-[#0A0E1A] dark:text-slate-200 mb-1.5">
                 Remark.
               </label>
-              <input
+              <input aria-label="Remark."
                 type="text"
                 value={remark}
                 onChange={(e) => setRemark(e.target.value)}

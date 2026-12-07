@@ -88,7 +88,7 @@ export default function WarehouseToolbar({
             className="text-slate-400 transition-colors group-focus-within:text-[#B88728] dark:text-slate-500 dark:group-focus-within:text-[#F5C451] shrink-0"
           />
 
-          <input
+          <input aria-label="Search Warehouse"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search Warehouse..."

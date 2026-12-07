@@ -1778,7 +1778,7 @@ function EditVariantForm({
             activeTab !== "variants" && "hidden"
           )}
         >
-          <form
+          <form name="edit-product-variant-form"
             id="edit-variant-form"
             onSubmit={handleSubmit}
             className="space-y-3.5 text-slate-900 dark:text-white"
@@ -1867,7 +1867,7 @@ function EditVariantForm({
                     </div>
                   )}
 
-                  <input
+                  <input aria-label="Variant Image"
                     type="file"
                     accept="image/*"
                     multiple
@@ -2213,7 +2213,7 @@ function EditVariantForm({
                   <Plus size={16} />
                   <span className="text-[10px] font-bold">+ Image</span>
                 </button>
-                <input
+                <input aria-label="Upload file"
                   type="file"
                   accept="image/*"
                   multiple
@@ -2296,7 +2296,7 @@ function EditVariantForm({
                       </button>
                     )}
                   </div>
-                  <input
+                  <input aria-label="Enter Variant SKU"
                     type="text"
                     value={editSku}
                     onChange={(e) => setEditSku(e.target.value)}
@@ -2353,7 +2353,7 @@ function EditVariantForm({
                           <span className="text-[11px] font-bold text-[#B88728] dark:text-[#F5C451] px-1">
                             {entry.size}
                           </span>
-                          <input
+                          <input aria-label="Input field"
                             type="text"
                             autoFocus
                             value={perSizeSkuOverrides[entry.size] ?? entry.sku}
@@ -2629,7 +2629,7 @@ function EditVariantForm({
                   <span className="absolute left-3.5 text-xs font-semibold text-slate-400">
                     ₹
                   </span>
-                  <input
+                  <input aria-label="Cost (₹)"
                     type="number"
                     step="0.01"
                     min="0"
@@ -2666,7 +2666,7 @@ function EditVariantForm({
                   <span className="absolute left-3.5 text-xs font-semibold text-slate-400">
                     ₹
                   </span>
-                  <input
+                  <input aria-label="MRP (₹)"
                     type="number"
                     step="0.01"
                     min="0"
@@ -2703,7 +2703,7 @@ function EditVariantForm({
                 {showAsin && (
                   <div className="space-y-1.5">
                     <label className={LABEL_CLASS}>ASIN</label>
-                    <input
+                    <input aria-label="ASIN"
                       type="text"
                       value={editAsin}
                       onChange={(e) => setEditAsin(e.target.value)}
@@ -2716,7 +2716,7 @@ function EditVariantForm({
                 {showFsnCode && (
                   <div className="space-y-1.5">
                     <label className={LABEL_CLASS}>FSN Code</label>
-                    <input
+                    <input aria-label="FSN Code"
                       type="text"
                       value={editFsnCode}
                       onChange={(e) => setEditFsnCode(e.target.value)}
@@ -2729,7 +2729,7 @@ function EditVariantForm({
                 {showMyntraSku && (
                   <div className="space-y-1.5">
                     <label className={LABEL_CLASS}>Myntra SKU</label>
-                    <input
+                    <input aria-label="Myntra SKU"
                       type="text"
                       value={editMyntraSku}
                       onChange={(e) => setEditMyntraSku(e.target.value)}
@@ -2741,7 +2741,7 @@ function EditVariantForm({
 
                 <div className="space-y-1.5">
                   <label className={LABEL_CLASS}>Rack Address</label>
-                  <input
+                  <input aria-label="Rack Address"
                     type="text"
                     value={editRackAddress}
                     onChange={(e) => setEditRackAddress(e.target.value)}

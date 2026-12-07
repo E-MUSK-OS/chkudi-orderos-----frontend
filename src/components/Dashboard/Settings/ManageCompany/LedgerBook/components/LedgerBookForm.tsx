@@ -780,7 +780,7 @@ export default function LedgerBookForm({
                   <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                     Ledger Name. <span className="text-rose-500 font-bold ml-0.5">*</span>
                   </label>
-                  <input
+                  <input aria-label="Ledger Name."
                     type="text"
                     value={formData.partyName || ""}
                     onChange={(e) => handleChange("partyName", e.target.value)}
@@ -805,7 +805,7 @@ export default function LedgerBookForm({
                       {formData.alias ? formData.alias.length : 0}/100
                     </span>
                   </div>
-                  <input
+                  <input aria-label="Alias."
                     type="text"
                     maxLength={100}
                     value={formData.alias || ""}
@@ -854,7 +854,7 @@ export default function LedgerBookForm({
                   <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                     Email.
                   </label>
-                  <input
+                  <input aria-label="Email."
                     type="email"
                     value={formData.email || ""}
                     onChange={(e) => handleChange("email", e.target.value)}
@@ -869,7 +869,7 @@ export default function LedgerBookForm({
                   <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                     Contact Name.
                   </label>
-                  <input
+                  <input aria-label="Contact Name."
                     type="text"
                     value={formData.contactPerson || ""}
                     onChange={(e) => handleChange("contactPerson", e.target.value)}
@@ -900,7 +900,7 @@ export default function LedgerBookForm({
                     Opening Balance.
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-md">
-                    <input
+                    <input aria-label="Opening Balance."
                       type="number"
                       value={formData.openingBalance ?? 0}
                       onChange={(e) => handleChange("openingBalance", Number(e.target.value))}
@@ -957,7 +957,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Address 1. <span className="text-rose-500 font-bold ml-0.5">*</span>
                       </label>
-                      <input
+                      <input aria-label="Address 1."
                         type="text"
                         value={formData.addressLine1 || ""}
                         onChange={(e) => handleChange("addressLine1", e.target.value)}
@@ -971,7 +971,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Address 2.
                       </label>
-                      <input
+                      <input aria-label="Address 2."
                         type="text"
                         value={formData.addressLine2 || ""}
                         onChange={(e) => handleChange("addressLine2", e.target.value)}
@@ -984,7 +984,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Address 3.
                       </label>
-                      <input
+                      <input aria-label="Address 3."
                         type="text"
                         value={formData.addressLine3 || ""}
                         onChange={(e) => handleChange("addressLine3", e.target.value)}
@@ -1009,7 +1009,7 @@ export default function LedgerBookForm({
                           {formData.pincode ? formData.pincode.length : 0}/6
                         </span>
                       </div>
-                      <input
+                      <input aria-label="Pincode."
                         type="text"
                         maxLength={6}
                         value={formData.pincode || ""}
@@ -1026,7 +1026,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Area. <span className="text-rose-500 font-bold ml-0.5">*</span>
                       </label>
-                      <input
+                      <input aria-label="Area."
                         type="text"
                         value={formData.area || ""}
                         onChange={(e) => handleChange("area", e.target.value)}
@@ -1040,7 +1040,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         City. <span className="text-rose-500 font-bold ml-0.5">*</span>
                       </label>
-                      <input
+                      <input aria-label="City."
                         type="text"
                         value={formData.city || ""}
                         onChange={(e) => handleChange("city", e.target.value)}
@@ -1073,7 +1073,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Country.
                       </label>
-                      <input
+                      <input aria-label="Country."
                         type="text"
                         disabled
                         value={formData.country || "India"}
@@ -1097,7 +1097,7 @@ export default function LedgerBookForm({
                           {formData.phone ? formData.phone.length : 0}/10
                         </span>
                       </div>
-                      <input
+                      <input aria-label="Contact No."
                         type="text"
                         maxLength={10}
                         value={formData.phone || ""}
@@ -1134,7 +1134,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Address 1. <span className="text-rose-500 font-bold ml-0.5">*</span>
                       </label>
-                      <input
+                      <input aria-label="Address 1."
                         type="text"
                         disabled={Boolean(formData.shippingSameAsBilling)}
                         value={formData.shippingAddress1 || ""}
@@ -1149,7 +1149,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Address 2.
                       </label>
-                      <input
+                      <input aria-label="Address 2."
                         type="text"
                         disabled={Boolean(formData.shippingSameAsBilling)}
                         value={formData.shippingAddress2 || ""}
@@ -1163,7 +1163,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Address 3.
                       </label>
-                      <input
+                      <input aria-label="Address 3."
                         type="text"
                         disabled={Boolean(formData.shippingSameAsBilling)}
                         value={formData.shippingAddress3 || ""}
@@ -1189,7 +1189,7 @@ export default function LedgerBookForm({
                           {formData.shippingPincode ? formData.shippingPincode.length : 0}/6
                         </span>
                       </div>
-                      <input
+                      <input aria-label="Pincode."
                         type="text"
                         maxLength={6}
                         disabled={Boolean(formData.shippingSameAsBilling)}
@@ -1207,7 +1207,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Area. <span className="text-rose-500 font-bold ml-0.5">*</span>
                       </label>
-                      <input
+                      <input aria-label="Area."
                         type="text"
                         disabled={Boolean(formData.shippingSameAsBilling)}
                         value={formData.shippingArea || ""}
@@ -1222,7 +1222,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         City. <span className="text-rose-500 font-bold ml-0.5">*</span>
                       </label>
-                      <input
+                      <input aria-label="City."
                         type="text"
                         disabled={Boolean(formData.shippingSameAsBilling)}
                         value={formData.shippingCity || ""}
@@ -1261,7 +1261,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Country.
                       </label>
-                      <input
+                      <input aria-label="Country."
                         type="text"
                         disabled
                         value={formData.shippingCountry || "India"}
@@ -1285,7 +1285,7 @@ export default function LedgerBookForm({
                           {formData.shippingPhone ? formData.shippingPhone.length : 0}/10
                         </span>
                       </div>
-                      <input
+                      <input aria-label="Contact No."
                         type="text"
                         maxLength={10}
                         disabled={Boolean(formData.shippingSameAsBilling)}
@@ -1353,7 +1353,7 @@ export default function LedgerBookForm({
                           {formData.gstin ? formData.gstin.length : 0}/15
                         </span>
                       </div>
-                      <input
+                      <input aria-label="GST Number."
                         type="text"
                         maxLength={15}
                         value={formData.gstin || ""}
@@ -1381,7 +1381,7 @@ export default function LedgerBookForm({
                           {formData.pan ? formData.pan.length : 0}/10
                         </span>
                       </div>
-                      <input
+                      <input aria-label="PAN Number."
                         type="text"
                         maxLength={10}
                         value={formData.pan || ""}
@@ -1409,7 +1409,7 @@ export default function LedgerBookForm({
                           {formData.msmeNumber ? formData.msmeNumber.length : 0}/19
                         </span>
                       </div>
-                      <input
+                      <input aria-label="MSME Number."
                         type="text"
                         maxLength={19}
                         value={formData.msmeNumber || ""}
@@ -1426,7 +1426,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Legal Name.
                       </label>
-                      <input
+                      <input aria-label="Legal Name."
                         type="text"
                         value={formData.legalName || ""}
                         onChange={(e) => handleChange("legalName", e.target.value)}
@@ -1450,7 +1450,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Account No.
                       </label>
-                      <input
+                      <input aria-label="Account No."
                         type="text"
                         value={formData.accountNumber || ""}
                         onChange={(e) => handleChange("accountNumber", e.target.value)}
@@ -1463,7 +1463,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Holder Name.
                       </label>
-                      <input
+                      <input aria-label="Holder Name."
                         type="text"
                         value={formData.accountHolderName || ""}
                         onChange={(e) => handleChange("accountHolderName", e.target.value)}
@@ -1476,7 +1476,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Bank Name.
                       </label>
-                      <input
+                      <input aria-label="Bank Name."
                         type="text"
                         value={formData.bankName || ""}
                         onChange={(e) => handleChange("bankName", e.target.value)}
@@ -1489,7 +1489,7 @@ export default function LedgerBookForm({
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                         Branch Name.
                       </label>
-                      <input
+                      <input aria-label="Branch Name."
                         type="text"
                         value={formData.branchName || ""}
                         onChange={(e) => handleChange("branchName", e.target.value)}
@@ -1529,7 +1529,7 @@ export default function LedgerBookForm({
                           {formData.ifsc ? formData.ifsc.length : 0}/11
                         </span>
                       </div>
-                      <input
+                      <input aria-label="IFSC Code."
                         type="text"
                         maxLength={11}
                         value={formData.ifsc || ""}
@@ -1556,7 +1556,7 @@ export default function LedgerBookForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Credit Debit Limit. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Credit Debit Limit."
                       type="number"
                       value={formData.creditDebitLimit ?? 0}
                       onChange={(e) =>
@@ -1571,7 +1571,7 @@ export default function LedgerBookForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Bill Due Days. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Bill Due Days."
                       type="number"
                       value={formData.billDueDays ?? 0}
                       onChange={(e) => handleChange("billDueDays", Number(e.target.value))}
@@ -1584,7 +1584,7 @@ export default function LedgerBookForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Ref. Contact Name.
                     </label>
-                    <input
+                    <input aria-label="Ref. Contact Name."
                       type="text"
                       value={formData.refContactName || ""}
                       onChange={(e) => handleChange("refContactName", e.target.value)}
@@ -1620,7 +1620,7 @@ export default function LedgerBookForm({
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-6">
                 <div>
-                  <input
+                  <input aria-label="Upload file"
                     type="file"
                     ref={logoInputRef}
                     onChange={(e) => {

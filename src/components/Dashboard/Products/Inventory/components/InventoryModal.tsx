@@ -71,7 +71,7 @@ const InventoryModal = ({
       onClose={() => onOpenChange(false)}
       title="Update Reorder Level"
     >
-      <form
+      <form name="inventory-modal-form"
         onSubmit={handleSubmit(onSubmit)}
         className="space-y-5 px-5 py-5"
       >

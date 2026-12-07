@@ -452,7 +452,7 @@ export default function ProductionTargetView() {
                     ].map((f) => (
                       <div key={f.ph} className="relative flex-1 min-w-[125px]">
                         <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-                        <input
+                        <input aria-label="Input field"
                           type="text"
                           value={f.val}
                           onChange={(e) => {
@@ -518,7 +518,7 @@ export default function ProductionTargetView() {
                   <div className="px-4 sm:px-6 py-2.5 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-end gap-2">
                     <div className="relative w-full sm:w-56">
                       <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                      <input
+                      <input aria-label="Global search"
                         type="text"
                         value={globalSearch}
                         onChange={(e) => {
@@ -824,7 +824,7 @@ export default function ProductionTargetView() {
                   <div className="px-4 sm:px-6 py-2.5 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-end gap-2">
                     <div className="relative w-full sm:w-56">
                       <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                      <input
+                      <input aria-label="Global search"
                         type="text"
                         value={globalSearch}
                         onChange={(e) => {

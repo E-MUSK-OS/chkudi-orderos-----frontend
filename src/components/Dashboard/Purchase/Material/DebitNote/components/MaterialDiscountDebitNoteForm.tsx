@@ -482,7 +482,7 @@ export default function MaterialDiscountDebitNoteForm({
             <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
               Party Bill No
             </span>
-            <input
+            <input aria-label="Party Bill No"
               type="text"
               value={partyBillNo}
               onChange={(e) => setPartyBillNo(e.target.value)}
@@ -575,7 +575,7 @@ export default function MaterialDiscountDebitNoteForm({
                     />
                   </td>
                   <td className="py-2.5 px-2">
-                    <input
+                    <input aria-label="HSN"
                       type="text"
                       value={row.hsnCode || ""}
                       onChange={(e) => updateRow(idx, { hsnCode: e.target.value })}
@@ -584,7 +584,7 @@ export default function MaterialDiscountDebitNoteForm({
                     />
                   </td>
                   <td className="py-2.5 px-2">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       step="any"
@@ -599,7 +599,7 @@ export default function MaterialDiscountDebitNoteForm({
                     {row.unit || "Pcs"}
                   </td>
                   <td className="py-2.5 px-2">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       step="any"
@@ -614,7 +614,7 @@ export default function MaterialDiscountDebitNoteForm({
                     ₹ {Number(row.amount || 0).toFixed(2)}
                   </td>
                   <td className="py-2.5 px-2">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       step="any"
@@ -628,7 +628,7 @@ export default function MaterialDiscountDebitNoteForm({
                     />
                   </td>
                   <td className="py-2.5 px-2">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       step="any"
@@ -646,7 +646,7 @@ export default function MaterialDiscountDebitNoteForm({
                     ₹ {Number(row.taxableAmount || 0).toFixed(2)}
                   </td>
                   <td className="py-2.5 px-2">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       step="any"
@@ -663,7 +663,7 @@ export default function MaterialDiscountDebitNoteForm({
                     ₹ {Number(row.sgstAmount || 0).toFixed(2)}
                   </td>
                   <td className="py-2.5 px-2">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       step="any"
@@ -680,7 +680,7 @@ export default function MaterialDiscountDebitNoteForm({
                     ₹ {Number(row.cgstAmount || 0).toFixed(2)}
                   </td>
                   <td className="py-2.5 px-2">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       step="any"
@@ -780,7 +780,7 @@ export default function MaterialDiscountDebitNoteForm({
               <span className="font-semibold text-slate-600 dark:text-slate-300">
                 TDS %
               </span>
-              <input
+              <input aria-label="Enter number"
                 type="number"
                 min={0}
                 step="any"
@@ -797,7 +797,7 @@ export default function MaterialDiscountDebitNoteForm({
               <span className="font-semibold text-slate-600 dark:text-slate-300">
                 TCS %
               </span>
-              <input
+              <input aria-label="Enter number"
                 type="number"
                 min={0}
                 step="any"
@@ -814,7 +814,7 @@ export default function MaterialDiscountDebitNoteForm({
               <span className="font-semibold text-slate-600 dark:text-slate-300">
                 Round Off
               </span>
-              <input
+              <input aria-label="Enter number"
                 type="number"
                 step="any"
                 value={roundOff}
@@ -823,7 +823,7 @@ export default function MaterialDiscountDebitNoteForm({
               />
               <div className="flex items-center justify-end gap-1.5">
                 <span className="font-mono text-slate-500">₹</span>
-                <input
+                <input aria-label="Enter number"
                   type="number"
                   step="any"
                   value={roundOffValue}
@@ -853,7 +853,7 @@ export default function MaterialDiscountDebitNoteForm({
           <label className="w-24 text-xs font-semibold text-slate-700 dark:text-slate-300 shrink-0">
             Remarks
           </label>
-          <input
+          <input aria-label="Remarks"
             type="text"
             value={remarks}
             onChange={(e) => setRemarks(e.target.value)}
@@ -867,7 +867,7 @@ export default function MaterialDiscountDebitNoteForm({
             <label className="w-24 text-xs font-semibold text-slate-700 dark:text-slate-300 shrink-0">
               Prepared By
             </label>
-            <input
+            <input aria-label="Prepared By"
               type="text"
               readOnly
               value={preparedBy || "User"}

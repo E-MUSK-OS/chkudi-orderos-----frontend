@@ -131,7 +131,7 @@ export default function MaterialChallanFilters({
 
             <div className="relative flex-1 min-w-0">
               <Building2 className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
+              <input aria-label="Party"
                 type="text"
                 value={party}
                 onChange={(e) => onPartyChange(e.target.value)}
@@ -144,7 +144,7 @@ export default function MaterialChallanFilters({
           {/* 2. Party Challan No */}
           <div className="relative min-w-0">
             <FileText className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+            <input aria-label="Party Challan No"
               type="text"
               value={partyChallanNo}
               onChange={(e) => onPartyChallanNoChange(e.target.value)}
@@ -225,7 +225,7 @@ export default function MaterialChallanFilters({
         <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full 2xl:w-auto 2xl:shrink-0 2xl:flex-nowrap">
           <div className="relative w-full sm:flex-1 2xl:flex-none 2xl:w-48">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+            <input aria-label="Global search"
               type="text"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
@@ -288,19 +288,6 @@ export default function MaterialChallanFilters({
               </button>
               {settingsOpen && (
                 <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] p-1.5 shadow-xl z-40">
-                  {onToggleAggregations && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onToggleAggregations();
-                        setSettingsOpen(false);
-                      }}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-slate-700 dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
-                    >
-                      <Calculator className="w-3.5 h-3.5" />
-                      <span>Toggle Sum Row</span>
-                    </button>
-                  )}
                   <button
                     type="button"
                     onClick={() => {
@@ -312,6 +299,19 @@ export default function MaterialChallanFilters({
                     <PinOff className="w-3.5 h-3.5" />
                     <span>Reset Filters</span>
                   </button>
+                  {onToggleAggregations && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onToggleAggregations();
+                        setSettingsOpen(false);
+                      }}
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-slate-700 dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
+                    >
+                      <Calculator className="w-3.5 w-3.5" />
+                      <span>Toggle Sum Row</span>
+                    </button>
+                  )}
                 </div>
               )}
             </div>

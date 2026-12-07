@@ -96,7 +96,7 @@ export default function InvoiceListModal({
         <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-white/[0.06] bg-[#FAF8F5]/60 dark:bg-[#0A0E1A]">
           <div className="group flex items-center gap-2.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3.5 py-2 shadow-xs transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
             <Search className="w-4 h-4 text-slate-400" />
-            <input
+            <input aria-label="Search by Invoice No, Challan No, or Party Name"
               type="text"
               value={search}
               onChange={(e) => {

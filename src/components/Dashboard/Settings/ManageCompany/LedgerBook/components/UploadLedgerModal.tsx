@@ -118,7 +118,7 @@ export default function UploadLedgerModal({
 
         {/* Modal Body */}
         <div className="p-6 space-y-4">
-          <input
+          <input aria-label="Upload file"
             ref={fileInputRef}
             type="file"
             accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"

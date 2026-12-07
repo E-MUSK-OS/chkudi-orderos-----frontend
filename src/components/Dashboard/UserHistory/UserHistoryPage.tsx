@@ -426,7 +426,7 @@ export default function UserHistoryPage() {
               </div>
               <div className="relative">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
+                <input aria-label="Filter name or role"
                   type="text"
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
@@ -537,7 +537,7 @@ export default function UserHistoryPage() {
               {/* Global Search (Left Side) */}
               <div className="relative w-full sm:w-72 md:w-80">
                 <Search className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
+                <input aria-label="Global search"
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}

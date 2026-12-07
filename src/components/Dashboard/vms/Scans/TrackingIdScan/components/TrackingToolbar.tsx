@@ -66,7 +66,7 @@ export default function TrackingToolbar({
           <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
             <Search className="h-3.5 w-3.5" />
           </div>
-          <input
+          <input aria-label="Search Tracking ID"
             type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}

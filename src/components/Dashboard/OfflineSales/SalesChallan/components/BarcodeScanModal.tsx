@@ -245,7 +245,7 @@ export default function BarcodeScanModal({
               </span>
             </label>
             <div className="relative">
-              <input
+              <input aria-label="Scan Barcode or Type SKU: Auto-Increments Quantity"
                 ref={inputRef}
                 type="text"
                 value={barcodeInput}

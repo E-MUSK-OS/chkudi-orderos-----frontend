@@ -236,7 +236,7 @@ export function PropertiesPanel({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
               <label className="text-xs font-medium text-gray-300">Width (mm)</label>
-              <input
+              <input aria-label="Width (mm)"
                 type="number"
                 min={1}
                 className="w-full h-11 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] transition-colors"
@@ -246,7 +246,7 @@ export function PropertiesPanel({
             </div>
             <div className="space-y-2">
               <label className="text-xs font-medium text-gray-300">Height (mm)</label>
-              <input
+              <input aria-label="Height (mm)"
                 type="number"
                 min={1}
                 className="w-full h-11 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] transition-colors"
@@ -280,7 +280,7 @@ export function PropertiesPanel({
 
           <div className="space-y-2">
             <label className="text-xs font-medium text-gray-300">Grid Snap Step (mm)</label>
-            <input
+            <input aria-label="Grid Snap Step (mm)"
               type="number"
               min={0.1}
               step={0.1}
@@ -318,7 +318,7 @@ export function PropertiesPanel({
                 </label>
               </div>
             </div>
-            <input
+            <input aria-label="Safe Margin (mm)"
               type="number"
               min={0}
               max={Math.max(0, Math.floor(Math.min(settings.widthMm, settings.heightMm) / 2) - 1)}
@@ -388,7 +388,7 @@ export function PropertiesPanel({
                     <label className="text-xs text-gray-400">Opacity</label>
                     <span className="text-xs text-gray-500">{Math.round((settings.backgroundOpacity ?? 1) * 100)}%</span>
                   </div>
-                  <input
+                  <input aria-label="Opacity"
                     type="range"
                     min={0}
                     max={100}
@@ -433,7 +433,7 @@ export function PropertiesPanel({
                 }}
                 onClick={() => fileInputRef.current?.click()}
               >
-                <input
+                <input aria-label="Upload file"
                   type="file"
                   accept="image/*"
                   className="hidden"
@@ -686,7 +686,7 @@ export function PropertiesPanel({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="text-xs text-gray-400">X (mm)</label>
-              <input
+              <input aria-label="X (mm)"
                 type="number"
                 className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                 value={selectedElement.x}
@@ -696,7 +696,7 @@ export function PropertiesPanel({
             </div>
             <div className="space-y-1">
               <label className="text-xs text-gray-400">Y (mm)</label>
-              <input
+              <input aria-label="Y (mm)"
                 type="number"
                 className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                 value={selectedElement.y}
@@ -706,7 +706,7 @@ export function PropertiesPanel({
             </div>
             <div className="space-y-1">
               <label className="text-xs text-gray-400">Width (mm)</label>
-              <input
+              <input aria-label="Width (mm)"
                 type="number"
                 min={1}
                 className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
@@ -717,7 +717,7 @@ export function PropertiesPanel({
             </div>
             <div className="space-y-1">
               <label className="text-xs text-gray-400">Height (mm)</label>
-              <input
+              <input aria-label="Height (mm)"
                 type="number"
                 min={1}
                 className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
@@ -731,7 +731,7 @@ export function PropertiesPanel({
             <div className="flex items-center justify-between">
               <label className="text-xs text-gray-400">Rotation</label>
               <div className="flex items-center gap-1">
-                <input
+                <input aria-label="Rotation"
                   type="number"
                   min={0}
                   max={360}
@@ -749,7 +749,7 @@ export function PropertiesPanel({
                 <span className="text-xs text-gray-500">°</span>
               </div>
             </div>
-            <input
+            <input aria-label="Rotation"
               type="range"
               min={0}
               max={360}
@@ -773,7 +773,7 @@ export function PropertiesPanel({
               <label className="text-xs text-gray-400">Opacity</label>
               <span className="text-xs text-gray-500">{Math.round((selectedElement.opacity ?? 1) * 100)}%</span>
             </div>
-            <input
+            <input aria-label="Opacity"
               type="range"
               min={0}
               max={100}
@@ -806,7 +806,7 @@ export function PropertiesPanel({
             </div>
             <div className="space-y-2">
               <label className="text-xs text-gray-400">Content</label>
-              <textarea
+              <textarea aria-label="Content"
                 className="w-full p-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] resize-none"
                 rows={3}
                 value={(selectedElement as TextElement).content}
@@ -827,7 +827,7 @@ export function PropertiesPanel({
               </div>
               <div className="space-y-1">
                 <label className="text-xs text-gray-400">Font Size (pt)</label>
-                <input
+                <input aria-label="Font Size (pt)"
                   type="number"
                   min={1}
                   className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
@@ -866,7 +866,7 @@ export function PropertiesPanel({
                 <label className="text-xs text-gray-400">Line Height</label>
                 <span className="text-xs text-gray-500">{((selectedElement as TextElement).lineHeight ?? 1.2).toFixed(1)}</span>
               </div>
-              <input
+              <input aria-label="Line Height"
                 type="range"
                 min={0.5}
                 max={3.0}
@@ -893,14 +893,14 @@ export function PropertiesPanel({
               <div className="space-y-1">
                 <label className="text-xs text-gray-400">Color</label>
                 <div className="flex items-center gap-2">
-                  <input
+                  <input aria-label="Color"
                     type="color"
                     className="w-9 h-9 border border-stone-800 p-0 rounded-sm"
                     value={(selectedElement as TextElement).color || '#000000'}
                     onChange={(e) => handleUpdate('color', e.target.value)}
                     onBlur={handleCommit}
                   />
-                  <input
+                  <input aria-label="Color"
                     type="text"
                     className="flex-1 h-9 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] text-xs"
                     value={(selectedElement as TextElement).color || '#000000'}
@@ -911,7 +911,7 @@ export function PropertiesPanel({
               </div>
               <div className="space-y-1">
                 <label className="text-xs text-gray-400">Max Lines</label>
-                <input
+                <input aria-label="Max Lines"
                   type="number"
                   min={0}
                   className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] text-sm"
@@ -952,7 +952,7 @@ export function PropertiesPanel({
             </div>
             <div className="space-y-2">
               <label className="text-xs text-gray-400">Value</label>
-              <input
+              <input aria-label="Value"
                 type="text"
                 className="w-full h-9 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                 value={(selectedElement as BarcodeElement).content}
@@ -999,7 +999,7 @@ export function PropertiesPanel({
                   </div>
                   <div className="space-y-1">
                     <label className="text-xs text-gray-400">Font Size (pt)</label>
-                    <input
+                    <input aria-label="Font Size (pt)"
                       type="number"
                       min={6}
                       max={36}
@@ -1063,14 +1063,14 @@ export function PropertiesPanel({
                 <div className="space-y-1 mt-2">
                   <label className="text-xs text-gray-400">Text Color</label>
                   <div className="flex items-center gap-2">
-                    <input
+                    <input aria-label="Text Color"
                       type="color"
                       className="w-9 h-9 border border-stone-800 p-0 rounded-sm"
                       value={(selectedElement as BarcodeElement).color || '#000000'}
                       onChange={(e) => handleUpdate('color', e.target.value)}
                       onBlur={handleCommit}
                     />
-                    <input
+                    <input aria-label="Text Color"
                       type="text"
                       className="flex-1 h-9 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                       value={(selectedElement as BarcodeElement).color || '#000000'}
@@ -1098,7 +1098,7 @@ export function PropertiesPanel({
             </div>
             <div className="space-y-2">
               <label className="text-xs text-gray-400">Value</label>
-              <textarea
+              <textarea aria-label="Value"
                 className="w-full p-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] resize-none"
                 rows={3}
                 value={(selectedElement as QrCodeElement).content}
@@ -1141,7 +1141,7 @@ export function PropertiesPanel({
                 }}
                 onClick={() => fileInputRef.current?.click()}
               >
-                <input
+                <input aria-label="Image Source"
                   type="file"
                   accept="image/*"
                   className="hidden"
@@ -1170,7 +1170,7 @@ export function PropertiesPanel({
 
               {/* Show URL preview/fallback */}
               {(selectedElement as ImageElement).imageUrl && (
-                <input
+                <input aria-label="Or paste URL here"
                   type="text"
                   placeholder="Or paste URL here..."
                   className="w-full h-9 px-3 bg-transparent text-gray-300 border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] text-xs truncate"
@@ -1222,7 +1222,7 @@ export function PropertiesPanel({
             <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Shape Settings</h4>
             <div className="space-y-2">
               <label className="text-xs text-gray-400">Stroke Width (mm)</label>
-              <input
+              <input aria-label="Stroke Width (mm)"
                 type="number"
                 min={0}
                 step={0.1}
@@ -1235,14 +1235,14 @@ export function PropertiesPanel({
             <div className="space-y-2">
               <label className="text-xs text-gray-400">Stroke Color</label>
               <div className="flex items-center gap-2">
-                <input
+                <input aria-label="Stroke Color"
                   type="color"
                   className="w-9 h-9 border border-stone-800 p-0 rounded-sm"
                   value={(selectedElement as ShapeElement).borderColor}
                   onChange={(e) => handleUpdate('borderColor', e.target.value)}
                   onBlur={handleCommit}
                 />
-                <input
+                <input aria-label="Stroke Color"
                   type="text"
                   className="flex-1 h-9 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                   value={(selectedElement as ShapeElement).borderColor}
@@ -1255,14 +1255,14 @@ export function PropertiesPanel({
               <div className="space-y-2">
                 <label className="text-xs text-gray-400">Fill Color</label>
                 <div className="flex items-center gap-2">
-                  <input
+                  <input aria-label="Fill Color"
                     type="color"
                     className="w-9 h-9 border border-stone-800 p-0 rounded-sm"
                     value={(selectedElement as ShapeElement).fillColor || '#ffffff'}
                     onChange={(e) => handleUpdate('fillColor', e.target.value)}
                     onBlur={handleCommit}
                   />
-                  <input
+                  <input aria-label="Fill Color"
                     type="text"
                     className="flex-1 h-9 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                     value={(selectedElement as ShapeElement).fillColor || ''}

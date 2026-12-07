@@ -88,7 +88,7 @@ export default function ServiceTdsFormModal({
       title={editingItem ? "Edit Services & TDS" : "Add Services & TDS"}
       description="Configure service name, TDS rate (%), and TDS section."
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form name="service-tds-form-modal-form" onSubmit={handleSubmit} className="space-y-4">
         {/* Code */}
         <div>
           <label

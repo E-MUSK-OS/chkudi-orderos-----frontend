@@ -286,7 +286,7 @@ export default function CreateProductionTargetDrawer({
                             {row.size}
                           </td>
                           <td className="py-1 px-2">
-                            <input
+                            <input aria-label="Enter number"
                               type="number"
                               min={0}
                               value={row.qty}
@@ -406,7 +406,7 @@ export default function CreateProductionTargetDrawer({
                 <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   SO Ref No.
                 </label>
-                <input
+                <input aria-label="SO Ref No."
                   type="text"
                   value={soRefNo}
                   onChange={(e) => setSoRefNo(e.target.value)}
@@ -418,7 +418,7 @@ export default function CreateProductionTargetDrawer({
                 <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   Ref. Party SKU
                 </label>
-                <input
+                <input aria-label="Ref. Party SKU"
                   type="text"
                   value={refPartySku}
                   onChange={(e) => setRefPartySku(e.target.value)}

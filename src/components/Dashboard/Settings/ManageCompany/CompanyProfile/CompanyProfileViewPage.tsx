@@ -145,14 +145,14 @@ function CreateBranchModal({
           Enter the branch name and 15-character GST number.
         </p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form name="company-profile-view-page-form" onSubmit={handleSubmit} className="space-y-4">
           {/* Branch Name Input */}
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
               Branch Name{" "}
               <span className="text-rose-500 dark:text-rose-400">*</span>
             </label>
-            <input
+            <input aria-label="Branch Name"
               type="text"
               value={branchName}
               onChange={(e) => setBranchName(e.target.value)}
@@ -169,7 +169,7 @@ function CreateBranchModal({
               <span className="text-rose-500 dark:text-rose-400">*</span>
             </label>
             <div className="relative">
-              <input
+              <input aria-label="GST Number"
                 type="text"
                 value={gstNumber}
                 onChange={(e) =>

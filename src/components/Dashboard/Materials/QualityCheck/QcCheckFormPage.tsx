@@ -362,43 +362,43 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     Taka No.
                   </label>
-                  <input type="text" value={takaNo} readOnly disabled className={readOnlyCls} />
+                  <input aria-label="Taka No." type="text" value={takaNo} readOnly disabled className={readOnlyCls} />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     Source.
                   </label>
-                  <input type="text" value={source} readOnly disabled className={readOnlyCls} />
+                  <input aria-label="Source." type="text" value={source} readOnly disabled className={readOnlyCls} />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     Party Name.
                   </label>
-                  <input type="text" value={partyName || "-"} readOnly disabled className={readOnlyCls} />
+                  <input aria-label="Party Name." type="text" value={partyName || "-"} readOnly disabled className={readOnlyCls} />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     Ref. No.
                   </label>
-                  <input type="text" value={refNo || "-"} readOnly disabled className={readOnlyCls} />
+                  <input aria-label="Ref. No." type="text" value={refNo || "-"} readOnly disabled className={readOnlyCls} />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     Color.
                   </label>
-                  <input type="text" value={color || "-"} readOnly disabled className={readOnlyCls} />
+                  <input aria-label="Color." type="text" value={color || "-"} readOnly disabled className={readOnlyCls} />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     SKU.
                   </label>
-                  <input type="text" value={sku} readOnly disabled className={readOnlyCls} />
+                  <input aria-label="SKU." type="text" value={sku} readOnly disabled className={readOnlyCls} />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     Width.
                   </label>
-                  <input
+                  <input aria-label="Width."
                     type="number"
                     value={width || 0}
                     readOnly={isReadOnly}
@@ -411,7 +411,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     GSM.
                   </label>
-                  <input
+                  <input aria-label="GSM."
                     type="number"
                     value={gsm || 0}
                     readOnly={isReadOnly}
@@ -466,7 +466,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                       Original Qty.
                     </label>
-                    <input
+                    <input aria-label="Original Qty."
                       type="text"
                       value={originalQty}
                       readOnly
@@ -478,7 +478,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                       Original Rate
                     </label>
-                    <input
+                    <input aria-label="Original Rate"
                       type="text"
                       value={originalRate}
                       readOnly
@@ -490,7 +490,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                       QC Passed Qty
                     </label>
-                    <input
+                    <input aria-label="QC Passed Qty"
                       type="number"
                       min={0}
                       step="any"
@@ -505,7 +505,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                       QC Failed Qty
                     </label>
-                    <input
+                    <input aria-label="QC Failed Qty"
                       type="number"
                       min={0}
                       step="any"
@@ -520,7 +520,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                       QC Short Qty
                     </label>
-                    <input
+                    <input aria-label="QC Short Qty"
                       type="number"
                       min={0}
                       step="any"
@@ -535,7 +535,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                       Final Rate
                     </label>
-                    <input
+                    <input aria-label="Final Rate"
                       type="number"
                       min={0}
                       step="any"
@@ -564,7 +564,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                       Original Qty.
                     </label>
-                    <input
+                    <input aria-label="Original Qty."
                       type="text"
                       value={originalQty}
                       readOnly
@@ -576,7 +576,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                       Original Rate
                     </label>
-                    <input
+                    <input aria-label="Original Rate"
                       type="text"
                       value={originalRate}
                       readOnly
@@ -588,7 +588,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                       Total QC Failed Qty.
                     </label>
-                    <input
+                    <input aria-label="Total QC Failed Qty."
                       type="number"
                       min={0}
                       step="any"
@@ -601,7 +601,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                       Total QC Short Qty.
                     </label>
-                    <input
+                    <input aria-label="Total QC Short Qty."
                       type="number"
                       min={0}
                       step="any"
@@ -614,7 +614,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                       Total Final Rate.
                     </label>
-                    <input
+                    <input aria-label="Total Final Rate."
                       type="number"
                       min={0}
                       step="any"
@@ -670,7 +670,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                                 {idx + 1}
                               </td>
                               <td className="py-1.5 px-2.5">
-                                <input
+                                <input aria-label="Input field"
                                   type="text"
                                   value={row.takaNo}
                                   onChange={(e) =>
@@ -684,7 +684,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                                 />
                               </td>
                               <td className="py-1.5 px-2.5">
-                                <input
+                                <input aria-label="Enter number"
                                   type="number"
                                   min={0}
                                   step="any"
@@ -702,7 +702,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                                 />
                               </td>
                               <td className="py-1.5 px-2.5">
-                                <input
+                                <input aria-label="Enter number"
                                   type="number"
                                   min={0}
                                   step="any"
@@ -720,7 +720,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                                 />
                               </td>
                               <td className="py-1.5 px-2.5">
-                                <input
+                                <input aria-label="Enter number"
                                   type="number"
                                   min={0}
                                   step="any"
@@ -738,7 +738,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                                 />
                               </td>
                               <td className="py-1.5 px-2.5">
-                                <input
+                                <input aria-label="Enter number"
                                   type="number"
                                   min={0}
                                   step="any"
@@ -783,7 +783,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     Original Qty.
                   </label>
-                  <input
+                  <input aria-label="Original Qty."
                     type="text"
                     value={originalQty}
                     readOnly
@@ -795,7 +795,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     Original Rate
                   </label>
-                  <input
+                  <input aria-label="Original Rate"
                     type="text"
                     value={originalRate}
                     readOnly
@@ -807,7 +807,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     QC Reject Qty
                   </label>
-                  <input
+                  <input aria-label="QC Reject Qty"
                     type="number"
                     min={0}
                     step="any"
@@ -820,7 +820,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     QC Short Qty
                   </label>
-                  <input
+                  <input aria-label="QC Short Qty"
                     type="number"
                     min={0}
                     step="any"
@@ -833,7 +833,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     Final Rate
                   </label>
-                  <input
+                  <input aria-label="Final Rate"
                     type="number"
                     min={0}
                     step="any"
@@ -854,7 +854,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
                     Prepared By
                   </label>
-                  <input
+                  <input aria-label="Prepared By"
                     type="text"
                     value={preparedBy}
                     disabled
@@ -886,7 +886,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
                     Remarks
                   </label>
-                  <input
+                  <input aria-label="Remarks"
                     type="text"
                     value={remarks}
                     readOnly={isReadOnly}

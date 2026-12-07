@@ -170,7 +170,7 @@ export default function MyntraConnectionForm({
   };
 
   return (
-    <form
+    <form name="myntra-connection-form"
       id="myntra-connection-form"
       onSubmit={handleSubmit}
       className="space-y-6"

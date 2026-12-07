@@ -196,7 +196,7 @@ export default function InvoiceItemsTable({
 
                 {/* Particular */}
                 <td className="py-1.5 px-1.5">
-                  <input
+                  <input aria-label="Particular / SKU"
                     type="text"
                     value={item.particular || item.sku || ""}
                     disabled={disabled}
@@ -210,7 +210,7 @@ export default function InvoiceItemsTable({
 
                 {/* HSN */}
                 <td className="py-1.5 px-1.5">
-                  <input
+                  <input aria-label="HSN"
                     type="text"
                     value={item.hsn || ""}
                     disabled={disabled}
@@ -224,7 +224,7 @@ export default function InvoiceItemsTable({
 
                 {/* Qty */}
                 <td className="py-1.5 px-1.5">
-                  <input
+                  <input aria-label="0"
                     type="number"
                     min="0"
                     step="any"
@@ -240,7 +240,7 @@ export default function InvoiceItemsTable({
 
                 {/* Rate */}
                 <td className="py-1.5 px-1.5">
-                  <input
+                  <input aria-label="0.00"
                     type="number"
                     min="0"
                     step="any"
@@ -256,7 +256,7 @@ export default function InvoiceItemsTable({
 
                 {/* Amount */}
                 <td className="py-1.5 px-1.5">
-                  <input
+                  <input aria-label="0.00"
                     type="number"
                     min="0"
                     step="any"
@@ -272,7 +272,7 @@ export default function InvoiceItemsTable({
 
                 {/* Dis % */}
                 <td className="py-1.5 px-1.5">
-                  <input
+                  <input aria-label="0"
                     type="number"
                     min="0"
                     step="any"
@@ -288,7 +288,7 @@ export default function InvoiceItemsTable({
 
                 {/* Discount */}
                 <td className="py-1.5 px-1.5">
-                  <input
+                  <input aria-label="0.00"
                     type="number"
                     min="0"
                     step="any"
@@ -304,7 +304,7 @@ export default function InvoiceItemsTable({
 
                 {/* Taxable Amount */}
                 <td className="py-1.5 px-1.5">
-                  <input
+                  <input aria-label="0.00"
                     type="number"
                     min="0"
                     step="any"
@@ -320,7 +320,7 @@ export default function InvoiceItemsTable({
 
                 {/* SGST Rate */}
                 <td className="py-1.5 px-1">
-                  <input
+                  <input aria-label="0"
                     type="number"
                     min="0"
                     step="any"
@@ -336,7 +336,7 @@ export default function InvoiceItemsTable({
 
                 {/* SGST Amount */}
                 <td className="py-1.5 px-1.5">
-                  <input
+                  <input aria-label="0.00"
                     type="number"
                     min="0"
                     step="any"
@@ -352,7 +352,7 @@ export default function InvoiceItemsTable({
 
                 {/* CGST Rate */}
                 <td className="py-1.5 px-1">
-                  <input
+                  <input aria-label="0"
                     type="number"
                     min="0"
                     step="any"
@@ -368,7 +368,7 @@ export default function InvoiceItemsTable({
 
                 {/* CGST Amount */}
                 <td className="py-1.5 px-1.5">
-                  <input
+                  <input aria-label="0.00"
                     type="number"
                     min="0"
                     step="any"
@@ -384,7 +384,7 @@ export default function InvoiceItemsTable({
 
                 {/* IGST Rate */}
                 <td className="py-1.5 px-1">
-                  <input
+                  <input aria-label="0"
                     type="number"
                     min="0"
                     step="any"
@@ -400,7 +400,7 @@ export default function InvoiceItemsTable({
 
                 {/* IGST Amount */}
                 <td className="py-1.5 px-1.5">
-                  <input
+                  <input aria-label="0.00"
                     type="number"
                     min="0"
                     step="any"
@@ -416,7 +416,7 @@ export default function InvoiceItemsTable({
 
                 {/* Total */}
                 <td className="py-1.5 px-1.5">
-                  <input
+                  <input aria-label="0.00"
                     type="number"
                     min="0"
                     step="any"

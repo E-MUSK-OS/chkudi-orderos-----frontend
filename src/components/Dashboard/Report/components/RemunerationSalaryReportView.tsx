@@ -305,7 +305,7 @@ export default function RemunerationSalaryReportView() {
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto sm:ml-auto">
               <div className="relative flex-1 min-w-[140px] sm:flex-none sm:w-60">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
+                <input aria-label="Global search"
                   type="text"
                   value={search}
                   onChange={(e) => {

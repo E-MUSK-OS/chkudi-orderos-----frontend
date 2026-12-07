@@ -282,7 +282,7 @@ export default function LabelSelectionModal({
       <div className="relative mb-6 w-full max-w-md">
         <div className="group flex h-10 sm:h-11 items-center gap-2.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3.5 sm:px-4 shadow-xs transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
           <Search className="h-4 w-4 text-[#B88728] shrink-0" />
-          <input
+          <input aria-label="Search label templates"
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}

@@ -172,7 +172,7 @@ export default function MrnTakaBasketModal({
                           {idx + 1}
                         </td>
                         <td className={tdCls}>
-                          <input
+                          <input aria-label="Taka No"
                             type="text"
                             value={row.takaNo}
                             onChange={(e) =>
@@ -183,7 +183,7 @@ export default function MrnTakaBasketModal({
                           />
                         </td>
                         <td className={tdCls}>
-                          <input
+                          <input aria-label="0"
                             type="number"
                             min={0}
                             step="any"
@@ -198,7 +198,7 @@ export default function MrnTakaBasketModal({
                           />
                         </td>
                         <td className={tdCls}>
-                          <input
+                          <input aria-label="0"
                             type="text"
                             value={row.width || ""}
                             onChange={(e) =>
@@ -209,7 +209,7 @@ export default function MrnTakaBasketModal({
                           />
                         </td>
                         <td className={tdCls}>
-                          <input
+                          <input aria-label="0"
                             type="text"
                             value={row.gsm || ""}
                             onChange={(e) =>
@@ -321,7 +321,7 @@ export default function MrnTakaBasketModal({
                           />
                         </td>
                         <td className={tdCls}>
-                          <input
+                          <input aria-label="Rack Address"
                             type="text"
                             value={row.rackAddress}
                             onChange={(e) =>
@@ -332,7 +332,7 @@ export default function MrnTakaBasketModal({
                           />
                         </td>
                         <td className={tdCls}>
-                          <input
+                          <input aria-label="0"
                             type="number"
                             min={0}
                             step="any"

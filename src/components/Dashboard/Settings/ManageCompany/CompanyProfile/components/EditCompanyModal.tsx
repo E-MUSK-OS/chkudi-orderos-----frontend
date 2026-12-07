@@ -249,7 +249,7 @@ export default function EditCompanyModal({
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
+        <form name="edit-company-modal-form" onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
           {/* Section: Basic Info */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5C451] mb-3 flex items-center gap-2">
@@ -261,7 +261,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Company Name <span className="text-red-500">*</span>
                 </label>
-                <input
+                <input aria-label="Company Name"
                   type="text"
                   value={formData.companyName || ""}
                   onChange={(e) => handleChange("companyName", e.target.value)}
@@ -275,7 +275,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Company Code <span className="text-red-500">*</span>
                 </label>
-                <input
+                <input aria-label="Company Code"
                   type="text"
                   value={formData.companyCode || ""}
                   onChange={(e) =>
@@ -291,7 +291,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Owner / Proprietor Name <span className="text-red-500">*</span>
                 </label>
-                <input
+                <input aria-label="Owner / Proprietor Name"
                   type="text"
                   value={formData.ownerName || ""}
                   onChange={(e) => handleChange("ownerName", e.target.value)}
@@ -329,7 +329,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   GST Number (15 Chars) <span className="text-red-500">*</span>
                 </label>
-                <input
+                <input aria-label="GST Number (15 Chars)"
                   type="text"
                   value={formData.gstNumber || ""}
                   onChange={(e) => handleChange("gstNumber", e.target.value)}
@@ -344,7 +344,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   PAN Number (10 Chars)
                 </label>
-                <input
+                <input aria-label="PAN Number (10 Chars)"
                   type="text"
                   value={formData.panNumber || ""}
                   onChange={(e) =>
@@ -360,7 +360,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Email Address
                 </label>
-                <input
+                <input aria-label="Email Address"
                   type="email"
                   value={formData.email || ""}
                   onChange={(e) => handleChange("email", e.target.value)}
@@ -373,7 +373,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Phone / Mobile
                 </label>
-                <input
+                <input aria-label="Phone / Mobile"
                   type="text"
                   value={formData.phone || ""}
                   onChange={(e) => handleChange("phone", e.target.value)}
@@ -395,7 +395,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Address Line 1
                 </label>
-                <input
+                <input aria-label="Address Line 1"
                   type="text"
                   value={formData.addressLine1 || ""}
                   onChange={(e) => handleChange("addressLine1", e.target.value)}
@@ -408,7 +408,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   City
                 </label>
-                <input
+                <input aria-label="City"
                   type="text"
                   value={formData.city || ""}
                   onChange={(e) => handleChange("city", e.target.value)}
@@ -436,7 +436,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Pincode
                 </label>
-                <input
+                <input aria-label="Pincode"
                   type="text"
                   value={formData.pincode || ""}
                   onChange={(e) => handleChange("pincode", e.target.value)}
@@ -450,7 +450,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Logo URL (Optional)
                 </label>
-                <input
+                <input aria-label="Logo URL (Optional)"
                   type="text"
                   value={formData.logoUrl || ""}
                   onChange={(e) => handleChange("logoUrl", e.target.value)}
@@ -472,7 +472,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Bank Name
                 </label>
-                <input
+                <input aria-label="Bank Name"
                   type="text"
                   value={formData.bankName || ""}
                   onChange={(e) => handleChange("bankName", e.target.value)}
@@ -485,7 +485,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Account Number
                 </label>
-                <input
+                <input aria-label="Account Number"
                   type="text"
                   value={formData.accountNumber || ""}
                   onChange={(e) => handleChange("accountNumber", e.target.value)}
@@ -498,7 +498,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   IFSC Code
                 </label>
-                <input
+                <input aria-label="IFSC Code"
                   type="text"
                   value={formData.ifscCode || ""}
                   onChange={(e) =>
@@ -513,7 +513,7 @@ export default function EditCompanyModal({
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Branch
                 </label>
-                <input
+                <input aria-label="Branch"
                   type="text"
                   value={formData.branchName || ""}
                   onChange={(e) => handleChange("branchName", e.target.value)}

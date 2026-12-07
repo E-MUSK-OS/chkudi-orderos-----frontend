@@ -762,7 +762,7 @@ export default function ProductRateReportView() {
               </button>
             </div>
 
-            <form
+            <form name="product-rate-report-view-form"
               onSubmit={handleSaveSalesRate}
               className="flex-1 min-h-0 flex flex-col overflow-hidden"
             >
@@ -841,7 +841,7 @@ export default function ProductRateReportView() {
                               {item.size}
                             </td>
                             <td className="py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                              <input
+                              <input aria-label="Enter number"
                                 type="number"
                                 step="0.01"
                                 min="0"
@@ -853,7 +853,7 @@ export default function ProductRateReportView() {
                               />
                             </td>
                             <td className="py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                              <input
+                              <input aria-label="Enter number"
                                 type="number"
                                 step="0.01"
                                 min="0"
@@ -865,7 +865,7 @@ export default function ProductRateReportView() {
                               />
                             </td>
                             <td className="py-2.5 px-3 text-center">
-                              <input
+                              <input aria-label="Select item"
                                 type="checkbox"
                                 checked={item.isDefault}
                                 onChange={() => handleSelectDefaultSize(idx)}

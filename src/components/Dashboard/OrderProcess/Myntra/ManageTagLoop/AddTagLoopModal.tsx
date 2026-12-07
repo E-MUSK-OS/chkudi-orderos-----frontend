@@ -85,7 +85,7 @@ export default function AddTagLoopModal({ open, onClose }: Props) {
               <label className="mb-2 block text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
                 Start Sequence TAG <span className="text-red-500">*</span>
               </label>
-              <input
+              <input aria-label="Start Sequence TAG"
                 placeholder="e.g. MP220167200"
                 value={startTag}
                 onChange={(e) => setStartTag(e.target.value.toUpperCase())}
@@ -100,7 +100,7 @@ export default function AddTagLoopModal({ open, onClose }: Props) {
               <label className="mb-2 block text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
                 Total TAGs Volume <span className="text-red-500">*</span>
               </label>
-              <input
+              <input aria-label="Total TAGs Volume"
                 type="number"
                 min={1}
                 value={total}

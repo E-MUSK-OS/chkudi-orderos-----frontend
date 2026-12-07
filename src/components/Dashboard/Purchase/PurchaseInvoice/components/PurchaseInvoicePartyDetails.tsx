@@ -106,7 +106,7 @@ export default function PurchaseInvoicePartyDetails({
           <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
             <Search className="h-3.5 w-3.5" />
           </div>
-          <input
+          <input aria-label="Search Party"
             type="text"
             value={searchTerm}
             disabled={disabled}
@@ -230,7 +230,7 @@ export default function PurchaseInvoicePartyDetails({
             <label className="w-24 shrink-0 text-xs font-bold text-slate-700 dark:text-slate-300">
               Party Name
             </label>
-            <input
+            <input aria-label="Party Name"
               type="text"
               value={formData.shippingPartyName || ""}
               disabled={disabled}
@@ -245,7 +245,7 @@ export default function PurchaseInvoicePartyDetails({
             <label className="w-24 shrink-0 text-xs font-bold text-slate-700 dark:text-slate-300">
               Address.
             </label>
-            <input
+            <input aria-label="Address."
               type="text"
               value={formData.shippingAddress || ""}
               disabled={disabled}
@@ -258,7 +258,7 @@ export default function PurchaseInvoicePartyDetails({
           {/* Shipping Address 2 */}
           <div className="flex items-center gap-2">
             <div className="w-24 shrink-0" />
-            <input
+            <input aria-label="Address."
               type="text"
               value={formData.shippingAddress2 || ""}
               disabled={disabled}
@@ -274,7 +274,7 @@ export default function PurchaseInvoicePartyDetails({
               City.
             </label>
             <div className="flex-1 grid grid-cols-2 gap-1.5">
-              <input
+              <input aria-label="City."
                 type="text"
                 value={formData.shippingCity || ""}
                 disabled={disabled}
@@ -282,7 +282,7 @@ export default function PurchaseInvoicePartyDetails({
                 placeholder="City"
                 className="h-8 px-2.5 text-xs text-slate-800 dark:text-white bg-slate-50 dark:bg-[#0F1626] border border-slate-200 dark:border-white/[0.08] rounded-xl focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/20 focus:outline-none transition-colors"
               />
-              <input
+              <input aria-label="City."
                 type="text"
                 value={formData.shippingState || ""}
                 disabled={disabled}
@@ -298,7 +298,7 @@ export default function PurchaseInvoicePartyDetails({
             <label className="w-24 shrink-0 text-xs font-bold text-slate-700 dark:text-slate-300">
               Pincode.
             </label>
-            <input
+            <input aria-label="Pincode."
               type="text"
               value={formData.shippingPincode || ""}
               disabled={disabled}
@@ -313,7 +313,7 @@ export default function PurchaseInvoicePartyDetails({
             <label className="w-24 shrink-0 text-xs font-bold text-slate-700 dark:text-slate-300">
               Contact.
             </label>
-            <input
+            <input aria-label="Contact."
               type="text"
               value={formData.shippingContact || ""}
               disabled={disabled}
@@ -328,7 +328,7 @@ export default function PurchaseInvoicePartyDetails({
             <label className="w-24 shrink-0 text-xs font-bold text-slate-700 dark:text-slate-300">
               Courier Partner.
             </label>
-            <input
+            <input aria-label="Courier Partner."
               type="text"
               value={formData.courierPartner || ""}
               disabled={disabled}
@@ -343,7 +343,7 @@ export default function PurchaseInvoicePartyDetails({
             <label className="w-24 shrink-0 text-xs font-bold text-slate-700 dark:text-slate-300">
               Tracking No.
             </label>
-            <input
+            <input aria-label="Tracking No."
               type="text"
               value={formData.trackingNo || ""}
               disabled={disabled}

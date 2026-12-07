@@ -131,13 +131,13 @@ export default function LandingContact() {
                 Fill in your details below and an email will be dispatched directly to our operations team.
               </p>
 
-              <form onSubmit={handleContactSubmit} className="space-y-4">
+              <form name="landing-contact-form" onSubmit={handleContactSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                       Full Name *
                     </label>
-                    <input
+                    <input aria-label="Full Name"
                       type="text"
                       required
                       value={contactForm.name}
@@ -150,7 +150,7 @@ export default function LandingContact() {
                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                       Work Email *
                     </label>
-                    <input
+                    <input aria-label="Work Email"
                       type="email"
                       required
                       value={contactForm.email}
@@ -165,7 +165,7 @@ export default function LandingContact() {
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Your Message *
                   </label>
-                  <textarea
+                  <textarea aria-label="Your Message"
                     rows={4}
                     required
                     value={contactForm.message}

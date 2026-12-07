@@ -330,7 +330,7 @@ export default function LedgerBookModal({
                       REQUIRED
                     </span>
                   </div>
-                  <input
+                  <input aria-label="Account / Ledger / Party Name"
                     type="text"
                     required
                     value={formData.partyName}
@@ -348,7 +348,7 @@ export default function LedgerBookModal({
                       <Hash className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                       <span>Account Code</span>
                     </label>
-                    <input
+                    <input aria-label="Account Code"
                       type="text"
                       value={formData.accountCode}
                       onChange={(e) => handleChange("accountCode", e.target.value)}
@@ -368,7 +368,7 @@ export default function LedgerBookModal({
                         Set 'Marketplace' for channel sales
                       </span>
                     </div>
-                    <input
+                    <input aria-label="Alias"
                       type="text"
                       value={formData.alias}
                       onChange={(e) => handleChange("alias", e.target.value)}
@@ -402,7 +402,7 @@ export default function LedgerBookModal({
                       <User className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                       <span>Contact Person</span>
                     </label>
-                    <input
+                    <input aria-label="Contact Person"
                       type="text"
                       value={formData.contactPerson}
                       onChange={(e) => handleChange("contactPerson", e.target.value)}
@@ -432,7 +432,7 @@ export default function LedgerBookModal({
                       <Mail className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                       <span>Email ID</span>
                     </label>
-                    <input
+                    <input aria-label="Email ID"
                       type="email"
                       value={formData.email}
                       onChange={(e) => handleChange("email", e.target.value)}
@@ -454,7 +454,7 @@ export default function LedgerBookModal({
                         <span className="absolute inset-y-0 left-0 pl-4.5 flex items-center pointer-events-none text-slate-500 font-bold text-xs">
                           ₹
                         </span>
-                        <input
+                        <input aria-label="Opening Balance"
                           type="number"
                           step="0.01"
                           value={formData.openingBalance}
@@ -573,7 +573,7 @@ export default function LedgerBookModal({
                   <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                     Address1
                   </label>
-                  <input
+                  <input aria-label="Address1"
                     type="text"
                     value={formData.addressLine1}
                     onChange={(e) => handleChange("addressLine1", e.target.value)}
@@ -588,7 +588,7 @@ export default function LedgerBookModal({
                     <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                       Address2
                     </label>
-                    <input
+                    <input aria-label="Address2"
                       type="text"
                       value={formData.addressLine2}
                       onChange={(e) => handleChange("addressLine2", e.target.value)}
@@ -600,7 +600,7 @@ export default function LedgerBookModal({
                     <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                       Address3
                     </label>
-                    <input
+                    <input aria-label="Address3"
                       type="text"
                       value={formData.addressLine3}
                       onChange={(e) => handleChange("addressLine3", e.target.value)}
@@ -616,7 +616,7 @@ export default function LedgerBookModal({
                     <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                       Area
                     </label>
-                    <input
+                    <input aria-label="Area"
                       type="text"
                       value={formData.area}
                       onChange={(e) => handleChange("area", e.target.value)}
@@ -645,7 +645,7 @@ export default function LedgerBookModal({
                     <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                       Pincode
                     </label>
-                    <input
+                    <input aria-label="Pincode"
                       type="text"
                       value={formData.pincode}
                       onChange={(e) => handleChange("pincode", e.target.value)}
@@ -657,7 +657,7 @@ export default function LedgerBookModal({
                     <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                       State
                     </label>
-                    <input
+                    <input aria-label="State"
                       type="text"
                       value={formData.state}
                       onChange={(e) => handleChange("state", e.target.value)}
@@ -674,7 +674,7 @@ export default function LedgerBookModal({
                       <Phone className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                       <span>Phone No</span>
                     </label>
-                    <input
+                    <input aria-label="Phone No"
                       type="text"
                       value={formData.phone}
                       onChange={(e) => handleChange("phone", e.target.value)}
@@ -686,7 +686,7 @@ export default function LedgerBookModal({
                     <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                       City
                     </label>
-                    <input
+                    <input aria-label="City"
                       type="text"
                       value={formData.city}
                       onChange={(e) => handleChange("city", e.target.value)}
@@ -726,7 +726,7 @@ export default function LedgerBookModal({
                   <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                     Address1
                   </label>
-                  <input
+                  <input aria-label="Address1"
                     type="text"
                     disabled={formData.shippingSameAsBilling}
                     value={formData.shippingAddress1}
@@ -744,7 +744,7 @@ export default function LedgerBookModal({
                     <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                       Address2
                     </label>
-                    <input
+                    <input aria-label="Address2"
                       type="text"
                       disabled={formData.shippingSameAsBilling}
                       value={formData.shippingAddress2}
@@ -759,7 +759,7 @@ export default function LedgerBookModal({
                     <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                       Address3
                     </label>
-                    <input
+                    <input aria-label="Address3"
                       type="text"
                       disabled={formData.shippingSameAsBilling}
                       value={formData.shippingAddress3}
@@ -778,7 +778,7 @@ export default function LedgerBookModal({
                     <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                       Area
                     </label>
-                    <input
+                    <input aria-label="Area"
                       type="text"
                       disabled={formData.shippingSameAsBilling}
                       value={formData.shippingArea}
@@ -811,7 +811,7 @@ export default function LedgerBookModal({
                     <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                       Pincode
                     </label>
-                    <input
+                    <input aria-label="Pincode"
                       type="text"
                       disabled={formData.shippingSameAsBilling}
                       value={formData.shippingPincode}
@@ -826,7 +826,7 @@ export default function LedgerBookModal({
                     <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                       State
                     </label>
-                    <input
+                    <input aria-label="State"
                       type="text"
                       disabled={formData.shippingSameAsBilling}
                       value={formData.shippingState}
@@ -846,7 +846,7 @@ export default function LedgerBookModal({
                       <Phone className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                       <span>Phone No</span>
                     </label>
-                    <input
+                    <input aria-label="Phone No"
                       type="text"
                       disabled={formData.shippingSameAsBilling}
                       value={formData.shippingPhone}
@@ -861,7 +861,7 @@ export default function LedgerBookModal({
                     <label className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                       City
                     </label>
-                    <input
+                    <input aria-label="City"
                       type="text"
                       disabled={formData.shippingSameAsBilling}
                       value={formData.shippingCity}
@@ -898,7 +898,7 @@ export default function LedgerBookModal({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200">
                       Permanent Account Number (PAN)
                     </label>
-                    <input
+                    <input aria-label="Permanent Account Number (PAN)"
                       type="text"
                       maxLength={10}
                       value={formData.pan}
@@ -925,7 +925,7 @@ export default function LedgerBookModal({
                     </div>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                       <div className="relative w-full sm:flex-1 min-w-0">
-                        <input
+                        <input aria-label="GSTIN Number & Date"
                           type="text"
                           maxLength={15}
                           value={formData.gstin}
@@ -976,7 +976,7 @@ export default function LedgerBookModal({
                       Central Sale Tax (CST)
                     </label>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                      <input
+                      <input aria-label="Central Sale Tax (CST)"
                         type="text"
                         value={formData.cstNo}
                         onChange={(e) => handleChange("cstNo", e.target.value)}
@@ -1003,7 +1003,7 @@ export default function LedgerBookModal({
                       Service Tax
                     </label>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                      <input
+                      <input aria-label="Service Tax"
                         type="text"
                         value={formData.serviceTaxNo}
                         onChange={(e) => handleChange("serviceTaxNo", e.target.value)}
@@ -1032,7 +1032,7 @@ export default function LedgerBookModal({
                       Other Statutory Tax
                     </label>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                      <input
+                      <input aria-label="Other Statutory Tax"
                         type="text"
                         value={formData.otherTaxNo}
                         onChange={(e) => handleChange("otherTaxNo", e.target.value)}
@@ -1082,7 +1082,7 @@ export default function LedgerBookModal({
                       Bill Due Days
                     </label>
                     <div className="relative">
-                      <input
+                      <input aria-label="Bill Due Days"
                         type="number"
                         min="0"
                         value={formData.billDueDays}
@@ -1102,7 +1102,7 @@ export default function LedgerBookModal({
                       Credit Limit (₹)
                     </label>
                     <div className="relative">
-                      <input
+                      <input aria-label="Credit Limit (₹)"
                         type="number"
                         step="0.01"
                         min="0"
@@ -1123,7 +1123,7 @@ export default function LedgerBookModal({
                       Debit Limit (₹)
                     </label>
                     <div className="relative">
-                      <input
+                      <input aria-label="Debit Limit (₹)"
                         type="number"
                         step="0.01"
                         min="0"

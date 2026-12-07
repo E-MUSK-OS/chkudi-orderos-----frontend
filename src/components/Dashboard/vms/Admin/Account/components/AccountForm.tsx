@@ -97,7 +97,7 @@ const AccountForm: React.FC<AccountFormProps> = ({
   };
 
   return (
-    <form
+    <form name="account-form"
       onSubmit={form.handleSubmit(handleSubmit)}
       className="space-y-4 sm:space-y-5"
     >

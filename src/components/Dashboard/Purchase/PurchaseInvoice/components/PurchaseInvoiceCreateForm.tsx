@@ -749,7 +749,7 @@ export default function PurchaseInvoiceCreateForm({
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                 OC Invoice No
               </label>
-              <input
+              <input aria-label="OC Invoice No"
                 type="text"
                 value={invoiceNo}
                 readOnly
@@ -764,7 +764,7 @@ export default function PurchaseInvoiceCreateForm({
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                 OC Challan No
               </label>
-              <input
+              <input aria-label="OC Challan No"
                 type="text"
                 value={partyBillNo}
                 readOnly
@@ -922,7 +922,7 @@ export default function PurchaseInvoiceCreateForm({
                 <Upload className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                 <span>Import from Excelsheet</span>
               </button>
-              <input
+              <input aria-label="Upload file"
                 type="file"
                 ref={fileInputRef}
                 onChange={handleImportExcel}
@@ -997,7 +997,7 @@ export default function PurchaseInvoiceCreateForm({
 
                       {/* 2. Product. */}
                       <td className="py-1.5 px-2 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="Particular / SKU"
                           type="text"
                           value={item.sku}
                           onChange={(e) =>
@@ -1010,7 +1010,7 @@ export default function PurchaseInvoiceCreateForm({
 
                       {/* 3. Size. */}
                       <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="Size"
                           type="text"
                           value={item.size || ""}
                           onChange={(e) =>
@@ -1023,7 +1023,7 @@ export default function PurchaseInvoiceCreateForm({
 
                       {/* 4. HSN Code. */}
                       <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="HSN"
                           type="text"
                           value={item.hsn ?? ""}
                           onChange={(e) =>
@@ -1036,7 +1036,7 @@ export default function PurchaseInvoiceCreateForm({
 
                       {/* 5. Qty. */}
                       <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min="0"
                           value={item.quantity || ""}
@@ -1050,7 +1050,7 @@ export default function PurchaseInvoiceCreateForm({
 
                       {/* 6. Rate. */}
                       <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="0.00"
                           type="number"
                           min="0"
                           step="0.01"
@@ -1072,7 +1072,7 @@ export default function PurchaseInvoiceCreateForm({
 
                       {/* 8. Disc %. */}
                       <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min="0"
                           max="100"
@@ -1101,7 +1101,7 @@ export default function PurchaseInvoiceCreateForm({
 
                       {/* 11. SGST %. */}
                       <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min="0"
                           max="100"
@@ -1124,7 +1124,7 @@ export default function PurchaseInvoiceCreateForm({
 
                       {/* 13. CGST %. */}
                       <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min="0"
                           max="100"
@@ -1244,7 +1244,7 @@ export default function PurchaseInvoiceCreateForm({
                   <label className="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                     Consignee Name
                   </label>
-                  <input
+                  <input aria-label="Consignee Name"
                     type="text"
                     value={consigneeName}
                     onChange={(e) => setConsigneeName(e.target.value)}
@@ -1258,7 +1258,7 @@ export default function PurchaseInvoiceCreateForm({
                   <label className="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                     Remarks
                   </label>
-                  <input
+                  <input aria-label="Remarks"
                     type="text"
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
@@ -1274,7 +1274,7 @@ export default function PurchaseInvoiceCreateForm({
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                     Prepared By
                   </label>
-                  <input
+                  <input aria-label="Prepared By"
                     type="text"
                     value={preparedBy}
                     readOnly
@@ -1359,7 +1359,7 @@ export default function PurchaseInvoiceCreateForm({
               <div className="flex items-center justify-between py-1 text-slate-600 dark:text-slate-400">
                 <div className="flex items-center gap-2">
                   <span className="font-medium">TDS %</span>
-                  <input
+                  <input aria-label="0"
                     type="number"
                     min="0"
                     value={tdsPercent || ""}
@@ -1380,7 +1380,7 @@ export default function PurchaseInvoiceCreateForm({
               <div className="flex items-center justify-between py-1 text-slate-600 dark:text-slate-400">
                 <div className="flex items-center gap-2">
                   <span className="font-medium">TCS %</span>
-                  <input
+                  <input aria-label="0"
                     type="number"
                     min="0"
                     value={tcsPercent || ""}
@@ -1401,7 +1401,7 @@ export default function PurchaseInvoiceCreateForm({
               <div className="flex items-center justify-between py-1 text-slate-600 dark:text-slate-400">
                 <span className="font-medium text-sky-600 dark:text-sky-400">Other Expense</span>
                 <div className="flex items-center gap-2">
-                  <input
+                  <input aria-label="0"
                     type="number"
                     min="0"
                     value={otherExpense || ""}

@@ -445,7 +445,7 @@ export default function ProfileForm() {
 
         {/* Photo Upload & Removal Controls */}
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <input
+          <input aria-label="Upload file"
             type="file"
             ref={fileInputRef}
             onChange={handlePhotoSelect}
@@ -496,7 +496,7 @@ export default function ProfileForm() {
       </div>
 
       {/* Profile Form */}
-      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+      <form name="profile-form" onSubmit={handleSubmit} className="mt-6 space-y-5">
         <div className="grid gap-5 sm:grid-cols-2">
           {/* Full Name */}
           <label className="block">
@@ -575,7 +575,7 @@ export default function ProfileForm() {
             <div className="relative mt-2">
               <div className="flex h-11 sm:h-12 items-center gap-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-4 shadow-xs transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30 dark:hover:border-[#F5C451]/50 dark:focus-within:border-[#F5C451]">
                 <Calendar size={17} className="text-slate-400 dark:text-slate-500 shrink-0" />
-                <input
+                <input aria-label="YYYY-MM-DD (e.g. 1995-12-25)"
                   type="text"
                   value={dobInput}
                   onChange={handleDobInputChange}

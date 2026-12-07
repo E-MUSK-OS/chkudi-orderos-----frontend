@@ -203,7 +203,7 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                   <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
                     Bundle Size.
                   </label>
-                  <input
+                  <input aria-label="Bundle Size."
                     type="number"
                     min={1}
                     max={500}

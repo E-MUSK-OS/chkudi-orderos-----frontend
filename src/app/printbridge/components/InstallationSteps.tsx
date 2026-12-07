@@ -147,7 +147,7 @@ export default function InstallationSteps({
                     .
                   </p>
                   <div className="flex w-full max-w-2xl flex-col gap-2 sm:flex-row sm:items-center">
-                    <input
+                    <input aria-label="Enter 32-letter ID (a-p)"
                       type="text"
                       maxLength={32}
                       placeholder="Enter 32-letter ID (a-p)"

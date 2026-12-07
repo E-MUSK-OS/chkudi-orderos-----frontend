@@ -84,7 +84,7 @@ export default function MinFilters({
       {/* Row 1 (Mobile) / Left (Tablet+): Global Searchbar */}
       <div className="relative w-full md:flex-1 md:max-w-md min-w-0">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D] pointer-events-none" />
-        <input
+        <input aria-label="Global search MIN No, Material SKU, Party, Ref No"
           type="text"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
@@ -205,22 +205,6 @@ export default function MinFilters({
                   <Eye className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
                   <span>Show All Columns</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onToggleSumRow();
-                    setSettingsOpen(false);
-                  }}
-                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer text-left"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <Calculator className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-                    <span>Show Sum Row</span>
-                  </span>
-                  {showSumRow && (
-                    <Check className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-                  )}
-                </button>
               </div>
 
               <div className="border-t border-[#EAE4D8] dark:border-white/[0.08]" />
@@ -241,6 +225,22 @@ export default function MinFilters({
                 >
                   <PinOff className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
                   <span>Reset All Pinning</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onToggleSumRow();
+                    setSettingsOpen(false);
+                  }}
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer text-left"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Calculator className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
+                    <span>Show Sum Row</span>
+                  </span>
+                  {showSumRow && (
+                    <Check className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
+                  )}
                 </button>
               </div>
             </div>

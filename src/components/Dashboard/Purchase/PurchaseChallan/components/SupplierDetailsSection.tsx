@@ -72,7 +72,7 @@ export default function SupplierDetailsSection({
             <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
               <Search className="w-3.5 h-3.5" />
             </span>
-            <input
+            <input aria-label="Search Party [Sundry Creditor]"
               type="text"
               value={searchTerm}
               onFocus={() => setDropdownOpen(true)}

@@ -518,7 +518,7 @@ export default function BankVoucherForm({
   const dropdownButtonClass = "w-full h-11";
 
   return (
-    <form id="bank-voucher-form" onSubmit={handleSubmit} className="flex flex-col gap-4 font-sans">
+    <form name="bank-voucher-form" id="bank-voucher-form" onSubmit={handleSubmit} className="flex flex-col gap-4 font-sans">
       {/* Main 2-Column Side-by-Side Card with Top-Aligned Labels */}
       <div className="rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-sm p-5 sm:p-7 space-y-5">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
@@ -567,7 +567,7 @@ export default function BankVoucherForm({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Voucher No.</label>
-                <input
+                <input aria-label="Voucher No."
                   type="number"
                   value={formData.voucherNo}
                   readOnly
@@ -631,7 +631,7 @@ export default function BankVoucherForm({
                     {/* Search Bar Inside Dropdown */}
                     <div className="relative mb-2">
                       <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451] pointer-events-none" />
-                      <input
+                      <input aria-label="Search party by name or code"
                         ref={partySearchInputRef}
                         type="text"
                         value={partySearch}
@@ -689,7 +689,7 @@ export default function BankVoucherForm({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Account Code</label>
-                <input
+                <input aria-label="Account Code"
                   type="text"
                   value={formData.accountCode}
                   onChange={(e) => setFormData((p) => ({ ...p, accountCode: e.target.value }))}
@@ -705,7 +705,7 @@ export default function BankVoucherForm({
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">
                     ₹
                   </span>
-                  <input
+                  <input aria-label="Outstanding Balance"
                     type="number"
                     value={formData.outstandingBalance}
                     readOnly
@@ -719,7 +719,7 @@ export default function BankVoucherForm({
             {/* Address */}
             <div>
               <label className={labelClass}>Address</label>
-              <textarea
+              <textarea aria-label="Address"
                 rows={2}
                 value={formData.address}
                 onChange={(e) => setFormData((p) => ({ ...p, address: e.target.value }))}
@@ -739,7 +739,7 @@ export default function BankVoucherForm({
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400">
                     ₹
                   </span>
-                  <input
+                  <input aria-label="Amount"
                     type="number"
                     step="0.01"
                     value={formData.amount}
@@ -767,7 +767,7 @@ export default function BankVoucherForm({
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400">
                     ₹
                   </span>
-                  <input
+                  <input aria-label="Opening Payment"
                     type="number"
                     step="0.01"
                     value={formData.openingPayment}
@@ -801,7 +801,7 @@ export default function BankVoucherForm({
               {/* Narration */}
               <div>
                 <label className={labelClass}>Narration</label>
-                <textarea
+                <textarea aria-label="Narration"
                   rows={3}
                   value={formData.narration}
                   onChange={(e) => setFormData((p) => ({ ...p, narration: e.target.value }))}
@@ -815,7 +815,7 @@ export default function BankVoucherForm({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className={labelClass}>Ref. No.</label>
-                  <input
+                  <input aria-label="Ref. No."
                     type="text"
                     value={formData.refNo}
                     onChange={(e) => setFormData((p) => ({ ...p, refNo: e.target.value }))}
@@ -827,7 +827,7 @@ export default function BankVoucherForm({
 
                 <div>
                   <label className={labelClass}>Group Name</label>
-                  <input
+                  <input aria-label="Group Name"
                     type="text"
                     value={formData.groupName}
                     onChange={(e) => setFormData((p) => ({ ...p, groupName: e.target.value }))}
@@ -863,7 +863,7 @@ export default function BankVoucherForm({
 
                 <div>
                   <label className={labelClass}>Beneficiary</label>
-                  <input
+                  <input aria-label="Beneficiary"
                     type="text"
                     value={formData.beneficiary}
                     onChange={(e) => setFormData((p) => ({ ...p, beneficiary: e.target.value }))}
@@ -878,7 +878,7 @@ export default function BankVoucherForm({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className={labelClass}>Transaction No.</label>
-                  <input
+                  <input aria-label="Transaction No."
                     type="text"
                     value={formData.transactionNo}
                     onChange={(e) => setFormData((p) => ({ ...p, transactionNo: e.target.value }))}
@@ -905,7 +905,7 @@ export default function BankVoucherForm({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className={labelClass}>Bank Name</label>
-                  <input
+                  <input aria-label="Bank Name"
                     type="text"
                     value={formData.bankName}
                     onChange={(e) => setFormData((p) => ({ ...p, bankName: e.target.value }))}
@@ -917,7 +917,7 @@ export default function BankVoucherForm({
 
                 <div>
                   <label className={labelClass}>Expense On Transaction</label>
-                  <input
+                  <input aria-label="Expense On Transaction"
                     type="number"
                     step="0.01"
                     value={formData.expenseOnTransaction}
@@ -1024,7 +1024,7 @@ export default function BankVoucherForm({
                         <td className="px-3 py-2 text-right">
                           <div className="relative">
                             <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">₹</span>
-                            <input
+                            <input aria-label="Enter number"
                               type="number"
                               step="0.01"
                               value={row.paidAmt}
@@ -1080,7 +1080,7 @@ export default function BankVoucherForm({
           <span className="text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
             Prepared By
           </span>
-          <input
+          <input aria-label="Input field"
             type="text"
             value={formData.preparedBy}
             disabled

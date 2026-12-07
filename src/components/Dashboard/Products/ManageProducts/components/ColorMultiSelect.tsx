@@ -411,7 +411,7 @@ export default function ColorMultiSelect({
               {isAddingCustom ? (
                 <>
                   {/* Row 1: Color Name */}
-                  <input
+                  <input aria-label="Color Name (e.g. Mint Green)"
                     ref={addInputRef}
                     type="text"
                     value={newColorName}
@@ -434,7 +434,7 @@ export default function ColorMultiSelect({
                       <span className="absolute left-2.5 text-xs font-mono font-bold text-slate-400 select-none">
                         #
                       </span>
-                      <input
+                      <input aria-label="HEX (e.g. 10B981)"
                         type="text"
                         value={hexInput}
                         onChange={(e) => handleHexInputChange(e.target.value)}

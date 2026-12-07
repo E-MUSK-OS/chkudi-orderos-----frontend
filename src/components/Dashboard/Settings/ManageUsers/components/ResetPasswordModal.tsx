@@ -74,11 +74,11 @@ export default function ResetPasswordModal({ userId, userName, open, onClose }: 
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} autoComplete="off" className="p-5 space-y-4">
+        <form name="reset-password-modal-form" onSubmit={handleSubmit} autoComplete="off" className="p-5 space-y-4">
           {/* Trap for browser autofill */}
           <div style={{ position: "absolute", top: "-9999px", left: "-9999px", opacity: 0, pointerEvents: "none" }} aria-hidden="true">
-            <input type="text" name="trap_user" tabIndex={-1} autoComplete="off" defaultValue="" />
-            <input type="password" name="trap_pass" tabIndex={-1} autoComplete="new-password" defaultValue="" />
+            <input aria-label="Trap User" type="text" name="trap_user" tabIndex={-1} autoComplete="off" defaultValue="" />
+            <input aria-label="Trap Pass" type="password" name="trap_pass" tabIndex={-1} autoComplete="new-password" defaultValue="" />
           </div>
 
           <div>
@@ -86,7 +86,7 @@ export default function ResetPasswordModal({ userId, userName, open, onClose }: 
               New Password <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <input
+              <input aria-label="New Password"
                 type={showPassword ? "text" : "password"}
                 autoComplete="one-time-code"
                 data-lpignore="true"
@@ -111,7 +111,7 @@ export default function ResetPasswordModal({ userId, userName, open, onClose }: 
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               Confirm Password <span className="text-red-500">*</span>
             </label>
-            <input
+            <input aria-label="Confirm Password"
               type={showPassword ? "text" : "password"}
               autoComplete="one-time-code"
               data-lpignore="true"

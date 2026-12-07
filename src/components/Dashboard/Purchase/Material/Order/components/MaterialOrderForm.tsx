@@ -355,7 +355,7 @@ export default function MaterialOrderForm({
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
               <span>Back to List</span>
             </button>
-            <input
+            <input aria-label="PO/2026-2027/1"
               type="text"
               value={orderNo}
               onChange={(e) => setOrderNo(e.target.value)}
@@ -450,7 +450,7 @@ export default function MaterialOrderForm({
                       />
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="Party SKU"
                         type="text"
                         value={row.partySku || ""}
                         onChange={(e) => updateItem(idx, { partySku: e.target.value })}
@@ -473,7 +473,7 @@ export default function MaterialOrderForm({
                       </button>
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="0"
                         type="number"
                         min={0}
                         step="any"
@@ -489,7 +489,7 @@ export default function MaterialOrderForm({
                       {row.unit || "—"}
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="Ref No"
                         type="text"
                         value={row.refNo || ""}
                         onChange={(e) => updateItem(idx, { refNo: e.target.value })}
@@ -498,7 +498,7 @@ export default function MaterialOrderForm({
                       />
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="0"
                         type="number"
                         min={0}
                         step="any"
@@ -563,7 +563,7 @@ export default function MaterialOrderForm({
             <label className="font-semibold text-slate-700 dark:text-slate-300 shrink-0">
               Remarks.
             </label>
-            <input
+            <input aria-label="Remarks."
               type="text"
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
@@ -576,7 +576,7 @@ export default function MaterialOrderForm({
             <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
               Exp. Required Days
             </label>
-            <input
+            <input aria-label="Exp. Required Days"
               type="number"
               min={0}
               value={expRequiredDays}
@@ -609,7 +609,7 @@ export default function MaterialOrderForm({
               <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                 Prepared By
               </label>
-              <input
+              <input aria-label="Prepared By"
                 type="text"
                 value={preparedBy}
                 readOnly
@@ -621,7 +621,7 @@ export default function MaterialOrderForm({
               <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                 PO Days
               </label>
-              <input
+              <input aria-label="PO Days"
                 type="number"
                 min={0}
                 value={poDays}

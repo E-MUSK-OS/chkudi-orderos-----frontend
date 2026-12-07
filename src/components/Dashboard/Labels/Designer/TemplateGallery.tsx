@@ -370,7 +370,7 @@ export function TemplateGallery() {
             <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
               <Search className="h-3.5 w-3.5" />
             </div>
-            <input
+            <input aria-label="Search template name, dimensions"
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -488,7 +488,7 @@ export function TemplateGallery() {
                   <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 relative bg-white dark:bg-[#0F1626]">
                     <div className="pr-8">
                       {renamingId === template.id ? (
-                        <input
+                        <input aria-label="Input field"
                           type="text"
                           autoFocus
                           className="w-full text-sm font-bold text-[#0A0E1A] dark:text-white border-b-2 border-[#E8C16D] bg-transparent focus:outline-none mb-1.5"

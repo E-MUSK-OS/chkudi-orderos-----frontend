@@ -226,7 +226,7 @@ export default function PartyDetailsPendingOrdersDrawer({
                 <div className="absolute top-full left-0 right-0 mt-2 z-30 p-2 bg-white dark:bg-[#171C28] border border-slate-200 dark:border-white/[0.1] rounded-2xl shadow-xl max-h-64 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-100">
                   <div className="relative mb-2 shrink-0">
                     <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
+                    <input aria-label="Search supplier"
                       type="text"
                       autoFocus
                       value={supplierSearch}
@@ -342,7 +342,7 @@ export default function PartyDetailsPendingOrdersDrawer({
                     No.
                   </th>
                   <th className="py-2.5 px-2 w-10 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    <input
+                    <input aria-label="Select item"
                       type="checkbox"
                       checked={
                         pendingOrders.length > 0 &&
@@ -414,7 +414,7 @@ export default function PartyDetailsPendingOrdersDrawer({
                           className="py-2.5 px-2 text-center border-r border-slate-100 dark:border-white/[0.04]"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <input
+                          <input aria-label="Select item"
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => handleToggleOrder(ord.id)}

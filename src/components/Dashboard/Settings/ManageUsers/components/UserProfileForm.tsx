@@ -151,11 +151,11 @@ export default function UserProfileForm({ initialData, mode, onSuccess, onCancel
   };
 
   return (
-    <form onSubmit={handleSubmit} autoComplete="off" className="space-y-6">
+    <form name="user-profile-form" onSubmit={handleSubmit} autoComplete="off" className="space-y-6">
       {/* Hidden trap inputs to prevent browser autofill on user create/edit */}
       <div style={{ position: "absolute", top: "-9999px", left: "-9999px", width: "1px", height: "1px", opacity: 0, pointerEvents: "none" }} aria-hidden="true">
-        <input type="text" name="chrome_prevent_autofill_username" tabIndex={-1} autoComplete="off" defaultValue="" />
-        <input type="password" name="chrome_prevent_autofill_password" tabIndex={-1} autoComplete="new-password" defaultValue="" />
+        <input aria-label="Chrome Prevent Autofill Username" type="text" name="chrome_prevent_autofill_username" tabIndex={-1} autoComplete="off" defaultValue="" />
+        <input aria-label="Chrome Prevent Autofill Password" type="password" name="chrome_prevent_autofill_password" tabIndex={-1} autoComplete="new-password" defaultValue="" />
       </div>
 
       {/* Tab Switcher Header matching Company Profile & Material Profile segmented pill style */}

@@ -932,7 +932,7 @@ export default function EmployeeProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       First Name. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="First Name."
                       type="text"
                       value={formData.firstName}
                       onChange={(e) => handleChange("firstName", e.target.value)}
@@ -946,7 +946,7 @@ export default function EmployeeProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Middle Name.
                     </label>
-                    <input
+                    <input aria-label="Middle Name."
                       type="text"
                       value={formData.middleName}
                       onChange={(e) => handleChange("middleName", e.target.value)}
@@ -960,7 +960,7 @@ export default function EmployeeProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Last Name. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Last Name."
                       type="text"
                       value={formData.lastName}
                       onChange={(e) => handleChange("lastName", e.target.value)}
@@ -989,7 +989,7 @@ export default function EmployeeProfileForm({
                         {formData.contactNo.length}/10
                       </span>
                     </div>
-                    <input
+                    <input aria-label="Contact No."
                       type="text"
                       maxLength={10}
                       value={formData.contactNo}
@@ -1018,7 +1018,7 @@ export default function EmployeeProfileForm({
                         {formData.aadhaarNo.length}/12
                       </span>
                     </div>
-                    <input
+                    <input aria-label="Aadhar No."
                       type="text"
                       maxLength={12}
                       value={formData.aadhaarNo}
@@ -1033,7 +1033,7 @@ export default function EmployeeProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Employee ID. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Employee ID."
                       type="text"
                       value={formData.employeeId}
                       onChange={(e) => handleChange("employeeId", e.target.value)}
@@ -1246,7 +1246,7 @@ export default function EmployeeProfileForm({
                       <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 dark:text-slate-500 font-medium font-sans">
                         ₹
                       </span>
-                      <input
+                      <input aria-label="Basic Salary."
                         type="number"
                         min="0"
                         step="any"
@@ -1291,7 +1291,7 @@ export default function EmployeeProfileForm({
                         <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                           Bank Name.
                         </label>
-                        <input
+                        <input aria-label="Bank Name."
                           type="text"
                           value={formData.bankName}
                           onChange={(e) => handleChange("bankName", e.target.value)}
@@ -1304,7 +1304,7 @@ export default function EmployeeProfileForm({
                         <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                           Account Holder Name.
                         </label>
-                        <input
+                        <input aria-label="Account Holder Name."
                           type="text"
                           value={formData.accountHolderName}
                           onChange={(e) => handleChange("accountHolderName", e.target.value)}
@@ -1320,7 +1320,7 @@ export default function EmployeeProfileForm({
                         <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                           Account Number.
                         </label>
-                        <input
+                        <input aria-label="Account Number."
                           type="text"
                           value={formData.accountNumber}
                           onChange={(e) => handleChange("accountNumber", e.target.value)}
@@ -1345,7 +1345,7 @@ export default function EmployeeProfileForm({
                             {formData.ifscCode ? formData.ifscCode.length : 0}/11
                           </span>
                         </div>
-                        <input
+                        <input aria-label="IFSC Code."
                           type="text"
                           maxLength={11}
                           value={formData.ifscCode}
@@ -1380,7 +1380,7 @@ export default function EmployeeProfileForm({
                         <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                           Branch Name.
                         </label>
-                        <input
+                        <input aria-label="Branch Name."
                           type="text"
                           value={formData.branchName}
                           onChange={(e) => handleChange("branchName", e.target.value)}
@@ -1417,7 +1417,7 @@ export default function EmployeeProfileForm({
                       )}
                       title="Upload Bank Document"
                     >
-                      <input
+                      <input aria-label="Upload file"
                         ref={bankDocInputRef}
                         type="file"
                         accept="image/*,.pdf"
@@ -1517,7 +1517,7 @@ export default function EmployeeProfileForm({
                     )}
                     title="Upload Photo"
                   >
-                    <input
+                    <input aria-label="Upload file"
                       ref={photoInputRef}
                       type="file"
                       accept="image/*"
@@ -1618,7 +1618,7 @@ export default function EmployeeProfileForm({
                     )}
                     title="Upload Document"
                   >
-                    <input
+                    <input aria-label="Upload file"
                       ref={identityDocInputRef}
                       type="file"
                       accept="image/*,.pdf"
@@ -1715,7 +1715,7 @@ export default function EmployeeProfileForm({
 
                         {/* Card Bottom: Document Title */}
                         <div className="p-2.5 border-t border-slate-100 dark:border-white/[0.08] bg-white dark:bg-[#080B11] flex items-center justify-between gap-1">
-                          <input
+                          <input aria-label="Document Name"
                             type="text"
                             value={doc.name}
                             onChange={(e) =>

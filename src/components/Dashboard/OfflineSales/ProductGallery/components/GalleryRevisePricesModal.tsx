@@ -219,7 +219,7 @@ export default function GalleryRevisePricesModal({
                 size={14}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
               />
-              <input
+              <input aria-label="Search SKU, name, category"
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -260,7 +260,7 @@ export default function GalleryRevisePricesModal({
               <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">
                 RR ₹
               </span>
-              <input
+              <input aria-label="0"
                 type="number"
                 min="0"
                 value={bulkRr}
@@ -273,7 +273,7 @@ export default function GalleryRevisePricesModal({
               <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">
                 DR ₹
               </span>
-              <input
+              <input aria-label="0"
                 type="number"
                 min="0"
                 value={bulkDr}
@@ -386,7 +386,7 @@ export default function GalleryRevisePricesModal({
                         </span>
                       </td>
                       <td className="py-2.5 px-3">
-                        <input
+                        <input aria-label="Enter number"
                           type="number"
                           min="0"
                           value={rrValue}
@@ -404,7 +404,7 @@ export default function GalleryRevisePricesModal({
                         />
                       </td>
                       <td className="py-2.5 px-4">
-                        <input
+                        <input aria-label="Enter number"
                           type="number"
                           min="0"
                           value={drValue}

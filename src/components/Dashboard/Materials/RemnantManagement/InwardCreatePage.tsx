@@ -166,7 +166,7 @@ export default function InwardCreatePage() {
 
             <div className="relative w-full sm:w-56">
               <Barcode className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D] pointer-events-none" />
-              <input
+              <input aria-label="Scan Basket Barcode"
                 type="search"
                 autoComplete="off"
                 value={barcodeSearch}

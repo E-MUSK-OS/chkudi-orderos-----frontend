@@ -212,7 +212,7 @@ export default function TrackingScanner({
           </div>
 
           <div className="relative flex items-center">
-            <input
+            <input aria-label="Scan Tracking ID (Supports all USB/Bluetooth scanners & Mobile Camera)"
               ref={inputRef}
               type="text"
               value={value}

@@ -184,7 +184,7 @@ export default function AddEditOptionModal({
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+        <form name="add-edit-option-modal-form" onSubmit={handleSubmit} className="mt-4 space-y-4">
           {isColorGroup ? (
             <>
               {/* 1. Label First (Color Name) - NOT OPTIONAL */}
@@ -192,7 +192,7 @@ export default function AddEditOptionModal({
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Color Name (Label) <span className="text-red-500">*</span>
                 </label>
-                <input
+                <input aria-label="Color Name (Label)"
                   type="text"
                   required
                   value={label}
@@ -233,7 +233,7 @@ export default function AddEditOptionModal({
                     >
                       <Pipette className="w-4 h-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]" />
                     </div>
-                    <input
+                    <input aria-label="Hex Code (Value)"
                       type="color"
                       value={isValidHex(value) ? value : "#000000"}
                       onChange={(e) => {
@@ -247,7 +247,7 @@ export default function AddEditOptionModal({
 
                   {/* Hex Code Writing Input */}
                   <div className="relative flex-1">
-                    <input
+                    <input aria-label="Hex Code (Value)"
                       type="text"
                       required
                       value={value}
@@ -310,7 +310,7 @@ export default function AddEditOptionModal({
                 {selectedGroup?.label || "Option"}{" "}
                 <span className="text-red-500">*</span>
               </label>
-              <input
+              <input aria-label="Input field"
                 type="text"
                 required
                 value={label}

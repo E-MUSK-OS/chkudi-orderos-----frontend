@@ -311,7 +311,7 @@ export default function InvoiceTable({
               {/* 2. Checkbox */}
               {isColVisible("checkbox") && (
                 <th className="px-3 py-3 text-center w-10 whitespace-nowrap">
-                  <input
+                  <input aria-label="Select item"
                     type="checkbox"
                     checked={
                       paginatedInvoices.length > 0 &&
@@ -541,7 +541,7 @@ export default function InvoiceTable({
                     {/* 2. Checkbox */}
                     {isColVisible("checkbox") && (
                       <td className="px-3 py-2.5 text-center whitespace-nowrap">
-                        <input
+                        <input aria-label="Select item"
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelectOne(inv.id)}

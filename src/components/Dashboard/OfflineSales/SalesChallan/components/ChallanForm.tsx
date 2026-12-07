@@ -494,7 +494,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
                 Challan No
               </label>
-              <input
+              <input aria-label="Challan No"
                 type="text"
                 value={challanNo}
                 readOnly
@@ -546,7 +546,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
               </label>
               {isOtherChallanForActive ? (
                 <div className="flex items-center gap-1.5 flex-1 min-w-0">
-                  <input
+                  <input aria-label="Enter custom"
                     ref={customChallanForRef}
                     type="text"
                     value={customChallanFor}
@@ -643,7 +643,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
                 Ref. Challan No.
               </label>
-              <input
+              <input aria-label="Ref. Challan No."
                 type="text"
                 value={challanRefNo}
                 onChange={(e) => setChallanRefNo(e.target.value)}

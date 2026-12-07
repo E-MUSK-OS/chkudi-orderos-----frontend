@@ -108,7 +108,7 @@ export function TopToolbar({
 
       {/* Center: Template Name */}
       <div className="flex-1 flex justify-center px-1 sm:px-2 min-w-0">
-        <input
+        <input aria-label="Template Name"
           type="text"
           value={templateName}
           onChange={(e) => updateTemplateName(e.target.value)}

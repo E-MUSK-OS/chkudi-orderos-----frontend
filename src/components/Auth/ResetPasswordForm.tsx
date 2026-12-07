@@ -98,7 +98,7 @@ export default function ResetPasswordForm({
           Your new password must be different from your previous password.
         </p>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
+        <form name="reset-password-form" onSubmit={handleSubmit(onSubmit)} className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
           {/* Password */}
           <Input
             label="New Password"

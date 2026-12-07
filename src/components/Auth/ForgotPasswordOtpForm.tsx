@@ -176,7 +176,7 @@ export default function ForgotPasswordOtpForm({
 
         <div className="mt-6 sm:mt-8 flex justify-center items-center gap-1.5 sm:gap-2.5 md:gap-3 w-full">
           {otp.map((digit, index) => (
-            <input
+            <input aria-label="Input field"
               key={index}
               ref={(el) => {
                 inputRefs.current[index] = el;

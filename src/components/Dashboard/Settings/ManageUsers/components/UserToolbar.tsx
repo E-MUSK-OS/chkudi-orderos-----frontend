@@ -47,7 +47,7 @@ export default function UserToolbar({
       {/* Search Bar matching OrderOS pill theme */}
       <div className="relative flex-1 min-w-[200px] max-w-md w-full">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-        <input
+        <input aria-label="Global search"
           type="text"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}

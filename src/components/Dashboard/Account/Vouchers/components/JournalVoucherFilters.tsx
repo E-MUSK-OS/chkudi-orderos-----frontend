@@ -83,7 +83,7 @@ export default function JournalVoucherFilters({
         {/* Global Search */}
         <div className="relative w-full sm:w-[240px]">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451] pointer-events-none" />
-          <input
+          <input aria-label="Global search"
             type="text"
             value={filters.search}
             onChange={(e) => onChange("search", e.target.value)}
@@ -173,17 +173,6 @@ export default function JournalVoucherFilters({
               <button
                 type="button"
                 onClick={() => {
-                  onToggleAggregations();
-                  setSettingsOpen(false);
-                }}
-                className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl text-[#0A0E1A] dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E]"
-              >
-                <Calculator className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-                {showAggregations ? "Hide Summary Row" : "Show Summary Row"}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
                   onResetPinning();
                   setSettingsOpen(false);
                 }}
@@ -202,6 +191,17 @@ export default function JournalVoucherFilters({
               >
                 <RotateCw className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
                 Reset Filters
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleAggregations();
+                  setSettingsOpen(false);
+                }}
+                className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl text-[#0A0E1A] dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E]"
+              >
+                <Calculator className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
+                {showAggregations ? "Hide Summary Row" : "Show Summary Row"}
               </button>
             </div>
           )}

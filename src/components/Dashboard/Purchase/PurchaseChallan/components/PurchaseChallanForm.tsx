@@ -405,7 +405,7 @@ const PurchaseChallanForm = forwardRef<PurchaseChallanFormHandle, PurchaseChalla
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
                 Challan No
               </label>
-              <input
+              <input aria-label="Challan No"
                 type="text"
                 value={challanNo}
                 readOnly
@@ -458,7 +458,7 @@ const PurchaseChallanForm = forwardRef<PurchaseChallanFormHandle, PurchaseChalla
               </label>
               {isOtherChallanForActive ? (
                 <div className="flex items-center gap-1.5 flex-1 min-w-0">
-                  <input
+                  <input aria-label="Enter custom reason"
                     ref={customChallanForRef}
                     type="text"
                     value={customChallanFor}
@@ -552,7 +552,7 @@ const PurchaseChallanForm = forwardRef<PurchaseChallanFormHandle, PurchaseChalla
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
                 Party Challan No
               </label>
-              <input
+              <input aria-label="Party Challan No"
                 type="text"
                 value={partyChallanNo}
                 onChange={(e) => setPartyChallanNo(e.target.value)}

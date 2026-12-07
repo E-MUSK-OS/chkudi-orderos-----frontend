@@ -577,7 +577,7 @@ export default function GalleryCollectionReportModal({
                               ₹{denom}
                             </span>
                             <span className="text-slate-400 text-center">×</span>
-                            <input
+                            <input aria-label="0"
                               type="number"
                               min="0"
                               step="1"
@@ -653,7 +653,7 @@ export default function GalleryCollectionReportModal({
                         <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 font-mono">
                           ₹
                         </span>
-                        <input
+                        <input aria-label="Amount move to office"
                           type="number"
                           min="0"
                           step="1"

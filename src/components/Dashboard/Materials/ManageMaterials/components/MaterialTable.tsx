@@ -61,7 +61,7 @@ export default function MaterialTable({
           <tr>
             <th className="px-3 sm:px-4 py-3.5 text-center w-12">
               <div className="flex items-center justify-center">
-                <input
+                <input aria-label="Select all materials on this page"
                   type="checkbox"
                   checked={isAllCurrentPageSelected}
                   ref={(el) => {
@@ -123,7 +123,7 @@ export default function MaterialTable({
                 >
                 <td className="px-3 sm:px-4 py-3.5 text-center w-12 align-middle">
                   <div className="flex items-center justify-center">
-                    <input
+                    <input aria-label="Select item"
                       type="checkbox"
                       checked={isSelected}
                       onChange={() => onToggleSelect?.(material.id)}

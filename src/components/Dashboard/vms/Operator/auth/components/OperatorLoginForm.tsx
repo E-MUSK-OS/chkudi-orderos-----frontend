@@ -175,7 +175,7 @@ const OperatorLoginForm: React.FC<OperatorLoginFormProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5">
+    <form name="operator-login-form" onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5">
       <div className="space-y-2">
         <Controller
           control={control}

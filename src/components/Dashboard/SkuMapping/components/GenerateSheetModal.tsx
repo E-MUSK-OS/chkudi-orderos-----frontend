@@ -1086,7 +1086,7 @@ export default function GenerateSheetModal({ open, onClose }: Props) {
 
                     <td className="border border-slate-200 dark:border-white/[0.06] px-4 py-3">
                       <div className="relative">
-                        <input
+                        <input aria-label="Enter Short SKU"
                           ref={(el) => {
                             inputRefs.current[index] = el;
                           }}
@@ -1401,7 +1401,7 @@ export default function GenerateSheetModal({ open, onClose }: Props) {
 
                     {printMode === "multiple" && (
                       <td className="border border-slate-200 dark:border-white/[0.06] px-4 py-3 text-center">
-                        <input
+                        <input aria-label="Enter number"
                           ref={(el) => {
                             qtyInputRefs.current[index] = el;
                           }}

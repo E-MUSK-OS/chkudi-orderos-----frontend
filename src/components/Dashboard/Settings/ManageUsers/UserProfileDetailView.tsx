@@ -801,7 +801,7 @@ export default function UserProfileDetailView({ userId }: Props) {
                     <div className="flex flex-wrap items-center gap-2.5 xl:justify-end">
                       <div className="relative w-full sm:w-64 shrink-0">
                         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                        <input
+                        <input aria-label="Search pages"
                           type="text"
                           value={permSearch}
                           onChange={(e) => setPermSearch(e.target.value)}

@@ -418,7 +418,7 @@ export default function MaterialChallanForm({
               <span>Back to List</span>
             </button>
 
-            <input
+            <input aria-label="PC/2026-2027/1"
               type="text"
               value={challanNo}
               onChange={(e) => setChallanNo(e.target.value)}
@@ -476,7 +476,7 @@ export default function MaterialChallanForm({
               <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
                 Party Challan No
               </label>
-              <input
+              <input aria-label="Party Challan No"
                 type="text"
                 value={partyChallanNo}
                 onChange={(e) => setPartyChallanNo(e.target.value)}
@@ -547,7 +547,7 @@ export default function MaterialChallanForm({
                       />
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="PO No."
                         type="text"
                         value={row.poNo || ""}
                         onChange={(e) => updateItem(idx, { poNo: e.target.value })}
@@ -559,7 +559,7 @@ export default function MaterialChallanForm({
                       {Number(row.orderedQty || 0)}
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="0"
                         type="number"
                         min={0}
                         step="any"
@@ -575,7 +575,7 @@ export default function MaterialChallanForm({
                       {row.unit || "—"}
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="0"
                         type="number"
                         min={0}
                         max={100}
@@ -589,7 +589,7 @@ export default function MaterialChallanForm({
                       />
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="0"
                         type="number"
                         min={0}
                         step="any"
@@ -676,7 +676,7 @@ export default function MaterialChallanForm({
               <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
                 Additional Expense.
               </label>
-              <input
+              <input aria-label="Additional Expense."
                 type="number"
                 min={0}
                 step="any"
@@ -691,7 +691,7 @@ export default function MaterialChallanForm({
               <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
                 Courier Partner.
               </label>
-              <input
+              <input aria-label="Courier Partner."
                 type="text"
                 value={courierPartner}
                 onChange={(e) => setCourierPartner(e.target.value)}
@@ -704,7 +704,7 @@ export default function MaterialChallanForm({
               <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
                 LR No.
               </label>
-              <input
+              <input aria-label="LR No."
                 type="text"
                 value={lrNo}
                 onChange={(e) => setLrNo(e.target.value)}
@@ -720,7 +720,7 @@ export default function MaterialChallanForm({
                 <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Prepared By
                 </label>
-                <input
+                <input aria-label="Prepared By"
                   type="text"
                   value={preparedBy}
                   readOnly

@@ -1754,7 +1754,7 @@ export default function ProductForm({
   ]);
 
   return (
-    <form
+    <form name="product-form"
       id={readOnly ? undefined : "product-form"}
       onSubmit={
         readOnly
@@ -1845,7 +1845,7 @@ export default function ProductForm({
                   <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                     SKU <span className="text-rose-500">*</span>
                   </label>
-                  <input
+                  <input aria-label="SKU"
                     {...field}
                     value={field.value ?? ""}
                     onChange={(e) => {
@@ -1869,7 +1869,7 @@ export default function ProductForm({
                   <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                     Master SKU <span className="text-rose-500">*</span>
                   </label>
-                  <input
+                  <input aria-label="Master SKU"
                     {...field}
                     placeholder="e.g. POLO-5244"
                     className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
@@ -1889,7 +1889,7 @@ export default function ProductForm({
                   <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                     Name <span className="text-rose-500">*</span>
                   </label>
-                  <input
+                  <input aria-label="Name"
                     {...field}
                     placeholder="e.g. Jacquard Polo Magenta"
                     className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
@@ -2098,7 +2098,7 @@ export default function ProductForm({
                           control={control}
                           name={`attributes.${index}.attributeName`}
                           render={({ field }) => (
-                            <input
+                            <input aria-label="e.g. Storage, RAM, Material, Weight"
                               {...field}
                               value={field.value ?? ""}
                               placeholder="e.g. Storage, RAM, Material, Weight..."
@@ -2122,7 +2122,7 @@ export default function ProductForm({
                           control={control}
                           name={`attributes.${index}.attributeValue`}
                           render={({ field }) => (
-                            <input
+                            <input aria-label="Input field"
                               {...field}
                               value={field.value ?? ""}
                               placeholder={dynamicPlaceholder}
@@ -2229,7 +2229,7 @@ export default function ProductForm({
                   <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                     MRP <span className="text-rose-500">*</span>
                   </label>
-                  <input
+                  <input aria-label="MRP"
                     {...field}
                     value={field.value ?? ""}
                     onFocus={(e) => {
@@ -2268,7 +2268,7 @@ export default function ProductForm({
                   <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                     HSN Code <span className="text-rose-500">*</span>
                   </label>
-                  <input
+                  <input aria-label="HSN Code"
                     {...field}
                     value={field.value ?? ""}
                     placeholder="e.g. 61091000"
@@ -2291,7 +2291,7 @@ export default function ProductForm({
               name="description"
               control={control}
               render={({ field }) => (
-                <textarea
+                <textarea aria-label="Describe product key points."
                   {...field}
                   value={field.value ?? ""}
                   rows={3}
@@ -2385,7 +2385,7 @@ export default function ProductForm({
                     <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                       Product Cost
                     </label>
-                    <input
+                    <input aria-label="Product Cost"
                       type="number"
                       step="0.01"
                       {...field}
@@ -2432,7 +2432,7 @@ export default function ProductForm({
                     <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                       Dealer Rate
                     </label>
-                    <input
+                    <input aria-label="Dealer Rate"
                       type="number"
                       step="0.01"
                       {...field}
@@ -2645,7 +2645,7 @@ export default function ProductForm({
                               <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400">
                                 Opening Qty
                               </label>
-                              <input
+                              <input aria-label="Opening Qty"
                                 type="number"
                                 min="0"
                                 step="1"
@@ -2661,7 +2661,7 @@ export default function ProductForm({
                               <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400">
                                 Min Stock
                               </label>
-                              <input
+                              <input aria-label="Min Stock"
                                 type="number"
                                 min="0"
                                 step="1"
@@ -2677,7 +2677,7 @@ export default function ProductForm({
                               <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400">
                                 Re-Order Qty
                               </label>
-                              <input
+                              <input aria-label="Re-Order Qty"
                                 type="number"
                                 min="0"
                                 step="1"
@@ -2709,7 +2709,7 @@ export default function ProductForm({
                     <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                       Opening Stock
                     </label>
-                    <input
+                    <input aria-label="Opening Stock"
                       type="number"
                       step="1"
                       {...field}
@@ -2756,7 +2756,7 @@ export default function ProductForm({
                     <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                       Minimum Stock
                     </label>
-                    <input
+                    <input aria-label="Minimum Stock"
                       type="number"
                       step="1"
                       {...field}
@@ -2813,7 +2813,7 @@ export default function ProductForm({
                         {field.value ?? 1}
                       </span>
                     </div>
-                    <input
+                    <input aria-label="Input field"
                       type="range"
                       min="0"
                       max="20"
@@ -2840,7 +2840,7 @@ export default function ProductForm({
                       Retail Rate
                     </label>
                     <div className="relative flex items-center">
-                      <input
+                      <input aria-label="Retail Rate"
                         type="number"
                         step="0.01"
                         {...field}
@@ -2894,7 +2894,7 @@ export default function ProductForm({
                     <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                       Re-Order Level Stock
                     </label>
-                    <input
+                    <input aria-label="Re-Order Level Stock"
                       type="number"
                       step="1"
                       {...field}
@@ -3096,7 +3096,7 @@ export default function ProductForm({
                           <td className="px-4 py-3">
                             <div className="relative flex items-center max-w-[160px]">
                               <span className="absolute left-3 text-xs font-semibold text-slate-400">₹</span>
-                              <input
+                              <input aria-label="0.00"
                                 type="number"
                                 step="0.01"
                                 placeholder="0.00"
@@ -3129,7 +3129,7 @@ export default function ProductForm({
                           <td className="px-4 py-3">
                             <div className="relative flex items-center max-w-[160px]">
                               <span className="absolute left-3 text-xs font-semibold text-slate-400">₹</span>
-                              <input
+                              <input aria-label="0.00"
                                 type="number"
                                 step="0.01"
                                 placeholder="0.00"

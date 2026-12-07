@@ -128,7 +128,7 @@ export default function AsinModal({ open, item, onClose }: Props) {
       </div>
 
       {/* Form */}
-      <form id="asin-form" onSubmit={handleSubmit} className="px-0.5 sm:px-2 py-4 sm:py-6 space-y-4">
+      <form name="asin-modal-form" id="asin-form" onSubmit={handleSubmit} className="px-0.5 sm:px-2 py-4 sm:py-6 space-y-4">
         <Input
           label="ASIN"
           value={asin}

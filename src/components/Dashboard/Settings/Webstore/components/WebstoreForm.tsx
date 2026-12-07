@@ -524,7 +524,7 @@ export default function WebstoreForm({
     "px-2.5 py-0.5 rounded-full text-xs font-bold text-[#B88728] dark:text-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D]/30 inline-flex items-center gap-1.5";
 
   return (
-    <form id="webstore-form" onSubmit={handleSubmit} className="space-y-4">
+    <form name="webstore-form" id="webstore-form" onSubmit={handleSubmit} className="space-y-4">
       {/* Autofill Demo Data Helper Banner */}
       {!isEdit && (
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC]/80 dark:bg-[#1A160E]/50 text-xs">
@@ -557,7 +557,7 @@ export default function WebstoreForm({
               {/* Code */}
               <div className="flex items-center">
                 <label className={labelClass}>Code</label>
-                <input
+                <input aria-label="Code"
                   type="text"
                   value={code}
                   readOnly
@@ -586,7 +586,7 @@ export default function WebstoreForm({
               <div className="flex items-center">
                 <label className={labelClass}>Marketplace Logo</label>
                 <div className="flex items-center gap-3">
-                  <input
+                  <input aria-label="Marketplace Logo"
                     type="file"
                     ref={logoInputRef}
                     accept="image/*"
@@ -658,7 +658,7 @@ export default function WebstoreForm({
               {/* Web Store Name */}
               <div className="flex items-center">
                 <label className={labelClass}>Web Store *</label>
-                <input
+                <input aria-label="Web Store"
                   type="text"
                   value={storeName}
                   onChange={(e) => setStoreName(e.target.value)}
@@ -687,7 +687,7 @@ export default function WebstoreForm({
               {/* Registered Email */}
               <div className="flex items-center">
                 <label className={labelClass}>Registered Email</label>
-                <input
+                <input aria-label="Registered Email"
                   type="email"
                   value={registeredEmail}
                   onChange={(e) => setRegisteredEmail(e.target.value)}
@@ -699,7 +699,7 @@ export default function WebstoreForm({
               {/* Contact Us Email */}
               <div className="flex items-center">
                 <label className={labelClass}>Contactus Email</label>
-                <input
+                <input aria-label="Contactus Email"
                   type="email"
                   value={contactUsEmail}
                   onChange={(e) => setContactUsEmail(e.target.value)}
@@ -711,7 +711,7 @@ export default function WebstoreForm({
               {/* Registered Contact No */}
               <div className="flex items-center">
                 <label className={labelClass}>Registered Contact No</label>
-                <input
+                <input aria-label="Registered Contact No"
                   type="text"
                   value={registeredPhone}
                   onChange={(e) => setRegisteredPhone(e.target.value)}
@@ -723,7 +723,7 @@ export default function WebstoreForm({
               {/* Contact Us Contact No */}
               <div className="flex items-center">
                 <label className={labelClass}>Contactus Contact No</label>
-                <input
+                <input aria-label="Contactus Contact No"
                   type="text"
                   value={contactUsPhone}
                   onChange={(e) => setContactUsPhone(e.target.value)}
@@ -761,7 +761,7 @@ export default function WebstoreForm({
               {/* Bank Account */}
               <div className="flex items-center">
                 <label className={labelClass}>Bank Account</label>
-                <input
+                <input aria-label="Bank Account"
                   type="text"
                   value={bankAccount}
                   onChange={(e) => setBankAccount(e.target.value)}
@@ -773,7 +773,7 @@ export default function WebstoreForm({
               {/* Bank IFSC Code */}
               <div className="flex items-center">
                 <label className={labelClass}>Bank IFSC Code</label>
-                <input
+                <input aria-label="Bank IFSC Code"
                   type="text"
                   value={bankIfscCode}
                   onChange={(e) => setBankIfscCode(e.target.value)}
@@ -814,7 +814,7 @@ export default function WebstoreForm({
               {/* Bill To */}
               <div className="flex items-center">
                 <label className={labelClass}>Bill To.</label>
-                <input
+                <input aria-label="Bill To."
                   type="text"
                   value={billTo}
                   onChange={(e) => setBillTo(e.target.value)}
@@ -826,7 +826,7 @@ export default function WebstoreForm({
               {/* Address 1 */}
               <div className="flex items-center">
                 <label className={labelClass}>Address 1</label>
-                <input
+                <input aria-label="Address 1"
                   type="text"
                   value={address1}
                   onChange={(e) => setAddress1(e.target.value)}
@@ -838,7 +838,7 @@ export default function WebstoreForm({
               {/* Address 2 */}
               <div className="flex items-center">
                 <label className={labelClass}>Address 2</label>
-                <input
+                <input aria-label="Address 2"
                   type="text"
                   value={address2}
                   onChange={(e) => setAddress2(e.target.value)}
@@ -850,7 +850,7 @@ export default function WebstoreForm({
               {/* City */}
               <div className="flex items-center">
                 <label className={labelClass}>City</label>
-                <input
+                <input aria-label="City"
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
@@ -862,7 +862,7 @@ export default function WebstoreForm({
               {/* Pincode */}
               <div className="flex items-center">
                 <label className={labelClass}>Pincode</label>
-                <input
+                <input aria-label="Pincode"
                   type="text"
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value)}
@@ -874,7 +874,7 @@ export default function WebstoreForm({
               {/* State */}
               <div className="flex items-center">
                 <label className={labelClass}>State</label>
-                <input
+                <input aria-label="State"
                   type="text"
                   value={state}
                   onChange={(e) => setState(e.target.value)}
@@ -886,7 +886,7 @@ export default function WebstoreForm({
               {/* GST No */}
               <div className="flex items-center">
                 <label className={labelClass}>GST No.</label>
-                <input
+                <input aria-label="GST No."
                   type="text"
                   value={gstNo}
                   onChange={(e) => setGstNo(e.target.value)}
@@ -1002,7 +1002,7 @@ export default function WebstoreForm({
               {/* Warehouse Code */}
               <div className="flex items-center">
                 <label className={labelClass}>Warehouse Code.</label>
-                <input
+                <input aria-label="Warehouse Code."
                   type="text"
                   value={warehouseCode}
                   onChange={(e) => setWarehouseCode(e.target.value)}
@@ -1026,7 +1026,7 @@ export default function WebstoreForm({
           {/* Seller ID */}
           <div className="flex items-center">
             <label className={labelClass}>Seller ID.</label>
-            <input
+            <input aria-label="Seller ID."
               type="text"
               value={sellerId}
               onChange={(e) => setSellerId(e.target.value)}
@@ -1038,7 +1038,7 @@ export default function WebstoreForm({
           <div className="flex items-center">
             <label className={labelClass}>Secret Key.</label>
             <div className="relative w-full">
-              <input
+              <input aria-label="Secret Key."
                 type={showLegacySecretKey ? "text" : "password"}
                 value={secretKey}
                 onChange={(e) => setSecretKey(e.target.value)}
@@ -1057,7 +1057,7 @@ export default function WebstoreForm({
           {/* Marketplace ID */}
           <div className="flex items-center">
             <label className={labelClass}>Marketplace ID.</label>
-            <input
+            <input aria-label="Marketplace ID."
               type="text"
               value={marketplaceId}
               onChange={(e) => setMarketplaceId(e.target.value)}
@@ -1068,7 +1068,7 @@ export default function WebstoreForm({
           {/* Auth Token */}
           <div className="flex items-center">
             <label className={labelClass}>Auth Token.</label>
-            <input
+            <input aria-label="Auth Token."
               type="text"
               value={authToken}
               onChange={(e) => setAuthToken(e.target.value)}
@@ -1079,7 +1079,7 @@ export default function WebstoreForm({
           {/* AWS Access Key */}
           <div className="flex items-center">
             <label className={labelClass}>AWS Access Key.</label>
-            <input
+            <input aria-label="AWS Access Key."
               type="text"
               value={awsAccessKey}
               onChange={(e) => setAwsAccessKey(e.target.value)}
@@ -1090,7 +1090,7 @@ export default function WebstoreForm({
           {/* End Points */}
           <div className="flex items-center">
             <label className={labelClass}>End Points</label>
-            <input
+            <input aria-label="End Points"
               type="text"
               value={endPoints}
               onChange={(e) => setEndPoints(e.target.value)}
@@ -1112,7 +1112,7 @@ export default function WebstoreForm({
           {/* Spapi Oauth Code */}
           <div className="flex items-center">
             <label className={labelClass}>Spapi Oauth Code</label>
-            <input
+            <input aria-label="Spapi Oauth Code"
               type="text"
               value={spapiOauthCode}
               onChange={(e) => setSpapiOauthCode(e.target.value)}
@@ -1123,7 +1123,7 @@ export default function WebstoreForm({
           {/* Marketplace ID */}
           <div className="flex items-center">
             <label className={labelClass}>Marketplace ID</label>
-            <input
+            <input aria-label="Marketplace ID"
               type="text"
               value={spMarketplaceId}
               onChange={(e) => setSpMarketplaceId(e.target.value)}
@@ -1135,7 +1135,7 @@ export default function WebstoreForm({
           {/* Selling Partner ID */}
           <div className="flex items-center">
             <label className={labelClass}>Selling Partner ID</label>
-            <input
+            <input aria-label="Selling Partner ID"
               type="text"
               value={sellingPartnerId}
               onChange={(e) => setSellingPartnerId(e.target.value)}
@@ -1146,7 +1146,7 @@ export default function WebstoreForm({
           {/* Client ID */}
           <div className="flex items-center">
             <label className={labelClass}>Client ID</label>
-            <input
+            <input aria-label="Client ID"
               type="text"
               value={spClientId}
               onChange={(e) => setSpClientId(e.target.value)}
@@ -1158,7 +1158,7 @@ export default function WebstoreForm({
           {/* MWS Auth Token */}
           <div className="flex items-center">
             <label className={labelClass}>MWS Auth Token</label>
-            <input
+            <input aria-label="MWS Auth Token"
               type="text"
               value={mwsAuthToken}
               onChange={(e) => setMwsAuthToken(e.target.value)}
@@ -1170,7 +1170,7 @@ export default function WebstoreForm({
           <div className="flex items-center">
             <label className={labelClass}>Client Secret</label>
             <div className="relative w-full">
-              <input
+              <input aria-label="Client Secret"
                 type={showSpClientSecret ? "text" : "password"}
                 value={spClientSecret}
                 onChange={(e) => setSpClientSecret(e.target.value)}
@@ -1189,7 +1189,7 @@ export default function WebstoreForm({
           {/* Refresh Token */}
           <div className="flex items-center">
             <label className={labelClass}>Refresh Token</label>
-            <input
+            <input aria-label="Refresh Token"
               type="text"
               value={refreshToken}
               onChange={(e) => setRefreshToken(e.target.value)}
@@ -1200,7 +1200,7 @@ export default function WebstoreForm({
           {/* AWS Access Key */}
           <div className="flex items-center">
             <label className={labelClass}>AWS Access Key</label>
-            <input
+            <input aria-label="AWS Access Key"
               type="text"
               value={spAwsAccessKey}
               onChange={(e) => setSpAwsAccessKey(e.target.value)}
@@ -1212,7 +1212,7 @@ export default function WebstoreForm({
           {/* Access Token */}
           <div className="flex items-center">
             <label className={labelClass}>Access Token</label>
-            <input
+            <input aria-label="Access Token"
               type="text"
               value={accessToken}
               onChange={(e) => setAccessToken(e.target.value)}
@@ -1224,7 +1224,7 @@ export default function WebstoreForm({
           <div className="flex items-center">
             <label className={labelClass}>AWS Secret Key</label>
             <div className="relative w-full">
-              <input
+              <input aria-label="AWS Secret Key"
                 type={showSpAwsSecretKey ? "text" : "password"}
                 value={spAwsSecretKey}
                 onChange={(e) => setSpAwsSecretKey(e.target.value)}

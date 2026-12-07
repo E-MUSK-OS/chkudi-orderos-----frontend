@@ -363,7 +363,7 @@ export default function ChallanItemsTable({
             <span>Import from Excelsheet</span>
           </button>
 
-          <input
+          <input aria-label="Upload file"
             type="file"
             ref={fileInputRef}
             onChange={handleImportExcel}
@@ -442,7 +442,7 @@ export default function ChallanItemsTable({
 
                   {/* 2. Product / Material / Service SKU. */}
                   <td className="py-1.5 px-2 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Product / Material / Service SKU"
                       type="text"
                       value={item.sku}
                       onChange={(e) => {
@@ -462,7 +462,7 @@ export default function ChallanItemsTable({
 
                   {/* 3. Size */}
                   <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Size"
                       type="text"
                       value={item.size || ""}
                       onChange={(e) =>
@@ -475,7 +475,7 @@ export default function ChallanItemsTable({
 
                   {/* 4. SO No. */}
                   <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="SO No."
                       type="text"
                       value={item.soNo || ""}
                       onChange={(e) =>
@@ -488,7 +488,7 @@ export default function ChallanItemsTable({
 
                   {/* 5. Real Stock. */}
                   <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min="0"
                       value={item.realStock === undefined || item.realStock === null ? "" : item.realStock}
@@ -503,7 +503,7 @@ export default function ChallanItemsTable({
 
                   {/* 6. Order Qty. */}
                   <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min="0"
                       value={item.orderQty === undefined || item.orderQty === null ? "" : item.orderQty}
@@ -518,7 +518,7 @@ export default function ChallanItemsTable({
 
                   {/* 7. Delivered Qty. */}
                   <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min="0"
                       value={item.deliveredQty === undefined || item.deliveredQty === null ? "" : item.deliveredQty}
@@ -533,7 +533,7 @@ export default function ChallanItemsTable({
 
                   {/* 8. Rate. */}
                   <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       step="0.01"
                       min="0"
@@ -559,7 +559,7 @@ export default function ChallanItemsTable({
 
                   {/* 10. Remark. */}
                   <td className="py-1.5 px-2 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Remark"
                       type="text"
                       value={item.remarks || item.name || ""}
                       onChange={(e) => {
@@ -644,7 +644,7 @@ export default function ChallanItemsTable({
             >
               Additional Expense.
             </button>
-            <input
+            <input aria-label="0"
               type="number"
               step="0.01"
               min="0"
@@ -662,7 +662,7 @@ export default function ChallanItemsTable({
             <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
               Delivery Terms.
             </label>
-            <input
+            <input aria-label="Delivery Terms."
               type="text"
               value={deliveryTerms}
               onChange={(e) => onChangeDeliveryTerms(e.target.value)}
@@ -682,7 +682,7 @@ export default function ChallanItemsTable({
             <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
               Prepared by
             </label>
-            <input
+            <input aria-label="Prepared by"
               type="text"
               value={preparedBy}
               readOnly

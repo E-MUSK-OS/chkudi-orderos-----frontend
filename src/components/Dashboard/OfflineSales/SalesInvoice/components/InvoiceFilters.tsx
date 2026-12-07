@@ -167,7 +167,7 @@ export default function InvoiceFilters({
             <div className="relative flex-1 min-w-0">
               <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-2.5 py-1.5 h-9 sm:h-10 transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
                 <Search className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
-                <input
+                <input aria-label="Party"
                   type="text"
                   value={filters.party || filters.partyName || ""}
                   onChange={(e) => {
@@ -242,7 +242,7 @@ export default function InvoiceFilters({
           <div className="relative w-full sm:flex-1 xl:flex-none xl:w-52">
             <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-2.5 py-1.5 h-9 sm:h-10 transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
               <Search className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
-              <input
+              <input aria-label="Global search"
                 type="text"
                 value={filters.search || ""}
                 onChange={(e) => onChange("search", e.target.value)}

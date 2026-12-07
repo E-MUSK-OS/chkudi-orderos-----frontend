@@ -210,7 +210,7 @@ export default function MaterialDebitNoteTable({
                     )}
                     {isVisible("checkbox") && (
                       <td className="py-3 px-3 text-center">
-                        <input
+                        <input aria-label="Select item"
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelectOne(dn.id)}

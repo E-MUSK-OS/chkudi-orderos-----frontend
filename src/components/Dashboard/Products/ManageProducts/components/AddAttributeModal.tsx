@@ -187,8 +187,8 @@ export default function AddAttributeModal({
           <span className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">
             Custom Attribute
           </span>
-          <form onSubmit={handleCustomSubmit} className="flex gap-2">
-            <input
+          <form name="add-attribute-modal-form" onSubmit={handleCustomSubmit} className="flex gap-2">
+            <input aria-label="e.g. Sleeve Type, Pocket Style, Connectivity"
               type="text"
               value={customName}
               onChange={(e) => {

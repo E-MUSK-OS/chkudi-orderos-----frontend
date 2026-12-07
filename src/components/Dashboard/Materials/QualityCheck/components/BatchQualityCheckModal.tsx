@@ -306,7 +306,7 @@ export default function BatchQualityCheckModal({
                       {(Number(row.rate) || 0).toFixed(2)}
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -321,7 +321,7 @@ export default function BatchQualityCheckModal({
                       />
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -336,7 +336,7 @@ export default function BatchQualityCheckModal({
                       />
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -350,7 +350,7 @@ export default function BatchQualityCheckModal({
                       />
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -364,7 +364,7 @@ export default function BatchQualityCheckModal({
                       />
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -378,7 +378,7 @@ export default function BatchQualityCheckModal({
                       />
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Remark"
                         type="text"
                         value={row.remark}
                         onChange={(e) => updateRow(idx, { remark: e.target.value })}

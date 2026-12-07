@@ -110,7 +110,7 @@ export default function MaterialOrderFilters({
 
             <div className="relative flex-1 min-w-0">
               <Building2 className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
+              <input aria-label="Party"
                 type="text"
                 value={party}
                 onChange={(e) => onPartyChange(e.target.value)}
@@ -156,7 +156,7 @@ export default function MaterialOrderFilters({
         <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full xl:w-auto xl:shrink-0 xl:flex-nowrap">
           <div className="relative w-full sm:flex-1 xl:flex-none xl:w-52">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+            <input aria-label="Global search"
               type="text"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
@@ -232,6 +232,17 @@ export default function MaterialOrderFilters({
                       <span>Clear Sorting</span>
                     </button>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClearFilters();
+                      setSettingsOpen(false);
+                    }}
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-slate-700 dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
+                  >
+                    <PinOff className="w-3.5 h-3.5" />
+                    <span>Reset Filters</span>
+                  </button>
                   {onToggleAggregations && (
                     <button
                       type="button"
@@ -245,17 +256,6 @@ export default function MaterialOrderFilters({
                       <span>Toggle Sum Row</span>
                     </button>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClearFilters();
-                      setSettingsOpen(false);
-                    }}
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-slate-700 dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
-                  >
-                    <PinOff className="w-3.5 h-3.5" />
-                    <span>Reset Filters</span>
-                  </button>
                 </div>
               )}
             </div>

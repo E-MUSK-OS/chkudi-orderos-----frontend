@@ -264,7 +264,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: Props) {
         {/* Top Search Input Bar */}
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#14171F]">
           <Search size={18} className="text-slate-400 shrink-0" />
-          <input
+          <input aria-label="Search pages"
             ref={inputRef}
             type="text"
             value={query}

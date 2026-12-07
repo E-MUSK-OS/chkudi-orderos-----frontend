@@ -328,7 +328,7 @@ export default function AdditionalExpensesModal({
                           />
                         </td>
                         <td className="py-1.5 px-2 border-r border-[#F5E6BE]/40 dark:border-white/[0.05]">
-                          <input
+                          <input aria-label="Challan No"
                             type="text"
                             value={row.lrNo}
                             onChange={(e) =>
@@ -339,7 +339,7 @@ export default function AdditionalExpensesModal({
                           />
                         </td>
                         <td className="py-1.5 px-2 border-r border-[#F5E6BE]/40 dark:border-white/[0.05]">
-                          <input
+                          <input aria-label="0"
                             type="number"
                             min="0"
                             step="0.01"

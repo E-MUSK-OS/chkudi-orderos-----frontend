@@ -304,7 +304,7 @@ export default function SalaryDetailsCard({
       </div>
 
       {/* Salary & Working Details Form */}
-      <form onSubmit={handleSubmit} className="flex-1 flex flex-col justify-between">
+      <form name="salary-details-card-form" onSubmit={handleSubmit} className="flex-1 flex flex-col justify-between">
         <div className="space-y-4">
           {/* Row 1: Basic Salary, Working Day Mode, Working Days */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -317,7 +317,7 @@ export default function SalaryDetailsCard({
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 dark:text-slate-500 font-medium">
                 ₹
               </span>
-              <input
+              <input aria-label="Basic Salary"
                 type="number"
                 min="0"
                 step="0.01"
@@ -357,7 +357,7 @@ export default function SalaryDetailsCard({
                 Max: {daysInCurrentMonth}
               </span>
             </div>
-            <input
+            <input aria-label="Working Days"
               type="number"
               min="1"
               max={daysInCurrentMonth}
@@ -376,7 +376,7 @@ export default function SalaryDetailsCard({
             <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1 block">
               Working Hour / Day
             </label>
-            <input
+            <input aria-label="Working Hour / Day"
               type="number"
               min="1"
               max="24"
@@ -423,7 +423,7 @@ export default function SalaryDetailsCard({
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 dark:text-slate-500 font-medium">
                 %
               </span>
-              <input
+              <input aria-label="OT Rate %"
                 type="number"
                 min="0"
                 step="0.01"
@@ -461,7 +461,7 @@ export default function SalaryDetailsCard({
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 dark:text-slate-500 font-medium">
                 ₹
               </span>
-              <input
+              <input aria-label="Transport Allowance / Month"
                 type="number"
                 min="0"
                 step="0.01"
@@ -487,7 +487,7 @@ export default function SalaryDetailsCard({
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 dark:text-slate-500 font-medium">
                 ₹
               </span>
-              <input
+              <input aria-label="Medical Allowance / Month"
                 type="number"
                 min="0"
                 step="0.01"

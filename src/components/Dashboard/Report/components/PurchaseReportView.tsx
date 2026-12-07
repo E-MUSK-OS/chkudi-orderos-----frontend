@@ -325,7 +325,7 @@ export default function PurchaseReportView() {
                             </label>
                             <div className="relative">
                               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                              <input
+                              <input aria-label="SKU"
                                 type="text"
                                 value={skuSearch}
                                 onChange={(e) => setSkuSearch(e.target.value)}
@@ -406,7 +406,7 @@ export default function PurchaseReportView() {
                             </label>
                             <div className="relative">
                               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                              <input
+                              <input aria-label="Party name"
                                 type="text"
                                 value={partySearch}
                                 onChange={(e) => setPartySearch(e.target.value)}
@@ -839,7 +839,7 @@ export default function PurchaseReportView() {
                 {/* Search reports... */}
                 <div className="relative">
                   <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
+                  <input aria-label="Search reports"
                     type="text"
                     value={drawerSearch}
                     onChange={(e) => setDrawerSearch(e.target.value)}

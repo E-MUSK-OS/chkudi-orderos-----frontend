@@ -109,7 +109,7 @@ export default function UploadSalaryReportModal({
         </div>
       }
     >
-      <form id="upload-salary-report-form" onSubmit={handleSubmit} className="space-y-4">
+      <form name="upload-salary-report-modal-form" id="upload-salary-report-form" onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-xs font-semibold text-[#0A0E1A] dark:text-slate-200 mb-1.5">
             Bank Book
@@ -130,7 +130,7 @@ export default function UploadSalaryReportModal({
             Excel File
           </label>
           <div className="flex items-center gap-3">
-            <input
+            <input aria-label="Excel File"
               ref={fileInputRef}
               type="file"
               accept=".xlsx,.xls"

@@ -103,7 +103,7 @@ export default function UploadAttendanceModal({
             onClick={() => fileInputRef.current?.click()}
             className="w-full h-44 rounded-2xl border-2 border-dashed border-[#E7E0D2] hover:border-[#E8C16D] bg-[#FAF8F5]/60 hover:bg-[#FAF8F5] dark:border-white/[0.12] dark:hover:border-[#E8C16D]/50 dark:bg-[#080B11]/60 dark:hover:bg-[#080B11] flex flex-col items-center justify-center cursor-pointer transition-all p-4 text-center group"
           >
-            <input
+            <input aria-label="Upload file"
               ref={fileInputRef}
               type="file"
               accept=".csv,.xlsx,.xls"

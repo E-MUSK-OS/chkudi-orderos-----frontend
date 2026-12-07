@@ -75,10 +75,10 @@ export default function SkuMappingModal({ open, onClose, skuMapping }: Props) {
           </p>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 p-6 sm:p-7">
+        <form name="sku-mapping-modal-form" onSubmit={handleSubmit(onSubmit)} className="space-y-4 p-6 sm:p-7">
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Short SKU</label>
-            <input
+            <input aria-label="Short SKU"
               {...register("shortSku", { required: true })}
               placeholder="e.g. TS-BLK-M"
               className="w-full h-10 sm:h-11 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131926] px-3.5 sm:px-4 text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30"
@@ -87,7 +87,7 @@ export default function SkuMappingModal({ open, onClose, skuMapping }: Props) {
 
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Full SKU</label>
-            <input
+            <input aria-label="Full SKU"
               {...register("fullSku")}
               placeholder="e.g. TS-BLK-M-FULL"
               className="w-full h-10 sm:h-11 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131926] px-3.5 sm:px-4 text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30"
@@ -96,7 +96,7 @@ export default function SkuMappingModal({ open, onClose, skuMapping }: Props) {
 
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Barcode SKU</label>
-            <input
+            <input aria-label="Barcode SKU"
               {...register("barcodeSku", { required: true })}
               placeholder="e.g. 890123456789"
               className="w-full h-10 sm:h-11 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131926] px-3.5 sm:px-4 text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-mono outline-none transition focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30"
@@ -105,7 +105,7 @@ export default function SkuMappingModal({ open, onClose, skuMapping }: Props) {
 
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300">OrderCook SKU</label>
-            <input
+            <input aria-label="OrderCook SKU"
               {...register("ordercookSku")}
               placeholder="e.g. OC-12345"
               className="w-full h-10 sm:h-11 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131926] px-3.5 sm:px-4 text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30"
@@ -115,7 +115,7 @@ export default function SkuMappingModal({ open, onClose, skuMapping }: Props) {
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300">MRP</label>
-              <input
+              <input aria-label="MRP"
                 {...register("mrp")}
                 placeholder="e.g. 2799.00 RS"
                 className="w-full h-10 sm:h-11 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131926] px-3.5 sm:px-4 text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30"
@@ -123,7 +123,7 @@ export default function SkuMappingModal({ open, onClose, skuMapping }: Props) {
             </div>
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300">MFG Month</label>
-              <input
+              <input aria-label="MFG Month"
                 {...register("mfgMonth")}
                 placeholder="e.g. JUL/ 26"
                 className="w-full h-10 sm:h-11 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131926] px-3.5 sm:px-4 text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30"

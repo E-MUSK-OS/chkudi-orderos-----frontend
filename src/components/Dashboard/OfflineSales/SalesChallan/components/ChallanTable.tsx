@@ -186,7 +186,7 @@ export default function ChallanTable({
               {/* 2. Checkbox */}
               {isColVisible("checkbox") && (
                 <th className="px-3 sm:px-4 py-3.5 text-center w-12">
-                  <input
+                  <input aria-label="Select item"
                     type="checkbox"
                     checked={
                       paginatedChallans.length > 0 &&
@@ -374,7 +374,7 @@ export default function ChallanTable({
                     {/* 2. Checkbox */}
                     {isColVisible("checkbox") && (
                       <td className="px-3 sm:px-4 py-3.5 text-center w-12">
-                        <input
+                        <input aria-label="Select item"
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelectOne(ch.id)}

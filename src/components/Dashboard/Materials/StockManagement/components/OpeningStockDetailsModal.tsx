@@ -152,7 +152,7 @@ export default function OpeningStockDetailsModal({
                       {idx + 1}
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -166,7 +166,7 @@ export default function OpeningStockDetailsModal({
                       />
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Qty"
                         type="number"
                         min={0}
                         step="any"
@@ -187,7 +187,7 @@ export default function OpeningStockDetailsModal({
                       />
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -204,7 +204,7 @@ export default function OpeningStockDetailsModal({
                       {(Number(row.totalQty) || 0).toFixed(2)}
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -218,7 +218,7 @@ export default function OpeningStockDetailsModal({
                       />
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Ref Name"
                         type="text"
                         value={row.refName || ""}
                         onChange={(e) =>
@@ -281,7 +281,7 @@ export default function OpeningStockDetailsModal({
                       {idx + 1}
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Taka No"
                         type="text"
                         value={row.takaNo || ""}
                         onChange={(e) =>
@@ -292,7 +292,7 @@ export default function OpeningStockDetailsModal({
                       />
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Qty"
                         type="number"
                         min={0}
                         step="any"
@@ -313,7 +313,7 @@ export default function OpeningStockDetailsModal({
                       />
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -327,7 +327,7 @@ export default function OpeningStockDetailsModal({
                       />
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -341,7 +341,7 @@ export default function OpeningStockDetailsModal({
                       />
                     </td>
                     <td className={tdCls}>
-                      <input
+                      <input aria-label="OS"
                         type="text"
                         value={row.refName ?? "OS"}
                         onChange={(e) =>

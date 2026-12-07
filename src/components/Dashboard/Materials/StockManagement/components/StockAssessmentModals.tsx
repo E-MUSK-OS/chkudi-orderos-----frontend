@@ -98,7 +98,7 @@ export function StockAssessmentEditModal({
               <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 sm:text-right">
                 Party Real (Physical) Stock. <span className="text-rose-500">*</span>
               </label>
-              <input
+              <input aria-label="Party Real (Physical) Stock."
                 type="number"
                 step="any"
                 value={realStock}
@@ -129,7 +129,7 @@ export function StockAssessmentEditModal({
             <label className="block text-xs font-bold text-[#0A0E1A] dark:text-slate-200">
               Remark.
             </label>
-            <input
+            <input aria-label="Remark."
               type="text"
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}

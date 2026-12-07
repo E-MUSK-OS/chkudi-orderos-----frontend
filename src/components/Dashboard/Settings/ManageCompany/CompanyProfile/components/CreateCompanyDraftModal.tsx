@@ -104,14 +104,14 @@ export default function CreateCompanyDraftModal({
       icon={<Building2 className="h-5 w-5" />}
       size="md"
     >
-      <form onSubmit={handleSubmit} className="space-y-4 pt-1">
+      <form name="create-company-draft-modal-form" onSubmit={handleSubmit} className="space-y-4 pt-1">
         {/* Company Name Field */}
         <div>
           <label className="block text-xs font-bold text-[#0A0E1A] dark:text-slate-200 mb-1.5">
             Company Name <span className="text-rose-500 font-bold">*</span>
           </label>
 
-          <input
+          <input aria-label="Company Name"
             type="text"
             value={companyName}
             onChange={handleNameChange}
@@ -133,7 +133,7 @@ export default function CreateCompanyDraftModal({
           </label>
 
           <div className="relative">
-            <input
+            <input aria-label="GST Number"
               type="text"
               value={gstNumber}
               onChange={handleGstChange}

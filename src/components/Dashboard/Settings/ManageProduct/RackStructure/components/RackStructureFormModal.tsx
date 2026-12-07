@@ -96,7 +96,7 @@ export default function RackStructureFormModal({
       description="Create and manage rack / bin address and capacity."
       contentClassName="!w-[calc(100vw-24px)] !max-w-[360px] sm:!max-w-md !max-h-[82dvh] sm:!max-h-[90vh]"
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form name="rack-structure-form-modal-form" onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="rack-code" className={labelClass}>
             Code

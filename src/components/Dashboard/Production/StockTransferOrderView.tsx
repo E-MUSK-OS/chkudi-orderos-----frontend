@@ -329,7 +329,7 @@ export default function StockTransferOrderView() {
                     className="relative w-full min-w-0 2xl:flex-1 2xl:min-w-[115px] 2xl:max-w-[175px]"
                   >
                     <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
+                    <input aria-label="Input field"
                       type="text"
                       value={f.val}
                       onChange={(e) => {
@@ -360,7 +360,7 @@ export default function StockTransferOrderView() {
             <div className="flex flex-wrap items-center justify-end gap-2 w-full 2xl:w-auto">
               <div className="relative flex-1 sm:flex-none sm:w-56 2xl:w-48">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
+                <input aria-label="Global search.."
                   type="text"
                   value={globalSearch}
                   onChange={(e) => {

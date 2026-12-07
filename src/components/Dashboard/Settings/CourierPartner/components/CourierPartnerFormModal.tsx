@@ -126,7 +126,7 @@ export default function CourierPartnerFormModal({
       description="Configure courier partner details, service priority, logo, and tracking requirements."
       icon={<Truck className="h-5 w-5" />}
     >
-      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+      <form name="courier-partner-form-modal-form" onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Code */}
           <div>

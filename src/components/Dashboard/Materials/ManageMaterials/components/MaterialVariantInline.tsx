@@ -995,7 +995,7 @@ export default function MaterialVariantInline({
                               </div>
                             )}
 
-                            <input
+                            <input aria-label="Upload file"
                               type="file"
                               accept="image/*"
                               ref={(el) => {
@@ -1060,7 +1060,7 @@ export default function MaterialVariantInline({
                             <label className="block text-[10px] font-bold text-slate-700 dark:text-slate-300">
                               Sizes (comma separated):
                             </label>
-                            <input
+                            <input aria-label="Sizes (comma separated):"
                               value={quickAddSizesInput}
                               onChange={(e) =>
                                 setQuickAddSizesInput(e.target.value)
@@ -1144,7 +1144,7 @@ export default function MaterialVariantInline({
                               className="min-h-[42px] py-1 flex items-center cursor-pointer"
                             >
                               {isEditing ? (
-                                <input
+                                <input aria-label="Size"
                                   ref={(el) => {
                                     inlineFieldRefs.current[`${variant.id}:size`] = el;
                                   }}
@@ -1190,7 +1190,7 @@ export default function MaterialVariantInline({
                               className="min-h-[42px] py-1 flex items-center font-mono font-semibold text-slate-900 dark:text-white text-xs sm:text-sm cursor-pointer"
                             >
                               {isEditing ? (
-                                <input
+                                <input aria-label="Input field"
                                   ref={(el) => {
                                     inlineFieldRefs.current[`${variant.id}:sku`] = el;
                                   }}
@@ -1249,7 +1249,7 @@ export default function MaterialVariantInline({
                                 className="min-h-[42px] py-1 flex items-center text-slate-700 dark:text-slate-300 text-xs cursor-pointer"
                               >
                                 {isEditing ? (
-                                  <input
+                                  <input aria-label="Input field"
                                     ref={(el) => {
                                       inlineFieldRefs.current[`${variant.id}:${attrFieldKey}`] = el;
                                     }}
@@ -1305,7 +1305,7 @@ export default function MaterialVariantInline({
                               className="min-h-[42px] py-1 flex items-center font-medium text-slate-700 dark:text-slate-300 text-xs cursor-pointer"
                             >
                               {isEditing ? (
-                                <input
+                                <input aria-label="Rack Address"
                                   ref={(el) => {
                                     inlineFieldRefs.current[`${variant.id}:rackAddress`] = el;
                                   }}
@@ -1442,7 +1442,7 @@ export default function MaterialVariantInline({
               <td className="px-3.5 py-3 align-top">
                 {isAdding ? (
                   <div className="space-y-1">
-                    <input
+                    <input aria-label="Color (e.g. Black)"
                       autoFocus
                       value={newColor}
                       onChange={(e) => setNewColor(e.target.value)}
@@ -1479,7 +1479,7 @@ export default function MaterialVariantInline({
                 <td className="px-3.5 py-3 align-top">
                   {isAdding ? (
                     <div className="space-y-1">
-                      <input
+                      <input aria-label="e.g. M, L, XL, 32"
                         value={newSizesInput}
                         onChange={(e) => setNewSizesInput(e.target.value)}
                         placeholder="e.g. M, L, XL, 32"
@@ -1614,7 +1614,7 @@ export default function MaterialVariantInline({
               {/* Rack Address */}
               <td className="px-3.5 py-3 align-top">
                 {isAdding ? (
-                  <input
+                  <input aria-label="Rack Address"
                     value={newRackAddress}
                     onChange={(e) => setNewRackAddress(e.target.value)}
                     placeholder="Rack Address"

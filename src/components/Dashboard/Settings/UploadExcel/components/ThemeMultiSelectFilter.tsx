@@ -198,7 +198,7 @@ export default function ThemeMultiSelectFilter({
             <div className="px-1.5 pb-1.5 pt-0.5 border-b border-slate-100 dark:border-white/[0.08]">
               <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-[#E7E0D2] dark:border-white/[0.08]">
                 <Search className="h-3 w-3 text-[#B88728] dark:text-[#F5C451] shrink-0" />
-                <input
+                <input aria-label="Search"
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}

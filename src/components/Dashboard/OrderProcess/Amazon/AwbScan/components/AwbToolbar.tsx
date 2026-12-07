@@ -63,7 +63,7 @@ export default function AwbToolbar({
           <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#F5C451] shrink-0 border border-[#E8C16D]/30 dark:border-[#E8C16D]/20">
             <Search className="h-3.5 w-3.5" />
           </div>
-          <input
+          <input aria-label="Search Tracking ID, Order ID, Invoice, Customer"
             type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}

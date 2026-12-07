@@ -135,7 +135,7 @@ export default function MyntraModal({ open, item, onClose }: Props) {
       </div>
 
       {/* Form */}
-      <form id="myntra-form" onSubmit={handleSubmit} className="px-0.5 sm:px-2 py-4 sm:py-6 space-y-4">
+      <form name="myntra-modal-form" id="myntra-form" onSubmit={handleSubmit} className="px-0.5 sm:px-2 py-4 sm:py-6 space-y-4">
         <Input
           label="Myntra SKU"
           value={myntraSku}

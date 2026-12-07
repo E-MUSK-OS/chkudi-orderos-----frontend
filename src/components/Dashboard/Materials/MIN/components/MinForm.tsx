@@ -356,6 +356,12 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
   };
 
   const handleSubmit = async () => {
+    if (!isEdit && (!selectedParty || !selectedParty.partyName?.trim())) {
+      toast.error("Please select a Party Name before creating.");
+      setPartyDrawerOpen(true);
+      return;
+    }
+
     const validItems = items.filter((it) => it.sku.trim() !== "");
     if (validItems.length === 0) {
       toast.error("Please add at least one material row.");
@@ -512,7 +518,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
               <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
                 Ref. No.
               </label>
-              <input
+              <input aria-label="Ref. No."
                 type="text"
                 value={refNo}
                 onChange={(e) => setRefNo(e.target.value)}
@@ -525,7 +531,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
               <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
                 Ref. Master.
               </label>
-              <input
+              <input aria-label="Ref. Master."
                 type="text"
                 value={refMaster}
                 onChange={(e) => setRefMaster(e.target.value)}
@@ -538,7 +544,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
               <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
                 MIO No.
               </label>
-              <input
+              <input aria-label="MIO No."
                 type="text"
                 value={mioNo}
                 onChange={(e) => setMioNo(e.target.value)}
@@ -677,7 +683,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                         </button>
                       </td>
                       <td className={tdClass}>
-                        <input
+                        <input aria-label="0"
                           type="number"
                           step="0.01"
                           value={row.issueQty || ""}
@@ -702,7 +708,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                         />
                       </td>
                       <td className={tdClass}>
-                        <input
+                        <input aria-label="0"
                           type="number"
                           step="0.01"
                           value={row.rate || ""}
@@ -727,7 +733,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                         />
                       </td>
                       <td className={tdClass}>
-                        <input
+                        <input aria-label="0"
                           type="text"
                           value={rowWidth}
                           onChange={(e) => {
@@ -743,7 +749,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                         />
                       </td>
                       <td className={tdClass}>
-                        <input
+                        <input aria-label="0"
                           type="text"
                           value={rowGsm}
                           onChange={(e) => {
@@ -809,7 +815,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
 
             <div className="relative flex-1 max-w-sm min-w-[140px]">
               <Barcode className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
+              <input aria-label="Scan Barcode"
                 type="text"
                 value={scanBarcode}
                 onChange={(e) => setScanBarcode(e.target.value)}
@@ -907,7 +913,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
           <div className="flex-1 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-4">
             <div>
               <label className="block text-xs font-bold text-[#0A0E1A] dark:text-slate-200 mb-1.5">
-                Select Party
+                Select Party <span className="text-rose-500">*</span>
               </label>
               <div className="flex items-center gap-2">
                 <div className="flex-1 min-w-0">
@@ -999,7 +1005,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
               <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
                 Prepared By.
               </label>
-              <input
+              <input aria-label="Prepared By."
                 type="text"
                 value={preparedBy}
                 disabled

@@ -358,7 +358,7 @@ export default function SizeMultiSelect({
               {onAttributeNameChange && (
                 <div className="flex items-center gap-1 text-[11px]">
                   {!isCustomAttr ? (
-                    <select
+                    <select aria-label="Select option"
                       value={
                         COMMON_ATTRIBUTE_NAMES.includes(attributeName)
                           ? attributeName
@@ -376,7 +376,7 @@ export default function SizeMultiSelect({
                     </select>
                   ) : (
                     <div className="flex items-center gap-1">
-                      <input
+                      <input aria-label="e.g. Bag Size"
                         type="text"
                         value={customAttrInput}
                         onChange={(e) => setCustomAttrInput(e.target.value)}
@@ -415,7 +415,7 @@ export default function SizeMultiSelect({
               </label>
               <div className="flex items-center gap-1.5">
                 <div className="relative flex-1">
-                  <input
+                  <input aria-label="Add New (Unlimited)"
                     ref={inputRef}
                     type="text"
                     value={inputVal}
@@ -497,7 +497,7 @@ export default function SizeMultiSelect({
                           key={`edit-${index}`}
                           className="flex items-center gap-1.5 p-1.5 rounded-xl border border-[#E8C16D] bg-[#FFFDF5] dark:bg-[#1E2638] animate-in fade-in-50"
                         >
-                          <input
+                          <input aria-label="Input field"
                             ref={editInputRef}
                             type="text"
                             value={editingValue}

@@ -246,7 +246,7 @@ export default function CreatePurchaseOrderModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+        <form name="create-purchase-order-modal-form" onSubmit={handleSubmit} className="space-y-4 text-xs">
           {/* Top Fields Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
             {/* 1. Supplier / Party Selector */}
@@ -273,7 +273,7 @@ export default function CreatePurchaseOrderModal({
 
               {partyDropdownOpen && (
                 <div className="absolute left-0 right-0 mt-1 max-h-56 overflow-y-auto rounded-xl bg-white dark:bg-[#141A29] border border-slate-200 dark:border-white/[0.08] shadow-xl p-2 z-50 space-y-1">
-                  <input
+                  <input aria-label="Search supplier"
                     type="text"
                     value={partySearch}
                     onChange={(e) => setPartySearch(e.target.value)}
@@ -310,7 +310,7 @@ export default function CreatePurchaseOrderModal({
               <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                 Order No *
               </label>
-              <input
+              <input aria-label="Order No"
                 type="text"
                 value={orderNo}
                 onChange={(e) => setOrderNo(e.target.value)}
@@ -324,7 +324,7 @@ export default function CreatePurchaseOrderModal({
               <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                 Lot No.
               </label>
-              <input
+              <input aria-label="Lot No."
                 type="text"
                 value={lotNo}
                 onChange={(e) => setLotNo(e.target.value)}
@@ -381,7 +381,7 @@ export default function CreatePurchaseOrderModal({
               <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                 Remarks
               </label>
-              <input
+              <input aria-label="Remarks"
                 type="text"
                 value={remarks}
                 onChange={(e) => setRemarks(e.target.value)}
@@ -431,7 +431,7 @@ export default function CreatePurchaseOrderModal({
                         {idx + 1}
                       </td>
                       <td className="py-2 px-2">
-                        <input
+                        <input aria-label="Product SKU"
                           type="text"
                           value={it.sku}
                           onChange={(e) => handleItemChange(idx, "sku", e.target.value)}
@@ -440,7 +440,7 @@ export default function CreatePurchaseOrderModal({
                         />
                       </td>
                       <td className="py-2 px-2">
-                        <input
+                        <input aria-label="Product Title"
                           type="text"
                           value={it.name}
                           onChange={(e) => handleItemChange(idx, "name", e.target.value)}
@@ -449,7 +449,7 @@ export default function CreatePurchaseOrderModal({
                         />
                       </td>
                       <td className="py-2 px-2 text-center">
-                        <input
+                        <input aria-label="M"
                           type="text"
                           value={it.size || ""}
                           onChange={(e) => handleItemChange(idx, "size", e.target.value)}
@@ -458,7 +458,7 @@ export default function CreatePurchaseOrderModal({
                         />
                       </td>
                       <td className="py-2 px-2 text-right">
-                        <input
+                        <input aria-label="Enter number"
                           type="number"
                           min="0"
                           value={it.orderedQty === 0 ? "0" : it.orderedQty}
@@ -467,7 +467,7 @@ export default function CreatePurchaseOrderModal({
                         />
                       </td>
                       <td className="py-2 px-2 text-right">
-                        <input
+                        <input aria-label="Enter number"
                           type="number"
                           min="0"
                           step="0.01"

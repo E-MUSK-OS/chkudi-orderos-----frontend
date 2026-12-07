@@ -198,8 +198,14 @@ export default function InwardListPage() {
     }
   };
 
+  const hasActiveFilters = Boolean(
+    filters.search.trim() || filters.source !== "All"
+  );
+  const hasHiddenColumns = columns.some((c) => !c.visible);
   const hasActiveSorting = Boolean(sortConfig.key && sortConfig.direction);
   const hasActivePinning = Object.values(pinnedCols).some(Boolean);
+  const hasResettable =
+    hasActiveFilters || hasActiveSorting || hasActivePinning || hasHiddenColumns;
 
   return (
     <DashboardLayout title="Remnant Management - Inward">
@@ -233,7 +239,7 @@ export default function InwardListPage() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto flex-1 min-w-0">
             <div className="relative w-full sm:w-56 md:w-72 min-w-0">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D] pointer-events-none" />
-              <input
+              <input aria-label="Global search"
                 type="search"
                 name="remnant-inward-global-search"
                 autoComplete="off"
@@ -344,67 +350,93 @@ export default function InwardListPage() {
                 title="Table Options"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-                {(hasActiveSorting || hasActivePinning || showSumRow) && (
+                {(hasActiveSorting || hasActivePinning || showSumRow || hasResettable) && (
                   <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#B88728] dark:bg-[#E8C16D]" />
                 )}
               </button>
 
               {settingsOpen && (
                 <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 z-50">
-                  <button
-                    type="button"
-                    disabled={!hasActiveSorting}
-                    onClick={() => {
-                      setSortConfig({ key: null, direction: null });
-                      setSettingsOpen(false);
-                    }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl text-[#0A0E1A] dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-transparent disabled:cursor-not-allowed"
-                  >
-                    <ArrowUpDown className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-                    Clear Sorting
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowSumRow((p) => !p);
-                      setSettingsOpen(false);
-                    }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl text-[#0A0E1A] dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] cursor-pointer"
-                  >
-                    <Calculator className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-                    {showSumRow ? "Hide Summary Row" : "Show Summary Row"}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!hasActivePinning}
-                    onClick={() => {
-                      setPinnedCols({});
-                      setSettingsOpen(false);
-                    }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl text-[#0A0E1A] dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-transparent disabled:cursor-not-allowed"
-                  >
-                    <PinOff className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-                    Clear Pinning
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFilters((p) => ({
-                        ...p,
-                        search: "",
-                        source: "All",
-                        page: 1,
-                      }));
-                      setSortConfig({ key: null, direction: null });
-                      setPinnedCols({});
-                      setColumns(DEFAULT_COLUMNS);
-                      setSettingsOpen(false);
-                    }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl text-[#0A0E1A] dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] cursor-pointer"
-                  >
-                    <RotateCw className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-                    Reset Filters
-                  </button>
+                  {[
+                    {
+                      key: "sort",
+                      active: hasActiveSorting,
+                      disabled: !hasActiveSorting,
+                      icon: (
+                        <ArrowUpDown className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
+                      ),
+                      label: "Clear Sorting",
+                      onClick: () => {
+                        setSortConfig({ key: null, direction: null });
+                        setSettingsOpen(false);
+                      },
+                    },
+                    {
+                      key: "pin",
+                      active: hasActivePinning,
+                      disabled: !hasActivePinning,
+                      icon: (
+                        <PinOff className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
+                      ),
+                      label: "Clear Pinning",
+                      onClick: () => {
+                        setPinnedCols({});
+                        setSettingsOpen(false);
+                      },
+                    },
+                    {
+                      key: "reset",
+                      active: hasResettable,
+                      disabled: !hasResettable,
+                      icon: (
+                        <RotateCw className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
+                      ),
+                      label: "Reset Filters",
+                      onClick: () => {
+                        setFilters((p) => ({
+                          ...p,
+                          search: "",
+                          source: "All",
+                          page: 1,
+                        }));
+                        setSortConfig({ key: null, direction: null });
+                        setPinnedCols({});
+                        setColumns(DEFAULT_COLUMNS);
+                        setSettingsOpen(false);
+                      },
+                    },
+                    {
+                      key: "summary",
+                      active: showSumRow,
+                      alwaysEnabled: true,
+                      disabled: false,
+                      icon: (
+                        <Calculator className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
+                      ),
+                      label: showSumRow ? "Hide Summary Row" : "Show Summary Row",
+                      onClick: () => {
+                        setShowSumRow((p) => !p);
+                        setSettingsOpen(false);
+                      },
+                    },
+                  ]
+                    .sort((a, b) => {
+                      const rank = (item: { key: string; active: boolean }) =>
+                        item.key === "summary" ? 2 : item.active ? 0 : 1;
+                      return rank(a) - rank(b);
+                    })
+                    .map((item) => (
+                      <button
+                        key={item.key}
+                        type="button"
+                        disabled={item.disabled}
+                        onClick={item.onClick}
+                        className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl text-[#0A0E1A] dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+                      >
+                        {item.icon}
+                        {item.label}
+                      </button>
+                    ))}
                 </div>
               )}
             </div>

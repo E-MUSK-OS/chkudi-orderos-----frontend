@@ -49,7 +49,7 @@ const ManualTrackingInput = () => {
             Tracking ID
           </label>
 
-          <input
+          <input aria-label="Tracking ID"
             value={trackingId}
             onChange={(e) => setTrackingId(e.target.value)}
             placeholder="Enter tracking ID manually..."
@@ -63,7 +63,7 @@ const ManualTrackingInput = () => {
             Reason (Optional)
           </label>
 
-          <input
+          <input aria-label="Reason (Optional)"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder="e.g. Barcode damaged"

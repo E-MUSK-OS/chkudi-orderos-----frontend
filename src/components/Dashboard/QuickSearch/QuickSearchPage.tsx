@@ -468,7 +468,7 @@ export default function QuickSearchPage() {
         </section>
 
         {/* Filter & Fetch Bar */}
-        <form
+        <form name="quick-search-page-form"
           onSubmit={handleFetch}
           className="flex flex-col lg:flex-row lg:items-center gap-3 px-4 py-3.5 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-sm"
         >
@@ -498,7 +498,7 @@ export default function QuickSearchPage() {
               </span>
               <div className="relative flex-1 w-full">
                 <Barcode className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451] pointer-events-none" />
-                <input
+                <input aria-label="Scan or enter barcode"
                   type="text"
                   value={barcodeQuery}
                   onChange={(e) => setBarcodeQuery(e.target.value)}
@@ -538,7 +538,7 @@ export default function QuickSearchPage() {
                 <div className="absolute left-0 right-0 top-full mt-2 z-50 rounded-2xl border border-[#E7E0D2] bg-white dark:border-white/[0.08] dark:bg-[#0F1626] p-2 shadow-xl dark:shadow-black/50">
                   <div className="relative mb-2">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451] pointer-events-none" />
-                    <input
+                    <input aria-label="Search SKU, name, or barcode"
                       ref={dropdownSearchRef}
                       type="text"
                       value={dropdownSearch}
@@ -668,7 +668,7 @@ export default function QuickSearchPage() {
                     >
                       <img
                         src={url}
-                        alt=""
+                        alt={`Product thumbnail ${idx + 1}`}
                         onError={() => handleBrokenImage(url)}
                         className="h-full w-full object-cover"
                       />

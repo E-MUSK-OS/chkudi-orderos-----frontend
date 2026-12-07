@@ -241,7 +241,7 @@ function ProductSkuDropdown({
           >
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
+              <input aria-label="Search"
                 type="text"
                 autoFocus
                 value={search}
@@ -842,7 +842,7 @@ export default function DebitNoteCreateForm({
                         />
                       </td>
                       <td className="py-1.5 px-1.5 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="Ref Invoice"
                           type="text"
                           value={item.refInvoiceNo || ""}
                           onChange={(e) => handleItemChange(index, "refInvoiceNo", e.target.value)}
@@ -851,7 +851,7 @@ export default function DebitNoteCreateForm({
                         />
                       </td>
                       <td className="py-1.5 px-1 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="Size"
                           type="text"
                           value={item.size || ""}
                           onChange={(e) => handleItemChange(index, "size", e.target.value)}
@@ -860,7 +860,7 @@ export default function DebitNoteCreateForm({
                         />
                       </td>
                       <td className="py-1.5 px-1 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min="0"
                           value={item.quantity || ""}
@@ -870,7 +870,7 @@ export default function DebitNoteCreateForm({
                         />
                       </td>
                       <td className="py-1.5 px-1 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="0.00"
                           type="number"
                           min="0"
                           step="0.01"
@@ -884,7 +884,7 @@ export default function DebitNoteCreateForm({
                         {Number(item.amount || 0).toFixed(2)}
                       </td>
                       <td className="py-1.5 px-1 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min="0"
                           max="100"
@@ -904,7 +904,7 @@ export default function DebitNoteCreateForm({
                       {isIntraState ? (
                         <>
                           <td className="py-1.5 px-1 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                            <input
+                            <input aria-label="0"
                               type="number"
                               min="0"
                               max="100"
@@ -919,7 +919,7 @@ export default function DebitNoteCreateForm({
                             {Number(item.sgstAmount || 0).toFixed(2)}
                           </td>
                           <td className="py-1.5 px-1 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                            <input
+                            <input aria-label="0"
                               type="number"
                               min="0"
                               max="100"
@@ -937,7 +937,7 @@ export default function DebitNoteCreateForm({
                       ) : (
                         <>
                           <td className="py-1.5 px-1 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                            <input
+                            <input aria-label="0"
                               type="number"
                               min="0"
                               max="100"
@@ -1058,7 +1058,7 @@ export default function DebitNoteCreateForm({
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                     Prepared By
                   </label>
-                  <input
+                  <input aria-label="Prepared By"
                     type="text"
                     value={preparedBy}
                     readOnly
@@ -1069,7 +1069,7 @@ export default function DebitNoteCreateForm({
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                     Remarks
                   </label>
-                  <input
+                  <input aria-label="Remarks"
                     type="text"
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
@@ -1125,7 +1125,7 @@ export default function DebitNoteCreateForm({
               <div className="flex items-center justify-between py-1 text-slate-600 dark:text-slate-400">
                 <div className="flex items-center gap-2">
                   <span>TDS %</span>
-                  <input
+                  <input aria-label="0"
                     type="number"
                     min="0"
                     value={tdsPercent || ""}
@@ -1141,7 +1141,7 @@ export default function DebitNoteCreateForm({
               <div className="flex items-center justify-between py-1 text-slate-600 dark:text-slate-400">
                 <div className="flex items-center gap-2">
                   <span>TCS %</span>
-                  <input
+                  <input aria-label="0"
                     type="number"
                     min="0"
                     value={tcsPercent || ""}
@@ -1259,7 +1259,7 @@ export default function DebitNoteCreateForm({
                   <div className="absolute top-full left-0 right-0 mt-1 z-50 p-2 bg-white dark:bg-[#171C28] border border-slate-200 dark:border-white/[0.1] rounded-2xl shadow-xl max-h-64 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-100">
                     <div className="relative mb-2 shrink-0">
                       <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                      <input
+                      <input aria-label="Search supplier"
                         type="text"
                         autoFocus
                         value={supplierSearch}

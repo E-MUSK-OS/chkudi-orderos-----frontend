@@ -107,7 +107,7 @@ export default function EmployeeProfileFilterBar({
         {/* Employee Name Pill Search */}
         <div className="relative w-full min-w-0 xl:w-auto xl:flex-1 xl:min-w-[190px] xl:max-w-xs">
           <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-          <input
+          <input aria-label="Employee Name"
             type="text"
             value={filters.employeeName}
             onChange={(e) =>
@@ -130,7 +130,7 @@ export default function EmployeeProfileFilterBar({
         {/* Machine Code Filter */}
         <div className="relative w-full min-w-0 xl:w-auto xl:flex-initial xl:min-w-[150px] xl:max-w-[180px]">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-          <input
+          <input aria-label="Machine Code."
             type="text"
             value={filters.machineCode}
             onChange={(e) =>
@@ -179,7 +179,7 @@ export default function EmployeeProfileFilterBar({
         {/* Global Search Pill Input */}
         <div className="relative flex-1 min-w-0 sm:min-w-[160px] xl:min-w-[200px]">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#B88728] dark:text-[#E8C16D]" />
-          <input
+          <input aria-label="Global search"
             type="text"
             value={filters.search}
             onChange={(e) =>

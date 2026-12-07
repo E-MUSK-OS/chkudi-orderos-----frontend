@@ -57,7 +57,7 @@ export default function PurchaseInvoiceMetaForm({
           <label className="text-[11px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D]">
             OC Invoice No
           </label>
-          <input
+          <input aria-label="OC Invoice No"
             type="text"
             value={formData.invoiceNo}
             readOnly
@@ -90,7 +90,7 @@ export default function PurchaseInvoiceMetaForm({
             OC Challan No
           </label>
           {formData.challanId ? (
-            <input
+            <input aria-label="Challan No"
               type="text"
               value={formData.challanNo || ""}
               readOnly
@@ -100,7 +100,7 @@ export default function PurchaseInvoiceMetaForm({
               className="w-full h-10 px-3 text-xs sm:text-sm font-bold font-mono text-slate-700 dark:text-slate-300 bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-xl cursor-not-allowed select-none focus:outline-none"
             />
           ) : (
-            <input
+            <input aria-label="Challan No"
               type="text"
               value={formData.challanNo || ""}
               disabled={disabled}
@@ -132,7 +132,7 @@ export default function PurchaseInvoiceMetaForm({
           <label className="text-[11px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D]">
             Party GSTN
           </label>
-          <input
+          <input aria-label="Party GSTN"
             type="text"
             value={formData.partyGstn || ""}
             disabled={disabled}
@@ -148,7 +148,7 @@ export default function PurchaseInvoiceMetaForm({
           <label className="text-[11px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D]">
             State Code
           </label>
-          <input
+          <input aria-label="State Code"
             type="text"
             value={formData.stateCode || ""}
             disabled={disabled}
@@ -164,7 +164,7 @@ export default function PurchaseInvoiceMetaForm({
           <label className="text-[11px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D]">
             Broker Name
           </label>
-          <input
+          <input aria-label="Broker Name"
             type="text"
             value={formData.brokerName || ""}
             disabled={disabled}
@@ -192,7 +192,7 @@ export default function PurchaseInvoiceMetaForm({
               Edit : {formData.editOn ? "ON" : "OFF"}
             </button>
           </div>
-          <input
+          <input aria-label="Consignee"
             type="text"
             value={formData.consigneeName || ""}
             disabled={disabled}

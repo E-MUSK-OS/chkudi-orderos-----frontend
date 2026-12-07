@@ -331,7 +331,7 @@ export default function ExcelUploadModal({
               </div>
             )}
 
-            <input
+            <input aria-label="Upload file"
               type="file"
               ref={fileInputRef}
               onChange={(e) => {

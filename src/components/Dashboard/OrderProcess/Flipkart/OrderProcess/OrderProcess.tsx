@@ -477,7 +477,7 @@ export default function FlipkartOrderProcess() {
               )}
 
               {/* Hidden File Input */}
-              <input
+              <input aria-label="Upload file"
                 ref={pdfInputRef}
                 type="file"
                 multiple

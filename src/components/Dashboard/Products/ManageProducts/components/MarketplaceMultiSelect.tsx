@@ -204,7 +204,7 @@ export default function MarketplaceMultiSelect({
       {/* Main Trigger / Custom Input */}
       {isAddingCustom ? (
         <div className="flex items-center gap-2">
-          <input
+          <input aria-label="Enter custom marketplace"
             ref={customInputRef}
             type="text"
             value={customValue}

@@ -235,7 +235,7 @@ export default function QcPrintLabelsModal({
                         : row.category || "Fabric"}
                     </td>
                     <td className="py-2 px-3 text-right">
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         value={1}
                         disabled

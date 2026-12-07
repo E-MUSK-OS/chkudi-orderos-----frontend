@@ -467,7 +467,7 @@ export default function AmazonAnalytics() {
                 <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
                   <Search className="h-3.5 w-3.5" />
                 </div>
-                <input
+                <input aria-label="Search SKU, ASIN, Operator"
                   type="text"
                   value={search}
                   onChange={(e) => {
@@ -655,7 +655,7 @@ export default function AmazonAnalytics() {
                   <tr>
                     <th className="px-3 sm:px-4 py-3.5 text-center w-12">
                       <div className="flex items-center justify-center">
-                        <input
+                        <input aria-label="Select all on this page"
                           type="checkbox"
                           checked={isAllCurrentPageSelected}
                           ref={(el) => {
@@ -767,7 +767,7 @@ export default function AmazonAnalytics() {
                         >
                           <td className="px-3 sm:px-4 py-3.5 text-center">
                             <div className="flex items-center justify-center">
-                              <input
+                              <input aria-label="Select item"
                                 type="checkbox"
                                 checked={isSelected}
                                 onChange={() => handleToggleSelect(item.id)}

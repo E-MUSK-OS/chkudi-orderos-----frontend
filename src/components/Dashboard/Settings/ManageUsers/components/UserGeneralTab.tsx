@@ -255,7 +255,7 @@ export default function UserGeneralTab({ values, onChange, errors, mode }: Props
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               First Name. <span className="text-red-500">*</span>
             </label>
-            <input
+            <input aria-label="First Name."
               type="text"
               value={values.firstName}
               onChange={(e) => onChange("firstName", e.target.value)}
@@ -273,7 +273,7 @@ export default function UserGeneralTab({ values, onChange, errors, mode }: Props
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               Middle Name.
             </label>
-            <input
+            <input aria-label="Middle Name."
               type="text"
               value={values.middleName || ""}
               onChange={(e) => onChange("middleName", e.target.value)}
@@ -286,7 +286,7 @@ export default function UserGeneralTab({ values, onChange, errors, mode }: Props
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               Last Name. <span className="text-red-500">*</span>
             </label>
-            <input
+            <input aria-label="Last Name."
               type="text"
               value={values.lastName}
               onChange={(e) => onChange("lastName", e.target.value)}
@@ -309,7 +309,7 @@ export default function UserGeneralTab({ values, onChange, errors, mode }: Props
               Date of Birth
             </label>
             <div className="relative">
-              <input
+              <input aria-label="Date of Birth"
                 type="text"
                 value={dobInput}
                 onChange={handleDobChange}
@@ -380,7 +380,7 @@ export default function UserGeneralTab({ values, onChange, errors, mode }: Props
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               Email. ( User Name ) <span className="text-red-500">*</span>
             </label>
-            <input
+            <input aria-label="Email. ( User Name )"
               type="email"
               value={values.email}
               onChange={(e) => onChange("email", e.target.value)}
@@ -398,7 +398,7 @@ export default function UserGeneralTab({ values, onChange, errors, mode }: Props
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               Mobile No. <span className="text-red-500">*</span>
             </label>
-            <input
+            <input aria-label="Mobile No."
               type="tel"
               value={values.phone}
               onChange={(e) => {
@@ -425,7 +425,7 @@ export default function UserGeneralTab({ values, onChange, errors, mode }: Props
               </span>
             </div>
             <div className="relative">
-              <input
+              <input aria-label="Password."
                 type={showPassword ? "text" : "password"}
                 name="new_user_custom_password"
                 id="new_user_custom_password"
@@ -491,7 +491,7 @@ export default function UserGeneralTab({ values, onChange, errors, mode }: Props
             </label>
             {isOtherCompanyActive && !isSettingMastersOnly ? (
               <div className="flex items-center gap-2">
-                <input
+                <input aria-label="Enter custom company"
                   ref={customCompanyInputRef}
                   type="text"
                   value={customCompany}

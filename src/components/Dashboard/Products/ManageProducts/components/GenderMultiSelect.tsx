@@ -212,7 +212,7 @@ export default function GenderMultiSelect({
       {/* Main Trigger / Custom Input */}
       {isAddingCustom ? (
         <div className="flex items-center gap-2">
-          <input
+          <input aria-label="Enter custom gender"
             ref={customInputRef}
             type="text"
             value={customValue}

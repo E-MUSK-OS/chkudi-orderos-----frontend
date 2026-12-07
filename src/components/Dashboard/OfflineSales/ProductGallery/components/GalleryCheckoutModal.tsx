@@ -124,7 +124,7 @@ export default function GalleryCheckoutModal({
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                 OC Challan No
               </label>
-              <input
+              <input aria-label="OC Challan No"
                 type="text"
                 readOnly
                 value={challanNo || "Auto-generating..."}
@@ -136,7 +136,7 @@ export default function GalleryCheckoutModal({
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                 Challan Date
               </label>
-              <input
+              <input aria-label="Challan Date"
                 type="date"
                 value={challanDate}
                 onChange={(e) => setChallanDate(e.target.value)}
@@ -181,7 +181,7 @@ export default function GalleryCheckoutModal({
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                 Challan Ref No (Optional)
               </label>
-              <input
+              <input aria-label="Challan Ref No (Optional)"
                 type="text"
                 value={challanRefNo}
                 onChange={(e) => setChallanRefNo(e.target.value)}

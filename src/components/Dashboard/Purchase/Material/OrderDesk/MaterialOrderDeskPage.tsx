@@ -176,7 +176,7 @@ export default function MaterialOrderDeskPage() {
             <div className="flex items-center justify-end gap-2">
               <div className="relative w-full sm:w-64">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
+                <input aria-label="Global search"
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -210,7 +210,7 @@ export default function MaterialOrderDeskPage() {
                     <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
                       <th className="py-3.5 px-4 w-14">No.</th>
                       <th className="py-3.5 px-3 text-center w-10">
-                        <input
+                        <input aria-label="Select item"
                           type="checkbox"
                           checked={
                             rows.length > 0 &&
@@ -266,7 +266,7 @@ export default function MaterialOrderDeskPage() {
                               {idx + 1}
                             </td>
                             <td className="py-3 px-3 text-center">
-                              <input
+                              <input aria-label="Select item"
                                 type="checkbox"
                                 checked={isSelected}
                                 onChange={() => handleToggleRow(row.sku)}

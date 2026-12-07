@@ -136,7 +136,7 @@ export default function DepartmentSelect({ value = [], onChange, error }: Props)
       {/* Main Trigger / Custom Department Input */}
       {isOtherActive && !isSettingMastersOnly ? (
         <div className="flex items-center gap-2">
-          <input
+          <input aria-label="Enter custom department"
             ref={customInputRef}
             type="text"
             value={customDept}
@@ -204,7 +204,7 @@ export default function DepartmentSelect({ value = [], onChange, error }: Props)
               size={14}
               className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
             />
-            <input
+            <input aria-label="Search Department"
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}

@@ -130,7 +130,7 @@ export default function POUploadPanel({
   return (
     <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5]/80 dark:bg-[#080B11]/60 p-3 sm:p-5 shadow-xs">
       {/* Hidden File Input */}
-      <input
+      <input aria-label="Upload file"
         ref={fileInputRef}
         type="file"
         accept=".xlsx,.xls,.csv"
@@ -146,7 +146,7 @@ export default function POUploadPanel({
             <label className="text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
               Enter PO No.
             </label>
-            <input
+            <input aria-label="Enter PO No."
               type="text"
               value={poNumber}
               onChange={(e) => setPoNumber(e.target.value)}
@@ -181,7 +181,7 @@ export default function POUploadPanel({
               Select PO Excel File.
             </label>
             <div className="flex items-center gap-2 w-full sm:w-auto">
-              <input
+              <input aria-label="Select PO Excel File."
                 type="text"
                 readOnly
                 value={selectedFileName}

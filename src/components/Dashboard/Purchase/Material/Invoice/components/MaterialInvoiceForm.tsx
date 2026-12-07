@@ -467,7 +467,7 @@ export default function MaterialInvoiceForm({
               <span>Back to List</span>
             </button>
 
-            <input
+            <input aria-label="PI/2026-2027/1"
               type="text"
               value={invoiceNo}
               onChange={(e) => setInvoiceNo(e.target.value)}
@@ -538,7 +538,7 @@ export default function MaterialInvoiceForm({
               <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
                 Party Bill No
               </label>
-              <input
+              <input aria-label="Party Bill No"
                 type="text"
                 value={partyBillNo}
                 onChange={(e) => setPartyBillNo(e.target.value)}
@@ -607,7 +607,7 @@ export default function MaterialInvoiceForm({
                         </div>
                       </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="HSN"
                         type="text"
                         value={row.hsnCode || ""}
                         onChange={(e) => updateItem(idx, { hsnCode: e.target.value })}
@@ -616,7 +616,7 @@ export default function MaterialInvoiceForm({
                       />
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="0"
                         type="number"
                         min={0}
                         step="any"
@@ -630,7 +630,7 @@ export default function MaterialInvoiceForm({
                       {row.unit || "—"}
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="0"
                         type="number"
                         min={0}
                         step="any"
@@ -644,7 +644,7 @@ export default function MaterialInvoiceForm({
                       ₹ {Number(row.amount || 0).toFixed(2)}
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="0"
                         type="number"
                         min={0}
                         max={100}
@@ -664,7 +664,7 @@ export default function MaterialInvoiceForm({
                       ₹ {Number(row.taxableAmount || 0).toFixed(2)}
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="0"
                         type="number"
                         min={0}
                         max={100}
@@ -681,7 +681,7 @@ export default function MaterialInvoiceForm({
                       ₹ {Number(row.sgstAmount || 0).toFixed(2)}
                     </td>
                     <td className="py-2 px-3">
-                      <input
+                      <input aria-label="0"
                         type="number"
                         min={0}
                         max={100}
@@ -775,7 +775,7 @@ export default function MaterialInvoiceForm({
                 <span className="col-span-4 text-slate-600 dark:text-slate-300 font-semibold">
                   TDS %
                 </span>
-                <input
+                <input aria-label="0"
                   type="number"
                   min={0}
                   step="any"
@@ -793,7 +793,7 @@ export default function MaterialInvoiceForm({
                 <span className="col-span-4 text-slate-600 dark:text-slate-300 font-semibold">
                   TCS %
                 </span>
-                <input
+                <input aria-label="0"
                   type="number"
                   min={0}
                   step="any"
@@ -828,7 +828,7 @@ export default function MaterialInvoiceForm({
                 <span className="col-span-4 text-blue-600 dark:text-blue-400 font-semibold">
                   Round Off
                 </span>
-                <input
+                <input aria-label="0"
                   type="number"
                   step="any"
                   value={roundOff || ""}
@@ -874,7 +874,7 @@ export default function MaterialInvoiceForm({
               <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
                 Consignee Name
               </label>
-              <input
+              <input aria-label="Consignee Name"
                 type="text"
                 value={consigneeName}
                 onChange={(e) => setConsigneeName(e.target.value)}
@@ -887,7 +887,7 @@ export default function MaterialInvoiceForm({
               <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">
                 Remarks
               </label>
-              <input
+              <input aria-label="Remarks"
                 type="text"
                 value={remarks}
                 onChange={(e) => setRemarks(e.target.value)}
@@ -902,7 +902,7 @@ export default function MaterialInvoiceForm({
               <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                 Prepared By
               </label>
-              <input
+              <input aria-label="Prepared By"
                 type="text"
                 value={preparedBy}
                 readOnly

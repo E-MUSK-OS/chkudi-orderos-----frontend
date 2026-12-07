@@ -421,7 +421,7 @@ export default function PacketsDetailsModal({
                               {idx + 1}
                             </td>
                             <td className={tdClass}>
-                              <input
+                              <input aria-label="0"
                                 type="number"
                                 step="1"
                                 value={row.packets || ""}
@@ -435,7 +435,7 @@ export default function PacketsDetailsModal({
                               />
                             </td>
                             <td className={tdClass}>
-                              <input
+                              <input aria-label="0"
                                 type="number"
                                 step="0.01"
                                 value={row.qtyPerPacket || ""}
@@ -449,7 +449,7 @@ export default function PacketsDetailsModal({
                               />
                             </td>
                             <td className={tdClass}>
-                              <input
+                              <input aria-label="0"
                                 type="number"
                                 step="0.01"
                                 value={row.rate || ""}
@@ -468,7 +468,7 @@ export default function PacketsDetailsModal({
                               </div>
                             </td>
                             <td className={tdClass}>
-                              <input
+                              <input aria-label="Input field"
                                 type="text"
                                 value={row.unit}
                                 onChange={(e) =>
@@ -530,7 +530,7 @@ export default function PacketsDetailsModal({
                       Available Basket(s)
                     </span>
                     <div className="flex items-center gap-2">
-                      <input
+                      <input aria-label="Scan Basket Barcode"
                         type="text"
                         value={scanBasketInput}
                         onChange={(e) => setScanBasketInput(e.target.value)}
@@ -617,7 +617,7 @@ export default function PacketsDetailsModal({
                       Issue Basket(s)
                     </span>
                     <div className="flex items-center gap-2">
-                      <input
+                      <input aria-label="Scan Basket Barcode"
                         type="text"
                         value={removeBasketInput}
                         onChange={(e) => setRemoveBasketInput(e.target.value)}

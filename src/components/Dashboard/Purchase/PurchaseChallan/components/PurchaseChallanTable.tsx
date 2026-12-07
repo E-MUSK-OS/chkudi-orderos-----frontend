@@ -258,7 +258,7 @@ export default function PurchaseChallanTable({
               {/* 2. Checkbox */}
               {isColVisible("checkbox") && (
                 <th className="px-3 py-3.5 text-center w-10">
-                  <input
+                  <input aria-label="Select item"
                     type="checkbox"
                     checked={
                       paginatedChallans.length > 0 &&
@@ -461,7 +461,7 @@ export default function PurchaseChallanTable({
                     {/* 2. Checkbox */}
                     {isColVisible("checkbox") && (
                       <td className="px-3 py-3 text-center">
-                        <input
+                        <input aria-label="Select item"
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelectOne(ch.id)}

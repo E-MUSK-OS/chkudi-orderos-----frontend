@@ -250,7 +250,7 @@ export default function PartyDetailsPendingChallansDrawer({
                 <div className="absolute top-full left-0 right-0 mt-1 z-50 p-2 bg-white dark:bg-[#171C28] border border-slate-200 dark:border-white/[0.1] rounded-2xl shadow-xl max-h-64 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-100">
                   <div className="relative mb-2 shrink-0">
                     <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
+                    <input aria-label="Search supplier"
                       type="text"
                       autoFocus
                       value={supplierSearch}
@@ -389,7 +389,7 @@ export default function PartyDetailsPendingChallansDrawer({
                 <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#0B0E14] text-[#6A4D1D] dark:text-[#E8C16D] font-bold divide-x divide-[#F5E6BE] dark:divide-white/[0.08]">
                   <th className="w-10 px-2 py-2 text-center">No.</th>
                   <th className="w-10 px-2 py-2 text-center">
-                    <input
+                    <input aria-label="Select item"
                       type="checkbox"
                       checked={
                         pendingChallans.length > 0 &&
@@ -445,7 +445,7 @@ export default function PartyDetailsPendingChallansDrawer({
                           className="px-2 py-2 text-center"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <input
+                          <input aria-label="Select item"
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => handleToggleChallan(challan.id)}

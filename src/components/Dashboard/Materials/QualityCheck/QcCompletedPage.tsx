@@ -199,7 +199,7 @@ export default function QcCompletedPage() {
                 {barcodeOpen && (
                   <div className="relative flex-1 md:w-64 min-w-0 animate-in fade-in slide-in-from-right-2 duration-150">
                     <Barcode className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
+                    <input aria-label="Scan or enter barcode"
                       type="text"
                       autoFocus
                       value={filters.search}

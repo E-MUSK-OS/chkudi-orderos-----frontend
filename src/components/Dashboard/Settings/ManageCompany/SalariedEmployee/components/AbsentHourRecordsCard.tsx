@@ -316,7 +316,7 @@ export default function AbsentHourRecordsCard({
                                   size={13}
                                   className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#B88728] dark:text-[#E8C16D]"
                                 />
-                                <input
+                                <input aria-label="DD-MM-YYYY – DD-MM-YYYY"
                                   type="text"
                                   value={rec.periodString || ""}
                                   onChange={(e) =>
@@ -347,7 +347,7 @@ export default function AbsentHourRecordsCard({
 
                           {/* Absent Hour */}
                           <td className="py-2.5 px-3 text-center align-top">
-                            <input
+                            <input aria-label="Absent Hr"
                               type="number"
                               step="0.1"
                               min="0"
@@ -366,7 +366,7 @@ export default function AbsentHourRecordsCard({
 
                           {/* Overtime Hour */}
                           <td className="py-2.5 px-3 text-center align-top">
-                            <input
+                            <input aria-label="Overtime Hr"
                               type="number"
                               step="0.1"
                               min="0"

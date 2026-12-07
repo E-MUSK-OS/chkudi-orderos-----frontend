@@ -300,7 +300,7 @@ export default function StockAssessmentCreatePage() {
                           </div>
                         </td>
                         <td className={`${tdCls} text-right`}>
-                          <input
+                          <input aria-label="Enter number"
                             type="number"
                             step="any"
                             value={row.realStock}
@@ -333,7 +333,7 @@ export default function StockAssessmentCreatePage() {
                           </div>
                         </td>
                         <td className={tdCls}>
-                          <input
+                          <input aria-label="Remark"
                             type="text"
                             value={row.remarks || ""}
                             onChange={(e) =>

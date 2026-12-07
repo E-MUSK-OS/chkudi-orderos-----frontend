@@ -103,7 +103,7 @@ export default function GalleryPriceRangePopover({
         </div>
 
         {/* Min Range Input */}
-        <input
+        <input aria-label="Input field"
           type="range"
           min={minBound}
           max={safeMaxBound}
@@ -117,7 +117,7 @@ export default function GalleryPriceRangePopover({
         />
 
         {/* Max Range Input */}
-        <input
+        <input aria-label="Input field"
           type="range"
           min={minBound}
           max={safeMaxBound}

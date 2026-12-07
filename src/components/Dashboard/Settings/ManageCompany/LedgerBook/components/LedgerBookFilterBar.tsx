@@ -121,7 +121,7 @@ export default function LedgerBookFilterBar({
         {/* Ledger Name Pill Search */}
         <div className="relative w-full sm:w-auto sm:flex-1 sm:min-w-[200px] sm:max-w-xs">
           <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-          <input
+          <input aria-label="Ledger Name"
             type="text"
             value={filters.ledgerName}
             onChange={(e) => onFilterChange("ledgerName", e.target.value)}
@@ -169,7 +169,7 @@ export default function LedgerBookFilterBar({
         {/* Global Search Pill Input */}
         <div className="relative flex-1 min-w-0 sm:min-w-[240px]">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#B88728] dark:text-[#E8C16D]" />
-          <input
+          <input aria-label="Global search"
             type="text"
             value={filters.search}
             onChange={(e) => onFilterChange("search", e.target.value)}

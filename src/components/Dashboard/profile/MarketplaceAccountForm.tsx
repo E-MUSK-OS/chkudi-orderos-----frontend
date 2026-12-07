@@ -160,7 +160,7 @@ export default function MarketplaceAccountForm({
   };
 
   return (
-    <form
+    <form name="marketplace-account-form"
       onSubmit={handleSubmit}
       className="space-y-5 sm:space-y-6 py-2 sm:py-4 px-0.5 sm:px-1"
     >

@@ -664,7 +664,7 @@ export default function StockAnalysis() {
               )}
 
               {/* Hidden File Input */}
-              <input
+              <input aria-label="Upload file"
                 ref={ordersInputRef}
                 type="file"
                 hidden
@@ -862,7 +862,7 @@ export default function StockAnalysis() {
               )}
 
               {/* Hidden File Input */}
-              <input
+              <input aria-label="Upload file"
                 ref={returnsInputRef}
                 type="file"
                 hidden
@@ -935,7 +935,7 @@ export default function StockAnalysis() {
                 <div className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 dark:text-slate-500">
                   <Search size={18} />
                 </div>
-                <input
+                <input aria-label="Search SKU or Brand"
                   type="text"
                   placeholder="Search SKU or Brand..."
                   value={searchTerm}

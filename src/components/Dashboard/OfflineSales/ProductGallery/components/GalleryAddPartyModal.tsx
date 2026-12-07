@@ -117,12 +117,12 @@ export default function GalleryAddPartyModal({
         </div>
 
         {/* Form matching img-2 */}
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <form name="gallery-add-party-modal-form" onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
             <label className={FIELD_LABEL_CLASS}>
               Name <span className="text-rose-500">*</span>
             </label>
-            <input
+            <input aria-label="Name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -137,7 +137,7 @@ export default function GalleryAddPartyModal({
             <label className={FIELD_LABEL_CLASS}>
               Contact No. <span className="text-rose-500">*</span>
             </label>
-            <input
+            <input aria-label="Contact No."
               type="tel"
               inputMode="numeric"
               maxLength={15}
@@ -153,7 +153,7 @@ export default function GalleryAddPartyModal({
             <label className={FIELD_LABEL_CLASS}>
               City <span className="text-rose-500">*</span>
             </label>
-            <input
+            <input aria-label="City"
               type="text"
               value={city}
               onChange={(e) => setCity(e.target.value)}

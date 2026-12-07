@@ -57,12 +57,12 @@ export default function AddGroupModal({
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+        <form name="add-group-modal-form" onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               Field Group Name <span className="text-red-500">*</span>
             </label>
-            <input
+            <input aria-label="Field Group Name"
               type="text"
               required
               value={groupName}
@@ -80,7 +80,7 @@ export default function AddGroupModal({
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               First Option Value <span className="text-slate-400 font-normal">(Optional)</span>
             </label>
-            <input
+            <input aria-label="First Option Value (Optional)"
               type="text"
               value={initialValue}
               onChange={(e) => setInitialValue(e.target.value)}

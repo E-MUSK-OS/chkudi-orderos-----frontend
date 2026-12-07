@@ -612,7 +612,7 @@ export default function MaterialForm({
 
   return (
     <>
-    <form
+    <form name="material-form"
       id={readOnly ? undefined : "material-form"}
       onSubmit={readOnly ? (e) => e.preventDefault() : handleSubmit(onSubmit)}
       className="w-full space-y-6"
@@ -649,7 +649,7 @@ export default function MaterialForm({
                   <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                     SKU <span className="text-rose-500">*</span>
                   </label>
-                  <input
+                  <input aria-label="SKU"
                     {...field}
                     value={field.value ?? ""}
                     onChange={(e) => {
@@ -679,7 +679,7 @@ export default function MaterialForm({
                   <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                     Master SKU <span className="text-rose-500">*</span>
                   </label>
-                  <input
+                  <input aria-label="Master SKU"
                     {...field}
                     placeholder="e.g. FAB-COTTON-01"
                     className={cn(
@@ -704,7 +704,7 @@ export default function MaterialForm({
                   <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                     Name <span className="text-rose-500">*</span>
                   </label>
-                  <input
+                  <input aria-label="Name"
                     {...field}
                     placeholder="e.g. 100% Cotton Poplin"
                     className={cn(
@@ -808,7 +808,7 @@ export default function MaterialForm({
                   name="width"
                   control={control}
                   render={({ field }) => (
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       step="any"
                       {...field}
@@ -824,7 +824,7 @@ export default function MaterialForm({
                   name="widthRangeFrom"
                   control={control}
                   render={({ field }) => (
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       step="any"
                       {...field}
@@ -841,7 +841,7 @@ export default function MaterialForm({
                   name="widthRangeTo"
                   control={control}
                   render={({ field }) => (
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       step="any"
                       {...field}
@@ -869,7 +869,7 @@ export default function MaterialForm({
                   name="gsm"
                   control={control}
                   render={({ field }) => (
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       step="any"
                       {...field}
@@ -885,7 +885,7 @@ export default function MaterialForm({
                   name="gsmRangeFrom"
                   control={control}
                   render={({ field }) => (
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       step="any"
                       {...field}
@@ -902,7 +902,7 @@ export default function MaterialForm({
                   name="gsmRangeTo"
                   control={control}
                   render={({ field }) => (
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       step="any"
                       {...field}
@@ -985,7 +985,7 @@ export default function MaterialForm({
                       control={control}
                       name={`attributes.${index}.attributeName`}
                       render={({ field }) => (
-                        <input
+                        <input aria-label="e.g. Storage, RAM, Material, Weight"
                           {...field}
                           value={field.value ?? ""}
                           placeholder="e.g. Storage, RAM, Material, Weight..."
@@ -1054,7 +1054,7 @@ export default function MaterialForm({
                         }
 
                         return (
-                          <input
+                          <input aria-label="Enter value(s), e.g. Cotton, Silk, 128GB"
                             {...field}
                             value={field.value ?? ""}
                             placeholder="Enter value(s), e.g. Cotton, Silk, 128GB..."
@@ -1150,7 +1150,7 @@ export default function MaterialForm({
                   <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                     HSN Code <span className="text-rose-500">*</span>
                   </label>
-                  <input
+                  <input aria-label="HSN Code"
                     {...field}
                     placeholder="e.g. 5208"
                     className={cn(
@@ -1175,7 +1175,7 @@ export default function MaterialForm({
                   <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                     Less (%).
                   </label>
-                  <input
+                  <input aria-label="Less (%)."
                     type="number"
                     step="any"
                     {...field}
@@ -1272,7 +1272,7 @@ export default function MaterialForm({
                 <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                   Description
                 </label>
-                <textarea
+                <textarea aria-label="Description"
                   {...field}
                   rows={4}
                   placeholder="Describe material key points..."
@@ -1324,7 +1324,7 @@ export default function MaterialForm({
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs sm:text-sm">
                       ₹
                     </span>
-                    <input
+                    <input aria-label="Material Cost"
                       type="number"
                       step="any"
                       {...field}
@@ -1354,7 +1354,7 @@ export default function MaterialForm({
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs sm:text-sm">
                       ₹
                     </span>
-                    <input
+                    <input aria-label="MRP"
                       type="number"
                       step="any"
                       {...field}
@@ -1379,7 +1379,7 @@ export default function MaterialForm({
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs sm:text-sm">
                       ₹
                     </span>
-                    <input
+                    <input aria-label="Sales Rate"
                       type="number"
                       step="any"
                       {...field}
@@ -1405,7 +1405,7 @@ export default function MaterialForm({
                   <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                     Re-Order Level Stock
                   </label>
-                  <input
+                  <input aria-label="Re-Order Level Stock"
                     type="number"
                     step="any"
                     {...field}

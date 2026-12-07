@@ -101,7 +101,7 @@ export default function ReportPartySelect({
               size={13}
               className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
             />
-            <input
+            <input aria-label="Search party"
               ref={inputRef}
               type="text"
               value={search}

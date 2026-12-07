@@ -51,7 +51,7 @@ export default function QuantityInput({
         <Minus size={14} />
       </button>
 
-      <input
+      <input aria-label="Enter number"
         type="number"
         min={1}
         max={max}

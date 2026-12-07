@@ -2584,7 +2584,7 @@ export default function FlipkartResultView() {
                 <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FAF0D4] dark:bg-[#251E11] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/40">
                   <Zap className="h-3.5 w-3.5 animate-pulse" />
                 </div>
-                <input
+                <input aria-label="Input field"
                   ref={autoPrintInputRef}
                   type="text"
                   placeholder={
@@ -2665,7 +2665,7 @@ export default function FlipkartResultView() {
                     <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
                       <Search className="h-3.5 w-3.5" />
                     </div>
-                    <input
+                    <input aria-label="Search Order ID, Invoice #, ASIN, AWB, Customer"
                       type="text"
                       placeholder="Search Order ID, Invoice #, ASIN, AWB, Customer..."
                       value={searchQuery}

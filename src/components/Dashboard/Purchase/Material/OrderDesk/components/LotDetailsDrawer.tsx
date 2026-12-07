@@ -223,19 +223,19 @@ export default function LotDetailsDrawer({
 
         {/* Optional Add Lot Form */}
         {showAddForm && (
-          <form
+          <form name="lot-details-drawer-form"
             onSubmit={handleCreateLot}
             className="px-5 sm:px-6 py-4 bg-slate-50 dark:bg-[#111726] border-b border-slate-200 dark:border-white/[0.08] space-y-3"
           >
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
-              <input
+              <input aria-label="Lot No (auto if blank)"
                 type="text"
                 value={lotNo}
                 onChange={(e) => setLotNo(e.target.value)}
                 placeholder="Lot No (auto if blank)"
                 className="h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
-              <input
+              <input aria-label="Master SKU *"
                 type="text"
                 required
                 value={masterSku}
@@ -243,7 +243,7 @@ export default function LotDetailsDrawer({
                 placeholder="Master SKU *"
                 className="h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
-              <input
+              <input aria-label="Product SKU *"
                 type="text"
                 required
                 value={productSku}
@@ -251,7 +251,7 @@ export default function LotDetailsDrawer({
                 placeholder="Product SKU *"
                 className="h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
-              <input
+              <input aria-label="Quantity"
                 type="number"
                 min={0}
                 step="any"
@@ -260,7 +260,7 @@ export default function LotDetailsDrawer({
                 placeholder="Quantity"
                 className="h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
-              <select
+              <select aria-label="Select option"
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
                 className="h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
@@ -301,7 +301,7 @@ export default function LotDetailsDrawer({
                   key={idx}
                   className="grid grid-cols-[100px_1fr_90px_90px_32px] gap-2 items-center text-xs"
                 >
-                  <select
+                  <select aria-label="Select option"
                     value={r.category}
                     onChange={(e) =>
                       setReqs((prev) =>
@@ -346,7 +346,7 @@ export default function LotDetailsDrawer({
                     buttonClassName="w-full justify-between h-8 px-2.5 text-xs rounded-lg border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   />
 
-                  <input
+                  <input aria-label="Req Qty"
                     type="number"
                     min={0}
                     step="any"
@@ -364,7 +364,7 @@ export default function LotDetailsDrawer({
                     className="h-8 px-2 text-right font-mono rounded-lg border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   />
 
-                  <input
+                  <input aria-label="Issue Qty"
                     type="number"
                     min={0}
                     step="any"
@@ -417,7 +417,7 @@ export default function LotDetailsDrawer({
                 <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
                   <th className="py-3 px-3 w-12">No.</th>
                   <th className="py-3 px-3 text-center w-10">
-                    <input
+                    <input aria-label="Select item"
                       type="checkbox"
                       checked={allSelected}
                       onChange={(e) => handleToggleAll(e.target.checked)}
@@ -469,7 +469,7 @@ export default function LotDetailsDrawer({
                         className="py-3 px-3 text-center"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <input
+                        <input aria-label="Select item"
                           type="checkbox"
                           checked={lot.isSelected}
                           onChange={() => handleToggleOne(lot)}

@@ -75,7 +75,7 @@ const InventoryToolbar = ({
         <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] text-[#B88728] shrink-0 border border-[#E8C16D]/30 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:border-[#F5C451]/30">
           <Search className="h-3.5 w-3.5" />
         </div>
-        <input
+        <input aria-label="Search Product / SKU"
           type="text"
           placeholder="Search Product / SKU..."
           value={filters.search ?? ""}

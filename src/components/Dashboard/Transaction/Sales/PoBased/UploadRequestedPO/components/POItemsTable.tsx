@@ -740,7 +740,7 @@ export default function POItemsTable({
         {/* Left: Search Bar */}
         <div className="relative w-full sm:w-64 shrink-0">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-          <input
+          <input aria-label="Search in all columns"
             type="text"
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
@@ -770,7 +770,7 @@ export default function POItemsTable({
             </div>
 
             {/* Input field */}
-            <input
+            <input aria-label="Scan ASIN Barcode (e.g. B0FTG237SS)"
               ref={scanInputRef}
               type="text"
               value={scanInput}

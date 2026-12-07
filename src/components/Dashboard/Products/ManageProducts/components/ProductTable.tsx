@@ -252,7 +252,7 @@ export default function ProductTable({
           <tr>
             <th className="px-4 py-3.5 text-center w-12">
               <div className="flex items-center justify-center">
-                <input
+                <input aria-label="Select all products on this page"
                   type="checkbox"
                   checked={isAllCurrentPageSelected}
                   ref={(el) => {
@@ -309,7 +309,7 @@ export default function ProductTable({
                 >
                   <td className="px-4 py-3.5 text-center w-12 align-middle">
                     <div className="flex items-center justify-center">
-                      <input
+                      <input aria-label="Select item"
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => onToggleSelect?.(product.id)}

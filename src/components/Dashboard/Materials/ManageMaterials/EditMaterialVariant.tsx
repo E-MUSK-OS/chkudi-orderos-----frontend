@@ -588,7 +588,7 @@ export default function EditMaterialVariant({
             activeTab !== "variants" && "hidden"
           )}
         >
-          <form
+          <form name="edit-material-variant-form"
             id="edit-material-variant-form"
             onSubmit={handleSubmit}
             className="space-y-3.5 text-slate-900 dark:text-white"
@@ -666,7 +666,7 @@ export default function EditMaterialVariant({
                     </div>
                   )}
 
-                  <input
+                  <input aria-label="Variant Image"
                     ref={fileInputRef}
                     type="file"
                     accept="image/*"
@@ -788,7 +788,7 @@ export default function EditMaterialVariant({
               {hasSizeAttribute && (
                 <div className="space-y-1.5">
                   <label className={LABEL_CLASS}>Size</label>
-                  <input
+                  <input aria-label="Size"
                     value={editSize}
                     onChange={(e) => setEditSize(e.target.value)}
                     placeholder="e.g. M, L, 32"
@@ -805,7 +805,7 @@ export default function EditMaterialVariant({
                 <label className={LABEL_CLASS}>
                   Variant SKU <span className="text-rose-500">*</span>
                 </label>
-                <input
+                <input aria-label="Variant SKU"
                   value={editSku}
                   onChange={(e) => setEditSku(e.target.value)}
                   placeholder="Enter Variant SKU..."
@@ -817,7 +817,7 @@ export default function EditMaterialVariant({
               {/* Rack Address */}
               <div className="space-y-1.5">
                 <label className={LABEL_CLASS}>Rack Address</label>
-                <input
+                <input aria-label="Rack Address"
                   value={editRackAddress}
                   onChange={(e) => setEditRackAddress(e.target.value)}
                   placeholder="e.g. A-12"
@@ -849,7 +849,7 @@ export default function EditMaterialVariant({
                     return (
                       <div key={key} className="space-y-1.5">
                         <label className={LABEL_CLASS}>{attr.attributeName}</label>
-                        <input
+                        <input aria-label="Input field"
                           value={editExtraAttrs[key] ?? ""}
                           onChange={(e) =>
                             setEditExtraAttrs((prev) => ({

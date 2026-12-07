@@ -299,7 +299,7 @@ export default function DatePicker({
     return (
       <div className={cn("relative w-full", className)}>
         <div className="relative">
-          <input
+          <input aria-label="Input field"
             type="text"
             disabled={disabled}
             maxLength={10}

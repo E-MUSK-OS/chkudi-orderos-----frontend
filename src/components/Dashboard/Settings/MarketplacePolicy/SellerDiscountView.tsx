@@ -218,7 +218,7 @@ export default function SellerDiscountView() {
         </div>
 
         {/* Inline Add Form Card */}
-        <form
+        <form name="seller-discount-view-form"
           onSubmit={handleAdd}
           className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 shadow-xs"
         >
@@ -297,7 +297,7 @@ export default function SellerDiscountView() {
               <label className="block text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] mb-1.5 whitespace-nowrap">
                 Discount %
               </label>
-              <input 
+              <input aria-label="Discount %" 
                 type="number"
                 step="any"
                 min="0"
@@ -354,7 +354,7 @@ export default function SellerDiscountView() {
             </span>
             <div className="relative w-full sm:w-64">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
+              <input aria-label="Search marketplace or Sub SKU"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

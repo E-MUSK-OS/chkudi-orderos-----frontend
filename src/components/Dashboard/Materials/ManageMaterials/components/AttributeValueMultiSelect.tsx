@@ -151,7 +151,7 @@ export default function AttributeValueMultiSelect({
           {options.length > 6 && (
             <div className="relative flex items-center">
               <Search className="absolute left-2.5 h-3.5 w-3.5 text-slate-400 pointer-events-none" />
-              <input
+              <input aria-label="Search options"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

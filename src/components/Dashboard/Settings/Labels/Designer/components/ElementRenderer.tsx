@@ -191,7 +191,7 @@ export function ElementRenderer({
             }}
           >
             {isEditing ? (
-              <textarea
+              <textarea aria-label="Enter text"
                 ref={textareaRef}
                 value={editValue}
                 onChange={(e) => setEditValue(e.target.value)}

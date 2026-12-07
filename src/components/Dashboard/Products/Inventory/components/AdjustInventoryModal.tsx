@@ -112,7 +112,7 @@ export default function AdjustInventoryModal({
         </div>
       }
     >
-      <form
+      <form name="adjust-inventory-modal-form"
         id="adjust-inventory-form"
         onSubmit={handleSubmit(onSubmit)}
         className="space-y-5 p-6"

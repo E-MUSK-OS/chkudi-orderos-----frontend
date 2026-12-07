@@ -357,7 +357,7 @@ export default function ProductSetStockModal({
                     {row.size}
                   </td>
                   <td className={tdCls}>
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       step={1}
@@ -371,7 +371,7 @@ export default function ProductSetStockModal({
                     />
                   </td>
                   <td className={tdCls}>
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       step="any"

@@ -322,7 +322,7 @@ export default function PurchaseChallanItemsTable({
             <Upload className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             <span>Import from Excelsheet</span>
           </button>
-          <input
+          <input aria-label="Upload file"
             type="file"
             ref={fileInputRef}
             onChange={handleImportExcel}
@@ -415,7 +415,7 @@ export default function PurchaseChallanItemsTable({
 
                   {/* 2. Product SKU. */}
                   <td className="py-1.5 px-2 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Product SKU"
                       type="text"
                       value={item.sku}
                       onChange={(e) => {
@@ -435,7 +435,7 @@ export default function PurchaseChallanItemsTable({
 
                   {/* 3. PO No. */}
                   <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="PO No."
                       type="text"
                       value={item.poNo || ""}
                       onChange={(e) =>
@@ -448,7 +448,7 @@ export default function PurchaseChallanItemsTable({
 
                   {/* 4. Size. */}
                   <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Size"
                       type="text"
                       value={item.size || ""}
                       onChange={(e) =>
@@ -461,7 +461,7 @@ export default function PurchaseChallanItemsTable({
 
                   {/* 5. Order Qty. */}
                   <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min="0"
                       value={item.orderedQty === undefined || item.orderedQty === null ? "" : item.orderedQty}
@@ -476,7 +476,7 @@ export default function PurchaseChallanItemsTable({
 
                   {/* 6. Pending Qty. */}
                   <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min="0"
                       value={item.pendingQty === undefined || item.pendingQty === null ? "" : item.pendingQty}
@@ -491,7 +491,7 @@ export default function PurchaseChallanItemsTable({
 
                   {/* 7. Detail. */}
                   <td className="py-1.5 px-2 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Detail / Particulars"
                       type="text"
                       value={item.name}
                       onChange={(e) =>
@@ -504,7 +504,7 @@ export default function PurchaseChallanItemsTable({
 
                   {/* 8. Received Qty. */}
                   <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min="0"
                       value={item.receivedQty === undefined || item.receivedQty === null ? "" : item.receivedQty}
@@ -519,7 +519,7 @@ export default function PurchaseChallanItemsTable({
 
                   {/* 9. Rate. */}
                   <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       step="0.01"
                       min="0"
@@ -602,7 +602,7 @@ export default function PurchaseChallanItemsTable({
             <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
               Prepared By
             </label>
-            <input
+            <input aria-label="Prepared By"
               type="text"
               value={preparedBy}
               readOnly
@@ -656,7 +656,7 @@ export default function PurchaseChallanItemsTable({
             >
               Additional Expense.
             </button>
-            <input
+            <input aria-label="0"
               type="number"
               step="0.01"
               min="0"
@@ -674,7 +674,7 @@ export default function PurchaseChallanItemsTable({
             <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
               Courier Partner.
             </label>
-            <input
+            <input aria-label="Courier Partner."
               type="text"
               value={courierPartner}
               onChange={(e) => onChangeCourierPartner(e.target.value)}

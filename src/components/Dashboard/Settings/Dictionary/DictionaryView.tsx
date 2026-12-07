@@ -190,7 +190,7 @@ export default function DictionaryView() {
               1. Add new Pincode with State
             </label>
             <div className="flex flex-wrap items-center gap-2.5">
-              <input
+              <input aria-label="1. Add new Pincode with State"
                 type="text"
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value)}
@@ -244,7 +244,7 @@ export default function DictionaryView() {
                 className="w-full sm:w-56"
                 buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
-              <input
+              <input aria-label="2. Add Marketplace Invoice Prefix"
                 type="text"
                 value={invoicePrefix}
                 onChange={(e) => setInvoicePrefix(e.target.value)}
@@ -296,7 +296,7 @@ export default function DictionaryView() {
                 className="w-full sm:w-56"
                 buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
-              <input
+              <input aria-label="3. Add Amazon Payment Description."
                 type="text"
                 value={paymentDescription}
                 onChange={(e) => setPaymentDescription(e.target.value)}
@@ -341,21 +341,21 @@ export default function DictionaryView() {
                 className="w-full sm:w-56"
                 buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
-              <input
+              <input aria-label="4. Add Marketplace Commission Invoice Particular."
                 type="text"
                 value={particulars}
                 onChange={(e) => setParticulars(e.target.value)}
                 placeholder="Particulars"
                 className="w-full sm:w-44 h-9 px-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
-              <input
+              <input aria-label="4. Add Marketplace Commission Invoice Particular."
                 type="text"
                 value={hsnCode}
                 onChange={(e) => setHsnCode(e.target.value)}
                 placeholder="HSN Code"
                 className="w-full sm:w-32 h-9 px-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
-              <input
+              <input aria-label="4. Add Marketplace Commission Invoice Particular."
                 type="number"
                 min={0}
                 step="any"
@@ -411,7 +411,7 @@ export default function DictionaryView() {
               5. Add new OCMarketplaceStates
             </label>
             <div className="flex flex-wrap items-center gap-2.5">
-              <input
+              <input aria-label="5. Add new OCMarketplaceStates"
                 type="text"
                 value={ocMarketplaceState}
                 onChange={(e) => setOcMarketplaceState(e.target.value)}
@@ -487,7 +487,7 @@ export default function DictionaryView() {
 
             <div className="relative w-full sm:w-56">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
+              <input aria-label="Search saved entries"
                 type="text"
                 value={tableSearch}
                 onChange={(e) => setTableSearch(e.target.value)}

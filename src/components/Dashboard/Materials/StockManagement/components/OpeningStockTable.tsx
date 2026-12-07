@@ -253,7 +253,7 @@ export default function OpeningStockTable({
       case "openingStock":
         return (
           <td key={col.id} style={pinStyle} className={`${tdClass} ${pinCls}`}>
-            <input
+            <input aria-label="Enter number"
               type="number"
               min={0}
               step="any"
@@ -305,7 +305,7 @@ export default function OpeningStockTable({
       case "rate":
         return (
           <td key={col.id} style={pinStyle} className={`${tdClass} ${pinCls}`}>
-            <input
+            <input aria-label="Enter number"
               type="number"
               min={0}
               step="any"

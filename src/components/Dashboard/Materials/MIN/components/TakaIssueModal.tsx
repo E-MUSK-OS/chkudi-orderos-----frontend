@@ -358,7 +358,7 @@ export default function TakaIssueModal({
                   <Barcode className="w-4 h-4" />
                   Scan
                 </span>
-                <input
+                <input aria-label="Scan here"
                   type="text"
                   value={scanInput}
                   onChange={(e) => setScanInput(e.target.value)}
@@ -373,7 +373,7 @@ export default function TakaIssueModal({
                   <Barcode className="w-4 h-4" />
                   Remove Scan
                 </span>
-                <input
+                <input aria-label="Scan to remove"
                   type="text"
                   value={removeScanInput}
                   onChange={(e) => setRemoveScanInput(e.target.value)}
@@ -395,7 +395,7 @@ export default function TakaIssueModal({
                 </span>
                 <div className="flex items-center gap-2">
                   {activeTab === "basket" && (
-                    <input
+                    <input aria-label="Scan Basket Barcode"
                       type="text"
                       value={scanInput}
                       onChange={(e) => setScanInput(e.target.value)}
@@ -509,7 +509,7 @@ export default function TakaIssueModal({
                 </span>
                 <div className="flex items-center gap-2">
                   {activeTab === "basket" && (
-                    <input
+                    <input aria-label="Scan Basket Barcode"
                       type="text"
                       value={removeScanInput}
                       onChange={(e) => setRemoveScanInput(e.target.value)}
@@ -571,7 +571,7 @@ export default function TakaIssueModal({
                             {t.takaNo}
                           </td>
                           <td className={tdClass}>
-                            <input
+                            <input aria-label="Enter number"
                               type="number"
                               step="0.01"
                               value={t.qty ?? ""}
@@ -631,14 +631,14 @@ export default function TakaIssueModal({
               Quick Add Taka / Piece
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
-              <input
+              <input aria-label="Taka No."
                 type="text"
                 value={manualTakaNo}
                 onChange={(e) => setManualTakaNo(e.target.value)}
                 placeholder="Taka No."
                 className="h-9 px-3 text-xs rounded-xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
               />
-              <input
+              <input aria-label="Enter number"
                 type="number"
                 step="0.01"
                 value={manualQty}
@@ -646,21 +646,21 @@ export default function TakaIssueModal({
                 placeholder={`Qty (${unit})`}
                 className="h-9 px-3 text-xs rounded-xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
               />
-              <input
+              <input aria-label="Width"
                 type="text"
                 value={manualWidth}
                 onChange={(e) => setManualWidth(e.target.value)}
                 placeholder="Width"
                 className="h-9 px-3 text-xs rounded-xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
               />
-              <input
+              <input aria-label="GSM"
                 type="text"
                 value={manualGsm}
                 onChange={(e) => setManualGsm(e.target.value)}
                 placeholder="GSM"
                 className="h-9 px-3 text-xs rounded-xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
               />
-              <input
+              <input aria-label="Barcode"
                 type="text"
                 value={manualBarcode}
                 onChange={(e) => setManualBarcode(e.target.value)}

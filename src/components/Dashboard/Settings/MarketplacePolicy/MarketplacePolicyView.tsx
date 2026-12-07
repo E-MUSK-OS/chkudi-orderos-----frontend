@@ -317,7 +317,7 @@ export default function MarketplacePolicyView() {
                 <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                   Code
                 </span>
-                <input
+                <input aria-label="Input field"
                   type="text"
                   value={form.code}
                   readOnly
@@ -422,7 +422,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         Zonal Max. Shipping Charge [Kg.]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         step="any"
                         value={form.zonalShippingCharge}
@@ -436,7 +436,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         Tax On Shipping [%]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         step="any"
                         value={form.taxOnShipping}
@@ -451,7 +451,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         Local Max. Shipping Charge [Kg.]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         step="any"
                         value={form.localShippingCharge}
@@ -467,7 +467,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         National Max. Shipping Charge [Kg.]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         step="any"
                         value={form.nationalShippingCharge}
@@ -483,7 +483,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         PG Charge [Max.]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         step="any"
                         value={form.pgCharge}
@@ -495,7 +495,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         Tax On PG [%]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         step="any"
                         value={form.taxOnPg}
@@ -508,7 +508,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         Fullfillment Charge [Max.]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         step="any"
                         value={form.fullfillmentCharge}
@@ -522,7 +522,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         Tax On Fullfillment [%]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         step="any"
                         value={form.taxOnFullfillment}
@@ -537,7 +537,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         Other Charge [Max]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         step="any"
                         value={form.otherCharge}
@@ -551,7 +551,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         Tax On Other [%]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         step="any"
                         value={form.taxOnOther}
@@ -566,7 +566,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         Payment Due Duration [Days]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         value={form.paymentDueDuration}
                         onChange={(e) =>
@@ -579,7 +579,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         Return Pending Dues [Days]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         value={form.returnPendingDues}
                         onChange={(e) =>
@@ -593,7 +593,7 @@ export default function MarketplacePolicyView() {
                       <span className="text-slate-600 dark:text-slate-300">
                         Payment Schedule [Days]
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         value={form.paymentSchedule}
                         onChange={(e) =>
@@ -619,7 +619,7 @@ export default function MarketplacePolicyView() {
                         </strong>{" "}
                         but not received, then due days for opening claim.
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         step="any"
                         value={form.claimReturnDeliveredDays}
@@ -638,7 +638,7 @@ export default function MarketplacePolicyView() {
                         </strong>{" "}
                         for claim of Reimbursement.
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         value={form.claimRtoDispatchedDays}
                         onChange={(e) =>
@@ -657,7 +657,7 @@ export default function MarketplacePolicyView() {
                         </strong>{" "}
                         for claim of Reimbursement.
                       </span>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         value={form.claimBuyerReturnApproveDays}
                         onChange={(e) =>

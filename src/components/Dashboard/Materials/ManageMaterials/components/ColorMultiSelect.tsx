@@ -429,7 +429,7 @@ export default function ColorMultiSelect({
             {isAddingCustom && (
               <div className="p-3 bg-amber-50/50 dark:bg-[#C89B3C]/10 border-b border-amber-200/50 dark:border-white/[0.08] space-y-2.5">
                 <div className="flex items-center gap-2">
-                  <input
+                  <input aria-label="Color Name (e.g. Sage Green)"
                     ref={addInputRef}
                     type="text"
                     value={newColorName}
@@ -439,7 +439,7 @@ export default function ColorMultiSelect({
                   />
                   <div className="flex items-center gap-1.5 h-9 px-2 bg-white dark:bg-[#131926] rounded-xl border border-slate-200 dark:border-white/[0.1]">
                     <span className="text-xs font-bold text-slate-400">#</span>
-                    <input
+                    <input aria-label="Hex"
                       type="text"
                       maxLength={6}
                       value={hexInput}
@@ -447,7 +447,7 @@ export default function ColorMultiSelect({
                       placeholder="Hex"
                       className="w-14 text-xs font-mono font-bold uppercase bg-transparent outline-none text-[#0A0E1A] dark:text-white"
                     />
-                    <input
+                    <input aria-label="Pick color"
                       type="color"
                       value={customHex}
                       onChange={(e) => {

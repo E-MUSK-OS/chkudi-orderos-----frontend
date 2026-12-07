@@ -106,7 +106,7 @@ export default function AddBalanceModal({ open, onClose }: Props) {
               Amount
             </label>
 
-            <input
+            <input aria-label="Amount"
               type="number"
               min={1}
               value={amount}
@@ -172,7 +172,7 @@ export default function AddBalanceModal({ open, onClose }: Props) {
               Coupon Code (Optional)
             </label>
 
-            <input
+            <input aria-label="Coupon Code (Optional)"
               type="text"
               value={coupon}
               onChange={(e) => setCoupon(e.target.value)}

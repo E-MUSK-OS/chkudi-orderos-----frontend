@@ -648,7 +648,7 @@ export default function UpdateInventoryPage() {
           <div className="flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1 flex items-center">
               <Search className="absolute left-3.5 h-4 w-4 text-slate-400 pointer-events-none" />
-              <input
+              <input aria-label="Scan or enter ASIN barcode (e.g. B0...)"
                 ref={inputRef}
                 type="text"
                 value={scanInput}
@@ -843,7 +843,7 @@ export default function UpdateInventoryPage() {
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
-                              <input
+                              <input aria-label="Enter number"
                                 type="number"
                                 min={0}
                                 step={1}
@@ -888,7 +888,7 @@ export default function UpdateInventoryPage() {
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
-                              <input
+                              <input aria-label="Enter number"
                                 type="number"
                                 min={0}
                                 step={1}
@@ -1036,7 +1036,7 @@ export default function UpdateInventoryPage() {
                                 >
                                   <Minus className="h-3.5 w-3.5" />
                                 </button>
-                                <input
+                                <input aria-label="Enter number"
                                   type="number"
                                   min={0}
                                   step={1}
@@ -1078,7 +1078,7 @@ export default function UpdateInventoryPage() {
                                   >
                                     <Minus className="h-3.5 w-3.5" />
                                   </button>
-                                  <input
+                                  <input aria-label="Enter number"
                                     type="number"
                                     min={0}
                                     step={1}
@@ -1277,7 +1277,7 @@ export default function UpdateInventoryPage() {
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
-                            <input
+                            <input aria-label="Enter number"
                               type="number"
                               min={0}
                               step={1}
@@ -1316,7 +1316,7 @@ export default function UpdateInventoryPage() {
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
-                            <input
+                            <input aria-label="Enter number"
                               type="number"
                               min={0}
                               step={1}
@@ -1457,7 +1457,7 @@ export default function UpdateInventoryPage() {
                                 >
                                   <Minus className="h-3.5 w-3.5" />
                                 </button>
-                                <input
+                                <input aria-label="Enter number"
                                   type="number"
                                   min={0}
                                   step={1}
@@ -1503,7 +1503,7 @@ export default function UpdateInventoryPage() {
                                 >
                                   <Minus className="h-3.5 w-3.5" />
                                 </button>
-                                <input
+                                <input aria-label="Enter number"
                                   type="number"
                                   min={0}
                                   step={1}

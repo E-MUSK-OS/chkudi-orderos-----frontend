@@ -637,7 +637,7 @@ export default function MaterialReturnDebitNoteForm({
               <span>Back to List</span>
             </button>
 
-            <input
+            <input aria-label="DN/2026-2027/1"
               type="text"
               value={debitNoteNo}
               onChange={(e) => setDebitNoteNo(e.target.value)}
@@ -775,7 +775,7 @@ export default function MaterialReturnDebitNoteForm({
                         />
                       </td>
                       <td className="py-2 px-3">
-                        <input
+                        <input aria-label="Ref Invoice No."
                           type="text"
                           value={row.refInvoiceNo || ""}
                           onChange={(e) => {
@@ -793,7 +793,7 @@ export default function MaterialReturnDebitNoteForm({
                         />
                       </td>
                       <td className="py-2 px-3">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min={0}
                           step="any"
@@ -807,7 +807,7 @@ export default function MaterialReturnDebitNoteForm({
                         {row.unit || "—"}
                       </td>
                       <td className="py-2 px-3">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min={0}
                           step="any"
@@ -823,7 +823,7 @@ export default function MaterialReturnDebitNoteForm({
                         ₹ {Number(row.amount || 0).toFixed(2)}
                       </td>
                       <td className="py-2 px-3">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min={0}
                           max={100}
@@ -837,7 +837,7 @@ export default function MaterialReturnDebitNoteForm({
                         />
                       </td>
                       <td className="py-2 px-3">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min={0}
                           step="any"
@@ -856,7 +856,7 @@ export default function MaterialReturnDebitNoteForm({
                         ₹ {Number(row.taxableAmount || 0).toFixed(2)}
                       </td>
                       <td className="py-2 px-3">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min={0}
                           max={100}
@@ -873,7 +873,7 @@ export default function MaterialReturnDebitNoteForm({
                         ₹ {Number(row.sgstAmount || 0).toFixed(2)}
                       </td>
                       <td className="py-2 px-3">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min={0}
                           max={100}
@@ -890,7 +890,7 @@ export default function MaterialReturnDebitNoteForm({
                         ₹ {Number(row.cgstAmount || 0).toFixed(2)}
                       </td>
                       <td className="py-2 px-3">
-                        <input
+                        <input aria-label="0"
                           type="number"
                           min={0}
                           max={100}
@@ -954,7 +954,7 @@ export default function MaterialReturnDebitNoteForm({
 
                 <div className="relative w-52">
                   <QrCode className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
+                  <input aria-label="Scan Barcode"
                     type="text"
                     value={barcodeScan}
                     onChange={(e) => setBarcodeScan(e.target.value)}
@@ -1075,7 +1075,7 @@ export default function MaterialReturnDebitNoteForm({
                 <span className="col-span-4 text-slate-600 dark:text-slate-300 font-semibold">
                   TDS %
                 </span>
-                <input
+                <input aria-label="0"
                   type="number"
                   min={0}
                   step="any"
@@ -1093,7 +1093,7 @@ export default function MaterialReturnDebitNoteForm({
                 <span className="col-span-4 text-slate-600 dark:text-slate-300 font-semibold">
                   TCS %
                 </span>
-                <input
+                <input aria-label="0"
                   type="number"
                   min={0}
                   step="any"
@@ -1141,7 +1141,7 @@ export default function MaterialReturnDebitNoteForm({
               <label className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                 Remarks
               </label>
-              <input
+              <input aria-label="Remarks"
                 type="text"
                 value={remarks}
                 onChange={(e) => setRemarks(e.target.value)}

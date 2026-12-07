@@ -305,7 +305,7 @@ export default function JournalVoucherForm({
             <div className="absolute left-0 right-0 top-full mt-2 z-50 rounded-2xl border border-[#E7E0D2] bg-white dark:border-white/[0.08] dark:bg-[#0F1626] p-2 shadow-xl dark:shadow-black/50">
               <div className="relative mb-2">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451] pointer-events-none" />
-                <input
+                <input aria-label="Search account by name or code"
                   ref={inputRef}
                   type="text"
                   value={searchVal}
@@ -393,7 +393,7 @@ export default function JournalVoucherForm({
   };
 
   return (
-    <form id="journal-voucher-form" onSubmit={handleSubmit} className="flex flex-col gap-4 font-sans">
+    <form name="journal-voucher-form" id="journal-voucher-form" onSubmit={handleSubmit} className="flex flex-col gap-4 font-sans">
       <div className="rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-sm p-5 sm:p-7 space-y-5">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {/* LEFT COLUMN */}
@@ -406,7 +406,7 @@ export default function JournalVoucherForm({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>J.V. No.</label>
-                <input
+                <input aria-label="J.V. No."
                   type="number"
                   value={formData.voucherNo}
                   readOnly
@@ -462,7 +462,7 @@ export default function JournalVoucherForm({
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400">
                   ₹
                 </span>
-                <input
+                <input aria-label="Amount"
                   type="number"
                   step="0.01"
                   value={formData.amount}
@@ -493,7 +493,7 @@ export default function JournalVoucherForm({
 
             <div>
               <label className={labelClass}>Narration</label>
-              <textarea
+              <textarea aria-label="Narration"
                 rows={4}
                 value={formData.narration}
                 onChange={(e) => setFormData((p) => ({ ...p, narration: e.target.value }))}
@@ -505,7 +505,7 @@ export default function JournalVoucherForm({
 
             <div>
               <label className={labelClass}>Reference No.</label>
-              <input
+              <input aria-label="Reference No."
                 type="text"
                 value={formData.refNo}
                 onChange={(e) => setFormData((p) => ({ ...p, refNo: e.target.value }))}
@@ -530,7 +530,7 @@ export default function JournalVoucherForm({
           <span className="text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
             Prepared By
           </span>
-          <input
+          <input aria-label="Input field"
             type="text"
             value={formData.preparedBy}
             disabled

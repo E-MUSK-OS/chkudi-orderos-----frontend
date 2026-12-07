@@ -315,7 +315,7 @@ export default function ProductToolbar({
             <div className="grid h-5 w-5 sm:h-6 sm:w-6 place-items-center rounded-md bg-[#FFF9EC] text-[#B88728] shrink-0 border border-[#E8C16D]/30 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:border-[#F5C451]/30">
               <Search className="h-3.5 w-3.5" />
             </div>
-            <input
+            <input aria-label="Input field"
               type="text"
               placeholder={
                 importType === "asin"
@@ -490,7 +490,7 @@ export default function ProductToolbar({
         </div>
       </div>
 
-      <input
+      <input aria-label="Upload file"
         type="file"
         ref={fileInputRef}
         onChange={handleFileChange}

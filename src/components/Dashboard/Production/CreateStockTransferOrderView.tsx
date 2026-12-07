@@ -420,7 +420,7 @@ export default function CreateStockTransferOrderView() {
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Reference No.
                 </label>
-                <input
+                <input aria-label="Reference No."
                   type="text"
                   value={referenceNo}
                   onChange={(e) => setReferenceNo(e.target.value)}
@@ -521,7 +521,7 @@ export default function CreateStockTransferOrderView() {
                           </div>
                         </td>
                         <td className="py-2 px-3 text-right">
-                          <input
+                          <input aria-label="Enter number"
                             type="number"
                             min={0}
                             step="0.01"
@@ -535,7 +535,7 @@ export default function CreateStockTransferOrderView() {
                           />
                         </td>
                         <td className="py-2 px-3 text-right">
-                          <input
+                          <input aria-label="Enter number"
                             type="number"
                             min={0}
                             step="any"
@@ -623,7 +623,7 @@ export default function CreateStockTransferOrderView() {
                   <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                     Remarks.
                   </label>
-                  <input
+                  <input aria-label="Remarks."
                     type="text"
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
@@ -658,7 +658,7 @@ export default function CreateStockTransferOrderView() {
                 <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Prepared By.
                 </label>
-                <input
+                <input aria-label="Prepared By."
                   type="text"
                   value={preparedBy}
                   readOnly
@@ -748,7 +748,7 @@ export default function CreateStockTransferOrderView() {
                     <div className="absolute top-full left-0 right-0 mt-1 z-50 p-2 bg-white dark:bg-[#171C28] border border-slate-200 dark:border-white/[0.1] rounded-2xl shadow-xl max-h-64 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-100">
                       <div className="relative mb-2 shrink-0">
                         <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                        <input
+                        <input aria-label="Search party"
                           type="text"
                           autoFocus
                           value={partySearch}

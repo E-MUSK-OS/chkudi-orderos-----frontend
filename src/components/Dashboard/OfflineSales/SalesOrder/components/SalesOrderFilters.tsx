@@ -122,7 +122,7 @@ export default function SalesOrderFilters({
 
             <div className="relative flex-1 min-w-0">
               <Building2 className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
+              <input aria-label="Party"
                 type="text"
                 value={filters.party}
                 onChange={(e) => onChange("party", e.target.value)}
@@ -184,7 +184,7 @@ export default function SalesOrderFilters({
         <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full xl:w-auto xl:shrink-0 xl:flex-nowrap">
           <div className="relative w-full sm:flex-1 xl:flex-none xl:w-52">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+            <input aria-label="Global search.."
               type="text"
               value={filters.search}
               onChange={(e) => onChange("search", e.target.value)}

@@ -81,7 +81,7 @@ export default function Toolbar({
         size={17}
         className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none"
       />
-      <input
+      <input aria-label="Search Tracking ID"
         value={search}
         onChange={(e) => onSearchChange(e.target.value)}
         placeholder="Search Tracking ID..."

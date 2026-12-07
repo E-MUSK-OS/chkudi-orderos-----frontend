@@ -155,7 +155,7 @@ export default function LoginForm() {
           Sign in to pick up where you left off.
         </p>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
+        <form name="login-form" onSubmit={handleSubmit(onSubmit)} className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
           <div>
             <Input
               label="Email Address"

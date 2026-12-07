@@ -1036,7 +1036,7 @@ export default function CompanyProfileForm({
                 <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                   Legal Name. <span className="text-rose-500 font-bold ml-0.5">*</span>
                 </label>
-                <input
+                <input aria-label="Legal Name."
                   type="text"
                   value={formData.legalName || ""}
                   onChange={(e) => handleChange("legalName", e.target.value)}
@@ -1051,7 +1051,7 @@ export default function CompanyProfileForm({
                 <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                   Company Name. <span className="text-rose-500 font-bold ml-0.5">*</span>
                 </label>
-                <input
+                <input aria-label="Company Name."
                   type="text"
                   value={formData.companyName || ""}
                   onChange={(e) => handleChange("companyName", e.target.value)}
@@ -1066,7 +1066,7 @@ export default function CompanyProfileForm({
                 <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                   Brand Name.
                 </label>
-                <input
+                <input aria-label="Brand Name."
                   type="text"
                   value={formData.brandName || ""}
                   onChange={(e) => handleChange("brandName", e.target.value)}
@@ -1080,7 +1080,7 @@ export default function CompanyProfileForm({
                 <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                   Owner Name. <span className="text-rose-500 font-bold ml-0.5">*</span>
                 </label>
-                <input
+                <input aria-label="Owner Name."
                   type="text"
                   value={formData.ownerName || ""}
                   onChange={(e) => handleChange("ownerName", e.target.value)}
@@ -1095,7 +1095,7 @@ export default function CompanyProfileForm({
                 <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                   Abbreviation. <span className="text-rose-500 font-bold ml-0.5">*</span>
                 </label>
-                <input
+                <input aria-label="Abbreviation."
                   type="text"
                   value={formData.abbreviation || ""}
                   onChange={(e) => handleChange("abbreviation", e.target.value.toUpperCase())}
@@ -1134,7 +1134,7 @@ export default function CompanyProfileForm({
                 <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                   Email. <span className="text-rose-500 font-bold ml-0.5">*</span>
                 </label>
-                <input
+                <input aria-label="Email."
                   type="email"
                   value={formData.email || ""}
                   onChange={(e) => handleChange("email", e.target.value)}
@@ -1161,7 +1161,7 @@ export default function CompanyProfileForm({
                     {formData.phone ? formData.phone.length : 0}/10
                   </span>
                 </div>
-                <input
+                <input aria-label="Contact No."
                   type="text"
                   maxLength={10}
                   value={formData.phone || ""}
@@ -1177,7 +1177,7 @@ export default function CompanyProfileForm({
                 <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                   Website.
                 </label>
-                <input
+                <input aria-label="Website."
                   type="url"
                   value={formData.website || ""}
                   onChange={(e) => handleChange("website", e.target.value)}
@@ -1240,7 +1240,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Address 1. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Address 1."
                       type="text"
                       value={formData.billingAddress1 || ""}
                       onChange={(e) => handleChange("billingAddress1", e.target.value)}
@@ -1254,7 +1254,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Address 2.
                     </label>
-                    <input
+                    <input aria-label="Address 2."
                       type="text"
                       value={formData.billingAddress2 || ""}
                       onChange={(e) => handleChange("billingAddress2", e.target.value)}
@@ -1267,7 +1267,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Address 3.
                     </label>
-                    <input
+                    <input aria-label="Address 3."
                       type="text"
                       value={formData.billingAddress3 || ""}
                       onChange={(e) => handleChange("billingAddress3", e.target.value)}
@@ -1280,7 +1280,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Pincode. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Pincode."
                       type="text"
                       maxLength={6}
                       value={formData.billingPincode || ""}
@@ -1295,7 +1295,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Area. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Area."
                       type="text"
                       value={formData.billingArea || ""}
                       onChange={(e) => handleChange("billingArea", e.target.value)}
@@ -1309,7 +1309,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       City. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="City."
                       type="text"
                       value={formData.billingCity || ""}
                       onChange={(e) => handleChange("billingCity", e.target.value)}
@@ -1342,7 +1342,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Country.
                     </label>
-                    <input
+                    <input aria-label="Country."
                       type="text"
                       disabled
                       value={formData.billingCountry || "India"}
@@ -1354,7 +1354,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Contact Name. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Contact Name."
                       type="text"
                       value={formData.billingContactName || ""}
                       onChange={(e) => handleChange("billingContactName", e.target.value)}
@@ -1380,7 +1380,7 @@ export default function CompanyProfileForm({
                         {formData.billingContactNo ? formData.billingContactNo.length : 0}/10
                       </span>
                     </div>
-                    <input
+                    <input aria-label="Contact No."
                       type="text"
                       maxLength={10}
                       value={formData.billingContactNo || ""}
@@ -1417,7 +1417,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Address 1. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Address 1."
                       type="text"
                       disabled={Boolean(formData.shippingSameAsBilling)}
                       value={formData.shippingAddress1 || ""}
@@ -1432,7 +1432,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Address 2.
                     </label>
-                    <input
+                    <input aria-label="Address 2."
                       type="text"
                       disabled={Boolean(formData.shippingSameAsBilling)}
                       value={formData.shippingAddress2 || ""}
@@ -1446,7 +1446,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Address 3.
                     </label>
-                    <input
+                    <input aria-label="Address 3."
                       type="text"
                       disabled={Boolean(formData.shippingSameAsBilling)}
                       value={formData.shippingAddress3 || ""}
@@ -1460,7 +1460,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Pincode. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Pincode."
                       type="text"
                       maxLength={6}
                       disabled={Boolean(formData.shippingSameAsBilling)}
@@ -1476,7 +1476,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Area. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Area."
                       type="text"
                       disabled={Boolean(formData.shippingSameAsBilling)}
                       value={formData.shippingArea || ""}
@@ -1491,7 +1491,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       City. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="City."
                       type="text"
                       disabled={Boolean(formData.shippingSameAsBilling)}
                       value={formData.shippingCity || ""}
@@ -1530,7 +1530,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Country.
                     </label>
-                    <input
+                    <input aria-label="Country."
                       type="text"
                       disabled
                       value={formData.shippingCountry || "India"}
@@ -1542,7 +1542,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Contact Name. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Contact Name."
                       type="text"
                       disabled={Boolean(formData.shippingSameAsBilling)}
                       value={formData.shippingContactName || ""}
@@ -1569,7 +1569,7 @@ export default function CompanyProfileForm({
                         {formData.shippingContactNo ? formData.shippingContactNo.length : 0}/10
                       </span>
                     </div>
-                    <input
+                    <input aria-label="Contact No."
                       type="text"
                       maxLength={10}
                       disabled={Boolean(formData.shippingSameAsBilling)}
@@ -1638,7 +1638,7 @@ export default function CompanyProfileForm({
                         {formData.gstNumber ? formData.gstNumber.length : 0}/15
                       </span>
                     </div>
-                    <input
+                    <input aria-label="GST Number."
                       type="text"
                       maxLength={15}
                       value={formData.gstNumber || ""}
@@ -1659,7 +1659,7 @@ export default function CompanyProfileForm({
                         {formData.tanNumber ? formData.tanNumber.length : 0}/10
                       </span>
                     </div>
-                    <input
+                    <input aria-label="TAN Number."
                       type="text"
                       maxLength={10}
                       value={formData.tanNumber || ""}
@@ -1686,7 +1686,7 @@ export default function CompanyProfileForm({
                         {formData.panNumber ? formData.panNumber.length : 0}/10
                       </span>
                     </div>
-                    <input
+                    <input aria-label="PAN Number."
                       type="text"
                       maxLength={10}
                       value={formData.panNumber || ""}
@@ -1707,7 +1707,7 @@ export default function CompanyProfileForm({
                         {formData.cstNumber ? formData.cstNumber.length : 0}/11
                       </span>
                     </div>
-                    <input
+                    <input aria-label="Central Sale Tax Number."
                       type="text"
                       maxLength={11}
                       value={formData.cstNumber || ""}
@@ -1727,7 +1727,7 @@ export default function CompanyProfileForm({
                         {formData.fssaiNumber ? formData.fssaiNumber.length : 0}/14
                       </span>
                     </div>
-                    <input
+                    <input aria-label="FSSAI Number."
                       type="text"
                       maxLength={14}
                       value={formData.fssaiNumber || ""}
@@ -1766,7 +1766,7 @@ export default function CompanyProfileForm({
                         {formData.msmeNumber ? formData.msmeNumber.length : 0}/19
                       </span>
                     </div>
-                    <input
+                    <input aria-label="MSME Number."
                       type="text"
                       maxLength={19}
                       value={formData.msmeNumber || ""}
@@ -1794,7 +1794,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Bank Name. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Bank Name."
                       type="text"
                       value={formData.bankName || ""}
                       onChange={(e) => handleChange("bankName", e.target.value)}
@@ -1808,7 +1808,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Account Holder Name. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Account Holder Name."
                       type="text"
                       value={formData.accountHolderName || ""}
                       onChange={(e) => handleChange("accountHolderName", e.target.value)}
@@ -1822,7 +1822,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Account Name.
                     </label>
-                    <input
+                    <input aria-label="Account Name."
                       type="text"
                       value={formData.accountName || ""}
                       onChange={(e) => handleChange("accountName", e.target.value)}
@@ -1835,7 +1835,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Bank Account Number. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Bank Account Number."
                       type="text"
                       value={formData.accountNumber || ""}
                       onChange={(e) => handleChange("accountNumber", e.target.value)}
@@ -1849,7 +1849,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       IFSC Code. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="IFSC Code."
                       type="text"
                       maxLength={11}
                       value={formData.ifscCode || ""}
@@ -1883,7 +1883,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Branch Name. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="Branch Name."
                       type="text"
                       value={formData.branchName || ""}
                       onChange={(e) => handleChange("branchName", e.target.value)}
@@ -1897,7 +1897,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       UPI ID. <span className="text-rose-500 font-bold ml-0.5">*</span>
                     </label>
-                    <input
+                    <input aria-label="UPI ID."
                       type="text"
                       value={formData.upiId || ""}
                       onChange={(e) => handleChange("upiId", e.target.value)}
@@ -1911,7 +1911,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Client Code.
                     </label>
-                    <input
+                    <input aria-label="Client Code."
                       type="text"
                       value={formData.clientCode || ""}
                       onChange={(e) => handleChange("clientCode", e.target.value)}
@@ -1924,7 +1924,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Product Code.
                     </label>
-                    <input
+                    <input aria-label="Product Code."
                       type="text"
                       value={formData.productCode || ""}
                       onChange={(e) => handleChange("productCode", e.target.value)}
@@ -1951,7 +1951,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       TAX Invoice Prefix.
                     </label>
-                    <input
+                    <input aria-label="TAX Invoice Prefix."
                       type="text"
                       value={formData.taxInvoicePrefix || ""}
                       onChange={(e) => handleChange("taxInvoicePrefix", e.target.value.toUpperCase())}
@@ -1964,7 +1964,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       TAX Invoice Next.
                     </label>
-                    <input
+                    <input aria-label="TAX Invoice Next."
                       type="text"
                       value={formData.taxInvoiceNext || "1"}
                       onChange={(e) => handleChange("taxInvoiceNext", e.target.value)}
@@ -1977,7 +1977,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Retail Invoice Prefix.
                     </label>
-                    <input
+                    <input aria-label="Retail Invoice Prefix."
                       type="text"
                       value={formData.retailInvoicePrefix || ""}
                       onChange={(e) => handleChange("retailInvoicePrefix", e.target.value.toUpperCase())}
@@ -1990,7 +1990,7 @@ export default function CompanyProfileForm({
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                       Retail Invoice Next.
                     </label>
-                    <input
+                    <input aria-label="Retail Invoice Next."
                       type="text"
                       value={formData.retailInvoiceNext || "1"}
                       onChange={(e) => handleChange("retailInvoiceNext", e.target.value)}
@@ -2055,7 +2055,7 @@ export default function CompanyProfileForm({
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-6">
               <div>
-                <input
+                <input aria-label="Upload file"
                   type="file"
                   ref={logoInputRef}
                   onChange={handleLogoUpload}
@@ -2156,7 +2156,7 @@ export default function CompanyProfileForm({
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-6">
               <div>
-                <input
+                <input aria-label="Upload file"
                   type="file"
                   ref={signatureInputRef}
                   onChange={handleSignatureUpload}

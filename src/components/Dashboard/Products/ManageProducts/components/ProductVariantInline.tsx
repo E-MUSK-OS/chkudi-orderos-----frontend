@@ -1162,7 +1162,7 @@ export default function ProductVariantInline({
                                 </div>
                               )}
 
-                              <input
+                              <input aria-label="Upload file"
                                 type="file"
                                 accept="image/*"
                                 ref={(el) => {
@@ -1250,7 +1250,7 @@ export default function ProductVariantInline({
                             <label className="block text-[10px] font-bold text-slate-700 dark:text-slate-300">
                               Sizes (comma separated):
                             </label>
-                            <input
+                            <input aria-label="Sizes (comma separated):"
                               value={quickAddSizesInput}
                               onChange={(e) =>
                                 setQuickAddSizesInput(e.target.value)
@@ -1338,7 +1338,7 @@ export default function ProductVariantInline({
                                 }`}
                               >
                                 {isEditing ? (
-                                  <input
+                                  <input aria-label="Size"
                                     ref={(el) => {
                                       inlineFieldRefs.current[`${variant.id}:size`] = el;
                                     }}
@@ -1392,7 +1392,7 @@ export default function ProductVariantInline({
                               }`}
                             >
                               {isEditing ? (
-                                <input
+                                <input aria-label="Input field"
                                   ref={(el) => {
                                     inlineFieldRefs.current[`${variant.id}:sku`] = el;
                                   }}
@@ -1438,7 +1438,7 @@ export default function ProductVariantInline({
                               {isEditing ? (
                                 <div className="relative flex items-center justify-center">
                                   <span className="absolute left-2 text-xs text-slate-400">₹</span>
-                                  <input
+                                  <input aria-label="0.00"
                                     ref={(el) => {
                                       inlineFieldRefs.current[`${variant.id}:cost`] = el;
                                     }}
@@ -1503,7 +1503,7 @@ export default function ProductVariantInline({
                               {isEditing ? (
                                 <div className="relative flex items-center justify-center">
                                   <span className="absolute left-2 text-xs text-slate-400">₹</span>
-                                  <input
+                                  <input aria-label="0.00"
                                     ref={(el) => {
                                       inlineFieldRefs.current[`${variant.id}:mrp`] = el;
                                     }}
@@ -1588,7 +1588,7 @@ export default function ProductVariantInline({
                                 }`}
                               >
                                 {isEditing ? (
-                                  <input
+                                  <input aria-label="Input field"
                                     ref={(el) => {
                                       inlineFieldRefs.current[`${variant.id}:${attrFieldKey}`] = el;
                                     }}
@@ -1658,7 +1658,7 @@ export default function ProductVariantInline({
                                 }`}
                               >
                                 {isEditing ? (
-                                  <input
+                                  <input aria-label="ASIN"
                                     ref={(el) => {
                                       inlineFieldRefs.current[`${variant.id}:asin`] = el;
                                     }}
@@ -1699,7 +1699,7 @@ export default function ProductVariantInline({
                                 }`}
                               >
                                 {isEditing ? (
-                                  <input
+                                  <input aria-label="Myntra SKU"
                                     ref={(el) => {
                                       inlineFieldRefs.current[`${variant.id}:myntraSku`] = el;
                                     }}
@@ -1740,7 +1740,7 @@ export default function ProductVariantInline({
                                 }`}
                               >
                                 {isEditing ? (
-                                  <input
+                                  <input aria-label="FSN Code"
                                     ref={(el) => {
                                       inlineFieldRefs.current[`${variant.id}:fsnCode`] = el;
                                     }}
@@ -1781,7 +1781,7 @@ export default function ProductVariantInline({
                               }`}
                             >
                               {isEditing ? (
-                                <input
+                                <input aria-label="Rack Address"
                                   ref={(el) => {
                                     inlineFieldRefs.current[`${variant.id}:rackAddress`] = el;
                                   }}
@@ -1958,7 +1958,7 @@ export default function ProductVariantInline({
                 {/* Colour input */}
                 <td className="px-3 py-3 align-top w-[110px] min-w-[110px] text-center">
                   <div className="space-y-1">
-                    <input
+                    <input aria-label="Colour (e.g. Black)"
                       autoFocus
                       value={newColor}
                       onChange={(e) => setNewColor(e.target.value)}
@@ -1987,7 +1987,7 @@ export default function ProductVariantInline({
                 {hasSizeAttribute && (
                   <td className="px-2 py-3 align-top text-center w-[75px] min-w-[75px]">
                     <div className="space-y-1">
-                      <input
+                      <input aria-label="e.g. M, L, XL, 32"
                         value={newSizesInput}
                         onChange={(e) => setNewSizesInput(e.target.value)}
                         placeholder="e.g. M, L, XL, 32"
@@ -2080,7 +2080,7 @@ export default function ProductVariantInline({
                 <td className="px-2.5 py-3 align-top w-[100px] min-w-[95px] text-center">
                   <div className="relative flex items-center justify-center">
                     <span className="absolute left-2 text-xs text-slate-400">₹</span>
-                    <input
+                    <input aria-label="0.00"
                       type="number"
                       step="0.01"
                       value={newCost}
@@ -2113,7 +2113,7 @@ export default function ProductVariantInline({
                 <td className="px-2.5 py-3 align-top w-[100px] min-w-[95px] text-center">
                   <div className="relative flex items-center justify-center">
                     <span className="absolute left-2 text-xs text-slate-400">₹</span>
-                    <input
+                    <input aria-label="0.00"
                       type="number"
                       step="0.01"
                       value={newMrp}
@@ -2157,7 +2157,7 @@ export default function ProductVariantInline({
                       className="px-2.5 py-3 align-top text-center text-xs w-[110px] min-w-[100px]"
                     >
                       {isGender ? (
-                        <input
+                        <input aria-label="Gender"
                           value={newGender !== "" ? newGender : existingGender}
                           onChange={(e) => handleNewGenderChange(e.target.value)}
                           placeholder="Gender"
@@ -2173,7 +2173,7 @@ export default function ProductVariantInline({
                 {/* Dynamic Marketplace Columns */}
                 {showAsin && (
                   <td className="px-2.5 py-3 align-top text-center w-[110px] min-w-[105px]">
-                    <input
+                    <input aria-label="ASIN (optional)"
                       value={newAsin}
                       onChange={(e) => setNewAsin(e.target.value)}
                       placeholder="ASIN (optional)"
@@ -2184,7 +2184,7 @@ export default function ProductVariantInline({
 
                 {showMyntraSku && (
                   <td className="px-2.5 py-3 align-top text-center w-[110px] min-w-[105px]">
-                    <input
+                    <input aria-label="Myntra SKU (optional)"
                       value={newMyntraSku}
                       onChange={(e) => setNewMyntraSku(e.target.value)}
                       placeholder="Myntra SKU (optional)"
@@ -2195,7 +2195,7 @@ export default function ProductVariantInline({
 
                 {showFsnCode && (
                   <td className="px-2.5 py-3 align-top text-center w-[110px] min-w-[105px]">
-                    <input
+                    <input aria-label="FSN Code (optional)"
                       value={newFsnCode}
                       onChange={(e) => setNewFsnCode(e.target.value)}
                       placeholder="FSN Code (optional)"
@@ -2206,7 +2206,7 @@ export default function ProductVariantInline({
 
                 {/* Rack Address */}
                 <td className="px-2.5 py-3 align-top text-center w-[110px] min-w-[105px]">
-                  <input
+                  <input aria-label="Rack Address"
                     value={newRackAddress}
                     onChange={(e) => setNewRackAddress(e.target.value)}
                     placeholder="Rack Address"

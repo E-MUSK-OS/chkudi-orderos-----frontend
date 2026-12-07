@@ -100,7 +100,7 @@ export function PreviewPanel({ onSelectData, onTestPrint, className, onCloseMobi
         </button>
 
         <div className="flex gap-2">
-          <input
+          <input aria-label="Search SKU or Name"
             type="text"
             className="flex-1 bg-[#1F2937] dark:bg-[#080B11] border border-stone-700 dark:border-white/[0.1] rounded-sm dark:rounded-xl px-3 py-1.5 text-sm text-white placeholder-stone-400 focus:outline-none focus:border-[#E8C16D]"
             placeholder="Search SKU or Name..."

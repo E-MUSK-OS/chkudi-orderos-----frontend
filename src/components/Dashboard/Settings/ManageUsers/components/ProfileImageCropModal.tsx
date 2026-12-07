@@ -399,7 +399,7 @@ export default function ProfileImageCropModal({
                   <ZoomOut size={15} />
                 </button>
 
-                <input
+                <input aria-label="Input field"
                   type="range"
                   min={MIN_ZOOM}
                   max={MAX_ZOOM}

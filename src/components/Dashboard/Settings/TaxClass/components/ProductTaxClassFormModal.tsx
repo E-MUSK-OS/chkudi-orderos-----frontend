@@ -109,7 +109,7 @@ export default function ProductTaxClassFormModal({
       title={editingItem ? "Edit Product Tax Class" : "Add Product Tax Class"}
       description="Configure VAT, CST, Additional Tax, GST percentages, and applicable state."
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form name="product-tax-class-form-modal-form" onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Code */}
           <div>

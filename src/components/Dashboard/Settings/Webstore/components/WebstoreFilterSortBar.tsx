@@ -56,7 +56,7 @@ export default function WebstoreFilterSortBar({
         {/* Search Input */}
         <div className="relative flex-1 max-w-md w-full">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-slate-400" />
-          <input
+          <input aria-label="Search by store name, company or marketplace"
             type="text"
             placeholder="Search by store name, company or marketplace..."
             value={filters.search}

@@ -127,7 +127,7 @@ export default function FlipkartModal({ open, item, onClose }: Props) {
       </div>
 
       {/* Form */}
-      <form
+      <form name="flipkart-modal-form"
         id="flipkart-form"
         onSubmit={handleSubmit}
         className="px-0.5 sm:px-2 py-4 sm:py-6 space-y-4"

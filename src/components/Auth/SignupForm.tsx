@@ -110,7 +110,7 @@ export default function SignupForm() {
           Create your account to start managing orders.
         </p>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-5 sm:mt-7 space-y-3.5 sm:space-y-4">
+        <form name="signup-form" onSubmit={handleSubmit(onSubmit)} className="mt-5 sm:mt-7 space-y-3.5 sm:space-y-4">
           <div>
             <Input
               label="Full Name"
@@ -167,7 +167,7 @@ export default function SignupForm() {
 
           {/* Terms */}
           <div className="flex items-start gap-2.5 pt-1">
-            <input
+            <input aria-label="Select item"
               type="checkbox"
               {...register("terms")}
               className="

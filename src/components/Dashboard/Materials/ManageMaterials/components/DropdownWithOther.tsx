@@ -260,7 +260,7 @@ export default function DropdownWithOther({
       {/* Main Trigger / Other Input */}
       {isOtherActive && effectiveAllowOther ? (
         <div className="flex items-center gap-2">
-          <input
+          <input aria-label="Input field"
             ref={customInputRef}
             type="text"
             value={customValue}
@@ -332,7 +332,7 @@ export default function DropdownWithOther({
                 <div className="p-1 mb-1 border-b border-[#E7E0D2]/60 dark:border-white/[0.06]">
                   <div className="flex items-center gap-1.5 px-2.5 h-8 bg-white dark:bg-[#131926] rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] focus-within:border-[#E8C16D]">
                     <Search size={13} className="text-[#B88728] dark:text-[#F5C451] shrink-0" />
-                    <input
+                    <input aria-label="Search options"
                       ref={searchInputRef}
                       type="text"
                       value={searchTerm}

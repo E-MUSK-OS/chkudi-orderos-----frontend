@@ -320,7 +320,7 @@ export function TestPrintModal({
           <div className="flex items-center flex-wrap gap-2 w-full sm:w-auto relative">
             <span className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">Testing SKU: </span>
             <div className="relative">
-              <input
+              <input aria-label="Search SKU"
                 type="text"
                 value={skuInput}
                 onChange={(e) => {
@@ -478,7 +478,7 @@ export function TestPrintModal({
               >
                 <Minus size={14} />
               </button>
-              <input
+              <input aria-label="Copies"
                 type="number"
                 min={1}
                 value={copies}

@@ -122,7 +122,7 @@ export default function ImportSkuMappingModal({
             </button>
           </div>
 
-          <input
+          <input aria-label="Upload file"
             ref={inputRef}
             hidden
             type="file"

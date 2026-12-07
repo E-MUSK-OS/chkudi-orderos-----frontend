@@ -644,7 +644,7 @@ export default function MasterProductProfile() {
                 <div className="grid h-5 w-5 sm:h-6 sm:w-6 place-items-center rounded-md bg-[#FFF9EC] text-[#B88728] shrink-0 border border-[#E8C16D]/30 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:border-[#F5C451]/30">
                   <Search className="h-3.5 w-3.5" />
                 </div>
-                <input
+                <input aria-label="Global search"
                   type="text"
                   value={globalSearch}
                   onChange={(e) => {
@@ -814,7 +814,7 @@ export default function MasterProductProfile() {
                           key="select-all"
                           className="px-3 py-3.5 text-center w-11 border-r border-[#F5E6BE] dark:border-white/[0.08]"
                         >
-                          <input
+                          <input aria-label="Select all on page"
                             type="checkbox"
                             checked={
                               paginatedVariants.length > 0 &&
@@ -844,7 +844,7 @@ export default function MasterProductProfile() {
                   ))}
                   {!visibleCols.no && (
                     <th className="px-3 py-3.5 text-center w-11 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                      <input
+                      <input aria-label="Select all on page"
                         type="checkbox"
                         checked={
                           paginatedVariants.length > 0 &&
@@ -936,7 +936,7 @@ export default function MasterProductProfile() {
                                   key="select-row"
                                   className="px-3 py-3.5 text-center border-r border-[#EAE4D8]/80 dark:border-white/[0.06]"
                                 >
-                                  <input
+                                  <input aria-label="Select item"
                                     type="checkbox"
                                     checked={selectedVariantIds.includes(variant.id)}
                                     onChange={() => handleToggleSelectRow(variant.id)}
@@ -1103,7 +1103,7 @@ export default function MasterProductProfile() {
                         })}
                         {!visibleCols.no && (
                           <td className="px-3 py-3.5 text-center border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
-                            <input
+                            <input aria-label="Select item"
                               type="checkbox"
                               checked={selectedVariantIds.includes(variant.id)}
                               onChange={() => handleToggleSelectRow(variant.id)}

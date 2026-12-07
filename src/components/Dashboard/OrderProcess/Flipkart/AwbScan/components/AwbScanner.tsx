@@ -181,7 +181,7 @@ export default function AwbScanner({
           </div>
 
           <div className="relative flex items-center">
-            <input
+            <input aria-label="Scan Flipkart AWB Tracking Barcode"
               ref={inputRef}
               type="text"
               value={value}

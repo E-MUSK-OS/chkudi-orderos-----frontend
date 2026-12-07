@@ -332,7 +332,7 @@ export default function ViewProductionTargetDrawer({
                             </td>
                             <td className="py-1.5 px-2.5 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
                               {editing ? (
-                                <input
+                                <input aria-label="Enter number"
                                   type="number"
                                   min={0}
                                   value={row.qty}
@@ -565,7 +565,7 @@ export default function ViewProductionTargetDrawer({
                     SO Ref No.
                   </p>
                   {editing ? (
-                    <input
+                    <input aria-label="Input field"
                       type="text"
                       value={soRefNo}
                       onChange={(e) => setSoRefNo(e.target.value)}
@@ -582,7 +582,7 @@ export default function ViewProductionTargetDrawer({
                     Ref. Party SKU
                   </p>
                   {editing ? (
-                    <input
+                    <input aria-label="Input field"
                       type="text"
                       value={refPartySku}
                       onChange={(e) => setRefPartySku(e.target.value)}

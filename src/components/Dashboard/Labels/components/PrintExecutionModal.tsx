@@ -83,7 +83,7 @@ export default function PrintExecutionModal({
               {queue.map((item) => (
                 <tr key={item.rowId} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.06] transition-colors">
                   <td className="px-4 py-3 text-center border-r border-[#E7E0D2] dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Select item"
                       type="checkbox"
                       checked={selectedForPrint.has(item.rowId)}
                       onChange={(e) => toggleQueueRow(item.rowId, e.target.checked)}

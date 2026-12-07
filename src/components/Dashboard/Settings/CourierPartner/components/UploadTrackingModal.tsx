@@ -93,7 +93,7 @@ export default function UploadTrackingModal({
       description={`Current available (free) tracking numbers: ${totalFree}`}
       icon={<FileSpreadsheet className="h-5 w-5" />}
     >
-      <form onSubmit={handleUpload} className="space-y-4">
+      <form name="upload-tracking-modal-form" onSubmit={handleUpload} className="space-y-4">
         {/* File Upload Dropzone */}
         <div>
           <label

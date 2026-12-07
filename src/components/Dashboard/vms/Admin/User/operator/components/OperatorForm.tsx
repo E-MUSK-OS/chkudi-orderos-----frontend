@@ -75,7 +75,7 @@ const OperatorForm: React.FC<OperatorFormProps> = ({
   }, [form, mode, operator]);
 
   return (
-    <form
+    <form name="operator-form"
       onSubmit={form.handleSubmit((values) => {
         if (mode === "create") {
           onSubmit(values as CreateOperatorPayload);
@@ -126,7 +126,7 @@ const OperatorForm: React.FC<OperatorFormProps> = ({
             </span>
           </div>
 
-          <input
+          <input aria-label="Select item"
             type="checkbox"
             className="h-5 w-5 accent-[#E8C16D] cursor-pointer"
             checked={

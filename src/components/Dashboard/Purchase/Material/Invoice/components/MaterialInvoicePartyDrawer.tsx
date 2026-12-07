@@ -218,7 +218,7 @@ export default function MaterialInvoicePartyDrawer({
                 <div className="absolute left-0 right-0 mt-1.5 z-50 rounded-xl border border-slate-200 dark:border-white/[0.12] bg-white dark:bg-[#0B0E14] shadow-2xl overflow-hidden">
                   <div className="p-2 border-b border-slate-100 dark:border-white/[0.06] flex items-center gap-2">
                     <Search className="w-3.5 h-3.5 text-slate-400" />
-                    <input
+                    <input aria-label="Search party"
                       type="text"
                       autoFocus
                       value={partySearch}
@@ -319,7 +319,7 @@ export default function MaterialInvoicePartyDrawer({
                   <tr className="bg-[#FFF9EC] dark:bg-[#1D253B] text-[#6A4D1D] dark:text-slate-300 border-b border-slate-200 dark:border-white/[0.06] text-[11px] font-bold whitespace-nowrap">
                     <th className="py-2.5 px-3 w-12">No.</th>
                     <th className="py-2.5 px-2 w-8 text-center">
-                      <input
+                      <input aria-label="Select item"
                         type="checkbox"
                         checked={
                           pendingChallans.length > 0 &&

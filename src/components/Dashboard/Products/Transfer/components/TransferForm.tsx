@@ -240,7 +240,7 @@ export default function TransferForm({ onClose }: Props) {
           Notes
         </label>
 
-        <textarea
+        <textarea aria-label="Notes"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           rows={3}

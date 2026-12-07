@@ -69,7 +69,7 @@ export function UpdateInwardQtyModal({
           <label className="text-xs font-bold text-slate-600 dark:text-slate-300 shrink-0">
             Quantity
           </label>
-          <input
+          <input aria-label="Quantity"
             type="number"
             min={0}
             step="any"
@@ -462,7 +462,7 @@ export function AddInwardModal({
               {entries.map((entry, idx) => (
                 <tr key={idx}>
                   <td className="p-2 border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       step="any"
@@ -482,7 +482,7 @@ export function AddInwardModal({
                     {unitLabel}
                   </td>
                   <td className="p-2 border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={1}
                       step={1}
@@ -731,7 +731,7 @@ export function OutwardBasketModal({
                     </div>
                   </td>
                   <td className="p-2.5">
-                    <input
+                    <input aria-label="Enter number"
                       type="number"
                       min={0}
                       max={it.qty}

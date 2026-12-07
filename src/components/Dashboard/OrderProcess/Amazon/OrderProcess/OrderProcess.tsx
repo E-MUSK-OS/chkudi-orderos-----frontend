@@ -1127,7 +1127,7 @@ export default function OrderProcess() {
                 )}
 
                 {/* Hidden File Input with multiple enabled */}
-                <input
+                <input aria-label="Upload file"
                   ref={pdfInputRef}
                   type="file"
                   multiple
@@ -1300,7 +1300,7 @@ export default function OrderProcess() {
                 )}
 
                 {/* Hidden File Input with multiple enabled */}
-                <input
+                <input aria-label="Upload file"
                   ref={zplInputRef}
                   type="file"
                   multiple

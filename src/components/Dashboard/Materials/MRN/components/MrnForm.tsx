@@ -389,6 +389,12 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
   );
 
   const handleSubmit = async () => {
+    if (!isEdit && (!selectedParty || !selectedParty.partyName?.trim())) {
+      toast.error("Please select a Party Name before creating.");
+      setPartyDrawerOpen(true);
+      return;
+    }
+
     const validItems = items.filter((it) => it.sku && it.sku.trim().length > 0);
     if (validItems.length === 0) {
       toast.error("Please add at least one material item.");
@@ -606,7 +612,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                       </div>
                     </td>
                     <td className={tdClass}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -623,7 +629,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                       {(row.unit || "KG").toUpperCase()}
                     </td>
                     <td className={tdClass}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -644,7 +650,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                       })}
                     </td>
                     <td className={tdClass}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -658,7 +664,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                       />
                     </td>
                     <td className={tdClass}>
-                      <input
+                      <input aria-label="Enter number"
                         type="number"
                         min={0}
                         step="any"
@@ -716,7 +722,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
 
             <div className="relative flex-1 max-w-sm min-w-[140px]">
               <Barcode className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
+              <input aria-label="Scan Barcode"
                 type="text"
                 value={scanBarcode}
                 onChange={(e) => setScanBarcode(e.target.value)}
@@ -816,7 +822,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
           <div className="flex-1 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-4">
             <div>
               <label className="block text-xs font-bold text-[#0A0E1A] dark:text-slate-200 mb-1.5">
-                Select Party
+                Select Party <span className="text-rose-500">*</span>
               </label>
               <div className="flex items-center gap-2">
                 <div className="flex-1 min-w-0">
@@ -927,7 +933,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                             {idx + 1}
                           </td>
                           <td className="py-2 px-2 text-center">
-                            <input
+                            <input aria-label="Select item"
                               type="checkbox"
                               checked={checked}
                               onChange={() => {}}
@@ -972,7 +978,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
               <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
                 Prepared By
               </label>
-              <input
+              <input aria-label="Prepared By"
                 type="text"
                 value={preparedBy}
                 disabled
