@@ -290,6 +290,81 @@ export const navItems: NavItem[] = [
               },
             ],
           },
+          {
+            label: "Pre Stitching",
+            children: [
+              {
+                label: "Issue",
+                href: "/dashboard/production/in-house/pre-stitching/issue",
+                defaultTimeAgo: "Just now",
+                keywords: [
+                  "pre stitching",
+                  "issue",
+                  "pre stitching issue",
+                  "psi",
+                  "in house",
+                  "production",
+                ],
+              },
+              {
+                label: "Return",
+                href: "/dashboard/production/in-house/pre-stitching/return",
+                defaultTimeAgo: "Just now",
+                keywords: [
+                  "pre stitching",
+                  "return",
+                  "pre stitching return",
+                  "psr",
+                  "in house",
+                  "production",
+                ],
+              },
+              {
+                label: "Invoice",
+                href: "/dashboard/production/in-house/pre-stitching/invoice",
+                defaultTimeAgo: "Just now",
+                keywords: [
+                  "pre stitching",
+                  "invoice",
+                  "pre stitching invoice",
+                  "psiv",
+                  "in house",
+                  "production",
+                ],
+              },
+              {
+                label: "Status",
+                href: "/dashboard/production/in-house/pre-stitching/status",
+                defaultTimeAgo: "Just now",
+                keywords: [
+                  "pre stitching",
+                  "status",
+                  "pre stitching status",
+                  "lot status",
+                  "in house",
+                  "production",
+                ],
+              },
+            ],
+          },
+          {
+            label: "Stitching",
+            children: [
+              {
+                label: "Issue",
+                href: "/dashboard/production/in-house/stitching/issue",
+                defaultTimeAgo: "Just now",
+                keywords: [
+                  "stitching",
+                  "issue",
+                  "stitching issue",
+                  "spi",
+                  "in house",
+                  "production",
+                ],
+              },
+            ],
+          },
         ],
       },
       {
