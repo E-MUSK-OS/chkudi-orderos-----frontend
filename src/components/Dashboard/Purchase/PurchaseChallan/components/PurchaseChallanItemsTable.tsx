@@ -308,7 +308,7 @@ export default function PurchaseChallanItemsTable({
           <button
             type="button"
             onClick={downloadPurchaseBlankFormatExcel}
-            className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border border-[#E8C16D] dark:border-[#E8C16D]/60 bg-transparent text-[#B88728] dark:text-[#E8C16D] hover:bg-[#E8C16D]/10 text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95"
+            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/60 bg-transparent text-[#B88728] dark:text-[#E8C16D] hover:bg-[#E8C16D]/10 text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95"
           >
             <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             <span>Download Template</span>
@@ -317,7 +317,7 @@ export default function PurchaseChallanItemsTable({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border border-slate-300 dark:border-white/10 bg-slate-100 dark:bg-[#141B2D] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#1E293B] text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95"
+            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-slate-300 dark:border-white/10 bg-slate-100 dark:bg-[#141B2D] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#1E293B] text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95"
           >
             <Upload className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             <span>Import from Excelsheet</span>
@@ -334,45 +334,45 @@ export default function PurchaseChallanItemsTable({
 
       {/* Main Inward Items Table matching user uploaded image */}
       <div className="overflow-x-auto rounded-2xl border border-[#E8C16D]/50 dark:border-[#E8C16D]/40 bg-white dark:bg-[#080B11] shadow-xs">
-        <table className="w-full text-left text-xs border-collapse">
+        <table className="w-full text-left text-xs border-collapse font-sans">
           <thead>
-            {/* Header styled with gold text in light and dark mode with vertical dividers */}
-            <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] font-bold text-xs select-none whitespace-nowrap">
-              <th className="py-2.5 px-2 font-bold text-center w-12 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                No.
-              </th>
-              <th className="py-2.5 px-3 font-bold min-w-[170px] border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                Product SKU.
-              </th>
-              <th className="py-2.5 px-2 font-bold w-24 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                PO No.
-              </th>
-              <th className="py-2.5 px-2 font-bold w-20 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                Size.
-              </th>
-              <th className="py-2.5 px-2 font-bold w-24 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                Order Qty.
-              </th>
-              <th className="py-2.5 px-2 font-bold w-24 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                Pending Qty.
-              </th>
-              <th className="py-2.5 px-3 font-bold min-w-[180px] border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                Detail.
-              </th>
-              <th className="py-2.5 px-2 font-bold w-24 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                Received Qty.
-              </th>
-              <th className="py-2.5 px-2 font-bold w-20 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                Rate.
-              </th>
-              <th className="py-2.5 px-3 font-bold min-w-[100px] text-right border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                Amount.
-              </th>
-              <th className="py-2.5 px-2 font-bold text-center w-12">
-                Del.
-              </th>
-            </tr>
-          </thead>
+ {/* Header styled with gold text in light and dark mode with vertical dividers */}
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] font-bold text-xs sm:text-sm select-none whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-2 font-bold text-left w-12 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold min-w-[170px] border-r border-[#F5E6BE] dark:border-white/[0.08] text-left">
+ Product SKU.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 font-bold w-24 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ PO No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 font-bold w-20 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Size.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 font-bold w-24 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Order Qty.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 font-bold w-24 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Pending Qty.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold min-w-[180px] border-r border-[#F5E6BE] dark:border-white/[0.08] text-left">
+ Detail.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 font-bold w-24 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Received Qty.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 font-bold w-20 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Rate.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold min-w-[100px] text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Amount.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 font-bold text-left w-12">
+ Del.
+ </th>
+ </tr>
+ </thead>
 
           <tbody>
             {items.length === 0 ? (
@@ -409,12 +409,12 @@ export default function PurchaseChallanItemsTable({
                   className="border-b border-[#F5E6BE]/60 dark:border-white/[0.06] hover:bg-[#FFF9EC]/40 dark:hover:bg-white/[0.02] transition-colors"
                 >
                   {/* 1. No. */}
-                  <td className="py-2 px-2 text-center text-slate-700 dark:text-slate-200 font-bold text-xs border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                  <td className="py-2 px-2 text-left text-slate-700 dark:text-slate-200 font-bold text-xs border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                     {idx + 1}
                   </td>
 
                   {/* 2. Product SKU. */}
-                  <td className="py-1.5 px-2 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                  <td className="py-1.5 px-2 border-r border-[#F5E6BE]/60 dark:border-white/[0.06] text-left">
                     <input aria-label="Product SKU"
                       type="text"
                       value={item.sku}
@@ -434,7 +434,7 @@ export default function PurchaseChallanItemsTable({
                   </td>
 
                   {/* 3. PO No. */}
-                  <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                  <td className="py-1.5 px-2 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                     <input aria-label="PO No."
                       type="text"
                       value={item.poNo || ""}
@@ -447,7 +447,7 @@ export default function PurchaseChallanItemsTable({
                   </td>
 
                   {/* 4. Size. */}
-                  <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                  <td className="py-1.5 px-2 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                     <input aria-label="Size"
                       type="text"
                       value={item.size || ""}
@@ -460,7 +460,7 @@ export default function PurchaseChallanItemsTable({
                   </td>
 
                   {/* 5. Order Qty. */}
-                  <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                  <td className="py-1.5 px-2 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                     <input aria-label="Enter number"
                       type="number"
                       min="0"
@@ -475,7 +475,7 @@ export default function PurchaseChallanItemsTable({
                   </td>
 
                   {/* 6. Pending Qty. */}
-                  <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                  <td className="py-1.5 px-2 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                     <input aria-label="Enter number"
                       type="number"
                       min="0"
@@ -490,7 +490,7 @@ export default function PurchaseChallanItemsTable({
                   </td>
 
                   {/* 7. Detail. */}
-                  <td className="py-1.5 px-2 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                  <td className="py-1.5 px-2 border-r border-[#F5E6BE]/60 dark:border-white/[0.06] text-left">
                     <input aria-label="Detail / Particulars"
                       type="text"
                       value={item.name}
@@ -503,7 +503,7 @@ export default function PurchaseChallanItemsTable({
                   </td>
 
                   {/* 8. Received Qty. */}
-                  <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                  <td className="py-1.5 px-2 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                     <input aria-label="Enter number"
                       type="number"
                       min="0"
@@ -518,7 +518,7 @@ export default function PurchaseChallanItemsTable({
                   </td>
 
                   {/* 9. Rate. */}
-                  <td className="py-1.5 px-2 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                  <td className="py-1.5 px-2 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                     <input aria-label="Enter number"
                       type="number"
                       step="0.01"
@@ -534,12 +534,12 @@ export default function PurchaseChallanItemsTable({
                   </td>
 
                   {/* 10. Amount. */}
-                  <td className="py-1.5 px-3 text-right font-mono font-bold text-slate-900 dark:text-[#E8C16D] border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                  <td className="py-1.5 px-3 text-left font-mono font-bold text-slate-900 dark:text-[#E8C16D] border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                     ₹ {(item.amount ?? (Number(item.receivedQty) || 0) * (Number(item.rate) || 0)).toFixed(2)}
                   </td>
 
                   {/* 11. Delete */}
-                  <td className="py-1.5 px-2 text-center">
+                  <td className="py-1.5 px-2 text-left">
                     <button
                       type="button"
                       onClick={() => handleDeleteRow(idx)}
@@ -555,27 +555,27 @@ export default function PurchaseChallanItemsTable({
           </tbody>
 
           {/* Summary Row matching user image */}
-          <tfoot className="border-t border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] select-none text-xs font-bold">
+          <tfoot className="border-t border-[#F5E6BE] bg-[#FFF9EC] dark:bg-[#1A160E] select-none text-xs sm:text-sm font-bold">
             <tr>
-              <td className="py-2.5 px-2 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-              <td className="py-2.5 px-3 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-              <td className="py-2.5 px-2 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-              <td className="py-2.5 px-2 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-              <td className="py-2.5 px-2 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-              <td className="py-2.5 px-2 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-              <td className="py-2.5 px-3 text-right font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
+              <td className="py-3 sm:py-3.5.5 px-2 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+              <td className="py-3 sm:py-3.5.5 px-3 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+              <td className="py-3 sm:py-3.5.5 px-2 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+              <td className="py-3 sm:py-3.5.5 px-2 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+              <td className="py-3 sm:py-3.5.5 px-2 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+              <td className="py-3 sm:py-3.5.5 px-2 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+              <td className="py-3 sm:py-3.5.5 px-3 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
                 Total:
               </td>
-              <td className="py-2.5 px-2 text-center font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
+              <td className="py-3 sm:py-3.5.5 px-2 text-left font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
                 {totalReceivedQty}
               </td>
-              <td className="py-2.5 px-2 text-right font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
+              <td className="py-3 sm:py-3.5.5 px-2 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
                 Total:
               </td>
-              <td className="py-2.5 px-3 text-right font-bold font-mono text-[#B88728] dark:text-[#E8C16D] border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
+              <td className="py-3 sm:py-3.5.5 px-3 text-left font-bold font-mono text-[#B88728] dark:text-[#E8C16D] border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
                 ₹ {totalAmount.toFixed(2)}
               </td>
-              <td className="py-2.5 px-2"></td>
+              <td className="py-3 sm:py-3.5.5 px-2 text-left"></td>
             </tr>
           </tfoot>
         </table>
@@ -607,7 +607,7 @@ export default function PurchaseChallanItemsTable({
               value={preparedBy}
               readOnly
               placeholder="Prepared By"
-              className="h-9 w-28 sm:w-36 px-3 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-xl text-slate-900 dark:text-white font-medium outline-none cursor-not-allowed"
+              className="h-10 sm:h-11 w-28 sm:w-36 px-3 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-slate-900 dark:text-white font-medium outline-none cursor-not-allowed"
             />
           </div>
 
@@ -621,7 +621,7 @@ export default function PurchaseChallanItemsTable({
                 value={receivedBy}
                 onChange={onChangeReceivedBy}
                 options={employeeOptions}
-                buttonClassName="h-9 px-2.5 text-xs font-semibold rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white"
+                buttonClassName="h-10 sm:h-11 px-2.5 text-xs font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white"
                 menuClassName="min-w-[140px]"
               />
             </div>
@@ -637,7 +637,7 @@ export default function PurchaseChallanItemsTable({
                 value={checkedBy}
                 onChange={onChangeCheckedBy}
                 options={employeeOptions}
-                buttonClassName="h-9 px-2.5 text-xs font-semibold rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white"
+                buttonClassName="h-10 sm:h-11 px-2.5 text-xs font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white"
                 menuClassName="min-w-[140px]"
               />
             </div>
@@ -665,7 +665,7 @@ export default function PurchaseChallanItemsTable({
                 onChangeAdditionalExpense(Number(e.target.value) || 0)
               }
               placeholder="0"
-              className="h-9 w-20 sm:w-24 px-2.5 text-center font-mono font-semibold bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-xl text-slate-900 dark:text-white focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D] outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              className="h-10 sm:h-11 w-20 sm:w-24 px-2.5 text-center font-mono font-semibold bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-slate-900 dark:text-white focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D] outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
           </div>
 
@@ -679,7 +679,7 @@ export default function PurchaseChallanItemsTable({
               value={courierPartner}
               onChange={(e) => onChangeCourierPartner(e.target.value)}
               placeholder="Courier Partner"
-              className="h-9 w-32 sm:w-40 px-3 bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-xl text-slate-900 dark:text-white font-medium focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D] outline-none"
+              className="h-10 sm:h-11 w-32 sm:w-40 px-3 bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-slate-900 dark:text-white font-medium focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D] outline-none"
             />
           </div>
 
@@ -689,7 +689,7 @@ export default function PurchaseChallanItemsTable({
               type="button"
               onClick={onSave}
               disabled={isSaving}
-              className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-5 sm:px-6 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-xs active:scale-[0.98] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-5 sm:px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-xs active:scale-[0.98] disabled:opacity-50"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>{isSaving ? "Saving..." : "Save"}</span>

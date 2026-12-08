@@ -58,7 +58,7 @@ export default function PrintExecutionModal({
 
   const renderMatching = () => (
     <div className="flex flex-col items-center justify-center py-12">
-      <Loader2 className="h-10 w-10 animate-spin text-[#E8C16D] mb-4" />
+      <Loader2 className="h-10 w-10 sm:h-11 sm:w-11 animate-spin text-[#E8C16D] mb-4" />
       <p className="text-lg text-[#0A0E1A] dark:text-white">Looking up products...</p>
     </div>
   );
@@ -71,18 +71,18 @@ export default function PrintExecutionModal({
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">Review matched products. Uncheck any rows you do not wish to print.</p>
         <div className="overflow-x-auto rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xs">
           <table className="w-full text-left border-collapse font-sans text-xs sm:text-sm">
-            <thead className="bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-              <tr>
-                <th className="px-4 py-3 border-r border-slate-800 dark:border-white/[0.08] w-12 text-center">Print</th>
-                <th className="px-4 py-3 border-r border-slate-800 dark:border-white/[0.08]">SKU</th>
-                <th className="px-4 py-3 border-r border-slate-800 dark:border-white/[0.08] w-48">Status</th>
-                <th className="px-4 py-3 w-40 text-center">Preview</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06]">
+            <thead className="bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
+ <tr>
+ <th className="px-4 py-2.5 sm:py-3 border-r border-slate-800 dark:border-white/[0.08] w-12 text-left">Print</th>
+ <th className="px-4 py-2.5 sm:py-3 border-r border-slate-800 dark:border-white/[0.08] text-left">SKU</th>
+ <th className="px-4 py-2.5 sm:py-3 border-r border-slate-800 dark:border-white/[0.08] w-48 text-left">Status</th>
+ <th className="px-4 py-2.5 sm:py-3 w-40 text-left">Preview</th>
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
               {queue.map((item) => (
                 <tr key={item.rowId} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.06] transition-colors">
-                  <td className="px-4 py-3 text-center border-r border-[#E7E0D2] dark:border-white/[0.06]">
+                  <td className="px-4 py-3 text-left border-r border-[#E7E0D2] dark:border-white/[0.06]">
                     <input aria-label="Select item"
                       type="checkbox"
                       checked={selectedForPrint.has(item.rowId)}
@@ -91,10 +91,10 @@ export default function PrintExecutionModal({
                       className="w-4 h-4 rounded cursor-pointer accent-[#0A0E1A] dark:accent-[#E8C16D]"
                     />
                   </td>
-                  <td className="px-4 py-3 border-r border-[#E7E0D2] dark:border-white/[0.06] font-semibold text-slate-900 dark:text-white">
+                  <td className="px-4 py-3 border-r border-[#E7E0D2] dark:border-white/[0.06] font-semibold text-slate-900 dark:text-white text-left">
                     {item.lookupSku || "-"}
                   </td>
-                  <td className="px-4 py-3 border-r border-[#E7E0D2] dark:border-white/[0.06]">
+                  <td className="px-4 py-3 border-r border-[#E7E0D2] dark:border-white/[0.06] text-left">
                     {item.status === "matched" && (
                       <span className="flex items-center text-emerald-700 dark:text-emerald-400 font-medium">
                         <CheckCircle2 className="w-4 h-4 mr-1 text-emerald-600 dark:text-emerald-400" /> Matched
@@ -116,7 +116,7 @@ export default function PrintExecutionModal({
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-3 flex justify-center">
+                  <td className="px-4 py-3 flex justify-center text-left">
                     {(item.status === "matched" || item.status === "multiple_matches") ? (
                       <LabelPreviewThumbnail template={template} data={item.product} />
                     ) : (
@@ -134,7 +134,7 @@ export default function PrintExecutionModal({
             type="button"
             onClick={proceedToPrinter}
             disabled={readyCount === 0}
-            className="w-full sm:w-auto h-10.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-transparent bg-[#E8C16D] px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] shadow-xs active:scale-[0.98] transition cursor-pointer disabled:opacity-50"
+            className="w-full sm:w-auto h-10 sm:h-11.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-transparent bg-[#E8C16D] px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] shadow-xs active:scale-[0.98] transition cursor-pointer disabled:opacity-50"
           >
             Continue
           </button>
@@ -234,7 +234,7 @@ export default function PrintExecutionModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto h-10.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition active:scale-[0.98] cursor-pointer"
+            className="w-full sm:w-auto h-10 sm:h-11.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition active:scale-[0.98] cursor-pointer"
           >
             Cancel
           </button>
@@ -242,7 +242,7 @@ export default function PrintExecutionModal({
             type="button"
             onClick={printViaBrowser}
             disabled={labelCount === 0}
-            className="w-full sm:w-auto h-10.5 sm:h-11 inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] ring-1 ring-[#E8C16D]/30 transition active:scale-[0.98] cursor-pointer disabled:opacity-50"
+            className="w-full sm:w-auto h-10 sm:h-11.5 sm:h-11 inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] ring-1 ring-[#E8C16D]/30 transition active:scale-[0.98] cursor-pointer disabled:opacity-50"
           >
             <Printer className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
             <span>Browser Print (Default)</span>
@@ -251,7 +251,7 @@ export default function PrintExecutionModal({
             type="button"
             onClick={() => startPrinting(selectedPrinter)}
             disabled={labelCount === 0 || !selectedPrinter}
-            className="w-full sm:w-auto h-10.5 sm:h-11 inline-flex items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] shadow-xs active:scale-[0.98] transition cursor-pointer disabled:opacity-50"
+            className="w-full sm:w-auto h-10 sm:h-11.5 sm:h-11 inline-flex items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] shadow-xs active:scale-[0.98] transition cursor-pointer disabled:opacity-50"
           >
             <Printer className="w-4 h-4" />
             <span>Silent Print (Extension)</span>
@@ -268,7 +268,7 @@ export default function PrintExecutionModal({
     return (
       <div className="flex flex-col h-full space-y-6">
         <div className="flex flex-col items-center justify-center space-y-4 py-8">
-          <Loader2 className="w-10 h-10 animate-spin text-[#E8C16D]" />
+          <Loader2 className="w-10 h-10 sm:h-11 animate-spin text-[#E8C16D]" />
           <h3 className="text-xl font-bold text-[#0A0E1A] dark:text-white">
             Printing {completed} of {total}...
           </h3>
@@ -276,11 +276,11 @@ export default function PrintExecutionModal({
 
         <div className="overflow-x-auto rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xs max-h-64">
           <table className="w-full text-left border-collapse text-xs sm:text-sm font-sans">
-            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06]">
+            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
               {queue.filter(q => (selectedForPrint.size > 0 ? selectedForPrint.has(q.rowId) : true)).map(item => (
                 <tr key={item.rowId} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.06] transition-colors">
-                  <td className="px-4 py-2.5 font-semibold text-slate-900 dark:text-white">{item.lookupSku}</td>
-                  <td className="px-4 py-2.5 text-right">
+                  <td className="px-4 py-2.5 font-semibold text-slate-900 dark:text-white text-left">{item.lookupSku}</td>
+                  <td className="px-4 py-2.5 text-left">
                     {item.status === "pending" && <span className="text-slate-500 dark:text-slate-400 font-medium">Sending...</span>}
                     {item.status === "matched" && <span className="text-emerald-600 dark:text-emerald-400 font-medium inline-flex items-center"><CheckCircle2 className="w-4 h-4 mr-1"/> Sent</span>}
                     {item.status === "error" && <span className="text-rose-600 dark:text-rose-400 font-medium inline-flex items-center"><XCircle className="w-4 h-4 mr-1"/> Failed</span>}
@@ -322,7 +322,7 @@ export default function PrintExecutionModal({
             <button
               type="button"
               onClick={retryFailed}
-              className="h-10.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] ring-1 ring-[#E8C16D]/30 transition active:scale-[0.98] cursor-pointer"
+              className="h-10 sm:h-11.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] ring-1 ring-[#E8C16D]/30 transition active:scale-[0.98] cursor-pointer"
             >
               Retry Failed
             </button>
@@ -330,7 +330,7 @@ export default function PrintExecutionModal({
           <button
             type="button"
             onClick={handleDone}
-            className="h-10.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-transparent bg-[#E8C16D] px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] shadow-xs active:scale-[0.98] transition cursor-pointer"
+            className="h-10 sm:h-11.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-transparent bg-[#E8C16D] px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] shadow-xs active:scale-[0.98] transition cursor-pointer"
           >
             Done
           </button>

@@ -167,7 +167,7 @@ export default function MissingSkuModal({
               <motion.div
                 animate={{ scale: [0.96, 1.04, 0.96] }}
                 transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-                className="grid h-11 w-11 sm:h-12 sm:w-12 place-items-center rounded-full bg-[#0A0E1A] border-2 border-[#E8C16D] shadow-md text-white"
+                className="grid h-11 w-11 sm:h-12 sm:w-12 place-items-center rounded-2xl bg-[#0A0E1A] border-2 border-[#E8C16D] shadow-md text-white"
               >
                 <ShieldAlert className="h-5 w-5 text-[#E8C16D] animate-pulse" />
               </motion.div>
@@ -212,7 +212,7 @@ export default function MissingSkuModal({
               <button
                 type="button"
                 onClick={handleDownloadExcel}
-                className="w-full sm:flex-1 inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-emerald-600/30 dark:border-emerald-800/50 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100/80 dark:hover:bg-emerald-950/60 px-4 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 transition-all active:scale-[0.98] cursor-pointer shadow-2xs"
+                className="w-full sm:flex-1 inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-emerald-600/30 dark:border-emerald-800/50 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100/80 dark:hover:bg-emerald-950/60 px-4 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 transition-all active:scale-[0.98] cursor-pointer shadow-2xs"
               >
                 <FileDown className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
                 <span>Download Excel</span>
@@ -221,7 +221,7 @@ export default function MissingSkuModal({
               <button
                 type="button"
                 onClick={handleGoToProducts}
-                className="w-full sm:flex-1 inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-amber-300 dark:border-amber-800/50 bg-[#FFF9EC] dark:bg-[#1A160E] hover:bg-[#FFF3D6] dark:hover:bg-[#251E11] px-4 text-xs sm:text-sm font-bold text-[#B88728] dark:text-[#E8C16D] transition-all active:scale-[0.98] cursor-pointer shadow-2xs"
+                className="w-full sm:flex-1 inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-amber-300 dark:border-amber-800/50 bg-[#FFF9EC] dark:bg-[#1A160E] hover:bg-[#FFF3D6] dark:hover:bg-[#251E11] px-4 text-xs sm:text-sm font-bold text-[#B88728] dark:text-[#E8C16D] transition-all active:scale-[0.98] cursor-pointer shadow-2xs"
                 title="Opens Products in a new tab so your uploaded files are preserved"
               >
                 <span>Go to Products</span>
@@ -234,7 +234,7 @@ export default function MissingSkuModal({
               type="button"
               onClick={handleRefresh}
               disabled={isChecking}
-              className="w-full inline-flex h-11 sm:h-12 items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#E8C16D] via-[#D4A343] to-[#B88728] hover:from-[#d8b05c] hover:to-[#a7781f] px-5 text-xs sm:text-sm font-black text-[#0A0E1A] shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
+              className="w-full inline-flex h-11 sm:h-12 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#E8C16D] via-[#D4A343] to-[#B88728] hover:from-[#d8b05c] hover:to-[#a7781f] px-5 text-xs sm:text-sm font-black text-[#0A0E1A] shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
             >
               <RefreshCw className={`h-4 w-4 text-[#0A0E1A] ${isChecking ? "animate-spin" : ""}`} />
               <span>{isChecking ? "Checking Database..." : "Re-check & Verify SKUs"}</span>
@@ -246,7 +246,7 @@ export default function MissingSkuModal({
                 type="button"
                 onClick={handleCancelAndReset}
                 disabled={isChecking}
-                className="w-full inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-950/30 hover:border-rose-200 dark:hover:border-rose-900/40 hover:text-rose-700 dark:hover:text-rose-400 px-4 text-xs font-semibold text-slate-500 dark:text-slate-400 transition-all active:scale-[0.98] cursor-pointer shadow-2xs"
+                className="w-full inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-950/30 hover:border-rose-200 dark:hover:border-rose-900/40 hover:text-rose-700 dark:hover:text-rose-400 px-4 text-xs font-semibold text-slate-500 dark:text-slate-400 transition-all active:scale-[0.98] cursor-pointer shadow-2xs"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Cancel & Back to Upload</span>

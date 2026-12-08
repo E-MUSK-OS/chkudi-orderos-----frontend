@@ -181,8 +181,8 @@ export default function TrackingScanner({
         )}
 
         <div>
-          <div className="flex items-center justify-between mb-2.5">
-            <label className="flex items-center gap-2.5 text-sm sm:text-base md:text-lg font-bold text-[#0A0E1A] dark:text-white">
+          <div className="flex items-center justify-between gap-2 mb-2.5">
+            <label className="flex items-center gap-1.5 min-[375px]:gap-2.5 min-w-0 text-xs min-[375px]:text-sm sm:text-base md:text-lg font-bold text-[#0A0E1A] dark:text-white">
               <div
                 className={`grid h-7 w-7 place-items-center rounded-lg border transition-all duration-200 shrink-0 ${
                   isScanActive
@@ -192,11 +192,8 @@ export default function TrackingScanner({
               >
                 <Barcode className="h-4 w-4" />
               </div>
-              <div className="flex items-center gap-2">
-                <span>Scan Tracking ID</span>
-                <span className="text-[10px] font-normal text-slate-400 hidden sm:inline">
-                  (Supports all USB/Bluetooth scanners & Mobile Camera)
-                </span>
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="whitespace-nowrap truncate">Scan Tracking ID</span>
               </div>
             </label>
 
@@ -204,7 +201,7 @@ export default function TrackingScanner({
             <button
               type="button"
               onClick={() => setIsCameraOpen(true)}
-              className="sm:hidden inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#252014] text-xs font-bold transition shadow-xs active:scale-95 cursor-pointer"
+              className="sm:hidden inline-flex items-center gap-1 min-[375px]:gap-1.5 px-2 min-[375px]:px-2.5 py-1.5 rounded-xl border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#252014] text-[11px] min-[375px]:text-xs font-bold whitespace-nowrap shrink-0 transition shadow-xs active:scale-95 cursor-pointer"
             >
               <Camera size={14} />
               <span>Camera Scan</span>

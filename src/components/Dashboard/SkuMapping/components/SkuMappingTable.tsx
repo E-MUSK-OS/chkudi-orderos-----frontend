@@ -77,18 +77,18 @@ export default function SkuMappingTable({
       >
         <table className="w-full min-w-[750px] border-collapse text-left font-sans">
           <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
-            <tr>
-              <th className="px-4 sm:px-5 py-3.5 text-left font-semibold whitespace-nowrap min-w-[140px]">Short SKU</th>
-              <th className="px-4 sm:px-5 py-3.5 text-left font-semibold whitespace-nowrap min-w-[180px]">Full SKU</th>
-              <th className="px-4 sm:px-5 py-3.5 text-left font-semibold whitespace-nowrap min-w-[160px]">Barcode SKU</th>
-              <th className="px-4 sm:px-5 py-3.5 text-left font-semibold whitespace-nowrap min-w-[160px]">OrderCook SKU</th>
-              <th className="px-4 sm:px-5 py-3.5 text-left font-semibold whitespace-nowrap w-28">Action</th>
-            </tr>
-          </thead>
+ <tr>
+ <th className="px-4 sm:px-5 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[140px]">Short SKU</th>
+ <th className="px-4 sm:px-5 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[180px]">Full SKU</th>
+ <th className="px-4 sm:px-5 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[160px]">Barcode SKU</th>
+ <th className="px-4 sm:px-5 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[160px]">OrderCook SKU</th>
+ <th className="px-4 sm:px-5 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-28">Action</th>
+ </tr>
+ </thead>
 
           <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
             {data.data.map((item) => (
-              <tr key={item.id} className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.06]">
+              <tr key={item.id} className="transition-colors hover:bg-[#FAF8F5] dark:hover:bg-white/[0.06]">
                 <td className="px-4 sm:px-5 py-3.5 text-left">
                   <span className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
                     {item.shortSku}

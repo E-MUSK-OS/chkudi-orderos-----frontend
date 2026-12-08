@@ -68,7 +68,7 @@ export default function WebstoreCardGrid({
         <button
           type="button"
           onClick={onAddNew}
-          className="mt-5 inline-flex items-center gap-2 h-11 px-6 text-xs sm:text-sm font-bold rounded-full bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] shadow-sm cursor-pointer transition-all"
+          className="mt-5 inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
         >
           <Plus size={18} className="stroke-[2.5]" />
           <span>Create Webstore</span>

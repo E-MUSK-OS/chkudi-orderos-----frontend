@@ -47,16 +47,16 @@ export default function ChallanHeader({
   ];
 
   return (
-    <section className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-7 shadow-sm">
-      <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
+    <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
+      <div className="flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between">
         {/* Title & Badge */}
-        <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 max-w-2xl">
-          <div className="grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
-            <FileSpreadsheet className="h-6 w-6 sm:h-7 sm:w-7" />
+        <div className="flex items-center gap-3 min-w-0 md:flex-1">
+          <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-12 md:w-12 xl:h-14 xl:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+            <FileSpreadsheet className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-5 md:w-5 xl:h-7 xl:w-7" />
           </div>
 
-          <div className="space-y-1">
-            <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+          <div className="min-w-0 flex-1 space-y-1">
+            <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-base lg:text-lg xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white md:truncate">
               {viewMode === "create"
                 ? "Create Sales Challan"
                 : viewMode === "edit"
@@ -64,7 +64,7 @@ export default function ChallanHeader({
                   : "Sales Challan"}
             </h1>
 
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs xl:text-sm text-slate-500 dark:text-slate-400">
               {viewMode === "list"
                 ? "Sales • Manage sales delivery notes, parties, and dispatches."
                 : "Enter consignment details, recipient party, item quantities, and delivery terms."}
@@ -73,7 +73,7 @@ export default function ChallanHeader({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex flex-wrap md:flex-nowrap items-center gap-2 lg:gap-2.5 w-full md:w-auto shrink-0">
           {viewMode === "list" ? (
             <>
               {downloadOptions.length > 0 && (
@@ -86,16 +86,16 @@ export default function ChallanHeader({
               <button
                 type="button"
                 onClick={() => router.push("/dashboard/settings/upload-excel?tab=salesChallan")}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer min-h-[40px] sm:min-h-[44px]"
+                className="inline-flex flex-1 md:flex-none items-center justify-center gap-1.5 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3 xl:px-4 h-10 md:h-9 lg:h-10 xl:h-11 text-xs xl:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer whitespace-nowrap"
               >
-                <Upload size={16} className="text-[#B88728] dark:text-[#E8C16D]" />
+                <Upload size={16} className="text-[#B88728] dark:text-[#E8C16D] shrink-0" />
                 <span>Import from Excelsheet</span>
               </button>
 
               <button
                 type="button"
                 onClick={onAddNew}
-                className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[38px] sm:min-h-[44px] shrink-0"
+                className="inline-flex flex-1 md:flex-none items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-[#E8C16D] px-3.5 xl:px-5 h-10 md:h-9 lg:h-10 xl:h-11 text-xs xl:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <Plus size={18} />
                 <span>New Challan</span>
@@ -106,9 +106,9 @@ export default function ChallanHeader({
               <button
                 type="button"
                 onClick={onBack}
-                className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3 sm:px-4 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer min-h-[38px] sm:min-h-[44px]"
+                className="inline-flex flex-1 md:flex-none items-center justify-center gap-1.5 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3 xl:px-4 h-10 md:h-9 lg:h-10 xl:h-11 text-xs xl:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer whitespace-nowrap"
               >
-                <ArrowLeft size={16} className="text-[#B88728] dark:text-[#E8C16D]" />
+                <ArrowLeft size={16} className="text-[#B88728] dark:text-[#E8C16D] shrink-0" />
                 <span>Back to List</span>
               </button>
 
@@ -116,9 +116,9 @@ export default function ChallanHeader({
                 <button
                   type="button"
                   onClick={onDownloadAll}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3 sm:px-4 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer min-h-[38px] sm:min-h-[44px]"
+                  className="inline-flex flex-1 md:flex-none items-center justify-center gap-1.5 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3 xl:px-4 h-10 md:h-9 lg:h-10 xl:h-11 text-xs xl:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer whitespace-nowrap"
                 >
-                  <Download size={16} className="text-[#B88728] dark:text-[#E8C16D]" />
+                  <Download size={16} className="text-[#B88728] dark:text-[#E8C16D] shrink-0" />
                   <span>Export</span>
                 </button>
               )}
@@ -127,7 +127,7 @@ export default function ChallanHeader({
                 type="button"
                 onClick={onSave}
                 disabled={saving}
-                className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[38px] sm:min-h-[44px] shrink-0 disabled:opacity-50"
+                className="inline-flex flex-1 md:flex-none items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-[#E8C16D] px-4 xl:px-6 h-10 md:h-9 lg:h-10 xl:h-11 text-xs xl:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer shrink-0 disabled:opacity-50 whitespace-nowrap"
               >
                 <Save size={18} />
                 <span>{saving ? "Saving..." : "Save Challan"}</span>

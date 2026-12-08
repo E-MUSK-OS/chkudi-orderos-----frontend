@@ -52,7 +52,7 @@ export default function DeleteOptionModal({
             type="button"
             onClick={onClose}
             disabled={isDeleting}
-            className="flex-1 px-4 py-2 rounded-full min-h-[38px] sm:h-10 border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer"
+            className="flex-1 px-4 py-2 rounded-2xl min-h-[40px] sm:h-10 sm:h-11 border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer"
           >
             Cancel
           </button>
@@ -60,7 +60,7 @@ export default function DeleteOptionModal({
             type="button"
             onClick={onConfirm}
             disabled={isDeleting}
-            className="flex-1 px-4 py-2 rounded-full min-h-[38px] sm:h-10 bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50 active:scale-[0.98]"
+            className="flex-1 px-4 py-2 rounded-2xl min-h-[40px] sm:h-10 sm:h-11 bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50 active:scale-[0.98]"
           >
             {isDeleting ? "Deleting..." : "Delete"}
           </button>

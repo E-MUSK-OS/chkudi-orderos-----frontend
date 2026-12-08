@@ -212,14 +212,14 @@ export default function TallyExportView() {
           {/* Top Header Bar */}
           <div className="px-4 sm:px-6 py-4 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#0F1626]">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
                 <Calculator className="h-5 w-5" />
               </div>
-              <div className="min-w-0">
-                <h1 className="text-base sm:text-lg font-bold text-[#0A0E1A] dark:text-white leading-snug">
+              <div className="min-w-0 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Tally Export
                 </h1>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                   Tally Export Report
                 </p>
               </div>
@@ -228,7 +228,7 @@ export default function TallyExportView() {
             <button
               type="button"
               onClick={() => setDrawerOpen((p) => !p)}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer transition shrink-0"
+              className="inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer transition shrink-0"
             >
               <span>Reports List</span>
               {drawerOpen ? <X className="w-3.5 h-3.5" /> : <Menu className="w-3.5 h-3.5" />}
@@ -280,7 +280,7 @@ export default function TallyExportView() {
                         }}
                         placeholder="Select Date Range"
                         className="w-full"
-                        triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-9 sm:h-9 py-0 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                        triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-10 sm:h-11 sm:h-10 sm:h-11 py-0 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                       />
                     </div>
 
@@ -288,7 +288,7 @@ export default function TallyExportView() {
                       type="button"
                       disabled={loading}
                       onClick={() => fetchPreview(selectedKey, true)}
-                      className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
+                      className="inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>{loading ? "Generating..." : "Generate Excel"}</span>
@@ -314,51 +314,51 @@ export default function TallyExportView() {
                       </div>
                     ) : (
                       <div className="overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626]">
-                        <table className="w-full text-left border-collapse min-w-[780px]">
+                        <table className="w-full text-left border-collapse min-w-[780px] font-sans">
                           <thead>
-                            <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase">
-                              <th className="py-2.5 px-3">No.</th>
-                              <th className="py-2.5 px-3">Date.</th>
-                              <th className="py-2.5 px-3">Voucher Type.</th>
-                              <th className="py-2.5 px-3">Voucher No.</th>
-                              <th className="py-2.5 px-3">Party Name.</th>
-                              <th className="py-2.5 px-3">GSTIN.</th>
-                              <th className="py-2.5 px-3 text-right">Taxable.</th>
-                              <th className="py-2.5 px-3 text-right">GST.</th>
-                              <th className="py-2.5 px-3 text-right">Net Amount.</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] ">
+ <th className="py-2.5 sm:py-3 px-3 text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Date.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Voucher Type.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Voucher No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Party Name.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">GSTIN.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Taxable.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">GST.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Net Amount.</th>
+ </tr>
+ </thead>
+                          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                             {rows.map((r, idx) => (
                               <tr
                                 key={r.id || idx}
                                 className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                               >
-                                <td className="py-2.5 px-3 font-mono text-slate-500">{idx + 1}</td>
-                                <td className="py-2.5 px-3 font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
+                                <td className="py-2.5 px-3 font-mono text-slate-500 text-left">{idx + 1}</td>
+                                <td className="py-2.5 px-3 font-mono whitespace-nowrap text-slate-600 dark:text-slate-300 text-left">
                                   {fmtDate(r.date)}
                                 </td>
-                                <td className="py-2.5 px-3 whitespace-nowrap font-semibold text-[#0A0E1A] dark:text-slate-200">
+                                <td className="py-2.5 px-3 whitespace-nowrap font-semibold text-[#0A0E1A] dark:text-slate-200 text-left">
                                   {r.voucherType}
                                 </td>
-                                <td className="py-2.5 px-3 whitespace-nowrap">
+                                <td className="py-2.5 px-3 whitespace-nowrap text-left">
                                   <span className="px-2 py-0.5 rounded-full bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D]/40 text-[#B88728] dark:text-[#E8C16D] font-mono font-semibold">
                                     {r.voucherNo}
                                   </span>
                                 </td>
-                                <td className="py-2.5 px-3 whitespace-nowrap text-[#0A0E1A] dark:text-white font-medium">
+                                <td className="py-2.5 px-3 whitespace-nowrap text-[#0A0E1A] dark:text-white font-medium text-left">
                                   {r.partyName}
                                 </td>
-                                <td className="py-2.5 px-3 font-mono whitespace-nowrap text-slate-500">
+                                <td className="py-2.5 px-3 font-mono whitespace-nowrap text-slate-500 text-left">
                                   {r.gstin || "-"}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-[#0A0E1A] dark:text-slate-200">
+                                <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap text-[#0A0E1A] dark:text-slate-200">
                                   {fmtCurrency(Number(r.taxableAmount || 0))}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-[#0A0E1A] dark:text-slate-200">
+                                <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap text-[#0A0E1A] dark:text-slate-200">
                                   {fmtCurrency(Number(r.totalGst || 0))}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
+                                <td className="py-2.5 px-3 text-left font-mono font-bold whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
                                   {fmtCurrency(Number(r.netAmount || 0))}
                                 </td>
                               </tr>

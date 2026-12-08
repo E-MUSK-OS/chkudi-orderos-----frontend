@@ -45,17 +45,17 @@ export default function TrackingTable({
         style={{ WebkitOverflowScrolling: "touch" }}
       >
         <table className="w-full min-w-[950px] lg:min-w-[1050px] border-collapse text-left font-sans relative">
-          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
-            <tr>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap">NO.</th>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap">Tracking ID</th>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap">Date</th>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap">Time</th>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap">Operator</th>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap">Account</th>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap">Scan Status</th>
-            </tr>
-          </thead>
+          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
+ <tr>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">NO.</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Tracking ID</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Date</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Time</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Operator</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Account</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Scan Status</th>
+ </tr>
+ </thead>
 
           <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {isLoading && data.length === 0 ? (
@@ -103,13 +103,13 @@ export default function TrackingTable({
                     className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.06]"
                   >
                     {/* NO. */}
-                    <td className="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap text-xs sm:text-sm">
+                    <td className="px-4 py-3.5 text-left font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap text-xs sm:text-sm">
                       {rowNumber}
                     </td>
 
                     {/* Tracking ID */}
-                    <td className="px-4 py-3.5 text-center whitespace-nowrap">
-                      <div className="inline-flex items-center justify-center gap-1">
+                    <td className="px-4 py-3.5 text-left whitespace-nowrap">
+                      <div className="inline-flex items-center justify-start gap-1">
                         <span className="font-mono font-bold text-slate-900 dark:text-white tracking-wider text-xs sm:text-sm">
                           {item.trackingId}
                         </span>
@@ -118,27 +118,27 @@ export default function TrackingTable({
                     </td>
 
                     {/* Date */}
-                    <td className="px-4 py-3.5 text-center font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap text-xs sm:text-sm">
+                    <td className="px-4 py-3.5 text-left font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap text-xs sm:text-sm">
                       {formattedDate}
                     </td>
 
                     {/* Time */}
-                    <td className="px-4 py-3.5 text-center font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-left font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
                       {formattedTime}
                     </td>
 
                     {/* Operator */}
-                    <td className="px-4 py-3.5 text-center font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap text-xs sm:text-sm">
+                    <td className="px-4 py-3.5 text-left font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap text-xs sm:text-sm">
                       {item.operator?.operatorName ?? "-"}
                     </td>
 
                     {/* Account */}
-                    <td className="px-4 py-3.5 text-center font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap text-xs sm:text-sm">
+                    <td className="px-4 py-3.5 text-left font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap text-xs sm:text-sm">
                       {item.account?.accountName ?? "-"}
                     </td>
 
                     {/* Scan Status */}
-                    <td className="px-4 py-3.5 text-center whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-left whitespace-nowrap">
                       {isScanned ? (
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-500/20 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                           <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />

@@ -249,18 +249,18 @@ export default function AbsentHourRecordsCard({
 
       {/* Table of Months */}
       <div className="overflow-x-auto flex-1 no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-        <table className="w-full min-w-[650px] text-left border-collapse text-xs">
+        <table className="w-full min-w-[650px] text-left border-collapse text-xs font-sans">
           <thead className="sticky top-0 z-10">
-            <tr className="border-b border-[#F5E6BE] bg-[#FEFAEE] dark:bg-none dark:border-white/[0.08] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-slate-300 select-none">
-              <th className="py-2.5 px-3 min-w-[120px]">Month</th>
-              <th className="py-2.5 px-3 min-w-[200px]">Period</th>
-              <th className="py-2.5 px-3 min-w-[110px] text-center">Absent Hour</th>
-              <th className="py-2.5 px-3 min-w-[110px] text-center">Overtime Hour</th>
-              <th className="py-2.5 px-3 w-14 text-center">Delete</th>
-              <th className="py-2.5 px-3 w-14 text-center">Save</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#EAE4D8]/60 dark:divide-white/[0.04]">
+ <tr className="border-b border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] dark:border-white/[0.08] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] select-none">
+ <th className="py-2.5 sm:py-3 px-3 min-w-[120px] text-left">Month</th>
+ <th className="py-2.5 sm:py-3 px-3 min-w-[200px] text-left">Period</th>
+ <th className="py-2.5 sm:py-3 px-3 min-w-[110px] text-left">Absent Hour</th>
+ <th className="py-2.5 sm:py-3 px-3 min-w-[110px] text-left">Overtime Hour</th>
+ <th className="py-2.5 sm:py-3 px-3 w-14 text-left">Delete</th>
+ <th className="py-2.5 sm:py-3 px-3 w-14 text-left">Save</th>
+ </tr>
+ </thead>
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {visibleMonths.map((month) => {
               const monthRecords = records
                 .filter(
@@ -276,23 +276,23 @@ export default function AbsentHourRecordsCard({
                   {monthRecords.length === 0 ? (
                     // Month with no records yet -> shows Month name and "+ Add" button under Period
                     <tr className="hover:bg-[#FFFDF8] dark:hover:bg-white/[0.02] transition-colors">
-                      <td className="py-3 px-3 font-semibold text-slate-800 dark:text-slate-200">
+                      <td className="py-3 px-3 font-semibold text-slate-800 dark:text-slate-200 text-left">
                         {month.name}
                       </td>
-                      <td className="py-3 px-3">
+                      <td className="py-3 px-3 text-left">
                         <button
                           type="button"
                           onClick={() => handleAddNewPeriod(month)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#E7E0D2] bg-white hover:bg-slate-50 text-slate-700 hover:text-black dark:border-white/[0.08] dark:bg-[#080B11] dark:hover:bg-white/[0.08] dark:text-slate-300 dark:hover:text-white text-xs font-bold transition-colors cursor-pointer shadow-xs active:scale-95"
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-2xl border border-[#E7E0D2] bg-white hover:bg-slate-50 text-slate-700 hover:text-black dark:border-white/[0.08] dark:bg-[#080B11] dark:hover:bg-white/[0.08] dark:text-slate-300 dark:hover:text-white text-xs font-bold transition-colors cursor-pointer shadow-xs active:scale-95"
                         >
                           <Plus size={13} className="text-[#B88728] dark:text-[#E8C16D]" />
                           <span>Add</span>
                         </button>
                       </td>
-                      <td className="py-3 px-3 text-center text-slate-400 dark:text-slate-600">—</td>
-                      <td className="py-3 px-3 text-center text-slate-400 dark:text-slate-600">—</td>
-                      <td className="py-3 px-3 text-center text-slate-400 dark:text-slate-600">—</td>
-                      <td className="py-3 px-3 text-center text-slate-400 dark:text-slate-600">—</td>
+                      <td className="py-3 px-3 text-left text-slate-400 dark:text-slate-600">—</td>
+                      <td className="py-3 px-3 text-left text-slate-400 dark:text-slate-600">—</td>
+                      <td className="py-3 px-3 text-left text-slate-400 dark:text-slate-600">—</td>
+                      <td className="py-3 px-3 text-left text-slate-400 dark:text-slate-600">—</td>
                     </tr>
                   ) : (
                     // Month with 1 or more period records
@@ -304,12 +304,12 @@ export default function AbsentHourRecordsCard({
                           className="hover:bg-[#FFFDF8] dark:hover:bg-white/[0.02] transition-colors"
                         >
                           {/* Month Name (shown on first row of month) */}
-                          <td className="py-3 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">
+                          <td className="py-3 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top text-left">
                             {rIdx === 0 ? month.name : ""}
                           </td>
 
                           {/* Period */}
-                          <td className="py-2.5 px-3">
+                          <td className="py-2.5 px-3 text-left">
                             <div className="space-y-1.5">
                               <div className="relative">
                                 <Calendar
@@ -346,7 +346,7 @@ export default function AbsentHourRecordsCard({
                           </td>
 
                           {/* Absent Hour */}
-                          <td className="py-2.5 px-3 text-center align-top">
+                          <td className="py-2.5 px-3 text-left align-top">
                             <input aria-label="Absent Hr"
                               type="number"
                               step="0.1"
@@ -365,7 +365,7 @@ export default function AbsentHourRecordsCard({
                           </td>
 
                           {/* Overtime Hour */}
-                          <td className="py-2.5 px-3 text-center align-top">
+                          <td className="py-2.5 px-3 text-left align-top">
                             <input aria-label="Overtime Hr"
                               type="number"
                               step="0.1"
@@ -384,7 +384,7 @@ export default function AbsentHourRecordsCard({
                           </td>
 
                           {/* Delete Button */}
-                          <td className="py-2.5 px-3 text-center align-top">
+                          <td className="py-2.5 px-3 text-left align-top">
                             <button
                               type="button"
                               disabled={isSaving}
@@ -397,7 +397,7 @@ export default function AbsentHourRecordsCard({
                           </td>
 
                           {/* Save Button */}
-                          <td className="py-2.5 px-3 text-center align-top">
+                          <td className="py-2.5 px-3 text-left align-top">
                             <button
                               type="button"
                               disabled={isSaving}

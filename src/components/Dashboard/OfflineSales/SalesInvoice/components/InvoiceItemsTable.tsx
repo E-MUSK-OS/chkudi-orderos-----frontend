@@ -162,40 +162,40 @@ export default function InvoiceItemsTable({
   return (
     <div className="rounded-2xl sm:rounded-3xl border border-[#E8C16D]/50 dark:border-[#E8C16D]/40 bg-white dark:bg-[#080B11] overflow-hidden shadow-xs">
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs border-collapse">
+        <table className="w-full text-left text-xs border-collapse font-sans">
           <thead>
-            <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] font-bold text-xs select-none whitespace-nowrap">
-              <th className="py-3 px-2 text-center w-10 font-bold uppercase tracking-wider">No.</th>
-              <th className="py-3 px-2.5 min-w-[190px] font-bold uppercase tracking-wider">Particular</th>
-              <th className="py-3 px-1.5 text-center w-24 font-bold uppercase tracking-wider">HSN</th>
-              <th className="py-3 px-1.5 text-right w-16 font-bold uppercase tracking-wider">Qty</th>
-              <th className="py-3 px-1.5 text-right w-20 font-bold uppercase tracking-wider">Rate</th>
-              <th className="py-3 px-1.5 text-right w-24 font-bold uppercase tracking-wider">Amount</th>
-              <th className="py-3 px-1.5 text-right w-16 font-bold uppercase tracking-wider">Dis %</th>
-              <th className="py-3 px-1.5 text-right w-20 font-bold uppercase tracking-wider">Discount</th>
-              <th className="py-3 px-1.5 text-right w-24 font-bold uppercase tracking-wider">Taxable Amt</th>
-              <th className="py-3 px-1 text-center w-14 font-bold uppercase tracking-wider">SGST Rate</th>
-              <th className="py-3 px-1.5 text-right w-20 font-bold uppercase tracking-wider">SGST Amt</th>
-              <th className="py-3 px-1 text-center w-14 font-bold uppercase tracking-wider">CGST Rate</th>
-              <th className="py-3 px-1.5 text-right w-20 font-bold uppercase tracking-wider">CGST Amt</th>
-              <th className="py-3 px-1 text-center w-14 font-bold uppercase tracking-wider">IGST Rate</th>
-              <th className="py-3 px-1.5 text-right w-20 font-bold uppercase tracking-wider">IGST Amt</th>
-              <th className="py-3 px-2 text-right w-28 font-bold uppercase tracking-wider">Total</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#F5E6BE]/60 dark:divide-white/[0.06]">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] font-bold text-xs sm:text-sm select-none whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-2 text-left w-10 font-bold tracking-wider">No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 min-w-[190px] font-bold tracking-wider text-left">Particular</th>
+ <th className="py-2.5 sm:py-3 px-1.5 text-left w-24 font-bold tracking-wider">HSN</th>
+ <th className="py-2.5 sm:py-3 px-1.5 text-left w-16 font-bold tracking-wider">Qty</th>
+ <th className="py-2.5 sm:py-3 px-1.5 text-left w-20 font-bold tracking-wider">Rate</th>
+ <th className="py-2.5 sm:py-3 px-1.5 text-left w-24 font-bold tracking-wider">Amount</th>
+ <th className="py-2.5 sm:py-3 px-1.5 text-left w-16 font-bold tracking-wider">Dis %</th>
+ <th className="py-2.5 sm:py-3 px-1.5 text-left w-20 font-bold tracking-wider">Discount</th>
+ <th className="py-2.5 sm:py-3 px-1.5 text-left w-24 font-bold tracking-wider">Taxable Amt</th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-14 font-bold tracking-wider">SGST Rate</th>
+ <th className="py-2.5 sm:py-3 px-1.5 text-left w-20 font-bold tracking-wider">SGST Amt</th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-14 font-bold tracking-wider">CGST Rate</th>
+ <th className="py-2.5 sm:py-3 px-1.5 text-left w-20 font-bold tracking-wider">CGST Amt</th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-14 font-bold tracking-wider">IGST Rate</th>
+ <th className="py-2.5 sm:py-3 px-1.5 text-left w-20 font-bold tracking-wider">IGST Amt</th>
+ <th className="py-2.5 sm:py-3 px-2 text-left w-28 font-bold tracking-wider">Total</th>
+ </tr>
+ </thead>
+          <tbody className="divide-y divide-[#F5E6BE]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {items.map((item, index) => (
               <tr
                 key={index}
                 className="hover:bg-[#FFF9EC]/40 dark:hover:bg-white/[0.02] transition-colors"
               >
                 {/* No. */}
-                <td className="py-1.5 px-2 text-center text-slate-500 font-mono font-bold dark:text-slate-400">
+                <td className="py-1.5 px-2 text-left text-slate-500 font-mono font-bold dark:text-slate-400">
                   {item.itemNo || index + 1}
                 </td>
 
                 {/* Particular */}
-                <td className="py-1.5 px-1.5">
+                <td className="py-1.5 px-1.5 text-left">
                   <input aria-label="Particular / SKU"
                     type="text"
                     value={item.particular || item.sku || ""}
@@ -209,7 +209,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* HSN */}
-                <td className="py-1.5 px-1.5">
+                <td className="py-1.5 px-1.5 text-left">
                   <input aria-label="HSN"
                     type="text"
                     value={item.hsn || ""}
@@ -223,7 +223,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* Qty */}
-                <td className="py-1.5 px-1.5">
+                <td className="py-1.5 px-1.5 text-left">
                   <input aria-label="0"
                     type="number"
                     min="0"
@@ -239,7 +239,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* Rate */}
-                <td className="py-1.5 px-1.5">
+                <td className="py-1.5 px-1.5 text-left">
                   <input aria-label="0.00"
                     type="number"
                     min="0"
@@ -255,7 +255,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* Amount */}
-                <td className="py-1.5 px-1.5">
+                <td className="py-1.5 px-1.5 text-left">
                   <input aria-label="0.00"
                     type="number"
                     min="0"
@@ -271,7 +271,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* Dis % */}
-                <td className="py-1.5 px-1.5">
+                <td className="py-1.5 px-1.5 text-left">
                   <input aria-label="0"
                     type="number"
                     min="0"
@@ -287,7 +287,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* Discount */}
-                <td className="py-1.5 px-1.5">
+                <td className="py-1.5 px-1.5 text-left">
                   <input aria-label="0.00"
                     type="number"
                     min="0"
@@ -303,7 +303,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* Taxable Amount */}
-                <td className="py-1.5 px-1.5">
+                <td className="py-1.5 px-1.5 text-left">
                   <input aria-label="0.00"
                     type="number"
                     min="0"
@@ -319,7 +319,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* SGST Rate */}
-                <td className="py-1.5 px-1">
+                <td className="py-1.5 px-1 text-left">
                   <input aria-label="0"
                     type="number"
                     min="0"
@@ -335,7 +335,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* SGST Amount */}
-                <td className="py-1.5 px-1.5">
+                <td className="py-1.5 px-1.5 text-left">
                   <input aria-label="0.00"
                     type="number"
                     min="0"
@@ -351,7 +351,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* CGST Rate */}
-                <td className="py-1.5 px-1">
+                <td className="py-1.5 px-1 text-left">
                   <input aria-label="0"
                     type="number"
                     min="0"
@@ -367,7 +367,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* CGST Amount */}
-                <td className="py-1.5 px-1.5">
+                <td className="py-1.5 px-1.5 text-left">
                   <input aria-label="0.00"
                     type="number"
                     min="0"
@@ -383,7 +383,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* IGST Rate */}
-                <td className="py-1.5 px-1">
+                <td className="py-1.5 px-1 text-left">
                   <input aria-label="0"
                     type="number"
                     min="0"
@@ -399,7 +399,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* IGST Amount */}
-                <td className="py-1.5 px-1.5">
+                <td className="py-1.5 px-1.5 text-left">
                   <input aria-label="0.00"
                     type="number"
                     min="0"
@@ -415,7 +415,7 @@ export default function InvoiceItemsTable({
                 </td>
 
                 {/* Total */}
-                <td className="py-1.5 px-1.5">
+                <td className="py-1.5 px-1.5 text-left">
                   <input aria-label="0.00"
                     type="number"
                     min="0"
@@ -433,18 +433,18 @@ export default function InvoiceItemsTable({
             ))}
           </tbody>
           <tfoot>
-            <tr className="bg-[#FFF9EC] dark:bg-[#1A160E] border-t border-[#E8C16D]/40 font-bold select-none text-xs">
+            <tr className="bg-[#FFF9EC] dark:bg-[#1A160E] border-t border-[#F5E6BE] font-bold select-none text-xs sm:text-sm">
               <td
                 colSpan={3}
-                className="py-3 px-3 text-right text-xs uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]"
+                className="py-3 px-3 text-left text-xs sm:text-sm uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]"
               >
                 TOTAL QTY
               </td>
-              <td className="py-3 px-1.5 text-right font-mono text-xs font-bold text-[#0A0E1A] dark:text-white">
+              <td className="py-3 px-1.5 text-left font-mono text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
                 {totalQty}
               </td>
               <td colSpan={11} className="py-3 px-2"></td>
-              <td className="py-3 px-2 text-right font-mono text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+              <td className="py-3 px-2 text-left font-mono text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
                 ₹ {totalNet.toFixed(2)}
               </td>
             </tr>

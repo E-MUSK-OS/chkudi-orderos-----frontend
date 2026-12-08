@@ -233,33 +233,33 @@ export default function MaterialDebitNotePartyDrawer({
           {onImportInvoices && selectedParty && (
             <div className="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#141A29] p-3.5 sm:p-4 space-y-3">
               <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#0F1626]">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="w-full text-left border-collapse text-xs font-sans">
                   <thead>
-                    <tr className="bg-[#FFF9EC] dark:bg-[#1D253B] text-[#6A4D1D] dark:text-slate-300 border-b border-slate-200 dark:border-white/[0.06] text-[11px] font-bold">
-                      <th className="py-2.5 px-3 w-12">No.</th>
-                      <th className="py-2.5 px-2 w-8 text-center">
-                        <input aria-label="Select item"
-                          type="checkbox"
-                          checked={
-                            invoices.length > 0 &&
-                            invoices.every((inv) => selectedInvoiceIds.includes(inv.id))
-                          }
-                          onChange={(e) => {
-                            if (e.target.checked) {
-                              setSelectedInvoiceIds(invoices.map((inv) => inv.id));
-                            } else {
-                              setSelectedInvoiceIds([]);
-                            }
-                          }}
-                          className="rounded accent-[#B88728] cursor-pointer"
-                        />
-                      </th>
-                      <th className="py-2.5 px-3">Invoice No.</th>
-                      <th className="py-2.5 px-3">Date.</th>
-                      <th className="py-2.5 px-3 text-right">Amount.</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.04]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.06] text-xs sm:text-sm font-bold">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-8 text-left">
+ <input aria-label="Select item"
+ type="checkbox"
+ checked={
+ invoices.length > 0 &&
+ invoices.every((inv) => selectedInvoiceIds.includes(inv.id))
+ }
+ onChange={(e) => {
+ if (e.target.checked) {
+ setSelectedInvoiceIds(invoices.map((inv) => inv.id));
+ } else {
+ setSelectedInvoiceIds([]);
+ }
+ }}
+ className="rounded accent-[#B88728] cursor-pointer"
+ />
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Invoice No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Date.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Amount.</th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                     {loadingInvoices ? (
                       <tr>
                         <td colSpan={5} className="py-8 text-center text-slate-400">
@@ -296,10 +296,10 @@ export default function MaterialDebitNotePartyDrawer({
                                 : "hover:bg-[#FFF9EC]/50 dark:hover:bg-white/[0.02]"
                             }`}
                           >
-                            <td className="py-2.5 px-3 font-mono text-slate-500">
+                            <td className="py-2.5 px-3 font-mono text-slate-500 text-left">
                               {idx + 1}
                             </td>
-                            <td className="py-2.5 px-2 text-center">
+                            <td className="py-2.5 px-2 text-left">
                               <button
                                 type="button"
                                 onClick={(e) => {
@@ -320,13 +320,13 @@ export default function MaterialDebitNotePartyDrawer({
                                 <CheckCircle2 className="w-4 h-4" />
                               </button>
                             </td>
-                            <td className="py-2.5 px-3 font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                            <td className="py-2.5 px-3 font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap text-left">
                               {inv.invoiceNo}
                             </td>
-                            <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap text-left">
                               {formatInvDate(inv.invoiceDate)}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                               {Number(inv.netAmount || 0).toFixed(2)}
                             </td>
                           </tr>
@@ -349,7 +349,7 @@ export default function MaterialDebitNotePartyDrawer({
                     }
                     onClose();
                   }}
-                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>OK</span>

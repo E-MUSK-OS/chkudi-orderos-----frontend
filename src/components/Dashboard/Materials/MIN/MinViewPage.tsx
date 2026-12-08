@@ -144,7 +144,7 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
           <button
             type="button"
             onClick={handleClose}
-            className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             <span>Back</span>
@@ -155,7 +155,7 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
               type="button"
               onClick={() => window.print()}
               disabled={!note}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer disabled:opacity-50"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print</span>
@@ -166,7 +166,7 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
               onClick={handleDownloadPdf}
               disabled={!note}
               title="Download PDF"
-              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             </button>
@@ -176,7 +176,7 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
               onClick={handleShare}
               disabled={!note}
               title="Share"
-              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer disabled:opacity-50"
             >
               <Share2 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             </button>
@@ -185,7 +185,7 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
               type="button"
               onClick={handleClose}
               title="Close (Esc)"
-              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -212,13 +212,13 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                       const val = Math.max(1, Math.min(500, Number(e.target.value) || 1));
                       setBundleSize(val);
                     }}
-                    className="w-20 h-9 px-3 text-center font-mono text-xs font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.15] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40"
+                    className="w-20 h-10 sm:h-11 px-3 text-center font-mono text-xs font-bold rounded-2xl border border-[#E7E0D2] dark:border-white/[0.15] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={() => setViewMode("issue")}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 text-xs font-bold text-white shadow-sm cursor-pointer transition-colors"
+                  className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 px-4 text-xs font-bold text-white shadow-sm cursor-pointer transition-colors"
                 >
                   Print For Material Issue
                 </button>
@@ -227,7 +227,7 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
               <button
                 type="button"
                 onClick={() => setViewMode("next-process")}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 text-xs font-bold text-white shadow-sm cursor-pointer transition-colors"
+                className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl bg-blue-600 hover:bg-blue-700 px-4 text-xs font-bold text-white shadow-sm cursor-pointer transition-colors"
               >
                 Print For Next Process
               </button>
@@ -285,7 +285,7 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                     )}
                   </div>
                 </div>
-                <div className="text-left sm:text-right font-semibold text-[#6A4D1D] dark:text-[#E8C16D] print:text-black">
+                <div className="text-left sm:text-left font-semibold text-[#6A4D1D] dark:text-[#E8C16D] print:text-black">
                   {note.party?.partyName || note.partyName || "-"}
                 </div>
               </div>
@@ -324,44 +324,44 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                   </div>
                 </div>
 
-                <table className="w-full border-collapse text-[11px]">
+                <table className="w-full border-collapse text-[11px] text-left font-sans">
                   <thead>
-                    <tr className={thBg}>
-                      <th className={`${cellBorder} px-2 py-1 text-center`}>Size</th>
-                      {lots.length > 0 ? (
-                        lots.map((l, idx) => (
-                          <th key={`${l.lotNo}-${idx}`} className={`${cellBorder} px-2 py-1 text-center`}>
-                            {l.lotNo}
-                          </th>
-                        ))
-                      ) : (
-                        <th className={`${cellBorder} px-2 py-1 text-center`}>All</th>
-                      )}
-                      <th className={`${cellBorder} px-2 py-1 text-center`}>Total</th>
-                    </tr>
-                  </thead>
+ <tr className={thBg}>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>Size</th>
+ {lots.length > 0 ? (
+ lots.map((l, idx) => (
+ <th key={`${l.lotNo}-${idx}`} className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>
+ {l.lotNo}
+ </th>
+ ))
+ ) : (
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>All</th>
+ )}
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>Total</th>
+ </tr>
+ </thead>
                   <tbody>
                     <tr>
-                      <td className={`${cellBorder} px-2 py-1 font-bold text-center`}>Qty</td>
+                      <td className={`${cellBorder} px-2 py-1 font-bold text-left`}>Qty</td>
                       {lots.length > 0 ? (
                         lots.map((l, idx) => (
-                          <td key={`${l.lotNo}-${idx}`} className={`${cellBorder} px-2 py-1 text-center font-mono`}>
+                          <td key={`${l.lotNo}-${idx}`} className={`${cellBorder} px-2 py-1 text-left font-mono`}>
                             {l.quantity || 0}
                           </td>
                         ))
                       ) : (
-                        <td className={`${cellBorder} px-2 py-1 text-center font-mono`}>
+                        <td className={`${cellBorder} px-2 py-1 text-left font-mono`}>
                           {items.reduce((s, it) => s + (Number(it.orderQty) || 0), 0)}
                         </td>
                       )}
-                      <td className={`${cellBorder} px-2 py-1 text-center font-mono font-bold`}>
+                      <td className={`${cellBorder} px-2 py-1 text-left font-mono font-bold`}>
                         {lots.length > 0
                           ? lots.reduce((s, l) => s + (Number(l.quantity) || 0), 0)
                           : items.reduce((s, it) => s + (Number(it.orderQty) || 0), 0)}
                       </td>
                     </tr>
                     <tr>
-                      <td className={`${cellBorder} px-2 py-1 font-bold text-center`}>Pcs</td>
+                      <td className={`${cellBorder} px-2 py-1 font-bold text-left`}>Pcs</td>
                       {lots.length > 0 ? (
                         lots.map((_, idx) => <td key={idx} className={`${cellBorder} px-2 py-2`} />)
                       ) : (
@@ -402,23 +402,23 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                         </span>
                       </div>
                       <div className="overflow-x-auto">
-                        <table className="w-full border-collapse text-[11px]">
+                        <table className="w-full border-collapse text-[11px] text-left font-sans">
                           <thead>
-                            <tr className={thBg}>
-                              <th className={`${cellBorder} px-1.5 py-1 text-center w-8`}>Sr.</th>
-                              <th className={`${cellBorder} px-1.5 py-1 text-center`}>Bun. No.</th>
-                              <th className={`${cellBorder} px-1.5 py-1 text-center`}>PCS.</th>
-                              <th className={`${cellBorder} px-1.5 py-1 text-center w-8`}>Sr.</th>
-                              <th className={`${cellBorder} px-1.5 py-1 text-center`}>Bun. No.</th>
-                              <th className={`${cellBorder} px-1.5 py-1 text-center`}>PCS.</th>
-                              <th className={`${cellBorder} px-1.5 py-1 text-center w-8`}>Sr.</th>
-                              <th className={`${cellBorder} px-1.5 py-1 text-center`}>Bun. No.</th>
-                              <th className={`${cellBorder} px-1.5 py-1 text-center`}>PCS.</th>
-                              <th className={`${cellBorder} px-1.5 py-1 text-center w-8`}>Sr.</th>
-                              <th className={`${cellBorder} px-1.5 py-1 text-center`}>Bun. No.</th>
-                              <th className={`${cellBorder} px-1.5 py-1 text-center`}>PCS.</th>
-                            </tr>
-                          </thead>
+ <tr className={thBg}>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left w-8`}>Sr.</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left`}>Bun. No.</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left`}>PCS.</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left w-8`}>Sr.</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left`}>Bun. No.</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left`}>PCS.</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left w-8`}>Sr.</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left`}>Bun. No.</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left`}>PCS.</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left w-8`}>Sr.</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left`}>Bun. No.</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left`}>PCS.</th>
+ </tr>
+ </thead>
                           <tbody>
                             {Array.from({ length: rowsPerCol }).map((_, rIdx) => (
                               <tr key={rIdx}>
@@ -426,7 +426,7 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                                   const sr = startEntry + colIdx * rowsPerCol + rIdx;
                                   return (
                                     <React.Fragment key={colIdx}>
-                                      <td className={`${cellBorder} px-1.5 py-1 text-center font-mono`}>
+                                      <td className={`${cellBorder} px-1.5 py-1 text-left font-mono`}>
                                         {sr <= endEntry ? sr : ""}
                                       </td>
                                       <td className={`${cellBorder} px-1.5 py-1`} />
@@ -464,7 +464,7 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                   </div>
                   <div className="mt-1 font-bold">{note.issuedBy || "-"}</div>
                 </div>
-                <div className="text-right">
+                <div className="text-left">
                   <div className="text-[10px] uppercase tracking-wider text-slate-400">
                     SIGNATURE
                   </div>
@@ -523,7 +523,7 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                   </div>
                 </div>
 
-                <div className="text-left sm:text-right space-y-0.5 font-medium text-xs shrink-0">
+                <div className="text-left sm:text-left space-y-0.5 font-medium text-xs shrink-0">
                   <div>
                     <span className="text-slate-500 dark:text-slate-400">Date. </span>
                     <span className="font-bold">{formatDate(note.issueDate)}</span>
@@ -578,14 +578,14 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                 </div>
 
                 <div className="md:col-span-4">
-                  <table className="w-full border-collapse text-[11px]">
+                  <table className="w-full border-collapse text-[11px] text-left font-sans">
                     <thead>
-                      <tr className={thBg}>
-                        <th className={`${cellBorder} px-2 py-1 text-left`}>Size.</th>
-                        <th className={`${cellBorder} px-2 py-1 text-right`}>Order Qty.</th>
-                        <th className={`${cellBorder} px-2 py-1 text-right`}>Cut Pcs.</th>
-                      </tr>
-                    </thead>
+ <tr className={thBg}>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>Size.</th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>Order Qty.</th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>Cut Pcs.</th>
+ </tr>
+ </thead>
                     <tbody>
                       {lots.length > 0 ? (
                         lots.map((l, idx) => (
@@ -593,29 +593,29 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                             <td className={`${cellBorder} px-2 py-1 font-semibold`}>
                               {l.lotNo}
                             </td>
-                            <td className={`${cellBorder} px-2 py-1 text-right font-mono`}>
+                            <td className={`${cellBorder} px-2 py-1 text-left font-mono`}>
                               {l.quantity || 0}
                             </td>
-                            <td className={`${cellBorder} px-2 py-1 text-right`} />
+                            <td className={`${cellBorder} px-2 py-1 text-left`} />
                           </tr>
                         ))
                       ) : (
                         <tr>
                           <td className={`${cellBorder} px-2 py-1`}>All</td>
-                          <td className={`${cellBorder} px-2 py-1 text-right font-mono`}>
+                          <td className={`${cellBorder} px-2 py-1 text-left font-mono`}>
                             {items.reduce((s, it) => s + (Number(it.orderQty) || 0), 0)}
                           </td>
-                          <td className={`${cellBorder} px-2 py-1 text-right`} />
+                          <td className={`${cellBorder} px-2 py-1 text-left`} />
                         </tr>
                       )}
                       <tr className="font-bold bg-slate-50 dark:bg-white/[0.03]">
                         <td className={`${cellBorder} px-2 py-1`}>Total</td>
-                        <td className={`${cellBorder} px-2 py-1 text-right font-mono`}>
+                        <td className={`${cellBorder} px-2 py-1 text-left font-mono`}>
                           {lots.length > 0
                             ? lots.reduce((s, l) => s + (Number(l.quantity) || 0), 0)
                             : items.reduce((s, it) => s + (Number(it.orderQty) || 0), 0)}
                         </td>
-                        <td className={`${cellBorder} px-2 py-1 text-right`} />
+                        <td className={`${cellBorder} px-2 py-1 text-left`} />
                       </tr>
                     </tbody>
                   </table>
@@ -668,27 +668,27 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                     <div className="space-y-1">
                       <div className="text-[11px] font-bold">Taka Details</div>
                       <div className="overflow-x-auto">
-                        <table className="w-full border-collapse text-[11px]">
+                        <table className="w-full border-collapse text-[11px] text-left font-sans">
                           <thead>
-                            <tr className={thBg}>
-                              <th className={`${cellBorder} px-2 py-1 text-center`}>Sr.</th>
-                              <th className={`${cellBorder} px-2 py-1`}>Taka No</th>
-                              <th className={`${cellBorder} px-2 py-1 text-right`}>
-                                Qty ({item.unit || "Kg"})
-                              </th>
-                              <th className={`${cellBorder} px-2 py-1`}>Palla</th>
-                              <th className={`${cellBorder} px-2 py-1`}>Bal</th>
-                              <th className={`${cellBorder} px-2 py-1`}>Remark</th>
-                              <th className={`${cellBorder} px-2 py-1 text-center`}>Sr.</th>
-                              <th className={`${cellBorder} px-2 py-1`}>Taka No</th>
-                              <th className={`${cellBorder} px-2 py-1 text-right`}>
-                                Qty ({item.unit || "Kg"})
-                              </th>
-                              <th className={`${cellBorder} px-2 py-1`}>Palla</th>
-                              <th className={`${cellBorder} px-2 py-1`}>Bal</th>
-                              <th className={`${cellBorder} px-2 py-1`}>Remark</th>
-                            </tr>
-                          </thead>
+ <tr className={thBg}>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>Sr.</th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3`}>Taka No</th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>
+ Qty ({item.unit || "Kg"})
+ </th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3`}>Palla</th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3`}>Bal</th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3`}>Remark</th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>Sr.</th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3`}>Taka No</th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>
+ Qty ({item.unit || "Kg"})
+ </th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3`}>Palla</th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3`}>Bal</th>
+ <th className={`${cellBorder} px-2 py-2.5 sm:py-3`}>Remark</th>
+ </tr>
+ </thead>
                           <tbody>
                             {takas.length === 0 ? (
                               <tr>
@@ -705,25 +705,25 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                                 const r = rightTakas[rIdx];
                                 return (
                                   <tr key={rIdx}>
-                                    <td className={`${cellBorder} px-2 py-1 text-center font-mono`}>
+                                    <td className={`${cellBorder} px-2 py-1 text-left font-mono`}>
                                       {l ? rIdx + 1 : ""}
                                     </td>
                                     <td className={`${cellBorder} px-2 py-1 font-semibold`}>
                                       {l ? l.takaNo : ""}
                                     </td>
-                                    <td className={`${cellBorder} px-2 py-1 text-right font-mono`}>
+                                    <td className={`${cellBorder} px-2 py-1 text-left font-mono`}>
                                       {l ? Number(l.qty || 0).toFixed(2) : ""}
                                     </td>
                                     <td className={`${cellBorder} px-2 py-1`} />
                                     <td className={`${cellBorder} px-2 py-1`} />
                                     <td className={`${cellBorder} px-2 py-1`} />
-                                    <td className={`${cellBorder} px-2 py-1 text-center font-mono`}>
+                                    <td className={`${cellBorder} px-2 py-1 text-left font-mono`}>
                                       {r ? mid + rIdx + 1 : ""}
                                     </td>
                                     <td className={`${cellBorder} px-2 py-1 font-semibold`}>
                                       {r ? r.takaNo : ""}
                                     </td>
-                                    <td className={`${cellBorder} px-2 py-1 text-right font-mono`}>
+                                    <td className={`${cellBorder} px-2 py-1 text-left font-mono`}>
                                       {r ? Number(r.qty || 0).toFixed(2) : ""}
                                     </td>
                                     <td className={`${cellBorder} px-2 py-1`} />
@@ -734,10 +734,10 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                               })
                             )}
                             <tr className="font-bold bg-slate-50 dark:bg-white/[0.03]">
-                              <td colSpan={2} className={`${cellBorder} px-2 py-1 text-right`}>
+                              <td colSpan={2} className={`${cellBorder} px-2 py-1 text-left`}>
                                 Total
                               </td>
-                              <td className={`${cellBorder} px-2 py-1 text-right font-mono`}>
+                              <td className={`${cellBorder} px-2 py-1 text-left font-mono`}>
                                 {Number(item.issueQty || 0).toFixed(2)}
                               </td>
                               <td colSpan={9} className={`${cellBorder} px-2 py-1`} />
@@ -749,44 +749,44 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
 
                     {/* Layer Details Table */}
                     <div className="overflow-x-auto">
-                      <table className="w-full border-collapse text-[10px]">
+                      <table className="w-full border-collapse text-[10px] text-left font-sans">
                         <thead>
-                          <tr className={thBg}>
-                            <th colSpan={6} className={`${cellBorder} px-2 py-1 text-left`}>
-                              Layer details
-                            </th>
-                            <th colSpan={3} className={`${cellBorder} px-2 py-1 text-center`}>
-                              Layer
-                            </th>
-                            <th colSpan={3} className={`${cellBorder} px-2 py-1 text-center`}>
-                              Cutting
-                            </th>
-                            <th colSpan={3} className={`${cellBorder} px-2 py-1 text-center`}>
-                              Shorting
-                            </th>
-                          </tr>
-                          <tr className={thBg}>
-                            <th className={`${cellBorder} px-1.5 py-1 text-center`}>Sr.</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Length</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Width</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Weight</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Layers</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Pcs</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Name</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Start</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Finish</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Name</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Start</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Finish</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Name</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Start</th>
-                            <th className={`${cellBorder} px-1.5 py-1`}>Finish</th>
-                          </tr>
-                        </thead>
+ <tr className={thBg}>
+ <th colSpan={6} className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>
+ Layer details
+ </th>
+ <th colSpan={3} className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>
+ Layer
+ </th>
+ <th colSpan={3} className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>
+ Cutting
+ </th>
+ <th colSpan={3} className={`${cellBorder} px-2 py-2.5 sm:py-3 text-left`}>
+ Shorting
+ </th>
+ </tr>
+ <tr className={thBg}>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3 text-left`}>Sr.</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Length</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Width</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Weight</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Layers</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Pcs</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Name</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Start</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Finish</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Name</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Start</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Finish</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Name</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Start</th>
+ <th className={`${cellBorder} px-1.5 py-2.5 sm:py-3`}>Finish</th>
+ </tr>
+ </thead>
                         <tbody>
                           {[1, 2, 3].map((rowNo) => (
                             <tr key={rowNo}>
-                              <td className={`${cellBorder} px-1.5 py-1.5 text-center font-mono`}>
+                              <td className={`${cellBorder} px-1.5 py-1.5 text-left font-mono`}>
                                 {rowNo}
                               </td>
                               {Array.from({ length: 14 }).map((_, cIdx) => (
@@ -821,7 +821,7 @@ export default function MinViewPage({ minId }: MinViewPageProps) {
                   </div>
                   <div className="mt-1 font-bold">{note.issuedBy || "-"}</div>
                 </div>
-                <div className="text-right">
+                <div className="text-left">
                   <div className="text-[10px] uppercase tracking-wider text-slate-400">
                     SIGNATURE
                   </div>

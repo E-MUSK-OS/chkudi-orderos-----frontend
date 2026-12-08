@@ -62,27 +62,27 @@ export default function WalletTable({
       {/* Table */}
 
       <div className="overflow-x-auto">
-        <table className="min-w-full text-sm">
-          <thead className="border-b border-[#F5E6BE] bg-[#FEFAEE] dark:bg-none dark:border-white/[0.08] dark:bg-[#080B11]">
-            <tr>
-              {columns.map((column) => (
-                <th
-                  key={column.key}
-                  className={`px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] ${
-                    column.align === "right"
-                      ? "text-right"
-                      : column.align === "center"
-                      ? "text-center"
-                      : "text-left"
-                  }`}
-                >
-                  {column.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
+        <table className="min-w-full text-sm text-left font-sans">
+          <thead className="border-b border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] dark:border-white/[0.08] dark:bg-[#080B11]">
+ <tr>
+ {columns.map((column) => (
+ <th
+ key={column.key}
+ className={`px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] ${
+ column.align === "right"
+ ? "text-left"
+ : column.align === "center"
+ ? "text-left"
+ : "text-left"
+ }`}
+ >
+ {column.label}
+ </th>
+ ))}
+ </tr>
+ </thead>
 
-          <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {paginatedRows.map((row, index) => (
               <tr
                 key={index}
@@ -99,9 +99,9 @@ export default function WalletTable({
                       key={column.key}
                       className={`px-6 py-4 text-slate-800 dark:text-slate-200 ${
                         column.align === "right"
-                          ? "text-right"
+                          ? "text-left"
                           : column.align === "center"
-                          ? "text-center"
+                          ? "text-left"
                           : ""
                       }`}
                     >

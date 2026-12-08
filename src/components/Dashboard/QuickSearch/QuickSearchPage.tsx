@@ -456,14 +456,19 @@ export default function QuickSearchPage() {
     <DashboardLayout title="Quick Search">
       <div className="flex flex-col gap-4 font-sans w-full min-h-0">
         {/* Header Card */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 lg:p-7 shadow-sm">
-          <div className="space-y-1">
-            <h1 className="text-xl sm:text-2xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
-              Quick Search
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-              Quickly inspect product, material, or barcode details.
-            </p>
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Search className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+            </div>
+            <div className="space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
+                Quick Search
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Quickly inspect product, material, or barcode details.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -484,7 +489,7 @@ export default function QuickSearchPage() {
                 options={TYPE_OPTIONS}
                 placeholder="Select Type..."
                 className="w-full"
-                buttonClassName="w-full !h-10 !py-0 text-xs rounded-2xl"
+                buttonClassName="w-full !h-10 sm:!h-11 sm:h-11 !py-0 text-xs rounded-2xl"
                 menuClassName="w-full min-w-[190px]"
               />
             </div>
@@ -503,7 +508,7 @@ export default function QuickSearchPage() {
                   value={barcodeQuery}
                   onChange={(e) => setBarcodeQuery(e.target.value)}
                   placeholder="Scan or enter barcode..."
-                  className="w-full h-10 pl-9 pr-3.5 text-xs font-medium rounded-2xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30"
+                  className="w-full h-10 sm:h-11 pl-9 pr-3.5 text-xs font-medium rounded-2xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30"
                 />
               </div>
             </div>
@@ -518,7 +523,7 @@ export default function QuickSearchPage() {
               <button
                 type="button"
                 onClick={() => setDropdownOpen((o) => !o)}
-                className={`w-full h-10 inline-flex items-center justify-between gap-2 rounded-2xl border px-3.5 text-xs font-bold transition-all shadow-xs outline-none bg-white dark:bg-[#131622] border-[#E7E0D2] dark:border-white/[0.08] ${
+                className={`w-full h-10 sm:h-11 inline-flex items-center justify-between gap-2 rounded-2xl border px-3.5 text-xs font-bold transition-all shadow-xs outline-none bg-white dark:bg-[#131622] border-[#E7E0D2] dark:border-white/[0.08] ${
                   selectedOption
                     ? "text-[#0A0E1A] dark:text-white"
                     : "text-slate-400 dark:text-slate-500"
@@ -544,7 +549,7 @@ export default function QuickSearchPage() {
                       value={dropdownSearch}
                       onChange={(e) => setDropdownSearch(e.target.value)}
                       placeholder="Search SKU, name, or barcode..."
-                      className="w-full h-9 pl-8 pr-3 text-xs font-medium rounded-xl bg-[#F7F5F0]/80 dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D]"
+                      className="w-full h-10 sm:h-11 pl-8 pr-3 text-xs font-medium rounded-2xl bg-[#F7F5F0]/80 dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D]"
                     />
                   </div>
 
@@ -614,7 +619,7 @@ export default function QuickSearchPage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0 disabled:opacity-60"
+            className="inline-flex h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0 disabled:opacity-60"
           >
             <Send className="h-3.5 w-3.5" />
             <span>Fetch</span>

@@ -164,7 +164,7 @@ export default function ViewStockTransferOrderModal({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
           <span>Back</span>
@@ -174,7 +174,7 @@ export default function ViewStockTransferOrderModal({
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print</span>
@@ -183,7 +183,7 @@ export default function ViewStockTransferOrderModal({
             type="button"
             onClick={handleDownload}
             title="Download PDF"
-            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
           </button>
@@ -191,7 +191,7 @@ export default function ViewStockTransferOrderModal({
             type="button"
             onClick={handleShare}
             title="Share"
-            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
           </button>
@@ -199,7 +199,7 @@ export default function ViewStockTransferOrderModal({
             type="button"
             onClick={onClose}
             title="Close"
-            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -209,11 +209,11 @@ export default function ViewStockTransferOrderModal({
       {/* Printable Sheet */}
       <div
         ref={printAreaRef}
-        className="print-invoice-sheet mx-auto max-w-[794px] bg-white text-slate-900 rounded-2xl shadow-xl border border-[#E7E0D2] dark:border-white/[0.08] px-7 py-6 text-[12px] leading-relaxed flex flex-col print:border-none print:shadow-none print:rounded-none"
+        className="print-invoice-sheet mx-auto max-w-[794px] bg-white text-slate-900 rounded-2xl sm:rounded-3xl shadow-xl border border-[#E7E0D2] dark:border-white/[0.08] px-7 py-6 text-[12px] leading-relaxed flex flex-col print:border-none print:shadow-none print:rounded-none"
       >
         {/* Top Title */}
-        <div className="text-center mb-5">
-          <h1 className="text-sm font-bold tracking-wide text-slate-900 uppercase">
+        <div className="text-center mb-5 space-y-1.5">
+          <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
             ORDER [ STN ]
           </h1>
         </div>
@@ -312,37 +312,37 @@ export default function ViewStockTransferOrderModal({
           <div className="text-[11px] font-semibold text-slate-400 mb-2">
             Order Details.
           </div>
-          <table className="w-full text-left border-collapse text-[11.5px]">
+          <table className="w-full text-left border-collapse text-[11.5px] font-sans">
             <thead>
-              <tr className="bg-slate-100 text-slate-700 font-bold border-y border-slate-200">
-                <th className="py-2 px-3 w-12">Sr.</th>
-                <th className="py-2 px-3">Material Name.</th>
-                <th className="py-2 px-3 text-right w-28">Order Qty.</th>
-                <th className="py-2 px-3 w-20">Unit</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200">
+ <tr className="bg-slate-100 text-slate-700 font-bold border-y border-slate-200 border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">Sr.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Material Name.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-28">Order Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-20 text-left">Unit</th>
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-slate-200 bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
               {items.map((it, idx) => (
                 <tr key={idx}>
-                  <td className="py-2 px-3 text-slate-600">{idx + 1}</td>
-                  <td className="py-2 px-3 font-medium text-slate-900">
+                  <td className="py-2 px-3 text-slate-600 text-left">{idx + 1}</td>
+                  <td className="py-2 px-3 font-medium text-slate-900 text-left">
                     {it.materialName}
                   </td>
-                  <td className="py-2 px-3 text-right font-semibold text-slate-900">
+                  <td className="py-2 px-3 text-left font-semibold text-slate-900">
                     {formatQty(it.quantity)}
                   </td>
-                  <td className="py-2 px-3 text-slate-700">{it.unit || "Pcs"}</td>
+                  <td className="py-2 px-3 text-slate-700 text-left">{it.unit || "Pcs"}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
               <tr className="border-y border-slate-200 font-bold text-slate-900">
-                <td className="py-2 px-3" />
-                <td className="py-2 px-3 text-center">Total</td>
-                <td className="py-2 px-3 text-right">
+                <td className="py-3 sm:py-3.5 px-3 text-left" />
+                <td className="py-3 sm:py-3.5 px-3 text-left">Total</td>
+                <td className="py-3 sm:py-3.5 px-3 text-left">
                   {formatQty(totalOrderQty)}
                 </td>
-                <td className="py-2 px-3" />
+                <td className="py-3 sm:py-3.5 px-3 text-left" />
               </tr>
             </tfoot>
           </table>

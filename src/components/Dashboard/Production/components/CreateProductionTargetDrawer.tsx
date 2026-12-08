@@ -187,7 +187,7 @@ export default function CreateProductionTargetDrawer({
                 <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   Lot No.
                 </label>
-                <p className="text-xs font-mono font-bold text-[#0A0E1A] dark:text-white h-9 flex items-center">
+                <p className="text-xs font-mono font-bold text-[#0A0E1A] dark:text-white h-10 sm:h-11 flex items-center">
                   {nextLotNo}
                 </p>
               </div>
@@ -205,7 +205,7 @@ export default function CreateProductionTargetDrawer({
                   searchPlaceholder="Search SKU..."
                   usePortal
                   className="w-full"
-                  buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                  buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 />
               </div>
 
@@ -255,15 +255,15 @@ export default function CreateProductionTargetDrawer({
 
               {/* Size Table */}
               <div className="sm:col-span-7 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] overflow-hidden flex flex-col justify-between min-h-[240px]">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="w-full text-left border-collapse text-xs font-sans">
                   <thead>
-                    <tr className="border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#0F1626] text-[11px] font-bold text-[#6A4D1D] dark:text-slate-200 divide-x divide-[#E7E0D2]/60 dark:divide-white/[0.06]">
-                      <th className="py-2 px-2.5 text-center w-12">No.</th>
-                      <th className="py-2 px-2.5 text-center">Size</th>
-                      <th className="py-2 px-2.5 text-right w-24">Qty</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05]">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-slate-200 divide-x divide-[#E7E0D2]/60 dark:divide-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-12">No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Size</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-24">Qty</th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                     {sizeRows.length === 0 ? (
                       <tr>
                         <td colSpan={3} className="py-16 text-center text-slate-400">
@@ -279,13 +279,13 @@ export default function CreateProductionTargetDrawer({
                           key={row.size}
                           className="divide-x divide-[#E7E0D2]/40 dark:divide-white/[0.05]"
                         >
-                          <td className="py-1.5 px-2.5 text-center font-mono text-slate-500">
+                          <td className="py-1.5 px-2.5 text-left font-mono text-slate-500">
                             {idx + 1}
                           </td>
-                          <td className="py-1.5 px-2.5 text-center font-semibold text-[#0A0E1A] dark:text-white">
+                          <td className="py-1.5 px-2.5 text-left font-semibold text-[#0A0E1A] dark:text-white">
                             {row.size}
                           </td>
-                          <td className="py-1 px-2">
+                          <td className="py-1 px-2 text-left">
                             <input aria-label="Enter number"
                               type="number"
                               min={0}
@@ -299,11 +299,11 @@ export default function CreateProductionTargetDrawer({
                     )}
                   </tbody>
                   <tfoot>
-                    <tr className="border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#0F1626] text-[11px] font-bold text-[#0A0E1A] dark:text-white divide-x divide-[#E7E0D2]/60 dark:divide-white/[0.06]">
-                      <td className="py-2 px-2.5" colSpan={2}>
+                    <tr className="border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#0F1626] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white divide-x divide-[#E7E0D2]/60 dark:divide-white/[0.06]">
+                      <td className="py-3 sm:py-3.5 px-2.5" colSpan={2}>
                         {sizeRows.length > 0 ? `Total. ${sizeRows.length}` : ""}
                       </td>
-                      <td className="py-2 px-2.5 text-right font-mono">
+                      <td className="py-3 sm:py-3.5 px-2.5 text-left font-mono">
                         {totalQty} Pcs.
                       </td>
                     </tr>
@@ -356,7 +356,7 @@ export default function CreateProductionTargetDrawer({
                 <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   Start Date
                 </label>
-                <p className="text-xs font-mono font-semibold text-[#0A0E1A] dark:text-slate-200 h-9 flex items-center">
+                <p className="text-xs font-mono font-semibold text-[#0A0E1A] dark:text-slate-200 h-10 sm:h-11 flex items-center">
                   {formatTodayDisplay()}
                 </p>
               </div>
@@ -371,7 +371,7 @@ export default function CreateProductionTargetDrawer({
                   dateFormat="dd-MM-yyyy"
                   allowInput
                   className="w-full"
-                  buttonClassName="w-full h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                  buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 />
               </div>
             </div>
@@ -399,7 +399,7 @@ export default function CreateProductionTargetDrawer({
                   usePortal
                   dropDirection="up"
                   className="w-full"
-                  buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                  buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 />
               </div>
               <div>
@@ -411,7 +411,7 @@ export default function CreateProductionTargetDrawer({
                   value={soRefNo}
                   onChange={(e) => setSoRefNo(e.target.value)}
                   placeholder="e.g. SO-2026-001"
-                  className="w-full h-9 px-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
               <div>
@@ -423,7 +423,7 @@ export default function CreateProductionTargetDrawer({
                   value={refPartySku}
                   onChange={(e) => setRefPartySku(e.target.value)}
                   placeholder="e.g. SKU-001"
-                  className="w-full h-9 px-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
             </div>
@@ -444,7 +444,7 @@ export default function CreateProductionTargetDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-4 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer transition"
+              className="h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer transition"
             >
               Cancel
             </button>
@@ -452,7 +452,7 @@ export default function CreateProductionTargetDrawer({
               type="button"
               onClick={handleGenerate}
               disabled={saving || !activeSkuInfo || totalQty <= 0}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] disabled:opacity-50 text-xs font-bold text-[#0A0E1A] cursor-pointer transition shadow-xs"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] disabled:opacity-50 text-xs font-bold text-[#0A0E1A] cursor-pointer transition shadow-xs"
             >
               <Save className="w-3.5 h-3.5" />
               <span>{saving ? "Generating..." : "Generate PT"}</span>

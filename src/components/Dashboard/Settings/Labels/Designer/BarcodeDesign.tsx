@@ -299,7 +299,7 @@ export function BarcodeDesign() {
               {selectedElementId && (
                 <button
                   onClick={() => setActiveMobileTab('properties')}
-                  className="lg:hidden absolute bottom-3 right-3 z-10 flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#E8C16D] text-[#0A0E1A] font-bold text-xs shadow-lg active:scale-95 transition cursor-pointer"
+                  className="lg:hidden absolute bottom-3 right-3 z-10 flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#E8C16D] text-[#0A0E1A] font-bold text-xs shadow-lg active:scale-95 transition cursor-pointer"
                 >
                   <Sliders size={14} />
                   <span>Edit Element</span>

@@ -12,6 +12,7 @@ import { fetchWithAuth } from "@/lib/fetchWithAuth";
 import { getToken } from "@/utils/auth";
 import ExcelUploadModal from "./ExcelUploadModal";
 import DashboardLayout from "../../layout/DashboardLayout";
+import SearchBar from "@/components/ui/SearchBar";
 import GraphModal from "./GraphModal";
 import DeleteAnalyticsModal from "./DeleteAnalyticsModal";
 import { downloadAmazonAnalyticsDemoSheet } from "./utils/downloadDemoSheet";
@@ -393,26 +394,31 @@ export default function AmazonAnalytics() {
     <DashboardLayout title="Amazon Analytics">
       <div ref={containerRef} className="flex flex-col gap-6">
         {/* Header Banner Card */}
-        <div className="shrink-0 rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-7 shadow-sm">
+        <div className="shrink-0 rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="space-y-1.5">
-              <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
-                Amazon Products Analytics
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
-                Manage and analyze your Amazon SKUs to track daily BSR and review statistics.
-              </p>
+            <div className="flex items-center gap-3 min-w-0 md:flex-1">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-12 md:w-12 xl:h-14 xl:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <BarChart3 className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-5 md:w-5 xl:h-7 xl:w-7" />
+              </div>
+              <div className="min-w-0 flex-1 space-y-1">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-base lg:text-lg xl:text-[26px] md:truncate font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                  Amazon Products Analytics
+                </h1>
+                <p className="text-xs xl:text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+                  Manage and analyze your Amazon SKUs to track daily BSR and review statistics.
+                </p>
+              </div>
             </div>
 
             {data.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full md:w-auto self-stretch md:self-center">
+              <div className="grid grid-cols-2 min-[425px]:flex min-[425px]:flex-wrap md:flex-nowrap items-center gap-1.5 lg:gap-2 w-full md:w-auto self-stretch md:self-center shrink-0">
                 <button
                   type="button"
                   onClick={downloadAmazonAnalyticsDemoSheet}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3 sm:px-4 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer flex-1 sm:flex-none min-h-[38px] sm:min-h-[44px]"
+                  className="inline-flex items-center justify-center gap-1.5 xl:gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-2.5 lg:px-3 xl:px-4 h-10 md:h-9 lg:h-10 xl:h-11 text-xs xl:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer min-[425px]:flex-1 md:flex-none whitespace-nowrap"
                   title="Download sample Excel template"
                 >
-                  <FileDown className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                  <FileDown className="h-3.5 w-3.5 xl:h-4 xl:w-4 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
                   <span>Demo Sheet</span>
                 </button>
 
@@ -421,17 +427,17 @@ export default function AmazonAnalytics() {
                     setSelectedGraphItem(null);
                     setIsGraphModalOpen(true);
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3 sm:px-4 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#E8C16D]/20 ring-2 ring-[#E8C16D]/30 cursor-pointer flex-1 sm:flex-none min-h-[38px] sm:min-h-[44px]"
+                  className="inline-flex items-center justify-center gap-1.5 xl:gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-2.5 lg:px-3 xl:px-4 h-10 md:h-9 lg:h-10 xl:h-11 text-xs xl:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#E8C16D]/20 ring-2 ring-[#E8C16D]/30 cursor-pointer min-[425px]:flex-1 md:flex-none whitespace-nowrap"
                 >
-                  <BarChart3 className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                  <BarChart3 className="h-3.5 w-3.5 xl:h-4 xl:w-4 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
                   <span>Show Graph</span>
                 </button>
 
                 <button
                   onClick={() => router.push("/dashboard/settings/upload-excel?tab=productAnalytics")}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer flex-1 sm:flex-none min-h-[38px] sm:min-h-[44px]"
+                  className="col-span-2 min-[425px]:col-span-1 inline-flex items-center justify-center gap-1.5 xl:gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-2.5 lg:px-3.5 xl:px-5 h-10 md:h-9 lg:h-10 xl:h-11 text-xs xl:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-[425px]:flex-1 md:flex-none whitespace-nowrap"
                 >
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-3.5 w-3.5 xl:h-4 xl:w-4 shrink-0" />
                   <span>Add More</span>
                 </button>
 
@@ -439,9 +445,9 @@ export default function AmazonAnalytics() {
                   <button
                     type="button"
                     onClick={() => setIsDeleteModalOpen(true)}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/40 text-red-600 dark:text-red-400 px-3 sm:px-4 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer animate-in fade-in zoom-in-95 duration-150 flex-1 sm:flex-none min-h-[38px] sm:min-h-[44px]"
+                    className="col-span-2 min-[425px]:col-span-1 inline-flex items-center justify-center gap-1.5 xl:gap-2 rounded-2xl border border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/40 text-red-600 dark:text-red-400 px-2.5 lg:px-3 xl:px-4 h-10 md:h-9 lg:h-10 xl:h-11 text-xs xl:text-sm font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer animate-in fade-in zoom-in-95 duration-150 min-[425px]:flex-1 md:flex-none whitespace-nowrap"
                   >
-                    <Trash2 className="h-4 w-4 text-red-600 dark:text-red-400" />
+                    <Trash2 className="h-3.5 w-3.5 xl:h-4 xl:w-4 text-red-600 dark:text-red-400 shrink-0" />
                     <span>Delete ({selectedIds.length})</span>
                   </button>
                 )}
@@ -460,42 +466,22 @@ export default function AmazonAnalytics() {
         >
           {/* Toolbar: Left side ONLY searchbar, Right side other filters & actions */}
           {!isLoading && data.length > 0 && (
-            <div className="shrink-0 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-3 sm:gap-4">
-            {/* Left side: Searchbar matching OrderOS theme with increased width */}
-            <div className="w-full xl:max-w-md sm:w-80 md:w-96 lg:w-[420px] transition-all">
-              <div className="group flex items-center gap-2.5 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3 sm:px-4 py-2 sm:py-2.5 shadow-xs transition-all hover:border-[#E8C16D] hover:bg-slate-50/50 dark:hover:bg-white/[0.04] dark:hover:border-[#F5C451]/50 focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30 focus-within:bg-white dark:focus-within:bg-[#080B11]">
-                <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
-                  <Search className="h-3.5 w-3.5" />
-                </div>
-                <input aria-label="Search SKU, ASIN, Operator"
-                  type="text"
-                  value={search}
-                  onChange={(e) => {
-                    setSearch(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  placeholder="Search SKU, ASIN, Operator..."
-                  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
-                />
-                {search && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearch("");
-                      setCurrentPage(1);
-                    }}
-                    className="grid h-5 w-5 place-items-center rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 transition cursor-pointer shrink-0"
-                    title="Clear search"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </div>
-            </div>
+            <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 sm:gap-3">
+            {/* Left side: Searchbar */}
+            <SearchBar
+              value={search}
+              onChange={(val) => {
+                setSearch(val);
+                setCurrentPage(1);
+              }}
+              placeholder="Search SKU, ASIN, Operator..."
+              ariaLabel="Search SKU, ASIN, Operator"
+              className="w-full xl:max-w-md xl:w-80 2xl:w-96 flex-initial min-w-0"
+            />
 
             {/* Right side: Other things (Day, Operator, Date, Time, Reset, Download Insights) */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto">
-              <div className="grid grid-cols-2 sm:contents gap-2 w-full sm:w-auto">
+            <div className="flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-end gap-2 sm:gap-2.5 w-full xl:w-auto">
+              <div className="grid grid-cols-2 md:flex md:flex-wrap md:items-center gap-2 w-full md:w-auto">
                 {/* Day Filter */}
                 <ThemeSelectDropdown
                   ariaLabel="Filter by Day"
@@ -506,8 +492,8 @@ export default function AmazonAnalytics() {
                   }}
                   options={DAY_OPTIONS}
                   icon={<CalendarDays className="h-3.5 w-3.5" />}
-                  className="w-full sm:w-auto"
-                  buttonClassName="w-full sm:w-auto justify-between"
+                  className="w-full md:w-auto"
+                  buttonClassName="w-full md:w-auto justify-between"
                 />
 
                 {/* Operator Filter */}
@@ -520,11 +506,11 @@ export default function AmazonAnalytics() {
                   }}
                   options={operatorOptions}
                   icon={<User className="h-3.5 w-3.5" />}
-                  className="w-full sm:w-auto"
-                  buttonClassName="w-full sm:w-auto justify-between"
+                  className="w-full md:w-auto"
+                  buttonClassName="w-full md:w-auto justify-between"
                 />
 
-                {/* Reset filter button if active - Appears EXACTLY right to All Operator with identical button height */}
+                {/* Reset filter button if active */}
                 {(selectedDay !== "all" || selectedOperator !== "all" || search.trim() !== "" || sortColumn !== null) && (
                   <button
                     type="button"
@@ -536,7 +522,7 @@ export default function AmazonAnalytics() {
                       setSortDirection(null);
                       setCurrentPage(1);
                     }}
-                    className="col-span-2 sm:col-span-1 inline-flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2 rounded-xl sm:rounded-2xl border border-red-200 dark:border-red-900/40 bg-red-50/70 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/40 text-red-600 dark:text-red-400 px-3 sm:px-4 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer"
+                    className="col-span-2 md:col-span-1 inline-flex h-10 sm:h-11 w-full md:w-auto items-center justify-center md:justify-start gap-2 rounded-2xl border border-red-200 dark:border-red-900/40 bg-red-50/70 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-900/40 text-red-600 dark:text-red-400 px-3 sm:px-4 text-xs sm:text-sm font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer"
                     title="Reset all filters and sorting"
                   >
                     <div className="grid h-5 w-5 place-items-center rounded-md bg-red-100 dark:bg-red-900/50 text-red-600 dark:text-red-400 shrink-0">
@@ -548,15 +534,15 @@ export default function AmazonAnalytics() {
 
                 {/* Date Filter */}
                 <Popover open={isDatePopoverOpen} onOpenChange={setIsDatePopoverOpen}>
-                  <PopoverTrigger className="inline-flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3 sm:px-4 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 dark:hover:bg-white/[0.04] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
+                  <PopoverTrigger className="inline-flex h-10 sm:h-11 w-full md:w-auto items-center justify-center md:justify-start gap-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 dark:hover:bg-white/[0.04] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30 min-w-0">
                     <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
                       <CalendarIcon className="h-3.5 w-3.5" />
                     </div>
-                    <span className="truncate sm:w-[105px] text-left">
+                    <span className="truncate md:w-[105px] text-left">
                       {selectedDate ? format(parseISO(selectedDate), "dd MMM yyyy") : "Select Date"}
                     </span>
                   </PopoverTrigger>
-                  <PopoverContent align="center" className="w-auto max-w-[calc(100vw-24px)] p-3 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xl">
+                  <PopoverContent align="start" className="w-auto max-w-[calc(100vw-24px)] p-2.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xl">
                     <Calendar
                       mode="single"
                       selected={selectedDate ? parseISO(selectedDate) : undefined}
@@ -566,6 +552,7 @@ export default function AmazonAnalytics() {
                           setIsDatePopoverOpen(false);
                         }
                       }}
+                      className="p-0.5 [--cell-size:32px] sm:[--cell-size:34px]"
                       disabled={(date) => {
                         const checkDate = new Date(date);
                         checkDate.setHours(0, 0, 0, 0);
@@ -580,7 +567,7 @@ export default function AmazonAnalytics() {
                 {/* Last Updated Time */}
                 {lastUpdatedTime && (
                   <div
-                    className="inline-flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3 sm:px-4 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-slate-300 shadow-xs cursor-default"
+                    className="inline-flex h-10 sm:h-11 w-full md:w-auto items-center justify-center md:justify-start gap-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-slate-300 shadow-xs cursor-default min-w-0"
                     title="Last Updated Time"
                   >
                     <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
@@ -600,7 +587,7 @@ export default function AmazonAnalytics() {
                     selectedDate,
                   })
                 }
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3 sm:px-4 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer"
+                className="inline-flex h-10 sm:h-11 w-full md:w-auto items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer shrink-0"
                 title="Download complete analytics insights Excel sheet"
               >
                 <FileDown className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
@@ -628,14 +615,14 @@ export default function AmazonAnalytics() {
               <button
                 type="button"
                 onClick={downloadAmazonAnalyticsDemoSheet}
-                className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] px-4 sm:px-6 py-2 sm:py-3 font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-sm active:scale-[0.98] cursor-pointer ring-2 ring-[#E8C16D]/30 text-xs sm:text-sm w-full sm:w-auto min-h-[40px] sm:min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] px-4 sm:px-6 py-2 sm:py-3 font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-sm active:scale-[0.98] cursor-pointer ring-2 ring-[#E8C16D]/30 text-xs sm:text-sm w-full sm:w-auto min-h-[40px] sm:min-h-[44px]"
               >
                 <FileDown className="h-4 w-4 sm:h-5 sm:w-5 text-[#B88728] dark:text-[#E8C16D]" />
                 <span>Download Demo Sheet</span>
               </button>
               <button
                 onClick={() => router.push("/dashboard/settings/upload-excel?tab=productAnalytics")}
-                className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-6 py-2 sm:py-3 font-bold text-[#0A0E1A] transition-all hover:bg-[#d4af5a] shadow-sm text-xs sm:text-sm cursor-pointer w-full sm:w-auto min-h-[40px] sm:min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-6 py-2 sm:py-3 font-bold text-[#0A0E1A] transition-all hover:bg-[#d4af5a] shadow-sm text-xs sm:text-sm cursor-pointer w-full sm:w-auto min-h-[40px] sm:min-h-[44px]"
               >
                 <Upload className="h-4 w-4 sm:h-5 sm:w-5" />
                 <span>Upload Excel File</span>
@@ -652,77 +639,77 @@ export default function AmazonAnalytics() {
               >
                 <table className="w-full min-w-[950px] lg:min-w-[1100px] border-collapse text-left font-sans">
                   <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
-                  <tr>
-                    <th className="px-3 sm:px-4 py-3.5 text-center w-12">
-                      <div className="flex items-center justify-center">
-                        <input aria-label="Select all on this page"
-                          type="checkbox"
-                          checked={isAllCurrentPageSelected}
-                          ref={(el) => {
-                            if (el) el.indeterminate = isSomeCurrentPageSelected;
-                          }}
-                          onChange={handleToggleSelectAll}
-                          className="h-4 w-4 rounded border-slate-300 text-[#0A0E1A] accent-[#0A0E1A] cursor-pointer focus:ring-[#E8C16D] focus:ring-offset-0 transition"
-                          title="Select all on this page"
-                        />
-                      </div>
-                    </th>
-                    <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap min-w-[130px]">Operator Name</th>
-                    <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap min-w-[140px]">Seller SKU</th>
-                    <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap min-w-[180px]">Associated URL</th>
-                    <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap min-w-[110px]">ASIN</th>
-                    <th
-                      onClick={() => handleSort("categoryRank")}
-                      className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap min-w-[170px] cursor-pointer select-none transition-colors hover:bg-[#F5E6BE]/70 dark:hover:bg-white/[0.04] group"
-                      title="1st click: 0 to ... | 2nd click: ... to 0 | 3rd click: Original"
-                    >
-                      <div className="inline-flex items-center justify-center gap-1.5">
-                        <span>Category Rank</span>
-                        {sortColumn === "categoryRank" ? (
-                          sortDirection === "asc" ? (
-                            <span className="inline-flex items-center gap-0.5 text-[#E8C16D] bg-[#E8C16D]/20 px-1.5 py-0.5 rounded text-[11px] font-bold">
-                              <ArrowUp className="h-3 w-3" />
-                              <span>Asc</span>
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-0.5 text-[#E8C16D] bg-[#E8C16D]/20 px-1.5 py-0.5 rounded text-[11px] font-bold">
-                              <ArrowDown className="h-3 w-3" />
-                              <span>Desc</span>
-                            </span>
-                          )
-                        ) : (
-                          <ArrowUpDown className="h-3.5 w-3.5 text-[#E8C16D]/40 group-hover:text-[#E8C16D] transition-colors" />
-                        )}
-                      </div>
-                    </th>
-                    <th
-                      onClick={() => handleSort("productRank")}
-                      className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap min-w-[170px] cursor-pointer select-none transition-colors hover:bg-[#F5E6BE]/70 dark:hover:bg-white/[0.04] group"
-                      title="1st click: 0 to ... | 2nd click: ... to 0 | 3rd click: Original"
-                    >
-                      <div className="inline-flex items-center justify-center gap-1.5">
-                        <span>Product Rank</span>
-                        {sortColumn === "productRank" ? (
-                          sortDirection === "asc" ? (
-                            <span className="inline-flex items-center gap-0.5 text-[#E8C16D] bg-[#E8C16D]/20 px-1.5 py-0.5 rounded text-[11px] font-bold">
-                              <ArrowUp className="h-3 w-3" />
-                              <span>Asc</span>
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-0.5 text-[#E8C16D] bg-[#E8C16D]/20 px-1.5 py-0.5 rounded text-[11px] font-bold">
-                              <ArrowDown className="h-3 w-3" />
-                              <span>Desc</span>
-                            </span>
-                          )
-                        ) : (
-                          <ArrowUpDown className="h-3.5 w-3.5 text-[#E8C16D]/40 group-hover:text-[#E8C16D] transition-colors" />
-                        )}
-                      </div>
-                    </th>
-                    <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap min-w-[140px]">Rating & Reviews</th>
-                    <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap w-24">Action</th>
-                  </tr>
-                </thead>
+ <tr>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left w-12">
+ <div className="flex items-center justify-start">
+ <input aria-label="Select all on this page"
+ type="checkbox"
+ checked={isAllCurrentPageSelected}
+ ref={(el) => {
+ if (el) el.indeterminate = isSomeCurrentPageSelected;
+ }}
+ onChange={handleToggleSelectAll}
+ className="h-4 w-4 rounded border-slate-300 text-[#0A0E1A] accent-[#0A0E1A] cursor-pointer focus:ring-[#E8C16D] focus:ring-offset-0 transition"
+ title="Select all on this page"
+ />
+ </div>
+ </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[130px]">Operator Name</th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[140px]">Seller SKU</th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[180px]">Associated URL</th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[110px]">ASIN</th>
+ <th
+ onClick={() => handleSort("categoryRank")}
+ className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[170px] cursor-pointer select-none transition-colors hover:bg-[#F5E6BE]/70 dark:hover:bg-white/[0.04] group"
+ title="1st click: 0 to ... | 2nd click: ... to 0 | 3rd click: Original"
+ >
+ <div className="inline-flex items-center justify-start gap-1.5">
+ <span>Category Rank</span>
+ {sortColumn === "categoryRank" ? (
+ sortDirection === "asc" ? (
+ <span className="inline-flex items-center gap-0.5 text-[#E8C16D] bg-[#E8C16D]/20 px-1.5 py-0.5 rounded text-[11px] font-bold">
+ <ArrowUp className="h-3 w-3" />
+ <span>Asc</span>
+ </span>
+ ) : (
+ <span className="inline-flex items-center gap-0.5 text-[#E8C16D] bg-[#E8C16D]/20 px-1.5 py-0.5 rounded text-[11px] font-bold">
+ <ArrowDown className="h-3 w-3" />
+ <span>Desc</span>
+ </span>
+ )
+ ) : (
+ <ArrowUpDown className="h-3.5 w-3.5 text-[#E8C16D]/40 group-hover:text-[#E8C16D] transition-colors" />
+ )}
+ </div>
+ </th>
+ <th
+ onClick={() => handleSort("productRank")}
+ className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[170px] cursor-pointer select-none transition-colors hover:bg-[#F5E6BE]/70 dark:hover:bg-white/[0.04] group"
+ title="1st click: 0 to ... | 2nd click: ... to 0 | 3rd click: Original"
+ >
+ <div className="inline-flex items-center justify-start gap-1.5">
+ <span>Product Rank</span>
+ {sortColumn === "productRank" ? (
+ sortDirection === "asc" ? (
+ <span className="inline-flex items-center gap-0.5 text-[#E8C16D] bg-[#E8C16D]/20 px-1.5 py-0.5 rounded text-[11px] font-bold">
+ <ArrowUp className="h-3 w-3" />
+ <span>Asc</span>
+ </span>
+ ) : (
+ <span className="inline-flex items-center gap-0.5 text-[#E8C16D] bg-[#E8C16D]/20 px-1.5 py-0.5 rounded text-[11px] font-bold">
+ <ArrowDown className="h-3 w-3" />
+ <span>Desc</span>
+ </span>
+ )
+ ) : (
+ <ArrowUpDown className="h-3.5 w-3.5 text-[#E8C16D]/40 group-hover:text-[#E8C16D] transition-colors" />
+ )}
+ </div>
+ </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[140px]">Rating & Reviews</th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-24">Action</th>
+ </tr>
+ </thead>
                 <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
                   {paginatedData.length === 0 ? (
                     <tr>
@@ -765,8 +752,8 @@ export default function AmazonAnalytics() {
                             isSelected ? "bg-[#FFF9EC]/70 dark:bg-[#1A160E]/70 hover:bg-[#FFF9EC] dark:hover:bg-[#1A160E]" : "hover:bg-slate-50/80 dark:hover:bg-white/[0.06]"
                           }`}
                         >
-                          <td className="px-3 sm:px-4 py-3.5 text-center">
-                            <div className="flex items-center justify-center">
+                          <td className="px-3 sm:px-4 py-3.5 text-left">
+                            <div className="flex items-center justify-start">
                               <input aria-label="Select item"
                                 type="checkbox"
                                 checked={isSelected}
@@ -775,7 +762,7 @@ export default function AmazonAnalytics() {
                               />
                             </div>
                           </td>
-                          <td className="px-3 sm:px-4 py-3.5 text-center">
+                          <td className="px-3 sm:px-4 py-3.5 text-left">
                             {item.operatorName ? (
                               <span className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
                                 {item.operatorName}
@@ -784,14 +771,14 @@ export default function AmazonAnalytics() {
                               <span className="text-slate-400 font-normal italic">-</span>
                             )}
                           </td>
-                          <td className="px-3 sm:px-4 py-3.5 text-center">
+                          <td className="px-3 sm:px-4 py-3.5 text-left">
                             <span className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
                               {item.sku}
                             </span>
                           </td>
-                          <td className="px-3 sm:px-4 py-3.5 text-center max-w-[160px] sm:max-w-xs md:max-w-sm">
+                          <td className="px-3 sm:px-4 py-3.5 text-left max-w-[160px] sm:max-w-xs md:max-w-sm">
                             {item.url ? (
-                              <div className="group relative inline-flex justify-center max-w-full">
+                              <div className="group relative inline-flex justify-start max-w-full">
                                 <a
                                   href={item.url}
                                   target="_blank"
@@ -806,14 +793,14 @@ export default function AmazonAnalytics() {
                               <span className="text-slate-400 italic">-</span>
                             )}
                           </td>
-                          <td className="px-3 sm:px-4 py-3.5 text-center">
+                          <td className="px-3 sm:px-4 py-3.5 text-left">
                             {item.asin ? (
                               <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">{item.asin}</span>
                             ) : (
                               <span className="text-slate-400">-</span>
                             )}
                           </td>
-                          <td className="px-3 sm:px-4 py-3.5 text-center min-w-[150px]">
+                          <td className="px-3 sm:px-4 py-3.5 text-left min-w-[150px]">
                             {categoryRank ? (
                               <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
                                 {categoryRank}
@@ -822,7 +809,7 @@ export default function AmazonAnalytics() {
                               <span className="text-slate-400 font-normal italic">-</span>
                             )}
                           </td>
-                          <td className="px-3 sm:px-4 py-3.5 text-center min-w-[150px]">
+                          <td className="px-3 sm:px-4 py-3.5 text-left min-w-[150px]">
                             {productRank ? (
                               <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
                                 {productRank}
@@ -831,7 +818,7 @@ export default function AmazonAnalytics() {
                               <span className="text-slate-400 font-normal italic">-</span>
                             )}
                           </td>
-                          <td className="px-3 sm:px-4 py-3.5 text-center">
+                          <td className="px-3 sm:px-4 py-3.5 text-left">
                             {displayRating || displayReviews ? (
                               <div className="flex flex-col gap-0.5 text-xs sm:text-sm">
                                 {displayRating && <span className="font-bold text-[#E8C16D]">{displayRating} / 5</span>}
@@ -841,7 +828,7 @@ export default function AmazonAnalytics() {
                               <span className="text-slate-400">-</span>
                             )}
                           </td>
-                          <td className="px-3 sm:px-4 py-3.5 text-center">
+                          <td className="px-3 sm:px-4 py-3.5 text-left">
                             <button
                               type="button"
                               onClick={() => {

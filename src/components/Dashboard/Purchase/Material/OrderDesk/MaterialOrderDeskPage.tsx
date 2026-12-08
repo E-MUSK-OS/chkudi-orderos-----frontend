@@ -19,6 +19,7 @@ import {
 } from "./types/materialOrderDesk.types";
 import { materialOrderDeskService } from "./services/materialOrderDesk.service";
 
+import SearchBar from "@/components/ui/SearchBar";
 export default function MaterialOrderDeskPage() {
   const [category, setCategory] = useState<"Fabric" | "Trim">("Fabric");
   const [search, setSearch] = useState("");
@@ -107,10 +108,15 @@ export default function MaterialOrderDeskPage() {
     <DashboardLayout title="Order Desk [ Purchase Material ]">
       <div className="space-y-4">
         {/* Top Header Card */}
-        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-5 py-3.5 shadow-sm">
-          <h1 className="text-lg sm:text-xl font-bold text-[#0A0E1A] dark:text-white tracking-tight">
-            Order Desk [ Purchase Material ]
-          </h1>
+        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D] space-y-1.5">
+              <ClipboardList className="h-5 w-5" />
+            </div>
+            <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              Order Desk [ Purchase Material ]
+            </h1>
+          </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -119,7 +125,7 @@ export default function MaterialOrderDeskPage() {
                 setCategory("Fabric");
                 setSelectedSkus([]);
               }}
-              className={`inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-xs font-bold border transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold border transition cursor-pointer ${
                 category === "Fabric"
                   ? "border-[#E8C16D] bg-[#E8C16D] text-[#0A0E1A] shadow-sm"
                   : "border-[#E7E0D2] dark:border-[#E8C16D]/30 bg-white dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014]"
@@ -135,7 +141,7 @@ export default function MaterialOrderDeskPage() {
                 setCategory("Trim");
                 setSelectedSkus([]);
               }}
-              className={`inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-xs font-bold border transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold border transition cursor-pointer ${
                 category === "Trim"
                   ? "border-[#E8C16D] bg-[#E8C16D] text-[#0A0E1A] shadow-sm"
                   : "border-[#E7E0D2] dark:border-[#E8C16D]/30 bg-white dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014]"
@@ -148,7 +154,7 @@ export default function MaterialOrderDeskPage() {
             <button
               type="button"
               onClick={fetchSummary}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-xs font-semibold border border-[#E7E0D2] dark:border-[#E8C16D]/40 bg-white dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-semibold border border-[#E7E0D2] dark:border-[#E8C16D]/40 bg-white dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
               <span>Refetch</span>
@@ -157,7 +163,7 @@ export default function MaterialOrderDeskPage() {
             <button
               type="button"
               onClick={() => setLotDrawerOpen((p) => !p)}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-xs font-semibold border border-[#E7E0D2] dark:border-[#E8C16D]/40 bg-white dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-semibold border border-[#E7E0D2] dark:border-[#E8C16D]/40 bg-white dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition cursor-pointer"
             >
               <Layers className="w-3.5 h-3.5" />
               <span>Lot Details</span>
@@ -174,16 +180,12 @@ export default function MaterialOrderDeskPage() {
           {/* Search & Table Card */}
           <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 shadow-sm space-y-4">
             <div className="flex items-center justify-end gap-2">
-              <div className="relative w-full sm:w-64">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input aria-label="Global search"
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Global search..."
-                  className="w-full h-9 pl-8 pr-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
-                />
-              </div>
+              <SearchBar
+                value={search}
+                onChange={setSearch}
+                placeholder="Global search..."
+                className="w-full sm:w-64 flex-none"
+              />
               <button
                 type="button"
                 onClick={() => {
@@ -191,7 +193,7 @@ export default function MaterialOrderDeskPage() {
                   fetchSummary();
                 }}
                 title="Reset Search"
-                className="grid h-9 w-9 place-items-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-500 hover:text-[#B88728] dark:hover:text-[#E8C16D] transition cursor-pointer"
+                className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-500 hover:text-[#B88728] dark:hover:text-[#E8C16D] transition cursor-pointer"
               >
                 <SlidersHorizontal className="w-4 h-4" />
               </button>
@@ -205,32 +207,32 @@ export default function MaterialOrderDeskPage() {
               </div>
 
               <div className="overflow-x-auto custom-scrollbar">
-                <table className="w-full text-left border-collapse min-w-[900px]">
+                <table className="w-full text-left border-collapse min-w-[900px] font-sans">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                      <th className="py-3.5 px-4 w-14">No.</th>
-                      <th className="py-3.5 px-3 text-center w-10">
-                        <input aria-label="Select item"
-                          type="checkbox"
-                          checked={
-                            rows.length > 0 &&
-                            rows.every((r) => selectedSkus.includes(r.sku))
-                          }
-                          onChange={(e) => handleToggleAllRows(e.target.checked)}
-                          className="h-4 w-4 rounded border-slate-300 accent-[#0A0E1A] dark:accent-[#F5C451] cursor-pointer"
-                        />
-                      </th>
-                      <th className="py-3.5 px-4">
-                        {category === "Fabric" ? "Fabrics SKU." : "Trim SKU."}
-                      </th>
-                      <th className="py-3.5 px-4 text-right">Required Qty.</th>
-                      <th className="py-3.5 px-4 text-right">Issue Qty.</th>
-                      <th className="py-3.5 px-4 text-right">Stock.</th>
-                      <th className="py-3.5 px-4 text-right">PO Qty.</th>
-                      <th className="py-3.5 px-4 text-right">Short/Surplus.</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-4 w-14 text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-10">
+ <input aria-label="Select item"
+ type="checkbox"
+ checked={
+ rows.length > 0 &&
+ rows.every((r) => selectedSkus.includes(r.sku))
+ }
+ onChange={(e) => handleToggleAllRows(e.target.checked)}
+ className="h-4 w-4 rounded border-slate-300 accent-[#0A0E1A] dark:accent-[#F5C451] cursor-pointer"
+ />
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">
+ {category === "Fabric" ? "Fabrics SKU." : "Trim SKU."}
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Required Qty.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Issue Qty.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Stock.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">PO Qty.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Short/Surplus.</th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                     {loading ? (
                       <tr>
                         <td colSpan={8} className="py-16 text-center text-slate-400">
@@ -262,10 +264,10 @@ export default function MaterialOrderDeskPage() {
                                 : "hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                             }`}
                           >
-                            <td className="py-3 px-4 font-mono text-slate-500">
+                            <td className="py-3 px-4 font-mono text-slate-500 text-left">
                               {idx + 1}
                             </td>
-                            <td className="py-3 px-3 text-center">
+                            <td className="py-3 px-3 text-left">
                               <input aria-label="Select item"
                                 type="checkbox"
                                 checked={isSelected}
@@ -273,23 +275,23 @@ export default function MaterialOrderDeskPage() {
                                 className="h-4 w-4 rounded border-slate-300 accent-[#0A0E1A] dark:accent-[#F5C451] cursor-pointer"
                               />
                             </td>
-                            <td className="py-3 px-4 font-semibold text-[#0A0E1A] dark:text-white">
+                            <td className="py-3 px-4 font-semibold text-[#0A0E1A] dark:text-white text-left">
                               {row.sku}
                             </td>
-                            <td className="py-3 px-4 text-right font-mono font-semibold text-[#0A0E1A] dark:text-white">
+                            <td className="py-3 px-4 text-left font-mono font-semibold text-[#0A0E1A] dark:text-white">
                               {Number(row.requiredQty || 0).toFixed(2)}
                             </td>
-                            <td className="py-3 px-4 text-right font-mono text-slate-600 dark:text-slate-300">
+                            <td className="py-3 px-4 text-left font-mono text-slate-600 dark:text-slate-300">
                               {Number(row.issueQty || 0).toFixed(2)}
                             </td>
-                            <td className="py-3 px-4 text-right font-mono text-slate-600 dark:text-slate-300">
+                            <td className="py-3 px-4 text-left font-mono text-slate-600 dark:text-slate-300">
                               {Number(row.stock || 0).toFixed(2)}
                             </td>
-                            <td className="py-3 px-4 text-right font-mono text-[#B88728] dark:text-[#E8C16D] font-semibold">
+                            <td className="py-3 px-4 text-left font-mono text-[#B88728] dark:text-[#E8C16D] font-semibold">
                               {Number(row.poQty || 0).toFixed(2)}
                             </td>
                             <td
-                              className={`py-3 px-4 text-right font-mono font-bold ${
+                              className={`py-3 px-4 text-left font-mono font-bold ${
                                 row.shortSurplus < 0
                                   ? "text-rose-500 dark:text-rose-400"
                                   : "text-emerald-600 dark:text-emerald-400"
@@ -303,28 +305,28 @@ export default function MaterialOrderDeskPage() {
                     )}
                   </tbody>
                   <tfoot>
-                    <tr className="bg-[#FFF9EC]/70 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold text-[#0A0E1A] dark:text-white">
-                      <td className="py-3 px-4" />
-                      <td className="py-3 px-3" />
-                      <td className="py-3 px-4" />
-                      <td className="py-3 px-4 text-right font-mono whitespace-nowrap">
-                        <span className="text-[10px] text-slate-400 mr-2">Sum.</span>
+                    <tr className="bg-[#FFF9EC]/70 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
+                      <td className="py-3 px-4 text-left" />
+                      <td className="py-3 px-3 text-left" />
+                      <td className="py-3 px-4 text-left" />
+                      <td className="py-3 px-4 text-left font-mono whitespace-nowrap">
+                        <span className="text-xs sm:text-sm text-slate-400 mr-2">Sum.</span>
                         {Number(sumRequiredQty || 0).toFixed(2)}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono whitespace-nowrap">
-                        <span className="text-[10px] text-slate-400 mr-2">Sum.</span>
+                      <td className="py-3 px-4 text-left font-mono whitespace-nowrap">
+                        <span className="text-xs sm:text-sm text-slate-400 mr-2">Sum.</span>
                         {Number(sumIssueQty || 0).toFixed(2)}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono whitespace-nowrap">
-                        <span className="text-[10px] text-slate-400 mr-2">Sum.</span>
+                      <td className="py-3 px-4 text-left font-mono whitespace-nowrap">
+                        <span className="text-xs sm:text-sm text-slate-400 mr-2">Sum.</span>
                         {Number(sumStock || 0).toFixed(2)}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono whitespace-nowrap">
-                        <span className="text-[10px] text-slate-400 mr-2">Sum.</span>
+                      <td className="py-3 px-4 text-left font-mono whitespace-nowrap">
+                        <span className="text-xs sm:text-sm text-slate-400 mr-2">Sum.</span>
                         {Number(sumPoQty || 0).toFixed(2)}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono whitespace-nowrap">
-                        <span className="text-[10px] text-slate-400 mr-2">Sum.</span>
+                      <td className="py-3 px-4 text-left font-mono whitespace-nowrap">
+                        <span className="text-xs sm:text-sm text-slate-400 mr-2">Sum.</span>
                         {Number(sumShortSurplus || 0).toFixed(2)}
                       </td>
                     </tr>

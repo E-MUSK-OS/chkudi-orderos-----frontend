@@ -165,7 +165,7 @@ export default function MinDateRangePicker({
     <>
       <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col md:flex-row">
         {/* Calendar Area */}
-        <div className="p-2.5 sm:p-4 flex justify-center">
+        <div className="p-1.5 sm:p-2.5 flex justify-center">
           <Calendar
             mode="range"
             numberOfMonths={isMobile ? 1 : 2}
@@ -174,11 +174,17 @@ export default function MinDateRangePicker({
               setDraftRange(r);
               setActivePreset(null);
             }}
+            className="p-0 [--cell-size:1.7rem]"
+            classNames={{
+              months: "flex gap-3 flex-col md:flex-row relative",
+              month: "flex flex-col w-full gap-2",
+              week: "flex w-full mt-1",
+            }}
           />
         </div>
 
         {/* Right Presets Panel */}
-        <div className="border-t md:border-t-0 md:border-l border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#080B11]/70 p-2.5 sm:p-3 grid grid-cols-3 md:flex md:flex-col gap-1.5 md:min-w-[148px]">
+        <div className="border-t md:border-t-0 md:border-l border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#080B11]/70 p-2 grid grid-cols-3 md:flex md:flex-col gap-1 md:min-w-[124px]">
           {PRESETS.map((preset) => {
             const isSelected = activePreset === preset.label;
             return (
@@ -190,7 +196,7 @@ export default function MinDateRangePicker({
                   setDraftRange(r);
                   setActivePreset(preset.label);
                 }}
-                className={`px-1.5 py-1.5 sm:px-2 rounded-xl text-[10px] sm:text-xs font-bold text-center border transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-2 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold text-center border transition-all cursor-pointer whitespace-nowrap ${
                   isSelected
                     ? "bg-[#E8C16D] border-[#E8C16D] text-[#0A0E1A] shadow-xs"
                     : "bg-white dark:bg-[#0F1626] border-[#E7E0D2] dark:border-white/[0.1] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FEFAEE] dark:hover:bg-[#131B2E]"
@@ -204,7 +210,7 @@ export default function MinDateRangePicker({
       </div>
 
       {/* Footer: Clear / Cancel / Apply */}
-      <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-2.5 border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11]">
+      <div className="shrink-0 flex items-center justify-between gap-2 px-3 py-2 border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11]">
         <button
           type="button"
           onClick={handleClear}
@@ -239,7 +245,7 @@ export default function MinDateRangePicker({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="w-full inline-flex h-10 items-center justify-between gap-2 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-slate-100 hover:border-[#E8C16D] transition-all cursor-pointer shadow-2xs"
+          className="w-full inline-flex h-10 sm:h-11 items-center justify-between gap-2 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-slate-100 hover:border-[#E8C16D] transition-all cursor-pointer shadow-2xs"
         >
           <span className="inline-flex items-center gap-2 truncate">
             <CalendarIcon className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
@@ -283,7 +289,7 @@ export default function MinDateRangePicker({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         type="button"
-        className="w-full sm:w-auto inline-flex h-10 items-center justify-between gap-2 px-3.5 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-slate-100 hover:border-[#E8C16D] transition-all cursor-pointer shadow-2xs min-w-[110px]"
+        className="w-full sm:w-auto inline-flex h-10 sm:h-11 items-center justify-between gap-2 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-slate-100 hover:border-[#E8C16D] transition-all cursor-pointer shadow-2xs min-w-[110px]"
       >
         <span className="inline-flex items-center gap-2 truncate">
           <CalendarIcon className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D] shrink-0" />

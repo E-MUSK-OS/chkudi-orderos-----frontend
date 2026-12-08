@@ -46,7 +46,7 @@ export default function WarehouseModal({
     >
       <div className="-mx-3.5 sm:-mx-6 -mt-3.5 sm:-mt-6 border-b border-[#E7E0D2] px-4 sm:px-6 py-3.5 sm:py-5 bg-[#FAF8F5] dark:bg-[#080B11] dark:border-white/[0.08]">
         <div className="flex items-center gap-3 sm:gap-4">
-          <div className="grid h-10 w-10 sm:h-12 sm:w-12 place-items-center rounded-xl sm:rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+          <div className="grid h-10 w-10 sm:h-11 sm:w-11 sm:h-12 sm:w-12 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
             <Warehouse size={20} className="sm:w-[22px] sm:h-[22px]" />
           </div>
 

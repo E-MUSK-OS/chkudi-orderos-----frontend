@@ -219,7 +219,7 @@ export default function PartyDetailsPendingChallansDrawer({
                   <button
                     type="button"
                     onClick={() => setDropdownOpen(!dropdownOpen)}
-                    className={`w-full h-9 sm:h-10 px-3.5 flex items-center justify-between rounded-xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${dropdownOpen
+                    className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-2xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${dropdownOpen
                       ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#171C28]"
                       : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
                       }`}
@@ -239,7 +239,7 @@ export default function PartyDetailsPendingChallansDrawer({
                     setLedgerModalOpen(true);
                   }}
                   title="Create New Supplier (Ledger Book)"
-                  className="h-9 w-9 sm:h-10 sm:w-10 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
+                  className="h-10 w-10 sm:h-11 sm:w-11 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-2xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
                 >
                   <UserPlus className="w-4 h-4" />
                 </button>
@@ -384,29 +384,29 @@ export default function PartyDetailsPendingChallansDrawer({
             </div>
 
             {/* Table */}
-            <table className="w-full text-left text-xs border-collapse">
+            <table className="w-full text-left text-xs border-collapse font-sans">
               <thead>
-                <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#0B0E14] text-[#6A4D1D] dark:text-[#E8C16D] font-bold divide-x divide-[#F5E6BE] dark:divide-white/[0.08]">
-                  <th className="w-10 px-2 py-2 text-center">No.</th>
-                  <th className="w-10 px-2 py-2 text-center">
-                    <input aria-label="Select item"
-                      type="checkbox"
-                      checked={
-                        pendingChallans.length > 0 &&
-                        selectedChallanIds.length === pendingChallans.length
-                      }
-                      onChange={handleToggleSelectAll}
-                      disabled={pendingChallans.length === 0}
-                      className="h-3.5 w-3.5 rounded border-slate-300 dark:border-white/20 text-[#0A0E1A] accent-[#0A0E1A] dark:accent-[#E8C16D] cursor-pointer"
-                    />
-                  </th>
-                  <th className="px-3 py-2 text-left">Challan No.</th>
-                  <th className="px-3 py-2 text-left">Date.</th>
-                  <th className="px-3 py-2 text-right">Qty.</th>
-                </tr>
-              </thead>
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#0B0E14] text-[#6A4D1D] dark:text-[#E8C16D] font-bold divide-x divide-[#F5E6BE] dark:divide-white/[0.08] text-xs sm:text-sm">
+ <th className="w-10 px-2 py-2.5 sm:py-3 text-left">No.</th>
+ <th className="w-10 px-2 py-2.5 sm:py-3 text-left">
+ <input aria-label="Select item"
+ type="checkbox"
+ checked={
+ pendingChallans.length > 0 &&
+ selectedChallanIds.length === pendingChallans.length
+ }
+ onChange={handleToggleSelectAll}
+ disabled={pendingChallans.length === 0}
+ className="h-3.5 w-3.5 rounded border-slate-300 dark:border-white/20 text-[#0A0E1A] accent-[#0A0E1A] dark:accent-[#E8C16D] cursor-pointer"
+ />
+ </th>
+ <th className="px-3 py-2.5 sm:py-3 text-left">Challan No.</th>
+ <th className="px-3 py-2.5 sm:py-3 text-left">Date.</th>
+ <th className="px-3 py-2.5 sm:py-3 text-left">Qty.</th>
+ </tr>
+ </thead>
 
-              <tbody className="divide-y divide-[#F5E6BE]/60 dark:divide-white/[0.04]">
+              <tbody className="divide-y divide-[#F5E6BE]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                 {loadingChallans ? (
                   <tr>
                     <td colSpan={5} className="py-12 text-center text-slate-400">
@@ -433,16 +433,16 @@ export default function PartyDetailsPendingChallansDrawer({
                       <tr
                         key={challan.id}
                         onClick={() => handleToggleChallan(challan.id)}
-                        className={`divide-x divide-slate-200 dark:divide-white/[0.08] transition-colors cursor-pointer ${isSelected
+                        className={`divide-x divide-[#E7E0D2] dark:divide-white/[0.08] transition-colors cursor-pointer ${isSelected
                           ? "bg-[#FFF9EC]/80 dark:bg-[#1A160E]/70"
                           : "hover:bg-slate-100/50 dark:hover:bg-white/[0.02]"
                           }`}
                       >
-                        <td className="px-2 py-2 text-center text-slate-500 font-mono">
+                        <td className="px-2 py-2 text-left text-slate-500 font-mono">
                           {idx + 1}
                         </td>
                         <td
-                          className="px-2 py-2 text-center"
+                          className="px-2 py-2 text-left"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <input aria-label="Select item"
@@ -452,13 +452,13 @@ export default function PartyDetailsPendingChallansDrawer({
                             className="h-3.5 w-3.5 rounded border-slate-300 dark:border-white/20 text-[#0A0E1A] accent-[#0A0E1A] dark:accent-[#E8C16D] cursor-pointer"
                           />
                         </td>
-                        <td className="px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white">
+                        <td className="px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white text-left">
                           {challan.challanNo}
                         </td>
-                        <td className="px-3 py-2 text-slate-600 dark:text-slate-400 font-mono">
+                        <td className="px-3 py-2 text-slate-600 dark:text-slate-400 font-mono text-left">
                           {challan.challanDate}
                         </td>
-                        <td className="px-3 py-2 text-right font-mono font-bold text-slate-900 dark:text-white">
+                        <td className="px-3 py-2 text-left font-mono font-bold text-slate-900 dark:text-white">
                           {challan.totalQuantity}
                         </td>
                       </tr>
@@ -473,7 +473,7 @@ export default function PartyDetailsPendingChallansDrawer({
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-slate-300 dark:border-white/20 bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.08] dark:hover:bg-white/[0.14] text-slate-800 dark:text-white font-bold text-xs transition-all shadow-2xs active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-2xl border border-slate-300 dark:border-white/20 bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.08] dark:hover:bg-white/[0.14] text-slate-800 dark:text-white font-bold text-xs transition-all shadow-2xs active:scale-95 cursor-pointer"
               >
                 <PlusCircle className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 <span>OK</span>

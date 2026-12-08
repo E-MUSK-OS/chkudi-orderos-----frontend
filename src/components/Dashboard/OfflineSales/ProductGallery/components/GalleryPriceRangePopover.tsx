@@ -75,7 +75,7 @@ export default function GalleryPriceRangePopover({
       </div>
 
       {/* Distribution Bars matching img-1 */}
-      <div className="h-9 flex items-end gap-1 mb-2 px-0.5">
+      <div className="h-10 sm:h-11 flex items-end gap-1 mb-2 px-0.5">
         {buckets.map((b, idx) => (
           <div
             key={idx}

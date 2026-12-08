@@ -298,7 +298,7 @@ export default function GalleryCartSidebar({
             onChange={(e) => setScanInput(e.target.value)}
             placeholder="scan..."
             title="Scan or type Variant SKU and press Enter"
-            className="w-full h-9 pl-7 pr-2 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-slate-50/70 dark:bg-[#080B11] text-xs font-mono font-semibold text-[#0A0E1A] dark:text-white placeholder:font-sans placeholder:text-slate-400 outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20"
+            className="w-full h-10 sm:h-11 pl-7 pr-2 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-slate-50/70 dark:bg-[#080B11] text-xs font-mono font-semibold text-[#0A0E1A] dark:text-white placeholder:font-sans placeholder:text-slate-400 outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20"
           />
         </form>
       </div>
@@ -418,7 +418,7 @@ export default function GalleryCartSidebar({
             type="button"
             onClick={onClearCart}
             disabled={!activeCart || activeCart.items.length === 0}
-            className="h-9.5 px-3.5 inline-flex items-center gap-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131926] text-slate-700 dark:text-slate-300 hover:border-rose-300 hover:text-rose-600 dark:hover:border-rose-500/40 dark:hover:text-rose-400 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            className="h-10 sm:h-11 px-3.5 inline-flex items-center gap-1.5 rounded-2xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131926] text-slate-700 dark:text-slate-300 hover:border-rose-300 hover:text-rose-600 dark:hover:border-rose-500/40 dark:hover:text-rose-400 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Trash2 size={13} />
             <span>Delete</span>
@@ -428,7 +428,7 @@ export default function GalleryCartSidebar({
             type="button"
             onClick={onCheckout}
             disabled={!activeCart || activeCart.items.length === 0}
-            className="flex-1 h-9.5 px-4 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#dfb458] text-[#0A0E1A] transition-all shadow-xs cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed active:scale-[0.98]"
+            className="flex-1 h-10 sm:h-11 px-4 inline-flex items-center justify-center gap-1.5 rounded-2xl text-xs font-bold bg-[#E8C16D] hover:bg-[#dfb458] text-[#0A0E1A] transition-all shadow-xs cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed active:scale-[0.98]"
           >
             <span>Checkout</span>
             <ArrowRight size={14} />

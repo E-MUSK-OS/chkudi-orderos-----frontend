@@ -165,7 +165,7 @@ export default function QcPrintLabelsModal({
 
         doc.setFont("helvetica", "bold");
         doc.setFontSize(15);
-        doc.text(String(Number(row.passedQty || 0)), 53, 23.5, { align: "right" });
+        doc.text(String(Number(row.passedQty || 0)), 53, 23.5, { align: "left" });
 
         doc.setFont("helvetica", "normal");
         doc.setFontSize(9.5);
@@ -209,38 +209,38 @@ export default function QcPrintLabelsModal({
               ]}
               placeholder="Select Label"
               className="w-full"
-              buttonClassName="w-full h-10 px-3.5 text-xs rounded-xl"
+              buttonClassName="w-full h-10 sm:h-11 px-3.5 text-xs rounded-2xl"
               usePortal
             />
           </div>
 
           <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full text-left border-collapse text-xs font-sans">
               <thead>
-                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[#6A4D1D] dark:text-[#E8C16D]">
-                  <th className="py-2.5 px-3">SKU.</th>
-                  <th className="py-2.5 px-3 text-center">Type.</th>
-                  <th className="py-2.5 px-3 text-right w-32">No. of Label.</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[#6A4D1D] dark:text-[#E8C16D] text-xs sm:text-sm">
+ <th className="py-2.5 sm:py-3 px-3 text-left">SKU.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Type.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-32">No. of Label.</th>
+ </tr>
+ </thead>
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                 {labelRows.map(({ item: row, count }) => (
                   <tr key={row.id}>
-                    <td className="py-2.5 px-3 font-semibold text-[#0A0E1A] dark:text-white">
+                    <td className="py-2.5 px-3 font-semibold text-[#0A0E1A] dark:text-white text-left">
                       {row.sku}
                     </td>
-                    <td className="py-2.5 px-3 text-center text-slate-600 dark:text-slate-300">
+                    <td className="py-2.5 px-3 text-left text-slate-600 dark:text-slate-300">
                       {row.category === "Fabric"
                         ? "Process Fabric"
                         : row.category || "Fabric"}
                     </td>
-                    <td className="py-2 px-3 text-right">
+                    <td className="py-2 px-3 text-left">
                       <input aria-label="Enter number"
                         type="number"
                         value={1}
                         disabled
                         readOnly
-                        className="w-24 h-8 px-2.5 text-right font-mono font-bold rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-[#F7F5F0] dark:bg-[#131B2E] text-[#0A0E1A]/75 dark:text-slate-200/80 cursor-not-allowed select-text"
+                        className="w-24 h-8 px-2.5 text-left font-mono font-bold rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-[#F7F5F0] dark:bg-[#131B2E] text-[#0A0E1A]/75 dark:text-slate-200/80 cursor-not-allowed select-text"
                       />
                     </td>
                   </tr>
@@ -253,7 +253,7 @@ export default function QcPrintLabelsModal({
             <button
               type="button"
               onClick={() => setPreviewOpen(true)}
-              className="inline-flex h-9 items-center gap-1.5 px-4 rounded-xl border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#262014] text-xs font-bold cursor-pointer"
+              className="inline-flex h-10 sm:h-11 items-center gap-1.5 px-4 rounded-2xl border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#262014] text-xs font-bold cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               Preview
@@ -263,14 +263,14 @@ export default function QcPrintLabelsModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 px-4 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+                className="h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handlePrintLabels}
-                className="inline-flex h-9 items-center gap-1.5 px-5 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-sm cursor-pointer"
+                className="inline-flex h-10 sm:h-11 items-center gap-1.5 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-sm cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 Print

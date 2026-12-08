@@ -47,7 +47,7 @@ export default function PurchaseInvoiceMetaForm({
             onChange={(val) => onChange({ invoiceType: val })}
             placeholder="Select Invoice Type"
             className="w-full"
-            buttonClassName="w-full h-10 px-3 text-xs sm:text-sm font-semibold rounded-xl justify-between border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+            buttonClassName="w-full h-10 sm:h-11 px-3 text-xs sm:text-sm font-semibold rounded-2xl justify-between border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
             menuClassName="min-w-[170px]"
           />
         </div>
@@ -64,7 +64,7 @@ export default function PurchaseInvoiceMetaForm({
             tabIndex={-1}
             title="Auto-generated Invoice Number (Non-editable)"
             placeholder="INV No"
-            className="w-full h-10 px-3 text-xs sm:text-sm font-bold font-mono text-[#B88728] dark:text-[#E8C16D] bg-[#FFF9EC]/40 dark:bg-[#1A160E]/50 border border-[#E8C16D]/40 dark:border-[#E8C16D]/30 rounded-xl cursor-not-allowed select-none focus:outline-none"
+            className="w-full h-10 sm:h-11 px-3 text-xs sm:text-sm font-bold font-mono text-[#B88728] dark:text-[#E8C16D] bg-[#FFF9EC]/40 dark:bg-[#1A160E]/50 border border-[#E8C16D]/40 dark:border-[#E8C16D]/30 rounded-2xl cursor-not-allowed select-none focus:outline-none"
           />
         </div>
 
@@ -80,7 +80,7 @@ export default function PurchaseInvoiceMetaForm({
             placeholder="YYYY-MM-DD"
             dateFormat="yyyy-MM-dd"
             className="w-full"
-            buttonClassName="h-10 text-xs sm:text-sm font-semibold rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+            buttonClassName="h-10 sm:h-11 text-xs sm:text-sm font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
           />
         </div>
 
@@ -97,7 +97,7 @@ export default function PurchaseInvoiceMetaForm({
               tabIndex={-1}
               title="Linked Challan Number (Non-editable)"
               placeholder="Challan No"
-              className="w-full h-10 px-3 text-xs sm:text-sm font-bold font-mono text-slate-700 dark:text-slate-300 bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-xl cursor-not-allowed select-none focus:outline-none"
+              className="w-full h-10 sm:h-11 px-3 text-xs sm:text-sm font-bold font-mono text-slate-700 dark:text-slate-300 bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-2xl cursor-not-allowed select-none focus:outline-none"
             />
           ) : (
             <input aria-label="Challan No"
@@ -106,7 +106,7 @@ export default function PurchaseInvoiceMetaForm({
               disabled={disabled}
               onChange={(e) => onChange({ challanNo: e.target.value })}
               placeholder="Challan No"
-              className="w-full h-10 px-3 text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-xl focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 outline-none transition-all"
+              className="w-full h-10 sm:h-11 px-3 text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 outline-none transition-all"
             />
           )}
         </div>
@@ -123,7 +123,7 @@ export default function PurchaseInvoiceMetaForm({
             placeholder="YYYY-MM-DD"
             dateFormat="yyyy-MM-dd"
             className="w-full"
-            buttonClassName="h-10 text-xs sm:text-sm font-semibold rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+            buttonClassName="h-10 sm:h-11 text-xs sm:text-sm font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
           />
         </div>
 
@@ -139,7 +139,7 @@ export default function PurchaseInvoiceMetaForm({
             onChange={(e) => handleGstinChange(e.target.value)}
             placeholder="24XXXXXXXXXXXXX"
             maxLength={15}
-            className="w-full h-10 px-3 text-xs sm:text-sm font-mono uppercase font-semibold text-[#0A0E1A] dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-xl focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 outline-none transition-all"
+            className="w-full h-10 sm:h-11 px-3 text-xs sm:text-sm font-mono uppercase font-semibold text-[#0A0E1A] dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 outline-none transition-all"
           />
         </div>
 
@@ -155,7 +155,7 @@ export default function PurchaseInvoiceMetaForm({
             onChange={(e) => onChange({ stateCode: e.target.value.slice(0, 2) })}
             placeholder="24"
             maxLength={2}
-            className="w-full h-10 px-3 text-xs sm:text-sm font-mono text-center font-bold text-[#0A0E1A] dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-xl focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 outline-none transition-all"
+            className="w-full h-10 sm:h-11 px-3 text-xs sm:text-sm font-mono text-center font-bold text-[#0A0E1A] dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 outline-none transition-all"
           />
         </div>
 
@@ -170,7 +170,7 @@ export default function PurchaseInvoiceMetaForm({
             disabled={disabled}
             onChange={(e) => onChange({ brokerName: e.target.value })}
             placeholder="Broker"
-            className="w-full h-10 px-3 text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-xl focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 outline-none transition-all"
+            className="w-full h-10 sm:h-11 px-3 text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 outline-none transition-all"
           />
         </div>
 
@@ -198,7 +198,7 @@ export default function PurchaseInvoiceMetaForm({
             disabled={disabled}
             onChange={(e) => onChange({ consigneeName: e.target.value })}
             placeholder="Consignee"
-            className="w-full h-10 px-3 text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-xl focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 outline-none transition-all"
+            className="w-full h-10 sm:h-11 px-3 text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 outline-none transition-all"
           />
         </div>
       </div>

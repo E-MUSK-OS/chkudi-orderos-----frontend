@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Save, Trash2, Loader2 } from "lucide-react";
+import { ArrowLeft, Save, Trash2, Loader2, Landmark } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import Modal from "@/components/ui/Modal";
@@ -94,16 +94,20 @@ export default function BankVoucherFormPage({
                 type="button"
                 onClick={() => router.push(LIST_ROUTE)}
                 title="Back to Bank Vouchers"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl sm:rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] transition-all shadow-xs shrink-0 cursor-pointer mt-0.5"
+                className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] transition-all shadow-xs shrink-0 cursor-pointer mt-0.5"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
 
-              <div className="space-y-1 min-w-0">
-                <h1 className="text-xl sm:text-2xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <Landmark className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+              </div>
+
+              <div className="min-w-0 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
                   {pageTitle}
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                   {pageDescription}
                 </p>
               </div>
@@ -115,7 +119,7 @@ export default function BankVoucherFormPage({
                   type="submit"
                   form="bank-voucher-form"
                   disabled={deleting}
-                  className="inline-flex min-h-[38px] sm:h-11 items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60"
+                  className="inline-flex min-h-[40px] sm:h-11 items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60"
                 >
                   <Save className="h-4 w-4 stroke-[2.2]" />
                   <span>Update</span>
@@ -164,7 +168,7 @@ export default function BankVoucherFormPage({
               type="button"
               onClick={() => setDeleteOpen(false)}
               disabled={deleting}
-              className="h-9 px-4 rounded-xl text-xs font-medium border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F7F5F0] dark:hover:bg-white/[0.06]"
+              className="h-10 sm:h-11 px-4 rounded-2xl text-xs font-medium border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F7F5F0] dark:hover:bg-white/[0.06]"
             >
               Cancel
             </button>
@@ -172,7 +176,7 @@ export default function BankVoucherFormPage({
               type="button"
               onClick={handleConfirmDelete}
               disabled={deleting}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-xs font-semibold bg-red-600 text-white hover:bg-red-700 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-semibold bg-red-600 text-white hover:bg-red-700 disabled:opacity-60"
             >
               {deleting ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />

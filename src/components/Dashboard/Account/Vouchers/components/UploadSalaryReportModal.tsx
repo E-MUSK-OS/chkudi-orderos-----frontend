@@ -84,7 +84,7 @@ export default function UploadSalaryReportModal({
             type="button"
             onClick={handleClose}
             disabled={submitting}
-            className="h-9 px-4 rounded-xl text-xs font-medium border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F7F5F0] dark:hover:bg-white/[0.06] transition-colors"
+            className="h-10 sm:h-11 px-4 rounded-2xl text-xs font-medium border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F7F5F0] dark:hover:bg-white/[0.06] transition-colors"
           >
             Cancel
           </button>
@@ -92,7 +92,7 @@ export default function UploadSalaryReportModal({
             type="submit"
             form="upload-salary-report-form"
             disabled={submitting}
-            className="inline-flex items-center gap-1.5 h-9 px-5 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] disabled:opacity-60 transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-5 rounded-2xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] disabled:opacity-60 transition-all shadow-xs"
           >
             {submitting ? (
               <>
@@ -140,7 +140,7 @@ export default function UploadSalaryReportModal({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="h-9 px-3.5 rounded-xl text-xs font-semibold border border-[#E7E0D2] dark:border-white/[0.14] bg-[#F7F5F0] dark:bg-[#131B2E] text-[#0A0E1A] dark:text-slate-100 hover:bg-[#FEFAEE] dark:hover:bg-white/[0.08] transition-colors"
+              className="h-10 sm:h-11 px-3.5 rounded-2xl text-xs font-semibold border border-[#E7E0D2] dark:border-white/[0.14] bg-[#F7F5F0] dark:bg-[#131B2E] text-[#0A0E1A] dark:text-slate-100 hover:bg-[#FEFAEE] dark:hover:bg-white/[0.08] transition-colors"
             >
               Choose File
             </button>

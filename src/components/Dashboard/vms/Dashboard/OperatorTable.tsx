@@ -203,30 +203,30 @@ const OperatorTable: React.FC<Props> = ({
       >
         <table className="w-full min-w-[950px] border-collapse text-left font-sans relative">
           <thead className="lg:sticky lg:top-0 z-10 text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-            <tr>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap w-14 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
-                NO.
-              </th>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
-                Operator Name
-              </th>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
-                Operator Code
-              </th>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
-                Status
-              </th>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
-                Today Avg Time
-              </th>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
-                Last 7 Days Avg
-              </th>
-              <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
-                Total Avg Time
-              </th>
-            </tr>
-          </thead>
+ <tr>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-14 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
+ NO.
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
+ Operator Name
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
+ Operator Code
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
+ Status
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
+ Today Avg Time
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
+ Last 7 Days Avg
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
+ Total Avg Time
+ </th>
+ </tr>
+ </thead>
 
           <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {paginatedOperators.map((operator, index) => {
@@ -238,18 +238,18 @@ const OperatorTable: React.FC<Props> = ({
                   className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.06]"
                 >
                   {/* NO. */}
-                  <td className="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap text-xs sm:text-sm">
+                  <td className="px-4 py-3.5 text-left font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap text-xs sm:text-sm">
                     {startIndex + index + 1}
                   </td>
 
                   {/* Operator Name */}
-                  <td className="px-4 py-3.5 text-center font-semibold text-slate-900 dark:text-white whitespace-nowrap text-xs sm:text-sm">
+                  <td className="px-4 py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap text-xs sm:text-sm">
                     {operator.operatorName}
                   </td>
 
                   {/* Operator Code */}
-                  <td className="px-4 py-3.5 text-center whitespace-nowrap">
-                    <div className="inline-flex items-center justify-center gap-1">
+                  <td className="px-4 py-3.5 text-left whitespace-nowrap">
+                    <div className="inline-flex items-center justify-start gap-1">
                       <span className="inline-flex items-center px-2.5 py-0.5 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-white/[0.04] rounded-lg border border-slate-200 dark:border-white/[0.08]">
                         {operator.employeeCode}
                       </span>
@@ -258,7 +258,7 @@ const OperatorTable: React.FC<Props> = ({
                   </td>
 
                   {/* Status */}
-                  <td className="px-4 py-3.5 text-center whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-left whitespace-nowrap">
                     {operator.isActive ? (
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-900/40 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -273,11 +273,11 @@ const OperatorTable: React.FC<Props> = ({
                   </td>
 
                   {/* Today Avg Time */}
-                  <td className="px-4 py-3.5 text-center whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-left whitespace-nowrap">
                     {isVmsLoading ? (
                       <span className="text-xs text-slate-400 animate-pulse">Calculating...</span>
                     ) : stats.todayCount > 0 ? (
-                      <div className="inline-flex flex-col items-center">
+                      <div className="inline-flex flex-col items-start">
                         <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white font-mono">
                           {formatDuration(stats.todayAvg)}
                         </span>
@@ -291,11 +291,11 @@ const OperatorTable: React.FC<Props> = ({
                   </td>
 
                   {/* Last 7 Days Avg */}
-                  <td className="px-4 py-3.5 text-center whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-left whitespace-nowrap">
                     {isVmsLoading ? (
                       <span className="text-xs text-slate-400 animate-pulse">Calculating...</span>
                     ) : stats.weekCount > 0 ? (
-                      <div className="inline-flex flex-col items-center">
+                      <div className="inline-flex flex-col items-start">
                         <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white font-mono">
                           {formatDuration(stats.weekAvg)}
                         </span>
@@ -309,11 +309,11 @@ const OperatorTable: React.FC<Props> = ({
                   </td>
 
                   {/* Total Avg Time */}
-                  <td className="px-4 py-3.5 text-center whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-left whitespace-nowrap">
                     {isVmsLoading ? (
                       <span className="text-xs text-slate-400 animate-pulse">Calculating...</span>
                     ) : stats.totalCount > 0 ? (
-                      <div className="inline-flex flex-col items-center">
+                      <div className="inline-flex flex-col items-start">
                         <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white font-mono">
                           {formatDuration(stats.totalAvg)}
                         </span>

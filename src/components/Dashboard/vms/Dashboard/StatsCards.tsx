@@ -80,7 +80,7 @@ export default function StatsCards() {
 
   if (!isMounted || vmsLoading || operatorLoading || accountLoading) {
     return (
-      <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 min-[425px]:grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
@@ -92,27 +92,29 @@ export default function StatsCards() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 min-[425px]:grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
       {stats.map((item) => (
         <article
           key={item.title}
-          className={`rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] ${item.hoverBorder}`}
+          className={`rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 md:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] ${item.hoverBorder}`}
         >
-          <div className="flex items-center justify-between">
-            <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400">{item.title}</p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 truncate">
+              {item.title}
+            </p>
             <div
-              className={`grid h-8 w-8 place-items-center rounded-xl border ${item.iconStyle}`}
+              className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border ${item.iconStyle}`}
             >
               <item.icon className="h-4 w-4" />
             </div>
           </div>
 
-          <div className="mt-3 sm:mt-4 flex items-end justify-between gap-3">
-            <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#0A0E1A] dark:text-white">
+          <div className="mt-3 md:mt-4 flex items-end justify-between gap-2">
+            <h3 className="text-2xl md:text-[26px] lg:text-3xl font-black text-[#0A0E1A] dark:text-white">
               {item.value}
             </h3>
             <span
-              className={`rounded-lg border px-2 sm:px-2.5 py-0.5 text-[11px] sm:text-xs font-bold ${item.badgeStyle}`}
+              className={`rounded-lg border px-2.5 py-0.5 text-[11px] sm:text-xs font-bold ${item.badgeStyle}`}
             >
               {item.badge}
             </span>

@@ -185,7 +185,7 @@ export default function UserHistoryDatePicker({
           <div
             role="button"
             tabIndex={0}
-            className="h-10 w-full sm:w-auto px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-xs font-semibold text-[#0A0E1A] dark:text-slate-200 flex items-center justify-between sm:justify-start gap-2 transition-colors cursor-pointer whitespace-nowrap shadow-2xs"
+            className="h-10 sm:h-11 w-full sm:w-auto px-3 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-xs font-semibold text-[#0A0E1A] dark:text-slate-200 flex items-center justify-between sm:justify-start gap-2 transition-colors cursor-pointer whitespace-nowrap shadow-2xs"
           />
         }
       >

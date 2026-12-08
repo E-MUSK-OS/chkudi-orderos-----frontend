@@ -42,7 +42,7 @@ export default function DeleteTagLoopModal({
         <div className="border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] px-4 sm:px-8 py-4 sm:py-6">
           <DialogHeader>
             <div className="flex items-center gap-3 sm:gap-4">
-              <div className="grid h-10 w-10 sm:h-12 sm:w-12 place-items-center rounded-xl sm:rounded-2xl bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/40 shadow-xs shrink-0">
+              <div className="grid h-10 w-10 sm:h-11 sm:w-11 sm:h-12 sm:w-12 place-items-center rounded-2xl bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/40 shadow-xs shrink-0">
                 <AlertTriangle className="h-5 w-5 sm:h-6 sm:w-6" />
               </div>
 
@@ -85,7 +85,7 @@ export default function DeleteTagLoopModal({
               </div>
 
               <div className="flex items-center justify-center">
-                <div className="grid h-9 w-9 place-items-center rounded-full bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shadow-2xs rotate-90 md:rotate-0">
+                <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shadow-2xs rotate-90 md:rotate-0">
                   <ArrowRight className="h-4 w-4" />
                 </div>
               </div>
@@ -140,7 +140,7 @@ export default function DeleteTagLoopModal({
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:bg-[#FEFAEE] hover:text-[#6A4D1D] hover:border-[#E8C16D] dark:hover:bg-white/[0.04] px-5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 transition active:scale-[0.98] cursor-pointer disabled:opacity-50"
+              className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:bg-[#FEFAEE] hover:text-[#6A4D1D] hover:border-[#E8C16D] dark:hover:bg-white/[0.04] px-5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 transition active:scale-[0.98] cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -149,7 +149,7 @@ export default function DeleteTagLoopModal({
               type="button"
               onClick={onDelete}
               disabled={loading}
-              className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-red-600 hover:bg-red-700 text-white px-6 text-xs sm:text-sm font-bold shadow-xs transition active:scale-[0.98] cursor-pointer disabled:opacity-50"
+              className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-red-600 hover:bg-red-700 text-white px-6 text-xs sm:text-sm font-bold shadow-xs transition active:scale-[0.98] cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <>

@@ -326,7 +326,7 @@ export default function SalaryDetailsCard({
                   handleChange("basicSalary", parseFloat(e.target.value) || 0)
                 }
                 placeholder="0"
-                className="w-full h-10 pl-7 pr-3 text-xs rounded-xl bg-white border border-[#E7E0D2] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 text-[#0A0E1A] placeholder-slate-400 dark:bg-[#080B11] dark:border-white/[0.08] dark:focus:border-[#E8C16D] dark:text-white outline-none transition-all shadow-xs font-mono"
+                className="w-full h-10 sm:h-11 pl-7 pr-3 text-xs rounded-2xl bg-white border border-[#E7E0D2] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 text-[#0A0E1A] placeholder-slate-400 dark:bg-[#080B11] dark:border-white/[0.08] dark:focus:border-[#E8C16D] dark:text-white outline-none transition-all shadow-xs font-mono"
               />
             </div>
           </div>
@@ -342,7 +342,7 @@ export default function SalaryDetailsCard({
               onChange={(val) => handleWorkingDayModeChange(val)}
               options={WORKING_DAY_MODE_OPTIONS}
               className="w-full block"
-              buttonClassName="w-full h-10 px-3 text-xs font-semibold rounded-xl justify-between border border-[#E7E0D2] bg-white text-[#0A0E1A] hover:border-[#E8C16D] dark:bg-[#080B11] dark:border-white/[0.08] dark:text-white dark:hover:border-[#E8C16D]"
+              buttonClassName="w-full h-10 sm:h-11 px-3 text-xs font-semibold rounded-2xl justify-between border border-[#E7E0D2] bg-white text-[#0A0E1A] hover:border-[#E8C16D] dark:bg-[#080B11] dark:border-white/[0.08] dark:text-white dark:hover:border-[#E8C16D]"
               menuClassName="w-full min-w-full max-w-none"
             />
           </div>
@@ -364,7 +364,7 @@ export default function SalaryDetailsCard({
               value={formData.workingDays}
               onChange={(e) => handleWorkingDaysChange(e.target.value)}
               onBlur={handleWorkingDaysBlur}
-              className="w-full h-10 px-3 text-xs text-right rounded-xl bg-white border border-[#E7E0D2] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 text-[#0A0E1A] dark:bg-[#080B11] dark:border-white/[0.08] dark:focus:border-[#E8C16D] dark:text-white outline-none transition-all shadow-xs font-mono"
+              className="w-full h-10 sm:h-11 px-3 text-xs text-right rounded-2xl bg-white border border-[#E7E0D2] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 text-[#0A0E1A] dark:bg-[#080B11] dark:border-white/[0.08] dark:focus:border-[#E8C16D] dark:text-white outline-none transition-all shadow-xs font-mono"
             />
           </div>
         </div>
@@ -387,7 +387,7 @@ export default function SalaryDetailsCard({
                   parseFloat(e.target.value) || 0
                 )
               }
-              className="w-full h-10 px-3 text-xs text-right rounded-xl bg-white border border-[#E7E0D2] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 text-[#0A0E1A] dark:bg-[#080B11] dark:border-white/[0.08] dark:focus:border-[#E8C16D] dark:text-white outline-none transition-all shadow-xs font-mono"
+              className="w-full h-10 sm:h-11 px-3 text-xs text-right rounded-2xl bg-white border border-[#E7E0D2] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 text-[#0A0E1A] dark:bg-[#080B11] dark:border-white/[0.08] dark:focus:border-[#E8C16D] dark:text-white outline-none transition-all shadow-xs font-mono"
             />
           </div>
 
@@ -396,7 +396,7 @@ export default function SalaryDetailsCard({
             <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1 block">
               Total Hours
             </label>
-            <div className="w-full h-10 px-3 flex items-center justify-end text-xs rounded-xl bg-slate-50 dark:bg-[#080B11]/50 border border-[#E7E0D2]/60 dark:border-white/[0.04] text-slate-800 dark:text-slate-200 font-mono select-none font-semibold">
+            <div className="w-full h-10 sm:h-11 px-3 flex items-center justify-end text-xs rounded-2xl bg-slate-50 dark:bg-[#080B11]/50 border border-[#E7E0D2]/60 dark:border-white/[0.04] text-slate-800 dark:text-slate-200 font-mono select-none font-semibold">
               {calculatedTotalHours || 0}
             </div>
           </div>
@@ -406,7 +406,7 @@ export default function SalaryDetailsCard({
             <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1 block">
               Wage Rate
             </label>
-            <div className="w-full h-10 px-3 flex items-center justify-end text-xs rounded-xl bg-slate-50 dark:bg-[#080B11]/50 border border-[#E7E0D2]/60 dark:border-white/[0.04] text-slate-800 dark:text-slate-200 font-mono select-none font-semibold">
+            <div className="w-full h-10 sm:h-11 px-3 flex items-center justify-end text-xs rounded-2xl bg-slate-50 dark:bg-[#080B11]/50 border border-[#E7E0D2]/60 dark:border-white/[0.04] text-slate-800 dark:text-slate-200 font-mono select-none font-semibold">
               {calculatedWageRate > 0 ? calculatedWageRate.toFixed(2) : "—"}
             </div>
           </div>
@@ -432,7 +432,7 @@ export default function SalaryDetailsCard({
                   handleChange("otRatePercent", parseFloat(e.target.value) || 0)
                 }
                 placeholder="0.00"
-                className="w-full h-10 pl-7 pr-3 text-xs text-right rounded-xl bg-white border border-[#E7E0D2] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 text-[#0A0E1A] placeholder-slate-400 dark:bg-[#080B11] dark:border-white/[0.08] dark:focus:border-[#E8C16D] dark:text-white outline-none transition-all shadow-xs font-mono"
+                className="w-full h-10 sm:h-11 pl-7 pr-3 text-xs text-right rounded-2xl bg-white border border-[#E7E0D2] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 text-[#0A0E1A] placeholder-slate-400 dark:bg-[#080B11] dark:border-white/[0.08] dark:focus:border-[#E8C16D] dark:text-white outline-none transition-all shadow-xs font-mono"
               />
             </div>
           </div>
@@ -442,7 +442,7 @@ export default function SalaryDetailsCard({
             <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1 block">
               OT Rate / Hour
             </label>
-            <div className="w-full h-10 px-3 flex items-center justify-end text-xs rounded-xl bg-slate-50 dark:bg-[#080B11]/50 border border-[#E7E0D2]/60 dark:border-white/[0.04] text-slate-800 dark:text-slate-200 font-mono select-none font-semibold">
+            <div className="w-full h-10 sm:h-11 px-3 flex items-center justify-end text-xs rounded-2xl bg-slate-50 dark:bg-[#080B11]/50 border border-[#E7E0D2]/60 dark:border-white/[0.04] text-slate-800 dark:text-slate-200 font-mono select-none font-semibold">
               {calculatedOtRatePerHour > 0
                 ? calculatedOtRatePerHour.toFixed(2)
                 : "—"}
@@ -473,7 +473,7 @@ export default function SalaryDetailsCard({
                   )
                 }
                 placeholder="0"
-                className="w-full h-10 pl-7 pr-3 text-xs text-right rounded-xl bg-white border border-[#E7E0D2] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 text-[#0A0E1A] placeholder-slate-400 dark:bg-[#080B11] dark:border-white/[0.08] dark:focus:border-[#E8C16D] dark:text-white outline-none transition-all shadow-xs font-mono"
+                className="w-full h-10 sm:h-11 pl-7 pr-3 text-xs text-right rounded-2xl bg-white border border-[#E7E0D2] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 text-[#0A0E1A] placeholder-slate-400 dark:bg-[#080B11] dark:border-white/[0.08] dark:focus:border-[#E8C16D] dark:text-white outline-none transition-all shadow-xs font-mono"
               />
             </div>
           </div>
@@ -499,7 +499,7 @@ export default function SalaryDetailsCard({
                   )
                 }
                 placeholder="0"
-                className="w-full h-10 pl-7 pr-3 text-xs text-right rounded-xl bg-white border border-[#E7E0D2] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 text-[#0A0E1A] placeholder-slate-400 dark:bg-[#080B11] dark:border-white/[0.08] dark:focus:border-[#E8C16D] dark:text-white outline-none transition-all shadow-xs font-mono"
+                className="w-full h-10 sm:h-11 pl-7 pr-3 text-xs text-right rounded-2xl bg-white border border-[#E7E0D2] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 text-[#0A0E1A] placeholder-slate-400 dark:bg-[#080B11] dark:border-white/[0.08] dark:focus:border-[#E8C16D] dark:text-white outline-none transition-all shadow-xs font-mono"
               />
             </div>
           </div>
@@ -512,7 +512,7 @@ export default function SalaryDetailsCard({
           <button
             type="submit"
             disabled={saving}
-            className="w-full h-11 rounded-full bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] text-[#0A0E1A] font-bold text-xs sm:text-sm shadow-sm hover:shadow transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full h-11 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] text-[#0A0E1A] font-bold text-xs sm:text-sm shadow-sm hover:shadow transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {saving ? (
               <Loader2 size={16} className="animate-spin text-[#0A0E1A]" />

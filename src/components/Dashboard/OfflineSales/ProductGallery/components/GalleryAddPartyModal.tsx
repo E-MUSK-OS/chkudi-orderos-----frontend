@@ -169,7 +169,7 @@ export default function GalleryAddPartyModal({
               type="button"
               onClick={resetAndClose}
               disabled={submitting}
-              className="h-10 px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-bold border border-[#E7E0D2] dark:border-white/[0.1] bg-slate-50/70 dark:bg-[#131926] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all cursor-pointer disabled:opacity-50"
+              className="h-10 sm:h-11 px-4 sm:px-5 rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] dark:border-white/[0.1] bg-slate-50/70 dark:bg-[#131926] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -177,7 +177,7 @@ export default function GalleryAddPartyModal({
             <button
               type="submit"
               disabled={submitting}
-              className="h-10 px-5 rounded-xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#dfb458] dark:bg-[#F5C451] dark:hover:bg-[#e5b53d] text-[#0A0E1A] transition-all cursor-pointer shadow-xs disabled:opacity-60 inline-flex items-center justify-center gap-2 active:scale-[0.98]"
+              className="h-10 sm:h-11 px-5 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#dfb458] dark:bg-[#F5C451] dark:hover:bg-[#e5b53d] text-[#0A0E1A] transition-all cursor-pointer shadow-xs disabled:opacity-60 inline-flex items-center justify-center gap-2 active:scale-[0.98]"
             >
               {submitting ? (
                 <>

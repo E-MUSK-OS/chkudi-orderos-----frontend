@@ -997,7 +997,7 @@ export default function GenerateSheetModal({ open, onClose }: Props) {
                 }
               }}
               disabled={selectedRowIds.size === 0 || isPrintingDirectly}
-              className="inline-flex h-10.5 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] shadow-xs active:scale-[0.98] transition cursor-pointer disabled:opacity-50 min-w-[120px]"
+              className="inline-flex h-10 sm:h-11.5 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] shadow-xs active:scale-[0.98] transition cursor-pointer disabled:opacity-50 min-w-[120px]"
             >
               <Printer className="h-4 w-4" />
               <span>{isPrintingDirectly ? "Printing..." : `Print (${selectedTotalQty})`}</span>
@@ -1006,7 +1006,7 @@ export default function GenerateSheetModal({ open, onClose }: Props) {
             <button
               type="button"
               onClick={handleDownloadDemoFormat}
-              className="inline-flex h-10.5 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#E8C16D]/10 px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#F5C451] hover:bg-[#FFF3D6] dark:hover:bg-[#E8C16D]/20 ring-1 ring-[#E8C16D]/30 shadow-xs active:scale-[0.98] transition cursor-pointer min-w-[130px]"
+              className="inline-flex h-10 sm:h-11.5 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#E8C16D]/10 px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#F5C451] hover:bg-[#FFF3D6] dark:hover:bg-[#E8C16D]/20 ring-1 ring-[#E8C16D]/30 shadow-xs active:scale-[0.98] transition cursor-pointer min-w-[130px]"
             >
               <Download className="h-4 w-4 text-[#B88728] dark:text-[#F5C451]" />
               <span>Download</span>
@@ -1015,7 +1015,7 @@ export default function GenerateSheetModal({ open, onClose }: Props) {
             <button
               type="button"
               onClick={clearSheet}
-              className="inline-flex h-10.5 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/10 hover:bg-red-100 dark:hover:bg-red-500/20 text-red-600 dark:text-red-400 px-4 sm:px-5 text-xs sm:text-sm font-bold shadow-xs active:scale-[0.98] transition cursor-pointer min-w-[120px]"
+              className="inline-flex h-10 sm:h-11.5 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/10 hover:bg-red-100 dark:hover:bg-red-500/20 text-red-600 dark:text-red-400 px-4 sm:px-5 text-xs sm:text-sm font-bold shadow-xs active:scale-[0.98] transition cursor-pointer min-w-[120px]"
             >
               <Trash2 className="h-4 w-4" />
               <span>Clear Sheet</span>
@@ -1024,42 +1024,42 @@ export default function GenerateSheetModal({ open, onClose }: Props) {
         </div>
         <div className="flex-1 overflow-hidden px-4 sm:px-6 py-3 sm:py-4">
           <div className="h-full overflow-auto rounded-2xl sm:rounded-[24px] border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xs">
-            <table className="min-w-[750px] w-full table-fixed border-collapse">
-              <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                <tr>
-                  <th className="w-12 border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-3 text-center">
-                    <Checkbox
-                      checked={selectedRowIds.size > 0 && selectedRowIds.size === rows.filter(r => r.shortSku.trim() || r.barcodeSku.trim()).length}
-                      onCheckedChange={(checked) => toggleAllRows(!!checked)}
-                      className="border-white data-[state=checked]:bg-[#E8C16D] data-[state=checked]:text-[#0A0E1A]"
-                    />
-                  </th>
-                  <th className="w-16 border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-3 text-left">#</th>
+            <table className="min-w-[750px] w-full table-fixed border-collapse text-left font-sans">
+              <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
+ <tr>
+ <th className="w-12 border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-2.5 sm:py-3 text-left">
+ <Checkbox
+ checked={selectedRowIds.size > 0 && selectedRowIds.size === rows.filter(r => r.shortSku.trim() || r.barcodeSku.trim()).length}
+ onCheckedChange={(checked) => toggleAllRows(!!checked)}
+ className="border-white data-[state=checked]:bg-[#E8C16D] data-[state=checked]:text-[#0A0E1A]"
+ />
+ </th>
+ <th className="w-16 border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-2.5 sm:py-3 text-left">#</th>
 
-                  <th className={printMode === "multiple" ? "w-[28%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-3 text-left" : "w-[30%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-3 text-left"}>
-                    Short SKU
-                  </th>
+ <th className={printMode === "multiple" ? "w-[28%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-2.5 sm:py-3 text-left" : "w-[30%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-2.5 sm:py-3 text-left"}>
+ Short SKU
+ </th>
 
-                  {printMode === "multiple" && (
-                    <th className="w-24 border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-3 text-left">
-                      Qty
-                    </th>
-                  )}
+ {printMode === "multiple" && (
+ <th className="w-24 border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-2.5 sm:py-3 text-left">
+ Qty
+ </th>
+ )}
 
-                  <th className={printMode === "multiple" ? "w-[24%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-3 text-left" : "w-[26%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-3 text-left"}>
-                    Full SKU
-                  </th>
+ <th className={printMode === "multiple" ? "w-[24%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-2.5 sm:py-3 text-left" : "w-[26%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-2.5 sm:py-3 text-left"}>
+ Full SKU
+ </th>
 
-                  <th className={printMode === "multiple" ? "w-[24%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-3 text-left" : "w-[22%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-3 text-left"}>
-                    Barcode SKU
-                  </th>
+ <th className={printMode === "multiple" ? "w-[24%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-2.5 sm:py-3 text-left" : "w-[22%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-2.5 sm:py-3 text-left"}>
+ Barcode SKU
+ </th>
 
-                  <th className={printMode === "multiple" ? "w-[24%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-3 text-left" : "w-[22%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-3 text-left"}>
-                    OrderCook SKU
-                  </th>
-                  <th className="w-24 border-b border-slate-800 dark:border-white/[0.08] px-4 py-3 text-left">Action</th>
-                </tr>
-              </thead>
+ <th className={printMode === "multiple" ? "w-[24%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-2.5 sm:py-3 text-left" : "w-[22%] border-b border-r border-slate-800 dark:border-white/[0.08] px-4 py-2.5 sm:py-3 text-left"}>
+ OrderCook SKU
+ </th>
+ <th className="w-24 border-b border-slate-800 dark:border-white/[0.08] px-4 py-2.5 sm:py-3 text-left">Action</th>
+ </tr>
+ </thead>
 
               <tbody>
                 {rows.map((row, index) => (
@@ -1067,13 +1067,13 @@ export default function GenerateSheetModal({ open, onClose }: Props) {
                     key={row.id}
                     className={index % 2 === 0 ? "bg-white dark:bg-[#0F1626]" : "bg-slate-50 dark:bg-white/[0.02]"}
                   >
-                    <td className="border border-slate-200 dark:border-white/[0.06] px-4 py-3 text-center">
+                    <td className="border border-slate-200 dark:border-white/[0.06] px-4 py-3 text-left">
                       <Checkbox
                         checked={selectedRowIds.has(row.id)}
                         onCheckedChange={(checked) => toggleRow(row.id, !!checked)}
                       />
                     </td>
-                    <td className="border border-slate-200 dark:border-white/[0.06] px-4 py-3 text-slate-700 dark:text-slate-300">
+                    <td className="border border-slate-200 dark:border-white/[0.06] px-4 py-3 text-slate-700 dark:text-slate-300 text-left">
                       <div className="flex items-center gap-2">
                         <span>{index + 1}</span>
                         {printedRowIds.has(row.id) && (
@@ -1084,7 +1084,7 @@ export default function GenerateSheetModal({ open, onClose }: Props) {
                       </div>
                     </td>
 
-                    <td className="border border-slate-200 dark:border-white/[0.06] px-4 py-3">
+                    <td className="border border-slate-200 dark:border-white/[0.06] px-4 py-3 text-left">
                       <div className="relative">
                         <input aria-label="Enter Short SKU"
                           ref={(el) => {
@@ -1400,7 +1400,7 @@ export default function GenerateSheetModal({ open, onClose }: Props) {
                     </td>
 
                     {printMode === "multiple" && (
-                      <td className="border border-slate-200 dark:border-white/[0.06] px-4 py-3 text-center">
+                      <td className="border border-slate-200 dark:border-white/[0.06] px-4 py-3 text-left">
                         <input aria-label="Enter number"
                           ref={(el) => {
                             qtyInputRefs.current[index] = el;
@@ -1485,7 +1485,7 @@ export default function GenerateSheetModal({ open, onClose }: Props) {
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-auto h-10.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131926] px-5 sm:px-6 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 transition hover:bg-slate-50 dark:hover:bg-white/[0.03] active:scale-[0.98] cursor-pointer"
+              className="w-full sm:w-auto h-10 sm:h-11.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131926] px-5 sm:px-6 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 transition hover:bg-slate-50 dark:hover:bg-white/[0.03] active:scale-[0.98] cursor-pointer"
             >
               Close
             </button>
@@ -1498,7 +1498,7 @@ export default function GenerateSheetModal({ open, onClose }: Props) {
                   (row) => row.shortSku && row.barcodeSku && row.ordercookSku,
                 ).length === 0
               }
-              className="w-full sm:w-auto h-10.5 sm:h-11 inline-flex items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-5 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] transition hover:bg-[#d4af5a] shadow-xs active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+              className="w-full sm:w-auto h-10 sm:h-11.5 sm:h-11 inline-flex items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-5 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] transition hover:bg-[#d4af5a] shadow-xs active:scale-[0.98] disabled:opacity-50 cursor-pointer"
             >
               Export Excel
             </button>

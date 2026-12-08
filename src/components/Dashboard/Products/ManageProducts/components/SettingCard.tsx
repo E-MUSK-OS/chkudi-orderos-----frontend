@@ -20,7 +20,7 @@ export default function SectionCard({
       {/* Header */}
       <div className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.02] px-6 py-4">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#C89B3C]/10 text-[#C89B3C] dark:text-[#F5C451]">
+          <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-[#C89B3C]/10 text-[#C89B3C] dark:text-[#F5C451]">
             {icon}
           </div>
 

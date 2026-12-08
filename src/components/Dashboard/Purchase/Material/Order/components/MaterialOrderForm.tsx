@@ -333,14 +333,14 @@ export default function MaterialOrderForm({
   return (
     <div className="space-y-4 font-sans relative">
       {/* Top Header Bar matching screenshots */}
-      <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-5 shadow-sm">
+      <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
               <ClipboardList className="h-5 w-5" />
             </div>
-            <div>
-              <h1 className="text-base sm:text-lg font-bold text-[#0A0E1A] dark:text-white">
+            <div className="space-y-1.5 min-w-0">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 Order [ Purchase Material &amp; Service ]
               </h1>
             </div>
@@ -350,7 +350,7 @@ export default function MaterialOrderForm({
             <button
               type="button"
               onClick={onBack}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-3 sm:px-4 rounded-full border border-[#E7E0D2] dark:border-[#E8C16D]/30 bg-white dark:bg-[#1A160E] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition-all cursor-pointer whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3 sm:px-4 rounded-2xl border border-[#E7E0D2] dark:border-[#E8C16D]/30 bg-white dark:bg-[#1A160E] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition-all cursor-pointer whitespace-nowrap"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
               <span>Back to List</span>
@@ -360,7 +360,7 @@ export default function MaterialOrderForm({
               value={orderNo}
               onChange={(e) => setOrderNo(e.target.value)}
               placeholder="PO/2026-2027/1"
-              className="h-9 sm:h-10 w-full sm:w-44 px-3 text-xs sm:text-sm font-bold bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] rounded-xl text-[#B88728] dark:text-[#E8C16D] outline-none font-mono text-center min-w-0"
+              className="h-10 sm:h-11 w-full sm:w-44 px-3 text-xs sm:text-sm font-bold bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] rounded-2xl text-[#B88728] dark:text-[#E8C16D] outline-none font-mono text-center min-w-0"
             />
             <div className="w-full sm:w-40 min-w-0">
               <DatePicker
@@ -370,13 +370,13 @@ export default function MaterialOrderForm({
                 placeholder="YYYY-MM-DD"
                 dateFormat="yyyy-MM-dd"
                 className="w-full"
-                buttonClassName="w-full h-9 sm:h-10 px-2.5 rounded-xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                buttonClassName="w-full h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
             <button
               type="button"
               onClick={() => setIsPartyDrawerOpen(true)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-9 sm:h-10 px-3 sm:px-4 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs sm:text-sm font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer min-w-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-3 sm:px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs sm:text-sm font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer min-w-0"
             >
               <Eye className="w-4 h-4 shrink-0" />
               <span className="truncate max-w-[180px]">
@@ -392,23 +392,23 @@ export default function MaterialOrderForm({
       {/* Items Table Card */}
       <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-5 shadow-sm space-y-4">
         <div className="overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
-          <table className="w-full text-left border-collapse min-w-[1050px]">
+          <table className="w-full text-left border-collapse min-w-[1050px] font-sans">
             <thead>
-              <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                <th className="py-2.5 px-3 w-12">No.</th>
-                <th className="py-2.5 px-3 w-36">Category</th>
-                <th className="py-2.5 px-3 w-56 min-w-[210px]">Material / Service SKU.</th>
-                <th className="py-2.5 px-3 w-56 min-w-[210px]">Party SKU.</th>
-                <th className="py-2.5 px-3 w-16 text-center">Detail.</th>
-                <th className="py-2.5 px-3 w-28 text-right">Order Qty.</th>
-                <th className="py-2.5 px-3 w-24 text-center">Unit.</th>
-                <th className="py-2.5 px-3 w-32">Ref No.</th>
-                <th className="py-2.5 px-3 w-28 text-right">Rate.</th>
-                <th className="py-2.5 px-3 w-28 text-right">Amount.</th>
-                <th className="py-2.5 px-3 w-12 text-center">Del.</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-36 text-left">Category</th>
+ <th className="py-2.5 sm:py-3 px-3 w-56 min-w-[210px] text-left">Material / Service SKU.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-56 min-w-[210px] text-left">Party SKU.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-16 text-left">Detail.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Order Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-24 text-left">Unit.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-32 text-left">Ref No.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Rate.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Amount.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">Del.</th>
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
               {items.length === 0 ? (
                 <tr>
                   <td colSpan={11} className="py-16 text-center">
@@ -428,8 +428,8 @@ export default function MaterialOrderForm({
               ) : (
                 items.map((row, idx) => (
                   <tr key={idx} className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]">
-                    <td className="py-2 px-3 font-mono text-slate-500">{row.itemNo}</td>
-                    <td className="py-2 px-3">
+                    <td className="py-2 px-3 font-mono text-slate-500 text-left">{row.itemNo}</td>
+                    <td className="py-2 px-3 text-left">
                       <ThemeSelectDropdown
                         usePortal
                         value={row.category}
@@ -437,10 +437,10 @@ export default function MaterialOrderForm({
                         options={categoryOptions}
                         placeholder="Category"
                         className="w-full"
-                        buttonClassName="w-full h-8 px-2.5 text-xs rounded-lg border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                        buttonClassName="w-full h-8 px-2.5 text-xs rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                       />
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2 px-3 text-left">
                       <MaterialSkuDropdown
                         value={row.sku}
                         category={row.category}
@@ -449,7 +449,7 @@ export default function MaterialOrderForm({
                         onSelectCustom={(txt) => handleSelectCustomSku(idx, txt)}
                       />
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2 px-3 text-left">
                       <input aria-label="Party SKU"
                         type="text"
                         value={row.partySku || ""}
@@ -458,7 +458,7 @@ export default function MaterialOrderForm({
                         className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </td>
-                    <td className="py-2 px-3 text-center">
+                    <td className="py-2 px-3 text-left">
                       <button
                         type="button"
                         onClick={() => setRollModalIndex(idx)}
@@ -472,7 +472,7 @@ export default function MaterialOrderForm({
                         <List className="w-4 h-4" />
                       </button>
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2 px-3 text-left">
                       <input aria-label="0"
                         type="number"
                         min={0}
@@ -485,10 +485,10 @@ export default function MaterialOrderForm({
                         className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-right font-mono text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </td>
-                    <td className="py-2 px-3 text-center font-semibold text-xs text-slate-600 dark:text-slate-300 uppercase whitespace-nowrap">
+                    <td className="py-2 px-3 text-left font-semibold text-xs text-slate-600 dark:text-slate-300 uppercase whitespace-nowrap">
                       {row.unit || "—"}
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2 px-3 text-left">
                       <input aria-label="Ref No"
                         type="text"
                         value={row.refNo || ""}
@@ -497,7 +497,7 @@ export default function MaterialOrderForm({
                         className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2 px-3 text-left">
                       <input aria-label="0"
                         type="number"
                         min={0}
@@ -508,10 +508,10 @@ export default function MaterialOrderForm({
                         className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-right font-mono text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </td>
-                    <td className="py-2 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                    <td className="py-2 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                       ₹ {Number(row.amount || 0).toFixed(2)}
                     </td>
-                    <td className="py-2 px-3 text-center">
+                    <td className="py-2 px-3 text-left">
                       <button
                         type="button"
                         onClick={() => removeItemRow(idx)}
@@ -533,7 +533,7 @@ export default function MaterialOrderForm({
           <button
             type="button"
             onClick={addItemRow}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add</span>
@@ -568,7 +568,7 @@ export default function MaterialOrderForm({
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
               placeholder="Write remarks"
-              className="w-full min-w-0 h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+              className="w-full min-w-0 h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
             />
           </div>
 
@@ -581,7 +581,7 @@ export default function MaterialOrderForm({
               min={0}
               value={expRequiredDays}
               onChange={(e) => handleExpDaysChange(Number(e.target.value))}
-              className="w-full min-w-0 h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono text-right text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+              className="w-full min-w-0 h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono text-right text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
             />
           </div>
 
@@ -597,7 +597,7 @@ export default function MaterialOrderForm({
                 placeholder="YYYY-MM-DD"
                 dateFormat="yyyy-MM-dd"
                 className="w-full"
-                buttonClassName="w-full h-9 px-2.5 rounded-xl text-xs font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                buttonClassName="w-full h-10 sm:h-11 px-2.5 rounded-2xl text-xs font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
           </div>
@@ -613,7 +613,7 @@ export default function MaterialOrderForm({
                 type="text"
                 value={preparedBy}
                 readOnly
-                className="h-9 w-36 px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#080B11]/60 text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none cursor-default"
+                className="h-10 sm:h-11 w-36 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#080B11]/60 text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none cursor-default"
               />
             </div>
 
@@ -626,7 +626,7 @@ export default function MaterialOrderForm({
                 min={0}
                 value={poDays}
                 onChange={(e) => setPoDays(Math.max(0, Number(e.target.value) || 0))}
-                className="h-9 w-24 px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono text-right text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 w-24 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono text-right text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
           </div>
@@ -635,7 +635,7 @@ export default function MaterialOrderForm({
             type="button"
             disabled={saving}
             onClick={handleSave}
-            className="inline-flex items-center gap-2 h-9 sm:h-10 px-5 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-[#0A0E1A] font-bold text-xs sm:text-sm shadow-xs disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-[#0A0E1A] font-bold text-xs sm:text-sm shadow-xs disabled:opacity-50 cursor-pointer"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? "Saving..." : isEdit ? "Update Order" : "Save"}</span>

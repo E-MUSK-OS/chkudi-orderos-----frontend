@@ -187,7 +187,7 @@ export default function AmazonAccountCard({
             variant="outline"
             disabled={!isConnected || syncingOrders}
             onClick={handleSyncOrders}
-            className="h-9 px-2 text-xs rounded-xl flex items-center justify-center gap-1.5"
+            className="h-10 sm:h-11 px-2 text-xs rounded-2xl flex items-center justify-center gap-1.5"
             title="Sync Orders from SP-API"
           >
             <ShoppingBag size={13} className={syncingOrders ? "animate-spin" : ""} />
@@ -199,7 +199,7 @@ export default function AmazonAccountCard({
             variant="outline"
             disabled={!isConnected || syncingInventory}
             onClick={handleSyncInventory}
-            className="h-9 px-2 text-xs rounded-xl flex items-center justify-center gap-1.5"
+            className="h-10 sm:h-11 px-2 text-xs rounded-2xl flex items-center justify-center gap-1.5"
             title="Sync Inventory Quantities"
           >
             <Layers size={13} className={syncingInventory ? "animate-spin" : ""} />
@@ -211,7 +211,7 @@ export default function AmazonAccountCard({
             variant="outline"
             disabled={!isConnected || syncingProducts}
             onClick={handleSyncProducts}
-            className="h-9 px-2 text-xs rounded-xl flex items-center justify-center gap-1.5"
+            className="h-10 sm:h-11 px-2 text-xs rounded-2xl flex items-center justify-center gap-1.5"
             title="Sync Catalog & ASINs"
           >
             <Package size={13} className={syncingProducts ? "animate-spin" : ""} />

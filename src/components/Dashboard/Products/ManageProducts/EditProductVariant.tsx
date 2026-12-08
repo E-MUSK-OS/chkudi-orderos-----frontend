@@ -15,6 +15,7 @@ import {
   ImageIcon,
   ImagePlus,
   Loader2,
+  Package,
   Plus,
   RotateCcw,
   Trash2,
@@ -250,7 +251,7 @@ export default function EditProductVariant({
           <button
             type="button"
             onClick={() => router.push(effectiveReturnPath)}
-            className="h-10 px-5 rounded-2xl text-xs font-bold bg-[#E8C16D] text-[#0A0E1A] cursor-pointer"
+            className="h-10 sm:h-11 px-5 rounded-2xl text-xs font-bold bg-[#E8C16D] text-[#0A0E1A] cursor-pointer"
           >
             {backLabel}
           </button>
@@ -302,14 +303,14 @@ export default function EditProductVariant({
             <button
               type="button"
               onClick={() => refetchVariant()}
-              className="h-10 px-5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#131926] dark:text-slate-200 cursor-pointer"
+              className="h-10 sm:h-11 px-5 rounded-2xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#131926] dark:text-slate-200 cursor-pointer"
             >
               Retry
             </button>
             <button
               type="button"
               onClick={() => router.push(effectiveReturnPath)}
-              className="h-10 px-5 rounded-xl text-xs font-bold bg-[#0A0E1A] text-[#E8C16D] hover:bg-slate-900 dark:bg-[#F5C451] dark:text-black cursor-pointer"
+              className="h-10 sm:h-11 px-5 rounded-2xl text-xs font-bold bg-[#0A0E1A] text-[#E8C16D] hover:bg-slate-900 dark:bg-[#F5C451] dark:text-black cursor-pointer"
             >
               {backLabel}
             </button>
@@ -1657,9 +1658,13 @@ function EditVariantForm({
               <ArrowLeft size={20} className="sm:w-[22px] sm:h-[22px]" />
             </button>
 
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Package className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+            </div>
+
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <div className="flex flex-wrap items-center gap-2 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Edit Product Variant
                 </h1>
                 {(editSku || variant?.variantSku) && (
@@ -1687,7 +1692,7 @@ function EditVariantForm({
               type="button"
               onClick={() => navigateBack()}
               disabled={isSubmitting || deleteVariant.isPending}
-              className="inline-flex flex-1 md:flex-initial min-h-[38px] sm:h-11 items-center justify-center px-4 sm:px-6 rounded-full text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 dark:hover:bg-white/[0.04] transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+              className="inline-flex flex-1 md:flex-initial min-h-[40px] sm:h-11 items-center justify-center px-4 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 dark:hover:bg-white/[0.04] transition-all cursor-pointer active:scale-95 disabled:opacity-50"
             >
               Cancel
             </button>
@@ -1696,7 +1701,7 @@ function EditVariantForm({
               type="submit"
               form="edit-variant-form"
               disabled={isSubmitting || deleteVariant.isPending}
-              className="inline-flex flex-1 md:flex-initial min-h-[38px] sm:h-11 items-center justify-center gap-2 px-4 sm:px-6 rounded-full text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex flex-1 md:flex-initial min-h-[40px] sm:h-11 items-center justify-center gap-2 px-4 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <>
@@ -1733,7 +1738,7 @@ function EditVariantForm({
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 px-3 sm:px-6 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap",
+                    "flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 px-3 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap",
                     isActive
                       ? "bg-[#0A0E1A] text-[#E8C16D] shadow-md border border-[#0A0E1A] dark:bg-[#E8C16D] dark:text-[#0A0E1A] dark:border-[#E8C16D] dark:shadow-[0_0_16px_rgba(232,193,109,0.4)]"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.05] border border-transparent font-medium"
@@ -1905,7 +1910,7 @@ function EditVariantForm({
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isUploadingThis || !canCreate}
-                    className="flex-1 h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] text-slate-700 dark:text-slate-300 hover:border-[#E8C16D] hover:bg-[#FFF9EC]/40 dark:hover:bg-white/[0.03] transition-all cursor-pointer disabled:opacity-50"
+                    className="flex-1 h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-3 rounded-2xl text-xs sm:text-sm font-bold border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] text-slate-700 dark:text-slate-300 hover:border-[#E8C16D] hover:bg-[#FFF9EC]/40 dark:hover:bg-white/[0.03] transition-all cursor-pointer disabled:opacity-50"
                   >
                     <Camera size={15} className="text-[#B88728] dark:text-[#F5C451]" />
                     <span>Upload Images</span>
@@ -1926,7 +1931,7 @@ function EditVariantForm({
                       }
                     }}
                     disabled={!hasImage || !displayedImgUrl || isUploadingThis}
-                    className="flex-1 h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#7A581F] dark:text-[#E8C16D] hover:bg-[#FBECC8] dark:hover:bg-[#262014] transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex-1 h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-3 rounded-2xl text-xs sm:text-sm font-bold border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#7A581F] dark:text-[#E8C16D] hover:bg-[#FBECC8] dark:hover:bg-[#262014] transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     title={
                       hasImage
                         ? "Adjust crop, move or zoom current image"
@@ -2308,7 +2313,7 @@ function EditVariantForm({
                 {/* Variant Status */}
                 <div className="space-y-1.5">
                   <label className={LABEL_CLASS}>Variant Status</label>
-                  <div className="flex h-11 sm:h-12 items-center justify-between px-3.5 rounded-xl sm:rounded-2xl border border-slate-200/90 bg-slate-50/50 dark:border-white/[0.08] dark:bg-[#0B0F17] transition-all">
+                  <div className="flex h-11 sm:h-12 items-center justify-between px-3.5 rounded-2xl border border-slate-200/90 bg-slate-50/50 dark:border-white/[0.08] dark:bg-[#0B0F17] transition-all">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                         Status:
@@ -2439,7 +2444,7 @@ function EditVariantForm({
                 ) : (
                   <div>
                     <label className={LABEL_CLASS}>Color</label>
-                    <div className="mt-1.5 flex h-11 sm:h-12 items-center gap-2 px-3.5 rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#0B0F17]/70 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
+                    <div className="mt-1.5 flex h-11 sm:h-12 items-center gap-2 px-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#0B0F17]/70 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
                       <span
                         className="h-3.5 w-3.5 rounded-full border border-slate-300 dark:border-white/20"
                         style={{
@@ -2505,7 +2510,7 @@ function EditVariantForm({
                 ) : (
                   <div>
                     <label className={LABEL_CLASS}>Size</label>
-                    <div className="mt-1.5 flex h-11 sm:h-12 items-center px-3.5 rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#0B0F17]/70 text-xs sm:text-sm font-medium text-slate-400 dark:text-slate-500">
+                    <div className="mt-1.5 flex h-11 sm:h-12 items-center px-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#0B0F17]/70 text-xs sm:text-sm font-medium text-slate-400 dark:text-slate-500">
                       Not applicable for this product
                     </div>
                   </div>
@@ -2541,7 +2546,7 @@ function EditVariantForm({
                   ) : (
                     <div>
                       <label className={LABEL_CLASS}>Gender</label>
-                      <div className="mt-1.5 flex h-11 sm:h-12 items-center px-3.5 rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#0B0F17]/70 text-xs sm:text-sm font-medium text-slate-400 dark:text-slate-500">
+                      <div className="mt-1.5 flex h-11 sm:h-12 items-center px-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#0B0F17]/70 text-xs sm:text-sm font-medium text-slate-400 dark:text-slate-500">
                         {existingGender || "Not specified"}
                       </div>
                     </div>
@@ -2760,7 +2765,7 @@ function EditVariantForm({
                 type="button"
                 onClick={() => setDeleteModalOpen(true)}
                 disabled={isSubmitting || deleteVariant.isPending}
-                className="w-full sm:w-auto h-10 px-4 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100/80 text-rose-700 border border-rose-200/80 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-400 dark:border-rose-500/20 transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto h-10 sm:h-11 px-4 rounded-2xl text-xs font-semibold bg-rose-50 hover:bg-rose-100/80 text-rose-700 border border-rose-200/80 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-400 dark:border-rose-500/20 transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
               >
                 <Trash2 size={15} />
                 <span>Delete Variant</span>
@@ -2774,7 +2779,7 @@ function EditVariantForm({
                 type="button"
                 onClick={() => navigateBack()}
                 disabled={isSubmitting || deleteVariant.isPending}
-                className="flex-1 sm:flex-none h-10 px-5 rounded-xl text-xs font-semibold border border-slate-200/90 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-slate-300 dark:hover:bg-white/[0.03] disabled:opacity-50 cursor-pointer transition-all active:scale-[0.98] text-center"
+                className="flex-1 sm:flex-none h-10 sm:h-11 px-5 rounded-2xl text-xs font-semibold border border-slate-200/90 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-slate-300 dark:hover:bg-white/[0.03] disabled:opacity-50 cursor-pointer transition-all active:scale-[0.98] text-center"
               >
                 Cancel
               </button>
@@ -2783,7 +2788,7 @@ function EditVariantForm({
                 type="submit"
                 form="edit-variant-form"
                 disabled={isSubmitting || deleteVariant.isPending}
-                className="flex-1 sm:flex-none h-10 px-6 rounded-xl text-xs font-semibold bg-[#E8C16D] hover:bg-[#dfb458] active:scale-[0.98] text-[#0A0E1A] transition-all cursor-pointer shadow-xs disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
+                className="flex-1 sm:flex-none h-10 sm:h-11 px-6 rounded-2xl text-xs font-semibold bg-[#E8C16D] hover:bg-[#dfb458] active:scale-[0.98] text-[#0A0E1A] transition-all cursor-pointer shadow-xs disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
               >
                 {isSubmitting ? (
                   <>
@@ -2863,7 +2868,7 @@ function EditVariantForm({
                         setSelectedAngleIndex(nextIdx);
                       }
                     }}
-                    className="absolute left-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-all cursor-pointer shadow-lg backdrop-blur-xs"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-all cursor-pointer shadow-lg backdrop-blur-xs"
                     title="Previous image"
                   >
                     <ChevronLeft size={18} />
@@ -2883,7 +2888,7 @@ function EditVariantForm({
                         setSelectedAngleIndex(nextIdx);
                       }
                     }}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-all cursor-pointer shadow-lg backdrop-blur-xs"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-all cursor-pointer shadow-lg backdrop-blur-xs"
                     title="Next image"
                   >
                     <ChevronRight size={18} />
@@ -2947,7 +2952,7 @@ function EditVariantForm({
                   });
                 }}
                 disabled={isUploadingThis}
-                className="h-10 px-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold rounded-xl border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#7A581F] dark:text-[#E8C16D] hover:bg-[#FBECC8] dark:hover:bg-[#262014] transition-all cursor-pointer shadow-2xs"
+                className="h-10 sm:h-11 px-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold rounded-2xl border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#7A581F] dark:text-[#E8C16D] hover:bg-[#FBECC8] dark:hover:bg-[#262014] transition-all cursor-pointer shadow-2xs"
               >
                 <Crop size={15} className="text-[#B88728] dark:text-[#E8C16D]" />
                 <span>Adjust Image</span>
@@ -2959,7 +2964,7 @@ function EditVariantForm({
                   fileInputRef.current?.click();
                   setPreviewImage(null);
                 }}
-                className="h-10 px-5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold rounded-xl bg-[#E8C16D] text-slate-900 hover:bg-[#dfb458] transition-all cursor-pointer shadow-xs active:scale-95"
+                className="h-10 sm:h-11 px-5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold rounded-2xl bg-[#E8C16D] text-slate-900 hover:bg-[#dfb458] transition-all cursor-pointer shadow-xs active:scale-95"
               >
                 <Camera size={15} />
                 <span>Upload More Images</span>
@@ -3007,7 +3012,7 @@ function EditVariantForm({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start gap-3">
-              <div className="h-10 w-10 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
                 <Trash2 size={18} />
               </div>
               <div className="space-y-1">
@@ -3023,7 +3028,7 @@ function EditVariantForm({
               <button
                 type="button"
                 onClick={() => setDeleteImageTarget(null)}
-                className="h-9 px-4 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] cursor-pointer"
+                className="h-10 sm:h-11 px-4 rounded-2xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] cursor-pointer"
               >
                 Cancel
               </button>
@@ -3034,7 +3039,7 @@ function EditVariantForm({
                   setDeleteImageTarget(null);
                   await handleDeleteAngle(target.fileName);
                 }}
-                className="h-9 px-4 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
+                className="h-10 sm:h-11 px-4 rounded-2xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
               >
                 Delete Image
               </button>
@@ -3065,7 +3070,7 @@ function EditVariantForm({
               <button
                 type="button"
                 onClick={() => setUnsavedModalOpen(false)}
-                className="h-9 px-4 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] cursor-pointer"
+                className="h-10 sm:h-11 px-4 rounded-2xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] cursor-pointer"
               >
                 Keep Editing
               </button>
@@ -3075,7 +3080,7 @@ function EditVariantForm({
                   setUnsavedModalOpen(false);
                   navigateBack(true);
                 }}
-                className="h-9 px-4 rounded-xl text-xs font-semibold bg-[#E8C16D] hover:bg-[#dfb458] text-[#0A0E1A] cursor-pointer"
+                className="h-10 sm:h-11 px-4 rounded-2xl text-xs font-semibold bg-[#E8C16D] hover:bg-[#dfb458] text-[#0A0E1A] cursor-pointer"
               >
                 Discard & Leave
               </button>

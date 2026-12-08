@@ -15,6 +15,7 @@ import {
   Boxes,
   ArrowRight,
   Download,
+  Tag,
   Trash2,
 } from "lucide-react";
 import {
@@ -74,19 +75,24 @@ export default function ManageTagLoop() {
     <DashboardLayout title="Manage Tag Loop">
       <div className="space-y-6 sm:space-y-8">
         {/* 1. Tag Loop Management (First Card) */}
-        <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-7 shadow-sm">
+        <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="space-y-1.5 min-w-0 max-w-2xl">
-              <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
-                Tag Loop Management
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                Configure, track, and export continuous RFID / Barcode tag sequences for Myntra order processing.
-              </p>
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 max-w-2xl">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <Tag className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+              </div>
+              <div className="space-y-1.5 min-w-0">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                  Tag Loop Management
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  Configure, track, and export continuous RFID / Barcode tag sequences for Myntra order processing.
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto shrink-0 self-stretch md:self-center">
-              <div className="inline-flex h-10 sm:h-11 items-center justify-center px-3.5 sm:px-4 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-[#080B11] shadow-xs w-full sm:w-auto">
+              <div className="inline-flex h-10 sm:h-11 items-center justify-center px-3.5 sm:px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-[#080B11] shadow-xs w-full sm:w-auto">
                 <div className="text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                   <span className="text-[#B88728] dark:text-[#E8C16D] font-black">{tagLoops.length}</span>
                   <span className="text-slate-300 dark:text-slate-600 mx-1.5">•</span>
@@ -97,7 +103,7 @@ export default function ManageTagLoop() {
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="inline-flex h-10 sm:h-11 items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-5 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs hover:bg-[#d4af5a] transition active:scale-[0.98] cursor-pointer w-full sm:w-auto"
+                className="inline-flex h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-5 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs hover:bg-[#d4af5a] transition active:scale-[0.98] cursor-pointer w-full sm:w-auto"
               >
                 <Plus className="h-4 w-4 stroke-[2.5]" />
                 <span>Add Tag Loop</span>
@@ -120,7 +126,7 @@ export default function ManageTagLoop() {
                 {/* Card Header matching OrderOS theme */}
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] px-5 sm:px-7 py-4">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0 shadow-xs">
+                    <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0 shadow-xs">
                       <Boxes className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
@@ -152,7 +158,7 @@ export default function ManageTagLoop() {
                       type="button"
                       disabled={downloading}
                       onClick={() => handleDownload(loop.id, loop.startTag, loop.endTag)}
-                      className="inline-flex h-9 sm:h-10 items-center gap-1.5 text-xs font-bold text-[#0A0E1A] bg-[#E8C16D] hover:bg-[#d4af5a] px-3.5 sm:px-4 rounded-xl shadow-xs transition active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                      className="inline-flex h-10 sm:h-11 items-center gap-1.5 text-xs font-bold text-[#0A0E1A] bg-[#E8C16D] hover:bg-[#d4af5a] px-3.5 sm:px-4 rounded-2xl shadow-xs transition active:scale-[0.98] disabled:opacity-50 cursor-pointer"
                     >
                       {downloading ? (
                         <>
@@ -174,7 +180,7 @@ export default function ManageTagLoop() {
                         setSelectedLoop(loop);
                         setDeleteOpen(true);
                       }}
-                      className="inline-flex h-9 sm:h-10 items-center gap-1.5 text-xs font-bold text-red-600 dark:text-red-400 bg-white dark:bg-[#080B11] hover:bg-red-50 dark:hover:bg-red-950/30 px-3.5 sm:px-4 rounded-xl border border-red-200 dark:border-red-900/40 hover:border-red-300 shadow-xs transition active:scale-[0.98] cursor-pointer"
+                      className="inline-flex h-10 sm:h-11 items-center gap-1.5 text-xs font-bold text-red-600 dark:text-red-400 bg-white dark:bg-[#080B11] hover:bg-red-50 dark:hover:bg-red-950/30 px-3.5 sm:px-4 rounded-2xl border border-red-200 dark:border-red-900/40 hover:border-red-300 shadow-xs transition active:scale-[0.98] cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Delete</span>
@@ -202,7 +208,7 @@ export default function ManageTagLoop() {
 
                     {/* Central Arrow */}
                     <div className="flex items-center justify-center">
-                      <div className="grid h-10 w-10 sm:h-12 sm:w-12 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shadow-xs">
+                      <div className="grid h-10 w-10 sm:h-11 sm:w-11 sm:h-12 sm:w-12 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shadow-xs">
                         <ArrowRight className="h-5 w-5 sm:h-6 sm:w-6" />
                       </div>
                     </div>
@@ -299,7 +305,7 @@ export default function ManageTagLoop() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="mt-4 inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl bg-[#E8C16D] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] transition active:scale-[0.98] cursor-pointer w-full max-w-xs sm:w-auto"
+              className="mt-4 inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl bg-[#E8C16D] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] transition active:scale-[0.98] cursor-pointer w-full max-w-xs sm:w-auto"
             >
               <Plus className="h-4 w-4" />
               <span>Add Tag Loop</span>

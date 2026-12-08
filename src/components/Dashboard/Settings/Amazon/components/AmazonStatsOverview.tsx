@@ -31,7 +31,7 @@ export default function AmazonStatsOverview({ accounts, loading }: AmazonStatsOv
       <div className="rounded-2xl border border-[#E7E0D2] bg-white p-4 sm:p-5 shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626]">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Connected Sellers</span>
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400">
+          <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400">
             <Store size={18} />
           </div>
         </div>
@@ -49,7 +49,7 @@ export default function AmazonStatsOverview({ accounts, loading }: AmazonStatsOv
       <div className="rounded-2xl border border-[#E7E0D2] bg-white p-4 sm:p-5 shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626]">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Synced Orders</span>
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+          <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
             <ShoppingCart size={18} />
           </div>
         </div>
@@ -65,7 +65,7 @@ export default function AmazonStatsOverview({ accounts, loading }: AmazonStatsOv
       <div className="rounded-2xl border border-[#E7E0D2] bg-white p-4 sm:p-5 shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626]">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Last Sync Cycle</span>
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
+          <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
             <RefreshCw size={18} />
           </div>
         </div>
@@ -81,7 +81,7 @@ export default function AmazonStatsOverview({ accounts, loading }: AmazonStatsOv
       <div className="rounded-2xl border border-[#E7E0D2] bg-white p-4 sm:p-5 shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626]">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Connection Health</span>
-          <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${errorAccounts > 0 ? "bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400" : "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400"}`}>
+          <div className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl ${errorAccounts > 0 ? "bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400" : "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400"}`}>
             {errorAccounts > 0 ? <AlertCircle size={18} /> : <CheckCircle2 size={18} />}
           </div>
         </div>

@@ -87,37 +87,37 @@ export default function MaterialChallanTable({
   return (
     <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
       <div className="overflow-x-auto custom-scrollbar">
-        <table className="w-full text-left border-collapse min-w-[980px]">
+        <table className="w-full text-left border-collapse min-w-[980px] font-sans">
           <thead>
-            <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-              {isVisible("no") && <th className="py-3 px-4 w-14">No.</th>}
-              {isVisible("checkbox") && (
-                <th className="py-3 px-3 text-center w-10">
-                  <input
-                    type="checkbox"
-                    aria-label="Select all challans on this page"
-                    checked={
-                      challans.length > 0 &&
-                      challans.every((c) => selectedIds.includes(c.id))
-                    }
-                    onChange={toggleSelectAll}
-                    className="h-4 w-4 rounded border-slate-300 text-[#0A0E1A] accent-[#0A0E1A] dark:accent-[#F5C451] focus:ring-[#E8C16D] dark:border-white/[0.2] dark:bg-[#080B11] cursor-pointer"
-                  />
-                </th>
-              )}
-              {isVisible("challanNo") && <th className="py-3 px-4">Challan No.</th>}
-              {isVisible("date") && <th className="py-3 px-4">Date</th>}
-              {isVisible("party") && <th className="py-3 px-4">Party</th>}
-              {isVisible("contactNo") && <th className="py-3 px-4">Contact No</th>}
-              {isVisible("partyChallanNo") && <th className="py-3 px-4">Party Challan No.</th>}
-              {isVisible("totalQty") && <th className="py-3 px-4 text-right">Total Qty</th>}
-              {isVisible("challanFor") && <th className="py-3 px-4 text-center">Challan For</th>}
-              {isVisible("preparedBy") && <th className="py-3 px-4">Prepared By</th>}
-              {isVisible("status") && <th className="py-3 px-4 text-center">Status</th>}
-              <th className="py-3 px-4 text-center">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ {isVisible("no") && <th className="py-2.5 sm:py-3 px-4 w-14 text-left">No.</th>}
+ {isVisible("checkbox") && (
+ <th className="py-2.5 sm:py-3 px-3 text-left w-10">
+ <input
+ type="checkbox"
+ aria-label="Select all challans on this page"
+ checked={
+ challans.length > 0 &&
+ challans.every((c) => selectedIds.includes(c.id))
+ }
+ onChange={toggleSelectAll}
+ className="h-4 w-4 rounded border-slate-300 text-[#0A0E1A] accent-[#0A0E1A] dark:accent-[#F5C451] focus:ring-[#E8C16D] dark:border-white/[0.2] dark:bg-[#080B11] cursor-pointer"
+ />
+ </th>
+ )}
+ {isVisible("challanNo") && <th className="py-2.5 sm:py-3 px-4 text-left">Challan No.</th>}
+ {isVisible("date") && <th className="py-2.5 sm:py-3 px-4 text-left">Date</th>}
+ {isVisible("party") && <th className="py-2.5 sm:py-3 px-4 text-left">Party</th>}
+ {isVisible("contactNo") && <th className="py-2.5 sm:py-3 px-4 text-left">Contact No</th>}
+ {isVisible("partyChallanNo") && <th className="py-2.5 sm:py-3 px-4 text-left">Party Challan No.</th>}
+ {isVisible("totalQty") && <th className="py-2.5 sm:py-3 px-4 text-left">Total Qty</th>}
+ {isVisible("challanFor") && <th className="py-2.5 sm:py-3 px-4 text-left">Challan For</th>}
+ {isVisible("preparedBy") && <th className="py-2.5 sm:py-3 px-4 text-left">Prepared By</th>}
+ {isVisible("status") && <th className="py-2.5 sm:py-3 px-4 text-left">Status</th>}
+ <th className="py-2.5 sm:py-3 px-4 text-left">Actions</th>
+ </tr>
+ </thead>
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
             {loading ? (
               <tr>
                 <td colSpan={visibleColCount} className="py-12 text-center text-slate-400">
@@ -153,12 +153,12 @@ export default function MaterialChallanTable({
                     }`}
                   >
                     {isVisible("no") && (
-                      <td className="py-3 px-4 font-mono text-slate-500">
+                      <td className="py-3 px-4 font-mono text-slate-500 text-left">
                         {(page - 1) * limit + idx + 1}
                       </td>
                     )}
                     {isVisible("checkbox") && (
-                      <td className="py-3 px-3 text-center">
+                      <td className="py-3 px-3 text-left">
                         <input
                           type="checkbox"
                           aria-label={`Select challan ${ch.challanNo}`}
@@ -169,24 +169,24 @@ export default function MaterialChallanTable({
                       </td>
                     )}
                   {isVisible("challanNo") && (
-                    <td className="py-3 px-4 whitespace-nowrap">
+                    <td className="py-3 px-4 whitespace-nowrap text-left">
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold font-mono bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40">
                         {ch.challanNo}
                       </span>
                     </td>
                   )}
                   {isVisible("date") && (
-                    <td className="py-3 px-4 whitespace-nowrap text-slate-700 dark:text-slate-200">
+                    <td className="py-3 px-4 whitespace-nowrap text-slate-700 dark:text-slate-200 text-left">
                       {formatDate(ch.challanDate)}
                     </td>
                   )}
                   {isVisible("party") && (
-                    <td className="py-3 px-4 font-semibold text-[#0A0E1A] dark:text-white">
+                    <td className="py-3 px-4 font-semibold text-[#0A0E1A] dark:text-white text-left">
                       {ch.supplier?.partyName || ch.supplierName || "-"}
                     </td>
                   )}
                   {isVisible("contactNo") && (
-                    <td className="py-3 px-4 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                    <td className="py-3 px-4 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap text-left">
                       <span className="inline-flex items-center gap-1.5">
                         <Phone className="w-3 h-3 text-slate-400" />
                         {ch.contactNo || ch.supplier?.phone || "-"}
@@ -194,29 +194,29 @@ export default function MaterialChallanTable({
                     </td>
                   )}
                   {isVisible("partyChallanNo") && (
-                    <td className="py-3 px-4 font-mono text-slate-600 dark:text-slate-300">
+                    <td className="py-3 px-4 font-mono text-slate-600 dark:text-slate-300 text-left">
                       {ch.partyChallanNo || "-"}
                     </td>
                   )}
                   {isVisible("totalQty") && (
-                    <td className="py-3 px-4 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                    <td className="py-3 px-4 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                       {Number(ch.totalReceivedQty || 0).toFixed(2)}
                     </td>
                   )}
                   {isVisible("challanFor") && (
-                    <td className="py-3 px-4 text-center">
+                    <td className="py-3 px-4 text-left">
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-white/[0.08] text-slate-700 dark:text-slate-200">
                         {ch.challanFor || "Purchase"}
                       </span>
                     </td>
                   )}
                   {isVisible("preparedBy") && (
-                    <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
+                    <td className="py-3 px-4 text-slate-600 dark:text-slate-300 text-left">
                       {ch.preparedBy || "-"}
                     </td>
                   )}
                   {isVisible("status") && (
-                    <td className="py-3 px-4 text-center">
+                    <td className="py-3 px-4 text-left">
                       <span
                         title={ch.invoiceStatus || "Pending"}
                         className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
@@ -230,8 +230,8 @@ export default function MaterialChallanTable({
                       </span>
                     </td>
                   )}
-                  <td className="py-3 px-4">
-                    <div className="flex items-center justify-center gap-1.5">
+                  <td className="py-3 px-4 text-left">
+                    <div className="flex items-center justify-start gap-1.5">
                       {onView && (
                         <button
                           type="button"
@@ -267,24 +267,24 @@ export default function MaterialChallanTable({
           </tbody>
           {showSumRow && (
             <tfoot>
-              <tr className="bg-[#FFF9EC]/70 dark:bg-[#141A29]/80 border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold text-[#0A0E1A] dark:text-white">
-                {isVisible("no") && <td className="py-2.5 px-4" />}
-                {isVisible("checkbox") && <td className="py-2.5 px-3" />}
-                {isVisible("challanNo") && <td className="py-2.5 px-4 text-slate-500">Total. {total}</td>}
-                {isVisible("date") && <td className="py-2.5 px-4" />}
-                {isVisible("party") && <td className="py-2.5 px-4" />}
-                {isVisible("contactNo") && <td className="py-2.5 px-4" />}
-                {isVisible("partyChallanNo") && <td className="py-2.5 px-4" />}
+              <tr className="bg-[#FFF9EC]/70 dark:bg-[#141A29]/80 border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
+                {isVisible("no") && <td className="py-3 sm:py-3.5.5 px-4 text-left" />}
+                {isVisible("checkbox") && <td className="py-3 sm:py-3.5.5 px-3 text-left" />}
+                {isVisible("challanNo") && <td className="py-3 sm:py-3.5.5 px-4 text-slate-500 text-left">Total. {total}</td>}
+                {isVisible("date") && <td className="py-3 sm:py-3.5.5 px-4 text-left" />}
+                {isVisible("party") && <td className="py-3 sm:py-3.5.5 px-4 text-left" />}
+                {isVisible("contactNo") && <td className="py-3 sm:py-3.5.5 px-4 text-left" />}
+                {isVisible("partyChallanNo") && <td className="py-3 sm:py-3.5.5 px-4 text-left" />}
                 {isVisible("totalQty") && (
-                  <td className="py-2.5 px-4 text-right font-mono text-[#B88728] dark:text-[#E8C16D]">
-                    <span className="text-[10px] text-slate-400 mr-1">Sum.</span>
+                  <td className="py-3 sm:py-3.5.5 px-4 text-left font-mono text-[#B88728] dark:text-[#E8C16D]">
+                    <span className="text-xs sm:text-sm text-slate-400 mr-1">Sum.</span>
                     {Number(sumTotalQty || 0).toFixed(2)}
                   </td>
                 )}
-                {isVisible("challanFor") && <td className="py-2.5 px-4" />}
-                {isVisible("preparedBy") && <td className="py-2.5 px-4" />}
-                {isVisible("status") && <td className="py-2.5 px-4" />}
-                <td className="py-2.5 px-4" />
+                {isVisible("challanFor") && <td className="py-3 sm:py-3.5.5 px-4 text-left" />}
+                {isVisible("preparedBy") && <td className="py-3 sm:py-3.5.5 px-4 text-left" />}
+                {isVisible("status") && <td className="py-3 sm:py-3.5.5 px-4 text-left" />}
+                <td className="py-3 sm:py-3.5.5 px-4 text-left" />
               </tr>
             </tfoot>
           )}

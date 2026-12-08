@@ -532,17 +532,17 @@ export default function CreateCuttingLayerReturnView() {
     >
       <div className="space-y-4 font-sans min-w-0 w-full">
         {/* 1. Top Header Bar */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
                 <Layers className="w-5 h-5" />
               </div>
-              <div className="min-w-0">
-                <h1 className="text-[13.5px] sm:text-xl font-black text-[#0A0E1A] dark:text-white tracking-tight whitespace-nowrap">
+              <div className="min-w-0 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Layer &amp; Material Return [ Cutting ]
                 </h1>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                   In House • Cutting Layer &amp; Material Return
                 </p>
               </div>
@@ -556,13 +556,13 @@ export default function CreateCuttingLayerReturnView() {
                     "/dashboard/production/in-house/cutting/layer-return"
                   )
                 }
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer min-h-[40px] w-full sm:w-auto whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer min-h-[40px] w-full sm:w-auto whitespace-nowrap"
               >
                 <ArrowLeft className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
                 <span>Back to List</span>
               </button>
 
-              <div className="h-10 px-2 sm:px-3.5 rounded-xl sm:rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-[10.5px] sm:text-sm flex items-center justify-center whitespace-nowrap select-all w-full sm:w-auto">
+              <div className="h-10 sm:h-11 px-2 sm:px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-[10.5px] sm:text-sm flex items-center justify-center whitespace-nowrap select-all w-full sm:w-auto">
                 {cplrNo}
               </div>
 
@@ -574,7 +574,7 @@ export default function CreateCuttingLayerReturnView() {
                   placeholder="YYYY-MM-DD"
                   dateFormat="yyyy-MM-dd"
                   className="w-full"
-                  buttonClassName="h-9 sm:h-10 px-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
             </div>
@@ -800,7 +800,7 @@ export default function CreateCuttingLayerReturnView() {
                 <button
                   type="button"
                   onClick={addLayerRow}
-                  className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Add Batch</span>
@@ -846,27 +846,27 @@ export default function CreateCuttingLayerReturnView() {
 
             <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
               {isEditing ? (
-                <table className="w-full text-left border-collapse min-w-[1220px]">
+                <table className="w-full text-left border-collapse min-w-[1220px] font-sans">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                      <th className="py-2.5 px-2.5 text-center w-10">No.</th>
-                      <th className="py-2.5 px-2.5 w-20">Batch</th>
-                      <th className="py-2.5 px-2.5 w-40">Received Date</th>
-                      <th className="py-2.5 px-2.5 min-w-[170px]">Material Name.</th>
-                      <th className="py-2.5 px-2.5 w-28">Taka / Tukda</th>
-                      <th className="py-2.5 px-2.5 w-24 text-right">Width (inch).</th>
-                      <th className="py-2.5 px-2.5 w-24 text-right">Length (mtr).</th>
-                      <th className="py-2.5 px-2.5 w-24 text-right">Weight (kg).</th>
-                      <th className="py-2.5 px-2.5 w-24 text-center">Configuration.</th>
-                      <th className="py-2.5 px-2.5 w-24 text-right">Pcs / Layer.</th>
-                      <th className="py-2.5 px-2.5 w-24 text-right">Layer Count.</th>
-                      <th className="py-2.5 px-2.5 w-24 text-right">Total PCS.</th>
-                      <th className="py-2.5 px-2.5 w-24 text-right">Used Qty.</th>
-                      <th className="py-2.5 px-2.5 w-24 text-right">Short Qty.</th>
-                      <th className="py-2.5 px-2 w-10 text-center" />
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-20 text-left">Batch</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-40 text-left">Received Date</th>
+ <th className="py-2.5 sm:py-3 px-2.5 min-w-[170px] text-left">Material Name.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-28 text-left">Taka / Tukda</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Width (inch).</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Length (mtr).</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Weight (kg).</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Configuration.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Pcs / Layer.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Layer Count.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Total PCS.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Used Qty.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Short Qty.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-10 text-left" />
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                     {loading ? (
                       <tr>
                         <td colSpan={15} className="py-12 text-center text-slate-400">
@@ -885,10 +885,10 @@ export default function CreateCuttingLayerReturnView() {
                           key={idx}
                           className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                         >
-                          <td className="py-2.5 px-2.5 text-center font-mono text-slate-400">
+                          <td className="py-2.5 px-2.5 text-left font-mono text-slate-400">
                             {idx + 1}
                           </td>
-                          <td className="py-2.5 px-2.5 font-mono font-bold text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-2.5 font-mono font-bold text-[#0A0E1A] dark:text-white text-left">
                             {editingPastLayers ? (
                               <input
                                 type="text"
@@ -902,10 +902,10 @@ export default function CreateCuttingLayerReturnView() {
                               row.batchNo || "-"
                             )}
                           </td>
-                          <td className="py-2.5 px-2.5 font-mono text-[11px] text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                          <td className="py-2.5 px-2.5 font-mono text-[11px] text-slate-600 dark:text-slate-300 whitespace-nowrap text-left">
                             {fmtDateTime(row.receivedDate || entryDate)}
                           </td>
-                          <td className="py-2.5 px-2.5 font-semibold text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-2.5 font-semibold text-[#0A0E1A] dark:text-white text-left">
                             {editingPastLayers ? (
                               <ThemeSelectDropdown
                                 value={row.materialId || ""}
@@ -915,13 +915,13 @@ export default function CreateCuttingLayerReturnView() {
                                 searchable
                                 usePortal
                                 className="w-44"
-                                buttonClassName="w-full justify-between h-7 px-2 text-xs rounded-lg border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                                buttonClassName="w-full justify-between h-7 px-2 text-xs rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                               />
                             ) : (
                               row.materialName || "-"
                             )}
                           </td>
-                          <td className="py-2.5 px-2.5 font-mono text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-2.5 font-mono text-[#0A0E1A] dark:text-white text-left">
                             {editingPastLayers ? (
                               <input
                                 type="text"
@@ -935,7 +935,7 @@ export default function CreateCuttingLayerReturnView() {
                               row.takaTukda || "-"
                             )}
                           </td>
-                          <td className="py-2.5 px-2.5 text-right font-mono text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-2.5 text-left font-mono text-[#0A0E1A] dark:text-white">
                             {editingPastLayers ? (
                               <input
                                 type="number"
@@ -952,7 +952,7 @@ export default function CreateCuttingLayerReturnView() {
                               row.widthInch ?? 0
                             )}
                           </td>
-                          <td className="py-2.5 px-2.5 text-right font-mono text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-2.5 text-left font-mono text-[#0A0E1A] dark:text-white">
                             {editingPastLayers ? (
                               <input
                                 type="number"
@@ -969,7 +969,7 @@ export default function CreateCuttingLayerReturnView() {
                               row.lengthMtr ?? 0
                             )}
                           </td>
-                          <td className="py-2.5 px-2.5 text-right font-mono text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-2.5 text-left font-mono text-[#0A0E1A] dark:text-white">
                             {editingPastLayers ? (
                               <input
                                 type="number"
@@ -986,7 +986,7 @@ export default function CreateCuttingLayerReturnView() {
                               row.weightKg ?? 0
                             )}
                           </td>
-                          <td className="py-2.5 px-2.5 text-center">
+                          <td className="py-2.5 px-2.5 text-left">
                             <button
                               type="button"
                               onClick={() => setConfigModalIdx(idx)}
@@ -996,7 +996,7 @@ export default function CreateCuttingLayerReturnView() {
                               <ListChecks className="w-3.5 h-3.5" />
                             </button>
                           </td>
-                          <td className="py-2.5 px-2.5 text-right font-mono text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-2.5 text-left font-mono text-[#0A0E1A] dark:text-white">
                             {editingPastLayers ? (
                               <input
                                 type="number"
@@ -1013,7 +1013,7 @@ export default function CreateCuttingLayerReturnView() {
                               row.pcsPerLayer ?? 1
                             )}
                           </td>
-                          <td className="py-2.5 px-2.5 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-2.5 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                             {editingPastLayers ? (
                               <input
                                 type="number"
@@ -1030,10 +1030,10 @@ export default function CreateCuttingLayerReturnView() {
                               row.layerCount ?? row.layers ?? 0
                             )}
                           </td>
-                          <td className="py-2.5 px-2.5 text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
+                          <td className="py-2.5 px-2.5 text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
                             {Number(row.totalPcs ?? row.pcs ?? 0)}
                           </td>
-                          <td className="py-2.5 px-2.5 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-2.5 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                             {editingPastLayers ? (
                               <input
                                 type="number"
@@ -1055,7 +1055,7 @@ export default function CreateCuttingLayerReturnView() {
                               </div>
                             )}
                           </td>
-                          <td className="py-2.5 px-2.5 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-2.5 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                             {editingPastLayers ? (
                               <input
                                 type="number"
@@ -1077,7 +1077,7 @@ export default function CreateCuttingLayerReturnView() {
                               </div>
                             )}
                           </td>
-                          <td className="py-2.5 px-2 text-center">
+                          <td className="py-2.5 px-2 text-left">
                             {editingPastLayers ? (
                               <button
                                 type="button"
@@ -1102,20 +1102,20 @@ export default function CreateCuttingLayerReturnView() {
                     )}
                   </tbody>
                   <tfoot>
-                    <tr className="bg-[#FEFAEE]/70 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold text-[#0A0E1A] dark:text-white">
-                      <td colSpan={10} className="py-2.5 px-3">
+                    <tr className="bg-[#FEFAEE]/70 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
+                      <td colSpan={10} className="py-3 sm:py-3.5.5 px-3">
                         Total. {layerDetails.length}
                       </td>
-                      <td className="py-2.5 px-2.5 text-right font-mono">
+                      <td className="py-3 sm:py-3.5.5 px-2.5 text-left font-mono">
                         {summary.totalLayers}
                       </td>
-                      <td className="py-2.5 px-2.5 text-right font-mono text-[#B88728] dark:text-[#E8C16D]">
+                      <td className="py-3 sm:py-3.5.5 px-2.5 text-left font-mono text-[#B88728] dark:text-[#E8C16D]">
                         {summary.totalPcs}
                       </td>
-                      <td className="py-2.5 px-2.5 text-right font-mono">
+                      <td className="py-3 sm:py-3.5.5 px-2.5 text-left font-mono">
                         {summary.totalUsedQty.toFixed(3)}
                       </td>
-                      <td className="py-2.5 px-2.5 text-right font-mono">
+                      <td className="py-3 sm:py-3.5.5 px-2.5 text-left font-mono">
                         {summary.totalShortQty.toFixed(2)}
                       </td>
                       <td />
@@ -1123,26 +1123,26 @@ export default function CreateCuttingLayerReturnView() {
                   </tfoot>
                 </table>
               ) : (
-              <table className="w-full text-left border-collapse min-w-[1140px]">
+              <table className="w-full text-left border-collapse min-w-[1140px] font-sans">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                    <th className="py-2.5 px-2.5 text-center w-10">No.</th>
-                    <th className="py-2.5 px-2.5 min-w-[190px]">Material Name.</th>
-                    <th className="py-2.5 px-2.5 w-20 text-center">Unit.</th>
-                    <th className="py-2.5 px-2.5 w-28">Taka / Tukda</th>
-                    <th className="py-2.5 px-2.5 w-24 text-right">Width (inch).</th>
-                    <th className="py-2.5 px-2.5 w-24 text-right">Length (mtr).</th>
-                    <th className="py-2.5 px-2.5 w-24 text-right">Weight (kg).</th>
-                    <th className="py-2.5 px-2.5 w-24 text-right">Pcs / Layer.</th>
-                    <th className="py-2.5 px-2.5 w-24 text-right">Layer Count.</th>
-                    <th className="py-2.5 px-2.5 w-24 text-right">Total PCS.</th>
-                    <th className="py-2.5 px-2.5 w-24 text-right">Used Qty.</th>
-                    <th className="py-2.5 px-2.5 w-24 text-right">Short Qty.</th>
-                    <th className="py-2.5 px-2.5 w-24 text-right">Balance Qty.</th>
-                    <th className="py-2.5 px-2 w-10 text-center" />
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 min-w-[190px] text-left">Material Name.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-20 text-left">Unit.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-28 text-left">Taka / Tukda</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Width (inch).</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Length (mtr).</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Weight (kg).</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Pcs / Layer.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Layer Count.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Total PCS.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Used Qty.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Short Qty.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Balance Qty.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-10 text-left" />
+ </tr>
+ </thead>
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                   {loading ? (
                     <tr>
                       <td colSpan={14} className="py-12 text-center text-slate-400">
@@ -1168,10 +1168,10 @@ export default function CreateCuttingLayerReturnView() {
                         key={idx}
                         className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                       >
-                        <td className="py-2 px-2.5 text-center font-mono text-slate-400">
+                        <td className="py-2 px-2.5 text-left font-mono text-slate-400">
                           {idx + 1}
                         </td>
-                        <td className="py-2 px-2">
+                        <td className="py-2 px-2 text-left">
                           <ThemeSelectDropdown
                             value={row.materialId || ""}
                             onChange={(v) => handleSelectLayerMaterial(idx, v)}
@@ -1181,13 +1181,13 @@ export default function CreateCuttingLayerReturnView() {
                             searchPlaceholder="Search material..."
                             usePortal
                             className="w-full"
-                            buttonClassName="w-full justify-between h-8 px-2 text-xs rounded-lg border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                            buttonClassName="w-full justify-between h-8 px-2 text-xs rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                           />
                         </td>
-                        <td className="py-2 px-2 text-center font-mono text-slate-500">
+                        <td className="py-2 px-2 text-left font-mono text-slate-500">
                           {row.unit || "KG"}
                         </td>
-                        <td className="py-2 px-2">
+                        <td className="py-2 px-2 text-left">
                           <input
                             type="text"
                             value={row.takaTukda || ""}
@@ -1198,7 +1198,7 @@ export default function CreateCuttingLayerReturnView() {
                             className="w-full h-8 px-2 text-xs rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                           />
                         </td>
-                        <td className="py-2 px-2">
+                        <td className="py-2 px-2 text-left">
                           <input
                             type="number"
                             min={0}
@@ -1212,7 +1212,7 @@ export default function CreateCuttingLayerReturnView() {
                             className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                           />
                         </td>
-                        <td className="py-2 px-2">
+                        <td className="py-2 px-2 text-left">
                           <input
                             type="number"
                             min={0}
@@ -1226,7 +1226,7 @@ export default function CreateCuttingLayerReturnView() {
                             className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                           />
                         </td>
-                        <td className="py-2 px-2">
+                        <td className="py-2 px-2 text-left">
                           <input
                             type="number"
                             min={0}
@@ -1240,7 +1240,7 @@ export default function CreateCuttingLayerReturnView() {
                             className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                           />
                         </td>
-                        <td className="py-2 px-2">
+                        <td className="py-2 px-2 text-left">
                           <input
                             type="number"
                             min={0}
@@ -1254,7 +1254,7 @@ export default function CreateCuttingLayerReturnView() {
                             className="w-full h-8 px-2 text-xs text-right font-mono font-bold rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                           />
                         </td>
-                        <td className="py-2 px-2">
+                        <td className="py-2 px-2 text-left">
                           <input
                             type="number"
                             min={0}
@@ -1268,10 +1268,10 @@ export default function CreateCuttingLayerReturnView() {
                             className="w-full h-8 px-2 text-xs text-right font-mono font-bold rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                           />
                         </td>
-                        <td className="py-2 px-2.5 text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
+                        <td className="py-2 px-2.5 text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
                           {Number(row.totalPcs ?? row.pcs ?? 0)}
                         </td>
-                        <td className="py-2 px-2">
+                        <td className="py-2 px-2 text-left">
                           <input
                             type="number"
                             min={0}
@@ -1285,7 +1285,7 @@ export default function CreateCuttingLayerReturnView() {
                             className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                           />
                         </td>
-                        <td className="py-2 px-2">
+                        <td className="py-2 px-2 text-left">
                           <input
                             type="number"
                             min={0}
@@ -1299,10 +1299,10 @@ export default function CreateCuttingLayerReturnView() {
                             className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                           />
                         </td>
-                        <td className="py-2 px-2.5 text-right font-mono text-slate-500 dark:text-slate-300">
+                        <td className="py-2 px-2.5 text-left font-mono text-slate-500 dark:text-slate-300">
                           {Number(row.balanceQty || 0).toFixed(2)}
                         </td>
-                        <td className="py-2 px-2 text-center">
+                        <td className="py-2 px-2 text-left">
                           <button
                             type="button"
                             onClick={() => removeLayerRow(idx)}
@@ -1325,7 +1325,7 @@ export default function CreateCuttingLayerReturnView() {
                   <button
                     type="button"
                     onClick={addLayerRow}
-                    className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add</span>
@@ -1333,7 +1333,7 @@ export default function CreateCuttingLayerReturnView() {
                   <button
                     type="button"
                     onClick={() => setLayerDetails([])}
-                    className="inline-flex items-center h-8 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-rose-300 cursor-pointer"
+                    className="inline-flex items-center h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-rose-300 cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -1362,23 +1362,23 @@ export default function CreateCuttingLayerReturnView() {
             </h2>
 
             <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
-              <table className="w-full text-left border-collapse min-w-[900px]">
+              <table className="w-full text-left border-collapse min-w-[900px] font-sans">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                    <th className="py-2.5 px-3 text-center w-12">No.</th>
-                    <th className="py-2.5 px-3 min-w-[200px]">Material Name.</th>
-                    <th className="py-2.5 px-3 w-28 text-right">Issued Qty.</th>
-                    <th className="py-2.5 px-3 w-28 text-right">Used Qty.</th>
-                    <th className="py-2.5 px-3 w-28 text-right">Short Qty.</th>
-                    <th className="py-2.5 px-3 w-28 text-right">Return Qty.</th>
-                    <th className="py-2.5 px-3 w-36 text-right">
-                      Consumption / Pcs.
-                    </th>
-                    <th className="py-2.5 px-3 w-28 text-right">Balance Qty.</th>
-                    <th className="py-2.5 px-3 w-20 text-center">Return.</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 min-w-[200px] text-left">Material Name.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Issued Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Used Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Short Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Return Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-36 text-left">
+ Consumption / Pcs.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Balance Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-20 text-left">Return.</th>
+ </tr>
+ </thead>
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                   {returnMaterials.length === 0 ? (
                     <tr>
                       <td colSpan={9} className="py-12 text-center">
@@ -1401,13 +1401,13 @@ export default function CreateCuttingLayerReturnView() {
                           key={idx}
                           className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                         >
-                          <td className="py-2.5 px-3 text-center font-mono text-slate-400">
+                          <td className="py-2.5 px-3 text-left font-mono text-slate-400">
                             {idx + 1}
                           </td>
-                          <td className="py-2.5 px-3 font-bold text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-3 font-bold text-[#0A0E1A] dark:text-white text-left">
                             {row.materialName}
                           </td>
-                          <td className="py-2.5 px-2 text-right">
+                          <td className="py-2.5 px-2 text-left">
                             {isRowEditable ? (
                               <input
                                 type="number"
@@ -1430,7 +1430,7 @@ export default function CreateCuttingLayerReturnView() {
                               </div>
                             )}
                           </td>
-                          <td className="py-2.5 px-2 text-right">
+                          <td className="py-2.5 px-2 text-left">
                             {isRowEditable ? (
                               <input
                                 type="number"
@@ -1453,7 +1453,7 @@ export default function CreateCuttingLayerReturnView() {
                               </div>
                             )}
                           </td>
-                          <td className="py-2.5 px-2 text-right">
+                          <td className="py-2.5 px-2 text-left">
                             {isRowEditable ? (
                               <input
                                 type="number"
@@ -1476,7 +1476,7 @@ export default function CreateCuttingLayerReturnView() {
                               </div>
                             )}
                           </td>
-                          <td className="py-2.5 px-2 text-right">
+                          <td className="py-2.5 px-2 text-left">
                             {isRowEditable ? (
                               <input
                                 type="number"
@@ -1499,19 +1499,19 @@ export default function CreateCuttingLayerReturnView() {
                               </div>
                             )}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono text-slate-500 dark:text-slate-300">
+                          <td className="py-2.5 px-3 text-left font-mono text-slate-500 dark:text-slate-300">
                             {Number(row.consumptionPerPcs || 0).toFixed(2)}{" "}
                             <span className="text-[10px] text-slate-400">
                               {unitLabel}
                             </span>
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                             <div>{Number(row.balanceQty || 0)}</div>
                             <div className="text-[9px] font-sans font-normal text-slate-400 uppercase">
                               {unitLabel}
                             </div>
                           </td>
-                          <td className="py-2.5 px-3 text-center">
+                          <td className="py-2.5 px-3 text-left">
                             {isEditing ? (
                               <button
                                 type="button"
@@ -1567,7 +1567,7 @@ export default function CreateCuttingLayerReturnView() {
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
                     placeholder="Write remarks"
-                    className="w-full h-9 px-3 text-xs rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                    className="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                   />
                 </div>
 
@@ -1580,7 +1580,7 @@ export default function CreateCuttingLayerReturnView() {
                     value={preparedBy}
                     onChange={(e) => setPreparedBy(e.target.value)}
                     placeholder="Prepared By"
-                    className="h-9 w-36 px-3 text-xs font-semibold rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                    className="h-10 sm:h-11 w-36 px-3 text-xs font-semibold rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                   />
                 </div>
 
@@ -1596,7 +1596,7 @@ export default function CreateCuttingLayerReturnView() {
                     searchable
                     usePortal
                     className="w-36"
-                    buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                    buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   />
                 </div>
               </div>
@@ -1607,7 +1607,7 @@ export default function CreateCuttingLayerReturnView() {
                     type="button"
                     onClick={handleDelete}
                     disabled={deleting || saving}
-                    className="inline-flex items-center justify-center gap-2 h-9 sm:h-10 px-5 rounded-xl sm:rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm cursor-pointer disabled:opacity-50"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span>{deleting ? "Deleting..." : "Delete"}</span>
@@ -1617,7 +1617,7 @@ export default function CreateCuttingLayerReturnView() {
                   type="button"
                   onClick={handleSave}
                   disabled={saving || deleting}
-                  className="inline-flex items-center justify-center gap-2 h-9 sm:h-10 px-6 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />
                   <span>
@@ -1660,7 +1660,7 @@ export default function CreateCuttingLayerReturnView() {
                   options={WORKSITE_OPTIONS}
                   usePortal
                   className="w-24 sm:w-28"
-                  buttonClassName="w-full justify-between h-8 px-2 sm:px-2.5 text-xs font-semibold rounded-lg border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
+                  buttonClassName="w-full justify-between h-8 px-2 sm:px-2.5 text-xs font-semibold rounded-xl border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
                 />
                 <button
                   type="button"
@@ -1683,7 +1683,7 @@ export default function CreateCuttingLayerReturnView() {
                       <button
                         type="button"
                         onClick={() => setPartyDropdownOpen((o) => !o)}
-                        className={`w-full h-9 sm:h-10 px-3.5 flex items-center justify-between rounded-xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${
+                        className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-2xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${
                           partyDropdownOpen
                             ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
                             : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
@@ -1698,7 +1698,7 @@ export default function CreateCuttingLayerReturnView() {
                     <button
                       type="button"
                       onClick={() => setLedgerModalOpen(true)}
-                      className="h-9 w-9 sm:h-10 sm:w-10 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
+                      className="h-10 w-10 sm:h-11 sm:w-11 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-2xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
                       title="Add New Master / Party"
                     >
                       <UserPlus className="w-4 h-4" />
@@ -1756,7 +1756,7 @@ export default function CreateCuttingLayerReturnView() {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="w-full h-20 sm:w-28 sm:h-28 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] flex items-center justify-center shrink-0">
-                    <User className="w-10 h-10 text-slate-300 dark:text-slate-600" />
+                    <User className="w-10 h-10 sm:h-11 text-slate-300 dark:text-slate-600" />
                   </div>
                   <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
                     <div className="rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] px-3 py-2">
@@ -1797,13 +1797,13 @@ export default function CreateCuttingLayerReturnView() {
                         value={drawerLotSearch}
                         onChange={(e) => setDrawerLotSearch(e.target.value)}
                         placeholder="Global search..."
-                        className="w-full h-8 pl-8 pr-3 text-xs rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white outline-none focus:border-[#E8C16D]"
+                        className="w-full h-10 sm:h-11 pl-9 pr-3.5 text-xs sm:text-sm rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </div>
                     <button
                       type="button"
                       onClick={() => setDrawerLotSearch("")}
-                      className="h-8 w-8 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                      className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                       title="Reset search"
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -1811,28 +1811,28 @@ export default function CreateCuttingLayerReturnView() {
                   </div>
 
                   <div className="max-h-64 overflow-y-auto rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] custom-scrollbar">
-                    <table className="w-full text-left border-collapse text-xs">
-                      <thead className="sticky top-0 bg-[#FEFAEE] dark:bg-[#0D1322] border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                        <tr>
-                          <th className="py-2 px-2.5 text-center w-9">No.</th>
-                          <th className="py-2 px-2 w-8 text-center">
-                            <input
-                              type="checkbox"
-                              checked={
-                                filteredDrawerLots.length > 0 &&
-                                selectedDrawerLots.length ===
-                                  filteredDrawerLots.length
-                              }
-                              onChange={toggleAllDrawerLots}
-                              className="h-3.5 w-3.5 rounded accent-[#E8C16D] cursor-pointer"
-                            />
-                          </th>
-                          <th className="py-2 px-2">Lot No.</th>
-                          <th className="py-2 px-2 text-right">Date.</th>
-                          <th className="py-2 px-2.5 text-right">Qty.</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05]">
+                    <table className="w-full text-left border-collapse text-xs font-sans">
+                      <thead className="sticky top-0 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-9">No.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-8 text-left">
+ <input
+ type="checkbox"
+ checked={
+ filteredDrawerLots.length > 0 &&
+ selectedDrawerLots.length ===
+ filteredDrawerLots.length
+ }
+ onChange={toggleAllDrawerLots}
+ className="h-3.5 w-3.5 rounded accent-[#E8C16D] cursor-pointer"
+ />
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 text-left">Lot No.</th>
+ <th className="py-2.5 sm:py-3 px-2 text-left">Date.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Qty.</th>
+ </tr>
+ </thead>
+                      <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                         {filteredDrawerLots.length === 0 ? (
                           <tr>
                             <td
@@ -1857,11 +1857,11 @@ export default function CreateCuttingLayerReturnView() {
                                     : "hover:bg-slate-50 dark:hover:bg-white/[0.03]"
                                 }`}
                               >
-                                <td className="py-2 px-2.5 text-center font-mono text-slate-400">
+                                <td className="py-2 px-2.5 text-left font-mono text-slate-400">
                                   {idx + 1}
                                 </td>
                                 <td
-                                  className="py-2 px-2 text-center"
+                                  className="py-2 px-2 text-left"
                                   onClick={(e) => e.stopPropagation()}
                                 >
                                   <input
@@ -1871,7 +1871,7 @@ export default function CreateCuttingLayerReturnView() {
                                     className="h-3.5 w-3.5 rounded accent-[#E8C16D] cursor-pointer"
                                   />
                                 </td>
-                                <td className="py-2 px-2">
+                                <td className="py-2 px-2 text-left">
                                   <div className="font-mono font-bold text-slate-900 dark:text-white">
                                     {l.lotNo}
                                   </div>
@@ -1879,10 +1879,10 @@ export default function CreateCuttingLayerReturnView() {
                                     SKU. {l.productSku || "-"}
                                   </div>
                                 </td>
-                                <td className="py-2 px-2 text-right font-mono text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                                <td className="py-2 px-2 text-left font-mono text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
                                   {fmtShortDate(l.startDate)}
                                 </td>
-                                <td className="py-2 px-2.5 text-right font-mono font-bold text-slate-900 dark:text-white">
+                                <td className="py-2 px-2.5 text-left font-mono font-bold text-slate-900 dark:text-white">
                                   <div>{l.totalQty || 0}</div>
                                   <div className="text-[9px] font-normal text-slate-400">
                                     PCS
@@ -1900,7 +1900,7 @@ export default function CreateCuttingLayerReturnView() {
                     <button
                       type="button"
                       onClick={handleDrawerConfirmLots}
-                      className="inline-flex items-center gap-1.5 h-8 px-4 rounded-full bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] text-xs font-bold shadow-sm cursor-pointer"
+                      className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] text-xs font-bold shadow-sm cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>OK</span>
@@ -2027,30 +2027,30 @@ export default function CreateCuttingLayerReturnView() {
 
                     <div className="p-5">
                       <div className="overflow-x-auto rounded-xl border border-[#E7E0D2] dark:border-white/[0.08]">
-                        <table className="w-full text-left border-collapse">
+                        <table className="w-full text-left border-collapse font-sans">
                           <thead>
-                            <tr className="bg-[#FEFAEE] dark:bg-[#0D1322] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[11px] font-bold">
-                              <th className="py-2.5 px-3 text-center text-[#6A4D1D] dark:text-white">
-                                Production Target
-                              </th>
-                              {sizeCols.map((sz) => (
-                                <th
-                                  key={sz}
-                                  className={`py-2.5 px-3 text-center ${
-                                    colTotals[sz] > 0
-                                      ? "text-emerald-600 dark:text-emerald-400"
-                                      : "text-[#6A4D1D] dark:text-slate-300"
-                                  }`}
-                                >
-                                  {sz}
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.06]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 text-left text-[#6A4D1D] dark:text-white">
+ Production Target
+ </th>
+ {sizeCols.map((sz) => (
+ <th
+ key={sz}
+ className={`py-2.5 sm:py-3 px-3 text-left ${
+ colTotals[sz] > 0
+ ? "text-emerald-600 dark:text-emerald-400"
+ : "text-[#6A4D1D] dark:text-slate-300"
+ }`}
+ >
+ {sz}
+ </th>
+ ))}
+ </tr>
+ </thead>
+                          <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                             {targetLots.map((tl) => (
                               <tr key={tl.lotNo}>
-                                <td className="py-2.5 px-3 whitespace-nowrap">
+                                <td className="py-2.5 px-3 whitespace-nowrap text-left">
                                   <span className="font-mono font-bold text-[#0A0E1A] dark:text-white">
                                     {tl.lotNo}
                                   </span>{" "}
@@ -2063,7 +2063,7 @@ export default function CreateCuttingLayerReturnView() {
                                   return (
                                     <td
                                       key={sz}
-                                      className="py-2 px-2 text-center"
+                                      className="py-2 px-2 text-left"
                                     >
                                       {editingPastLayers ? (
                                         <input
@@ -2100,11 +2100,11 @@ export default function CreateCuttingLayerReturnView() {
                           </tbody>
                           <tfoot>
                             <tr className="border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#0D1322] font-bold text-[#0A0E1A] dark:text-white">
-                              <td className="py-2.5 px-3 text-center">Total</td>
+                              <td className="py-3 sm:py-3.5.5 px-3 text-left">Total</td>
                               {sizeCols.map((sz) => (
                                 <td
                                   key={sz}
-                                  className="py-2.5 px-3 text-center font-mono"
+                                  className="py-3 sm:py-3.5.5 px-3 text-left font-mono"
                                 >
                                   {colTotals[sz]}
                                 </td>
@@ -2121,7 +2121,7 @@ export default function CreateCuttingLayerReturnView() {
                             onClick={() =>
                               toast.info("CAD Program upload is optional.")
                             }
-                            className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#171C28] text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] cursor-pointer"
+                            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#171C28] text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] cursor-pointer"
                           >
                             <Paperclip className="w-3.5 h-3.5" />
                             <span>Upload CAD Program</span>
@@ -2131,7 +2131,7 @@ export default function CreateCuttingLayerReturnView() {
                         <button
                           type="button"
                           onClick={() => setConfigModalIdx(null)}
-                          className="inline-flex items-center gap-1.5 h-8 px-4 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#171C28] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#171C28] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
                         >
                           <XCircle className="w-3.5 h-3.5" />
                           <span>Close</span>
@@ -2204,7 +2204,7 @@ export default function CreateCuttingLayerReturnView() {
                     <button
                       type="button"
                       onClick={handlePrintLabel}
-                      className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-xl bg-white text-[#0A0E1A] text-xs font-bold shadow-md hover:bg-slate-100 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-white text-[#0A0E1A] text-xs font-bold shadow-md hover:bg-slate-100 cursor-pointer"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>Print</span>
@@ -2254,7 +2254,7 @@ export default function CreateCuttingLayerReturnView() {
                             | "Remnant Taka Label"
                         )
                       }
-                      className="h-8 px-3.5 rounded-full border border-white/15 bg-[#23252C] text-white text-xs font-semibold outline-none cursor-pointer"
+                      className="h-10 sm:h-11 px-4 rounded-2xl border border-white/15 bg-[#23252C] text-white text-xs font-semibold outline-none cursor-pointer"
                     >
                       <option value="Lot SKU Label">Lot SKU Label</option>
                       <option value="Remnant Taka Label">
@@ -2370,36 +2370,36 @@ export default function CreateCuttingLayerReturnView() {
 
                     <div className="p-5 space-y-3">
                       <div className="max-h-72 overflow-y-auto overflow-x-auto rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] custom-scrollbar">
-                        <table className="w-full text-left border-collapse min-w-[660px]">
-                          <thead className="sticky top-0 bg-[#FEFAEE] dark:bg-[#0D1322] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-slate-200 whitespace-nowrap">
-                            <tr>
-                              <th className="py-2.5 px-2.5 w-8 text-center">
-                                <input
-                                  type="checkbox"
-                                  checked={allSelected}
-                                  onChange={(e) =>
-                                    setTakaDraft((prev) =>
-                                      prev.map((t) => ({
-                                        ...t,
-                                        selected: e.target.checked,
-                                      }))
-                                    )
-                                  }
-                                  className="h-3.5 w-3.5 rounded accent-[#E8C16D] cursor-pointer"
-                                />
-                              </th>
-                              <th className="py-2.5 px-2.5">Taka No.</th>
-                              <th className="py-2.5 px-2.5">Issued Taka.</th>
-                              <th className="py-2.5 px-2.5 text-right">Qty.</th>
-                              <th className="py-2.5 px-2.5">Return Type.</th>
-                              <th className="py-2.5 px-2.5">Basket.</th>
-                              <th className="py-2.5 px-2.5">Rack Address.</th>
-                              <th className="py-2.5 px-2.5 text-center">
-                                Auto QC.
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.06]">
+                        <table className="w-full text-left border-collapse min-w-[660px] font-sans">
+                          <thead className="sticky top-0 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-slate-200 whitespace-nowrap">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-2.5 w-8 text-left">
+ <input
+ type="checkbox"
+ checked={allSelected}
+ onChange={(e) =>
+ setTakaDraft((prev) =>
+ prev.map((t) => ({
+ ...t,
+ selected: e.target.checked,
+ }))
+ )
+ }
+ className="h-3.5 w-3.5 rounded accent-[#E8C16D] cursor-pointer"
+ />
+ </th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Taka No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Issued Taka.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Qty.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Return Type.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Basket.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Rack Address.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">
+ Auto QC.
+ </th>
+ </tr>
+ </thead>
+                          <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                             {takaDraft.length === 0 ? (
                               <tr>
                                 <td
@@ -2413,7 +2413,7 @@ export default function CreateCuttingLayerReturnView() {
                             ) : (
                               takaDraft.map((t, tIdx) => (
                                 <tr key={tIdx}>
-                                  <td className="py-2 px-2.5 text-center">
+                                  <td className="py-2 px-2.5 text-left">
                                     <input
                                       type="checkbox"
                                       checked={Boolean(t.selected)}
@@ -2425,7 +2425,7 @@ export default function CreateCuttingLayerReturnView() {
                                       className="h-3.5 w-3.5 rounded accent-[#E8C16D] cursor-pointer"
                                     />
                                   </td>
-                                  <td className="py-2 px-2">
+                                  <td className="py-2 px-2 text-left">
                                     <input
                                       type="text"
                                       value={t.takaNo}
@@ -2437,7 +2437,7 @@ export default function CreateCuttingLayerReturnView() {
                                       className="w-24 h-7 px-2 text-xs font-mono rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                                     />
                                   </td>
-                                  <td className="py-2 px-2">
+                                  <td className="py-2 px-2 text-left">
                                     <input
                                       type="text"
                                       value={t.issuedTaka}
@@ -2450,7 +2450,7 @@ export default function CreateCuttingLayerReturnView() {
                                       className="w-24 h-7 px-2 text-xs font-mono rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                                     />
                                   </td>
-                                  <td className="py-2 px-2">
+                                  <td className="py-2 px-2 text-left">
                                     <input
                                       type="number"
                                       min={0}
@@ -2470,7 +2470,7 @@ export default function CreateCuttingLayerReturnView() {
                                       className="w-20 h-7 px-2 text-xs text-right font-mono font-bold rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                                     />
                                   </td>
-                                  <td className="py-2 px-2">
+                                  <td className="py-2 px-2 text-left">
                                     <select
                                       value={t.returnType}
                                       onChange={(e) =>
@@ -2485,7 +2485,7 @@ export default function CreateCuttingLayerReturnView() {
                                       <option value="Remnant">Remnant</option>
                                     </select>
                                   </td>
-                                  <td className="py-2 px-2">
+                                  <td className="py-2 px-2 text-left">
                                     <input
                                       type="text"
                                       value={t.basket}
@@ -2498,7 +2498,7 @@ export default function CreateCuttingLayerReturnView() {
                                       className="w-20 h-7 px-2 text-xs rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                                     />
                                   </td>
-                                  <td className="py-2 px-2">
+                                  <td className="py-2 px-2 text-left">
                                     <input
                                       type="text"
                                       value={t.rackAddress}
@@ -2511,7 +2511,7 @@ export default function CreateCuttingLayerReturnView() {
                                       className="w-24 h-7 px-2 text-xs rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                                     />
                                   </td>
-                                  <td className="py-2 px-2.5 text-center">
+                                  <td className="py-2 px-2.5 text-left">
                                     <input
                                       type="checkbox"
                                       checked={Boolean(t.autoQc)}
@@ -2538,7 +2538,7 @@ export default function CreateCuttingLayerReturnView() {
                         <button
                           type="button"
                           onClick={addBlankTaka}
-                          className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
                         >
                           <PlusCircle className="w-3.5 h-3.5" />
                           <span>Add Taka</span>
@@ -2570,7 +2570,7 @@ export default function CreateCuttingLayerReturnView() {
                           <button
                             type="button"
                             onClick={() => setTakaModalIdx(null)}
-                            className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#171C28] text-[#0A0E1A] dark:text-white font-semibold hover:border-rose-300 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#171C28] text-[#0A0E1A] dark:text-white font-semibold hover:border-rose-300 cursor-pointer"
                           >
                             <X className="w-3.5 h-3.5" />
                             <span>Close</span>
@@ -2592,7 +2592,7 @@ export default function CreateCuttingLayerReturnView() {
                               });
                               setTakaModalIdx(null);
                             }}
-                            className="inline-flex items-center gap-1.5 h-8 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold shadow-xs cursor-pointer"
+                            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold shadow-xs cursor-pointer"
                           >
                             <Save className="w-3.5 h-3.5" />
                             <span>Save</span>
@@ -2666,7 +2666,7 @@ export default function CreateCuttingLayerReturnView() {
                     <button
                       type="button"
                       onClick={handlePrintLabel}
-                      className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-xl bg-white text-[#0A0E1A] text-xs font-bold shadow-md hover:bg-slate-100 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-white text-[#0A0E1A] text-xs font-bold shadow-md hover:bg-slate-100 cursor-pointer"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>Print</span>
@@ -2716,7 +2716,7 @@ export default function CreateCuttingLayerReturnView() {
                             | "Remnant Taka Label"
                         )
                       }
-                      className="h-8 px-3.5 rounded-full border border-white/15 bg-[#23252C] text-white text-xs font-semibold outline-none cursor-pointer"
+                      className="h-10 sm:h-11 px-4 rounded-2xl border border-white/15 bg-[#23252C] text-white text-xs font-semibold outline-none cursor-pointer"
                     >
                       <option value="Lot SKU Label">Lot SKU Label</option>
                       <option value="Remnant Taka Label">

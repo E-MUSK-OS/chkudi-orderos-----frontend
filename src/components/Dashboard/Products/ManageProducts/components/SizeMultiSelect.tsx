@@ -467,21 +467,21 @@ export default function SizeMultiSelect({
                       }
                     }}
                     placeholder="Enter custom size (e.g. Free Size, 5XL)..."
-                    className="flex-1 h-9 px-3 text-xs rounded-xl border border-slate-200 bg-white text-[#0A0E1A] placeholder:text-slate-400 outline-none focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#080B11] dark:text-white dark:focus:border-[#F5C451]"
+                    className="flex-1 h-10 sm:h-11 px-3 text-xs rounded-2xl border border-slate-200 bg-white text-[#0A0E1A] placeholder:text-slate-400 outline-none focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#080B11] dark:text-white dark:focus:border-[#F5C451]"
                     autoFocus
                   />
                   <button
                     type="button"
                     onClick={handleAddCustomSize}
                     disabled={!newSizeName.trim() || saveOptionMutation.isPending}
-                    className="h-9 px-3.5 rounded-xl border border-[#E8C16D]/60 dark:border-transparent bg-[#FEFAEE] text-[#6A4D1D] hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] ring-1 ring-[#E8C16D]/20 dark:ring-0 dark:bg-[#F5C451] dark:hover:bg-[#e6b540] dark:text-black text-xs font-bold transition-all disabled:opacity-50 cursor-pointer shrink-0"
+                    className="h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E8C16D]/60 dark:border-transparent bg-[#FEFAEE] text-[#6A4D1D] hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] ring-1 ring-[#E8C16D]/20 dark:ring-0 dark:bg-[#F5C451] dark:hover:bg-[#e6b540] dark:text-black text-xs font-bold transition-all disabled:opacity-50 cursor-pointer shrink-0"
                   >
                     Add
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsAddingCustom(false)}
-                    className="h-9 px-2 text-xs font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white cursor-pointer"
+                    className="h-10 sm:h-11 px-2 text-xs font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white cursor-pointer"
                   >
                     Cancel
                   </button>

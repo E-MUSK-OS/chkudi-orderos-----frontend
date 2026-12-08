@@ -76,24 +76,24 @@ const OperatorTable: React.FC<Props> = ({
       >
         <table className="w-full min-w-[650px] border-collapse text-left font-sans">
           <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-[0_1px_0_0_#F5E6BE] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.08)]">
-            <tr>
-              <th className="px-4 sm:px-5 py-2.5 sm:py-3.5 text-left font-semibold">
-                Operator Name
-              </th>
+ <tr>
+ <th className="px-4 sm:px-5 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold">
+ Operator Name
+ </th>
 
-              <th className="px-4 sm:px-5 py-2.5 sm:py-3.5 text-left font-semibold">
-                Employee Code
-              </th>
+ <th className="px-4 sm:px-5 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold">
+ Employee Code
+ </th>
 
-              <th className="px-4 sm:px-5 py-2.5 sm:py-3.5 text-left font-semibold">
-                Status
-              </th>
+ <th className="px-4 sm:px-5 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold">
+ Status
+ </th>
 
-              <th className="px-4 sm:px-5 py-2.5 sm:py-3.5 text-center font-semibold w-32">
-                Actions
-              </th>
-            </tr>
-          </thead>
+ <th className="px-4 sm:px-5 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold w-32">
+ Actions
+ </th>
+ </tr>
+ </thead>
 
           <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
             {paginatedOperators.map((operator) => (
@@ -101,18 +101,18 @@ const OperatorTable: React.FC<Props> = ({
                 key={operator.id}
                 className="hover:bg-slate-50/80 dark:hover:bg-white/[0.06] transition-colors"
               >
-                <td className="px-4 sm:px-5 py-2.5 sm:py-3.5 font-semibold text-slate-900 dark:text-white">
+                <td className="px-4 sm:px-5 py-2.5 sm:py-3.5 font-semibold text-slate-900 dark:text-white text-left">
                   {operator.operatorName}
                 </td>
 
-                <td className="px-4 sm:px-5 py-2.5 sm:py-3.5 font-mono text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <td className="px-4 sm:px-5 py-2.5 sm:py-3.5 font-mono text-xs sm:text-sm text-slate-700 dark:text-slate-300 text-left">
                   <div className="inline-flex items-center gap-1">
                     <span>{operator.employeeCode}</span>
                     <CopyButton text={operator.employeeCode} />
                   </div>
                 </td>
 
-                <td className="px-4 sm:px-5 py-2.5 sm:py-3.5">
+                <td className="px-4 sm:px-5 py-2.5 sm:py-3.5 text-left">
                   {operator.isActive ? (
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-900/40 bg-emerald-50 dark:bg-emerald-950/30 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[11px] sm:text-xs font-semibold text-emerald-800 dark:text-emerald-300">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -126,8 +126,8 @@ const OperatorTable: React.FC<Props> = ({
                   )}
                 </td>
 
-                <td className="px-4 sm:px-5 py-2.5 sm:py-3.5 text-center">
-                  <div className="flex items-center justify-center gap-2">
+                <td className="px-4 sm:px-5 py-2.5 sm:py-3.5 text-left">
+                  <div className="flex items-center justify-start gap-2">
                     <button
                       type="button"
                       onClick={() => onEdit(operator)}

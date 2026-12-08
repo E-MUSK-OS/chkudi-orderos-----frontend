@@ -652,7 +652,7 @@ export default function UserPhotoTab({
                 value={permSearch}
                 onChange={(e) => setPermSearch(e.target.value)}
                 placeholder="Search pages..."
-                className="w-full h-9 sm:h-10 pl-10 pr-8 text-xs font-medium rounded-full border border-[#E7E0D2] bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/20 focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#080B11] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#F5C451] dark:focus:ring-[#F5C451]/20 transition-all shadow-xs"
+                className="w-full h-10 sm:h-11 pl-10 pr-8 text-xs font-medium rounded-2xl border border-[#E7E0D2] bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/20 focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#080B11] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#F5C451] dark:focus:ring-[#F5C451]/20 transition-all shadow-xs"
               />
               {permSearch && (
                 <button
@@ -670,7 +670,7 @@ export default function UserPhotoTab({
               <button
                 type="button"
                 onClick={handleGrantAll}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-2xl border border-emerald-300 dark:border-emerald-800/40 bg-emerald-50 dark:bg-emerald-950/20 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 transition-all cursor-pointer shadow-xs active:scale-[0.98] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-emerald-300 dark:border-emerald-800/40 bg-emerald-50 dark:bg-emerald-950/20 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 transition-all cursor-pointer shadow-xs active:scale-[0.98] whitespace-nowrap"
               >
                 <CheckCheck size={13} />
                 <span>Grant All</span>
@@ -679,7 +679,7 @@ export default function UserPhotoTab({
               <button
                 type="button"
                 onClick={handleDenyAll}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-2xl border border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-950/20 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-100 transition-all cursor-pointer shadow-xs active:scale-[0.98] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-950/20 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-100 transition-all cursor-pointer shadow-xs active:scale-[0.98] whitespace-nowrap"
               >
                 <Ban size={13} />
                 <span>Deny All</span>
@@ -688,7 +688,7 @@ export default function UserPhotoTab({
               <button
                 type="button"
                 onClick={handleResetToDefault}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.04] hover:border-[#E8C16D] transition-all shadow-xs cursor-pointer active:scale-[0.98] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.04] hover:border-[#E8C16D] transition-all shadow-xs cursor-pointer active:scale-[0.98] whitespace-nowrap"
               >
                 <RotateCcw size={13} className="text-[#B88728] dark:text-[#E8C16D]" />
                 <span>Reset</span>
@@ -703,36 +703,36 @@ export default function UserPhotoTab({
 
         {/* Permission Rights Table matching View Mode exactly */}
         <div className="overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] shadow-2xs" style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-x pan-y" }}>
-          <table className="w-full min-w-[720px] text-left text-xs sm:text-sm">
-            <thead className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] font-bold uppercase text-[11px] sm:text-xs tracking-wider">
-              <tr>
-                <th className="py-3.5 px-4 w-12 text-center">No.</th>
-                <th className="py-3.5 px-4 min-w-[240px]">Page</th>
-                <th className="py-3.5 px-4 text-center min-w-[120px]">
-                  <button
-                    type="button"
-                    onClick={handleToggleAllCategory}
-                    className="inline-flex items-center gap-1.5 cursor-pointer font-bold uppercase hover:text-white transition"
-                  >
-                    <div
-                      className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${isAllCategoryGranted
-                        ? "bg-[#E8C16D] border-[#E8C16D] text-[#0A0E1A]"
-                        : "border-slate-400 dark:border-white/[0.3] bg-transparent"
-                        }`}
-                    >
-                      {isAllCategoryGranted && <Check size={10} strokeWidth={3} />}
-                    </div>
-                    <span>All Rights</span>
-                  </button>
-                </th>
-                <th className="py-3.5 px-4 text-center min-w-[110px]">+ Create</th>
-                <th className="py-3.5 px-4 text-center min-w-[110px]">👁 Read</th>
-                <th className="py-3.5 px-4 text-center min-w-[110px]">✏ Update</th>
-                <th className="py-3.5 px-4 text-center min-w-[110px]">🗑 Delete</th>
-              </tr>
-            </thead>
+          <table className="w-full min-w-[720px] text-left text-xs sm:text-sm font-sans">
+            <thead className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] font-bold text-xs sm:text-sm sm:text-xs sm:text-sm tracking-wider">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-4 w-12 text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-4 min-w-[240px] text-left">Page</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left min-w-[120px]">
+ <button
+ type="button"
+ onClick={handleToggleAllCategory}
+ className="inline-flex items-center gap-1.5 cursor-pointer font-bold hover:text-white transition"
+ >
+ <div
+ className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${isAllCategoryGranted
+ ? "bg-[#E8C16D] border-[#E8C16D] text-[#0A0E1A]"
+ : "border-slate-400 dark:border-white/[0.3] bg-transparent"
+ }`}
+ >
+ {isAllCategoryGranted && <Check size={10} strokeWidth={3} />}
+ </div>
+ <span>All Rights</span>
+ </button>
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 text-left min-w-[110px]">+ Create</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left min-w-[110px]">👁 Read</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left min-w-[110px]">✏ Update</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left min-w-[110px]">🗑 Delete</th>
+ </tr>
+ </thead>
 
-            <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626]">
+            <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
               {(() => {
                 const query = permSearch.toLowerCase().trim();
                 const visiblePermissions = query
@@ -779,12 +779,12 @@ export default function UserPhotoTab({
                       }`}
                   >
                     {/* No */}
-                    <td className="py-3.5 px-4 text-center font-bold text-slate-400">
+                    <td className="py-3.5 px-4 text-left font-bold text-slate-400">
                       {index + 1}
                     </td>
 
                     {/* Page Title & Description */}
-                    <td className="py-3.5 px-4">
+                    <td className="py-3.5 px-4 text-left">
                       <div className="font-extrabold text-[#0A0E1A] dark:text-white text-xs sm:text-sm flex items-center gap-2">
                         <span>{row.name}</span>
                         {isRestrictedForAdmin && (
@@ -799,7 +799,7 @@ export default function UserPhotoTab({
                     </td>
 
                     {/* All Rights Toggle */}
-                    <td className="py-3.5 px-4 text-center">
+                    <td className="py-3.5 px-4 text-left">
                       <button
                         type="button"
                         disabled={Boolean(isRestrictedForAdmin)}
@@ -822,7 +822,7 @@ export default function UserPhotoTab({
                     </td>
 
                     {/* Create */}
-                    <td className="py-3.5 px-4 text-center">
+                    <td className="py-3.5 px-4 text-left">
                       <button
                         type="button"
                         disabled={Boolean(isRestrictedForAdmin)}
@@ -845,7 +845,7 @@ export default function UserPhotoTab({
                     </td>
 
                     {/* Read */}
-                    <td className="py-3.5 px-4 text-center">
+                    <td className="py-3.5 px-4 text-left">
                       <button
                         type="button"
                         disabled={Boolean(isRestrictedForAdmin)}
@@ -868,7 +868,7 @@ export default function UserPhotoTab({
                     </td>
 
                     {/* Update */}
-                    <td className="py-3.5 px-4 text-center">
+                    <td className="py-3.5 px-4 text-left">
                       <button
                         type="button"
                         disabled={Boolean(isRestrictedForAdmin)}
@@ -891,7 +891,7 @@ export default function UserPhotoTab({
                     </td>
 
                     {/* Delete */}
-                    <td className="py-3.5 px-4 text-center">
+                    <td className="py-3.5 px-4 text-left">
                       <button
                         type="button"
                         disabled={Boolean(isRestrictedForAdmin)}

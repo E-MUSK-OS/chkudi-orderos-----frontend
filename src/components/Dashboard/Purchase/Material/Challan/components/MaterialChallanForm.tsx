@@ -397,13 +397,13 @@ export default function MaterialChallanForm({
   return (
     <div className="space-y-4 font-sans relative">
       {/* Top Header Bar */}
-      <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-5 shadow-sm">
+      <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0 space-y-1.5">
               <ClipboardList className="h-5 w-5" />
             </div>
-            <h1 className="text-base sm:text-lg font-bold text-[#0A0E1A] dark:text-white">
+            <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
               Challan [ Purchase Material &amp; Service ]
             </h1>
           </div>
@@ -412,7 +412,7 @@ export default function MaterialChallanForm({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-4 rounded-full border border-[#E7E0D2] dark:border-[#E8C16D]/30 bg-white dark:bg-[#1A160E] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-[#E8C16D]/30 bg-white dark:bg-[#1A160E] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition-all cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to List</span>
@@ -423,7 +423,7 @@ export default function MaterialChallanForm({
               value={challanNo}
               onChange={(e) => setChallanNo(e.target.value)}
               placeholder="PC/2026-2027/1"
-              className="h-9 sm:h-10 w-36 sm:w-44 px-3 text-xs sm:text-sm font-bold bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] rounded-xl text-[#B88728] dark:text-[#E8C16D] outline-none font-mono text-center"
+              className="h-10 sm:h-11 w-36 sm:w-44 px-3 text-xs sm:text-sm font-bold bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] rounded-2xl text-[#B88728] dark:text-[#E8C16D] outline-none font-mono text-center"
             />
 
             <div className="w-36 sm:w-40">
@@ -434,14 +434,14 @@ export default function MaterialChallanForm({
                 placeholder="YYYY-MM-DD"
                 dateFormat="yyyy-MM-dd"
                 className="w-full"
-                buttonClassName="w-full h-9 sm:h-10 px-2.5 rounded-xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                buttonClassName="w-full h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setIsPartyDrawerOpen(true)}
-              className="inline-flex items-center gap-2 h-9 sm:h-10 px-4 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs sm:text-sm font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
+              className="inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs sm:text-sm font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
             >
               <Eye className="w-4 h-4 shrink-0" />
               <span className="truncate max-w-[180px]">
@@ -467,7 +467,7 @@ export default function MaterialChallanForm({
                   onChange={setChallanFor}
                   options={challanForOptions}
                   className="w-full"
-                  buttonClassName="w-full h-9 px-3 text-xs font-semibold rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="w-full h-10 sm:h-11 px-3 text-xs font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
             </div>
@@ -481,7 +481,7 @@ export default function MaterialChallanForm({
                 value={partyChallanNo}
                 onChange={(e) => setPartyChallanNo(e.target.value)}
                 placeholder="Party Challan No"
-                className="flex-1 min-w-0 h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D] font-mono"
+                className="flex-1 min-w-0 h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D] font-mono"
               />
             </div>
           </div>
@@ -490,25 +490,25 @@ export default function MaterialChallanForm({
         {/* Items Table Card */}
         <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-5 shadow-sm space-y-4">
           <div className="overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
-            <table className="w-full text-left border-collapse min-w-[1180px]">
+            <table className="w-full text-left border-collapse min-w-[1180px] font-sans">
               <thead>
-                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                  <th className="py-2.5 px-3 w-12">No.</th>
-                  <th className="py-2.5 px-3 w-52 min-w-[190px]">Party SKU.</th>
-                  <th className="py-2.5 px-3 w-52 min-w-[190px]">Material SKU.</th>
-                  <th className="py-2.5 px-3 w-36">PO No.</th>
-                  <th className="py-2.5 px-3 w-24 text-right">Order Qty.</th>
-                  <th className="py-2.5 px-3 w-28 text-right">Received Qty.</th>
-                  <th className="py-2.5 px-3 w-20 text-center">Unit.</th>
-                  <th className="py-2.5 px-3 w-24 text-right">Less %.</th>
-                  <th className="py-2.5 px-3 w-24 text-right">Rate.</th>
-                  <th className="py-2.5 px-3 w-28 text-right">Amount.</th>
-                  <th className="py-2.5 px-3 w-16 text-center">Detail.</th>
-                  <th className="py-2.5 px-3 w-24 text-right">Real Qty.</th>
-                  <th className="py-2.5 px-3 w-12 text-center">Del.</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-52 min-w-[190px] text-left">Party SKU.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-52 min-w-[190px] text-left">Material SKU.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-36 text-left">PO No.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-24 text-left">Order Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Received Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-20 text-left">Unit.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-24 text-left">Less %.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-24 text-left">Rate.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Amount.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-16 text-left">Detail.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-24 text-left">Real Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">Del.</th>
+ </tr>
+ </thead>
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                 {items.length === 0 ? (
                   <tr>
                     <td colSpan={13} className="py-16 text-center">
@@ -528,8 +528,8 @@ export default function MaterialChallanForm({
                 ) : (
                   items.map((row, idx) => (
                   <tr key={idx} className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]">
-                    <td className="py-2 px-3 font-mono text-slate-500">{row.itemNo}</td>
-                    <td className="py-2 px-3">
+                    <td className="py-2 px-3 font-mono text-slate-500 text-left">{row.itemNo}</td>
+                    <td className="py-2 px-3 text-left">
                       <PartySkuDropdown
                         value={row.partySku || ""}
                         options={partySkus}
@@ -537,7 +537,7 @@ export default function MaterialChallanForm({
                         onSelectCustom={(txt) => updateItem(idx, { partySku: txt })}
                       />
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2 px-3 text-left">
                       <MaterialSkuDropdown
                         value={row.sku}
                         category=""
@@ -546,7 +546,7 @@ export default function MaterialChallanForm({
                         onSelectCustom={(txt) => handleSelectCustomSku(idx, txt)}
                       />
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2 px-3 text-left">
                       <input aria-label="PO No."
                         type="text"
                         value={row.poNo || ""}
@@ -555,10 +555,10 @@ export default function MaterialChallanForm({
                         className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </td>
-                    <td className="py-2 px-3 text-right font-mono text-slate-500">
+                    <td className="py-2 px-3 text-left font-mono text-slate-500">
                       {Number(row.orderedQty || 0)}
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2 px-3 text-left">
                       <input aria-label="0"
                         type="number"
                         min={0}
@@ -571,10 +571,10 @@ export default function MaterialChallanForm({
                         className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-right font-mono text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </td>
-                    <td className="py-2 px-3 text-center font-semibold text-xs text-slate-600 dark:text-slate-300 uppercase whitespace-nowrap">
+                    <td className="py-2 px-3 text-left font-semibold text-xs text-slate-600 dark:text-slate-300 uppercase whitespace-nowrap">
                       {row.unit || "—"}
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2 px-3 text-left">
                       <input aria-label="0"
                         type="number"
                         min={0}
@@ -588,7 +588,7 @@ export default function MaterialChallanForm({
                         className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-right font-mono text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2 px-3 text-left">
                       <input aria-label="0"
                         type="number"
                         min={0}
@@ -601,10 +601,10 @@ export default function MaterialChallanForm({
                         className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-right font-mono text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </td>
-                    <td className="py-2 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                    <td className="py-2 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                       ₹ {Number(row.amount || 0).toFixed(2)}
                     </td>
-                    <td className="py-2 px-3 text-center">
+                    <td className="py-2 px-3 text-left">
                       <button
                         type="button"
                         onClick={() => setRollModalIndex(idx)}
@@ -618,10 +618,10 @@ export default function MaterialChallanForm({
                         <List className="w-4 h-4" />
                       </button>
                     </td>
-                    <td className="py-2 px-3 text-right font-mono font-semibold text-slate-600 dark:text-slate-300">
+                    <td className="py-2 px-3 text-left font-mono font-semibold text-slate-600 dark:text-slate-300">
                       {Number(row.realQty || 0).toFixed(2)}
                     </td>
-                    <td className="py-2 px-3 text-center">
+                    <td className="py-2 px-3 text-left">
                       <button
                         type="button"
                         onClick={() => removeItemRow(idx)}
@@ -642,7 +642,7 @@ export default function MaterialChallanForm({
             <button
               type="button"
               onClick={addItemRow}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add</span>
@@ -683,7 +683,7 @@ export default function MaterialChallanForm({
                 value={additionalExpense || ""}
                 onChange={(e) => setAdditionalExpense(Number(e.target.value) || 0)}
                 placeholder="0"
-                className="w-full min-w-0 h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono text-right text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="w-full min-w-0 h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono text-right text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -696,7 +696,7 @@ export default function MaterialChallanForm({
                 value={courierPartner}
                 onChange={(e) => setCourierPartner(e.target.value)}
                 placeholder="Courier Partner."
-                className="w-full min-w-0 h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="w-full min-w-0 h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -709,7 +709,7 @@ export default function MaterialChallanForm({
                 value={lrNo}
                 onChange={(e) => setLrNo(e.target.value)}
                 placeholder="LR No"
-                className="w-full min-w-0 h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="w-full min-w-0 h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
           </div>
@@ -724,7 +724,7 @@ export default function MaterialChallanForm({
                   type="text"
                   value={preparedBy}
                   readOnly
-                  className="h-9 w-36 px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#080B11]/60 text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none cursor-default"
+                  className="h-10 sm:h-11 w-36 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#080B11]/60 text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none cursor-default"
                 />
               </div>
 
@@ -739,7 +739,7 @@ export default function MaterialChallanForm({
                     options={staffOptions}
                     placeholder="Select ..."
                     className="w-full"
-                    buttonClassName="w-full h-9 px-2.5 text-xs rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                    buttonClassName="w-full h-10 sm:h-11 px-2.5 text-xs rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   />
                 </div>
               </div>
@@ -755,7 +755,7 @@ export default function MaterialChallanForm({
                     options={staffOptions}
                     placeholder="Select ..."
                     className="w-full"
-                    buttonClassName="w-full h-9 px-2.5 text-xs rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                    buttonClassName="w-full h-10 sm:h-11 px-2.5 text-xs rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   />
                 </div>
               </div>
@@ -765,7 +765,7 @@ export default function MaterialChallanForm({
               type="button"
               disabled={saving}
               onClick={handleSave}
-              className="inline-flex items-center gap-2 h-9 sm:h-10 px-5 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-[#0A0E1A] font-bold text-xs sm:text-sm shadow-xs disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-[#0A0E1A] font-bold text-xs sm:text-sm shadow-xs disabled:opacity-50 cursor-pointer"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? "Saving..." : isEdit ? "Update Challan" : "Save"}</span>

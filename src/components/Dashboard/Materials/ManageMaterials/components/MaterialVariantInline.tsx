@@ -831,56 +831,56 @@ export default function MaterialVariantInline({
     <div className="w-full overflow-hidden rounded-2xl border border-[#E7E0D2] bg-white shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626]">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[760px] border-collapse text-left font-sans">
-          <thead className="border-b border-[#F5E6BE] bg-[#FEFAEE] dark:bg-none text-xs font-bold tracking-wider text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
-            <tr>
-              {/* Img column */}
-              <th className="px-3.5 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[70px]">
-                Img
-              </th>
+          <thead className="border-b border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
+ <tr>
+ {/* Img column */}
+ <th className="px-3.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[70px]">
+ Img
+ </th>
 
-              {/* Colour column */}
-              <th className="px-3.5 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap min-w-[130px]">
-                Color
-              </th>
+ {/* Colour column */}
+ <th className="px-3.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap min-w-[130px]">
+ Color
+ </th>
 
-              {/* Size / Dimension column */}
-              {hasSizeAttribute && (
-                <th className="px-3.5 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap min-w-[110px]">
-                  {sizeAttributeDisplayName || "Size"}
-                </th>
-              )}
+ {/* Size / Dimension column */}
+ {hasSizeAttribute && (
+ <th className="px-3.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap min-w-[110px]">
+ {sizeAttributeDisplayName || "Size"}
+ </th>
+ )}
 
-              {/* Variant SKU column */}
-              <th className="px-3.5 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap min-w-[180px]">
-                Variant SKU
-              </th>
+ {/* Variant SKU column */}
+ <th className="px-3.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap min-w-[180px]">
+ Variant SKU
+ </th>
 
-              {/* Extra Attributes (e.g. Gender, Material) */}
-              {extraAttributes.map((attr) => (
-                <th
-                  key={attr.id || attr.attributeName}
-                  className="px-3.5 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap"
-                >
-                  {attr.attributeName}
-                </th>
-              ))}
+ {/* Extra Attributes (e.g. Gender, Material) */}
+ {extraAttributes.map((attr) => (
+ <th
+ key={attr.id || attr.attributeName}
+ className="px-3.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap"
+ >
+ {attr.attributeName}
+ </th>
+ ))}
 
-              {/* Rack Address */}
-              <th className="px-3.5 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap min-w-[130px]">
-                Rack Address
-              </th>
+ {/* Rack Address */}
+ <th className="px-3.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap min-w-[130px]">
+ Rack Address
+ </th>
 
-              {/* Status */}
-              <th className="px-3.5 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap min-w-[90px]">
-                Status
-              </th>
+ {/* Status */}
+ <th className="px-3.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap min-w-[90px]">
+ Status
+ </th>
 
-              {/* Action */}
-              <th className="px-3.5 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap min-w-[100px]">
-                Action
-              </th>
-            </tr>
-          </thead>
+ {/* Action */}
+ <th className="px-3.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap min-w-[100px]">
+ Action
+ </th>
+ </tr>
+ </thead>
 
           <tbody className="divide-y divide-[#E7E0D2] bg-white text-xs sm:text-sm font-sans dark:divide-white/[0.06] dark:bg-[#0F1626]">
             {isLoading ? (
@@ -914,7 +914,7 @@ export default function MaterialVariantInline({
                     className="transition-colors hover:bg-slate-50/60 dark:hover:bg-white/[0.03]"
                   >
                     {/* 0. Img Column */}
-                    <td className="px-3.5 py-3.5 align-top w-[70px]">
+                    <td className="px-3.5 py-3.5 align-top w-[70px] text-left">
                       {(() => {
                         const dbImageUrl = group.variants.find((v) => v.imageUrl)?.imageUrl;
                         const formattedDbUrl = toFullImageUrl(dbImageUrl);
@@ -988,7 +988,7 @@ export default function MaterialVariantInline({
                                 onClick={() =>
                                   fileInputRefs.current[group.colorName]?.click()
                                 }
-                                className="flex flex-col items-center justify-center text-slate-400 hover:text-[#E8C16D] cursor-pointer"
+                                className="flex flex-col items-start justify-center text-slate-400 hover:text-[#E8C16D] cursor-pointer"
                                 title="Drag & drop image here or click to upload"
                               >
                                 <ImagePlus size={18} />
@@ -1015,7 +1015,7 @@ export default function MaterialVariantInline({
                     </td>
 
                     {/* 1. Colour Column */}
-                    <td className="px-3.5 py-3.5 align-top">
+                    <td className="px-3.5 py-3.5 align-top text-left">
                       <div className="flex flex-col items-start gap-1.5">
                         <div className="flex items-center gap-2">
                           <span
@@ -1098,7 +1098,7 @@ export default function MaterialVariantInline({
                               </p>
                             )}
 
-                            <div className="flex items-center justify-end gap-1.5 pt-1">
+                            <div className="flex items-center justify-start gap-1.5 pt-1">
                               <button
                                 type="button"
                                 onClick={() => {
@@ -1126,8 +1126,8 @@ export default function MaterialVariantInline({
 
                     {/* 2. Size Column - Vertically Stacked Line by Line */}
                     {hasSizeAttribute && (
-                      <td className="px-3.5 py-3.5 align-top">
-                      <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                      <td className="px-3.5 py-3.5 align-top text-left">
+                      <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                         {group.variants.map((variant) => {
                           const isEditing = editingId === variant.id;
                           const szVal = getSizeValue(variant) || "--";
@@ -1161,7 +1161,7 @@ export default function MaterialVariantInline({
                                   placeholder="Size"
                                 />
                               ) : (
-                                <span className="inline-flex items-center justify-center min-w-[32px] px-2 py-0.5 text-xs font-bold rounded-md bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/20 font-mono shadow-2xs">
+                                <span className="inline-flex items-center justify-start min-w-[32px] px-2 py-0.5 text-xs font-bold rounded-md bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/20 font-mono shadow-2xs">
                                   {szVal}
                                 </span>
                               )}
@@ -1173,8 +1173,8 @@ export default function MaterialVariantInline({
                     )}
 
                     {/* 3. Variant SKU Column - Line by Line paired with each size */}
-                    <td className="px-3.5 py-3.5 align-top">
-                      <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                    <td className="px-3.5 py-3.5 align-top text-left">
+                      <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                         {group.variants.map((variant) => {
                           const isEditing = editingId === variant.id;
 
@@ -1213,9 +1213,9 @@ export default function MaterialVariantInline({
                     {extraAttributes.map((attr) => (
                       <td
                         key={attr.id || attr.attributeName}
-                        className="px-3.5 py-3.5 align-top"
+                        className="px-3.5 py-3.5 align-top text-left"
                       >
-                        <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                        <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                           {group.variants.map((variant) => {
                             const isEditing = editingId === variant.id;
                             const matched = variant.attributes?.find(
@@ -1288,8 +1288,8 @@ export default function MaterialVariantInline({
                     ))}
 
                     {/* Rack Address Column */}
-                    <td className="px-3.5 py-3.5 align-top">
-                      <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                    <td className="px-3.5 py-3.5 align-top text-left">
+                      <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                         {group.variants.map((variant) => {
                           const isEditing = editingId === variant.id;
 
@@ -1326,8 +1326,8 @@ export default function MaterialVariantInline({
                     </td>
 
                     {/* 6. Status Column */}
-                    <td className="px-3.5 py-3.5 align-top text-center">
-                      <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                    <td className="px-3.5 py-3.5 align-top text-left">
+                      <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                         {group.variants.map((variant) => {
                           const isEditing = editingId === variant.id;
 
@@ -1343,7 +1343,7 @@ export default function MaterialVariantInline({
                                 }
                               }}
                               title={!isEditing ? "Double click to edit" : undefined}
-                              className="min-h-[42px] py-1 flex items-center justify-center cursor-pointer"
+                              className="min-h-[42px] py-1 flex items-center justify-start cursor-pointer"
                             >
                               {isEditing ? (
                                 <Switch
@@ -1368,15 +1368,15 @@ export default function MaterialVariantInline({
                     </td>
 
                     {/* 7. Action Column */}
-                    <td className="px-3.5 py-3.5 align-top text-center">
-                      <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                    <td className="px-3.5 py-3.5 align-top text-left">
+                      <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                         {group.variants.map((variant) => {
                           const isEditing = editingId === variant.id;
 
                           return (
                             <div
                               key={variant.id}
-                              className="min-h-[42px] py-1 flex items-center justify-center gap-1.5"
+                              className="min-h-[42px] py-1 flex items-center justify-start gap-1.5"
                             >
                               {isEditing ? (
                                 <>
@@ -1432,14 +1432,14 @@ export default function MaterialVariantInline({
             {/* ADD VARIANT ROW / BATCH FORM */}
             <tr className="bg-slate-50/70 dark:bg-white/[0.02] border-t-2 border-[#E8C16D]/30">
               {/* Empty Img placeholder cell */}
-              <td className="px-3.5 py-3 align-top text-center text-slate-400 dark:text-slate-600">
+              <td className="px-3.5 py-3 align-top text-left text-slate-400 dark:text-slate-600">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-dashed border-slate-200 dark:border-white/10 mx-auto text-slate-300 dark:text-slate-600">
                   <ImagePlus size={14} />
                 </div>
               </td>
 
               {/* Colour input */}
-              <td className="px-3.5 py-3 align-top">
+              <td className="px-3.5 py-3 align-top text-left">
                 {isAdding ? (
                   <div className="space-y-1">
                     <input aria-label="Color (e.g. Black)"
@@ -1476,7 +1476,7 @@ export default function MaterialVariantInline({
 
               {/* Size input (Comma-separated sizes) */}
               {hasSizeAttribute && (
-                <td className="px-3.5 py-3 align-top">
+                <td className="px-3.5 py-3 align-top text-left">
                   {isAdding ? (
                     <div className="space-y-1">
                       <input aria-label="e.g. M, L, XL, 32"
@@ -1535,7 +1535,7 @@ export default function MaterialVariantInline({
               )}
 
               {/* Variant SKU - Live preview */}
-              <td className="px-3.5 py-3 align-top">
+              <td className="px-3.5 py-3 align-top text-left">
                 {isAdding ? (
                   <div className="space-y-1">
                     {hasSizeAttribute ? (
@@ -1556,7 +1556,7 @@ export default function MaterialVariantInline({
                                 key={sz}
                                 className="h-7 flex items-center gap-2 font-mono text-xs"
                               >
-                                <span className="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 font-bold rounded bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/20">
+                                <span className="inline-flex items-center justify-start min-w-[28px] px-1.5 py-0.5 font-bold rounded bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/20">
                                   {sz}
                                 </span>
                                 <span className="text-slate-400">â†’</span>
@@ -1598,7 +1598,7 @@ export default function MaterialVariantInline({
                 return (
                   <td
                     key={attr.id || attr.attributeName}
-                    className="px-3.5 py-3 align-top text-xs"
+                    className="px-3.5 py-3 align-top text-xs text-left"
                   >
                     {isGender && displayVal !== "--" ? (
                       <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-200/60 dark:border-purple-500/20">
@@ -1612,7 +1612,7 @@ export default function MaterialVariantInline({
               })}
 
               {/* Rack Address */}
-              <td className="px-3.5 py-3 align-top">
+              <td className="px-3.5 py-3 align-top text-left">
                 {isAdding ? (
                   <input aria-label="Rack Address"
                     value={newRackAddress}
@@ -1631,9 +1631,9 @@ export default function MaterialVariantInline({
               </td>
 
               {/* Status */}
-              <td className="px-3.5 py-3 align-top text-center">
+              <td className="px-3.5 py-3 align-top text-left">
                 {isAdding ? (
-                  <div className="flex items-center justify-center pt-1">
+                  <div className="flex items-center justify-start pt-1">
                     <Switch
                       checked={newIsActive}
                       onCheckedChange={setNewIsActive}
@@ -1645,8 +1645,8 @@ export default function MaterialVariantInline({
               </td>
 
               {/* Actions */}
-              <td className="px-3.5 py-3 align-top text-center">
-                <div className="flex items-center justify-center gap-2">
+              <td className="px-3.5 py-3 align-top text-left">
+                <div className="flex items-center justify-start gap-2">
                   {isAdding ? (
                     <>
                       <Button

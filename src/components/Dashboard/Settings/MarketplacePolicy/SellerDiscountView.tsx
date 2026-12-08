@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Download, Plus, Search, ShieldCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import SearchBar from "@/components/ui/SearchBar";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown, {
   ThemeSelectOption,
@@ -192,16 +193,16 @@ export default function SellerDiscountView() {
     <DashboardLayout title="Marketplace Sub SKU Discount Records">
       <div className="p-4 sm:p-6 space-y-4">
         {/* Header Card */}
-        <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-4 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="grid h-10 w-10 place-items-center rounded-full bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
               <ShieldCheck className="h-5 w-5" />
             </div>
-            <div className="min-w-0">
-              <h1 className="text-base sm:text-xl font-bold text-[#0A0E1A] dark:text-white leading-snug">
+            <div className="min-w-0 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 Marketplace Sub SKU Discount Records
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 Setting / Marketplace Policy / Seller Discount
               </p>
             </div>
@@ -210,7 +211,7 @@ export default function SellerDiscountView() {
           <button
             type="button"
             onClick={handleDownloadCsv}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] cursor-pointer transition shadow-xs"
+            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] cursor-pointer transition shadow-xs"
           >
             <Download className="w-4 h-4" />
             <span>Download</span>
@@ -237,7 +238,7 @@ export default function SellerDiscountView() {
                 searchable
                 searchPlaceholder="Search marketplace..."
                 className="w-full"
-                buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
+                buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
             </div>
 
@@ -255,7 +256,7 @@ export default function SellerDiscountView() {
                 searchable
                 searchPlaceholder="Search Sub SKU..."
                 className="w-full"
-                buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
+                buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
             </div>
 
@@ -272,7 +273,7 @@ export default function SellerDiscountView() {
                 dateFormat="dd-MM-yyyy"
                 allowInput
                 className="w-full"
-                buttonClassName="w-full h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
+                buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
             </div>
 
@@ -289,7 +290,7 @@ export default function SellerDiscountView() {
                 dateFormat="dd-MM-yyyy"
                 allowInput
                 className="w-full"
-                buttonClassName="w-full h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
+                buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
             </div>
 
@@ -310,7 +311,7 @@ export default function SellerDiscountView() {
                     discountPercent: Number.isFinite(v) ? v : 0,
                   }));
                 }}
-                className="w-full h-9 px-2.5 text-right text-xs font-mono rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 sm:h-11 px-2.5 text-right text-xs font-mono rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -318,7 +319,7 @@ export default function SellerDiscountView() {
               <label className="hidden 2xl:block text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] mb-1.5 text-center">
                 Active
               </label>
-              <label className="w-full inline-flex items-center justify-center gap-2 h-9 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] cursor-pointer">
+              <label className="w-full inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-3 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.isActive}
@@ -337,7 +338,7 @@ export default function SellerDiscountView() {
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full inline-flex items-center justify-center gap-1 h-9 px-3 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] disabled:opacity-60 text-xs font-bold text-[#0A0E1A] cursor-pointer transition shadow-xs"
+                className="w-full inline-flex items-center justify-center gap-1 h-10 sm:h-11 px-3 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] disabled:opacity-60 text-xs font-bold text-[#0A0E1A] cursor-pointer transition shadow-xs"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>{saving ? "..." : "Add"}</span>
@@ -352,33 +353,30 @@ export default function SellerDiscountView() {
             <span className="text-xs font-bold text-[#0A0E1A] dark:text-white">
               Saved Discount Records ({filteredRecords.length})
             </span>
-            <div className="relative w-full sm:w-64">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input aria-label="Search marketplace or Sub SKU"
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search marketplace or Sub SKU..."
-                className="w-full h-8 pl-8 pr-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
-              />
-            </div>
+            <SearchBar
+              value={searchQuery}
+              onChange={setSearchQuery}
+              placeholder="Search marketplace or Sub SKU..."
+              ariaLabel="Search marketplace or Sub SKU"
+              className="w-full sm:w-64 flex-initial"
+            />
           </div>
 
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse min-w-[820px]">
+            <table className="w-full text-left border-collapse min-w-[820px] font-sans">
               <thead>
-                <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06] whitespace-nowrap">
-                  <th className="py-3 px-4 w-14 text-center">No.</th>
-                  <th className="py-3 px-4">Marketplace Name</th>
-                  <th className="py-3 px-4">Marketplace Sub SKU</th>
-                  <th className="py-3 px-4 text-center w-24">Active</th>
-                  <th className="py-3 px-4">From Date</th>
-                  <th className="py-3 px-4">To Date</th>
-                  <th className="py-3 px-4 text-right w-28">Discount %</th>
-                  <th className="py-3 px-4 text-center w-20">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06] whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-4 w-14 text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Marketplace Name</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Marketplace Sub SKU</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left w-24">Active</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">From Date</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">To Date</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left w-28">Discount %</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left w-20">Action</th>
+ </tr>
+ </thead>
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                 {loading ? (
                   <tr>
                     <td colSpan={8} className="py-12 text-center text-slate-400">
@@ -397,16 +395,16 @@ export default function SellerDiscountView() {
                       key={r.id}
                       className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02] divide-x divide-[#E7E0D2]/40 dark:divide-white/[0.05]"
                     >
-                      <td className="py-3 px-4 text-center font-mono text-slate-500">
+                      <td className="py-3 px-4 text-left font-mono text-slate-500">
                         {idx + 1}
                       </td>
-                      <td className="py-3 px-4 font-bold text-[#0A0E1A] dark:text-white">
+                      <td className="py-3 px-4 font-bold text-[#0A0E1A] dark:text-white text-left">
                         {r.marketplaceName}
                       </td>
-                      <td className="py-3 px-4 font-mono text-[#0A0E1A] dark:text-slate-200">
+                      <td className="py-3 px-4 font-mono text-[#0A0E1A] dark:text-slate-200 text-left">
                         {r.marketplaceSubSku}
                       </td>
-                      <td className="py-3 px-4 text-center">
+                      <td className="py-3 px-4 text-left">
                         <button
                           type="button"
                           onClick={() => handleToggleActive(r)}
@@ -419,16 +417,16 @@ export default function SellerDiscountView() {
                           {r.isActive ? "Active" : "Inactive"}
                         </button>
                       </td>
-                      <td className="py-3 px-4 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      <td className="py-3 px-4 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap text-left">
                         {fmtDateTime(r.fromDate)}
                       </td>
-                      <td className="py-3 px-4 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      <td className="py-3 px-4 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap text-left">
                         {fmtDateTime(r.toDate)}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono font-semibold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                      <td className="py-3 px-4 text-left font-mono font-semibold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                         {Number(r.discountPercent || 0).toFixed(2)}%
                       </td>
-                      <td className="py-3 px-4 text-center">
+                      <td className="py-3 px-4 text-left">
                         <button
                           type="button"
                           onClick={() => handleDelete(r.id)}

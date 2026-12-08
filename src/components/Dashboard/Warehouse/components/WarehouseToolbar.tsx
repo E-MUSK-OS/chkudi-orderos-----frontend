@@ -1,9 +1,10 @@
 "use client";
 
-import { Search, RotateCw, Download } from "lucide-react";
+import { RotateCw } from "lucide-react";
 
 import Button from "@/components/ui/Button";
-import ReactSelect from "@/components/ui/ReactSelect";
+import SearchBar from "@/components/ui/SearchBar";
+import FilterDropdown from "@/components/ui/FilterDropdown";
 
 interface Props {
   search: string;
@@ -81,54 +82,30 @@ export default function WarehouseToolbar({
 
       <div className="flex flex-1 flex-col gap-3.5 sm:gap-4 lg:flex-row">
         {/* Search */}
-
-        <div className="group relative flex h-11 w-full items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3.5 shadow-2xs transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30 dark:border-white/[0.08] dark:bg-[#080B11] dark:hover:border-[#F5C451]/50 dark:focus-within:border-[#F5C451] dark:focus-within:ring-[#F5C451]/20 lg:max-w-sm">
-          <Search
-            size={18}
-            className="text-slate-400 transition-colors group-focus-within:text-[#B88728] dark:text-slate-500 dark:group-focus-within:text-[#F5C451] shrink-0"
-          />
-
-          <input aria-label="Search Warehouse"
-            value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search Warehouse..."
-            className="w-full bg-transparent text-sm text-slate-800 placeholder:text-slate-400 outline-none dark:text-white dark:placeholder:text-slate-500"
-          />
-        </div>
+        <SearchBar
+          value={search}
+          onChange={onSearchChange}
+          placeholder="Search Warehouse..."
+          ariaLabel="Search Warehouse"
+          className="lg:max-w-sm"
+        />
 
         {/* Status */}
+        <FilterDropdown
+          className="w-full lg:w-52"
+          options={statusOptions}
+          value={status}
+          onChange={onStatusChange}
+          placeholder="Status"
+        />
 
-        <div className="w-full lg:w-52">
-          <ReactSelect
-            options={statusOptions}
-            value={
-              statusOptions.find(
-                (option) => option.value === status
-              ) ?? statusOptions[0]
-            }
-            onChange={(option) =>
-              onStatusChange(option?.value ?? "")
-            }
-            placeholder="Status"
-            height={44}
-          />
-        </div>
-
-        <div className="w-full lg:w-56">
-          <ReactSelect
-            options={defaultOptions}
-            value={
-              defaultOptions.find(
-                (option) => option.value === isDefault
-              ) ?? defaultOptions[0]
-            }
-            onChange={(option) =>
-              onIsDefaultChange(option?.value ?? "")
-            }
-            placeholder="Default"
-            height={44}
-          />
-        </div>
+        <FilterDropdown
+          className="w-full lg:w-56"
+          options={defaultOptions}
+          value={isDefault}
+          onChange={onIsDefaultChange}
+          placeholder="Default"
+        />
       </div>
 
       <div className="flex items-center justify-stretch sm:justify-end gap-3 w-full lg:w-auto">

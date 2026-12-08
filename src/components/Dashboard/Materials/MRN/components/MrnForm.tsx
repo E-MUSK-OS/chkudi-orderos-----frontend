@@ -10,6 +10,7 @@ import {
   Plus,
   Save,
   Trash2,
+  Undo2,
   User,
   UserPlus,
   X,
@@ -443,35 +444,40 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
   };
 
   const thClass =
-    "py-2.5 px-2 border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 whitespace-nowrap";
+    "py-2.5 sm:py-3 px-2 border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 whitespace-nowrap";
   const tdClass =
     "py-2 px-2 border-r border-[#F0EAE0] dark:border-white/[0.06] last:border-r-0 align-middle";
 
   return (
     <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full xl:h-[calc(100dvh-135px)] xl:min-h-[520px] xl:overflow-hidden">
       {/* 1. Top Header Card matching MIN & UI.md */}
-      <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 shadow-sm">
+      <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-between gap-3">
-          <div className="space-y-1 min-w-0">
-            <h1 className="text-xl sm:text-2xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
-              MRN [ Material Return Note ]
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-              Manage Return Material Note
-            </p>
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Undo2 className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+            </div>
+            <div className="min-w-0 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
+                MRN [ Material Return Note ]
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Manage Return Material Note
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2.5 w-full lg:w-auto lg:ml-auto">
             <button
               type="button"
               onClick={onBack}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px]"
             >
               <ArrowLeft className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
               <span>Back to List</span>
             </button>
 
-            <div className="w-full sm:w-auto h-10 px-3.5 rounded-xl sm:rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center justify-center select-all">
+            <div className="w-full sm:w-auto h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center justify-center select-all">
               {mrnNo || "MRN/2026-2027/1"}
             </div>
 
@@ -483,7 +489,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                 placeholder="YYYY-MM-DD"
                 dateFormat="yyyy-MM-dd"
                 className="w-full"
-                buttonClassName="h-10 px-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
 
@@ -491,7 +497,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
               type="button"
               disabled={saving}
               onClick={handleSubmit}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md cursor-pointer min-h-[40px] shrink-0 disabled:opacity-50"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md cursor-pointer min-h-[40px] shrink-0 disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? "Saving..." : isEdit ? "Update" : "Save"}</span>
@@ -502,20 +508,37 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
 
       {/* 2. Meta Bar */}
       <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
-          <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-3 w-full sm:w-auto">
-            <div className="grid grid-cols-[92px_minmax(0,1fr)] sm:flex items-center gap-2 w-full sm:w-auto">
-              <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
+        {/* Mobile & Tablet (< lg) Header Row */}
+        <div className="flex items-center justify-between gap-2 mb-3 lg:hidden">
+          <h2 className="text-sm font-bold text-[#0A0E1A] dark:text-white">
+            Return details
+          </h2>
+          <button
+            type="button"
+            onClick={() => setPartyDrawerOpen(true)}
+            className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-full text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-1 ring-[#E8C16D]/25"
+          >
+            <Eye className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate max-w-[140px]">
+              {selectedParty ? selectedParty.partyName : "Select Party"}
+            </span>
+          </button>
+        </div>
+
+        <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-between gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+            <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2 w-full lg:w-auto">
+              <label className="text-[11px] lg:text-xs font-bold text-slate-600 dark:text-slate-300 lg:text-[#0A0E1A] lg:dark:text-slate-200 whitespace-nowrap">
                 Department
               </label>
-              <div className="w-full sm:w-auto sm:min-w-[190px]">
+              <div className="w-full lg:w-auto lg:min-w-[190px]">
                 <ThemeSelectDropdown
                   value={department}
                   onChange={setDepartment}
                   options={departmentOptions}
                   placeholder="Select Department"
                   className="w-full"
-                  buttonClassName="w-full h-10 px-3.5 text-xs font-semibold rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="w-full h-10 sm:h-11 px-3.5 text-xs font-semibold rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   menuClassName="w-full min-w-[210px]"
                   usePortal
                 />
@@ -523,22 +546,22 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
             </div>
 
             {selectedLots.length > 0 && (
-              <div className="grid grid-cols-[92px_minmax(0,1fr)] sm:flex items-center gap-2 w-full sm:w-auto">
-                <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
+              <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2 w-full lg:w-auto">
+                <label className="text-[11px] lg:text-xs font-bold text-slate-600 dark:text-slate-300 lg:text-[#0A0E1A] lg:dark:text-slate-200 whitespace-nowrap">
                   Lots
                 </label>
-                <span className="w-full sm:w-auto inline-flex h-10 items-center px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] font-mono text-xs font-bold text-[#B88728] dark:text-[#E8C16D] select-all truncate">
+                <span className="w-full lg:w-auto inline-flex h-10 sm:h-11 items-center px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] font-mono text-xs font-bold text-[#B88728] dark:text-[#E8C16D] select-all truncate">
                   {selectedLots.map((l) => l.lotNo).join(", ")}
                 </span>
               </div>
             )}
           </div>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto sm:ml-auto">
+          <div className="hidden lg:flex items-center gap-2 w-auto ml-auto">
             <button
               type="button"
               onClick={() => setPartyDrawerOpen(true)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 px-4 rounded-2xl text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/25"
+              className="w-auto inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/25"
             >
               <Eye className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate max-w-[180px]">
@@ -551,29 +574,214 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
 
       {/* 3. Main Table Card + Slide-over Party Details Drawer */}
       <div className="relative flex-1 min-h-[280px] flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
-        <div className="w-full flex-1 min-h-0 overflow-y-auto overflow-x-auto xl:overflow-x-hidden custom-scrollbar">
-          <table className="w-full text-left border-collapse">
+        {/* Mobile & Tablet (< lg): Card Layout */}
+        <div className="lg:hidden flex-1 min-h-0 overflow-y-auto custom-scrollbar p-3.5 sm:p-4 space-y-3">
+          <div className="flex items-center justify-between md:hidden">
+            <h2 className="text-sm font-bold text-[#0A0E1A] dark:text-white">
+              Items ({items.length})
+            </h2>
+            <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
+              Showing {pagedItems.length} of {items.length}
+            </span>
+          </div>
+
+          {items.length === 0 ? (
+            <div className="py-12 text-center text-xs text-slate-400">
+              <div className="flex flex-col items-center justify-center gap-2">
+                <ClipboardList className="w-9 h-10 sm:h-11 text-[#E8C16D]/60" />
+                <span>
+                  No data available. Click &ldquo;+ Add&rdquo; below to add materials.
+                </span>
+              </div>
+            </div>
+          ) : (
+            pagedItems.map(({ item: row, realIdx }) => {
+              const unitLabel = (row.unit || "KG").toUpperCase();
+              const hasDetails = row.takaDetails.length > 0 || row.basketDetails.length > 0;
+
+              return (
+                <div
+                  key={realIdx}
+                  className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/35 dark:bg-[#080B11]/60 p-3 sm:p-3.5 space-y-2.5"
+                >
+                  {/* Row 1: Index + Material SKU Dropdown + Delete */}
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-mono font-bold text-slate-400 dark:text-slate-500 w-5 shrink-0 text-center">
+                      {realIdx + 1}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <MaterialSkuDropdown
+                        value={row.sku}
+                        category=""
+                        materials={materials}
+                        onSelectMaterial={(mat) => handleSelectMaterial(realIdx, mat)}
+                        onSelectCustom={(skuText) => {
+                          updateRowField(realIdx, {
+                            sku: skuText,
+                            materialName: skuText,
+                          });
+                        }}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveRow(realIdx)}
+                      title="Remove row"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/60 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 cursor-pointer"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {/* Row 2: Issued Qty + Unit + Amount */}
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-x-3 gap-y-2 pb-2.5 border-b border-[#F0EAE0] dark:border-white/[0.06] text-xs">
+                    <div>
+                      <div className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                        Issued qty
+                      </div>
+                      <div className="font-mono font-bold text-[#0A0E1A] dark:text-white mt-0.5">
+                        {Number(row.issuedQty || 0)}{" "}
+                        <span className="text-[10px] font-semibold text-slate-400">{unitLabel}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                        Amount
+                      </div>
+                      <div className="font-mono font-bold text-[#B88728] dark:text-[#E8C16D] mt-0.5">
+                        ₹{" "}
+                        {(Number(row.amount) || 0).toLocaleString("en-IN", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Row 3: Return Qty, Rate, Width, GSM */}
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        Return qty ({unitLabel})
+                      </label>
+                      <input
+                        aria-label="Return qty"
+                        type="number"
+                        min={0}
+                        step="any"
+                        value={row.returnQty || 0}
+                        onChange={(e) =>
+                          updateRowField(realIdx, {
+                            returnQty: parseFloat(e.target.value) || 0,
+                          })
+                        }
+                        className="w-full h-10 px-3 text-left font-mono font-bold text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        Rate
+                      </label>
+                      <input
+                        aria-label="Rate"
+                        type="number"
+                        min={0}
+                        step="any"
+                        value={row.rate || 0}
+                        onChange={(e) =>
+                          updateRowField(realIdx, {
+                            rate: parseFloat(e.target.value) || 0,
+                          })
+                        }
+                        className="w-full h-10 px-3 text-left font-mono font-bold text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        Width
+                      </label>
+                      <input
+                        aria-label="Width"
+                        type="number"
+                        min={0}
+                        step="any"
+                        value={row.width || 0}
+                        onChange={(e) =>
+                          updateRowField(realIdx, {
+                            width: parseFloat(e.target.value) || 0,
+                          })
+                        }
+                        className="w-full h-10 px-3 text-left font-mono text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        GSM
+                      </label>
+                      <input
+                        aria-label="GSM"
+                        type="number"
+                        min={0}
+                        step="any"
+                        value={row.gsm || 0}
+                        onChange={(e) =>
+                          updateRowField(realIdx, {
+                            gsm: parseFloat(e.target.value) || 0,
+                          })
+                        }
+                        className="w-full h-10 px-3 text-left font-mono text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 4: Detail button */}
+                  <div className="flex items-center md:justify-end pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setDetailModalIdx(realIdx)}
+                      className={`w-full md:w-auto inline-flex h-9 md:px-3.5 items-center justify-center gap-1.5 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
+                        hasDetails
+                          ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D]"
+                          : "border-rose-300/60 dark:border-rose-500/30 bg-rose-50/50 dark:bg-rose-500/10 text-rose-500"
+                      }`}
+                    >
+                      <List className="w-3.5 h-3.5 shrink-0" />
+                      <span>Detail</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* Laptop & Desktop (>= lg): Table Layout */}
+        <div className="hidden lg:block w-full flex-1 min-h-0 overflow-y-auto overflow-x-auto xl:overflow-x-hidden custom-scrollbar">
+          <table className="w-full text-left border-collapse font-sans">
             <thead>
-              <tr className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-                <th className={`${thClass} w-10 text-center`}>No.</th>
-                <th className={`${thClass} min-w-[200px]`}>Material / Service.</th>
-                <th className={`${thClass} text-right w-24`}>Issued Qty.</th>
-                <th className={`${thClass} text-right w-28`}>Return Qty.</th>
-                <th className={`${thClass} text-center w-14`} />
-                <th className={`${thClass} text-right w-24`}>Rate.</th>
-                <th className={`${thClass} text-right w-28`}>Amount.</th>
-                <th className={`${thClass} text-right w-20`}>Width.</th>
-                <th className={`${thClass} text-right w-20`}>GSM.</th>
-                <th className={`${thClass} text-center w-16`}>Detail.</th>
-                <th className={`${thClass} text-center w-12`} />
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06] text-xs">
+ <tr className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className={`${thClass} w-10 text-left`}>No.</th>
+ <th className={`${thClass} min-w-[200px]`}>Material / Service.</th>
+ <th className={`${thClass} text-left w-24`}>Issued Qty.</th>
+ <th className={`${thClass} text-left w-28`}>Return Qty.</th>
+ <th className={`${thClass} text-left w-14`} />
+ <th className={`${thClass} text-left w-24`}>Rate.</th>
+ <th className={`${thClass} text-left w-28`}>Amount.</th>
+ <th className={`${thClass} text-left w-20`}>Width.</th>
+ <th className={`${thClass} text-left w-20`}>GSM.</th>
+ <th className={`${thClass} text-left w-16`}>Detail.</th>
+ <th className={`${thClass} text-left w-12`} />
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
               {items.length === 0 ? (
                 <tr>
                   <td colSpan={11} className="py-16 text-center text-slate-400">
                     <div className="flex flex-col items-center justify-center gap-2">
-                      <ClipboardList className="w-9 h-9 text-[#E8C16D]/60" />
+                      <ClipboardList className="w-9 h-10 sm:h-11 text-[#E8C16D]/60" />
                       <span>
                         No data available. Click &ldquo;+ Add&rdquo; below to add materials.
                       </span>
@@ -586,7 +794,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                     key={realIdx}
                     className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.02]"
                   >
-                    <td className={`${tdClass} text-center font-mono text-slate-500`}>
+                    <td className={`${tdClass} text-left font-mono text-slate-500`}>
                       {realIdx + 1}
                     </td>
                     <td className={tdClass}>
@@ -603,7 +811,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                         }}
                       />
                     </td>
-                    <td className={`${tdClass} text-right font-mono text-slate-600 dark:text-slate-300`}>
+                    <td className={`${tdClass} text-left font-mono text-slate-600 dark:text-slate-300`}>
                       <div className="font-bold text-[#0A0E1A] dark:text-white">
                         {Number(row.issuedQty || 0)}
                       </div>
@@ -622,10 +830,10 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                             returnQty: parseFloat(e.target.value) || 0,
                           })
                         }
-                        className="w-full h-9 px-2.5 text-right font-mono font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
+                        className="w-full h-10 sm:h-11 px-2.5 text-left font-mono font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
                       />
                     </td>
-                    <td className={`${tdClass} text-center font-bold text-slate-500 dark:text-slate-400`}>
+                    <td className={`${tdClass} text-left font-bold text-slate-500 dark:text-slate-400`}>
                       {(row.unit || "KG").toUpperCase()}
                     </td>
                     <td className={tdClass}>
@@ -639,10 +847,10 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                             rate: parseFloat(e.target.value) || 0,
                           })
                         }
-                        className="w-full h-9 px-2.5 text-right font-mono font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
+                        className="w-full h-10 sm:h-11 px-2.5 text-left font-mono font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
                       />
                     </td>
-                    <td className={`${tdClass} text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap`}>
+                    <td className={`${tdClass} text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap`}>
                       ₹{" "}
                       {(Number(row.amount) || 0).toLocaleString("en-IN", {
                         minimumFractionDigits: 2,
@@ -660,7 +868,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                             width: parseFloat(e.target.value) || 0,
                           })
                         }
-                        className="w-full h-9 px-2.5 text-right font-mono rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
+                        className="w-full h-10 sm:h-11 px-2.5 text-left font-mono rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
                       />
                     </td>
                     <td className={tdClass}>
@@ -674,10 +882,10 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                             gsm: parseFloat(e.target.value) || 0,
                           })
                         }
-                        className="w-full h-9 px-2.5 text-right font-mono rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
+                        className="w-full h-10 sm:h-11 px-2.5 text-left font-mono rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
                       />
                     </td>
-                    <td className={`${tdClass} text-center`}>
+                    <td className={`${tdClass} text-left`}>
                       <button
                         type="button"
                         onClick={() => setDetailModalIdx(realIdx)}
@@ -691,7 +899,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                         <List className="w-4 h-4" />
                       </button>
                     </td>
-                    <td className={`${tdClass} text-center`}>
+                    <td className={`${tdClass} text-left`}>
                       <button
                         type="button"
                         onClick={() => handleRemoveRow(realIdx)}
@@ -709,18 +917,18 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
         </div>
 
         {/* Add Row + Barcode + Totals Summary */}
-        <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 p-3.5 border-t border-[#F0EAE0] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#080B11]/80">
-          <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
+        <div className="shrink-0 flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-between gap-2.5 sm:gap-3 p-3.5 border-t border-[#F0EAE0] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#080B11]/80">
+          <div className="flex items-center gap-2.5 w-full lg:flex-1 min-w-0">
             <button
               type="button"
               onClick={handleAddRow}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] px-4 text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer shrink-0"
+              className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] px-4 text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
               Add
             </button>
 
-            <div className="relative flex-1 max-w-sm min-w-[140px]">
+            <div className="relative flex-1 lg:max-w-sm min-w-[140px]">
               <Barcode className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input aria-label="Scan Barcode"
                 type="text"
@@ -728,7 +936,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                 onChange={(e) => setScanBarcode(e.target.value)}
                 onKeyDown={handleScanBarcodeEnter}
                 placeholder="Scan Barcode"
-                className="w-full h-10 pl-10 pr-8 text-xs font-medium rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D] transition-all"
+                className="w-full h-10 sm:h-11 pl-10 pr-8 text-xs font-medium rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D] transition-all"
               />
               {scanBarcode && (
                 <button
@@ -743,7 +951,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-[#0A0E1A] dark:text-slate-100 shrink-0">
+          <div className="flex flex-wrap items-center justify-between md:justify-start gap-3 sm:gap-4 text-xs font-bold text-[#0A0E1A] dark:text-slate-100 shrink-0 w-full lg:w-auto">
             <span>
               <span className="text-slate-500 dark:text-slate-400 font-semibold mr-1">
                 Total Items:
@@ -900,17 +1108,17 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
 
             {/* Pending Orders / Lots */}
             <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-hidden">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full text-left border-collapse text-xs font-sans">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                    <th className="py-2 px-2.5 text-center w-10">No.</th>
-                    <th className="py-2 px-2 w-8" />
-                    <th className="py-2 px-2.5">Lot No.</th>
-                    <th className="py-2 px-2.5">Department.</th>
-                    <th className="py-2 px-2.5 text-right">Total Qty.</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-xs sm:text-sm">
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-8 text-left" />
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Lot No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Department.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Total Qty.</th>
+ </tr>
+ </thead>
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                   {(meta.lots || []).length === 0 ? (
                     <tr>
                       <td colSpan={5} className="py-10 text-center text-slate-400">
@@ -929,10 +1137,10 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                           onClick={() => handleToggleLot(lot)}
                           className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03] cursor-pointer"
                         >
-                          <td className="py-2 px-2.5 text-center font-mono text-slate-500">
+                          <td className="py-2 px-2.5 text-left font-mono text-slate-500">
                             {idx + 1}
                           </td>
-                          <td className="py-2 px-2 text-center">
+                          <td className="py-2 px-2 text-left">
                             <input aria-label="Select item"
                               type="checkbox"
                               checked={checked}
@@ -940,13 +1148,13 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                               className="accent-[#B88728] dark:accent-[#E8C16D]"
                             />
                           </td>
-                          <td className="py-2 px-2.5 font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
+                          <td className="py-2 px-2.5 font-mono font-bold text-[#B88728] dark:text-[#E8C16D] text-left">
                             {lot.lotNo}
                           </td>
-                          <td className="py-2 px-2.5 text-slate-600 dark:text-slate-300">
+                          <td className="py-2 px-2.5 text-slate-600 dark:text-slate-300 text-left">
                             {department || "-"}
                           </td>
-                          <td className="py-2 px-2.5 text-right font-mono font-bold">
+                          <td className="py-2 px-2.5 text-left font-mono font-bold">
                             {lot.quantity}
                           </td>
                         </tr>
@@ -962,7 +1170,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
             <button
               type="button"
               onClick={() => setPartyDrawerOpen(false)}
-              className="h-9 px-6 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] text-xs font-bold cursor-pointer"
+              className="h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] text-xs font-bold cursor-pointer"
             >
               OK
             </button>
@@ -973,9 +1181,9 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
       {/* 4. Bottom Footer Bar */}
       <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 shadow-sm">
         <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:flex xl:flex-wrap xl:items-center gap-3 sm:gap-4 flex-1">
-            <div className="flex items-center gap-2.5 w-full md:flex-col md:items-start xl:flex-row xl:items-center xl:w-auto">
-              <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
+          <div className="grid grid-cols-2 md:grid-cols-2 xl:flex xl:flex-wrap xl:items-center gap-2.5 sm:gap-4 flex-1">
+            <div className="flex flex-col items-start gap-1.5 xl:flex-row xl:items-center xl:gap-2.5 w-full xl:w-auto">
+              <label className="text-[11px] xl:text-xs font-bold text-slate-600 dark:text-slate-300 xl:text-[#0A0E1A] xl:dark:text-slate-200 whitespace-nowrap">
                 Prepared By
               </label>
               <input aria-label="Prepared By"
@@ -983,12 +1191,12 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                 value={preparedBy}
                 disabled
                 readOnly
-                className="h-10 w-full xl:w-48 px-3.5 text-xs font-bold rounded-xl bg-[#F7F5F0] dark:bg-[#131B2E] border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-100 cursor-not-allowed select-text"
+                className="h-10 sm:h-11 w-full xl:w-48 px-3.5 text-xs font-bold rounded-2xl bg-[#F7F5F0] dark:bg-[#131B2E] border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-100 cursor-not-allowed select-text"
               />
             </div>
 
-            <div className="flex items-center gap-2.5 w-full md:flex-col md:items-start xl:flex-row xl:items-center xl:w-auto">
-              <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
+            <div className="flex flex-col items-start gap-1.5 xl:flex-row xl:items-center xl:gap-2.5 w-full xl:w-auto">
+              <label className="text-[11px] xl:text-xs font-bold text-slate-600 dark:text-slate-300 xl:text-[#0A0E1A] xl:dark:text-slate-200 whitespace-nowrap">
                 Checked By.
               </label>
               <div className="w-full xl:w-52">
@@ -998,7 +1206,7 @@ export default function MrnForm({ initialNote, onBack, onSaved }: MrnFormProps) 
                   options={staffOptions}
                   placeholder="Select ..."
                   className="w-full"
-                  buttonClassName="w-full h-10 text-xs rounded-xl"
+                  buttonClassName="w-full h-10 sm:h-11 text-xs rounded-2xl"
                   menuClassName="w-full min-w-[240px]"
                   usePortal
                 />

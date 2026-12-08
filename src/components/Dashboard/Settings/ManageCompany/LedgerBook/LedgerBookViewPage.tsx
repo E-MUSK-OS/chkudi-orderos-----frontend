@@ -178,7 +178,7 @@ export default function LedgerBookViewPage({ id: propId }: LedgerBookViewPagePro
     <DashboardLayout title="Ledger Book">
       <div className="w-full font-sans text-slate-900 dark:text-slate-100 space-y-4 w-full">
         {/* Top Header Bar matching main Ledger Book page header */}
-        <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-7 shadow-sm">
+        <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             {/* Title & Breadcrumbs matching main Ledger Book theme */}
             <div className="space-y-1.5 min-w-0 max-w-2xl">
@@ -186,12 +186,15 @@ export default function LedgerBookViewPage({ id: propId }: LedgerBookViewPagePro
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] hover:bg-[#E8C16D] hover:text-[#0A0E1A] flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-2xs"
+                  className="w-9 h-10 sm:h-11 sm:w-10 sm:h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] hover:bg-[#E8C16D] hover:text-[#0A0E1A] flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-2xs"
                   title="Back to Ledger Book"
                 >
                   <ArrowLeft size={18} />
                 </button>
-                <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D] space-y-1.5">
+                  <BookOpen className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+                </div>
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Ledger Book
                 </h1>
               </div>
@@ -207,7 +210,7 @@ export default function LedgerBookViewPage({ id: propId }: LedgerBookViewPagePro
               <button
                 type="button"
                 onClick={handleEdit}
-                className="inline-flex min-h-[38px] sm:h-12 items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
+                className="inline-flex min-h-[40px] sm:h-12 items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
                 title="Edit Ledger"
               >
                 <Edit3 size={16} className="text-[#0A0E1A]" />
@@ -217,7 +220,7 @@ export default function LedgerBookViewPage({ id: propId }: LedgerBookViewPagePro
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(true)}
-                className="inline-flex min-h-[38px] sm:h-12 items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/30 px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/60 transition-all cursor-pointer shadow-xs"
+                className="inline-flex min-h-[40px] sm:h-12 items-center justify-center gap-2 rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/30 px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/60 transition-all cursor-pointer shadow-xs"
                 title="Delete Ledger"
               >
                 <Trash2 size={16} />

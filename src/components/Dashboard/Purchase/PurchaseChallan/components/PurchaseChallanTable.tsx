@@ -244,174 +244,174 @@ export default function PurchaseChallanTable({
         className="w-full overflow-x-auto min-h-0 overflow-y-auto custom-scrollbar"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
-        <table className="w-full min-w-[1100px] text-left border-collapse">
+        <table className="w-full min-w-[1100px] text-left border-collapse font-sans">
           {/* Header styled with SaaS Dark Obsidian & Gold palette */}
-          <thead className="lg:sticky lg:top-0 z-10 border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] select-none text-[#6A4D1D] dark:text-[#E8C16D] font-bold shadow-xs whitespace-nowrap text-xs">
-            <tr>
-              {/* 1. No. */}
-              {isColVisible("no") && (
-                <th className="px-3.5 py-3.5 text-center w-12 font-bold uppercase tracking-wider">
-                  No.
-                </th>
-              )}
+          <thead className="lg:sticky lg:top-0 z-10 border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] select-none text-[#6A4D1D] dark:text-[#E8C16D] font-bold shadow-xs whitespace-nowrap text-xs sm:text-sm">
+ <tr>
+ {/* 1. No. */}
+ {isColVisible("no") && (
+ <th className="px-3.5 py-2.5 sm:py-3 text-left w-12 font-bold tracking-wider">
+ No.
+ </th>
+ )}
 
-              {/* 2. Checkbox */}
-              {isColVisible("checkbox") && (
-                <th className="px-3 py-3.5 text-center w-10">
-                  <input aria-label="Select item"
-                    type="checkbox"
-                    checked={
-                      paginatedChallans.length > 0 &&
-                      paginatedChallans.every((c) => selectedIds.includes(c.id))
-                    }
-                    onChange={toggleSelectAll}
-                    className="h-4 w-4 rounded border-slate-300 text-[#0A0E1A] accent-[#0A0E1A] dark:accent-[#F5C451] focus:ring-[#E8C16D] dark:border-white/[0.2] dark:bg-[#080B11] cursor-pointer"
-                    style={{ accentColor: "#0A0E1A" }}
-                  />
-                </th>
-              )}
+ {/* 2. Checkbox */}
+ {isColVisible("checkbox") && (
+ <th className="px-3 py-2.5 sm:py-3 text-left w-10">
+ <input aria-label="Select item"
+ type="checkbox"
+ checked={
+ paginatedChallans.length > 0 &&
+ paginatedChallans.every((c) => selectedIds.includes(c.id))
+ }
+ onChange={toggleSelectAll}
+ className="h-4 w-4 rounded border-slate-300 text-[#0A0E1A] accent-[#0A0E1A] dark:accent-[#F5C451] focus:ring-[#E8C16D] dark:border-white/[0.2] dark:bg-[#080B11] cursor-pointer"
+ style={{ accentColor: "#0A0E1A" }}
+ />
+ </th>
+ )}
 
-              {/* 3. Challan No. */}
-              {isColVisible("challanNo") && (
-                <th
-                  onClick={() => handleSort("challanNo")}
-                  className="px-4 py-3.5 text-left font-bold uppercase tracking-wider cursor-pointer hover:text-black dark:hover:text-white transition-colors"
-                >
-                  <div className="flex items-center gap-1.5">
-                    <span>Challan No.</span>
-                    <ArrowUpDown
-                      className={`h-3 w-3 ${
-                        sortField === "challanNo"
-                          ? "opacity-100 text-[#F5C451]"
-                          : "opacity-40"
-                      }`}
-                    />
-                  </div>
-                </th>
-              )}
+ {/* 3. Challan No. */}
+ {isColVisible("challanNo") && (
+ <th
+ onClick={() => handleSort("challanNo")}
+ className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider cursor-pointer hover:text-black dark:hover:text-white transition-colors"
+ >
+ <div className="flex items-center gap-1.5">
+ <span>Challan No.</span>
+ <ArrowUpDown
+ className={`h-3 w-3 ${
+ sortField === "challanNo"
+ ? "opacity-100 text-[#F5C451]"
+ : "opacity-40"
+ }`}
+ />
+ </div>
+ </th>
+ )}
 
-              {/* 4. Lot No. & Product SKU */}
-              {isColVisible("lotSku") && (
-                <th className="px-4 py-3.5 text-left font-bold uppercase tracking-wider">
-                  Lot No. & Product SKU
-                </th>
-              )}
+ {/* 4. Lot No. & Product SKU */}
+ {isColVisible("lotSku") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Lot No. & Product SKU
+ </th>
+ )}
 
-              {/* 5. Date. */}
-              {isColVisible("date") && (
-                <th
-                  onClick={() => handleSort("challanDate")}
-                  className="px-4 py-3.5 text-left font-bold uppercase tracking-wider cursor-pointer hover:text-black dark:hover:text-white transition-colors"
-                >
-                  <div className="flex items-center gap-1.5">
-                    <span>Date.</span>
-                    <ArrowUpDown
-                      className={`h-3 w-3 ${
-                        sortField === "challanDate"
-                          ? "opacity-100 text-[#F5C451]"
-                          : "opacity-40"
-                      }`}
-                    />
-                  </div>
-                </th>
-              )}
+ {/* 5. Date. */}
+ {isColVisible("date") && (
+ <th
+ onClick={() => handleSort("challanDate")}
+ className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider cursor-pointer hover:text-black dark:hover:text-white transition-colors"
+ >
+ <div className="flex items-center gap-1.5">
+ <span>Date.</span>
+ <ArrowUpDown
+ className={`h-3 w-3 ${
+ sortField === "challanDate"
+ ? "opacity-100 text-[#F5C451]"
+ : "opacity-40"
+ }`}
+ />
+ </div>
+ </th>
+ )}
 
-              {/* 6. Party. */}
-              {isColVisible("party") && (
-                <th
-                  onClick={() => handleSort("supplierName")}
-                  className="px-4 py-3.5 text-left font-bold uppercase tracking-wider cursor-pointer hover:text-black dark:hover:text-white transition-colors"
-                >
-                  <div className="flex items-center gap-1.5">
-                    <span>Party.</span>
-                    <ArrowUpDown
-                      className={`h-3 w-3 ${
-                        sortField === "supplierName"
-                          ? "opacity-100 text-[#F5C451]"
-                          : "opacity-40"
-                      }`}
-                    />
-                  </div>
-                </th>
-              )}
+ {/* 6. Party. */}
+ {isColVisible("party") && (
+ <th
+ onClick={() => handleSort("supplierName")}
+ className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider cursor-pointer hover:text-black dark:hover:text-white transition-colors"
+ >
+ <div className="flex items-center gap-1.5">
+ <span>Party.</span>
+ <ArrowUpDown
+ className={`h-3 w-3 ${
+ sortField === "supplierName"
+ ? "opacity-100 text-[#F5C451]"
+ : "opacity-40"
+ }`}
+ />
+ </div>
+ </th>
+ )}
 
-              {/* 7. Contact No. */}
-              {isColVisible("contact") && (
-                <th className="px-4 py-3.5 text-left font-bold uppercase tracking-wider">
-                  Contact No.
-                </th>
-              )}
+ {/* 7. Contact No. */}
+ {isColVisible("contact") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Contact No.
+ </th>
+ )}
 
-              {/* 8. Party Challan No. */}
-              {isColVisible("partyChallanNo") && (
-                <th
-                  onClick={() => handleSort("partyChallanNo")}
-                  className="px-4 py-3.5 text-left font-bold uppercase tracking-wider cursor-pointer hover:text-black dark:hover:text-white transition-colors"
-                >
-                  <div className="flex items-center gap-1.5">
-                    <span>Party Challan No.</span>
-                    <ArrowUpDown
-                      className={`h-3 w-3 ${
-                        sortField === "partyChallanNo"
-                          ? "opacity-100 text-[#F5C451]"
-                          : "opacity-40"
-                      }`}
-                    />
-                  </div>
-                </th>
-              )}
+ {/* 8. Party Challan No. */}
+ {isColVisible("partyChallanNo") && (
+ <th
+ onClick={() => handleSort("partyChallanNo")}
+ className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider cursor-pointer hover:text-black dark:hover:text-white transition-colors"
+ >
+ <div className="flex items-center gap-1.5">
+ <span>Party Challan No.</span>
+ <ArrowUpDown
+ className={`h-3 w-3 ${
+ sortField === "partyChallanNo"
+ ? "opacity-100 text-[#F5C451]"
+ : "opacity-40"
+ }`}
+ />
+ </div>
+ </th>
+ )}
 
-              {/* 9. Total Qty. */}
-              {isColVisible("totalQty") && (
-                <th
-                  onClick={() => handleSort("totalReceivedQty")}
-                  className="px-4 py-3.5 text-center font-bold uppercase tracking-wider cursor-pointer hover:text-black dark:hover:text-white transition-colors"
-                >
-                  <div className="flex items-center justify-center gap-1.5">
-                    <span>Total Qty.</span>
-                    <ArrowUpDown
-                      className={`h-3 w-3 ${
-                        sortField === "totalReceivedQty"
-                          ? "opacity-100 text-[#F5C451]"
-                          : "opacity-40"
-                      }`}
-                    />
-                  </div>
-                </th>
-              )}
+ {/* 9. Total Qty. */}
+ {isColVisible("totalQty") && (
+ <th
+ onClick={() => handleSort("totalReceivedQty")}
+ className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider cursor-pointer hover:text-black dark:hover:text-white transition-colors"
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ <span>Total Qty.</span>
+ <ArrowUpDown
+ className={`h-3 w-3 ${
+ sortField === "totalReceivedQty"
+ ? "opacity-100 text-[#F5C451]"
+ : "opacity-40"
+ }`}
+ />
+ </div>
+ </th>
+ )}
 
-              {/* 10. Challan For. */}
-              {isColVisible("challanFor") && (
-                <th className="px-4 py-3.5 text-left font-bold uppercase tracking-wider">
-                  Challan For.
-                </th>
-              )}
+ {/* 10. Challan For. */}
+ {isColVisible("challanFor") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Challan For.
+ </th>
+ )}
 
-              {/* 11. Prepared By. */}
-              {isColVisible("preparedBy") && (
-                <th className="px-4 py-3.5 text-left font-bold uppercase tracking-wider">
-                  Prepared By.
-                </th>
-              )}
+ {/* 11. Prepared By. */}
+ {isColVisible("preparedBy") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Prepared By.
+ </th>
+ )}
 
-              {/* 12. Status */}
-              {isColVisible("status") && (
-                <th className="px-4 py-3.5 text-center font-bold uppercase tracking-wider">
-                  Status
-                </th>
-              )}
+ {/* 12. Status */}
+ {isColVisible("status") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Status
+ </th>
+ )}
 
-              {/* 13. Actions */}
-              {isColVisible("actions") && (
-                <th className="px-4 py-3.5 text-center font-bold uppercase tracking-wider">
-                  Actions
-                </th>
-              )}
-            </tr>
-          </thead>
+ {/* 13. Actions */}
+ {isColVisible("actions") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Actions
+ </th>
+ )}
+ </tr>
+ </thead>
 
           {/* Table Body */}
-          <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
             {loading ? (
               <tr>
                 <td
@@ -453,14 +453,14 @@ export default function PurchaseChallanTable({
                   >
                     {/* 1. No. */}
                     {isColVisible("no") && (
-                      <td className="px-3.5 py-3 text-center text-slate-500 dark:text-slate-400 font-semibold">
+                      <td className="px-3.5 py-3 text-left text-slate-500 dark:text-slate-400 font-semibold">
                         {(page - 1) * limit + idx + 1}
                       </td>
                     )}
 
                     {/* 2. Checkbox */}
                     {isColVisible("checkbox") && (
-                      <td className="px-3 py-3 text-center">
+                      <td className="px-3 py-3 text-left">
                         <input aria-label="Select item"
                           type="checkbox"
                           checked={isSelected}
@@ -473,7 +473,7 @@ export default function PurchaseChallanTable({
 
                     {/* 3. Challan No. */}
                     {isColVisible("challanNo") && (
-                      <td className="px-4 py-3 font-bold font-mono text-slate-900 dark:text-white">
+                      <td className="px-4 py-3 font-bold font-mono text-slate-900 dark:text-white text-left">
                         <span className="inline-flex items-center px-2.5 py-1 rounded-xl bg-slate-100 text-slate-900 font-bold border border-slate-200 dark:bg-white/[0.06] dark:text-[#E8C16D] dark:border-white/[0.1]">
                           {ch.challanNo}
                         </span>
@@ -482,7 +482,7 @@ export default function PurchaseChallanTable({
 
                     {/* 4. Lot No. & Product SKU (Single display: Lot or SKU) */}
                     {isColVisible("lotSku") && (
-                      <td className="px-4 py-3 whitespace-nowrap">
+                      <td className="px-4 py-3 whitespace-nowrap text-left">
                         {(() => {
                           const display = getLotOrSkuDisplay(ch);
                           return (
@@ -499,7 +499,7 @@ export default function PurchaseChallanTable({
 
                     {/* 5. Date. */}
                     {isColVisible("date") && (
-                      <td className="px-4 py-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      <td className="px-4 py-3 text-slate-600 dark:text-slate-300 whitespace-nowrap text-left">
                         {new Date(ch.challanDate).toLocaleDateString("en-IN", {
                           day: "2-digit",
                           month: "2-digit",
@@ -510,7 +510,7 @@ export default function PurchaseChallanTable({
 
                     {/* 6. Party. */}
                     {isColVisible("party") && (
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3 text-left">
                         <div className="font-semibold text-slate-900 dark:text-white">
                           {ch.supplierName}
                         </div>
@@ -524,7 +524,7 @@ export default function PurchaseChallanTable({
 
                     {/* 7. Contact No. */}
                     {isColVisible("contact") && (
-                      <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
+                      <td className="px-4 py-3 text-slate-600 dark:text-slate-300 text-left">
                         {ch.contactNo || (
                           <span className="text-slate-300 dark:text-slate-600">-</span>
                         )}
@@ -533,7 +533,7 @@ export default function PurchaseChallanTable({
 
                     {/* 8. Party Challan No. */}
                     {isColVisible("partyChallanNo") && (
-                      <td className="px-4 py-3 text-slate-600 dark:text-slate-300 font-mono">
+                      <td className="px-4 py-3 text-slate-600 dark:text-slate-300 font-mono text-left">
                         {(() => {
                           const partyNo = getPartyChallanDisplay(ch);
                           return partyNo ? (
@@ -549,7 +549,7 @@ export default function PurchaseChallanTable({
 
                     {/* 9. Total Qty. */}
                     {isColVisible("totalQty") && (
-                      <td className="px-4 py-3 text-center">
+                      <td className="px-4 py-3 text-left">
                         <span className="inline-flex items-center justify-center min-w-[32px] px-2 py-0.5 rounded-full text-xs font-bold bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                           {ch.totalReceivedQty}
                         </span>
@@ -558,7 +558,7 @@ export default function PurchaseChallanTable({
 
                     {/* 10. Challan For. */}
                     {isColVisible("challanFor") && (
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3 text-left">
                         <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 dark:bg-white/[0.05] dark:text-slate-300">
                           {ch.challanFor}
                         </span>
@@ -567,7 +567,7 @@ export default function PurchaseChallanTable({
 
                     {/* 11. Prepared By. */}
                     {isColVisible("preparedBy") && (
-                      <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
+                      <td className="px-4 py-3 text-slate-600 dark:text-slate-300 text-left">
                         {ch.preparedBy || (
                           <span className="text-slate-300 dark:text-slate-600">-</span>
                         )}
@@ -576,7 +576,7 @@ export default function PurchaseChallanTable({
 
                     {/* 12. Status */}
                     {isColVisible("status") && (
-                      <td className="px-4 py-3 text-center whitespace-nowrap">
+                      <td className="px-4 py-3 text-left whitespace-nowrap">
                         {isPending ? (
                           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                             <Clock className="h-3 w-3" />
@@ -593,8 +593,8 @@ export default function PurchaseChallanTable({
 
                     {/* 13. Actions */}
                     {isColVisible("actions") && (
-                      <td className="px-4 py-3 text-center">
-                        <div className="flex items-center justify-center gap-1">
+                      <td className="px-4 py-3 text-left">
+                        <div className="flex items-center justify-start gap-1">
                           {onView && (
                             <button
                               type="button"
@@ -656,18 +656,18 @@ export default function PurchaseChallanTable({
 
           {/* Table Summary Footer matching Image 2 */}
           {!loading && paginatedChallans.length > 0 && showAggregations !== false && (
-            <tfoot className="border-t-2 border-[#E7E0D2] dark:border-white/[0.1] bg-slate-50/80 dark:bg-[#080B11]/90 font-bold text-xs select-none">
+            <tfoot className="border-t-2 border-[#E7E0D2] dark:border-white/[0.1] bg-slate-50/80 dark:bg-[#080B11]/90 font-bold text-xs sm:text-sm select-none">
               <tr>
                 {prefixSpan > 0 && (
                   <td
                     colSpan={prefixSpan}
-                    className="px-4 py-3 text-right text-slate-700 dark:text-slate-200 font-bold uppercase tracking-wider"
+                    className="px-4 py-3 text-left text-slate-700 dark:text-slate-200 font-bold uppercase tracking-wider"
                   >
                     Sum.
                   </td>
                 )}
                 {isColVisible("totalQty") && (
-                  <td className="px-4 py-3 text-center font-bold text-slate-900 dark:text-[#E8C16D] font-mono text-xs">
+                  <td className="px-4 py-3 text-left font-bold text-slate-900 dark:text-[#E8C16D] font-mono text-xs sm:text-sm">
                     {calculatedSum.toFixed(2)}
                   </td>
                 )}

@@ -267,7 +267,7 @@ const ScannerInput = ({ camera, recorder, scanner }: ScannerInputProps) => {
               floatingLabel={false}
               placeholder="Scan tracking ID with scanner (Manual typing disabled)..."
               containerClassName="space-y-0"
-              className="!h-11 sm:!h-12 w-full px-3.5 sm:px-4 bg-white dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white font-mono font-bold text-xs sm:text-sm border-2 border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D] outline-none shadow-xs rounded-xl sm:rounded-2xl placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 cursor-default"
+              className="!h-11 sm:!h-12 w-full px-3.5 sm:px-4 bg-white dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white font-mono font-bold text-xs sm:text-sm border-2 border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D] outline-none shadow-xs rounded-2xl placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 cursor-default"
             />
           </div>
 
@@ -275,7 +275,7 @@ const ScannerInput = ({ camera, recorder, scanner }: ScannerInputProps) => {
             type="button"
             onClick={() => handleSubmit()}
             disabled={isProcessing || !trackingId.trim()}
-            className="h-11 sm:h-12 shrink-0 flex items-center justify-center gap-2 bg-[#0A0E1A] dark:bg-[#080B11] hover:bg-[#161D2E] dark:hover:bg-[#131926] border border-[#0A0E1A] dark:border-white/[0.08] px-4 sm:px-5 font-semibold text-xs sm:text-sm text-white dark:text-[#E8C16D] transition disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer shadow-xs rounded-xl sm:rounded-2xl"
+            className="h-11 sm:h-12 shrink-0 flex items-center justify-center gap-2 bg-[#0A0E1A] dark:bg-[#080B11] hover:bg-[#161D2E] dark:hover:bg-[#131926] border border-[#0A0E1A] dark:border-white/[0.08] px-4 sm:px-5 font-semibold text-xs sm:text-sm text-white dark:text-[#E8C16D] transition disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer shadow-xs rounded-2xl"
           >
             <span>Submit</span>
             <Send className="h-3.5 w-3.5" />

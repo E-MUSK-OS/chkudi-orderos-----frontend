@@ -567,17 +567,17 @@ export default function CreateCuttingReturnView() {
     >
       <div className="space-y-4 font-sans min-w-0 w-full">
         {/* 1. Top Header Bar */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
                 <Scissors className="w-5 h-5" />
               </div>
-              <div>
-                <h1 className="text-lg sm:text-xl font-black text-[#0A0E1A] dark:text-white tracking-tight">
+              <div className="space-y-1.5 min-w-0">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Return [ Cutting ]
                 </h1>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                   In House • Cutting Return
                 </p>
               </div>
@@ -589,13 +589,13 @@ export default function CreateCuttingReturnView() {
                 onClick={() =>
                   router.push("/dashboard/production/in-house/cutting/return")
                 }
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer min-h-[40px] w-full sm:w-auto whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer min-h-[40px] w-full sm:w-auto whitespace-nowrap"
               >
                 <ArrowLeft className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
                 <span>Back to List</span>
               </button>
 
-              <div className="h-10 px-2 sm:px-3.5 rounded-xl sm:rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-[10.5px] sm:text-sm flex items-center justify-center whitespace-nowrap select-all w-full sm:w-auto">
+              <div className="h-10 sm:h-11 px-2 sm:px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-[10.5px] sm:text-sm flex items-center justify-center whitespace-nowrap select-all w-full sm:w-auto">
                 {cprNo}
               </div>
 
@@ -607,7 +607,7 @@ export default function CreateCuttingReturnView() {
                   placeholder="YYYY-MM-DD"
                   dateFormat="yyyy-MM-dd"
                   className="w-full"
-                  buttonClassName="h-9 sm:h-10 px-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
             </div>
@@ -620,7 +620,7 @@ export default function CreateCuttingReturnView() {
             <button
               type="button"
               onClick={() => setBundleModeModalOpen(true)}
-              className="inline-flex items-center gap-2 sm:gap-2.5 h-9 px-3 sm:px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[11px] sm:text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 sm:gap-2.5 h-10 sm:h-11 px-3 sm:px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[11px] sm:text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer whitespace-nowrap"
               title="Change Bundle Generation Mode"
             >
               <span className="w-2 h-2 rounded-full bg-slate-400" />
@@ -642,7 +642,7 @@ export default function CreateCuttingReturnView() {
                     setJobWorkRemarks("");
                     setJobWorkModalOpen(true);
                   }}
-                  className="ml-auto xl:ml-0 inline-flex items-center gap-1.5 sm:gap-2 h-9 px-3 sm:px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[11px] sm:text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition-all whitespace-nowrap"
+                  className="ml-auto xl:ml-0 inline-flex items-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-3 sm:px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[11px] sm:text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition-all whitespace-nowrap"
                 >
                   <Send className="w-3.5 h-3.5 text-slate-400" />
                   <span>Send to Job Work</span>
@@ -766,37 +766,37 @@ export default function CreateCuttingReturnView() {
               </div>
 
               <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
-                <table className="w-full text-left border-collapse table-auto">
+                <table className="w-full text-left border-collapse table-auto font-sans">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                      <th className="py-2.5 px-3 text-center w-12">No.</th>
-                      <th className="py-2.5 px-2.5 w-10 text-center">
-                        <input
-                          type="checkbox"
-                          checked={allBatchesSelected}
-                          onChange={(e) =>
-                            setBundles((prev) =>
-                              prev.map((b) => ({
-                                ...b,
-                                selected: e.target.checked,
-                              }))
-                            )
-                          }
-                          className="h-3.5 w-3.5 rounded accent-[#E8C16D] cursor-pointer"
-                        />
-                      </th>
-                      <th className="py-2.5 px-3">Batch No.</th>
-                      <th className="py-2.5 px-3">Date.</th>
-                      <th className="py-2.5 px-3 text-right">No. of Taka.</th>
-                      <th className="py-2.5 px-3 text-right">No. of Layer.</th>
-                      <th className="py-2.5 px-3 text-right">Layer / Pcs.</th>
-                      <th className="py-2.5 px-3 text-center">
-                        Layer Configuration.
-                      </th>
-                      <th className="py-2.5 px-3 text-right">Cut Qty.</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-10 text-left">
+ <input
+ type="checkbox"
+ checked={allBatchesSelected}
+ onChange={(e) =>
+ setBundles((prev) =>
+ prev.map((b) => ({
+ ...b,
+ selected: e.target.checked,
+ }))
+ )
+ }
+ className="h-3.5 w-3.5 rounded accent-[#E8C16D] cursor-pointer"
+ />
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Batch No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Date.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">No. of Taka.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">No. of Layer.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Layer / Pcs.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">
+ Layer Configuration.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Cut Qty.</th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                     {loading ? (
                       <tr>
                         <td
@@ -823,10 +823,10 @@ export default function CreateCuttingReturnView() {
                           key={idx}
                           className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                         >
-                          <td className="py-2.5 px-3 text-center font-mono text-slate-400">
+                          <td className="py-2.5 px-3 text-left font-mono text-slate-400">
                             {idx + 1}
                           </td>
-                          <td className="py-2.5 px-2.5 text-center">
+                          <td className="py-2.5 px-2.5 text-left">
                             <input
                               type="checkbox"
                               checked={row.selected !== false}
@@ -842,25 +842,25 @@ export default function CreateCuttingReturnView() {
                               className="h-3.5 w-3.5 rounded accent-[#E8C16D] cursor-pointer"
                             />
                           </td>
-                          <td className="py-2.5 px-3 font-mono font-bold text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-3 font-mono font-bold text-[#0A0E1A] dark:text-white text-left">
                             {row.batchNo || row.bundleNo || "-"}
                           </td>
-                          <td className="py-2.5 px-3 font-mono text-[11px] text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                          <td className="py-2.5 px-3 font-mono text-[11px] text-slate-600 dark:text-slate-300 whitespace-nowrap text-left">
                             {fmtDateTime(row.date || returnDate)}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-3 text-left font-mono text-[#0A0E1A] dark:text-white">
                             {Number(row.noOfTaka ?? 1)}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                             {Number(row.noOfLayer ?? 0)}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-3 text-left font-mono text-[#0A0E1A] dark:text-white">
                             <div>{Number(row.layerPerPcs ?? 1)}</div>
                             <div className="text-[9px] font-sans text-slate-400">
                               PCS
                             </div>
                           </td>
-                          <td className="py-2.5 px-3 text-center">
+                          <td className="py-2.5 px-3 text-left">
                             <button
                               type="button"
                               onClick={() => setConfigModalRow(row)}
@@ -870,7 +870,7 @@ export default function CreateCuttingReturnView() {
                               <ListChecks className="w-3.5 h-3.5" />
                             </button>
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
+                          <td className="py-2.5 px-3 text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
                             <div>{Number(row.cutQty ?? row.returnQty ?? 0)}</div>
                             <div className="text-[9px] font-sans font-normal text-slate-400">
                               PCS
@@ -892,54 +892,54 @@ export default function CreateCuttingReturnView() {
                 </h2>
 
                 <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
-                  <table className="w-full text-left border-collapse min-w-[920px]">
+                  <table className="w-full text-left border-collapse min-w-[920px] font-sans">
                     <thead>
-                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                        <th className="py-2.5 px-3 text-center w-12">No.</th>
-                        <th className="py-2.5 px-3 w-20">Size</th>
-                        <th className="py-2.5 px-3 text-right">
-                          <span className="inline-flex items-center gap-1 justify-end">
-                            <Calculator className="w-3 h-3" />
-                            Order Qty.
-                          </span>
-                        </th>
-                        <th className="py-2.5 px-3 text-right">
-                          <span className="inline-flex items-center gap-1 justify-end">
-                            <Calculator className="w-3 h-3" />
-                            Pending Qty.
-                          </span>
-                        </th>
-                        <th className="py-2.5 px-3 text-center w-20">
-                          Detail.
-                        </th>
-                        <th className="py-2.5 px-3 text-right">
-                          <span className="inline-flex items-center gap-1 justify-end">
-                            <Calculator className="w-3 h-3" />
-                            Bundle Count.
-                          </span>
-                        </th>
-                        <th className="py-2.5 px-3 text-right">
-                          <span className="inline-flex items-center gap-1 justify-end">
-                            <Calculator className="w-3 h-3" />
-                            Received Qty.
-                          </span>
-                        </th>
-                        <th className="py-2.5 px-3 text-right">
-                          <span className="inline-flex items-center gap-1 justify-end">
-                            <Calculator className="w-3 h-3" />
-                            Short Qty.
-                          </span>
-                        </th>
-                        <th className="py-2.5 px-3 text-right w-24">Rate.</th>
-                        <th className="py-2.5 px-3 text-right">Amount.</th>
-                        <th className="py-2.5 px-2 w-10 text-center" />
-                        <th className="py-2.5 px-2 w-10 text-center">
-                          <Printer className="w-3.5 h-3.5 mx-auto text-slate-400" />
-                        </th>
-                      </tr>
-                    </thead>
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-20 text-left">Size</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">
+ <span className="inline-flex items-center gap-1 justify-start">
+ <Calculator className="w-3 h-3" />
+ Order Qty.
+ </span>
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">
+ <span className="inline-flex items-center gap-1 justify-start">
+ <Calculator className="w-3 h-3" />
+ Pending Qty.
+ </span>
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-20">
+ Detail.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">
+ <span className="inline-flex items-center gap-1 justify-start">
+ <Calculator className="w-3 h-3" />
+ Bundle Count.
+ </span>
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">
+ <span className="inline-flex items-center gap-1 justify-start">
+ <Calculator className="w-3 h-3" />
+ Received Qty.
+ </span>
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">
+ <span className="inline-flex items-center gap-1 justify-start">
+ <Calculator className="w-3 h-3" />
+ Short Qty.
+ </span>
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-24">Rate.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Amount.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-10 text-left" />
+ <th className="py-2.5 sm:py-3 px-2 w-10 text-left">
+ <Printer className="w-3.5 h-3.5 mx-auto text-slate-400" />
+ </th>
+ </tr>
+ </thead>
 
-                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+                    <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                       {sizeDetails.map((row, idx) => {
                         const hasEntries = (row.bundleEntries?.length || 0) > 0;
                         return (
@@ -947,25 +947,25 @@ export default function CreateCuttingReturnView() {
                             key={idx}
                             className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                           >
-                            <td className="py-2.5 px-3 text-center font-mono text-slate-400">
+                            <td className="py-2.5 px-3 text-left font-mono text-slate-400">
                               {idx + 1}
                             </td>
-                            <td className="py-2.5 px-3 font-bold text-[#0A0E1A] dark:text-white">
+                            <td className="py-2.5 px-3 font-bold text-[#0A0E1A] dark:text-white text-left">
                               {row.size}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                            <td className="py-2.5 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                               <div>{row.orderQty}</div>
                               <div className="text-[9px] font-sans font-normal text-slate-400">
                                 PCS
                               </div>
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                            <td className="py-2.5 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                               <div>{row.pendingQty}</div>
                               <div className="text-[9px] font-sans font-normal text-slate-400">
                                 PCS
                               </div>
                             </td>
-                            <td className="py-2.5 px-3 text-center">
+                            <td className="py-2.5 px-3 text-left">
                               <button
                                 type="button"
                                 onClick={() => {
@@ -986,22 +986,22 @@ export default function CreateCuttingReturnView() {
                                 <ListChecks className="w-3.5 h-3.5" />
                               </button>
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                            <td className="py-2.5 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                               {row.bundleCount}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                            <td className="py-2.5 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                               <div>{row.receivedQty}</div>
                               <div className="text-[9px] font-sans font-normal text-slate-400">
                                 PCS
                               </div>
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                            <td className="py-2.5 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                               <div>{row.shortQty}</div>
                               <div className="text-[9px] font-sans font-normal text-slate-400">
                                 PCS
                               </div>
                             </td>
-                            <td className="py-2.5 px-3 text-right">
+                            <td className="py-2.5 px-3 text-left">
                               <input
                                 type="number"
                                 min={0}
@@ -1015,10 +1015,10 @@ export default function CreateCuttingReturnView() {
                                 className="w-20 h-8 px-2 text-xs text-right font-mono rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                               />
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                               ₹ {Number(row.amount || 0).toFixed(2)}
                             </td>
-                            <td className="py-2.5 px-2 text-center">
+                            <td className="py-2.5 px-2 text-left">
                               <button
                                 type="button"
                                 onClick={() => removeSizeRow(idx)}
@@ -1027,7 +1027,7 @@ export default function CreateCuttingReturnView() {
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
                             </td>
-                            <td className="py-2.5 px-2 text-center">
+                            <td className="py-2.5 px-2 text-left">
                               <button
                                 type="button"
                                 disabled={!isEditing}
@@ -1060,43 +1060,43 @@ export default function CreateCuttingReturnView() {
                     </tbody>
 
                     <tfoot>
-                      <tr className="bg-[#FEFAEE]/70 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold text-[#0A0E1A] dark:text-white">
-                        <td colSpan={2} className="py-2.5 px-3">
+                      <tr className="bg-[#FEFAEE]/70 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
+                        <td colSpan={2} className="py-3 sm:py-3.5.5 px-3">
                           Total. {sizeDetails.length}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                           <span className="text-slate-400 mr-1.5 font-sans font-semibold">
                             Sum.
                           </span>
                           {sizeSums.orderQty.toFixed(2)}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                           <span className="text-slate-400 mr-1.5 font-sans font-semibold">
                             Sum.
                           </span>
                           {sizeSums.pendingQty.toFixed(2)}
                         </td>
                         <td />
-                        <td className="py-2.5 px-3 text-right font-mono">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                           <span className="text-slate-400 mr-1.5 font-sans font-semibold">
                             Sum.
                           </span>
                           {sizeSums.bundleCount.toFixed(2)}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                           <span className="text-slate-400 mr-1.5 font-sans font-semibold">
                             Sum.
                           </span>
                           {sizeSums.receivedQty.toFixed(2)}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                           <span className="text-slate-400 mr-1.5 font-sans font-semibold">
                             Sum.
                           </span>
                           {sizeSums.shortQty.toFixed(2)}
                         </td>
                         <td />
-                        <td className="py-2.5 px-3 text-right font-mono text-[#B88728] dark:text-[#E8C16D]">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono text-[#B88728] dark:text-[#E8C16D]">
                           ₹ {sizeSums.amount.toFixed(2)}
                         </td>
                         <td colSpan={2} />
@@ -1123,7 +1123,7 @@ export default function CreateCuttingReturnView() {
                         placeholder="Status"
                         usePortal
                         className="w-28"
-                        buttonClassName={`w-full justify-between h-9 px-3 text-xs font-bold rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
+                        buttonClassName={`w-full justify-between h-10 sm:h-11 px-3 text-xs font-bold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
                           cuttingOrderStatus === "Open"
                             ? "text-emerald-600 dark:text-emerald-400"
                             : cuttingOrderStatus === "Closed"
@@ -1143,7 +1143,7 @@ export default function CreateCuttingReturnView() {
                       value={preparedBy}
                       onChange={(e) => setPreparedBy(e.target.value)}
                       placeholder="Prepared By"
-                      className="h-9 w-36 px-3 text-xs font-semibold rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                      className="h-10 sm:h-11 w-36 px-3 text-xs font-semibold rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </div>
 
@@ -1159,7 +1159,7 @@ export default function CreateCuttingReturnView() {
                       searchable
                       usePortal
                       className="w-36"
-                      buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                      buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                     />
                   </div>
 
@@ -1172,7 +1172,7 @@ export default function CreateCuttingReturnView() {
                       value={remarks}
                       onChange={(e) => setRemarks(e.target.value)}
                       placeholder="Write remarks"
-                      className="w-full h-9 px-3 text-xs rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                      className="w-full h-10 sm:h-11 px-3 text-xs rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </div>
                 </div>
@@ -1183,7 +1183,7 @@ export default function CreateCuttingReturnView() {
                       type="button"
                       onClick={handleDelete}
                       disabled={deleting || saving}
-                      className="inline-flex items-center justify-center gap-2 h-9 sm:h-10 px-5 rounded-xl sm:rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm cursor-pointer disabled:opacity-50"
                     >
                       <Trash2 className="w-4 h-4" />
                       <span>{deleting ? "Deleting..." : "Delete"}</span>
@@ -1193,7 +1193,7 @@ export default function CreateCuttingReturnView() {
                     type="button"
                     onClick={handleSave}
                     disabled={saving || deleting}
-                    className="inline-flex items-center justify-center gap-2 h-9 sm:h-10 px-6 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm cursor-pointer disabled:opacity-50"
                   >
                     <Save className="w-4 h-4" />
                     <span>
@@ -1236,7 +1236,7 @@ export default function CreateCuttingReturnView() {
                   options={WORKSITE_OPTIONS}
                   usePortal
                   className="w-24 sm:w-28"
-                  buttonClassName="w-full justify-between h-8 px-2 sm:px-2.5 text-xs font-semibold rounded-lg border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
+                  buttonClassName="w-full justify-between h-8 px-2 sm:px-2.5 text-xs font-semibold rounded-xl border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
                 />
                 <button
                   type="button"
@@ -1259,7 +1259,7 @@ export default function CreateCuttingReturnView() {
                       <button
                         type="button"
                         onClick={() => setPartyDropdownOpen((o) => !o)}
-                        className={`w-full h-9 sm:h-10 px-3.5 flex items-center justify-between rounded-xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${
+                        className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${
                           partyDropdownOpen
                             ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
                             : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
@@ -1274,7 +1274,7 @@ export default function CreateCuttingReturnView() {
                     <button
                       type="button"
                       onClick={() => setLedgerModalOpen(true)}
-                      className="h-9 w-9 sm:h-10 sm:w-10 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
+                      className="h-10 w-10 sm:h-11 sm:w-11 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
                       title="Add New Master / Party"
                     >
                       <UserPlus className="w-4 h-4" />
@@ -1332,7 +1332,7 @@ export default function CreateCuttingReturnView() {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="w-full h-20 sm:w-28 sm:h-28 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] flex items-center justify-center shrink-0">
-                    <User className="w-10 h-10 text-slate-300 dark:text-slate-600" />
+                    <User className="w-10 h-10 sm:h-11 text-slate-300 dark:text-slate-600" />
                   </div>
                   <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
                     <div className="rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] px-3 py-2">
@@ -1373,13 +1373,13 @@ export default function CreateCuttingReturnView() {
                         value={drawerLotSearch}
                         onChange={(e) => setDrawerLotSearch(e.target.value)}
                         placeholder="Global search..."
-                        className="w-full h-8 pl-8 pr-3 text-xs rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white outline-none focus:border-[#E8C16D]"
+                        className="w-full h-10 sm:h-11 pl-9 pr-3.5 text-xs sm:text-sm rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </div>
                     <button
                       type="button"
                       onClick={() => setDrawerLotSearch("")}
-                      className="h-8 w-8 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                      className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                       title="Reset search"
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -1387,18 +1387,18 @@ export default function CreateCuttingReturnView() {
                   </div>
 
                   <div className="max-h-64 overflow-y-auto rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] custom-scrollbar">
-                    <table className="w-full text-left border-collapse text-xs">
-                      <thead className="sticky top-0 bg-[#FEFAEE] dark:bg-[#0D1322] border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                        <tr>
-                          <th className="py-2 px-2.5 text-center w-10">No.</th>
-                          <th className="py-2 px-2.5 text-center w-16">
-                            Select
-                          </th>
-                          <th className="py-2 px-2">Lot No.</th>
-                          <th className="py-2 px-2.5 text-right">Qty</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05]">
+                    <table className="w-full text-left border-collapse text-xs font-sans">
+                      <thead className="sticky top-0 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-16">
+ Select
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 text-left">Lot No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Qty</th>
+ </tr>
+ </thead>
+                      <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                         {filteredDrawerLots.length === 0 ? (
                           <tr>
                             <td
@@ -1422,10 +1422,10 @@ export default function CreateCuttingReturnView() {
                                     : "hover:bg-slate-50 dark:hover:bg-white/[0.03]"
                                 }`}
                               >
-                                <td className="py-2.5 px-2.5 text-center font-mono text-slate-400">
+                                <td className="py-2.5 px-2.5 text-left font-mono text-slate-400">
                                   {idx + 1}
                                 </td>
-                                <td className="py-2.5 px-2.5 text-center">
+                                <td className="py-2.5 px-2.5 text-left">
                                   <button
                                     type="button"
                                     onClick={() =>
@@ -1441,7 +1441,7 @@ export default function CreateCuttingReturnView() {
                                     <CheckCircle2 className="w-4 h-4" />
                                   </button>
                                 </td>
-                                <td className="py-2.5 px-2">
+                                <td className="py-2.5 px-2 text-left">
                                   <div className="font-mono font-bold text-slate-900 dark:text-white">
                                     {l.lotNo}
                                   </div>
@@ -1449,7 +1449,7 @@ export default function CreateCuttingReturnView() {
                                     SKU. {l.productSku || "-"}
                                   </div>
                                 </td>
-                                <td className="py-2.5 px-2.5 text-right font-mono font-bold text-slate-900 dark:text-white">
+                                <td className="py-2.5 px-2.5 text-left font-mono font-bold text-slate-900 dark:text-white">
                                   <div>{l.totalQty || 0}</div>
                                   <div className="text-[9px] font-normal text-slate-400">
                                     PCS
@@ -1524,7 +1524,7 @@ export default function CreateCuttingReturnView() {
                   <button
                     type="button"
                     onClick={() => handleConfirmBundleMode("Manual")}
-                    className={`h-10 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                    className={`h-10 sm:h-11 rounded-2xl border text-xs font-bold transition-all cursor-pointer ${
                       bundleMode === "Manual"
                         ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#23262F] text-[#0A0E1A] dark:text-white"
                         : "border-[#E7E0D2] dark:border-white/[0.15] bg-transparent text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
@@ -1535,7 +1535,7 @@ export default function CreateCuttingReturnView() {
                   <button
                     type="button"
                     onClick={() => handleConfirmBundleMode("Auto")}
-                    className="h-10 rounded-xl bg-[#E8C16D] hover:bg-[#d4af5a] dark:bg-white dark:hover:bg-slate-100 text-[#0A0E1A] text-xs font-bold transition-all cursor-pointer"
+                    className="h-10 sm:h-11 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] dark:bg-white dark:hover:bg-slate-100 text-[#0A0E1A] text-xs font-bold transition-all cursor-pointer"
                   >
                     Auto
                   </button>
@@ -1631,30 +1631,30 @@ export default function CreateCuttingReturnView() {
 
                     <div className="p-5">
                       <div className="overflow-x-auto rounded-xl border border-[#E7E0D2] dark:border-white/[0.08]">
-                        <table className="w-full text-left border-collapse">
+                        <table className="w-full text-left border-collapse font-sans">
                           <thead>
-                            <tr className="bg-[#FEFAEE] dark:bg-[#0D1322] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[11px] font-bold">
-                              <th className="py-2.5 px-3 text-center text-[#6A4D1D] dark:text-white">
-                                Production Target
-                              </th>
-                              {sizeCols.map((sz) => (
-                                <th
-                                  key={sz}
-                                  className={`py-2.5 px-3 text-center ${
-                                    colTotals[sz] > 0
-                                      ? "text-emerald-600 dark:text-emerald-400"
-                                      : "text-[#6A4D1D] dark:text-slate-300"
-                                  }`}
-                                >
-                                  {sz}
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.06]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 text-left text-[#6A4D1D] dark:text-white">
+ Production Target
+ </th>
+ {sizeCols.map((sz) => (
+ <th
+ key={sz}
+ className={`py-2.5 sm:py-3 px-3 text-left ${
+ colTotals[sz] > 0
+ ? "text-emerald-600 dark:text-emerald-400"
+ : "text-[#6A4D1D] dark:text-slate-300"
+ }`}
+ >
+ {sz}
+ </th>
+ ))}
+ </tr>
+ </thead>
+                          <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                             {targetLots.map((tl) => (
                               <tr key={tl.lotNo}>
-                                <td className="py-2.5 px-3 whitespace-nowrap">
+                                <td className="py-2.5 px-3 whitespace-nowrap text-left">
                                   <span className="font-mono font-bold text-[#0A0E1A] dark:text-white">
                                     {tl.lotNo}
                                   </span>{" "}
@@ -1665,7 +1665,7 @@ export default function CreateCuttingReturnView() {
                                 {sizeCols.map((sz) => (
                                   <td
                                     key={sz}
-                                    className="py-2 px-2 text-center"
+                                    className="py-2 px-2 text-left"
                                   >
                                     <span className="inline-flex items-center justify-center w-11 h-8 rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] font-mono font-bold text-[#0A0E1A] dark:text-white">
                                       {getCellVal(tl.lotNo, sz)}
@@ -1677,11 +1677,11 @@ export default function CreateCuttingReturnView() {
                           </tbody>
                           <tfoot>
                             <tr className="border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#0D1322] font-bold text-[#0A0E1A] dark:text-white">
-                              <td className="py-2.5 px-3 text-center">Total</td>
+                              <td className="py-3 sm:py-3.5.5 px-3 text-left">Total</td>
                               {sizeCols.map((sz) => (
                                 <td
                                   key={sz}
-                                  className="py-2.5 px-3 text-center font-mono"
+                                  className="py-3 sm:py-3.5.5 px-3 text-left font-mono"
                                 >
                                   {colTotals[sz]}
                                 </td>
@@ -1931,32 +1931,32 @@ export default function CreateCuttingReturnView() {
                       </div>
 
                       <div className="max-h-64 overflow-y-auto overflow-x-auto rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] custom-scrollbar">
-                        <table className="w-full text-left border-collapse">
-                          <thead className="sticky top-0 bg-[#FEFAEE] dark:bg-[#1D2028] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-slate-200 whitespace-nowrap">
-                            <tr>
-                              <th className="py-2.5 px-3 text-center w-12">
-                                No.
-                              </th>
-                              <th className="py-2.5 px-3">Bundle No.</th>
-                              <th className="py-2.5 px-3 text-right w-24">
-                                Qty.
-                              </th>
-                              <th className="py-2.5 px-3 text-right w-24">
-                                Short Qty.
-                              </th>
-                              <th className="py-2.5 px-3">Remark.</th>
-                              <th className="py-2.5 px-2 w-10 text-center" />
-                              <th className="py-2.5 px-3 text-center w-14">
-                                Print
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.06]">
+                        <table className="w-full text-left border-collapse font-sans">
+                          <thead className="sticky top-0 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-slate-200 whitespace-nowrap">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-12">
+ No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Bundle No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-24">
+ Qty.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-24">
+ Short Qty.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Remark.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-10 text-left" />
+ <th className="py-2.5 sm:py-3 px-3 text-left w-14">
+ Print
+ </th>
+ </tr>
+ </thead>
+                          <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                             {bundleDraft.length === 0 ? (
                               <tr>
                                 <td colSpan={7} className="py-10 text-center">
                                   <div className="flex flex-col items-center justify-center gap-2 text-slate-400">
-                                    <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
+                                    <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
                                       <ClipboardList className="w-5 h-5" />
                                     </div>
                                     <p className="text-xs font-medium">
@@ -1968,10 +1968,10 @@ export default function CreateCuttingReturnView() {
                             ) : (
                               bundleDraft.map((b, bIdx) => (
                                 <tr key={bIdx}>
-                                  <td className="py-2 px-3 text-center font-mono text-slate-400">
+                                  <td className="py-2 px-3 text-left font-mono text-slate-400">
                                     {bIdx + 1}
                                   </td>
-                                  <td className="py-2 px-2">
+                                  <td className="py-2 px-2 text-left">
                                     <input
                                       type="text"
                                       value={b.bundleNo}
@@ -1983,7 +1983,7 @@ export default function CreateCuttingReturnView() {
                                       className="w-24 h-7 px-2 text-xs font-mono font-bold rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                                     />
                                   </td>
-                                  <td className="py-2 px-2">
+                                  <td className="py-2 px-2 text-left">
                                     <input
                                       type="number"
                                       min={0}
@@ -2003,7 +2003,7 @@ export default function CreateCuttingReturnView() {
                                       className="w-20 h-7 px-2 text-xs text-right font-mono font-bold rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                                     />
                                   </td>
-                                  <td className="py-2 px-2">
+                                  <td className="py-2 px-2 text-left">
                                     <input
                                       type="number"
                                       min={0}
@@ -2018,7 +2018,7 @@ export default function CreateCuttingReturnView() {
                                       className="w-20 h-7 px-2 text-xs text-right font-mono rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                                     />
                                   </td>
-                                  <td className="py-2 px-2">
+                                  <td className="py-2 px-2 text-left">
                                     <input
                                       type="text"
                                       value={b.remark}
@@ -2031,7 +2031,7 @@ export default function CreateCuttingReturnView() {
                                       className="w-24 h-7 px-2 text-xs rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                                     />
                                   </td>
-                                  <td className="py-2 px-2 text-center">
+                                  <td className="py-2 px-2 text-left">
                                     <button
                                       type="button"
                                       onClick={() =>
@@ -2044,7 +2044,7 @@ export default function CreateCuttingReturnView() {
                                       <Trash2 className="w-3.5 h-3.5" />
                                     </button>
                                   </td>
-                                  <td className="py-2 px-2 text-center">
+                                  <td className="py-2 px-2 text-left">
                                     <button
                                       type="button"
                                       disabled={!isEditing}
@@ -2077,8 +2077,8 @@ export default function CreateCuttingReturnView() {
                           <tfoot>
                             <tr className="border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#1D2028] font-mono font-bold text-[#0A0E1A] dark:text-white">
                               <td colSpan={2} />
-                              <td className="py-2 px-3 text-right">{sumQty}</td>
-                              <td className="py-2 px-3 text-right">
+                              <td className="py-3 sm:py-3.5 px-3 text-left">{sumQty}</td>
+                              <td className="py-3 sm:py-3.5 px-3 text-left">
                                 {sumShort}
                               </td>
                               <td colSpan={3} />
@@ -2347,7 +2347,7 @@ export default function CreateCuttingReturnView() {
                         placeholder="Select Process"
                         usePortal
                         className="w-full"
-                        buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                        buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                       />
                     </div>
                     <div>
@@ -2361,7 +2361,7 @@ export default function CreateCuttingReturnView() {
                         placeholder="Worksite"
                         usePortal
                         className="w-full"
-                        buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                        buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                       />
                     </div>
                   </div>
@@ -2382,7 +2382,7 @@ export default function CreateCuttingReturnView() {
                         searchable
                         usePortal
                         className="w-full"
-                        buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                        buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                       />
                     </div>
                     <div>
@@ -2395,7 +2395,7 @@ export default function CreateCuttingReturnView() {
                         placeholder="YYYY-MM-DD"
                         dateFormat="yyyy-MM-dd"
                         className="w-full"
-                        buttonClassName="h-9 px-3 rounded-xl text-xs font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                        buttonClassName="h-10 sm:h-11 px-3 rounded-2xl text-xs font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                       />
                     </div>
                   </div>
@@ -2409,7 +2409,7 @@ export default function CreateCuttingReturnView() {
                       value={jobWorkRemarks}
                       onChange={(e) => setJobWorkRemarks(e.target.value)}
                       placeholder="Optional job work instructions..."
-                      className="w-full h-9 px-3 text-xs rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                      className="w-full h-10 sm:h-11 px-3 text-xs rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </div>
 
@@ -2446,7 +2446,7 @@ export default function CreateCuttingReturnView() {
                   <button
                     type="button"
                     onClick={() => setJobWorkModalOpen(false)}
-                    className="h-9 px-4 rounded-xl border border-slate-200 dark:border-white/[0.1] text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05] cursor-pointer"
+                    className="h-10 sm:h-11 px-4 rounded-xl border border-slate-200 dark:border-white/[0.1] text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05] cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -2454,7 +2454,7 @@ export default function CreateCuttingReturnView() {
                     type="button"
                     onClick={handleSendJobWork}
                     disabled={sendingJobWork}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] text-xs font-bold shadow-sm cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] text-xs font-bold shadow-sm cursor-pointer disabled:opacity-50"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>

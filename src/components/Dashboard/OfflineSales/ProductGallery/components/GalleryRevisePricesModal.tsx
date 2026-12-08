@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import type { Product } from "../../../Products/ManageProducts/types/product.types";
 import type { GalleryProductVariant } from "../types/gallery.types";
 
+import SearchBar from "@/components/ui/SearchBar";
 interface ProductPriceRow {
   productId: string;
   masterSku: string;
@@ -188,7 +189,7 @@ export default function GalleryRevisePricesModal({
         {/* Header */}
         <div className="px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-white/[0.08] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
               <IndianRupee className="h-5 w-5" />
             </div>
             <div>
@@ -214,25 +215,18 @@ export default function GalleryRevisePricesModal({
         <div className="p-4 border-b border-slate-100 dark:border-white/[0.06] bg-slate-50/60 dark:bg-[#0B0F17]/60 space-y-3">
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Search */}
-            <div className="relative flex-1 min-w-[200px]">
-              <Search
-                size={14}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
-              />
-              <input aria-label="Search SKU, name, category"
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search SKU, name, category..."
-                className="w-full h-9.5 pl-8 pr-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
-              />
-            </div>
+            <SearchBar
+              value={search}
+              onChange={setSearch}
+              placeholder="Search SKU, name, category..."
+              className="flex-1 min-w-[200px]"
+            />
 
             {/* In Stock Only Filter Toggle */}
             <button
               type="button"
               onClick={() => setInStockOnly((p) => !p)}
-              className={`h-9.5 px-3.5 rounded-xl text-xs font-bold border inline-flex items-center gap-2 transition-all cursor-pointer ${
+              className={`h-10 sm:h-11 px-3.5 rounded-2xl text-xs font-bold border inline-flex items-center gap-2 transition-all cursor-pointer ${
                 inStockOnly
                   ? "border-emerald-500/40 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30"
                   : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300"
@@ -266,7 +260,7 @@ export default function GalleryRevisePricesModal({
                 value={bulkRr}
                 onChange={(e) => setBulkRr(e.target.value)}
                 placeholder="0"
-                className="w-full h-9 pl-10 pr-2 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono font-bold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 sm:h-11 pl-10 pr-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono font-bold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
             <div className="relative w-28">
@@ -279,14 +273,14 @@ export default function GalleryRevisePricesModal({
                 value={bulkDr}
                 onChange={(e) => setBulkDr(e.target.value)}
                 placeholder="0"
-                className="w-full h-9 pl-10 pr-2 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono font-bold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 sm:h-11 pl-10 pr-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono font-bold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
             <button
               type="button"
               onClick={handleApplyBulk}
               disabled={selectedIds.length === 0}
-              className="h-9 px-3.5 rounded-xl text-xs font-bold border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#262014] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              className="h-10 sm:h-11 px-3.5 rounded-2xl text-xs font-bold border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#262014] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Apply to Selected
             </button>
@@ -295,30 +289,30 @@ export default function GalleryRevisePricesModal({
 
         {/* Table Body */}
         <div className="flex-1 overflow-y-auto custom-scrollbar">
-          <table className="w-full text-left border-collapse">
-            <thead className="sticky top-0 z-10 bg-slate-50 dark:bg-[#0B0F17] border-b border-slate-200/80 dark:border-white/[0.08] text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">
-              <tr>
-                <th className="py-2.5 px-4 w-10">
-                  <button
-                    type="button"
-                    onClick={toggleSelectAllVisible}
-                    className={`h-4.5 w-4.5 rounded-md border flex items-center justify-center transition-colors cursor-pointer ${
-                      allVisibleSelected
-                        ? "border-[#E8C16D] bg-[#E8C16D] text-[#0A0E1A]"
-                        : "border-slate-300 dark:border-white/20 bg-white dark:bg-[#0F1626]"
-                    }`}
-                  >
-                    {allVisibleSelected && <Check size={12} strokeWidth={3} />}
-                  </button>
-                </th>
-                <th className="py-2.5 px-3">Product / Master SKU</th>
-                <th className="py-2.5 px-3">Category</th>
-                <th className="py-2.5 px-3 text-center">Stock</th>
-                <th className="py-2.5 px-3 w-32">RR (₹)</th>
-                <th className="py-2.5 px-4 w-32">DR (₹)</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
+          <table className="w-full text-left border-collapse font-sans">
+            <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE]/80 dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-4 w-10 text-left">
+ <button
+ type="button"
+ onClick={toggleSelectAllVisible}
+ className={`h-4.5 w-4.5 rounded-md border flex items-center justify-center transition-colors cursor-pointer ${
+ allVisibleSelected
+ ? "border-[#E8C16D] bg-[#E8C16D] text-[#0A0E1A]"
+ : "border-slate-300 dark:border-white/20 bg-white dark:bg-[#0F1626]"
+ }`}
+ >
+ {allVisibleSelected && <Check size={12} strokeWidth={3} />}
+ </button>
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Product / Master SKU</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Category</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Stock</th>
+ <th className="py-2.5 sm:py-3 px-3 w-32 text-left">RR (₹)</th>
+ <th className="py-2.5 sm:py-3 px-4 w-32 text-left">DR (₹)</th>
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
               {filteredRows.length === 0 ? (
                 <tr>
                   <td
@@ -348,7 +342,7 @@ export default function GalleryRevisePricesModal({
                           : "hover:bg-slate-50/70 dark:hover:bg-white/[0.02]"
                       }`}
                     >
-                      <td className="py-2.5 px-4">
+                      <td className="py-2.5 px-4 text-left">
                         <button
                           type="button"
                           onClick={() => toggleSelect(row.productId)}
@@ -361,7 +355,7 @@ export default function GalleryRevisePricesModal({
                           {isSelected && <Check size={12} strokeWidth={3} />}
                         </button>
                       </td>
-                      <td className="py-2.5 px-3">
+                      <td className="py-2.5 px-3 text-left">
                         <p className="font-bold text-[#0A0E1A] dark:text-white">
                           {row.masterSku}
                         </p>
@@ -369,12 +363,12 @@ export default function GalleryRevisePricesModal({
                           {row.productName}
                         </p>
                       </td>
-                      <td className="py-2.5 px-3">
+                      <td className="py-2.5 px-3 text-left">
                         <span className="inline-flex px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
                           {row.category}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 text-center">
+                      <td className="py-2.5 px-3 text-left">
                         <span
                           className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${
                             row.totalPcs > 0
@@ -385,7 +379,7 @@ export default function GalleryRevisePricesModal({
                           {row.totalPcs} pcs
                         </span>
                       </td>
-                      <td className="py-2.5 px-3">
+                      <td className="py-2.5 px-3 text-left">
                         <input aria-label="Enter number"
                           type="number"
                           min="0"
@@ -403,7 +397,7 @@ export default function GalleryRevisePricesModal({
                           className="w-full h-8.5 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-mono font-bold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2.5 px-4">
+                      <td className="py-2.5 px-4 text-left">
                         <input aria-label="Enter number"
                           type="number"
                           min="0"
@@ -444,7 +438,7 @@ export default function GalleryRevisePricesModal({
               type="button"
               disabled={saving}
               onClick={onClose}
-              className="h-9.5 px-4 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-slate-700 dark:text-slate-300 hover:bg-slate-50 cursor-pointer disabled:opacity-50"
+              className="h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-slate-700 dark:text-slate-300 hover:bg-slate-50 cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -452,7 +446,7 @@ export default function GalleryRevisePricesModal({
               type="button"
               disabled={saving || selectedIds.length === 0}
               onClick={handleSubmit}
-              className="h-9.5 px-5 inline-flex items-center gap-1.5 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#dfb458] text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              className="h-10 sm:h-11 px-5 inline-flex items-center gap-1.5 rounded-2xl text-xs font-bold bg-[#E8C16D] hover:bg-[#dfb458] text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
             >
               {saving ? (
                 <>

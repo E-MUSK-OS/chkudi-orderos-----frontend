@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
+  ClipboardCheck,
   Eye,
   FileSpreadsheet,
   Save,
@@ -165,7 +166,7 @@ export default function StockAssessmentCreatePage() {
   };
 
   const thCls =
-    "py-3 px-3 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 whitespace-nowrap";
+    "py-2.5 sm:py-3 px-3 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 whitespace-nowrap";
   const tdCls =
     "py-2.5 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] last:border-r-0 align-middle";
 
@@ -173,17 +174,20 @@ export default function StockAssessmentCreatePage() {
     <DashboardLayout title="Create Stock Assessment">
       <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full min-h-[calc(100dvh-135px)] xl:h-[calc(100dvh-135px)] xl:overflow-hidden">
         {/* 1. Top Header Bar */}
-        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link
               href="/dashboard/inventory/material/stock-management/stock-assessment"
               title="Back"
               aria-label="Back to Stock Assessment"
-              className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
-            <h1 className="text-base sm:text-xl font-black font-heading text-[#0A0E1A] dark:text-white">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D] space-y-1.5">
+              <ClipboardCheck className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+            </div>
+            <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
               Stock Assessment
             </h1>
           </div>
@@ -197,14 +201,14 @@ export default function StockAssessmentCreatePage() {
                 placeholder="YYYY-MM-DD"
                 dateFormat="yyyy-MM-dd"
                 className="w-full"
-                buttonClassName="h-10 px-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setPartyDrawerOpen(true)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl sm:rounded-2xl text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/25 shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/25 shrink-0"
             >
               <Eye className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate max-w-[180px]">
@@ -216,7 +220,7 @@ export default function StockAssessmentCreatePage() {
               type="button"
               disabled={saving || !selectedParty || materials.length === 0}
               onClick={handleSave}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md cursor-pointer min-h-[40px] shrink-0 disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md cursor-pointer min-h-[40px] shrink-0 disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? "Saving..." : "Save"}</span>
@@ -227,24 +231,24 @@ export default function StockAssessmentCreatePage() {
         {/* 2. Main Content Area (Full-width Table + Slide-over Party Details Drawer like MIN) */}
         <div className="relative flex-1 min-h-[340px] xl:min-h-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex flex-col">
           <div className="flex-1 min-h-0 overflow-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-left border-collapse font-sans">
               <thead className="sticky top-0 z-10">
-                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                  <th className={`${thCls} w-14 text-center`}>No.</th>
-                  <th className={`${thCls} min-w-[200px]`}>Material SKU.</th>
-                  <th className={`${thCls} text-right min-w-[150px]`}>
-                    Available Stock.
-                  </th>
-                  <th className={`${thCls} text-right min-w-[150px]`}>
-                    Real Stock.
-                  </th>
-                  <th className={`${thCls} text-right min-w-[150px]`}>
-                    Surplus/Short
-                  </th>
-                  <th className={`${thCls} min-w-[180px]`}>Remark.</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className={`${thCls} w-14 text-left`}>No.</th>
+ <th className={`${thCls} min-w-[200px]`}>Material SKU.</th>
+ <th className={`${thCls} text-left min-w-[150px]`}>
+ Available Stock.
+ </th>
+ <th className={`${thCls} text-left min-w-[150px]`}>
+ Real Stock.
+ </th>
+ <th className={`${thCls} text-left min-w-[150px]`}>
+ Surplus/Short
+ </th>
+ <th className={`${thCls} min-w-[180px]`}>Remark.</th>
+ </tr>
+ </thead>
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                 {loadingMaterials ? (
                   <tr>
                     <td
@@ -282,7 +286,7 @@ export default function StockAssessmentCreatePage() {
                         className="hover:bg-[#FEFAEE]/50 dark:hover:bg-white/[0.02]"
                       >
                         <td
-                          className={`${tdCls} text-center font-mono text-xs text-slate-500`}
+                          className={`${tdCls} text-left font-mono text-xs text-slate-500`}
                         >
                           {realIdx + 1}
                         </td>
@@ -291,15 +295,15 @@ export default function StockAssessmentCreatePage() {
                         >
                           {row.sku}
                         </td>
-                        <td className={`${tdCls} text-right`}>
-                          <div className="w-full h-9 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#080B11] flex items-center justify-end font-mono text-xs font-bold text-[#0A0E1A] dark:text-white">
+                        <td className={`${tdCls} text-left`}>
+                          <div className="w-full h-10 sm:h-11 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#080B11] flex items-center justify-end font-mono text-xs font-bold text-[#0A0E1A] dark:text-white">
                             {row.availableStock}
                           </div>
                           <div className="text-[10px] font-semibold uppercase text-slate-400 mt-0.5">
                             {unitLabel}
                           </div>
                         </td>
-                        <td className={`${tdCls} text-right`}>
+                        <td className={`${tdCls} text-left`}>
                           <input aria-label="Enter number"
                             type="number"
                             step="any"
@@ -310,15 +314,15 @@ export default function StockAssessmentCreatePage() {
                                 parseFloat(e.target.value) || 0
                               )
                             }
-                            className="w-full h-9 px-3 text-right font-mono text-xs font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
+                            className="w-full h-10 sm:h-11 px-3 text-left font-mono text-xs font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
                           />
                           <div className="text-[10px] font-semibold uppercase text-slate-400 mt-0.5">
                             {unitLabel}
                           </div>
                         </td>
-                        <td className={`${tdCls} text-right`}>
+                        <td className={`${tdCls} text-left`}>
                           <div
-                            className={`w-full h-9 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#080B11] flex items-center justify-end font-mono text-xs font-bold ${
+                            className={`w-full h-10 sm:h-11 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#080B11] flex items-center justify-end font-mono text-xs font-bold ${
                               diff > 0
                                 ? "text-emerald-600 dark:text-emerald-400"
                                 : diff < 0
@@ -340,7 +344,7 @@ export default function StockAssessmentCreatePage() {
                               handleRemarkChange(row.variantId, e.target.value)
                             }
                             placeholder="Remark"
-                            className="w-full h-9 px-3 text-xs font-medium rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D]"
+                            className="w-full h-10 sm:h-11 px-3 text-xs font-medium rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D]"
                           />
                         </td>
                       </tr>
@@ -470,7 +474,7 @@ export default function StockAssessmentCreatePage() {
               <button
                 type="button"
                 onClick={() => setPartyDrawerOpen(false)}
-                className="h-9 px-6 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] text-xs font-bold cursor-pointer"
+                className="h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] text-xs font-bold cursor-pointer"
               >
                 OK
               </button>

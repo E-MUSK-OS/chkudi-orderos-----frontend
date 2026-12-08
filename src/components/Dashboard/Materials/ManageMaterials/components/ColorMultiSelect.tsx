@@ -435,9 +435,9 @@ export default function ColorMultiSelect({
                     value={newColorName}
                     onChange={(e) => setNewColorName(e.target.value)}
                     placeholder="Color Name (e.g. Sage Green)"
-                    className="flex-1 h-9 px-3 text-xs font-semibold rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#131926] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                    className="flex-1 h-10 sm:h-11 px-3 text-xs font-semibold rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#131926] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                   />
-                  <div className="flex items-center gap-1.5 h-9 px-2 bg-white dark:bg-[#131926] rounded-xl border border-slate-200 dark:border-white/[0.1]">
+                  <div className="flex items-center gap-1.5 h-10 sm:h-11 px-2 bg-white dark:bg-[#131926] rounded-2xl border border-slate-200 dark:border-white/[0.1]">
                     <span className="text-xs font-bold text-slate-400">#</span>
                     <input aria-label="Hex"
                       type="text"

@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useMemo, useEffect, useCallback } from "react";
 import { coordinateTableWheelScroll } from "@/utils/tableScrollCoordinator";
+import SearchBar from "@/components/ui/SearchBar";
 import {
   UploadCloud,
   CheckCircle2,
@@ -1067,26 +1068,31 @@ export default function MyntraPicklist() {
         {/* ===================================================== */}
         <div
           ref={headerCardRef}
-          className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-7 shadow-sm shrink-0"
+          className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm shrink-0"
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="space-y-1.5 min-w-0 max-w-2xl">
-              <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
-                {hasResults ? "Myntra Picklist Results" : "Myntra Picklist"}
-              </h1>
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 max-w-2xl">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <FileSpreadsheet className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+              </div>
+              <div className="space-y-1.5 min-w-0">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                  {hasResults ? "Myntra Picklist Results" : "Myntra Picklist"}
+                </h1>
 
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 break-words">
-                {hasResults ? (
-                  <>
-                    Files:{" "}
-                    <strong className="text-slate-800 dark:text-slate-200">
-                      {excelFiles.map((f) => f.name).join(", ") || "Myntra Orders"}
-                    </strong>
-                  </>
-                ) : (
-                  "Upload Myntra order Excel files (.xlsx, .xls, .csv) to aggregate SKUs and generate picklist."
-                )}
-              </p>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  {hasResults ? (
+                    <>
+                      Files:{" "}
+                      <strong className="text-slate-800 dark:text-slate-200">
+                        {excelFiles.map((f) => f.name).join(", ") || "Myntra Orders"}
+                      </strong>
+                    </>
+                  ) : (
+                    "Upload Myntra order Excel files (.xlsx, .xls, .csv) to aggregate SKUs and generate picklist."
+                  )}
+                </p>
+              </div>
             </div>
 
             <div className="flex items-center gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0 self-start lg:self-center">
@@ -1095,7 +1101,7 @@ export default function MyntraPicklist() {
                   <button
                     type="button"
                     onClick={handleResetAll}
-                    className="inline-flex h-10 sm:h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs active:scale-[0.98]"
+                    className="inline-flex h-10 sm:h-11 sm:h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs active:scale-[0.98]"
                   >
                     <RotateCcw className="h-4 w-4" />
                     <span>New Batch</span>
@@ -1105,14 +1111,14 @@ export default function MyntraPicklist() {
                     type="button"
                     onClick={handleDownloadExcel}
                     disabled={isDownloading}
-                    className="inline-flex h-10 sm:h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] hover:bg-[#d4af5a] px-5 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs transition active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="inline-flex h-10 sm:h-11 sm:h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] hover:bg-[#d4af5a] px-5 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs transition active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Download className="h-4 w-4 stroke-[2.5]" />
                     <span>{isDownloading ? "Downloading..." : "Download Picklist"}</span>
                   </button>
                 </>
               ) : (
-                <div className="inline-flex h-9 sm:h-11 items-center px-3 sm:px-4 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#080B11] shadow-xs">
+                <div className="inline-flex h-10 sm:h-11 sm:h-11 items-center px-3 sm:px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#080B11] shadow-xs">
                   <div className="text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                     <span className={excelFiles.length > 0 ? "text-emerald-700 dark:text-emerald-400" : "text-slate-400 dark:text-slate-500"}>
                       {excelFiles.length} Excel File{excelFiles.length !== 1 ? "s" : ""}
@@ -1127,7 +1133,7 @@ export default function MyntraPicklist() {
           {hasResults && missingMyntraSkus.length > 0 && (
             <div className="mt-5 rounded-2xl sm:rounded-3xl border border-rose-300 dark:border-rose-500/30 bg-transparent p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-transparent text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-500/40">
+                <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl bg-transparent text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-500/40">
                   <ShieldAlert className="h-5 w-5 animate-pulse" />
                 </div>
                 <div>
@@ -1211,7 +1217,7 @@ export default function MyntraPicklist() {
                           : "border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F5] dark:bg-[#080B11] hover:border-[#E8C16D] hover:bg-[#FFFDF5] dark:hover:bg-[#0D121D]"
                       }`}
                     >
-                      <div className="mb-2 sm:mb-2.5 grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-xl sm:rounded-2xl bg-white dark:bg-[#0B0F17] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08] shadow-xs transition-all group-hover:scale-110 group-hover:border-[#E8C16D] group-hover:text-emerald-600">
+                      <div className="mb-2 sm:mb-2.5 grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-white dark:bg-[#0B0F17] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08] shadow-xs transition-all group-hover:scale-110 group-hover:border-[#E8C16D] group-hover:text-emerald-600">
                         <UploadCloud className="h-5 w-5 sm:h-7 sm:w-7" />
                       </div>
 
@@ -1353,7 +1359,7 @@ export default function MyntraPicklist() {
                 type="button"
                 disabled={excelFiles.length === 0}
                 onClick={handleResetAll}
-                className="inline-flex h-10 sm:h-12 items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-[#080B11] px-4 sm:px-5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-900/40 transition shadow-xs active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:hover:bg-slate-100 dark:disabled:hover:bg-[#080B11] disabled:hover:text-slate-700"
+                className="inline-flex h-10 sm:h-11 sm:h-12 items-center justify-center gap-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-[#080B11] px-4 sm:px-5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-900/40 transition shadow-xs active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:hover:bg-slate-100 dark:disabled:hover:bg-[#080B11] disabled:hover:text-slate-700"
               >
                 <RotateCcw className="h-4 w-4" />
                 <span>Clear Files</span>
@@ -1364,7 +1370,7 @@ export default function MyntraPicklist() {
                   type="button"
                   disabled={!isReadyToSubmit || isProcessing}
                   onClick={handleGeneratePicklist}
-                  className="w-full sm:w-auto inline-flex h-10 sm:h-12 items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-6 sm:px-8 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs hover:bg-[#d4af5a] transition active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full sm:w-auto inline-flex h-10 sm:h-11 sm:h-12 items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-6 sm:px-8 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs hover:bg-[#d4af5a] transition active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isProcessing ? (
                     <>
@@ -1476,34 +1482,16 @@ export default function MyntraPicklist() {
               {/* Table Toolbar: Search (Left) & Filter Tabs (Right) */}
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-[#E7E0D2] dark:border-white/[0.08] shrink-0">
               {/* Search Box (Left) */}
-              <div className="group flex items-center gap-2.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3.5 sm:px-4 h-11 shadow-xs transition-all hover:border-[#E8C16D] hover:bg-slate-50/50 dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30 focus-within:bg-white dark:focus-within:bg-[#080B11] w-full sm:w-80 md:w-96">
-                <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
-                  <Search className="h-3.5 w-3.5" />
-                </div>
-                <input aria-label="Search Rack, SKU, Barcode"
-                  type="text"
-                  placeholder="Search Rack, SKU, Barcode..."
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearchQuery("");
-                      setCurrentPage(1);
-                    }}
-                    className="grid h-5 w-5 place-items-center rounded-full text-slate-400 dark:text-slate-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition cursor-pointer shrink-0"
-                    title="Clear search"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </div>
+              <SearchBar
+                value={searchQuery}
+                onChange={(val) => {
+                  setSearchQuery(val);
+                  setCurrentPage(1);
+                }}
+                placeholder="Search Rack, SKU, Barcode..."
+                ariaLabel="Search Rack, SKU, Barcode"
+                className="w-full sm:w-80 md:w-96 flex-initial"
+              />
 
               {/* Status Filter Tabs & Missing SKU Button (Right) */}
               <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
@@ -1602,16 +1590,16 @@ export default function MyntraPicklist() {
                 style={{ WebkitOverflowScrolling: "touch" }}
               >
                 <table className="w-full min-w-[750px] border-collapse text-left font-sans">
-                  <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none shadow-xs">
-                    <tr>
-                      <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap min-w-[120px]">Rack</th>
-                      <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap min-w-[160px]">Seller SKU</th>
-                      <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap w-24">Qty</th>
-                      <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap min-w-[150px]">Generate Barcode</th>
-                      <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap min-w-[150px]">Myntra SKU</th>
-                      <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap w-28">Status</th>
-                    </tr>
-                  </thead>
+                  <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none shadow-xs">
+ <tr>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[120px]">Rack</th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[160px]">Seller SKU</th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-24">Qty</th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[150px]">Generate Barcode</th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[150px]">Myntra SKU</th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-28">Status</th>
+ </tr>
+ </thead>
 
                   <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
                     {filteredItems.length === 0 ? (
@@ -1631,7 +1619,7 @@ export default function MyntraPicklist() {
                           className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.04]"
                         >
                           {/* Rack Badge */}
-                          <td className="px-3 sm:px-4 py-3.5 text-center">
+                          <td className="px-3 sm:px-4 py-3.5 text-left">
                             {item.rack === "-" || item.rack === "Unassigned" || !item.rack ? (
                               <span className="text-slate-400 dark:text-slate-500 font-normal italic">-</span>
                             ) : (
@@ -1643,8 +1631,8 @@ export default function MyntraPicklist() {
                           </td>
 
                           {/* Seller SKU */}
-                          <td className="px-3 sm:px-4 py-3.5 text-center">
-                            <div className="inline-flex items-center justify-center gap-2">
+                          <td className="px-3 sm:px-4 py-3.5 text-left">
+                            <div className="inline-flex items-center justify-start gap-2">
                               <span className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
                                 {item.sellerSku}
                               </span>
@@ -1666,28 +1654,28 @@ export default function MyntraPicklist() {
                           </td>
 
                           {/* Qty */}
-                          <td className="px-3 sm:px-4 py-3.5 text-center">
+                          <td className="px-3 sm:px-4 py-3.5 text-left">
                             <span className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
                               {item.qty}
                             </span>
                           </td>
 
                           {/* Generate Barcode */}
-                          <td className="px-3 sm:px-4 py-3.5 text-center">
+                          <td className="px-3 sm:px-4 py-3.5 text-left">
                             <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-300">
                               {item.generateBarcode || "-"}
                             </span>
                           </td>
 
                           {/* Myntra SKU */}
-                          <td className="px-3 sm:px-4 py-3.5 text-center">
+                          <td className="px-3 sm:px-4 py-3.5 text-left">
                             <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-300">
                               {item.myntraSku}
                             </span>
                           </td>
 
                           {/* Status Badge */}
-                          <td className="px-3 sm:px-4 py-3.5 text-center">
+                          <td className="px-3 sm:px-4 py-3.5 text-left">
                             {item.status === "MATCHED" ? (
                               <span className="inline-flex items-center gap-1 rounded-lg bg-transparent px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-500/30">
                                 <CheckCircle2 className="h-3.5 w-3.5" /> Matched

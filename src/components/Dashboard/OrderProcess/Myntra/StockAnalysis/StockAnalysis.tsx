@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import DashboardLayout from '@/components/Dashboard/layout/DashboardLayout';
+import SearchBar from '@/components/ui/SearchBar';
 import ProcessingProgressModal from './components/ProcessingProgressModal';
 import Pagination from "@/components/ui/Pagination";
 
@@ -449,20 +450,25 @@ export default function StockAnalysis() {
         />
 
         {/* Header Information Banner matching Amazon Order Process */}
-        <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-7 shadow-sm">
+        <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="space-y-1.5 min-w-0 max-w-2xl">
-              <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
-                Myntra Stock Analysis
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                Upload Orders and Returns Excel/CSV files to calculate net stock requirements.
-              </p>
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 max-w-2xl">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <FileSpreadsheet className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+              </div>
+              <div className="space-y-1.5 min-w-0">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                  Myntra Stock Analysis
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  Upload Orders and Returns Excel/CSV files to calculate net stock requirements.
+                </p>
+              </div>
             </div>
 
             {/* Counter Badge */}
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0 self-start md:self-center">
-              <div className="inline-flex h-9 sm:h-11 items-center px-3 sm:px-4 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#080B11] shadow-xs">
+              <div className="inline-flex h-10 sm:h-11 sm:h-11 items-center px-3 sm:px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#080B11] shadow-xs">
                 <div className="text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                   <span className={orders.length > 0 ? "text-emerald-700 dark:text-emerald-400" : "text-slate-400 dark:text-slate-500"}>
                     {orders.length} Order{orders.length !== 1 ? "s" : ""}
@@ -537,7 +543,7 @@ export default function StockAnalysis() {
                       : "border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F5] dark:bg-[#080B11] hover:border-[#E8C16D] hover:bg-[#FFFDF5] dark:hover:bg-[#0D121D]"
                   }`}
                 >
-                  <div className="mb-2 sm:mb-2.5 grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-xl sm:rounded-2xl bg-white dark:bg-[#0B0F17] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08] shadow-xs transition-all group-hover:scale-110 group-hover:border-[#E8C16D] group-hover:text-blue-600">
+                  <div className="mb-2 sm:mb-2.5 grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-white dark:bg-[#0B0F17] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08] shadow-xs transition-all group-hover:scale-110 group-hover:border-[#E8C16D] group-hover:text-blue-600">
                     <UploadCloud className="h-5 w-5 sm:h-7 sm:w-7" />
                   </div>
 
@@ -735,7 +741,7 @@ export default function StockAnalysis() {
                       : "border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F5] dark:bg-[#080B11] hover:border-[#E8C16D] hover:bg-[#FFFDF5] dark:hover:bg-[#0D121D]"
                   }`}
                 >
-                  <div className="mb-2 sm:mb-2.5 grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-xl sm:rounded-2xl bg-white dark:bg-[#0B0F17] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08] shadow-xs transition-all group-hover:scale-110 group-hover:border-[#E8C16D] group-hover:text-amber-600">
+                  <div className="mb-2 sm:mb-2.5 grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-white dark:bg-[#0B0F17] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08] shadow-xs transition-all group-hover:scale-110 group-hover:border-[#E8C16D] group-hover:text-amber-600">
                     <UploadCloud className="h-5 w-5 sm:h-7 sm:w-7" />
                   </div>
 
@@ -882,7 +888,7 @@ export default function StockAnalysis() {
             type="button"
             disabled={orders.length === 0 && returns.length === 0}
             onClick={handleClearAll}
-            className="inline-flex h-10 sm:h-12 items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-[#080B11] px-4 sm:px-5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-900/40 transition shadow-xs active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:hover:bg-slate-100 dark:disabled:hover:bg-[#080B11] disabled:hover:text-slate-700"
+            className="inline-flex h-10 sm:h-11 sm:h-12 items-center justify-center gap-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-[#080B11] px-4 sm:px-5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-900/40 transition shadow-xs active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:hover:bg-slate-100 dark:disabled:hover:bg-[#080B11] disabled:hover:text-slate-700"
           >
             <RotateCcw className="h-4 w-4" />
             <span>Clear Files</span>
@@ -893,7 +899,7 @@ export default function StockAnalysis() {
               type="button"
               disabled={!isReadyToSubmit || isProcessing}
               onClick={handleAnalyze}
-              className="w-full sm:w-auto inline-flex h-10 sm:h-12 items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-6 sm:px-8 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs hover:bg-[#d4af5a] transition active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto inline-flex h-10 sm:h-11 sm:h-12 items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-6 sm:px-8 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs hover:bg-[#d4af5a] transition active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isProcessing ? (
                 <>
@@ -931,21 +937,15 @@ export default function StockAnalysis() {
               </div>
 
               {/* Search Bar */}
-              <div className="relative flex-1">
-                <div className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 dark:text-slate-500">
-                  <Search size={18} />
-                </div>
-                <input aria-label="Search SKU or Brand"
-                  type="text"
-                  placeholder="Search SKU or Brand..."
-                  value={searchTerm}
-                  onChange={(e) => {
-                    setSearchTerm(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  className="w-full h-11 pl-11 pr-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] text-xs sm:text-sm font-medium text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#0A0E1A] dark:focus:border-[#E8C16D] focus:ring-1 focus:ring-[#0A0E1A] dark:focus:ring-[#E8C16D] shadow-2xs transition"
-                />
-              </div>
+              <SearchBar
+                value={searchTerm}
+                onChange={(val) => {
+                  setSearchTerm(val);
+                  setCurrentPage(1);
+                }}
+                placeholder="Search SKU or Brand..."
+                ariaLabel="Search SKU or Brand"
+              />
 
               {/* Filter and Download Buttons */}
               <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
@@ -1005,91 +1005,91 @@ export default function StockAnalysis() {
             {/* Table Area */}
             <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm flex flex-col">
               <div className="w-full overflow-x-auto" style={{ WebkitOverflowScrolling: "touch" }}>
-                <table className="w-full text-center border-collapse whitespace-nowrap font-sans text-xs sm:text-sm">
+                <table className="w-full text-left border-collapse whitespace-nowrap font-sans text-xs sm:text-sm">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                      <th
-                        className="p-3.5 sm:p-4 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none"
-                        onClick={() => handleSort('brand')}
-                      >
-                        <div className="flex items-center justify-center gap-1.5">
-                          Brand <ArrowUpDown size={14} className="opacity-70" />
-                        </div>
-                      </th>
-                      <th
-                        className="p-3.5 sm:p-4 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none"
-                        onClick={() => handleSort('myntraSkuCode')}
-                      >
-                        <div className="flex items-center justify-center gap-1.5">
-                          Myntra SKU <ArrowUpDown size={14} className="opacity-70" />
-                        </div>
-                      </th>
-                      <th
-                        className="p-3.5 sm:p-4 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none"
-                        onClick={() => handleSort('sellerSkuCode')}
-                      >
-                        <div className="flex items-center justify-center gap-1.5">
-                          Seller SKU <ArrowUpDown size={14} className="opacity-70" />
-                        </div>
-                      </th>
-                      <th
-                        className="p-3.5 sm:p-4 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none"
-                        onClick={() => handleSort('orders')}
-                      >
-                        <div className="flex items-center justify-center gap-1.5">
-                          Orders <ArrowUpDown size={14} className="opacity-70" />
-                        </div>
-                      </th>
-                      <th
-                        className="p-3.5 sm:p-4 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none"
-                        onClick={() => handleSort('returns')}
-                      >
-                        <div className="flex items-center justify-center gap-1.5">
-                          Returns <ArrowUpDown size={14} className="opacity-70" />
-                        </div>
-                      </th>
-                      <th
-                        className="p-3.5 sm:p-4 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none"
-                        onClick={() => handleSort('netOrders')}
-                      >
-                        <div className="flex items-center justify-center gap-1.5">
-                          Net Orders <ArrowUpDown size={14} className="opacity-70" />
-                        </div>
-                      </th>
-                      <th
-                        className="p-3.5 sm:p-4 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none"
-                        onClick={() => handleSort('avgOrdersPerDay')}
-                      >
-                        <div className="flex items-center justify-center gap-1.5">
-                          Avg Orders/Day <ArrowUpDown size={14} className="opacity-70" />
-                        </div>
-                      </th>
-                      <th
-                        className="p-3.5 sm:p-4 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none"
-                        onClick={() => handleSort('avgReturnsPerDay')}
-                      >
-                        <div className="flex items-center justify-center gap-1.5">
-                          Avg Returns/Day <ArrowUpDown size={14} className="opacity-70" />
-                        </div>
-                      </th>
-                      <th
-                        className="p-3.5 sm:p-4 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none"
-                        onClick={() => handleSort('req15Days')}
-                      >
-                        <div className="flex items-center justify-center gap-1.5">
-                          15 Days Avg <ArrowUpDown size={14} className="opacity-70" />
-                        </div>
-                      </th>
-                      <th
-                        className="p-3.5 sm:p-4 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none"
-                        onClick={() => handleSort('req30Days')}
-                      >
-                        <div className="flex items-center justify-center gap-1.5">
-                          30 Days Avg <ArrowUpDown size={14} className="opacity-70" />
-                        </div>
-                      </th>
-                    </tr>
-                  </thead>
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
+ <th
+ className="px-3 py-2.5 sm:py-3 sm:p-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none text-left"
+ onClick={() => handleSort('brand')}
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ Brand <ArrowUpDown size={14} className="opacity-70" />
+ </div>
+ </th>
+ <th
+ className="px-3 py-2.5 sm:py-3 sm:p-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none text-left"
+ onClick={() => handleSort('myntraSkuCode')}
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ Myntra SKU <ArrowUpDown size={14} className="opacity-70" />
+ </div>
+ </th>
+ <th
+ className="px-3 py-2.5 sm:py-3 sm:p-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none text-left"
+ onClick={() => handleSort('sellerSkuCode')}
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ Seller SKU <ArrowUpDown size={14} className="opacity-70" />
+ </div>
+ </th>
+ <th
+ className="px-3 py-2.5 sm:py-3 sm:p-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none text-left"
+ onClick={() => handleSort('orders')}
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ Orders <ArrowUpDown size={14} className="opacity-70" />
+ </div>
+ </th>
+ <th
+ className="px-3 py-2.5 sm:py-3 sm:p-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none text-left"
+ onClick={() => handleSort('returns')}
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ Returns <ArrowUpDown size={14} className="opacity-70" />
+ </div>
+ </th>
+ <th
+ className="px-3 py-2.5 sm:py-3 sm:p-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none text-left"
+ onClick={() => handleSort('netOrders')}
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ Net Orders <ArrowUpDown size={14} className="opacity-70" />
+ </div>
+ </th>
+ <th
+ className="px-3 py-2.5 sm:py-3 sm:p-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none text-left"
+ onClick={() => handleSort('avgOrdersPerDay')}
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ Avg Orders/Day <ArrowUpDown size={14} className="opacity-70" />
+ </div>
+ </th>
+ <th
+ className="px-3 py-2.5 sm:py-3 sm:p-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none text-left"
+ onClick={() => handleSort('avgReturnsPerDay')}
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ Avg Returns/Day <ArrowUpDown size={14} className="opacity-70" />
+ </div>
+ </th>
+ <th
+ className="px-3 py-2.5 sm:py-3 sm:p-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none text-left"
+ onClick={() => handleSort('req15Days')}
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ 15 Days Avg <ArrowUpDown size={14} className="opacity-70" />
+ </div>
+ </th>
+ <th
+ className="px-3 py-2.5 sm:py-3 sm:p-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] tracking-wider cursor-pointer hover:bg-[#FBE9B8]/40 dark:hover:bg-white/[0.04] dark:hover:bg-white/[0.04] transition-colors select-none text-left"
+ onClick={() => handleSort('req30Days')}
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ 30 Days Avg <ArrowUpDown size={14} className="opacity-70" />
+ </div>
+ </th>
+ </tr>
+ </thead>
                   <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                     {paginatedResults.length === 0 ? (
                       <tr>
@@ -1109,26 +1109,26 @@ export default function StockAnalysis() {
                           key={idx}
                           className="transition-colors hover:bg-[#FAF8F5] dark:hover:bg-white/[0.06]"
                         >
-                          <td className="p-3.5 sm:p-4 text-slate-700 dark:text-slate-300">{result.brand}</td>
-                          <td className="p-3.5 sm:p-4 text-slate-700 dark:text-slate-300">{result.myntraSkuCode}</td>
-                          <td className="p-3.5 sm:p-4 font-bold text-[#0A0E1A] dark:text-white">
+                          <td className="p-3.5 sm:p-4 text-slate-700 dark:text-slate-300 text-left">{result.brand}</td>
+                          <td className="p-3.5 sm:p-4 text-slate-700 dark:text-slate-300 text-left">{result.myntraSkuCode}</td>
+                          <td className="p-3.5 sm:p-4 font-bold text-[#0A0E1A] dark:text-white text-left">
                             {result.sellerSkuCode}
                           </td>
-                          <td className="p-3.5 sm:p-4 text-slate-700 dark:text-slate-300">{result.orders}</td>
-                          <td className="p-3.5 sm:p-4 text-slate-700 dark:text-slate-300">{result.returns}</td>
-                          <td className="p-3.5 sm:p-4 font-black text-[#0A0E1A] dark:text-white">
+                          <td className="p-3.5 sm:p-4 text-slate-700 dark:text-slate-300 text-left">{result.orders}</td>
+                          <td className="p-3.5 sm:p-4 text-slate-700 dark:text-slate-300 text-left">{result.returns}</td>
+                          <td className="p-3.5 sm:p-4 font-black text-[#0A0E1A] dark:text-white text-left">
                             {result.netOrders}
                           </td>
-                          <td className="p-3.5 sm:p-4 font-medium text-slate-800 dark:text-slate-200">
+                          <td className="p-3.5 sm:p-4 font-medium text-slate-800 dark:text-slate-200 text-left">
                             {result.avgOrdersPerDay}
                           </td>
-                          <td className="p-3.5 sm:p-4 font-medium text-slate-800 dark:text-slate-200">
+                          <td className="p-3.5 sm:p-4 font-medium text-slate-800 dark:text-slate-200 text-left">
                             {result.avgReturnsPerDay}
                           </td>
-                          <td className="p-3.5 sm:p-4 font-bold text-[#B88728] dark:text-[#E8C16D]">
+                          <td className="p-3.5 sm:p-4 font-bold text-[#B88728] dark:text-[#E8C16D] text-left">
                             {result.req15Days}
                           </td>
-                          <td className="p-3.5 sm:p-4 font-bold text-[#B88728] dark:text-[#E8C16D]">
+                          <td className="p-3.5 sm:p-4 font-bold text-[#B88728] dark:text-[#E8C16D] text-left">
                             {result.req30Days}
                           </td>
                         </tr>
@@ -1140,29 +1140,29 @@ export default function StockAnalysis() {
                       <tr>
                         <td
                           colSpan={3}
-                          className="p-3.5 sm:p-4 text-xs sm:text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider text-right"
+                          className="p-3.5 sm:p-4 text-xs sm:text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider text-left"
                         >
                           Total
                         </td>
-                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-slate-900 dark:text-white text-left">
                           {totalSummary.orders}
                         </td>
-                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-slate-900 dark:text-white text-left">
                           {totalSummary.returns}
                         </td>
-                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-black text-[#0A0E1A] dark:text-white">
+                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-black text-[#0A0E1A] dark:text-white text-left">
                           {totalSummary.netOrders}
                         </td>
-                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
+                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white text-left">
                           {Math.round(totalSummary.avgOrdersPerDay)}
                         </td>
-                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
+                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white text-left">
                           {Math.round(totalSummary.avgReturnsPerDay)}
                         </td>
-                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-black text-[#B88728] dark:text-[#E8C16D]">
+                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-black text-[#B88728] dark:text-[#E8C16D] text-left">
                           {totalSummary.req15Days}
                         </td>
-                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-black text-[#B88728] dark:text-[#E8C16D]">
+                        <td className="p-3.5 sm:p-4 text-xs sm:text-sm font-black text-[#B88728] dark:text-[#E8C16D] text-left">
                           {totalSummary.req30Days}
                         </td>
                       </tr>

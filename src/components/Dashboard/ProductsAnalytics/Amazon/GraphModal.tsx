@@ -247,7 +247,7 @@ export default function GraphModal({
         {/* Header */}
         <div className="shrink-0 flex items-center justify-between border-b border-[#E7E0D2] bg-slate-50/80 px-4 py-3 sm:px-6 sm:py-4.5 dark:border-white/[0.08] dark:bg-[#080B11]">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="grid h-9 w-9 sm:h-11 sm:w-11 place-items-center rounded-xl sm:rounded-2xl border border-[#E8C16D]/30 bg-[#FFF9EC] text-[#B88728] shrink-0 dark:border-[#F5C451]/30 dark:bg-[#F5C451]/15 dark:text-[#F5C451]">
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 sm:h-11 sm:w-11 place-items-center rounded-2xl border border-[#E8C16D]/30 bg-[#FFF9EC] text-[#B88728] shrink-0 dark:border-[#F5C451]/30 dark:bg-[#F5C451]/15 dark:text-[#F5C451]">
               <BarChart3 className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">

@@ -695,25 +695,25 @@ export default function CreditNoteCreateForm({
   return (
     <div className="space-y-4 font-sans">
       {/* 1. Top Header Bar */}
-      <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={onCancel}
-              className="grid h-9 w-9 place-items-center rounded-xl border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] cursor-pointer shrink-0"
+              className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] cursor-pointer shrink-0"
               title="Back to List"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
-            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
               <FilePlus2 className="w-5 h-5" />
             </div>
-            <div>
-              <h1 className="text-lg sm:text-xl font-black text-[#0A0E1A] dark:text-white tracking-tight">
+            <div className="space-y-1.5 min-w-0">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 Credit Note [ Sale Return ]
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 Offline Sales • Sale Return • Credit Note
               </p>
             </div>
@@ -723,13 +723,13 @@ export default function CreditNoteCreateForm({
             <button
               type="button"
               onClick={onCancel}
-              className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px]"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px]"
             >
               <ArrowLeft className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
               <span>Back to List</span>
             </button>
 
-            <div className="h-9 sm:h-10 px-3.5 rounded-xl sm:rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center select-all">
+            <div className="h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center select-all">
               {creditNoteNo || "CN/2026-2027/1"}
             </div>
             <div className="w-36">
@@ -740,7 +740,7 @@ export default function CreditNoteCreateForm({
                 placeholder="YYYY-MM-DD"
                 dateFormat="yyyy-MM-dd"
                 className="w-full"
-                buttonClassName="h-9 sm:h-10 px-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
 
@@ -748,7 +748,7 @@ export default function CreditNoteCreateForm({
               type="button"
               onClick={handleSubmit}
               disabled={isSaving}
-              className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[40px] shrink-0 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[40px] shrink-0 disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               <span>{isSaving ? "Saving..." : "Save Note"}</span>
@@ -770,7 +770,7 @@ export default function CreditNoteCreateForm({
                   value={salesFor}
                   onChange={setSalesFor}
                   options={salesForOptions}
-                  buttonClassName="h-9 px-3 text-xs font-semibold rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="h-10 sm:h-11 px-3 text-xs font-semibold rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
             </div>
@@ -784,7 +784,7 @@ export default function CreditNoteCreateForm({
                   value={invoiceType}
                   onChange={setInvoiceType}
                   options={invoiceTypeOptions}
-                  buttonClassName="h-9 px-3 text-xs font-semibold rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="h-10 sm:h-11 px-3 text-xs font-semibold rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
             </div>
@@ -795,20 +795,20 @@ export default function CreditNoteCreateForm({
             <button
               type="button"
               onClick={() => setPartyDrawerOpen(true)}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-full border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] cursor-pointer transition-colors"
+              className="inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] cursor-pointer transition-colors"
             >
               <Eye className="w-3.5 h-3.5" />
               <span className="truncate max-w-[180px]">
                 {selectedParty ? selectedParty.partyName : "SELECT PARTY"}
               </span>
             </button>
-            <div className="h-9 min-w-[44px] px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50 dark:bg-[#080B11] text-xs font-mono font-bold text-slate-600 dark:text-slate-300 flex items-center justify-center">
+            <div className="h-10 sm:h-11 min-w-[44px] px-3 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50 dark:bg-[#080B11] text-xs font-mono font-bold text-slate-600 dark:text-slate-300 flex items-center justify-center">
               {selectedParty
                 ? getStateCode(selectedParty.state, selectedParty.gstin)
                 : "-"}
             </div>
             <span className="text-slate-400">-</span>
-            <div className="h-9 min-w-[140px] px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50 dark:bg-[#080B11] text-xs font-mono text-slate-600 dark:text-slate-300 flex items-center justify-center">
+            <div className="h-10 sm:h-11 min-w-[140px] px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50 dark:bg-[#080B11] text-xs font-mono text-slate-600 dark:text-slate-300 flex items-center justify-center">
               {selectedParty?.gstin || "-"}
             </div>
           </div>
@@ -820,37 +820,37 @@ export default function CreditNoteCreateForm({
         {/* Items Table */}
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[1100px]">
+            <table className="w-full text-left border-collapse min-w-[1100px] font-sans">
               <thead>
-                <tr className="border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFFDF8] dark:bg-[#080B11]/60 text-[11px] font-bold text-[#B88728] dark:text-[#E8C16D]">
-                  <th className="py-3 px-2.5 text-center w-10">No.</th>
-                  <th className="py-3 px-2.5 min-w-[200px]">Material / Service / Product.</th>
-                  <th className="py-3 px-2.5 w-28">Ref Invoice No.</th>
-                  <th className="py-3 px-2.5 w-24">Size.</th>
-                  <th className="py-3 px-2.5 w-20 text-right">Qty.</th>
-                  <th className="py-3 px-2.5 w-24 text-right">Rate.</th>
-                  <th className="py-3 px-2.5 w-24 text-right">Amount.</th>
-                  <th className="py-3 px-2.5 w-20 text-right">Dis. (%)</th>
-                  <th className="py-3 px-2.5 w-24 text-right">Discount ₹</th>
-                  <th className="py-3 px-2.5 w-28 text-right">Taxable Amt.</th>
-                  {isInterstate ? (
-                    <>
-                      <th className="py-3 px-2.5 w-20 text-right">IGST %</th>
-                      <th className="py-3 px-2.5 w-24 text-right">IGST Amt.</th>
-                    </>
-                  ) : (
-                    <>
-                      <th className="py-3 px-2.5 w-20 text-right">SGST %</th>
-                      <th className="py-3 px-2.5 w-24 text-right">SGST Amt.</th>
-                      <th className="py-3 px-2.5 w-20 text-right">CGST %</th>
-                      <th className="py-3 px-2.5 w-24 text-right">CGST Amt.</th>
-                    </>
-                  )}
-                  <th className="py-3 px-2.5 w-24 text-right">Total</th>
-                  <th className="py-3 px-2.5 w-12 text-center">Del.</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.06] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11]/60 text-xs sm:text-sm font-bold text-[#B88728] dark:text-[#E8C16D] font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 min-w-[200px] text-left">Material / Service / Product.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-28 text-left">Ref Invoice No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Size.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-20 text-left">Qty.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Rate.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Amount.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-20 text-left">Dis. (%)</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Discount ₹</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-28 text-left">Taxable Amt.</th>
+ {isInterstate ? (
+ <>
+ <th className="py-2.5 sm:py-3 px-2.5 w-20 text-left">IGST %</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">IGST Amt.</th>
+ </>
+ ) : (
+ <>
+ <th className="py-2.5 sm:py-3 px-2.5 w-20 text-left">SGST %</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">SGST Amt.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-20 text-left">CGST %</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">CGST Amt.</th>
+ </>
+ )}
+ <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Total</th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-12 text-left">Del.</th>
+ </tr>
+ </thead>
+              <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                 {items.length === 0 ? (
                   <tr>
                     <td
@@ -867,11 +867,11 @@ export default function CreditNoteCreateForm({
                   </tr>
                 ) : (
                   items.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-[#FFF9EC]/40 dark:hover:bg-white/[0.02]">
-                      <td className="py-2.5 px-2.5 text-center font-semibold text-slate-500">
+                    <tr key={idx} className="hover:bg-[#FAF8F5] dark:hover:bg-white/[0.02]">
+                      <td className="py-2.5 px-2.5 text-left font-semibold text-slate-500">
                         {idx + 1}
                       </td>
-                      <td className="py-2.5 px-2.5">
+                      <td className="py-2.5 px-2.5 text-left">
                         <ProductSkuDropdown
                           value={row.sku}
                           options={skuOptions}
@@ -879,7 +879,7 @@ export default function CreditNoteCreateForm({
                           onManualChange={(val) => updateRowField(idx, "sku", val)}
                         />
                       </td>
-                      <td className="py-2.5 px-2.5">
+                      <td className="py-2.5 px-2.5 text-left">
                         <input aria-label="Ref Inv"
                           type="text"
                           value={row.refInvoiceNo || ""}
@@ -890,7 +890,7 @@ export default function CreditNoteCreateForm({
                           className="w-full h-8 px-2 text-xs rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2.5 px-2.5">
+                      <td className="py-2.5 px-2.5 text-left">
                         <input aria-label="Size"
                           type="text"
                           value={row.size || ""}
@@ -901,7 +901,7 @@ export default function CreditNoteCreateForm({
                           className="w-full h-8 px-2 text-xs text-center rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2.5 px-2.5">
+                      <td className="py-2.5 px-2.5 text-left">
                         <input aria-label="Enter number"
                           type="number"
                           min={0}
@@ -912,7 +912,7 @@ export default function CreditNoteCreateForm({
                           className="w-full h-8 px-2 text-xs text-right font-mono font-bold rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2.5 px-2.5">
+                      <td className="py-2.5 px-2.5 text-left">
                         <input aria-label="Enter number"
                           type="number"
                           min={0}
@@ -922,10 +922,10 @@ export default function CreditNoteCreateForm({
                           className="w-full h-8 px-2 text-xs text-right font-mono font-bold rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2.5 px-2.5 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                      <td className="py-2.5 px-2.5 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                         {Number(row.amount || 0).toFixed(2)}
                       </td>
-                      <td className="py-2.5 px-2.5">
+                      <td className="py-2.5 px-2.5 text-left">
                         <input aria-label="Enter number"
                           type="number"
                           min={0}
@@ -938,15 +938,15 @@ export default function CreditNoteCreateForm({
                           className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2.5 px-2.5 text-right font-mono text-slate-600 dark:text-slate-300">
+                      <td className="py-2.5 px-2.5 text-left font-mono text-slate-600 dark:text-slate-300">
                         {Number(row.discountAmount || 0).toFixed(2)}
                       </td>
-                      <td className="py-2.5 px-2.5 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                      <td className="py-2.5 px-2.5 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                         {Number(row.taxableAmount || 0).toFixed(2)}
                       </td>
                       {isInterstate ? (
                         <>
-                          <td className="py-2.5 px-2.5">
+                          <td className="py-2.5 px-2.5 text-left">
                             <input aria-label="Enter number"
                               type="number"
                               min={0}
@@ -959,13 +959,13 @@ export default function CreditNoteCreateForm({
                               className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] disabled:opacity-50"
                             />
                           </td>
-                          <td className="py-2.5 px-2.5 text-right font-mono text-slate-600 dark:text-slate-300">
+                          <td className="py-2.5 px-2.5 text-left font-mono text-slate-600 dark:text-slate-300">
                             {Number(row.igstAmount || 0).toFixed(2)}
                           </td>
                         </>
                       ) : (
                         <>
-                          <td className="py-2.5 px-2.5">
+                          <td className="py-2.5 px-2.5 text-left">
                             <input aria-label="Enter number"
                               type="number"
                               min={0}
@@ -978,10 +978,10 @@ export default function CreditNoteCreateForm({
                               className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] disabled:opacity-50"
                             />
                           </td>
-                          <td className="py-2.5 px-2.5 text-right font-mono text-slate-600 dark:text-slate-300">
+                          <td className="py-2.5 px-2.5 text-left font-mono text-slate-600 dark:text-slate-300">
                             {Number(row.sgstAmount || 0).toFixed(2)}
                           </td>
-                          <td className="py-2.5 px-2.5">
+                          <td className="py-2.5 px-2.5 text-left">
                             <input aria-label="Enter number"
                               type="number"
                               min={0}
@@ -994,15 +994,15 @@ export default function CreditNoteCreateForm({
                               className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] disabled:opacity-50"
                             />
                           </td>
-                          <td className="py-2.5 px-2.5 text-right font-mono text-slate-600 dark:text-slate-300">
+                          <td className="py-2.5 px-2.5 text-left font-mono text-slate-600 dark:text-slate-300">
                             {Number(row.cgstAmount || 0).toFixed(2)}
                           </td>
                         </>
                       )}
-                      <td className="py-2.5 px-2.5 text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
+                      <td className="py-2.5 px-2.5 text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
                         {Number(row.total || 0).toFixed(2)}
                       </td>
-                      <td className="py-2.5 px-2.5 text-center">
+                      <td className="py-2.5 px-2.5 text-left">
                         <button
                           type="button"
                           onClick={() => handleRemoveRow(idx)}
@@ -1022,7 +1022,7 @@ export default function CreditNoteCreateForm({
             <button
               type="button"
               onClick={handleAddRow}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add</span>
@@ -1046,17 +1046,17 @@ export default function CreditNoteCreateForm({
                 )}
               </div>
               <div className="overflow-x-auto max-h-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="w-full text-left border-collapse text-xs font-sans">
                   <thead>
-                    <tr className="border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFFDF8] dark:bg-[#080B11]/60 text-[11px] font-bold text-[#B88728] dark:text-[#E8C16D]">
-                      <th className="py-2.5 px-3">No.</th>
-                      <th className="py-2.5 px-3">Invoice No.</th>
-                      <th className="py-2.5 px-3">Date.</th>
-                      <th className="py-2.5 px-3 text-right">Quantity.</th>
-                      <th className="py-2.5 px-3 text-right">Limit Amount.</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.06]">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11]/60 text-xs sm:text-sm font-bold text-[#B88728] dark:text-[#E8C16D] font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Invoice No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Date.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Quantity.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Limit Amount.</th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                     {loadingInvoices ? (
                       <tr>
                         <td colSpan={5} className="py-6 text-center text-slate-400">
@@ -1076,19 +1076,19 @@ export default function CreditNoteCreateForm({
                           onClick={() => handleAddFromInvoice(inv)}
                           className="hover:bg-[#FFF9EC] dark:hover:bg-white/[0.04] cursor-pointer transition-colors"
                         >
-                          <td className="py-2 px-3">{idx + 1}</td>
-                          <td className="py-2 px-3 font-bold text-[#B88728] dark:text-[#E8C16D]">
+                          <td className="py-2 px-3 text-left">{idx + 1}</td>
+                          <td className="py-2 px-3 font-bold text-[#B88728] dark:text-[#E8C16D] text-left">
                             {inv.invoiceNo}
                           </td>
-                          <td className="py-2 px-3">
+                          <td className="py-2 px-3 text-left">
                             {inv.invoiceDate
                               ? new Date(inv.invoiceDate).toLocaleDateString("en-GB")
                               : "-"}
                           </td>
-                          <td className="py-2 px-3 text-right font-mono">
+                          <td className="py-2 px-3 text-left font-mono">
                             {inv.totalQuantity || 0}
                           </td>
-                          <td className="py-2 px-3 text-right font-mono font-bold">
+                          <td className="py-2 px-3 text-left font-mono font-bold">
                             ₹ {Number(inv.netAmount || 0).toFixed(2)}
                           </td>
                         </tr>
@@ -1110,7 +1110,7 @@ export default function CreditNoteCreateForm({
                     type="text"
                     value={preparedBy}
                     readOnly
-                    className="h-9 w-28 px-3 text-xs font-bold rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] text-[#B88728] dark:text-[#E8C16D] outline-none cursor-not-allowed"
+                    className="h-10 sm:h-11 w-28 px-3 text-xs font-bold rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] text-[#B88728] dark:text-[#E8C16D] outline-none cursor-not-allowed"
                   />
                 </div>
                 <div className="flex items-center gap-2 flex-1 min-w-[180px]">
@@ -1122,7 +1122,7 @@ export default function CreditNoteCreateForm({
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
                     placeholder="Remarks"
-                    className="w-full h-9 px-3 text-xs rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                    className="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                   />
                 </div>
               </div>
@@ -1131,7 +1131,7 @@ export default function CreditNoteCreateForm({
                 type="button"
                 onClick={handleSubmit}
                 disabled={isSaving}
-                className="inline-flex items-center gap-2 h-9 sm:h-10 px-6 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
               >
                 <Plus className="w-4 h-4 stroke-[3]" />
                 <span>{isSaving ? "Saving..." : "Save"}</span>
@@ -1312,7 +1312,7 @@ export default function CreditNoteCreateForm({
                     <button
                       type="button"
                       onClick={() => setPartyDropdownOpen((o) => !o)}
-                      className={`w-full h-9 sm:h-10 px-3.5 flex items-center justify-between rounded-xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${
+                      className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-2xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${
                         partyDropdownOpen
                           ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
                           : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
@@ -1327,7 +1327,7 @@ export default function CreditNoteCreateForm({
                   <button
                     type="button"
                     onClick={() => toast.info("Add new party from Ledger Book")}
-                    className="h-9 w-9 sm:h-10 sm:w-10 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
+                    className="h-10 w-10 sm:h-11 sm:w-11 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-2xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
                     title="Add New Party"
                   >
                     <UserPlus className="w-4 h-4" />
@@ -1426,7 +1426,7 @@ export default function CreditNoteCreateForm({
               <button
                 type="button"
                 onClick={() => setPartyDrawerOpen(false)}
-                className="h-9 px-5 rounded-xl bg-[#E8C16D] text-[#0A0E1A] text-xs font-bold cursor-pointer"
+                className="h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] text-[#0A0E1A] text-xs font-bold cursor-pointer"
               >
                 OK
               </button>

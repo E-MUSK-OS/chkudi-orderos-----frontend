@@ -202,7 +202,7 @@ export default function ThemeSelectDropdown({
         aria-label={ariaLabel || placeholder}
         onClick={handleToggle}
         className={cn(
-          "inline-flex items-center gap-2 rounded-2xl border px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs outline-none select-none",
+          "inline-flex h-10 sm:h-11 items-center gap-2 rounded-2xl border px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs outline-none select-none",
           "bg-white dark:bg-[#131622] dark:text-white border-[#E7E0D2] dark:border-white/[0.08]",
           disabled
             ? "opacity-50 cursor-not-allowed pointer-events-none"

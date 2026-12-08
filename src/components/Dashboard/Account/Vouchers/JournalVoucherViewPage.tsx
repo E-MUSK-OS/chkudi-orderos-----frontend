@@ -98,15 +98,15 @@ export default function JournalVoucherViewPage({ voucherId }: JournalVoucherView
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(13);
-    doc.text("JOURNAL VOUCHER", pageW / 2, y, { align: "center" });
+    doc.text("JOURNAL VOUCHER", pageW / 2, y, { align: "left" });
     y += 10;
 
     doc.setFontSize(11);
     doc.text(compName, margin, y);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8.5);
-    doc.text(`Date. ${formatDate(voucher.date)}`, pageW - margin, y, { align: "right" });
-    doc.text(`No. ${voucher.voucherNo}`, pageW - margin, y + 4.5, { align: "right" });
+    doc.text(`Date. ${formatDate(voucher.date)}`, pageW - margin, y, { align: "left" });
+    doc.text(`No. ${voucher.voucherNo}`, pageW - margin, y + 4.5, { align: "left" });
     y += 12;
 
     autoTable(doc, {
@@ -131,10 +131,10 @@ export default function JournalVoucherViewPage({ voucherId }: JournalVoucherView
     const sigY = ((doc as any).lastAutoTable?.finalY || y + 20) + 18;
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8.5);
-    doc.text(`For ${compName}`, pageW - margin - 20, sigY, { align: "center" });
+    doc.text(`For ${compName}`, pageW - margin - 20, sigY, { align: "left" });
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7.5);
-    doc.text("AUTHORIZED SIGNATORY", pageW - margin - 20, sigY + 4, { align: "center" });
+    doc.text("AUTHORIZED SIGNATORY", pageW - margin - 20, sigY + 4, { align: "left" });
 
     const footerY = sigY + 12;
     doc.line(margin, footerY, pageW - margin, footerY);
@@ -143,10 +143,10 @@ export default function JournalVoucherViewPage({ voucherId }: JournalVoucherView
       `Thank you for your business! For any inquiries, please contact us at ${company?.phone || "8200705348"} or ${company?.email || "netuorderos@gmail.com"}. Visit our website:`,
       pageW / 2,
       footerY + 5,
-      { align: "center" }
+      { align: "left" }
     );
     doc.text(company?.website || "https://netuorderos.io", pageW / 2, footerY + 9.5, {
-      align: "center",
+      align: "left",
     });
 
     doc.save(`journal-voucher-${voucher.voucherNo}.pdf`);
@@ -200,7 +200,7 @@ export default function JournalVoucherViewPage({ voucherId }: JournalVoucherView
           <button
             type="button"
             onClick={() => router.push(LIST_ROUTE)}
-            className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             <span>Back</span>
@@ -210,7 +210,7 @@ export default function JournalVoucherViewPage({ voucherId }: JournalVoucherView
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print</span>
@@ -219,7 +219,7 @@ export default function JournalVoucherViewPage({ voucherId }: JournalVoucherView
               type="button"
               onClick={handleDownloadPdf}
               title="Download PDF"
-              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             </button>
@@ -227,7 +227,7 @@ export default function JournalVoucherViewPage({ voucherId }: JournalVoucherView
               type="button"
               onClick={handleShare}
               title="Share"
-              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             </button>
@@ -235,7 +235,7 @@ export default function JournalVoucherViewPage({ voucherId }: JournalVoucherView
               type="button"
               onClick={() => router.push(LIST_ROUTE)}
               title="Close"
-              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -288,25 +288,25 @@ export default function JournalVoucherViewPage({ voucherId }: JournalVoucherView
         </div>
 
         <div className="overflow-x-auto my-6">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left border-collapse text-xs font-sans">
             <thead>
-              <tr className="bg-slate-100 text-[#1E293B] border-y border-slate-200">
-                <th className="py-2.5 px-3 font-bold">Sr.</th>
-                <th className="py-2.5 px-3 font-bold">Credit Account Name</th>
-                <th className="py-2.5 px-3 font-bold">Debit Account Name</th>
-                <th className="py-2.5 px-3 font-bold">Ref No.</th>
-                <th className="py-2.5 px-3 font-bold">Narration</th>
-                <th className="py-2.5 px-3 font-bold text-right">Amount.</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200 border-b border-slate-200">
+ <tr className="bg-slate-100 text-[#1E293B] border-y border-slate-200 border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Sr.</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Credit Account Name</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Debit Account Name</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Ref No.</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Narration</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Amount.</th>
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-slate-200 border-b border-slate-200 bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
               <tr>
-                <td className="py-2.5 px-3 tabular-nums">1</td>
-                <td className="py-2.5 px-3 font-semibold">{voucher.creditAccountName}</td>
-                <td className="py-2.5 px-3 font-semibold">{voucher.debitAccountName}</td>
-                <td className="py-2.5 px-3">{voucher.refNo || "-"}</td>
-                <td className="py-2.5 px-3">{voucher.narration || "-"}</td>
-                <td className="py-2.5 px-3 text-right tabular-nums font-bold">
+                <td className="py-2.5 px-3 tabular-nums text-left">1</td>
+                <td className="py-2.5 px-3 font-semibold text-left">{voucher.creditAccountName}</td>
+                <td className="py-2.5 px-3 font-semibold text-left">{voucher.debitAccountName}</td>
+                <td className="py-2.5 px-3 text-left">{voucher.refNo || "-"}</td>
+                <td className="py-2.5 px-3 text-left">{voucher.narration || "-"}</td>
+                <td className="py-2.5 px-3 text-left tabular-nums font-bold">
                   Rs. {formatINR(voucher.amount)} ₹
                 </td>
               </tr>
@@ -319,7 +319,7 @@ export default function JournalVoucherViewPage({ voucherId }: JournalVoucherView
             <div className="text-center space-y-1 min-w-[160px]">
               {signatureSrc ? (
                 <div className="border-b border-slate-300 pb-1">
-                  <img src={signatureSrc} alt="Signature" className="h-10 mx-auto object-contain" />
+                  <img src={signatureSrc} alt="Signature" className="h-10 sm:h-11 mx-auto object-contain" />
                 </div>
               ) : (
                 <div className="text-[11px] italic text-slate-400 border-b border-slate-300 pb-1">

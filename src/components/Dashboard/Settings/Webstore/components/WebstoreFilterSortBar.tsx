@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowUpDown, Search, LayoutGrid, Table, X } from "lucide-react";
 import { WebstoreFilterState, MARKETPLACE_CHANNELS } from "../types/webstore.types";
 import ThemeSelectDropdown, { ThemeSelectOption } from "@/components/ui/ThemeSelectDropdown";
+import SearchBar from "@/components/ui/SearchBar";
 
 interface WebstoreFilterSortBarProps {
   filters: WebstoreFilterState;
@@ -54,25 +55,13 @@ export default function WebstoreFilterSortBar({
       {/* Top Search, Channel Filter & View Toggle Bar */}
       <div className="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-2.5 sm:gap-3 bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] p-3 sm:p-4 rounded-2xl sm:rounded-3xl shadow-sm">
         {/* Search Input */}
-        <div className="relative flex-1 max-w-md w-full">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-slate-400" />
-          <input aria-label="Search by store name, company or marketplace"
-            type="text"
-            placeholder="Search by store name, company or marketplace..."
-            value={filters.search}
-            onChange={(e) => onFilterChange("search", e.target.value)}
-            className="w-full h-9 sm:h-10 pl-9 pr-8 text-xs sm:text-sm rounded-full border border-[#E7E0D2] bg-slate-50/50 dark:border-white/[0.1] dark:bg-[#080B11] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#E8C16D] focus:border-[#E8C16D] dark:focus:ring-[#E8C16D]"
-          />
-          {filters.search && (
-            <button
-              type="button"
-              onClick={() => onFilterChange("search", "")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
-        </div>
+        <SearchBar
+          value={filters.search}
+          onChange={(val) => onFilterChange("search", val)}
+          placeholder="Search by store name, company or marketplace..."
+          ariaLabel="Search by store name, company or marketplace"
+          className="max-w-md w-full"
+        />
 
         {/* Channel Dropdown, Status Filter & Layout Switcher */}
         <div className="flex items-center gap-2 w-full xl:w-auto">
@@ -84,7 +73,7 @@ export default function WebstoreFilterSortBar({
               onChange={(val) => onFilterChange("marketplaceName", val)}
               options={channelFilterOptions}
               className="w-full min-w-0"
-              buttonClassName="h-9 px-3 text-xs font-semibold rounded-full border border-[#E7E0D2] dark:border-white/[0.08] w-full"
+              buttonClassName="h-10 sm:h-11 px-3 text-xs font-semibold rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] w-full"
               menuClassName="w-48"
             />
           </div>
@@ -97,7 +86,7 @@ export default function WebstoreFilterSortBar({
               onChange={(val) => onFilterChange("isActive", val)}
               options={statusFilterOptions}
               className="w-full min-w-0"
-              buttonClassName="h-9 px-3 text-xs font-semibold rounded-full border border-[#E7E0D2] dark:border-white/[0.08] w-full"
+              buttonClassName="h-10 sm:h-11 px-3 text-xs font-semibold rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] w-full"
               menuClassName="w-40"
             />
           </div>
@@ -108,7 +97,7 @@ export default function WebstoreFilterSortBar({
               type="button"
               onClick={onResetFilters}
               title="Reset Filters"
-              className="px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/20 rounded-full border border-rose-200/60 dark:border-rose-900/40 transition-colors cursor-pointer shrink-0"
+              className="px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/20 rounded-2xl border border-rose-200/60 dark:border-rose-900/40 transition-colors cursor-pointer shrink-0"
             >
               Reset
             </button>

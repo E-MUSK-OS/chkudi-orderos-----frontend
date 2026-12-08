@@ -165,13 +165,13 @@ export default function MarketplacePolicyView() {
     <DashboardLayout title="Marketplace">
       <div className="p-4 sm:p-6 space-y-4">
         {/* Header Card */}
-        <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-4 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="grid h-10 w-10 place-items-center rounded-full bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
               <ClipboardCheck className="h-5 w-5" />
             </div>
-            <div className="min-w-0">
-              <h1 className="text-base sm:text-xl font-bold text-[#0A0E1A] dark:text-white leading-snug">
+            <div className="min-w-0 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 Marketplace
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -184,7 +184,7 @@ export default function MarketplacePolicyView() {
             <button
               type="button"
               onClick={handleOpenCreate}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition"
               title="Add Marketplace Policy"
             >
               <Plus className="w-4 h-4" />
@@ -201,7 +201,7 @@ export default function MarketplacePolicyView() {
                 type="button"
                 disabled={saving}
                 onClick={handleSave}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{saving ? "Saving..." : "Save"}</span>
@@ -212,7 +212,7 @@ export default function MarketplacePolicyView() {
                   setMode("list");
                   setEditingId(null);
                 }}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back</span>
@@ -225,19 +225,19 @@ export default function MarketplacePolicyView() {
           /* List View */
           <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xs overflow-hidden">
             <div className="overflow-x-auto custom-scrollbar">
-              <table className="w-full text-left border-collapse min-w-[780px]">
+              <table className="w-full text-left border-collapse min-w-[780px] font-sans">
                 <thead>
-                  <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
-                    <th className="py-3 px-4 text-center w-14">No.</th>
-                    <th className="py-3 px-4">Marketplace Name</th>
-                    <th className="py-3 px-4 text-right">Shipping Charge [Max.]</th>
-                    <th className="py-3 px-4 text-right">PG Charge [Max]</th>
-                    <th className="py-3 px-4 text-right">Fullfillment Charge [Max]</th>
-                    <th className="py-3 px-4 text-right">Other Charge [Max]</th>
-                    <th className="py-3 px-4 text-center w-28">Edit</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-4 text-left w-14">No.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Marketplace Name</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Shipping Charge [Max.]</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">PG Charge [Max]</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Fullfillment Charge [Max]</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Other Charge [Max]</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left w-28">Edit</th>
+ </tr>
+ </thead>
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                   {loading ? (
                     <tr>
                       <td colSpan={7} className="py-16 text-center text-slate-400">
@@ -262,25 +262,25 @@ export default function MarketplacePolicyView() {
                           key={p.id}
                           className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02] divide-x divide-[#E7E0D2]/40 dark:divide-white/[0.05]"
                         >
-                          <td className="py-3 px-4 text-center font-mono text-slate-500">
+                          <td className="py-3 px-4 text-left font-mono text-slate-500">
                             {idx + 1}
                           </td>
-                          <td className="py-3 px-4 font-bold text-[#0A0E1A] dark:text-white">
+                          <td className="py-3 px-4 font-bold text-[#0A0E1A] dark:text-white text-left">
                             {p.marketplaceName}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-semibold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                             {fmtMoney(maxShipping)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-semibold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                             {fmtMoney(p.pgCharge || 0)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-semibold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                             {fmtMoney(p.fullfillmentCharge || 0)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-semibold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                             {fmtMoney(p.otherCharge || 0)}
                           </td>
-                          <td className="py-3 px-4 text-center">
+                          <td className="py-3 px-4 text-left">
                             <div className="inline-flex items-center gap-1.5">
                               <button
                                 type="button"
@@ -323,7 +323,7 @@ export default function MarketplacePolicyView() {
                   readOnly
                   disabled
                   aria-readonly="true"
-                  className="w-20 h-9 px-3 text-xs font-mono rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#F3EFE6] dark:bg-white/[0.04] text-slate-500 dark:text-slate-400 cursor-not-allowed outline-none select-none"
+                  className="w-20 h-10 sm:h-11 px-3 text-xs font-mono rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#F3EFE6] dark:bg-white/[0.04] text-slate-500 dark:text-slate-400 cursor-not-allowed outline-none select-none"
                 />
               </div>
 
@@ -341,7 +341,7 @@ export default function MarketplacePolicyView() {
                   searchable
                   searchPlaceholder="Search marketplace..."
                   className="w-56"
-                  buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
+                  buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
                 />
               </div>
             </div>
@@ -357,21 +357,21 @@ export default function MarketplacePolicyView() {
                 </div>
 
                 <div className="overflow-x-auto custom-scrollbar">
-                  <table className="w-full text-left border-collapse min-w-[540px]">
+                  <table className="w-full text-left border-collapse min-w-[540px] font-sans">
                     <thead>
-                      <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06] whitespace-nowrap">
-                        <th className="py-2.5 px-2.5 text-center w-10">No.</th>
-                        <th className="py-2.5 px-2.5">Category Name</th>
-                        <th className="py-2.5 px-2.5 text-right">
-                          Commission [%]
-                        </th>
-                        <th className="py-2.5 px-2.5 text-right">
-                          Tax On Commission [%]
-                        </th>
-                        <th className="py-2.5 px-2.5 w-28">Applied From</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06] whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Category Name</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">
+ Commission [%]
+ </th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">
+ Tax On Commission [%]
+ </th>
+ <th className="py-2.5 sm:py-3 px-2.5 w-28 text-left">Applied From</th>
+ </tr>
+ </thead>
+                    <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                       {form.commissionStructures.length === 0 ? (
                         <tr>
                           <td
@@ -387,19 +387,19 @@ export default function MarketplacePolicyView() {
                             key={idx}
                             className="divide-x divide-[#E7E0D2]/40 dark:divide-white/[0.05]"
                           >
-                            <td className="py-2.5 px-2.5 text-center font-mono text-slate-500">
+                            <td className="py-2.5 px-2.5 text-left font-mono text-slate-500">
                               {idx + 1}
                             </td>
-                            <td className="py-2.5 px-2.5 text-[#0A0E1A] dark:text-white">
+                            <td className="py-2.5 px-2.5 text-[#0A0E1A] dark:text-white text-left">
                               {row.categoryName || "-"}
                             </td>
-                            <td className="py-2.5 px-2.5 text-right font-mono text-[#0A0E1A] dark:text-white">
+                            <td className="py-2.5 px-2.5 text-left font-mono text-[#0A0E1A] dark:text-white">
                               {Number(row.commissionPct || 0).toFixed(2)}
                             </td>
-                            <td className="py-2.5 px-2.5 text-right font-mono text-[#0A0E1A] dark:text-white">
+                            <td className="py-2.5 px-2.5 text-left font-mono text-[#0A0E1A] dark:text-white">
                               {Number(row.taxOnCommissionPct || 0).toFixed(2)}
                             </td>
-                            <td className="py-2.5 px-2.5 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                            <td className="py-2.5 px-2.5 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap text-left">
                               {row.appliedFrom || "-"}
                             </td>
                           </tr>

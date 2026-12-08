@@ -81,7 +81,7 @@ export default function AccountStatus() {
         </section>
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FDFBF7] dark:bg-[#0A0E1A] p-5 shadow-xs">
           <div className="h-4 w-24 rounded bg-slate-200 dark:bg-white/[0.06]" />
-          <div className="mt-2 h-10 w-full rounded bg-slate-200 dark:bg-white/[0.06]" />
+          <div className="mt-2 h-10 sm:h-11 w-full rounded bg-slate-200 dark:bg-white/[0.06]" />
         </section>
       </aside>
     );

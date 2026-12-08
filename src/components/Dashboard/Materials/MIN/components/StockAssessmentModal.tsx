@@ -184,7 +184,7 @@ export default function StockAssessmentModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-10 items-center gap-1.5 rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] px-4 text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.08] cursor-pointer"
+            className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] px-4 text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.08] cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
             Close
@@ -192,7 +192,7 @@ export default function StockAssessmentModal({
           <button
             type="button"
             onClick={handleSave}
-            className="inline-flex h-10 items-center gap-1.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] px-5 text-xs font-bold text-[#0A0E1A] shadow-sm cursor-pointer"
+            className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] px-5 text-xs font-bold text-[#0A0E1A] shadow-sm cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" />
             Save

@@ -42,7 +42,7 @@ export default function StatsCards() {
           >
             <div className="flex items-center justify-between">
               <div className="h-3.5 w-16 sm:h-4 sm:w-20 rounded-lg bg-slate-200 dark:bg-slate-800" />
-              <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-xl bg-slate-200 dark:bg-slate-800" />
+              <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-2xl bg-slate-200 dark:bg-slate-800" />
             </div>
             <div className="mt-3 sm:mt-4 flex items-end justify-between">
               <div className="h-6 w-12 sm:h-7 sm:w-16 rounded-xl bg-slate-200 dark:bg-slate-800" />
@@ -92,7 +92,7 @@ export default function StatsCards() {
                 {item.title}
               </p>
               <div
-                className={`grid h-8 w-8 sm:h-10 sm:w-10 place-items-center rounded-xl sm:rounded-2xl border shadow-2xs transition-transform duration-200 group-hover:scale-105 shrink-0 ${style.iconBox}`}
+                className={`grid h-8 w-8 sm:h-10 sm:w-10 place-items-center rounded-2xl border shadow-2xs transition-transform duration-200 group-hover:scale-105 shrink-0 ${style.iconBox}`}
               >
                 <Icon className={`h-4 w-4 sm:h-5 sm:w-5 ${style.iconColor}`} />
               </div>

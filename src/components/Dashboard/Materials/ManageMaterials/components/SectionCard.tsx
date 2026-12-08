@@ -17,7 +17,7 @@ export default function SectionCard({
     <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-visible shadow-sm">
       <div className="rounded-t-2xl sm:rounded-t-3xl border-b border-[#E7E0D2] dark:border-white/[0.08] p-4 sm:p-6 bg-[#FAF8F5]/50 dark:bg-[#080B11]/50">
         <div className="flex items-start gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+          <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D]">
             {icon}
           </div>
 

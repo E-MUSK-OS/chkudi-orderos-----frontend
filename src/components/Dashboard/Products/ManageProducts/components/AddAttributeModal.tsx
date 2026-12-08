@@ -196,13 +196,13 @@ export default function AddAttributeModal({
                 if (error) setError("");
               }}
               placeholder="e.g. Sleeve Type, Pocket Style, Connectivity..."
-              className="flex-1 h-11 px-3.5 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 transition-all placeholder:text-slate-400 shadow-xs"
+              className="flex-1 h-11 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 transition-all placeholder:text-slate-400 shadow-xs"
             />
             <Button
               type="submit"
               variant="primary"
               fullWidth={false}
-              className="h-11 px-5 rounded-xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#D9B25E] text-[#0A0E1A] dark:bg-[#F5C451] dark:hover:bg-[#E5B441] dark:text-[#0A0E1A] active:scale-95 shrink-0"
+              className="h-11 px-5 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#D9B25E] text-[#0A0E1A] dark:bg-[#F5C451] dark:hover:bg-[#E5B441] dark:text-[#0A0E1A] active:scale-95 shrink-0"
             >
               <Plus className="w-4 h-4" />
               Add

@@ -25,7 +25,7 @@ export default function DeleteMaterialModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150 font-sans">
       <div className="w-full max-w-md rounded-3xl bg-white border border-[#E7E0D2] p-6 shadow-2xl text-slate-900 dark:bg-[#0E121A] dark:border-white/[0.1] dark:text-slate-100 animate-in zoom-in-95 duration-150">
         <div className="flex items-start gap-4 mb-4">
-          <div className="w-10 h-10 rounded-2xl bg-rose-50 border border-rose-200 dark:bg-rose-500/10 dark:border-rose-500/20 flex items-center justify-center text-rose-600 dark:text-rose-400 shrink-0">
+          <div className="w-10 h-10 sm:h-11 rounded-2xl bg-rose-50 border border-rose-200 dark:bg-rose-500/10 dark:border-rose-500/20 flex items-center justify-center text-rose-600 dark:text-rose-400 shrink-0">
             <AlertTriangle size={20} />
           </div>
           <div>
@@ -45,7 +45,7 @@ export default function DeleteMaterialModal({
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="px-5 py-2.5 rounded-full text-xs font-bold text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+            className="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -53,7 +53,7 @@ export default function DeleteMaterialModal({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition-all cursor-pointer shadow-md disabled:opacity-40"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition-all cursor-pointer shadow-md disabled:opacity-40"
           >
             {loading ? (
               <>

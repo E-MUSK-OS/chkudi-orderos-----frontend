@@ -303,15 +303,15 @@ export default function ViewProductionTargetDrawer({
                 </div>
 
                 <div className="sm:col-span-7 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] overflow-hidden flex flex-col justify-between min-h-[210px]">
-                  <table className="w-full text-left border-collapse text-xs">
+                  <table className="w-full text-left border-collapse text-xs font-sans">
                     <thead>
-                      <tr className="border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#0F1626] text-[11px] font-bold text-[#6A4D1D] dark:text-slate-200 divide-x divide-[#E7E0D2]/60 dark:divide-white/[0.06]">
-                        <th className="py-2 px-2.5 text-center w-12">No.</th>
-                        <th className="py-2 px-2.5 text-center">Size</th>
-                        <th className="py-2 px-2.5 text-right w-24">Qty</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05]">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-slate-200 divide-x divide-[#E7E0D2]/60 dark:divide-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-12">No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Size</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-24">Qty</th>
+ </tr>
+ </thead>
+                    <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                       {displayRows.length === 0 ? (
                         <tr>
                           <td colSpan={3} className="py-12 text-center text-slate-400 text-[11px]">
@@ -324,13 +324,13 @@ export default function ViewProductionTargetDrawer({
                             key={`${row.size}-${idx}`}
                             className="divide-x divide-[#E7E0D2]/40 dark:divide-white/[0.05]"
                           >
-                            <td className="py-1.5 px-2.5 text-center font-mono text-slate-500">
+                            <td className="py-1.5 px-2.5 text-left font-mono text-slate-500">
                               {idx + 1}
                             </td>
-                            <td className="py-1.5 px-2.5 text-center font-semibold text-[#0A0E1A] dark:text-white">
+                            <td className="py-1.5 px-2.5 text-left font-semibold text-[#0A0E1A] dark:text-white">
                               {row.size}
                             </td>
-                            <td className="py-1.5 px-2.5 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                            <td className="py-1.5 px-2.5 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                               {editing ? (
                                 <input aria-label="Enter number"
                                   type="number"
@@ -363,11 +363,11 @@ export default function ViewProductionTargetDrawer({
                       )}
                     </tbody>
                     <tfoot>
-                      <tr className="border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#0F1626] text-[11px] font-bold text-[#0A0E1A] dark:text-white divide-x divide-[#E7E0D2]/60 dark:divide-white/[0.06]">
-                        <td className="py-2 px-2.5" colSpan={2}>
+                      <tr className="border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#0F1626] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white divide-x divide-[#E7E0D2]/60 dark:divide-white/[0.06]">
+                        <td className="py-3 sm:py-3.5 px-2.5" colSpan={2}>
                           {displayRows.length > 0 ? `Total. ${displayRows.length}` : ""}
                         </td>
-                        <td className="py-2 px-2.5 text-right font-mono">
+                        <td className="py-3 sm:py-3.5 px-2.5 text-left font-mono">
                           {displayQty} Pcs.
                         </td>
                       </tr>
@@ -614,7 +614,7 @@ export default function ViewProductionTargetDrawer({
                   <button
                     type="button"
                     onClick={() => setEditing(false)}
-                    className="h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+                    className="h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -622,7 +622,7 @@ export default function ViewProductionTargetDrawer({
                     type="button"
                     disabled={saving}
                     onClick={handleSaveEdit}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>{saving ? "Saving..." : "Save"}</span>
@@ -634,7 +634,7 @@ export default function ViewProductionTargetDrawer({
                     type="button"
                     disabled={saving}
                     onClick={handleDelete}
-                    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-rose-500/80 hover:bg-rose-500 text-xs font-bold text-white cursor-pointer transition"
+                    className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl bg-rose-500/80 hover:bg-rose-500 text-xs font-bold text-white cursor-pointer transition"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Delete</span>
@@ -642,7 +642,7 @@ export default function ViewProductionTargetDrawer({
                   <button
                     type="button"
                     onClick={() => setEditing(true)}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0A0E1A] dark:bg-white text-white dark:text-[#0A0E1A] text-xs font-bold cursor-pointer hover:opacity-90 transition"
+                    className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#0A0E1A] dark:bg-white text-white dark:text-[#0A0E1A] text-xs font-bold cursor-pointer hover:opacity-90 transition"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>Edit</span>

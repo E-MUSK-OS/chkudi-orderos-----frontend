@@ -121,7 +121,7 @@ export default function ImportRackExcelModal({
             type="button"
             onClick={handleClose}
             disabled={uploading}
-            className="h-10 px-4 rounded-xl text-xs sm:text-sm font-bold border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-white/[0.04] text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F7F5F0] dark:hover:bg-white/[0.08] transition-colors cursor-pointer disabled:opacity-60"
+            className="h-10 sm:h-11 px-4 rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-white/[0.04] text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F7F5F0] dark:hover:bg-white/[0.08] transition-colors cursor-pointer disabled:opacity-60"
           >
             Cancel
           </button>
@@ -129,7 +129,7 @@ export default function ImportRackExcelModal({
             type="submit"
             form="import-rack-excel-form"
             disabled={uploading || !file}
-            className="inline-flex items-center gap-2 h-10 px-5 rounded-xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] disabled:opacity-50 transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 sm:h-11 px-5 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] disabled:opacity-50 transition-all shadow-xs cursor-pointer"
           >
             {uploading ? (
               <Loader2 className="h-4 w-4 animate-spin" />

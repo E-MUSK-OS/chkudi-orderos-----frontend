@@ -166,7 +166,7 @@ export default function UploadOrderModal({
         {/* Header */}
         <div className="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-white/[0.08]">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+            <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 dark:bg-[#1A160E] dark:text-[#E8C16D]">
               <Upload className="h-5 w-5" />
             </div>
             <div>
@@ -245,7 +245,7 @@ export default function UploadOrderModal({
               onChange={(val) => setSelectedFormat(val)}
               options={FORMAT_OPTIONS}
               className="w-full"
-              buttonClassName="w-full justify-between h-10 px-3.5 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-800 dark:text-slate-100 font-semibold"
+              buttonClassName="w-full justify-between h-10 sm:h-11 px-3.5 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-800 dark:text-slate-100 font-semibold"
               menuClassName="w-full"
             />
           </div>
@@ -290,7 +290,7 @@ export default function UploadOrderModal({
             ) : (
               <div className="flex items-center justify-between p-3.5 rounded-2xl border border-emerald-300/80 bg-emerald-50/50 dark:border-emerald-500/30 dark:bg-emerald-950/20">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400">
+                  <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400">
                     <CheckCircle2 className="h-5 w-5" />
                   </div>
                   <div>
@@ -324,7 +324,7 @@ export default function UploadOrderModal({
               value={batchNote}
               onChange={(e) => setBatchNote(e.target.value)}
               placeholder="e.g. Morning dispatch batch, Diwali sale chunk 1"
-              className="w-full h-9 px-3.5 text-xs rounded-xl border border-[#E7E0D2] bg-white text-slate-800 dark:border-white/[0.1] dark:bg-[#080B11] dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-[#E8C16D] focus:border-[#E8C16D] dark:focus:ring-[#E8C16D]"
+              className="w-full h-10 sm:h-11 px-3.5 text-xs rounded-2xl border border-[#E7E0D2] bg-white text-slate-800 dark:border-white/[0.1] dark:bg-[#080B11] dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-[#E8C16D] focus:border-[#E8C16D] dark:focus:ring-[#E8C16D]"
             />
           </div>
         </div>
@@ -345,7 +345,7 @@ export default function UploadOrderModal({
               type="button"
               onClick={onClose}
               disabled={isUploading}
-              className="inline-flex h-10 items-center justify-center px-5 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] text-xs font-bold shadow-xs transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] cursor-pointer"
+              className="inline-flex h-10 sm:h-11 items-center justify-center px-5 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] text-xs font-bold shadow-xs transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] cursor-pointer"
             >
               Cancel
             </button>
@@ -354,7 +354,7 @@ export default function UploadOrderModal({
               type="button"
               onClick={handleUploadAndSync}
               disabled={isUploading || !orderFile}
-              className="inline-flex h-10 items-center justify-center gap-2 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] text-xs font-bold transition-all cursor-pointer shadow-sm disabled:opacity-50"
+              className="inline-flex h-10 sm:h-11 items-center justify-center gap-2 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] text-xs font-bold transition-all cursor-pointer shadow-sm disabled:opacity-50"
             >
               {isUploading ? (
                 <>

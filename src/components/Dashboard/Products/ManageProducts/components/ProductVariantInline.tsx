@@ -967,85 +967,85 @@ export default function ProductVariantInline({
         style={{ WebkitOverflowScrolling: "touch" }}
       >
         <table className="w-full min-w-[1250px] border-collapse text-left font-sans">
-          <thead className="sticky top-0 z-10 border-b border-[#F5E6BE] bg-[#FEFAEE] text-xs font-bold tracking-wider text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D] shadow-2xs">
-            <tr>
-              {/* Img column */}
-              <th className="px-2 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[72px] min-w-[72px]">
-                Img
-              </th>
+          <thead className="sticky top-0 z-10 border-b border-[#F5E6BE] bg-[#FEFAEE] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D] shadow-2xs">
+ <tr>
+ {/* Img column */}
+ <th className="px-2 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[72px] min-w-[72px]">
+ Img
+ </th>
 
-              {/* Colour column */}
-              <th className="px-3 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[110px] min-w-[110px]">
-                Color
-              </th>
+ {/* Colour column */}
+ <th className="px-3 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[110px] min-w-[110px]">
+ Color
+ </th>
 
-              {/* Size column */}
-              {hasSizeAttribute && (
-                <th className="px-2 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[75px] min-w-[75px]">
-                  Size
-                </th>
-              )}
+ {/* Size column */}
+ {hasSizeAttribute && (
+ <th className="px-2 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[75px] min-w-[75px]">
+ Size
+ </th>
+ )}
 
-              {/* Variant SKU column */}
-              <th className="px-3 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[210px] min-w-[200px]">
-                Variant SKU
-              </th>
+ {/* Variant SKU column */}
+ <th className="px-3 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[210px] min-w-[200px]">
+ Variant SKU
+ </th>
 
-              {/* Cost column */}
-              <th className="px-2.5 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[100px] min-w-[95px]">
-                Cost
-              </th>
+ {/* Cost column */}
+ <th className="px-2.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[100px] min-w-[95px]">
+ Cost
+ </th>
 
-              {/* MRP column */}
-              <th className="px-2.5 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[100px] min-w-[95px]">
-                MRP
-              </th>
+ {/* MRP column */}
+ <th className="px-2.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[100px] min-w-[95px]">
+ MRP
+ </th>
 
-              {/* Extra Attributes (e.g. Gender, Material) */}
-              {extraAttributes.map((attr) => (
-                <th
-                  key={attr.id || attr.attributeName}
-                  className="px-2.5 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[95px] min-w-[90px]"
-                >
-                  {attr.attributeName}
-                </th>
-              ))}
+ {/* Extra Attributes (e.g. Gender, Material) */}
+ {extraAttributes.map((attr) => (
+ <th
+ key={attr.id || attr.attributeName}
+ className="px-2.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[95px] min-w-[90px]"
+ >
+ {attr.attributeName}
+ </th>
+ ))}
 
-              {/* Dynamic Marketplace Identifiers */}
-              {showAsin && (
-                <th className="px-2.5 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[110px] min-w-[105px]">
-                  ASIN
-                </th>
-              )}
+ {/* Dynamic Marketplace Identifiers */}
+ {showAsin && (
+ <th className="px-2.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[110px] min-w-[105px]">
+ ASIN
+ </th>
+ )}
 
-              {showMyntraSku && (
-                <th className="px-2.5 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[110px] min-w-[105px]">
-                  Myntra SKU
-                </th>
-              )}
+ {showMyntraSku && (
+ <th className="px-2.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[110px] min-w-[105px]">
+ Myntra SKU
+ </th>
+ )}
 
-              {showFsnCode && (
-                <th className="px-2.5 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[110px] min-w-[105px]">
-                  FSN Code
-                </th>
-              )}
+ {showFsnCode && (
+ <th className="px-2.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[110px] min-w-[105px]">
+ FSN Code
+ </th>
+ )}
 
-              {/* Rack Address */}
-              <th className="px-2.5 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[110px] min-w-[105px]">
-                Rack Address
-              </th>
+ {/* Rack Address */}
+ <th className="px-2.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[110px] min-w-[105px]">
+ Rack Address
+ </th>
 
-              {/* Status */}
-              <th className="px-2 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[85px] min-w-[80px]">
-                Status
-              </th>
+ {/* Status */}
+ <th className="px-2 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[85px] min-w-[80px]">
+ Status
+ </th>
 
-              {/* Action */}
-              <th className="px-2 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[150px] min-w-[145px]">
-                Action
-              </th>
-            </tr>
-          </thead>
+ {/* Action */}
+ <th className="px-2 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap w-[150px] min-w-[145px]">
+ Action
+ </th>
+ </tr>
+ </thead>
 
           <tbody className="divide-y divide-[#E7E0D2] bg-white text-xs sm:text-sm font-sans dark:divide-white/[0.06] dark:bg-[#0F1626]">
             {isLoading ? (
@@ -1079,7 +1079,7 @@ export default function ProductVariantInline({
                     className="transition-colors hover:bg-slate-50/60 dark:hover:bg-white/[0.03]"
                   >
                     {/* 0. Img Column */}
-                    <td className="px-2 py-3.5 align-top w-[72px] min-w-[72px] text-center">
+                    <td className="px-2 py-3.5 align-top w-[72px] min-w-[72px] text-left">
                       {(() => {
                         const dbImageUrl = group.variants.find((v) => v.imageUrl)?.imageUrl;
                         const formattedDbUrl = toFullImageUrl(dbImageUrl);
@@ -1097,7 +1097,7 @@ export default function ProductVariantInline({
                         const hasImage = Boolean(effectiveImages[group.colorName] || formattedDbUrl);
 
                         return (
-                          <div className="flex flex-col items-center">
+                          <div className="flex flex-col items-start">
                             <div
                               onDragOver={(e) => {
                                 e.preventDefault();
@@ -1155,7 +1155,7 @@ export default function ProductVariantInline({
                                   onClick={() =>
                                     fileInputRefs.current[group.colorName]?.click()
                                   }
-                                  className="flex flex-col items-center justify-center text-slate-400 hover:text-[#E8C16D] cursor-pointer"
+                                  className="flex flex-col items-start justify-center text-slate-400 hover:text-[#E8C16D] cursor-pointer"
                                   title="Click to upload image"
                                 >
                                   <ImagePlus size={18} />
@@ -1191,7 +1191,7 @@ export default function ProductVariantInline({
                                   })
                                 }
                                 disabled={isUploadingThis}
-                                className="mt-1.5 inline-flex items-center justify-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold border border-[#E8C16D]/60 bg-[#FEFAEE] dark:bg-[#1A160E] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#F5E6BE] dark:hover:bg-[#262014] transition-all cursor-pointer shadow-2xs disabled:opacity-50"
+                                className="mt-1.5 inline-flex items-center justify-start gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold border border-[#E8C16D]/60 bg-[#FEFAEE] dark:bg-[#1A160E] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#F5E6BE] dark:hover:bg-[#262014] transition-all cursor-pointer shadow-2xs disabled:opacity-50"
                                 title="Adjust, crop, move or zoom image"
                               >
                                 <Crop size={11} className="text-[#B88728] dark:text-[#E8C16D]" />
@@ -1204,9 +1204,9 @@ export default function ProductVariantInline({
                     </td>
 
                     {/* 1. Colour Column */}
-                    <td className="px-3 py-3.5 align-top w-[110px] min-w-[110px] text-center">
-                      <div className="flex flex-col items-center gap-1">
-                        <div className="flex items-center justify-center gap-1.5">
+                    <td className="px-3 py-3.5 align-top w-[110px] min-w-[110px] text-left">
+                      <div className="flex flex-col items-start gap-1">
+                        <div className="flex items-center justify-start gap-1.5">
                           <span
                             className="inline-block h-3 w-3 rounded-full border border-slate-300 dark:border-white/20 shadow-2xs shrink-0"
                             style={{
@@ -1219,8 +1219,8 @@ export default function ProductVariantInline({
                         </div>
 
                         {/* Sizes count & Add Size in one line */}
-                        <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                          <span className="inline-flex items-center justify-center rounded-md bg-slate-100 dark:bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                        <div className="flex items-center justify-start gap-1.5 flex-wrap">
+                          <span className="inline-flex items-center justify-start rounded-md bg-slate-100 dark:bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
                             {group.variants.length}{" "}
                             {hasSizeAttribute
                               ? (group.variants.length === 1 ? "size" : "sizes")
@@ -1235,7 +1235,7 @@ export default function ProductVariantInline({
                                   isQuickAddOpen ? null : group.colorKey
                                 )
                               }
-                              className="inline-flex items-center justify-center gap-0.5 text-[11px] font-bold text-[#B88728] dark:text-[#F5C451] hover:underline cursor-pointer whitespace-nowrap pt-0.5"
+                              className="inline-flex items-center justify-start gap-0.5 text-[11px] font-bold text-[#B88728] dark:text-[#F5C451] hover:underline cursor-pointer whitespace-nowrap pt-0.5"
                               title="Add more sizes to this color"
                             >
                               <Plus size={11} className="stroke-[3]" />
@@ -1288,7 +1288,7 @@ export default function ProductVariantInline({
                               </p>
                             )}
 
-                            <div className="flex items-center justify-end gap-1.5 pt-1">
+                            <div className="flex items-center justify-start gap-1.5 pt-1">
                               <button
                                 type="button"
                                 onClick={() => {
@@ -1316,8 +1316,8 @@ export default function ProductVariantInline({
 
                     {/* 2. Size Column - Vertically Stacked Line by Line */}
                     {hasSizeAttribute && (
-                      <td className="px-2 py-3.5 align-top w-[75px] min-w-[75px] text-center">
-                        <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                      <td className="px-2 py-3.5 align-top w-[75px] min-w-[75px] text-left">
+                        <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                           {group.variants.map((variant) => {
                             const isEditing = editingId === variant.id;
                             const szVal = getSizeValue(variant) || "--";
@@ -1331,7 +1331,7 @@ export default function ProductVariantInline({
                                   }
                                 }}
                                 title={!isEditing ? "Double-click to edit" : undefined}
-                                className={`min-h-[42px] py-1 flex items-center justify-center ${
+                                className={`min-h-[42px] py-1 flex items-center justify-start ${
                                   !isEditing
                                     ? "cursor-pointer hover:bg-amber-50/40 dark:hover:bg-white/[0.03] rounded-md transition-colors"
                                     : ""
@@ -1351,11 +1351,11 @@ export default function ProductVariantInline({
                                         generateVariantSku(col, nextSz)
                                       );
                                     }}
-                                    className="h-8 w-20 px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono font-bold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                                    className="h-8 w-20 px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono font-bold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                                     placeholder="Size"
                                   />
                                 ) : (
-                                  <span className="inline-flex items-center justify-center min-w-[32px] px-2 py-0.5 text-xs font-bold rounded-md bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/20 font-mono shadow-2xs">
+                                  <span className="inline-flex items-center justify-start min-w-[32px] px-2 py-0.5 text-xs font-bold rounded-md bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/20 font-mono shadow-2xs">
                                     {szVal}
                                   </span>
                                 )}
@@ -1367,8 +1367,8 @@ export default function ProductVariantInline({
                     )}
 
                     {/* 3. Variant SKU Column - Line by Line paired with each size */}
-                    <td className="px-3 py-3.5 align-top w-[210px] min-w-[200px] text-center">
-                      <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                    <td className="px-3 py-3.5 align-top w-[210px] min-w-[200px] text-left">
+                      <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                         {group.variants.map((variant) => {
                           const isEditing = editingId === variant.id;
 
@@ -1385,7 +1385,7 @@ export default function ProductVariantInline({
                                   ? `${getCleanVariantSku(variant, group.colorName)} (Double-click to edit)`
                                   : undefined
                               }
-                              className={`min-h-[42px] py-1 flex items-center justify-center font-mono font-semibold text-slate-900 dark:text-white text-xs sm:text-sm text-center ${
+                              className={`min-h-[42px] py-1 flex items-center justify-start font-mono font-semibold text-slate-900 dark:text-white text-xs sm:text-sm text-left ${
                                 !isEditing
                                   ? "cursor-pointer hover:bg-amber-50/40 dark:hover:bg-white/[0.03] rounded-md transition-colors"
                                   : ""
@@ -1398,11 +1398,11 @@ export default function ProductVariantInline({
                                   }}
                                   value={editSku}
                                   onChange={(e) => setEditSku(e.target.value)}
-                                  className="h-8 w-full max-w-[260px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                                  className="h-8 w-full max-w-[260px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                                 />
                               ) : (
                                 <span
-                                  className="truncate text-center"
+                                  className="truncate text-left"
                                   title={getCleanVariantSku(variant, group.colorName)}
                                 >
                                   {getCleanVariantSku(variant, group.colorName)}
@@ -1415,8 +1415,8 @@ export default function ProductVariantInline({
                     </td>
 
                     {/* Cost Column */}
-                    <td className="px-2.5 py-3.5 align-top w-[100px] min-w-[95px] text-center">
-                      <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                    <td className="px-2.5 py-3.5 align-top w-[100px] min-w-[95px] text-left">
+                      <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                         {group.variants.map((variant) => {
                           const isEditing = editingId === variant.id;
 
@@ -1429,14 +1429,14 @@ export default function ProductVariantInline({
                                 }
                               }}
                               title={!isEditing ? "Double-click to edit" : undefined}
-                              className={`min-h-[42px] py-1 flex items-center justify-center font-medium text-slate-900 dark:text-white text-xs sm:text-sm text-center ${
+                              className={`min-h-[42px] py-1 flex items-center justify-start font-medium text-slate-900 dark:text-white text-xs sm:text-sm text-left ${
                                 !isEditing
                                   ? "cursor-pointer hover:bg-amber-50/40 dark:hover:bg-white/[0.03] rounded-md transition-colors"
                                   : ""
                               }`}
                             >
                               {isEditing ? (
-                                <div className="relative flex items-center justify-center">
+                                <div className="relative flex items-center justify-start">
                                   <span className="absolute left-2 text-xs text-slate-400">₹</span>
                                   <input aria-label="0.00"
                                     ref={(el) => {
@@ -1464,12 +1464,12 @@ export default function ProductVariantInline({
                                       }
                                     }}
                                     onChange={(e) => setEditCost(e.target.value)}
-                                    className="h-8 w-24 pl-5 pr-2 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                                    className="h-8 w-24 pl-5 pr-2 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                                     placeholder="0.00"
                                   />
                                 </div>
                               ) : (
-                                <span className="font-semibold text-slate-700 dark:text-slate-300 text-center">
+                                <span className="font-semibold text-slate-700 dark:text-slate-300 text-left">
                                   {variant.cost !== undefined && variant.cost !== null && Number(variant.cost) > 0 ? `₹${variant.cost}` : product?.productCost !== undefined && product?.productCost !== null && Number(product.productCost) > 0 ? `₹${product.productCost}` : "₹0"}
                                 </span>
                               )}
@@ -1480,8 +1480,8 @@ export default function ProductVariantInline({
                     </td>
 
                     {/* MRP Column */}
-                    <td className="px-2.5 py-3.5 align-top w-[100px] min-w-[95px] text-center">
-                      <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                    <td className="px-2.5 py-3.5 align-top w-[100px] min-w-[95px] text-left">
+                      <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                         {group.variants.map((variant) => {
                           const isEditing = editingId === variant.id;
 
@@ -1494,14 +1494,14 @@ export default function ProductVariantInline({
                                 }
                               }}
                               title={!isEditing ? "Double-click to edit" : undefined}
-                              className={`min-h-[42px] py-1 flex items-center justify-center font-medium text-slate-900 dark:text-white text-xs sm:text-sm text-center ${
+                              className={`min-h-[42px] py-1 flex items-center justify-start font-medium text-slate-900 dark:text-white text-xs sm:text-sm text-left ${
                                 !isEditing
                                   ? "cursor-pointer hover:bg-amber-50/40 dark:hover:bg-white/[0.03] rounded-md transition-colors"
                                   : ""
                               }`}
                             >
                               {isEditing ? (
-                                <div className="relative flex items-center justify-center">
+                                <div className="relative flex items-center justify-start">
                                   <span className="absolute left-2 text-xs text-slate-400">₹</span>
                                   <input aria-label="0.00"
                                     ref={(el) => {
@@ -1529,12 +1529,12 @@ export default function ProductVariantInline({
                                       }
                                     }}
                                     onChange={(e) => setEditMrp(e.target.value)}
-                                    className="h-8 w-24 pl-5 pr-2 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                                    className="h-8 w-24 pl-5 pr-2 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                                     placeholder="0.00"
                                   />
                                 </div>
                               ) : (
-                                <span className="font-semibold text-slate-700 dark:text-slate-300 text-center">
+                                <span className="font-semibold text-slate-700 dark:text-slate-300 text-left">
                                   {variant.mrp !== undefined && variant.mrp !== null && Number(variant.mrp) > 0 ? `₹${variant.mrp}` : product?.mrp !== undefined && product?.mrp !== null && Number(product.mrp) > 0 ? `₹${product.mrp}` : "₹0"}
                                 </span>
                               )}
@@ -1550,9 +1550,9 @@ export default function ProductVariantInline({
                       return (
                       <td
                         key={attr.id || attr.attributeName}
-                        className="px-2.5 py-3.5 align-top w-[95px] min-w-[90px] text-center"
+                        className="px-2.5 py-3.5 align-top w-[95px] min-w-[90px] text-left"
                       >
-                        <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                        <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                           {group.variants.map((variant) => {
                             const isEditing = editingId === variant.id;
                             const matched = variant.attributes?.find(
@@ -1581,7 +1581,7 @@ export default function ProductVariantInline({
                                   }
                                 }}
                                 title={!isEditing ? "Double-click to edit" : undefined}
-                                className={`min-h-[42px] py-1 flex items-center justify-center text-slate-700 dark:text-slate-300 text-xs text-center ${
+                                className={`min-h-[42px] py-1 flex items-center justify-start text-slate-700 dark:text-slate-300 text-xs text-left ${
                                   !isEditing
                                     ? "cursor-pointer hover:bg-amber-50/40 dark:hover:bg-white/[0.03] rounded-md transition-colors"
                                     : ""
@@ -1614,14 +1614,14 @@ export default function ProductVariantInline({
                                       }
                                     }}
                                     placeholder={attr.attributeName}
-                                    className="h-8 w-full min-w-[90px] max-w-[140px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                                    className="h-8 w-full min-w-[90px] max-w-[140px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                                   />
                                 ) : (
                                   <span
                                     className={
                                       isGender && val !== "--"
-                                        ? "inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-200/60 dark:border-purple-500/20 font-sans text-center"
-                                        : "text-center"
+                                        ? "inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-200/60 dark:border-purple-500/20 font-sans text-left"
+                                        : "text-left"
                                     }
                                   >
                                     {val}
@@ -1637,8 +1637,8 @@ export default function ProductVariantInline({
 
                     {/* Dynamic Marketplace Columns */}
                     {showAsin && (
-                      <td className="px-2.5 py-3.5 align-top w-[110px] min-w-[105px] text-center">
-                        <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                      <td className="px-2.5 py-3.5 align-top w-[110px] min-w-[105px] text-left">
+                        <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                           {group.variants.map((variant) => {
                             const isEditing = editingId === variant.id;
 
@@ -1651,7 +1651,7 @@ export default function ProductVariantInline({
                                   }
                                 }}
                                 title={!isEditing ? "Double-click to edit" : undefined}
-                                className={`min-h-[42px] py-1 flex items-center justify-center font-mono text-slate-700 dark:text-slate-300 text-xs text-center ${
+                                className={`min-h-[42px] py-1 flex items-center justify-start font-mono text-slate-700 dark:text-slate-300 text-xs text-left ${
                                   !isEditing
                                     ? "cursor-pointer hover:bg-amber-50/40 dark:hover:bg-white/[0.03] rounded-md transition-colors"
                                     : ""
@@ -1665,10 +1665,10 @@ export default function ProductVariantInline({
                                     value={editAsin}
                                     onChange={(e) => setEditAsin(e.target.value)}
                                     placeholder="ASIN"
-                                    className="h-8 w-full min-w-[90px] max-w-[140px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                                    className="h-8 w-full min-w-[90px] max-w-[140px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                                   />
                                 ) : (
-                                  <span className="text-center">{variant.asin || "--"}</span>
+                                  <span className="text-left">{variant.asin || "--"}</span>
                                 )}
                               </div>
                             );
@@ -1678,8 +1678,8 @@ export default function ProductVariantInline({
                     )}
 
                     {showMyntraSku && (
-                      <td className="px-2.5 py-3.5 align-top w-[110px] min-w-[105px] text-center">
-                        <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                      <td className="px-2.5 py-3.5 align-top w-[110px] min-w-[105px] text-left">
+                        <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                           {group.variants.map((variant) => {
                             const isEditing = editingId === variant.id;
 
@@ -1692,7 +1692,7 @@ export default function ProductVariantInline({
                                   }
                                 }}
                                 title={!isEditing ? "Double-click to edit" : undefined}
-                                className={`min-h-[42px] py-1 flex items-center justify-center font-mono text-slate-700 dark:text-slate-300 text-xs text-center ${
+                                className={`min-h-[42px] py-1 flex items-center justify-start font-mono text-slate-700 dark:text-slate-300 text-xs text-left ${
                                   !isEditing
                                     ? "cursor-pointer hover:bg-amber-50/40 dark:hover:bg-white/[0.03] rounded-md transition-colors"
                                     : ""
@@ -1706,10 +1706,10 @@ export default function ProductVariantInline({
                                     value={editMyntraSku}
                                     onChange={(e) => setEditMyntraSku(e.target.value)}
                                     placeholder="Myntra SKU"
-                                    className="h-8 w-full min-w-[90px] max-w-[140px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                                    className="h-8 w-full min-w-[90px] max-w-[140px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                                   />
                                 ) : (
-                                  <span className="text-center">{variant.myntraSku || "--"}</span>
+                                  <span className="text-left">{variant.myntraSku || "--"}</span>
                                 )}
                               </div>
                             );
@@ -1719,8 +1719,8 @@ export default function ProductVariantInline({
                     )}
 
                     {showFsnCode && (
-                      <td className="px-2.5 py-3.5 align-top w-[110px] min-w-[105px] text-center">
-                        <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                      <td className="px-2.5 py-3.5 align-top w-[110px] min-w-[105px] text-left">
+                        <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                           {group.variants.map((variant) => {
                             const isEditing = editingId === variant.id;
 
@@ -1733,7 +1733,7 @@ export default function ProductVariantInline({
                                   }
                                 }}
                                 title={!isEditing ? "Double-click to edit" : undefined}
-                                className={`min-h-[42px] py-1 flex items-center justify-center font-mono text-slate-700 dark:text-slate-300 text-xs text-center ${
+                                className={`min-h-[42px] py-1 flex items-center justify-start font-mono text-slate-700 dark:text-slate-300 text-xs text-left ${
                                   !isEditing
                                     ? "cursor-pointer hover:bg-amber-50/40 dark:hover:bg-white/[0.03] rounded-md transition-colors"
                                     : ""
@@ -1747,10 +1747,10 @@ export default function ProductVariantInline({
                                     value={editFsnCode}
                                     onChange={(e) => setEditFsnCode(e.target.value)}
                                     placeholder="FSN Code"
-                                    className="h-8 w-full min-w-[90px] max-w-[140px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                                    className="h-8 w-full min-w-[90px] max-w-[140px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                                   />
                                 ) : (
-                                  <span className="text-center">{variant.fsnCode || "--"}</span>
+                                  <span className="text-left">{variant.fsnCode || "--"}</span>
                                 )}
                               </div>
                             );
@@ -1760,8 +1760,8 @@ export default function ProductVariantInline({
                     )}
 
                     {/* 5. Rack Address Column */}
-                    <td className="px-2.5 py-3.5 align-top w-[110px] min-w-[105px] text-center">
-                      <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                    <td className="px-2.5 py-3.5 align-top w-[110px] min-w-[105px] text-left">
+                      <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                         {group.variants.map((variant) => {
                           const isEditing = editingId === variant.id;
 
@@ -1774,7 +1774,7 @@ export default function ProductVariantInline({
                                 }
                               }}
                               title={!isEditing ? "Double-click to edit" : undefined}
-                              className={`min-h-[42px] py-1 flex items-center justify-center font-medium text-slate-700 dark:text-slate-300 text-xs text-center ${
+                              className={`min-h-[42px] py-1 flex items-center justify-start font-medium text-slate-700 dark:text-slate-300 text-xs text-left ${
                                 !isEditing
                                   ? "cursor-pointer hover:bg-amber-50/40 dark:hover:bg-white/[0.03] rounded-md transition-colors"
                                   : ""
@@ -1790,10 +1790,10 @@ export default function ProductVariantInline({
                                     setEditRackAddress(e.target.value)
                                   }
                                   placeholder="Rack Address"
-                                  className="h-8 w-full min-w-[90px] max-w-[140px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                                  className="h-8 w-full min-w-[90px] max-w-[140px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                                 />
                               ) : (
-                                <span className="text-center">{variant.rackAddress || "--"}</span>
+                                <span className="text-left">{variant.rackAddress || "--"}</span>
                               )}
                             </div>
                           );
@@ -1802,8 +1802,8 @@ export default function ProductVariantInline({
                     </td>
 
                     {/* 6. Status Column */}
-                    <td className="px-2 py-3.5 align-top text-center w-[85px] min-w-[80px]">
-                      <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                    <td className="px-2 py-3.5 align-top text-left w-[85px] min-w-[80px]">
+                      <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                         {group.variants.map((variant) => {
                           const isEditing = editingId === variant.id;
 
@@ -1819,7 +1819,7 @@ export default function ProductVariantInline({
                                 }
                               }}
                               title={!isEditing ? "Double-click to edit" : undefined}
-                              className={`min-h-[42px] py-1 flex items-center justify-center ${
+                              className={`min-h-[42px] py-1 flex items-center justify-start ${
                                 !isEditing
                                   ? "cursor-pointer hover:bg-amber-50/40 dark:hover:bg-white/[0.03] rounded-md transition-colors"
                                   : ""
@@ -1847,18 +1847,18 @@ export default function ProductVariantInline({
                     </td>
 
                     {/* 7. Action Column */}
-                    <td className="px-2 py-3.5 align-top text-center w-[150px] min-w-[145px]">
-                      <div className="flex flex-col divide-y divide-slate-100 dark:divide-white/[0.04]">
+                    <td className="px-2 py-3.5 align-top text-left w-[150px] min-w-[145px]">
+                      <div className="flex flex-col divide-y divide-[#E7E0D2] dark:divide-white/[0.04]">
                         {group.variants.map((variant) => {
                           const isEditing = editingId === variant.id;
 
                           return (
                             <div
                               key={variant.id}
-                              className="min-h-[42px] py-1 flex items-center justify-center gap-1.5"
+                              className="min-h-[42px] py-1 flex items-center justify-start gap-1.5"
                             >
                               {isEditing ? (
-                                <div className="flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                <div className="flex items-center justify-start gap-1.5 whitespace-nowrap">
                                   <Button
                                     size="sm"
                                     fullWidth={false}
@@ -1949,25 +1949,25 @@ export default function ProductVariantInline({
             ) : (
               <tr className="bg-slate-50/70 dark:bg-white/[0.02] border-t-2 border-[#E8C16D]/30">
                 {/* Empty Img placeholder cell */}
-                <td className="px-2 py-3 align-top text-center w-[72px] min-w-[72px] text-slate-400 dark:text-slate-600">
+                <td className="px-2 py-3 align-top text-left w-[72px] min-w-[72px] text-slate-400 dark:text-slate-600">
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-dashed border-slate-200 dark:border-white/10 mx-auto text-slate-300 dark:text-slate-600">
                     <ImagePlus size={14} />
                   </div>
                 </td>
 
                 {/* Colour input */}
-                <td className="px-3 py-3 align-top w-[110px] min-w-[110px] text-center">
+                <td className="px-3 py-3 align-top w-[110px] min-w-[110px] text-left">
                   <div className="space-y-1">
                     <input aria-label="Colour (e.g. Black)"
                       autoFocus
                       value={newColor}
                       onChange={(e) => setNewColor(e.target.value)}
                       placeholder="Colour (e.g. Black)"
-                      className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs sm:text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                      className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs sm:text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                     />
                     {Array.isArray(product?.colors) &&
                       product.colors.length > 0 && (
-                        <div className="flex flex-wrap justify-center gap-1 pt-1">
+                        <div className="flex flex-wrap justify-start gap-1 pt-1">
                           {product.colors.map((c) => (
                             <button
                               key={c}
@@ -1985,16 +1985,16 @@ export default function ProductVariantInline({
 
                 {/* Size input (Comma-separated sizes) */}
                 {hasSizeAttribute && (
-                  <td className="px-2 py-3 align-top text-center w-[75px] min-w-[75px]">
+                  <td className="px-2 py-3 align-top text-left w-[75px] min-w-[75px]">
                     <div className="space-y-1">
                       <input aria-label="e.g. M, L, XL, 32"
                         value={newSizesInput}
                         onChange={(e) => setNewSizesInput(e.target.value)}
                         placeholder="e.g. M, L, XL, 32"
-                        className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs sm:text-sm font-mono font-bold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                        className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs sm:text-sm font-mono font-bold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                       />
                       {product?.sizeList && (
-                        <div className="flex flex-wrap justify-center gap-1 pt-1">
+                        <div className="flex flex-wrap justify-start gap-1 pt-1">
                           {product.sizeList
                             .split(",")
                             .map((s) => s.trim())
@@ -2034,11 +2034,11 @@ export default function ProductVariantInline({
                 )}
 
                 {/* Variant SKU - Live preview */}
-                <td className="px-3 py-3 align-top w-[210px] min-w-[200px] text-center">
+                <td className="px-3 py-3 align-top w-[210px] min-w-[200px] text-left">
                   <div className="space-y-1">
                     {hasSizeAttribute ? (
                       parsedNewSizes.length === 0 ? (
-                        <span className="text-slate-400 italic text-xs block text-center">
+                        <span className="text-slate-400 italic text-xs block text-left">
                           Enter sizes to preview SKUs
                         </span>
                       ) : (
@@ -2052,9 +2052,9 @@ export default function ProductVariantInline({
                             return (
                               <div
                                 key={sz}
-                                className="h-7 flex items-center justify-center gap-2 font-mono text-xs text-center"
+                                className="h-7 flex items-center justify-center gap-2 font-mono text-xs text-left"
                               >
-                                <span className="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 font-bold rounded bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/20">
+                                <span className="inline-flex items-center justify-start min-w-[28px] px-1.5 py-0.5 font-bold rounded bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/20">
                                   {sz}
                                 </span>
                                 <span className="text-slate-400">→</span>
@@ -2067,7 +2067,7 @@ export default function ProductVariantInline({
                         </div>
                       )
                     ) : (
-                      <div className="h-7 flex items-center justify-center font-mono text-xs text-center">
+                      <div className="h-7 flex items-center justify-center font-mono text-xs text-left">
                         <span className="font-semibold text-slate-800 dark:text-slate-200">
                           {generateVariantSku(newColor, "", customBaseSku)}
                         </span>
@@ -2077,8 +2077,8 @@ export default function ProductVariantInline({
                 </td>
 
                 {/* Cost input */}
-                <td className="px-2.5 py-3 align-top w-[100px] min-w-[95px] text-center">
-                  <div className="relative flex items-center justify-center">
+                <td className="px-2.5 py-3 align-top w-[100px] min-w-[95px] text-left">
+                  <div className="relative flex items-center justify-start">
                     <span className="absolute left-2 text-xs text-slate-400">₹</span>
                     <input aria-label="0.00"
                       type="number"
@@ -2104,14 +2104,14 @@ export default function ProductVariantInline({
                       }}
                       onChange={(e) => setNewCost(e.target.value)}
                       placeholder="0.00"
-                      className="h-8 w-24 pl-5 pr-2 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                      className="h-8 w-24 pl-5 pr-2 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                     />
                   </div>
                 </td>
 
                 {/* MRP input */}
-                <td className="px-2.5 py-3 align-top w-[100px] min-w-[95px] text-center">
-                  <div className="relative flex items-center justify-center">
+                <td className="px-2.5 py-3 align-top w-[100px] min-w-[95px] text-left">
+                  <div className="relative flex items-center justify-start">
                     <span className="absolute left-2 text-xs text-slate-400">₹</span>
                     <input aria-label="0.00"
                       type="number"
@@ -2137,7 +2137,7 @@ export default function ProductVariantInline({
                       }}
                       onChange={(e) => setNewMrp(e.target.value)}
                       placeholder="0.00"
-                      className="h-8 w-24 pl-5 pr-2 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                      className="h-8 w-24 pl-5 pr-2 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                     />
                   </div>
                 </td>
@@ -2154,14 +2154,14 @@ export default function ProductVariantInline({
                   return (
                     <td
                       key={attr.id || attr.attributeName}
-                      className="px-2.5 py-3 align-top text-center text-xs w-[110px] min-w-[100px]"
+                      className="px-2.5 py-3 align-top text-left text-xs w-[110px] min-w-[100px]"
                     >
                       {isGender ? (
                         <input aria-label="Gender"
                           value={newGender !== "" ? newGender : existingGender}
                           onChange={(e) => handleNewGenderChange(e.target.value)}
                           placeholder="Gender"
-                          className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                          className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                         />
                       ) : (
                         <span className="text-slate-400">{displayVal}</span>
@@ -2172,51 +2172,51 @@ export default function ProductVariantInline({
 
                 {/* Dynamic Marketplace Columns */}
                 {showAsin && (
-                  <td className="px-2.5 py-3 align-top text-center w-[110px] min-w-[105px]">
+                  <td className="px-2.5 py-3 align-top text-left w-[110px] min-w-[105px]">
                     <input aria-label="ASIN (optional)"
                       value={newAsin}
                       onChange={(e) => setNewAsin(e.target.value)}
                       placeholder="ASIN (optional)"
-                      className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                      className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                     />
                   </td>
                 )}
 
                 {showMyntraSku && (
-                  <td className="px-2.5 py-3 align-top text-center w-[110px] min-w-[105px]">
+                  <td className="px-2.5 py-3 align-top text-left w-[110px] min-w-[105px]">
                     <input aria-label="Myntra SKU (optional)"
                       value={newMyntraSku}
                       onChange={(e) => setNewMyntraSku(e.target.value)}
                       placeholder="Myntra SKU (optional)"
-                      className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                      className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                     />
                   </td>
                 )}
 
                 {showFsnCode && (
-                  <td className="px-2.5 py-3 align-top text-center w-[110px] min-w-[105px]">
+                  <td className="px-2.5 py-3 align-top text-left w-[110px] min-w-[105px]">
                     <input aria-label="FSN Code (optional)"
                       value={newFsnCode}
                       onChange={(e) => setNewFsnCode(e.target.value)}
                       placeholder="FSN Code (optional)"
-                      className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                      className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                     />
                   </td>
                 )}
 
                 {/* Rack Address */}
-                <td className="px-2.5 py-3 align-top text-center w-[110px] min-w-[105px]">
+                <td className="px-2.5 py-3 align-top text-left w-[110px] min-w-[105px]">
                   <input aria-label="Rack Address"
                     value={newRackAddress}
                     onChange={(e) => setNewRackAddress(e.target.value)}
                     placeholder="Rack Address"
-                    className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-center"
+                    className="h-8 w-full px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                   />
                 </td>
 
                 {/* Status */}
-                <td className="px-2 py-3 align-top text-center w-[85px] min-w-[80px]">
-                  <div className="flex items-center justify-center pt-1">
+                <td className="px-2 py-3 align-top text-left w-[85px] min-w-[80px]">
+                  <div className="flex items-center justify-start pt-1">
                     <Switch
                       checked={newIsActive}
                       onCheckedChange={setNewIsActive}
@@ -2225,8 +2225,8 @@ export default function ProductVariantInline({
                 </td>
 
                 {/* Actions */}
-                <td className="px-2 py-3 align-top text-center w-[150px] min-w-[145px]">
-                  <div className="flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <td className="px-2 py-3 align-top text-left w-[150px] min-w-[145px]">
+                  <div className="flex items-center justify-start gap-1.5 whitespace-nowrap">
                     <Button
                       size="sm"
                       fullWidth={false}

@@ -59,7 +59,7 @@ export default function UserCard({ user, onView, onEdit, onToggleStatus, onDelet
         <div className="flex items-start justify-between gap-2.5 mb-3.5">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             {user.avatar && !imgError ? (
-              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden shrink-0 border border-slate-200 dark:border-white/[0.1] bg-slate-100 dark:bg-white/[0.04]">
+              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-white/[0.1] bg-slate-100 dark:bg-white/[0.04]">
                 <Image
                   src={getAvatarUrl(user.avatar)}
                   alt={user.fullName}
@@ -70,7 +70,7 @@ export default function UserCard({ user, onView, onEdit, onToggleStatus, onDelet
                 />
               </div>
             ) : (
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl shrink-0 flex items-center justify-center font-black text-sm bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] border border-[#E8C16D]/30">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl shrink-0 flex items-center justify-center font-black text-sm bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] border border-[#E8C16D]/30">
                 {initials}
               </div>
             )}

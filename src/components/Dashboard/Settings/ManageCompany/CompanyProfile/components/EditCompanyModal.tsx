@@ -225,7 +225,7 @@ export default function EditCompanyModal({
         {/* Header */}
         <div className="px-6 py-4 border-b border-white/[0.08] flex items-center justify-between bg-white/[0.02]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-[#F5C451]">
+            <div className="w-10 h-10 sm:h-11 rounded-2xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-[#F5C451]">
               <Building2 size={20} />
             </div>
             <div>

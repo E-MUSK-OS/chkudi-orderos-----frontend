@@ -21,6 +21,8 @@ interface DateRangePickerProps {
   placeholder?: string;
   className?: string;
   triggerClassName?: string;
+  compact?: boolean;
+  align?: "start" | "center" | "end";
 }
 
 export default function DateRangePicker({
@@ -31,6 +33,8 @@ export default function DateRangePicker({
   placeholder = "Select Date Range",
   className,
   triggerClassName,
+  compact = true,
+  align,
 }: DateRangePickerProps) {
   const [open, setOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -39,7 +43,7 @@ export default function DateRangePicker({
 
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(typeof window !== "undefined" && window.innerWidth < 640);
+      setIsMobile(typeof window !== "undefined" && window.innerWidth < 1280);
     };
     checkMobile();
     window.addEventListener("resize", checkMobile);
@@ -118,7 +122,7 @@ export default function DateRangePicker({
           triggerClassName
         )}
       >
-        <div className="flex items-center gap-2 truncate">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
             <CalendarIcon className="h-3.5 w-3.5" />
           </div>
@@ -153,9 +157,12 @@ export default function DateRangePicker({
       </PopoverTrigger>
 
       <PopoverContent
-        align={isMobile ? "center" : "start"}
+        align={align ?? (isMobile ? "center" : "end")}
         sideOffset={6}
-        className="w-fit max-w-[calc(100vw-24px)] sm:w-auto sm:max-w-none max-h-[min(var(--available-height,calc(100dvh-160px)),520px)] sm:max-h-none overflow-y-auto overflow-x-auto border border-[#E7E0D2] bg-white p-2 sm:p-3 shadow-2xl rounded-2xl sm:rounded-3xl dark:bg-[#0F1626] dark:border-white/[0.08] dark:shadow-black/50 custom-scrollbar"
+        className={cn(
+          "w-fit max-w-[calc(100vw-24px)] max-h-[min(var(--available-height,calc(100dvh-160px)),520px)] md:max-h-none overflow-y-auto overflow-x-auto border border-[#E7E0D2] bg-white shadow-2xl rounded-2xl sm:rounded-3xl dark:bg-[#0F1626] dark:border-white/[0.08] dark:shadow-black/50 custom-scrollbar",
+          compact ? "p-2 sm:p-2.5" : "p-2 sm:p-3"
+        )}
       >
         <div className="flex justify-center">
           <Calendar
@@ -163,11 +170,35 @@ export default function DateRangePicker({
             numberOfMonths={isMobile ? 1 : 2}
             selected={range}
             onSelect={handleSelect}
+            className={compact ? "p-0.5 [--cell-size:32px] sm:[--cell-size:33px]" : undefined}
+            classNames={
+              compact
+                ? {
+                  months: "relative flex flex-col gap-3 md:flex-row md:gap-3.5",
+                  month: "flex w-fit flex-col gap-1.5",
+                  month_caption: "flex h-8 w-full items-center justify-center px-8",
+                  button_previous:
+                    "flex h-8 w-8 items-center justify-center border border-[#E7E0D2] bg-[#E8C16D] text-black hover:bg-[#ddb75d] rounded-md transition dark:border-white/[0.08] dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540]",
+                  button_next:
+                    "flex h-8 w-8 items-center justify-center border border-[#E7E0D2] bg-[#E8C16D] text-black hover:bg-[#ddb75d] rounded-md transition dark:border-white/[0.08] dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540]",
+                  weekdays: "flex",
+                  weekday:
+                    "w-(--cell-size) text-center rounded-(--cell-radius) text-[0.75rem] font-bold text-slate-700 dark:text-slate-400 select-none pb-0.5",
+                  week: "mt-0.5 flex w-full",
+                  day: "group/day relative h-(--cell-size) w-(--cell-size) rounded-(--cell-radius) p-0 text-center text-slate-800 dark:text-slate-200 select-none flex items-center justify-center",
+                }
+                : undefined
+            }
           />
         </div>
 
         {/* Action bar with status and manual Apply / Reset options */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E7E0D2] dark:border-white/[0.08] pt-2 px-2 mt-1">
+        <div
+          className={cn(
+            "flex flex-wrap items-center justify-between gap-2 border-t border-[#E7E0D2] dark:border-white/[0.08] mt-1",
+            compact ? "pt-1.5 px-1.5" : "pt-2 px-2"
+          )}
+        >
           <div className="text-xs text-slate-500 dark:text-slate-400">
             {pendingStart ? (
               <span className="text-[#B88728] dark:text-[#E8C16D] font-medium">

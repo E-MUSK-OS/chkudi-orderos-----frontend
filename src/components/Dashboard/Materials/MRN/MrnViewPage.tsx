@@ -124,7 +124,7 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
           <button
             type="button"
             onClick={handleClose}
-            className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             <span>Back</span>
@@ -135,7 +135,7 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
               type="button"
               onClick={() => window.print()}
               disabled={!note}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer disabled:opacity-50"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print</span>
@@ -146,7 +146,7 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
               onClick={handleDownloadPdf}
               disabled={!note}
               title="Download PDF"
-              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             </button>
@@ -156,7 +156,7 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
               onClick={handleShare}
               disabled={!note}
               title="Share"
-              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer disabled:opacity-50"
             >
               <Share2 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             </button>
@@ -165,7 +165,7 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
               type="button"
               onClick={handleClose}
               title="Close (Esc)"
-              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -182,7 +182,7 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
             </div>
           ) : !note ? (
             <div className="w-full max-w-[794px] min-h-[360px] bg-white dark:bg-[#0F1626] rounded-md shadow-2xl flex flex-col items-center justify-center gap-3 p-8 text-center">
-              <Package className="w-10 h-10 text-[#E8C16D]" />
+              <Package className="w-10 h-10 sm:h-11 text-[#E8C16D]" />
               <p className="text-sm text-slate-500 dark:text-slate-400">
                 Material Return Note not found.
               </p>
@@ -196,7 +196,7 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
             </div>
           ) : (
             <div className="w-full max-w-[794px] bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.1] rounded-md shadow-2xl p-6 sm:p-8 space-y-5 print:shadow-none print:border-0 print:rounded-none print:bg-white print:text-black print:p-2">
-              <div className="text-center border-b border-[#E7E0D2] dark:border-white/[0.1] pb-3">
+              <div className="text-center border-b border-[#E7E0D2] dark:border-white/[0.1] pb-3 space-y-1.5">
                 <h1 className="text-sm sm:text-base font-black uppercase tracking-wider text-[#0A0E1A] dark:text-white print:text-black">
                   MATERIAL RETURN NOTE ( MRN )
                 </h1>
@@ -217,7 +217,7 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
                   </div>
                 </div>
 
-                <div className="sm:text-right space-y-1 font-medium">
+                <div className="sm:text-left space-y-1 font-medium">
                   <div>
                     <span className="text-slate-500">Date: </span>
                     <span className="font-mono font-bold">
@@ -244,60 +244,60 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs border border-slate-300 dark:border-white/[0.15]">
+                <table className="w-full text-left border-collapse text-xs border border-slate-300 dark:border-white/[0.15] font-sans">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] print:bg-slate-100 print:text-black">
-                      <th className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-center w-10">
-                        Sr.
-                      </th>
-                      <th className="py-2 px-2 border border-slate-300 dark:border-white/[0.15]">
-                        Material / Service
-                      </th>
-                      <th className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right">
-                        Issued Qty
-                      </th>
-                      <th className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right">
-                        Return Qty
-                      </th>
-                      <th className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right">
-                        Rate
-                      </th>
-                      <th className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right">
-                        Amount
-                      </th>
-                      <th className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right">
-                        Width
-                      </th>
-                      <th className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right">
-                        GSM
-                      </th>
-                    </tr>
-                  </thead>
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] print:bg-slate-100 print:text-black border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm">
+ <th className="py-2.5 sm:py-3 px-2 border border-slate-300 dark:border-white/[0.15] text-left w-10">
+ Sr.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 border border-slate-300 dark:border-white/[0.15] text-left">
+ Material / Service
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 border border-slate-300 dark:border-white/[0.15] text-left">
+ Issued Qty
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 border border-slate-300 dark:border-white/[0.15] text-left">
+ Return Qty
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 border border-slate-300 dark:border-white/[0.15] text-left">
+ Rate
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 border border-slate-300 dark:border-white/[0.15] text-left">
+ Amount
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 border border-slate-300 dark:border-white/[0.15] text-left">
+ Width
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 border border-slate-300 dark:border-white/[0.15] text-left">
+ GSM
+ </th>
+ </tr>
+ </thead>
                   <tbody>
                     {(note.items || []).map((it, idx) => (
                       <tr key={it.id || idx}>
-                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-center font-mono">
+                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-left font-mono">
                           {idx + 1}
                         </td>
-                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] font-semibold">
+                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] font-semibold text-left">
                           {it.materialName || it.sku}
                         </td>
-                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right font-mono">
+                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-left font-mono">
                           {(Number(it.issuedQty) || 0).toFixed(2)} {it.unit}
                         </td>
-                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right font-mono font-bold">
+                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-left font-mono font-bold">
                           {(Number(it.returnQty) || 0).toFixed(2)} {it.unit}
                         </td>
-                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right font-mono">
+                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-left font-mono">
                           {(Number(it.rate) || 0).toFixed(2)}
                         </td>
-                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right font-mono font-bold">
+                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-left font-mono font-bold">
                           ₹ {(Number(it.amount) || 0).toFixed(2)}
                         </td>
-                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right font-mono">
+                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-left font-mono">
                           {it.width || 0}
                         </td>
-                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right font-mono">
+                        <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-left font-mono">
                           {it.gsm || 0}
                         </td>
                       </tr>
@@ -307,20 +307,20 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
                     <tr className="bg-[#FEFAEE]/70 dark:bg-[#080B11] font-bold">
                       <td
                         colSpan={3}
-                        className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right"
+                        className="py-3 sm:py-3.5 px-2 border border-slate-300 dark:border-white/[0.15] text-left"
                       >
                         Total
                       </td>
-                      <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right font-mono">
+                      <td className="py-3 sm:py-3.5 px-2 border border-slate-300 dark:border-white/[0.15] text-left font-mono">
                         {(Number(note.totalReturnQty) || 0).toFixed(2)}
                       </td>
-                      <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15]" />
-                      <td className="py-2 px-2 border border-slate-300 dark:border-white/[0.15] text-right font-mono">
+                      <td className="py-3 sm:py-3.5 px-2 border border-slate-300 dark:border-white/[0.15] text-left" />
+                      <td className="py-3 sm:py-3.5 px-2 border border-slate-300 dark:border-white/[0.15] text-left font-mono">
                         ₹ {(Number(note.totalAmount) || 0).toFixed(2)}
                       </td>
                       <td
                         colSpan={2}
-                        className="py-2 px-2 border border-slate-300 dark:border-white/[0.15]"
+                        className="py-3 sm:py-3.5 px-2 border border-slate-300 dark:border-white/[0.15]"
                       />
                     </tr>
                   </tfoot>
@@ -340,7 +340,7 @@ export default function MrnViewPage({ mrnId }: MrnViewPageProps) {
                   </div>
                   <div className="font-bold mt-1">{note.preparedBy || "-"}</div>
                 </div>
-                <div className="text-right">
+                <div className="text-left">
                   <div className="text-[10px] italic text-slate-400">signature</div>
                   <div className="font-bold mt-1">For {companyName}</div>
                   <div className="text-[10px] uppercase text-slate-400">

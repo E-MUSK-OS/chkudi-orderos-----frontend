@@ -50,42 +50,42 @@ const OrderTable = ({
         style={{ WebkitOverflowScrolling: "touch" }}
       >
         <table className="w-full min-w-[800px] border-collapse text-left font-sans">
-          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none shadow-xs">
-            <tr>
-              <th className="w-12 min-w-[44px] px-2.5 sm:px-4 py-3 sm:py-3.5 text-center whitespace-nowrap">
-                <div className="flex items-center justify-center">
-                  <Checkbox
-                    checked={allSelected}
-                    onCheckedChange={toggleAll}
-                  />
-                </div>
-              </th>
+          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none shadow-xs">
+ <tr>
+ <th className="w-12 min-w-[44px] px-2.5 sm:px-4 py-2.5 sm:py-3 text-left whitespace-nowrap">
+ <div className="flex items-center justify-start">
+ <Checkbox
+ checked={allSelected}
+ onCheckedChange={toggleAll}
+ />
+ </div>
+ </th>
 
-              <th className="px-2.5 sm:px-4 py-3 sm:py-3.5 text-center font-semibold whitespace-nowrap">
-                Order ID
-              </th>
+ <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ Order ID
+ </th>
 
-              <th className="px-2.5 sm:px-4 py-3 sm:py-3.5 text-center font-semibold whitespace-nowrap">
-                Ordered On
-              </th>
+ <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ Ordered On
+ </th>
 
-              <th className="px-2.5 sm:px-4 py-3 sm:py-3.5 text-center font-semibold whitespace-nowrap">
-                On Hold
-              </th>
+ <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ On Hold
+ </th>
 
-              <th className="px-2.5 sm:px-4 py-3 sm:py-3.5 text-center font-semibold whitespace-nowrap">
-                Quantity
-              </th>
+ <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ Quantity
+ </th>
 
-              <th className="px-2.5 sm:px-4 py-3 sm:py-3.5 text-center font-semibold whitespace-nowrap">
-                Process Start Time
-              </th>
+ <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ Process Start Time
+ </th>
 
-              <th className="px-2.5 sm:px-4 py-3 sm:py-3.5 text-center font-semibold whitespace-nowrap">
-                Store
-              </th>
-            </tr>
-          </thead>
+ <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ Store
+ </th>
+ </tr>
+ </thead>
 
           <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
             {orders.length === 0 ? (
@@ -107,8 +107,8 @@ const OrderTable = ({
                     }`}
                   >
                     {/* Checkbox */}
-                    <td className="w-12 min-w-[44px] px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-center whitespace-nowrap">
-                      <div className="flex items-center justify-center">
+                    <td className="w-12 min-w-[44px] px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left whitespace-nowrap">
+                      <div className="flex items-center justify-start">
                         <Checkbox
                           checked={isSelected}
                           onCheckedChange={() => toggleRow(order.id)}
@@ -117,17 +117,17 @@ const OrderTable = ({
                     </td>
 
                     {/* Order ID */}
-                    <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-center font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                    <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                       <span>{order.orderId}</span>
                     </td>
 
                     {/* Ordered On */}
-                    <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-center font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                    <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
                       <span>{order.orderedOn}</span>
                     </td>
 
                     {/* On Hold */}
-                    <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-center font-medium whitespace-nowrap">
+                    <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium whitespace-nowrap">
                       {order.onHold ? (
                         <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold bg-red-100 dark:bg-red-950/40 text-red-700 dark:text-red-400">
                           Yes
@@ -140,17 +140,17 @@ const OrderTable = ({
                     </td>
 
                     {/* Quantity */}
-                    <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-center font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                    <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                       <span>{order.quantity}</span>
                     </td>
 
                     {/* Process Start Time */}
-                    <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-center font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                    <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
                       <span>{order.processStartTime}</span>
                     </td>
 
                     {/* Store */}
-                    <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-center font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                    <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                       <span className="inline-flex items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D]/40 px-2 py-0.5 text-[11px] sm:text-xs font-semibold text-[#0A0E1A] dark:text-[#E8C16D]">
                         {order.store}
                       </span>

@@ -63,7 +63,7 @@ export default function TransferItemsTable({ items, setItems }: Props) {
       <>
         <div className="border border-slate-200 dark:border-white/[0.08] dark:bg-[#0F1626]">
           <div className="flex h-56 items-center justify-center">
-            <div className="text-center">
+            <div className="text-left">
               <p className="text-base font-semibold text-slate-700 dark:text-slate-300">
                 No products added
               </p>
@@ -86,54 +86,54 @@ export default function TransferItemsTable({ items, setItems }: Props) {
   return (
     <>
       <div className="overflow-hidden border border-slate-200 dark:border-white/[0.08]">
-        <table className="w-full">
-          <thead className="bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11]">
-            <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08]">
-              <th className="w-14 px-4 py-3 text-center text-xs font-bold uppercase text-[#6A4D1D] dark:text-slate-400">
-                #
-              </th>
+        <table className="w-full text-left font-sans">
+          <thead className="bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11]">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="w-14 px-4 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ #
+ </th>
 
-              <th className="px-4 py-3 text-left text-xs font-bold uppercase text-[#6A4D1D] dark:text-slate-400">
-                SKU
-              </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ SKU
+ </th>
 
-              <th className="px-4 py-3 text-left text-xs font-bold uppercase text-[#6A4D1D] dark:text-slate-400">
-                Product
-              </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ Product
+ </th>
 
-              <th className="w-36 px-4 py-3 text-center text-xs font-bold uppercase text-[#6A4D1D] dark:text-slate-400">
-                Available
-              </th>
+ <th className="w-36 px-4 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ Available
+ </th>
 
-              <th className="w-44 px-4 py-3 text-center text-xs font-bold uppercase text-[#6A4D1D] dark:text-slate-400">
-                Transfer Qty
-              </th>
+ <th className="w-44 px-4 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ Transfer Qty
+ </th>
 
-              <th className="w-24 px-4 py-3 text-center text-xs font-bold uppercase text-[#6A4D1D] dark:text-slate-400">
-                Action
-              </th>
-            </tr>
-          </thead>
+ <th className="w-24 px-4 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ Action
+ </th>
+ </tr>
+ </thead>
 
-          <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {items.map((item, index) => (
               <tr
                 key={item.sku}
                 className="border-b border-slate-100 transition hover:bg-slate-50 dark:border-white/[0.06] dark:hover:bg-white/[0.06]"
               >
-                <td className="text-center text-sm text-slate-500 dark:text-slate-400">
+                <td className="text-left text-sm text-slate-500 dark:text-slate-400">
                   {index + 1}
                 </td>
 
-                <td className="px-4 py-4 font-medium text-slate-900 dark:text-white font-mono">{item.sku}</td>
+                <td className="px-4 py-4 font-medium text-slate-900 dark:text-white font-mono text-left">{item.sku}</td>
 
-                <td className="px-4 py-4 text-slate-800 dark:text-slate-200">{item.product}</td>
+                <td className="px-4 py-4 text-slate-800 dark:text-slate-200 text-left">{item.product}</td>
 
-                <td className="text-center font-semibold text-green-600 dark:text-emerald-400">
+                <td className="text-left font-semibold text-green-600 dark:text-emerald-400">
                   {item.available}
                 </td>
 
-                <td className="text-center">
+                <td className="text-left">
                   <QuantityInput
                     value={item.qty}
                     max={item.available}
@@ -141,7 +141,7 @@ export default function TransferItemsTable({ items, setItems }: Props) {
                   />
                 </td>
 
-                <td className="text-center">
+                <td className="text-left">
                   <button
                     type="button"
                     onClick={() => removeItem(index)}

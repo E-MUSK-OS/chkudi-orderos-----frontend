@@ -102,7 +102,7 @@ export default function MaterialPartyDetailsDrawer({
                 <button
                   type="button"
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className={`w-full h-9 sm:h-10 px-3.5 flex items-center justify-between rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                  className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-2xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                     dropdownOpen
                       ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#1D253B]"
                       : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#1D253B] text-slate-900 dark:text-white"
@@ -119,7 +119,7 @@ export default function MaterialPartyDetailsDrawer({
                     setLedgerModalOpen(true);
                   }}
                   title="Create New Party (Ledger Book)"
-                  className="h-9 w-9 sm:h-10 sm:w-10 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#1D253B] text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] rounded-xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
+                  className="h-10 w-10 sm:h-11 sm:w-11 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#1D253B] text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] rounded-2xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
                 >
                   <UserPlus className="w-4 h-4" />
                 </button>

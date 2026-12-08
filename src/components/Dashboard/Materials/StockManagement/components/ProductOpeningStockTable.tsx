@@ -169,7 +169,7 @@ export default function ProductOpeningStockTable({
   );
 
   const thBase =
-    "py-3 px-3 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 select-none whitespace-nowrap";
+    "py-2.5 sm:py-3 px-3 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 select-none whitespace-nowrap";
   const tdBase =
     "py-2.5 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] last:border-r-0 align-middle";
 
@@ -183,7 +183,7 @@ export default function ProductOpeningStockTable({
         <th
           key={col.id}
           style={getPinStyle(col.id, true)}
-          className={`${thBase} ${getStickyBg(col.id, true)} text-center`}
+          className={`${thBase} ${getStickyBg(col.id, true)} text-left`}
         >
           {col.label}
         </th>
@@ -196,21 +196,13 @@ export default function ProductOpeningStockTable({
         style={getPinStyle(col.id, true)}
         className={`group relative ${thBase} ${getStickyBg(col.id, true)} ${
           col.id === "detail"
-            ? "text-center"
+            ? "text-left"
             : col.id === "openingStock" || col.id === "openingRate"
-              ? "text-right"
+              ? "text-left"
               : "text-left"
         }`}
       >
-        <div
-          className={`flex items-center gap-2 ${
-            col.id === "detail"
-              ? "justify-center"
-              : col.id === "openingStock" || col.id === "openingRate"
-                ? "justify-end"
-                : "justify-between"
-          }`}
-        >
+        <div className="flex items-center gap-2 justify-between">
           {isSortable ? (
             <button
               type="button"
@@ -341,7 +333,7 @@ export default function ProductOpeningStockTable({
           <td
             key={col.id}
             style={style}
-            className={`${tdBase} ${stickyBg} text-center font-mono text-xs text-slate-500`}
+            className={`${tdBase} ${stickyBg} text-left font-mono text-xs text-slate-500`}
           >
             {serial}
           </td>
@@ -351,7 +343,7 @@ export default function ProductOpeningStockTable({
         return (
           <td key={col.id} style={style} className={`${tdBase} ${stickyBg}`}>
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="h-9 w-9 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] overflow-hidden flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] overflow-hidden flex items-center justify-center shrink-0">
                 {row.imageUrl && !failedImages[row.id] ? (
                   <img
                     src={row.imageUrl}
@@ -454,7 +446,7 @@ export default function ProductOpeningStockTable({
           <td
             key={col.id}
             style={style}
-            className={`${tdBase} ${stickyBg} text-right font-mono text-xs font-bold text-[#0A0E1A] dark:text-white`}
+            className={`${tdBase} ${stickyBg} text-left font-mono text-xs font-bold text-[#0A0E1A] dark:text-white`}
           >
             {Number(row.openingStock) || 0}
           </td>
@@ -465,7 +457,7 @@ export default function ProductOpeningStockTable({
           <td
             key={col.id}
             style={style}
-            className={`${tdBase} ${stickyBg} text-right font-mono text-xs font-bold text-[#0A0E1A] dark:text-white`}
+            className={`${tdBase} ${stickyBg} text-left font-mono text-xs font-bold text-[#0A0E1A] dark:text-white`}
           >
             ₹ {(Number(row.openingRate) || 0).toFixed(2)}
           </td>
@@ -476,7 +468,7 @@ export default function ProductOpeningStockTable({
           <td
             key={col.id}
             style={style}
-            className={`${tdBase} ${stickyBg} text-center`}
+            className={`${tdBase} ${stickyBg} text-left`}
           >
             <div className="inline-flex items-center justify-center gap-1.5">
               <button
@@ -513,13 +505,13 @@ export default function ProductOpeningStockTable({
   return (
     <section className="flex-1 min-h-[320px] xl:min-h-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex flex-col">
       <div className="flex-1 min-h-0 overflow-auto custom-scrollbar">
-        <table className="w-full text-left border-collapse">
+        <table className="w-full text-left border-collapse font-sans">
           <thead className="sticky top-0 z-10">
-            <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-              {visibleColumns.map((col) => renderHeader(col))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ {visibleColumns.map((col) => renderHeader(col))}
+ </tr>
+ </thead>
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {loading ? (
               <tr>
                 <td
@@ -551,13 +543,13 @@ export default function ProductOpeningStockTable({
           </tbody>
           {showSumRow && items.length > 0 && (
             <tfoot>
-              <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] font-bold text-xs">
+              <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] font-bold text-xs sm:text-sm">
                 {visibleColumns.map((col) => {
                   if (col.id === "no") {
                     return (
                       <td
                         key={col.id}
-                        className={`${tdBase} text-center text-[#0A0E1A] dark:text-white`}
+                        className={`${tdBase} text-left text-[#0A0E1A] dark:text-white`}
                       >
                         Total. {items.length}
                       </td>
@@ -567,7 +559,7 @@ export default function ProductOpeningStockTable({
                     return (
                       <td
                         key={col.id}
-                        className={`${tdBase} text-right font-mono text-[#0A0E1A] dark:text-white`}
+                        className={`${tdBase} text-left font-mono text-[#0A0E1A] dark:text-white`}
                       >
                         {pageTotals.openingStock}
                       </td>
@@ -577,7 +569,7 @@ export default function ProductOpeningStockTable({
                     return (
                       <td
                         key={col.id}
-                        className={`${tdBase} text-right font-mono text-[#0A0E1A] dark:text-white`}
+                        className={`${tdBase} text-left font-mono text-[#0A0E1A] dark:text-white`}
                       >
                         ₹ {pageTotals.openingRate.toFixed(2)}
                       </td>

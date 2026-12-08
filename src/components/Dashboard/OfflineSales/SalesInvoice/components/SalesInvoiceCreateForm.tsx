@@ -734,17 +734,17 @@ export default function SalesInvoiceCreateForm({
   return (
     <div className="space-y-4 font-sans">
       {/* 1. Top Header Bar matching user screenshot */}
-      <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-5 shadow-sm">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           {/* Left: Icon, Title & Breadcrumb */}
           <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-            <div className="grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
-              <FileText className="h-6 w-6 sm:h-7 sm:w-7" />
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <FileText className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
             </div>
 
             <div className="space-y-1 min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <div className="flex items-center gap-2 flex-wrap space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Sales Invoice
                 </h1>
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#1A160E] text-[#E8C16D] border border-[#E8C16D]/60 shadow-2xs">
@@ -764,7 +764,7 @@ export default function SalesInvoiceCreateForm({
             <button
               type="button"
               onClick={onCancel}
-              className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px]"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px]"
             >
               <ArrowLeft className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
               <span>Back to List</span>
@@ -784,7 +784,7 @@ export default function SalesInvoiceCreateForm({
               <button
                 type="button"
                 onClick={onDelete}
-                className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50 dark:bg-rose-950/40 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 transition-all shadow-xs hover:bg-rose-100 dark:hover:bg-rose-900/60 cursor-pointer min-h-[40px]"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50 dark:bg-rose-950/40 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 transition-all shadow-xs hover:bg-rose-100 dark:hover:bg-rose-900/60 cursor-pointer min-h-[40px]"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>Delete</span>
@@ -796,7 +796,7 @@ export default function SalesInvoiceCreateForm({
               type="button"
               onClick={handleSubmit}
               disabled={isSaving}
-              className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[40px] shrink-0 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[40px] shrink-0 disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               <span>{isSaving ? "Saving..." : "Save Invoice"}</span>
@@ -819,7 +819,7 @@ export default function SalesInvoiceCreateForm({
                   value={invoiceType}
                   onChange={setInvoiceType}
                   options={invoiceTypeOptions}
-                  buttonClassName="h-9 sm:h-10 px-3 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="h-10 sm:h-11 px-3 text-xs sm:text-sm font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
             </div>
@@ -834,7 +834,7 @@ export default function SalesInvoiceCreateForm({
                 value={invoiceNo}
                 readOnly
                 placeholder="1"
-                className="h-9 sm:h-10 w-24 sm:w-28 px-3 text-xs sm:text-sm font-bold bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] rounded-xl sm:rounded-2xl text-[#B88728] dark:text-[#E8C16D] outline-none font-mono text-center shadow-2xs cursor-default select-all"
+                className="h-10 sm:h-11 w-24 sm:w-28 px-3 text-xs sm:text-sm font-bold bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] rounded-2xl text-[#B88728] dark:text-[#E8C16D] outline-none font-mono text-center shadow-2xs cursor-default select-all"
                 title="Invoice No (Auto-generated)"
               />
             </div>
@@ -849,7 +849,7 @@ export default function SalesInvoiceCreateForm({
                 value={partyBillNo}
                 readOnly
                 placeholder="Party Bill No"
-                className="h-9 sm:h-10 w-36 sm:w-44 px-3 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none shadow-2xs font-mono cursor-default select-all"
+                className="h-10 sm:h-11 w-36 sm:w-44 px-3 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none shadow-2xs font-mono cursor-default select-all"
                 title="Challan No / Party Bill No (Linked from Challan)"
               />
             </div>
@@ -867,7 +867,7 @@ export default function SalesInvoiceCreateForm({
                   placeholder="YYYY-MM-DD"
                   dateFormat="yyyy-MM-dd"
                   className="w-full"
-                  buttonClassName="h-9 sm:h-10 px-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
             </div>
@@ -894,7 +894,7 @@ export default function SalesInvoiceCreateForm({
                   options={companyOptions}
                   placeholder="Select Company"
                   className="w-full"
-                  buttonClassName="w-full h-9 sm:h-10 px-3 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="w-full h-10 sm:h-11 px-3 text-xs sm:text-sm font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   menuClassName="min-w-[200px]"
                 />
               </div>
@@ -923,7 +923,7 @@ export default function SalesInvoiceCreateForm({
                       : "Select Branch"
                   }
                   className="w-full"
-                  buttonClassName="w-full h-9 sm:h-10 px-3 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                  buttonClassName="w-full h-10 sm:h-11 px-3 text-xs sm:text-sm font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white disabled:opacity-50 disabled:cursor-not-allowed"
                   menuClassName="min-w-[180px]"
                 />
               </div>
@@ -936,7 +936,7 @@ export default function SalesInvoiceCreateForm({
             <button
               type="button"
               onClick={() => setIsDrawerOpen(true)}
-              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 h-9 sm:h-10 px-4 sm:px-5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-tight transition-all shadow-xs cursor-pointer border active:scale-[0.98] min-w-0 ${selectedParty
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-4 sm:px-5 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-tight transition-all shadow-xs cursor-pointer border active:scale-[0.98] min-w-0 ${selectedParty
                 ? "border-[#E8C16D] dark:border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] ring-2 ring-[#E8C16D]/20 hover:bg-[#FFF3D6] dark:hover:bg-[#262014]"
                 : "border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014]"
                 }`}
@@ -952,7 +952,7 @@ export default function SalesInvoiceCreateForm({
               {/* State Code Pill Box */}
               <div
                 onClick={() => setIsDrawerOpen(true)}
-                className="h-8 sm:h-9 min-w-[36px] px-3 rounded-full border border-slate-300 dark:border-white/10 bg-slate-100 dark:bg-[#0B0E14] text-xs sm:text-sm font-bold font-mono text-slate-700 dark:text-white flex items-center justify-center shadow-2xs cursor-pointer hover:border-[#E8C16D]/50 transition-colors shrink-0"
+                className="h-10 sm:h-11 min-w-[40px] px-3.5 rounded-2xl border border-slate-300 dark:border-white/10 bg-slate-100 dark:bg-[#0B0E14] text-xs sm:text-sm font-bold font-mono text-slate-700 dark:text-white flex items-center justify-center shadow-2xs cursor-pointer hover:border-[#E8C16D]/50 transition-colors shrink-0"
                 title="Party State Code (Click to open party drawer)"
               >
                 {selectedParty && partyStateCode ? partyStateCode : "—"}
@@ -964,7 +964,7 @@ export default function SalesInvoiceCreateForm({
               {/* GSTIN Pill Box */}
               <div
                 onClick={() => setIsDrawerOpen(true)}
-                className="h-8 sm:h-9 flex-1 min-w-0 sm:flex-none sm:min-w-[140px] px-3 sm:px-5 rounded-full border border-slate-300 dark:border-white/10 bg-slate-100 dark:bg-[#0B0E14] text-xs sm:text-sm font-bold font-mono text-slate-700 dark:text-white flex items-center justify-center truncate shadow-2xs cursor-pointer hover:border-[#E8C16D]/50 transition-colors"
+                className="h-10 sm:h-11 flex-1 min-w-0 sm:flex-none sm:min-w-[140px] px-3.5 sm:px-5 rounded-2xl border border-slate-300 dark:border-white/10 bg-slate-100 dark:bg-[#0B0E14] text-xs sm:text-sm font-bold font-mono text-slate-700 dark:text-white flex items-center justify-center truncate shadow-2xs cursor-pointer hover:border-[#E8C16D]/50 transition-colors"
                 title={
                   selectedParty?.gstin
                     ? `GSTIN: ${selectedParty.gstin}`
@@ -992,7 +992,7 @@ export default function SalesInvoiceCreateForm({
               <button
                 type="button"
                 onClick={handleDownloadBlankTemplate}
-                className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border border-[#E8C16D] dark:border-[#E8C16D]/60 bg-transparent text-[#B88728] dark:text-[#E8C16D] hover:bg-[#E8C16D]/10 text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/60 bg-transparent text-[#B88728] dark:text-[#E8C16D] hover:bg-[#E8C16D]/10 text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95"
               >
                 <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                 <span>Download Template</span>
@@ -1001,7 +1001,7 @@ export default function SalesInvoiceCreateForm({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border border-slate-300 dark:border-white/10 bg-slate-100 dark:bg-[#141B2D] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#1E293B] text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-slate-300 dark:border-white/10 bg-slate-100 dark:bg-[#141B2D] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#1E293B] text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95"
               >
                 <Upload className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                 <span>Import from Excelsheet</span>
@@ -1018,57 +1018,57 @@ export default function SalesInvoiceCreateForm({
 
           {/* Main Items Table matching user screenshot with Size column */}
           <div className="overflow-x-auto rounded-2xl border border-[#E8C16D]/50 dark:border-[#E8C16D]/40 bg-white dark:bg-[#080B11] shadow-xs">
-            <table className="w-full text-left text-xs border-collapse">
+            <table className="w-full text-left text-xs border-collapse font-sans">
               <thead>
-                <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] font-bold text-xs select-none whitespace-nowrap">
-                  <th className="py-2.5 px-2 text-center w-10 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    No.
-                  </th>
-                  <th className="py-2.5 px-2 min-w-[170px] border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    Product.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-16 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    Size.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-20 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    HSN Code.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-16 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    Qty.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-20 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    Rate.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-24 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    Amt.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-16 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    Disc %.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-20 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    Disc Amt.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-24 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    Taxable Amt.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-16 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    SGST %.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-20 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    SGST Amt.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-16 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    CGST %.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-20 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    CGST Amt.
-                  </th>
-                  <th className="py-2.5 px-2 text-center w-24 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    Net Amt.
-                  </th>
-                  <th className="py-2.5 px-1 text-center w-10">Del.</th>
-                </tr>
-              </thead>
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] font-bold text-xs sm:text-sm select-none whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-2 text-left w-10 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 min-w-[170px] border-r border-[#F5E6BE] dark:border-white/[0.08] text-left">
+ Product.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-16 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Size.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-20 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ HSN Code.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-16 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Qty.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-20 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Rate.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-24 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Amt.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-16 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Disc %.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-20 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Disc Amt.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-24 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Taxable Amt.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-16 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ SGST %.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-20 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ SGST Amt.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-16 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ CGST %.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-20 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ CGST Amt.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 text-left w-24 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Net Amt.
+ </th>
+ <th className="py-2.5 sm:py-3 px-1 text-left w-10">Del.</th>
+ </tr>
+ </thead>
 
               <tbody>
                 {items.length === 0 ? (
@@ -1105,12 +1105,12 @@ export default function SalesInvoiceCreateForm({
                       className="border-b border-[#F5E6BE]/60 dark:border-white/[0.06] hover:bg-[#FFF9EC]/40 dark:hover:bg-white/[0.02] transition-colors"
                     >
                       {/* 1. No. */}
-                      <td className="py-2 px-2 text-center text-slate-700 dark:text-slate-200 font-bold text-xs border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-2 px-2 text-left text-slate-700 dark:text-slate-200 font-bold text-xs border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         {index + 1}
                       </td>
 
                       {/* 2. Product. */}
-                      <td className="py-1.5 px-2 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-2 border-r border-[#F5E6BE]/60 dark:border-white/[0.06] text-left">
                         <input aria-label="Particular / SKU"
                           type="text"
                           value={item.sku}
@@ -1123,7 +1123,7 @@ export default function SalesInvoiceCreateForm({
                       </td>
 
                       {/* 3. Size. */}
-                      <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-1 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         <input aria-label="Size"
                           type="text"
                           value={item.size || ""}
@@ -1136,7 +1136,7 @@ export default function SalesInvoiceCreateForm({
                       </td>
 
                       {/* 4. HSN Code. */}
-                      <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-1 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         <input aria-label="HSN"
                           type="text"
                           value={item.hsn ?? ""}
@@ -1149,7 +1149,7 @@ export default function SalesInvoiceCreateForm({
                       </td>
 
                       {/* 5. Qty. */}
-                      <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-1 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         <input aria-label="0"
                           type="number"
                           min="0"
@@ -1163,7 +1163,7 @@ export default function SalesInvoiceCreateForm({
                       </td>
 
                       {/* 6. Rate. */}
-                      <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-1 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         <input aria-label="0.00"
                           type="number"
                           min="0"
@@ -1178,14 +1178,14 @@ export default function SalesInvoiceCreateForm({
                       </td>
 
                       {/* 7. Amt. */}
-                      <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-1 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         <div className="w-full h-8 px-2 flex items-center justify-center text-xs font-mono font-semibold rounded-xl bg-slate-50 dark:bg-[#0A0E1A] border border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-white whitespace-nowrap">
                           {Number(item.amount || 0).toFixed(2)}
                         </div>
                       </td>
 
                       {/* 8. Disc %. */}
-                      <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-1 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         <input aria-label="0"
                           type="number"
                           min="0"
@@ -1200,21 +1200,21 @@ export default function SalesInvoiceCreateForm({
                       </td>
 
                       {/* 9. Disc Amt. */}
-                      <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-1 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         <div className="w-full h-8 px-1 flex items-center justify-center text-xs font-mono font-semibold rounded-xl bg-slate-50 dark:bg-[#0A0E1A] border border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-white whitespace-nowrap">
                           {Number(item.discountAmount || 0).toFixed(2)}
                         </div>
                       </td>
 
                       {/* 10. Taxable Amt. */}
-                      <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-1 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         <div className="w-full h-8 px-2 flex items-center justify-center text-xs font-mono font-semibold rounded-xl bg-slate-50 dark:bg-[#0A0E1A] border border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-white whitespace-nowrap">
                           {Number(item.taxableAmount || 0).toFixed(2)}
                         </div>
                       </td>
 
                       {/* 11. SGST %. */}
-                      <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-1 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         <input aria-label="0"
                           type="number"
                           min="0"
@@ -1230,14 +1230,14 @@ export default function SalesInvoiceCreateForm({
                       </td>
 
                       {/* 12. SGST Amt. */}
-                      <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-1 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         <div className="w-full h-8 px-1.5 flex items-center justify-center text-xs font-mono font-semibold rounded-xl bg-slate-50 dark:bg-[#0A0E1A] border border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-white whitespace-nowrap">
                           {Number(item.sgstAmount || 0).toFixed(2)}
                         </div>
                       </td>
 
                       {/* 13. CGST %. */}
-                      <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-1 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         <input aria-label="0"
                           type="number"
                           min="0"
@@ -1253,19 +1253,19 @@ export default function SalesInvoiceCreateForm({
                       </td>
 
                       {/* 14. CGST Amt. */}
-                      <td className="py-1.5 px-1 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-1 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         <div className="w-full h-8 px-1.5 flex items-center justify-center text-xs font-mono font-semibold rounded-xl bg-slate-50 dark:bg-[#0A0E1A] border border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-white whitespace-nowrap">
                           {Number(item.cgstAmount || 0).toFixed(2)}
                         </div>
                       </td>
 
                       {/* 15. Net Amt. */}
-                      <td className="py-1.5 px-2 text-center font-mono font-bold text-slate-900 dark:text-white text-xs whitespace-nowrap border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+                      <td className="py-1.5 px-2 text-left font-mono font-bold text-slate-900 dark:text-white text-xs whitespace-nowrap border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
                         {Number(item.total || 0).toFixed(2)}
                       </td>
 
                       {/* 16. Delete */}
-                      <td className="py-1.5 px-1 text-center">
+                      <td className="py-1.5 px-1 text-left">
                         <button
                           type="button"
                           onClick={() => handleRemoveRow(index)}
@@ -1281,40 +1281,40 @@ export default function SalesInvoiceCreateForm({
               </tbody>
 
               {/* Summary Row matching user screenshot */}
-              <tfoot className="border-t border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] select-none text-xs font-bold">
+              <tfoot className="border-t border-[#F5E6BE] bg-[#FFF9EC] dark:bg-[#1A160E] select-none text-xs sm:text-sm font-bold">
                 <tr>
-                  <td className="py-2.5 px-2 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-                  <td className="py-2.5 px-2 text-right font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
+                  <td className="py-3 sm:py-3.5.5 px-2 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+                  <td className="py-3 sm:py-3.5.5 px-2 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
                     TOTAL:
                   </td>
-                  <td className="py-2.5 px-1 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-                  <td className="py-2.5 px-1 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-                  <td className="py-2.5 px-1 text-center font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
+                  <td className="py-3 sm:py-3.5.5 px-1 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+                  <td className="py-3 sm:py-3.5.5 px-1 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+                  <td className="py-3 sm:py-3.5.5 px-1 text-left font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
                     {baseTotals.totalQuantity}
                   </td>
-                  <td className="py-2.5 px-1 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-                  <td className="py-2.5 px-1 text-center font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
+                  <td className="py-3 sm:py-3.5.5 px-1 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+                  <td className="py-3 sm:py-3.5.5 px-1 text-left font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
                     {baseTotals.totalAmount ? baseTotals.totalAmount.toFixed(2) : "0.00"}
                   </td>
-                  <td className="py-2.5 px-1 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-                  <td className="py-2.5 px-1 text-center font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
+                  <td className="py-3 sm:py-3.5.5 px-1 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+                  <td className="py-3 sm:py-3.5.5 px-1 text-left font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
                     {baseTotals.totalDiscount ? baseTotals.totalDiscount.toFixed(2) : "0.00"}
                   </td>
-                  <td className="py-2.5 px-1 text-center font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
+                  <td className="py-3 sm:py-3.5.5 px-1 text-left font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
                     {baseTotals.amountBeforeTax ? baseTotals.amountBeforeTax.toFixed(2) : "0.00"}
                   </td>
-                  <td className="py-2.5 px-1 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-                  <td className="py-2.5 px-1 text-center font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
+                  <td className="py-3 sm:py-3.5.5 px-1 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+                  <td className="py-3 sm:py-3.5.5 px-1 text-left font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
                     {baseTotals.sgstAmount ? baseTotals.sgstAmount.toFixed(2) : "0.00"}
                   </td>
-                  <td className="py-2.5 px-1 border-r border-[#E8C16D]/30 dark:border-white/[0.08]"></td>
-                  <td className="py-2.5 px-1 text-center font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
+                  <td className="py-3 sm:py-3.5.5 px-1 border-r border-[#E8C16D]/30 dark:border-white/[0.08] text-left"></td>
+                  <td className="py-3 sm:py-3.5.5 px-1 text-left font-bold font-mono text-[#0A0E1A] dark:text-white border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
                     {baseTotals.cgstAmount ? baseTotals.cgstAmount.toFixed(2) : "0.00"}
                   </td>
-                  <td className="py-2.5 px-2 text-center font-bold font-mono text-[#B88728] dark:text-[#E8C16D] border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
+                  <td className="py-3 sm:py-3.5.5 px-2 text-left font-bold font-mono text-[#B88728] dark:text-[#E8C16D] border-r border-[#E8C16D]/30 dark:border-white/[0.08]">
                     ₹ {baseTotals.amountAfterTax ? baseTotals.amountAfterTax.toFixed(2) : "0.00"}
                   </td>
-                  <td className="py-2.5 px-1"></td>
+                  <td className="py-3 sm:py-3.5.5 px-1 text-left"></td>
                 </tr>
               </tfoot>
             </table>
@@ -1349,7 +1349,7 @@ export default function SalesInvoiceCreateForm({
                     value={brokerName}
                     onChange={setBrokerName}
                     options={brokerOptions}
-                    buttonClassName="h-9 px-2.5 text-xs font-semibold rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                    buttonClassName="h-10 sm:h-11 px-2.5 text-xs font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   />
                 </div>
 
@@ -1363,7 +1363,7 @@ export default function SalesInvoiceCreateForm({
                     value={consigneeName}
                     onChange={(e) => setConsigneeName(e.target.value)}
                     placeholder="Enter consignee name"
-                    className="w-full h-9 px-3 text-xs font-medium rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white outline-none focus:border-[#E8C16D]"
+                    className="w-full h-10 sm:h-11 px-3 text-xs font-medium rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white outline-none focus:border-[#E8C16D]"
                   />
                 </div>
 
@@ -1377,7 +1377,7 @@ export default function SalesInvoiceCreateForm({
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
                     placeholder="Enter any remarks or notes hear."
-                    className="w-full h-9 px-3 text-xs font-medium rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white outline-none focus:border-[#E8C16D]"
+                    className="w-full h-10 sm:h-11 px-3 text-xs font-medium rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white outline-none focus:border-[#E8C16D]"
                   />
                 </div>
               </div>
@@ -1392,7 +1392,7 @@ export default function SalesInvoiceCreateForm({
                     type="text"
                     value={preparedBy}
                     readOnly
-                    className="h-9 w-32 px-3 text-xs font-bold rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] text-[#B88728] dark:text-[#E8C16D] outline-none cursor-not-allowed"
+                    className="h-10 sm:h-11 w-32 px-3 text-xs font-bold rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] text-[#B88728] dark:text-[#E8C16D] outline-none cursor-not-allowed"
                   />
                 </div>
 
@@ -1401,7 +1401,7 @@ export default function SalesInvoiceCreateForm({
                   type="button"
                   onClick={handleSubmit}
                   disabled={isSaving}
-                  className="inline-flex items-center gap-2 h-9 sm:h-10 px-5 sm:px-6 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-2 h-10 sm:h-11 px-5 sm:px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
                 >
                   <Plus className="w-4 h-4 stroke-[3]" />
                   <span>{isSaving ? "Saving..." : "Save"}</span>

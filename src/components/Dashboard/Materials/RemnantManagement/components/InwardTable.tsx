@@ -142,7 +142,7 @@ export default function InwardTable({
   );
 
   const thBase =
-    "py-3 px-3 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 select-none whitespace-nowrap";
+    "py-2.5 sm:py-3 px-3 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 select-none whitespace-nowrap";
   const tdBase =
     "py-2.5 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] last:border-r-0 align-middle";
 
@@ -156,7 +156,7 @@ export default function InwardTable({
         <th
           key={col.id}
           style={getPinStyle(col.id, true)}
-          className={`${thBase} ${getStickyBg(col.id, true)} text-center`}
+          className={`${thBase} ${getStickyBg(col.id, true)} text-left`}
         >
           {col.label}
         </th>
@@ -168,14 +168,10 @@ export default function InwardTable({
         key={col.id}
         style={getPinStyle(col.id, true)}
         className={`group relative ${thBase} ${getStickyBg(col.id, true)} ${
-          isRight ? "text-right" : "text-left"
+          isRight ? "text-left" : "text-left"
         }`}
       >
-        <div
-          className={`flex items-center gap-2 ${
-            isRight ? "justify-end" : "justify-between"
-          }`}
-        >
+        <div className="flex items-center gap-2 justify-between">
           <button
             type="button"
             onClick={() => onToggleSort(col.id)}
@@ -292,7 +288,7 @@ export default function InwardTable({
           <td
             key={col.id}
             style={style}
-            className={`${tdBase} ${stickyBg} text-center font-mono text-xs text-slate-500`}
+            className={`${tdBase} ${stickyBg} text-left font-mono text-xs text-slate-500`}
           >
             {serial}
           </td>
@@ -358,7 +354,7 @@ export default function InwardTable({
           <td
             key={col.id}
             style={style}
-            className={`${tdBase} ${stickyBg} text-right`}
+            className={`${tdBase} ${stickyBg} text-left`}
           >
             <div className="font-mono text-xs font-bold text-[#0A0E1A] dark:text-white">
               {Number(row.qty) || 0}
@@ -374,7 +370,7 @@ export default function InwardTable({
           <td
             key={col.id}
             style={style}
-            className={`${tdBase} ${stickyBg} text-center`}
+            className={`${tdBase} ${stickyBg} text-left`}
           >
             <DropdownMenu>
               <DropdownMenuTrigger className="inline-flex items-center justify-center h-8 w-8 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:bg-[#FEFAEE] dark:hover:bg-white/[0.06] cursor-pointer">
@@ -411,13 +407,13 @@ export default function InwardTable({
   return (
     <section className="flex-1 min-h-[320px] xl:min-h-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex flex-col">
       <div className="flex-1 min-h-0 overflow-auto custom-scrollbar">
-        <table className="w-full text-left border-collapse">
+        <table className="w-full text-left border-collapse font-sans">
           <thead className="sticky top-0 z-10">
-            <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-              {visibleColumns.map((col) => renderHeader(col))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ {visibleColumns.map((col) => renderHeader(col))}
+ </tr>
+ </thead>
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {loading ? (
               <tr>
                 <td
@@ -449,13 +445,13 @@ export default function InwardTable({
           </tbody>
           {showSumRow && items.length > 0 && (
             <tfoot>
-              <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] font-bold text-xs">
+              <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] font-bold text-xs sm:text-sm">
                 {visibleColumns.map((col) => {
                   if (col.id === "no") {
                     return (
                       <td
                         key={col.id}
-                        className={`${tdBase} text-center text-[#0A0E1A] dark:text-white`}
+                        className={`${tdBase} text-left text-[#0A0E1A] dark:text-white`}
                       >
                         Total. {items.length}
                       </td>
@@ -465,7 +461,7 @@ export default function InwardTable({
                     return (
                       <td
                         key={col.id}
-                        className={`${tdBase} text-right font-mono text-[#0A0E1A] dark:text-white`}
+                        className={`${tdBase} text-left font-mono text-[#0A0E1A] dark:text-white`}
                       >
                         {pageTotalQty}
                       </td>

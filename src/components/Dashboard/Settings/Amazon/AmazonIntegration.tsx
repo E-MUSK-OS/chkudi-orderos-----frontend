@@ -152,23 +152,28 @@ export default function AmazonIntegration() {
     <DashboardLayout title="Amazon SP-API Integration">
       <div className="space-y-6">
         {/* Hero Card */}
-        <div className="rounded-3xl border border-[#E7E0D2] bg-white p-5 sm:p-7 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
+        <div className="rounded-3xl border border-[#E7E0D2] bg-white p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1.5 max-w-2xl">
-              <div className="flex items-center gap-2">
-                <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#C89B3C] dark:text-[#F5C451]">
-                  Official Selling Partner API
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
-                  <ShieldCheck size={12} /> SP-API Ready
-                </span>
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 max-w-2xl">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <Store className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0A0E1A] dark:text-white">
-                Amazon Marketplace Integration
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                Connect multiple Amazon Seller Central accounts with OAuth (LWA), automate order imports, sync FBA/FBM inventory, and print shipping labels seamlessly.
-              </p>
+              <div className="space-y-1.5 min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#C89B3C] dark:text-[#F5C451]">
+                    Official Selling Partner API
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+                    <ShieldCheck size={12} /> SP-API Ready
+                  </span>
+                </div>
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                  Amazon Marketplace Integration
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  Connect multiple Amazon Seller Central accounts with OAuth (LWA), automate order imports, sync FBA/FBM inventory, and print shipping labels seamlessly.
+                </p>
+              </div>
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0">
@@ -312,7 +317,7 @@ export default function AmazonIntegration() {
                 size="sm"
                 fullWidth={false}
                 onClick={fetchLogs}
-                className="h-9 px-3 rounded-xl text-xs"
+                className="h-10 sm:h-11 px-3 rounded-2xl text-xs"
               >
                 <RefreshCw size={13} className={loadingLogs ? "animate-spin" : ""} />
                 <span>Refresh Logs</span>

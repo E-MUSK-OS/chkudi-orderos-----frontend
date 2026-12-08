@@ -68,50 +68,50 @@ export default function WebstoreTableView({
       className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm flex flex-col w-full max-w-full min-w-0"
     >
       <div ref={scrollRef} className="overflow-x-auto overflow-y-auto custom-scrollbar flex-1 w-full max-w-full min-w-0">
-        <table className="w-full text-left text-xs border-collapse">
-          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none">
-            <tr>
-              {columns.map((col) => {
-                const isSortable = col.key !== "actions" && col.key !== "code";
-                const isSorted = filters.sortBy === col.key;
-                return (
-                  <th
-                    key={col.key}
-                    scope="col"
-                    className={`whitespace-nowrap px-4 py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D] ${col.width}`}
-                  >
-                    {isSortable ? (
-                      <button
-                        type="button"
-                        onClick={() => onSortToggle(col.key)}
-                        className="flex items-center gap-1.5 text-[#6A4D1D] hover:text-[#0A0E1A] dark:text-[#E8C16D] dark:hover:text-white transition-colors cursor-pointer"
-                      >
-                        <span>{col.label}</span>
-                        <ArrowUpDown
-                          className={`h-3 w-3 ${isSorted ? "opacity-100 text-[#B88728] dark:text-[#F5C451]" : "opacity-40"
-                            }`}
-                        />
-                      </button>
-                    ) : (
-                      <span>{col.label}</span>
-                    )}
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626]">
+        <table className="w-full text-left text-xs border-collapse font-sans">
+          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none">
+ <tr>
+ {columns.map((col) => {
+ const isSortable = col.key !== "actions" && col.key !== "code";
+ const isSorted = filters.sortBy === col.key;
+ return (
+ <th
+ key={col.key}
+ scope="col"
+ className={`whitespace-nowrap px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] ${col.width}`}
+ >
+ {isSortable ? (
+ <button
+ type="button"
+ onClick={() => onSortToggle(col.key)}
+ className="flex items-center gap-1.5 text-[#6A4D1D] hover:text-[#0A0E1A] dark:text-[#E8C16D] dark:hover:text-white transition-colors cursor-pointer py-2.5 sm:py-3"
+ >
+ <span>{col.label}</span>
+ <ArrowUpDown
+ className={`h-3 w-3 ${isSorted ? "opacity-100 text-[#B88728] dark:text-[#F5C451]" : "opacity-40"
+ }`}
+ />
+ </button>
+ ) : (
+ <span>{col.label}</span>
+ )}
+ </th>
+ );
+ })}
+ </tr>
+ </thead>
+          <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {loading ? (
               Array.from({ length: 5 }).map((_, i) => (
                 <tr key={i} className="animate-pulse">
-                  <td className="py-3.5 px-4"><div className="h-4 w-12 bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
-                  <td className="py-3.5 px-4"><div className="h-4 w-36 bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
-                  <td className="py-3.5 px-4"><div className="h-4 w-28 bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
-                  <td className="py-3.5 px-4"><div className="h-4 w-32 bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
-                  <td className="py-3.5 px-4"><div className="h-4 w-16 bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
-                  <td className="py-3.5 px-4"><div className="h-4 w-20 bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
-                  <td className="py-3.5 px-4 text-center"><div className="h-4 w-12 mx-auto bg-slate-200 dark:bg-white/[0.08] rounded-full" /></td>
-                  <td className="py-3.5 px-4 text-right"><div className="h-6 w-16 ml-auto bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
+                  <td className="py-3.5 px-4 text-left"><div className="h-4 w-12 bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
+                  <td className="py-3.5 px-4 text-left"><div className="h-4 w-36 bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
+                  <td className="py-3.5 px-4 text-left"><div className="h-4 w-28 bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
+                  <td className="py-3.5 px-4 text-left"><div className="h-4 w-32 bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
+                  <td className="py-3.5 px-4 text-left"><div className="h-4 w-16 bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
+                  <td className="py-3.5 px-4 text-left"><div className="h-4 w-20 bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
+                  <td className="py-3.5 px-4 text-left"><div className="h-4 w-12 mx-auto bg-slate-200 dark:bg-white/[0.08] rounded-full" /></td>
+                  <td className="py-3.5 px-4 text-left"><div className="h-6 w-16 ml-auto bg-slate-200 dark:bg-white/[0.08] rounded" /></td>
                 </tr>
               ))
             ) : stores.length === 0 ? (
@@ -127,12 +127,12 @@ export default function WebstoreTableView({
                   className="hover:bg-[#FAF8F5] dark:hover:bg-white/[0.04] transition-colors"
                 >
                   {/* Code */}
-                  <td className="py-3.5 px-4 font-mono font-bold text-slate-700 dark:text-slate-300">
+                  <td className="py-3.5 px-4 font-mono font-bold text-slate-700 dark:text-slate-300 text-left">
                     #{store.code}
                   </td>
 
                   {/* Webstore Name */}
-                  <td className="py-3.5 px-4">
+                  <td className="py-3.5 px-4 text-left">
                     <div className="font-bold text-slate-900 dark:text-white">
                       {store.storeName}
                     </div>
@@ -142,7 +142,7 @@ export default function WebstoreTableView({
                   </td>
 
                   {/* Marketplace Channel */}
-                  <td className="py-3.5 px-4">
+                  <td className="py-3.5 px-4 text-left">
                     <div className="flex items-center gap-2">
                       <MarketplaceLogo
                         name={store.marketplaceName}
@@ -156,24 +156,24 @@ export default function WebstoreTableView({
                   </td>
 
                   {/* Company Name (Bill To) */}
-                  <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 truncate max-w-xs">
+                  <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 truncate max-w-xs text-left">
                     {store.billTo || "NetuFashion"}
                   </td>
 
                   {/* Sub SKUs */}
-                  <td className="py-3.5 px-4">
+                  <td className="py-3.5 px-4 text-left">
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                       {store.skuCount ?? 0}
                     </span>
                   </td>
 
                   {/* D.O.R. */}
-                  <td className="py-3.5 px-4 text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                  <td className="py-3.5 px-4 text-slate-500 dark:text-slate-400 whitespace-nowrap text-left">
                     {formatDate(store.registrationDate)}
                   </td>
 
                   {/* Status Toggle */}
-                  <td className="py-3.5 px-4 text-center">
+                  <td className="py-3.5 px-4 text-left">
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
                         type="checkbox"
@@ -187,12 +187,12 @@ export default function WebstoreTableView({
                   </td>
 
                   {/* Actions */}
-                  <td className="py-3.5 px-4 text-right">
-                    <div className="flex items-center justify-end gap-1.5">
+                  <td className="py-3.5 px-4 text-left">
+                    <div className="flex items-center justify-start gap-1.5">
                       <button
                         type="button"
                         onClick={() => onModify(store)}
-                        className="px-3 py-1 text-xs font-bold rounded-full bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-95 text-[#0A0E1A]"
+                        className="px-3 py-1 text-xs font-bold rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-95 text-[#0A0E1A]"
                       >
                         Modify
                       </button>

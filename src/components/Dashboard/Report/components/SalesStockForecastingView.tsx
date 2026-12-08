@@ -203,19 +203,24 @@ export default function SalesStockForecastingView() {
     <DashboardLayout title="Sales & Stock Forecasting Report">
       <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full lg:h-[calc(100dvh-135px)] lg:min-h-[540px] lg:overflow-hidden">
         {/* Page Header Card */}
-        <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-          <div className="space-y-1 min-w-0">
-            <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
-              Sales &amp; Stock Forecasting Report
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-              Sales Forecasting Report
-            </p>
+        <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <TrendingUp className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+            </div>
+            <div className="min-w-0 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                Sales &amp; Stock Forecasting Report
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Sales Forecasting Report
+              </p>
+            </div>
           </div>
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex items-center justify-center gap-2 px-4 h-10 rounded-xl sm:rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] text-xs font-bold transition-colors cursor-pointer w-full sm:w-auto sm:self-center"
+            className="inline-flex items-center justify-center gap-2 px-4 h-10 sm:h-11 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] text-xs font-bold transition-colors cursor-pointer w-full sm:w-auto sm:self-center"
           >
             <Download size={15} />
             Export Excel
@@ -239,10 +244,10 @@ export default function SalesStockForecastingView() {
                     setEndDate(range.to);
                   }}
                   className="flex-1 min-w-0"
-                  triggerClassName="h-10 rounded-xl text-xs px-2.5"
+                  triggerClassName="h-10 sm:h-11 rounded-2xl text-xs px-2.5"
                 />
                 {selectedDaysCount > 0 && (
-                  <span className="shrink-0 inline-flex items-center px-2 h-10 rounded-xl bg-[#FEFAEE] dark:bg-white/[0.06] border border-[#E7E0D2] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-slate-200">
+                  <span className="shrink-0 inline-flex items-center px-2 h-10 sm:h-11 rounded-2xl bg-[#FEFAEE] dark:bg-white/[0.06] border border-[#E7E0D2] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-slate-200">
                     {selectedDaysCount} day
                   </span>
                 )}
@@ -262,7 +267,7 @@ export default function SalesStockForecastingView() {
                 usePortal
                 placeholder="All Categories"
                 className="w-full"
-                buttonClassName="w-full h-10 rounded-xl text-xs"
+                buttonClassName="w-full h-10 sm:h-11 rounded-2xl text-xs"
               />
             </div>
 
@@ -279,7 +284,7 @@ export default function SalesStockForecastingView() {
                 usePortal
                 placeholder="All Master SKUs"
                 className="w-full"
-                buttonClassName="w-full h-10 rounded-xl text-xs"
+                buttonClassName="w-full h-10 sm:h-11 rounded-2xl text-xs"
               />
             </div>
 
@@ -296,13 +301,13 @@ export default function SalesStockForecastingView() {
                 usePortal
                 placeholder="All Product SKUs"
                 className="w-full"
-                buttonClassName="w-full h-10 rounded-xl text-xs"
+                buttonClassName="w-full h-10 sm:h-11 rounded-2xl text-xs"
               />
             </div>
 
             {/* Include All Company + Search / Reset */}
             <div className="sm:col-span-2 lg:shrink-0 flex flex-wrap items-center gap-2 pt-1 lg:pt-0">
-              <label className="inline-flex items-center gap-2 h-10 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#F7F5F0]/60 dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-slate-200 cursor-pointer select-none flex-1 sm:flex-initial justify-center sm:justify-start">
+              <label className="inline-flex items-center gap-2 h-10 sm:h-11 px-3 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#F7F5F0]/60 dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-slate-200 cursor-pointer select-none flex-1 sm:flex-initial justify-center sm:justify-start">
                 <input
                   type="checkbox"
                   checked={includeAllCompany}
@@ -316,7 +321,7 @@ export default function SalesStockForecastingView() {
                 type="button"
                 onClick={() => fetchReport({ requireDate: true })}
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] text-xs font-bold shadow-sm transition-colors cursor-pointer disabled:opacity-60 flex-1 sm:flex-initial"
+                className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] text-xs font-bold shadow-sm transition-colors cursor-pointer disabled:opacity-60 flex-1 sm:flex-initial"
               >
                 <Search size={14} />
                 {loading ? "Searching..." : "Search"}
@@ -326,7 +331,7 @@ export default function SalesStockForecastingView() {
                 type="button"
                 onClick={handleReset}
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F8F8F8] dark:hover:bg-white/[0.08] text-xs font-semibold transition-colors cursor-pointer flex-1 sm:flex-initial"
+                className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F8F8F8] dark:hover:bg-white/[0.08] text-xs font-semibold transition-colors cursor-pointer flex-1 sm:flex-initial"
               >
                 <X size={14} />
                 Reset
@@ -338,50 +343,50 @@ export default function SalesStockForecastingView() {
         {/* Forecasting Table Card */}
         <div className="flex-1 min-h-0 flex flex-col rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-sm overflow-hidden">
           <div className="flex-1 min-h-0 max-h-[65dvh] lg:max-h-none w-full overflow-auto custom-scrollbar">
-            <table className="w-full min-w-[1180px] border-collapse text-left">
-              <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                <tr>
-                  <th rowSpan={2} className="py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                    Product SKU
-                  </th>
-                  <th rowSpan={2} className="py-3 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                    Category
-                  </th>
-                  <th rowSpan={2} className="py-3 px-3 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                    Total Sale
-                  </th>
-                  <th rowSpan={2} className="py-3 px-3 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                    Avg Sale/Day
-                  </th>
-                  <th rowSpan={2} className="py-3 px-3 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                    Stock
-                  </th>
-                  <th rowSpan={2} className="py-3 px-3 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                    In Prod.
-                  </th>
-                  <th rowSpan={2} className="py-3 px-3 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                    Stock Days
-                  </th>
-                  <th colSpan={6} className="py-2 px-3 text-center border-b border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                    Required In &hellip;
-                  </th>
-                  <th rowSpan={2} className="py-3 px-3 text-right">
-                    Prod. Day
-                  </th>
-                </tr>
-                <tr className="text-[11px]">
-                  {HORIZONS.map((h) => (
-                    <th
-                      key={h}
-                      className="py-2 px-2.5 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]"
-                    >
-                      {h} Days
-                    </th>
-                  ))}
-                </tr>
-              </thead>
+            <table className="w-full min-w-[1180px] border-collapse text-left font-sans">
+              <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
+ <tr>
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ Product SKU
+ </th>
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ Category
+ </th>
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ Total Sale
+ </th>
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ Avg Sale/Day
+ </th>
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ Stock
+ </th>
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ In Prod.
+ </th>
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ Stock Days
+ </th>
+ <th colSpan={6} className="py-2.5 sm:py-3 px-3 text-left border-b border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ Required In &hellip;
+ </th>
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left">
+ Prod. Day
+ </th>
+ </tr>
+ <tr className="text-xs sm:text-sm">
+ {HORIZONS.map((h) => (
+ <th
+ key={h}
+ className="py-2.5 sm:py-3 px-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]"
+ >
+ {h} Days
+ </th>
+ ))}
+ </tr>
+ </thead>
 
-              <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06] text-xs sm:text-[13px]">
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm sm:text-[13px] bg-white dark:bg-[#0F1626]">
                 {loading ? (
                   <tr>
                     <td colSpan={14} className="py-12 text-center text-slate-400">
@@ -404,7 +409,7 @@ export default function SalesStockForecastingView() {
                           onClick={() => toggleExpand(row.id)}
                           className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03] transition-colors cursor-pointer"
                         >
-                          <td className="py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                             <div className="flex items-start gap-2.5">
                               <span className="mt-0.5 text-slate-400 dark:text-slate-500">
                                 {isExpanded ? (
@@ -425,29 +430,29 @@ export default function SalesStockForecastingView() {
                             </div>
                           </td>
 
-                          <td className="py-3 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEFAEE] dark:bg-white/[0.06] text-[#6A4D1D] dark:text-slate-200 border border-[#E7E0D2] dark:border-white/[0.08]">
                               {row.category}
                             </span>
                           </td>
 
-                          <td className="py-3 px-3 text-right font-bold text-[#0A0E1A] dark:text-white border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-3 text-left font-bold text-[#0A0E1A] dark:text-white border-r border-[#F0EAE0] dark:border-white/[0.06]">
                             {row.totalSale}
                           </td>
 
-                          <td className="py-3 px-3 text-right font-medium text-slate-700 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-3 text-left font-medium text-slate-700 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
                             {row.avgSalePerDay.toFixed(2)}
                           </td>
 
-                          <td className="py-3 px-3 text-right font-bold text-[#0A0E1A] dark:text-white border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-3 text-left font-bold text-[#0A0E1A] dark:text-white border-r border-[#F0EAE0] dark:border-white/[0.06]">
                             {row.stock}
                           </td>
 
-                          <td className="py-3 px-3 text-right font-medium text-slate-700 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-3 text-left font-medium text-slate-700 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
                             {row.inProd}
                           </td>
 
-                          <td className="py-3 px-3 text-right font-semibold border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-3 text-left font-semibold border-r border-[#F0EAE0] dark:border-white/[0.06]">
                             <span
                               className={
                                 row.stockDays <= 0
@@ -466,7 +471,7 @@ export default function SalesStockForecastingView() {
                             return (
                               <td
                                 key={h}
-                                className="py-3 px-2.5 text-right font-bold border-r border-[#F0EAE0] dark:border-white/[0.06]"
+                                className="py-3 px-2.5 text-left font-bold border-r border-[#F0EAE0] dark:border-white/[0.06]"
                               >
                                 <span
                                   className={
@@ -481,7 +486,7 @@ export default function SalesStockForecastingView() {
                             );
                           })}
 
-                          <td className="py-3 px-3 text-right text-slate-500 dark:text-slate-400 font-medium">
+                          <td className="py-3 px-3 text-left text-slate-500 dark:text-slate-400 font-medium">
                             {row.prodDay} days
                           </td>
                         </tr>
@@ -490,8 +495,8 @@ export default function SalesStockForecastingView() {
                         {isExpanded && (
                           <>
                             <tr className="bg-[#F7F5F0]/80 dark:bg-[#080B11]/70 text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                              <td className="py-2 px-4 pl-10 border-r border-[#F0EAE0] dark:border-white/[0.06]" />
-                              <td className="py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                              <td className="py-2 px-4 pl-10 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left" />
+                              <td className="py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                                 <div className="inline-flex items-center gap-1.5">
                                   <TrendingUp size={12} className="text-[#B88728] dark:text-[#E8C16D]" />
                                   <span>Size-wise Details</span>
@@ -500,30 +505,30 @@ export default function SalesStockForecastingView() {
                                   </span>
                                 </div>
                               </td>
-                              <td className="py-2 px-3 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                              <td className="py-2 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                 Sale
                               </td>
-                              <td className="py-2 px-3 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                              <td className="py-2 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                 Avg/Day
                               </td>
-                              <td className="py-2 px-3 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                              <td className="py-2 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                 Stock
                               </td>
-                              <td className="py-2 px-3 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                              <td className="py-2 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                 In Prod.
                               </td>
-                              <td className="py-2 px-3 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                              <td className="py-2 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                 Stock Days
                               </td>
                               {HORIZONS.map((h) => (
                                 <td
                                   key={h}
-                                  className="py-2 px-2.5 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]"
+                                  className="py-2 px-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]"
                                 >
                                   {h} D
                                 </td>
                               ))}
-                              <td className="py-2 px-3" />
+                              <td className="py-2 px-3 text-left" />
                             </tr>
 
                             {row.sizes.map((s) => (
@@ -531,8 +536,8 @@ export default function SalesStockForecastingView() {
                                 key={s.id}
                                 className="bg-[#FCFBF9] dark:bg-[#0B101C]/80 hover:bg-[#FEFAEE]/40 dark:hover:bg-white/[0.02]"
                               >
-                                <td className="py-2.5 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06]" />
-                                <td className="py-2.5 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-2.5 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left" />
+                                <td className="py-2.5 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                                   <div className="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
                                     <span>Size.</span>
                                     <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full text-[11px] font-bold border border-[#E7E0D2] dark:border-white/[0.15] bg-white dark:bg-white/[0.06] text-[#0A0E1A] dark:text-white">
@@ -540,19 +545,19 @@ export default function SalesStockForecastingView() {
                                     </span>
                                   </div>
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-semibold text-[#0A0E1A] dark:text-slate-200 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-2.5 px-3 text-left font-semibold text-[#0A0E1A] dark:text-slate-200 border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                   {s.sale}
                                 </td>
-                                <td className="py-2.5 px-3 text-right text-slate-600 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-2.5 px-3 text-left text-slate-600 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                   {s.avgPerDay.toFixed(2)}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-semibold text-[#0A0E1A] dark:text-slate-200 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-2.5 px-3 text-left font-semibold text-[#0A0E1A] dark:text-slate-200 border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                   {s.stock}
                                 </td>
-                                <td className="py-2.5 px-3 text-right text-slate-600 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-2.5 px-3 text-left text-slate-600 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                   {s.inProd}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-medium border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-2.5 px-3 text-left font-medium border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                   <span
                                     className={
                                       s.stockDays <= 0
@@ -570,7 +575,7 @@ export default function SalesStockForecastingView() {
                                   return (
                                     <td
                                       key={h}
-                                      className="py-2.5 px-2.5 text-right font-semibold border-r border-[#F0EAE0] dark:border-white/[0.06]"
+                                      className="py-2.5 px-2.5 text-left font-semibold border-r border-[#F0EAE0] dark:border-white/[0.06]"
                                     >
                                       <span
                                         className={
@@ -584,7 +589,7 @@ export default function SalesStockForecastingView() {
                                     </td>
                                   );
                                 })}
-                                <td className="py-2.5 px-3" />
+                                <td className="py-2.5 px-3 text-left" />
                               </tr>
                             ))}
                           </>

@@ -10,6 +10,7 @@ import {
   Download,
   Filter,
   Grid3X3,
+  IndianRupee,
   SlidersHorizontal,
   Table2,
   X,
@@ -259,20 +260,25 @@ export default function ProductRateReportView() {
     <DashboardLayout title="Product Sales Rate">
       <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
         {/* Header Card */}
-        <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-          <div className="space-y-1 min-w-0">
-            <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
-              Product Sales Rate
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-              Products Dealer &amp; Retailer Rates
-            </p>
+        <div className="relative shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <IndianRupee className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+            </div>
+            <div className="min-w-0 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                Product Sales Rate
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Products Dealer &amp; Retailer Rates
+              </p>
+            </div>
           </div>
 
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex items-center justify-center gap-2 px-4 h-10 rounded-xl sm:rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] text-xs font-bold transition-colors cursor-pointer w-full sm:w-auto sm:self-center"
+            className="inline-flex items-center justify-center gap-2 px-4 h-10 sm:h-11 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] text-xs font-bold transition-colors cursor-pointer w-full sm:w-auto sm:self-center"
           >
             <Download size={15} />
             Export Excel
@@ -293,7 +299,7 @@ export default function ProductRateReportView() {
                   usePortal
                   placeholder="All master SKUs"
                   className="w-full"
-                  buttonClassName="w-full h-10 rounded-xl text-xs whitespace-nowrap"
+                  buttonClassName="w-full h-10 sm:h-11 rounded-2xl text-xs whitespace-nowrap"
                 />
               </div>
 
@@ -327,13 +333,13 @@ export default function ProductRateReportView() {
                 </div>
 
                 {/* Table Settings Popover Button (mobile: right of Table/Matrix; desktop: pushed right via justify-between) */}
-                <div className="sm:hidden relative shrink-0" ref={settingsRef}>
+                <div className="sm:hidden static sm:relative shrink-0" ref={settingsRef}>
                   <button
                     type="button"
                     onClick={() => setSettingsOpen((prev) => !prev)}
                     title="Table Settings"
                     aria-label="Table Settings"
-                    className={`inline-flex items-center justify-center h-10 w-10 rounded-xl border transition-colors cursor-pointer ${
+                    className={`inline-flex items-center justify-center h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border transition-colors cursor-pointer ${
                       settingsOpen || hasActiveSorting || hasActiveFilters
                         ? "border-[#E8C16D] bg-[#FEFAEE] text-[#6A4D1D] dark:border-[#F5C451]/40 dark:bg-[#F5C451]/10 dark:text-[#F5C451]"
                         : "border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.05]"
@@ -343,7 +349,7 @@ export default function ProductRateReportView() {
                   </button>
 
                   {settingsOpen && (
-                    <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] shadow-xl z-50 overflow-hidden">
+                    <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 w-auto sm:w-56 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] shadow-xl z-50 overflow-hidden">
                       <div className="px-4 py-2.5 border-b border-[#F0EAE0] dark:border-white/[0.08] bg-[#FEFAEE]/70 dark:bg-[#080B11]/60">
                         <p className="text-xs font-bold text-[#0A0E1A] dark:text-white">
                           Table Settings
@@ -387,13 +393,13 @@ export default function ProductRateReportView() {
 
             <div className="hidden sm:flex items-center justify-end gap-2">
               {/* Table Settings Popover Button (desktop) */}
-              <div className="relative" ref={settingsRef}>
+              <div className="static sm:relative" ref={settingsRef}>
                 <button
                   type="button"
                   onClick={() => setSettingsOpen((prev) => !prev)}
                   title="Table Settings"
                   aria-label="Table Settings"
-                  className={`inline-flex items-center justify-center h-10 w-10 rounded-xl border transition-colors cursor-pointer ${
+                  className={`inline-flex items-center justify-center h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border transition-colors cursor-pointer ${
                     settingsOpen || hasActiveSorting || hasActiveFilters
                       ? "border-[#E8C16D] bg-[#FEFAEE] text-[#6A4D1D] dark:border-[#F5C451]/40 dark:bg-[#F5C451]/10 dark:text-[#F5C451]"
                       : "border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.05]"
@@ -403,7 +409,7 @@ export default function ProductRateReportView() {
                 </button>
 
                 {settingsOpen && (
-                  <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] shadow-xl z-50 overflow-hidden">
+                  <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 w-auto sm:w-56 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] shadow-xl z-50 overflow-hidden">
                     <div className="px-4 py-2.5 border-b border-[#F0EAE0] dark:border-white/[0.08] bg-[#FEFAEE]/70 dark:bg-[#080B11]/60">
                       <p className="text-xs font-bold text-[#0A0E1A] dark:text-white">
                         Table Settings
@@ -448,74 +454,74 @@ export default function ProductRateReportView() {
           {/* Table View */}
           {viewMode === "table" ? (
             <div className="flex-1 min-h-0 max-h-[65dvh] lg:max-h-none w-full overflow-auto custom-scrollbar">
-              <table className="w-full min-w-[780px] border-collapse text-left">
-                <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                  <tr>
-                    <th className="py-3 px-4 w-16 text-center border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                      No.
-                    </th>
-                    <th className="py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                      <button
-                        type="button"
-                        onClick={() => handleToggleSort("masterSku")}
-                        className="inline-flex items-center gap-1.5 hover:text-[#0A0E1A] dark:hover:text-white cursor-pointer"
-                      >
-                        <span>Master SKU.</span>
-                        {sortField === "masterSku" ? (
-                          sortDir === "asc" ? (
-                            <ArrowUp size={13} />
-                          ) : (
-                            <ArrowDown size={13} />
-                          )
-                        ) : (
-                          <ArrowUpDown size={12} className="opacity-50" />
-                        )}
-                      </button>
-                    </th>
-                    <th className="py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                      Sizes.
-                    </th>
-                    <th className="py-3 px-4 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                      <button
-                        type="button"
-                        onClick={() => handleToggleSort("avgDealerRate")}
-                        className="inline-flex items-center gap-1.5 ml-auto hover:text-[#0A0E1A] dark:hover:text-white cursor-pointer"
-                      >
-                        <span>Avg Dealer Rate.</span>
-                        {sortField === "avgDealerRate" ? (
-                          sortDir === "asc" ? (
-                            <ArrowUp size={13} />
-                          ) : (
-                            <ArrowDown size={13} />
-                          )
-                        ) : (
-                          <ArrowUpDown size={12} className="opacity-50" />
-                        )}
-                      </button>
-                    </th>
-                    <th className="py-3 px-4 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                      <button
-                        type="button"
-                        onClick={() => handleToggleSort("avgRetailRate")}
-                        className="inline-flex items-center gap-1.5 ml-auto hover:text-[#0A0E1A] dark:hover:text-white cursor-pointer"
-                      >
-                        <span>Avg Retail Rate.</span>
-                        {sortField === "avgRetailRate" ? (
-                          sortDir === "asc" ? (
-                            <ArrowUp size={13} />
-                          ) : (
-                            <ArrowDown size={13} />
-                          )
-                        ) : (
-                          <ArrowUpDown size={12} className="opacity-50" />
-                        )}
-                      </button>
-                    </th>
-                    <th className="py-3 px-4 w-40 text-center" />
-                  </tr>
-                </thead>
+              <table className="w-full min-w-[780px] border-collapse text-left font-sans">
+                <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-4 w-16 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ <button
+ type="button"
+ onClick={() => handleToggleSort("masterSku")}
+ className="inline-flex items-center gap-1.5 hover:text-[#0A0E1A] dark:hover:text-white cursor-pointer"
+ >
+ <span>Master SKU.</span>
+ {sortField === "masterSku" ? (
+ sortDir === "asc" ? (
+ <ArrowUp size={13} />
+ ) : (
+ <ArrowDown size={13} />
+ )
+ ) : (
+ <ArrowUpDown size={12} className="opacity-50" />
+ )}
+ </button>
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ Sizes.
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <button
+ type="button"
+ onClick={() => handleToggleSort("avgDealerRate")}
+ className="inline-flex items-center gap-1.5 ml-auto hover:text-[#0A0E1A] dark:hover:text-white cursor-pointer"
+ >
+ <span>Avg Dealer Rate.</span>
+ {sortField === "avgDealerRate" ? (
+ sortDir === "asc" ? (
+ <ArrowUp size={13} />
+ ) : (
+ <ArrowDown size={13} />
+ )
+ ) : (
+ <ArrowUpDown size={12} className="opacity-50" />
+ )}
+ </button>
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <button
+ type="button"
+ onClick={() => handleToggleSort("avgRetailRate")}
+ className="inline-flex items-center gap-1.5 ml-auto hover:text-[#0A0E1A] dark:hover:text-white cursor-pointer"
+ >
+ <span>Avg Retail Rate.</span>
+ {sortField === "avgRetailRate" ? (
+ sortDir === "asc" ? (
+ <ArrowUp size={13} />
+ ) : (
+ <ArrowDown size={13} />
+ )
+ ) : (
+ <ArrowUpDown size={12} className="opacity-50" />
+ )}
+ </button>
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 w-40 text-left" />
+ </tr>
+ </thead>
 
-                <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06] text-xs sm:text-[13px]">
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm sm:text-[13px] bg-white dark:bg-[#0F1626]">
                   {loading ? (
                     <tr>
                       <td colSpan={6} className="py-12 text-center text-slate-400">
@@ -534,26 +540,26 @@ export default function ProductRateReportView() {
                         key={row.id}
                         className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03] transition-colors"
                       >
-                        <td className="py-3 px-4 text-center text-slate-500 dark:text-slate-400 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                        <td className="py-3 px-4 text-left text-slate-500 dark:text-slate-400 border-r border-[#F0EAE0] dark:border-white/[0.06]">
                           {(page - 1) * pageSize + idx + 1}
                         </td>
-                        <td className="py-3 px-4 font-bold text-[#0A0E1A] dark:text-white border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                        <td className="py-3 px-4 font-bold text-[#0A0E1A] dark:text-white border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                           {row.masterSku}
                         </td>
-                        <td className="py-3 px-4 text-slate-600 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                        <td className="py-3 px-4 text-slate-600 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                           {row.sizes.join(", ")}
                         </td>
-                        <td className="py-3 px-4 text-right font-semibold text-[#0A0E1A] dark:text-slate-100 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                        <td className="py-3 px-4 text-left font-semibold text-[#0A0E1A] dark:text-slate-100 border-r border-[#F0EAE0] dark:border-white/[0.06]">
                           {fmtRate(row.avgDealerRate)}
                         </td>
-                        <td className="py-3 px-4 text-right font-semibold text-slate-500 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                        <td className="py-3 px-4 text-left font-semibold text-slate-500 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
                           {fmtRate(row.avgRetailRate)}
                         </td>
-                        <td className="py-3 px-4 text-center">
+                        <td className="py-3 px-4 text-left">
                           <button
                             type="button"
                             onClick={() => openRateModal(row)}
-                            className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-white/[0.05] text-[#6A4D1D] dark:text-slate-200 hover:bg-[#E8C16D] hover:text-[#0A0E1A] dark:hover:bg-[#F5C451] dark:hover:text-[#080B11] transition-colors cursor-pointer"
+                            className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-2xl text-xs font-bold border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-white/[0.05] text-[#6A4D1D] dark:text-slate-200 hover:bg-[#E8C16D] hover:text-[#0A0E1A] dark:hover:bg-[#F5C451] dark:hover:text-[#080B11] transition-colors cursor-pointer"
                           >
                             Set Sales Rate
                           </button>
@@ -567,61 +573,61 @@ export default function ProductRateReportView() {
           ) : (
             /* Matrix View */
             <div className="flex-1 min-h-0 max-h-[65dvh] lg:max-h-none w-full overflow-auto custom-scrollbar">
-              <table className="w-full min-w-[860px] border-collapse text-left">
-                <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                  <tr>
-                    <th
-                      rowSpan={2}
-                      className="py-3 px-4 w-14 text-center border-r border-[#F0EAE0] dark:border-white/[0.06]"
-                    >
-                      No.
-                    </th>
-                    <th
-                      rowSpan={2}
-                      className="py-3 px-4 min-w-[280px] border-r border-[#F0EAE0] dark:border-white/[0.06]"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => handleToggleSort("masterSku")}
-                        className="inline-flex items-center gap-1.5 hover:text-[#0A0E1A] dark:hover:text-white cursor-pointer"
-                      >
-                        <span>Product SKU.</span>
-                        {sortField === "masterSku" ? (
-                          sortDir === "asc" ? (
-                            <ArrowUp size={13} />
-                          ) : (
-                            <ArrowDown size={13} />
-                          )
-                        ) : (
-                          <ArrowUpDown size={12} className="opacity-50" />
-                        )}
-                      </button>
-                    </th>
-                    {allSizes.map((sz) => (
-                      <th
-                        key={sz}
-                        colSpan={2}
-                        className="py-2 px-3 text-center border-b border-r border-[#F0EAE0] dark:border-white/[0.06]"
-                      >
-                        {sz}
-                      </th>
-                    ))}
-                  </tr>
-                  <tr className="text-[11px]">
-                    {allSizes.map((sz) => (
-                      <React.Fragment key={sz}>
-                        <th className="py-2 px-3 text-right whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                          Dealer Rate.
-                        </th>
-                        <th className="py-2 px-3 text-right whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                          Retail Rate.
-                        </th>
-                      </React.Fragment>
-                    ))}
-                  </tr>
-                </thead>
+              <table className="w-full min-w-[860px] border-collapse text-left font-sans">
+                <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
+ <tr>
+ <th
+ rowSpan={2}
+ className="py-2.5 sm:py-3 px-4 w-14 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]"
+ >
+ No.
+ </th>
+ <th
+ rowSpan={2}
+ className="py-2.5 sm:py-3 px-4 min-w-[280px] border-r border-[#F0EAE0] dark:border-white/[0.06] text-left"
+ >
+ <button
+ type="button"
+ onClick={() => handleToggleSort("masterSku")}
+ className="inline-flex items-center gap-1.5 hover:text-[#0A0E1A] dark:hover:text-white cursor-pointer"
+ >
+ <span>Product SKU.</span>
+ {sortField === "masterSku" ? (
+ sortDir === "asc" ? (
+ <ArrowUp size={13} />
+ ) : (
+ <ArrowDown size={13} />
+ )
+ ) : (
+ <ArrowUpDown size={12} className="opacity-50" />
+ )}
+ </button>
+ </th>
+ {allSizes.map((sz) => (
+ <th
+ key={sz}
+ colSpan={2}
+ className="py-2.5 sm:py-3 px-3 text-left border-b border-r border-[#F0EAE0] dark:border-white/[0.06]"
+ >
+ {sz}
+ </th>
+ ))}
+ </tr>
+ <tr className="text-xs sm:text-sm">
+ {allSizes.map((sz) => (
+ <React.Fragment key={sz}>
+ <th className="py-2.5 sm:py-3 px-3 text-left whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ Dealer Rate.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ Retail Rate.
+ </th>
+ </React.Fragment>
+ ))}
+ </tr>
+ </thead>
 
-                <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06] text-xs sm:text-[13px]">
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm sm:text-[13px] bg-white dark:bg-[#0F1626]">
                   {loading ? (
                     <tr>
                       <td
@@ -645,10 +651,10 @@ export default function ProductRateReportView() {
                       <React.Fragment key={row.id}>
                         {/* Parent Master SKU Row */}
                         <tr className="bg-[#FEFAEE]/45 dark:bg-white/[0.03] hover:bg-[#FEFAEE]/80 dark:hover:bg-white/[0.05] transition-colors">
-                          <td className="py-3 px-4 text-center text-slate-500 dark:text-slate-400 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-4 text-left text-slate-500 dark:text-slate-400 border-r border-[#F0EAE0] dark:border-white/[0.06]">
                             {(page - 1) * pageSize + idx + 1}
                           </td>
-                          <td className="py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                             <div className="flex items-center justify-between gap-3">
                               <span className="font-bold text-[#0A0E1A] dark:text-white">
                                 {row.masterSku}
@@ -656,7 +662,7 @@ export default function ProductRateReportView() {
                               <button
                                 type="button"
                                 onClick={() => openRateModal(row)}
-                                className="shrink-0 inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold border border-[#E8C16D]/60 dark:border-white/[0.15] bg-white dark:bg-white/[0.06] text-[#6A4D1D] dark:text-slate-200 hover:bg-[#E8C16D] hover:text-[#0A0E1A] dark:hover:bg-[#F5C451] dark:hover:text-[#080B11] transition-colors cursor-pointer"
+                                className="shrink-0 inline-flex items-center px-3 py-1 rounded-2xl text-[11px] font-bold border border-[#E8C16D]/60 dark:border-white/[0.15] bg-white dark:bg-white/[0.06] text-[#6A4D1D] dark:text-slate-200 hover:bg-[#E8C16D] hover:text-[#0A0E1A] dark:hover:bg-[#F5C451] dark:hover:text-[#080B11] transition-colors cursor-pointer"
                               >
                                 Set Sales Rate
                               </button>
@@ -666,10 +672,10 @@ export default function ProductRateReportView() {
                             const cell = row.rateBySize?.[sz];
                             return (
                               <React.Fragment key={sz}>
-                                <td className="py-3 px-3 text-right font-semibold text-[#0A0E1A] dark:text-slate-100 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-3 px-3 text-left font-semibold text-[#0A0E1A] dark:text-slate-100 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                   {cell ? fmtRate(cell.dealerRate) : "-"}
                                 </td>
-                                <td className="py-3 px-3 text-right font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-3 px-3 text-left font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                   {cell ? fmtRate(cell.retailRate) : "-"}
                                 </td>
                               </React.Fragment>
@@ -683,18 +689,18 @@ export default function ProductRateReportView() {
                             key={child.id}
                             className="hover:bg-[#FEFAEE]/30 dark:hover:bg-white/[0.02] transition-colors"
                           >
-                            <td className="py-2.5 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06]" />
-                            <td className="py-2.5 px-4 pl-7 text-xs text-slate-600 dark:text-slate-400 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                            <td className="py-2.5 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left" />
+                            <td className="py-2.5 px-4 pl-7 text-xs text-slate-600 dark:text-slate-400 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                               {child.productSku}
                             </td>
                             {allSizes.map((sz) => {
                               const cell = child.rateBySize?.[sz];
                               return (
                                 <React.Fragment key={sz}>
-                                  <td className="py-2.5 px-3 text-right text-xs text-slate-700 dark:text-slate-200 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                  <td className="py-2.5 px-3 text-left text-xs text-slate-700 dark:text-slate-200 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                     {cell ? fmtRate(cell.dealerRate) : "-"}
                                   </td>
-                                  <td className="py-2.5 px-3 text-right text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                  <td className="py-2.5 px-3 text-left text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
                                     {cell ? fmtRate(cell.retailRate) : "-"}
                                   </td>
                                 </React.Fragment>
@@ -810,37 +816,37 @@ export default function ProductRateReportView() {
                 {/* Size-wise Rates Table */}
                 <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-hidden">
                   <div className="w-full h-[220px] sm:h-[260px] overflow-auto custom-scrollbar">
-                    <table className="w-full min-w-[480px] border-collapse text-left">
-                      <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                        <tr>
-                          <th className="py-2.5 px-3 w-12 text-center border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                            No.
-                          </th>
-                          <th className="py-2.5 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                            Size
-                          </th>
-                          <th className="py-2.5 px-3 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                            Dealer Rate (₹)
-                          </th>
-                          <th className="py-2.5 px-3 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
-                            Retail Rate (₹)
-                          </th>
-                          <th className="py-2.5 px-3 text-center w-24">Is Default</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06] text-xs">
+                    <table className="w-full min-w-[480px] border-collapse text-left font-sans">
+                      <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ Size
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ Dealer Rate (₹)
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ Retail Rate (₹)
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-24">Is Default</th>
+ </tr>
+ </thead>
+                      <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                         {sizeRatesDraft.map((item, idx) => (
                           <tr
                             key={item.size}
                             className="bg-white dark:bg-[#0F1626] hover:bg-[#FEFAEE]/40 dark:hover:bg-white/[0.02]"
                           >
-                            <td className="py-2.5 px-3 text-center text-slate-500 dark:text-slate-400 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                            <td className="py-2.5 px-3 text-left text-slate-500 dark:text-slate-400 border-r border-[#F0EAE0] dark:border-white/[0.06]">
                               {idx + 1}
                             </td>
-                            <td className="py-2.5 px-3 font-bold text-[#0A0E1A] dark:text-white border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                            <td className="py-2.5 px-3 font-bold text-[#0A0E1A] dark:text-white border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                               {item.size}
                             </td>
-                            <td className="py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                            <td className="py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                               <input aria-label="Enter number"
                                 type="number"
                                 step="0.01"
@@ -849,10 +855,10 @@ export default function ProductRateReportView() {
                                 onChange={(e) =>
                                   handleSizeRateChange(idx, "dealerRate", e.target.value)
                                 }
-                                className="w-full min-w-[90px] h-9 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-right text-xs font-semibold text-[#0A0E1A] dark:text-white outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
+                                className="w-full min-w-[90px] h-10 sm:h-11 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-right text-xs font-semibold text-[#0A0E1A] dark:text-white outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
                               />
                             </td>
-                            <td className="py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                            <td className="py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                               <input aria-label="Enter number"
                                 type="number"
                                 step="0.01"
@@ -861,10 +867,10 @@ export default function ProductRateReportView() {
                                 onChange={(e) =>
                                   handleSizeRateChange(idx, "retailRate", e.target.value)
                                 }
-                                className="w-full min-w-[90px] h-9 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-right text-xs font-semibold text-[#0A0E1A] dark:text-white outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
+                                className="w-full min-w-[90px] h-10 sm:h-11 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-right text-xs font-semibold text-[#0A0E1A] dark:text-white outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
                               />
                             </td>
-                            <td className="py-2.5 px-3 text-center">
+                            <td className="py-2.5 px-3 text-left">
                               <input aria-label="Select item"
                                 type="checkbox"
                                 checked={item.isDefault}
@@ -885,14 +891,14 @@ export default function ProductRateReportView() {
                 <button
                   type="button"
                   onClick={() => setRateModalRow(null)}
-                  className="px-4 h-10 rounded-xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F8F8F8] dark:hover:bg-white/[0.08] cursor-pointer"
+                  className="px-4 h-10 sm:h-11 rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F8F8F8] dark:hover:bg-white/[0.08] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingRate}
-                  className="inline-flex items-center gap-1.5 px-5 h-10 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] dark:bg-[#F5C451] dark:hover:bg-[#e5b540] text-[#0A0E1A] text-xs font-bold shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-5 h-10 sm:h-11 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] dark:bg-[#F5C451] dark:hover:bg-[#e5b540] text-[#0A0E1A] text-xs font-bold shadow-sm transition-colors cursor-pointer disabled:opacity-60"
                 >
                   <CheckCircle2 size={14} />
                   {savingRate ? "Saving..." : "Save Rates"}

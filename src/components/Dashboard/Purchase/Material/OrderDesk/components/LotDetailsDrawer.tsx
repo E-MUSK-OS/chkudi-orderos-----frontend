@@ -179,7 +179,7 @@ export default function LotDetailsDrawer({
                 showAllLabel
                 usePortal
                 className="w-full"
-                buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#141A29] text-[#0A0E1A] dark:text-white"
+                buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#141A29] text-[#0A0E1A] dark:text-white"
               />
             </div>
 
@@ -197,14 +197,14 @@ export default function LotDetailsDrawer({
                 showAllLabel
                 usePortal
                 className="w-full"
-                buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#141A29] text-[#0A0E1A] dark:text-white"
+                buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#141A29] text-[#0A0E1A] dark:text-white"
               />
             </div>
 
             <button
               type="button"
               onClick={onSearch}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-5 rounded-full text-xs font-semibold border border-[#E8C16D] bg-[#E8C16D] hover:bg-[#d9b25d] text-[#0A0E1A] shadow-sm transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-5 rounded-2xl text-xs font-semibold border border-[#E8C16D] bg-[#E8C16D] hover:bg-[#d9b25d] text-[#0A0E1A] shadow-sm transition cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
               <span>Search</span>
@@ -213,7 +213,7 @@ export default function LotDetailsDrawer({
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full text-xs font-semibold border border-[#E7E0D2] dark:border-[#E8C16D]/40 bg-white dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-semibold border border-[#E7E0D2] dark:border-[#E8C16D]/40 bg-white dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -233,7 +233,7 @@ export default function LotDetailsDrawer({
                 value={lotNo}
                 onChange={(e) => setLotNo(e.target.value)}
                 placeholder="Lot No (auto if blank)"
-                className="h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
               <input aria-label="Master SKU *"
                 type="text"
@@ -241,7 +241,7 @@ export default function LotDetailsDrawer({
                 value={masterSku}
                 onChange={(e) => setMasterSku(e.target.value)}
                 placeholder="Master SKU *"
-                className="h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
               <input aria-label="Product SKU *"
                 type="text"
@@ -249,7 +249,7 @@ export default function LotDetailsDrawer({
                 value={productSku}
                 onChange={(e) => setProductSku(e.target.value)}
                 placeholder="Product SKU *"
-                className="h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
               <input aria-label="Quantity"
                 type="number"
@@ -258,12 +258,12 @@ export default function LotDetailsDrawer({
                 value={quantity}
                 onChange={(e) => setQuantity(parseFloat(e.target.value) || 0)}
                 placeholder="Quantity"
-                className="h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
               <select aria-label="Select option"
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="h-9 px-3 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               >
                 <option value="Pending">Pending</option>
                 <option value="In Progress">In Progress</option>
@@ -343,7 +343,7 @@ export default function LotDetailsDrawer({
                     options={materialOptions}
                     placeholder="Select Material SKU"
                     className="w-full"
-                    buttonClassName="w-full justify-between h-8 px-2.5 text-xs rounded-lg border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                    buttonClassName="w-full justify-between h-8 px-2.5 text-xs rounded-xl border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   />
 
                   <input aria-label="Req Qty"
@@ -401,7 +401,7 @@ export default function LotDetailsDrawer({
               <button
                 type="submit"
                 disabled={savingLot}
-                className="h-8 px-5 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] cursor-pointer disabled:opacity-60"
+                className="h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] cursor-pointer disabled:opacity-60"
               >
                 {savingLot ? "Saving..." : "Save Lot"}
               </button>
@@ -412,26 +412,26 @@ export default function LotDetailsDrawer({
         {/* Drawer Lots Table */}
         <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 custom-scrollbar">
           <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-white/[0.08]">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full text-left border-collapse text-xs font-sans">
               <thead>
-                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                  <th className="py-3 px-3 w-12">No.</th>
-                  <th className="py-3 px-3 text-center w-10">
-                    <input aria-label="Select item"
-                      type="checkbox"
-                      checked={allSelected}
-                      onChange={(e) => handleToggleAll(e.target.checked)}
-                      className="h-4 w-4 rounded border-slate-300 accent-[#0A0E1A] dark:accent-[#F5C451] cursor-pointer"
-                    />
-                  </th>
-                  <th className="py-3 px-3">Lot No.</th>
-                  <th className="py-3 px-3">Master SKU.</th>
-                  <th className="py-3 px-3">Product SKU.</th>
-                  <th className="py-3 px-3 text-right">Quantity.</th>
-                  <th className="py-3 px-3 text-center">Status.</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-10">
+ <input aria-label="Select item"
+ type="checkbox"
+ checked={allSelected}
+ onChange={(e) => handleToggleAll(e.target.checked)}
+ className="h-4 w-4 rounded border-slate-300 accent-[#0A0E1A] dark:accent-[#F5C451] cursor-pointer"
+ />
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Lot No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Master SKU.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Product SKU.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Quantity.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Status.</th>
+ </tr>
+ </thead>
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                 {loading ? (
                   <tr>
                     <td colSpan={7} className="py-12 text-center text-slate-400">
@@ -462,11 +462,11 @@ export default function LotDetailsDrawer({
                           : "hover:bg-slate-50 dark:hover:bg-white/[0.02]"
                       }`}
                     >
-                      <td className="py-3 px-3 font-mono text-slate-500">
+                      <td className="py-3 px-3 font-mono text-slate-500 text-left">
                         {idx + 1}
                       </td>
                       <td
-                        className="py-3 px-3 text-center"
+                        className="py-3 px-3 text-left"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <input aria-label="Select item"
@@ -476,19 +476,19 @@ export default function LotDetailsDrawer({
                           className="h-4 w-4 rounded border-slate-300 accent-[#0A0E1A] dark:accent-[#F5C451] cursor-pointer"
                         />
                       </td>
-                      <td className="py-3 px-3 font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                      <td className="py-3 px-3 font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap text-left">
                         {lot.lotNo}
                       </td>
-                      <td className="py-3 px-3 font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                      <td className="py-3 px-3 font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap text-left">
                         {lot.masterSku}
                       </td>
-                      <td className="py-3 px-3 font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                      <td className="py-3 px-3 font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap text-left">
                         {lot.productSku}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                      <td className="py-3 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                         {lot.quantity}
                       </td>
-                      <td className="py-3 px-3 text-center whitespace-nowrap">
+                      <td className="py-3 px-3 text-left whitespace-nowrap">
                         <span
                           className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                             STATUS_BADGE[lot.status] ||

@@ -602,7 +602,7 @@ export default function ProfileImageCropModal({
             type="button"
             onClick={onClose}
             disabled={isUploading}
-            className="h-10 px-5 rounded-2xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] text-slate-700 dark:text-slate-200 hover:bg-slate-100 transition cursor-pointer"
+            className="h-10 sm:h-11 px-5 rounded-2xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] text-slate-700 dark:text-slate-200 hover:bg-slate-100 transition cursor-pointer"
           >
             Cancel
           </button>
@@ -611,7 +611,7 @@ export default function ProfileImageCropModal({
             type="button"
             onClick={handleApplyAndUpload}
             disabled={isUploading || !imageObj}
-            className="h-10 px-6 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] transition shadow-xs cursor-pointer disabled:opacity-60 flex items-center gap-2"
+            className="h-10 sm:h-11 px-6 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] transition shadow-xs cursor-pointer disabled:opacity-60 flex items-center gap-2"
           >
             {isUploading ? (
               <>

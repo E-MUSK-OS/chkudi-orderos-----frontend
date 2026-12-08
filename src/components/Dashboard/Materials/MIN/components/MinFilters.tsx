@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 
+import SearchBar from "@/components/ui/SearchBar";
 import MinDateRangePicker from "./MinDateRangePicker";
 
 export interface MinColumnOption {
@@ -80,32 +81,19 @@ export default function MinFilters({
   const hasHiddenColumns = columns.some((c) => !c.visible);
 
   return (
-    <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+    <div className="relative rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
       {/* Row 1 (Mobile) / Left (Tablet+): Global Searchbar */}
-      <div className="relative w-full md:flex-1 md:max-w-md min-w-0">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D] pointer-events-none" />
-        <input aria-label="Global search MIN No, Material SKU, Party, Ref No"
-          type="text"
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Global search MIN No, Material SKU, Party, Ref No..."
-          className="w-full h-10 pl-10 pr-8 text-xs font-medium rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D] transition-all shadow-2xs"
-        />
-        {search && (
-          <button
-            type="button"
-            onClick={() => onSearchChange("")}
-            title="Clear search"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        )}
-      </div>
+      <SearchBar
+        value={search}
+        onChange={onSearchChange}
+        placeholder="Global search MIN No, Material SKU, Party, Ref No..."
+        ariaLabel="Global search MIN No, Material SKU, Party, Ref No"
+        className="w-full md:flex-1 lg:flex-none lg:w-80 xl:w-96 min-w-0"
+      />
 
-      {/* Row 2 (Mobile) / Right (Tablet+): Date + Columns + Table Settings in one row */}
-      <div className="flex items-center gap-2 w-full md:w-auto shrink-0">
-        <div className="flex-1 md:flex-none min-w-0">
+      {/* Row 2 (Mobile) / Right (Tablet) / Date next to Search + Actions right (Laptop+) */}
+      <div className="flex flex-col min-[375px]:flex-row min-[375px]:items-center gap-2 w-full md:w-auto lg:flex-1 min-w-0">
+        <div className="w-full min-[375px]:max-md:flex-1 md:w-auto min-w-0">
           <MinDateRangePicker
             startDate={startDate}
             endDate={endDate}
@@ -113,23 +101,25 @@ export default function MinFilters({
           />
         </div>
 
+        <div className="grid grid-cols-2 min-[375px]:flex items-center gap-2 shrink-0 lg:ml-auto">
         {/* Columns Toggle */}
-        <div className="relative shrink-0" ref={columnsRef}>
+        <div className="static sm:relative w-full min-[375px]:w-auto shrink-0" ref={columnsRef}>
           <button
             type="button"
             onClick={() => {
               setColumnsOpen((o) => !o);
               setSettingsOpen(false);
             }}
-            className="inline-flex h-10 items-center gap-1.5 px-3 rounded-xl sm:rounded-2xl border border-[#E7E0D2] bg-white text-xs font-bold text-[#0A0E1A] hover:border-[#E8C16D] hover:bg-[#FFF9EC]/50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] transition-all cursor-pointer shadow-2xs"
+            title="Columns"
+            className="w-full min-[375px]:w-10 min-[425px]:w-auto inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 px-3 min-[375px]:px-0 min-[425px]:px-3 rounded-2xl border border-[#E7E0D2] bg-white text-xs font-bold text-[#0A0E1A] hover:border-[#E8C16D] hover:bg-[#FFF9EC]/50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] transition-all cursor-pointer shadow-2xs"
           >
-            <Columns3 className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-            <span>Columns</span>
-            <ChevronDown className="h-3.5 w-3.5 opacity-70" />
+            <Columns3 className="h-4 w-4 min-[425px]:h-3.5 min-[425px]:w-3.5 text-[#B88728] dark:text-[#F5C451] shrink-0" />
+            <span className="inline min-[375px]:hidden min-[425px]:inline">Columns</span>
+            <ChevronDown className="hidden min-[425px]:block h-3.5 w-3.5 opacity-70" />
           </button>
 
           {columnsOpen && (
-            <div className="absolute right-0 mt-1.5 w-52 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#131926] p-2 shadow-xl z-40 space-y-1">
+            <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 w-auto sm:w-52 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#131926] p-2 shadow-xl z-40 space-y-1">
               {columns.map((col) => (
                 <label
                   key={col.id}
@@ -149,7 +139,7 @@ export default function MinFilters({
         </div>
 
         {/* Table Settings & Column Pinning */}
-        <div className="relative shrink-0" ref={settingsRef}>
+        <div className="static sm:relative w-full min-[375px]:w-auto shrink-0" ref={settingsRef}>
           <button
             type="button"
             onClick={() => {
@@ -157,13 +147,14 @@ export default function MinFilters({
               setColumnsOpen(false);
             }}
             title="Table Settings"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl sm:rounded-2xl border border-[#E7E0D2] bg-white text-slate-600 hover:border-[#E8C16D] hover:bg-[#FFF9EC] hover:text-[#B88728] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:text-[#F5C451] transition-all cursor-pointer shadow-2xs"
+            className="w-full min-[375px]:w-10 sm:min-[375px]:w-11 inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 px-3 min-[375px]:px-0 rounded-2xl border border-[#E7E0D2] bg-white text-xs font-bold text-slate-600 hover:border-[#E8C16D] hover:bg-[#FFF9EC] hover:text-[#B88728] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:text-[#F5C451] transition-all cursor-pointer shadow-2xs"
           >
-            <SlidersHorizontal className="h-4 w-4" />
+            <SlidersHorizontal className="h-4 w-4 text-[#B88728] dark:text-[#F5C451] shrink-0" />
+            <span className="inline min-[375px]:hidden">Filters</span>
           </button>
 
           {settingsOpen && (
-            <div className="absolute right-0 mt-1.5 w-56 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#131926] p-2.5 shadow-xl z-40 space-y-2.5">
+            <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 w-auto sm:w-56 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#131926] p-2.5 shadow-xl z-40 space-y-2.5">
               {/* Table Settings */}
               <div className="space-y-1">
                 <p className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
@@ -245,6 +236,7 @@ export default function MinFilters({
               </div>
             </div>
           )}
+        </div>
         </div>
       </div>
     </div>

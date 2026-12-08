@@ -262,7 +262,7 @@ export default function LabelSelectionModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-auto h-10.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-5 sm:px-6 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition active:scale-[0.98] cursor-pointer"
+              className="w-full sm:w-auto h-10 sm:h-11.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-5 sm:px-6 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition active:scale-[0.98] cursor-pointer"
             >
               Cancel
             </button>
@@ -270,7 +270,7 @@ export default function LabelSelectionModal({
               type="button"
               disabled={!selectedId}
               onClick={() => handleConfirm()}
-              className="w-full sm:w-auto h-10.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-transparent bg-[#E8C16D] px-5 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] shadow-xs active:scale-[0.98] transition cursor-pointer disabled:opacity-50"
+              className="w-full sm:w-auto h-10 sm:h-11.5 sm:h-11 inline-flex items-center justify-center rounded-2xl border border-transparent bg-[#E8C16D] px-5 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] shadow-xs active:scale-[0.98] transition cursor-pointer disabled:opacity-50"
             >
               Confirm Selection
             </button>
@@ -298,7 +298,7 @@ export default function LabelSelectionModal({
         </div>
       ) : filteredTemplates.length === 0 ? (
         <div className="flex h-64 flex-col items-center justify-center gap-2 text-gray-400">
-          <Tag className="h-10 w-10" />
+          <Tag className="h-10 w-10 sm:h-11 sm:w-11" />
           <p className="text-sm font-medium">No label templates found</p>
         </div>
       ) : (

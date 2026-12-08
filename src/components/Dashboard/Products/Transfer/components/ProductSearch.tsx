@@ -101,26 +101,26 @@ export default function ProductSearchModal({
         {/* Table */}
 
         <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-white/[0.08]">
-          <table className="w-full">
-            <thead className="bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11]">
-              <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                <th className="w-16 py-3"></th>
+          <table className="w-full text-left font-sans">
+            <thead className="bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11]">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="w-16 py-2.5 sm:py-3 text-left"></th>
 
-                <th className="px-4 py-3 text-left text-xs font-bold uppercase text-[#6A4D1D] dark:text-slate-400">
-                  SKU
-                </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ SKU
+ </th>
 
-                <th className="px-4 py-3 text-left text-xs font-bold uppercase text-[#6A4D1D] dark:text-slate-400">
-                  Product
-                </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ Product
+ </th>
 
-                <th className="px-4 py-3 text-center text-xs font-bold uppercase text-[#6A4D1D] dark:text-slate-400">
-                  Available
-                </th>
-              </tr>
-            </thead>
+ <th className="px-4 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ Available
+ </th>
+ </tr>
+ </thead>
 
-            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
+            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
               {filteredProducts.map((product) => {
                 const selected =
                   selectedProducts.includes(product.id);
@@ -137,7 +137,7 @@ export default function ProductSearchModal({
                         : ""
                     }`}
                   >
-                    <td className="text-center">
+                    <td className="text-left">
                       <div
                         className={`
                         mx-auto
@@ -161,15 +161,15 @@ export default function ProductSearchModal({
                       </div>
                     </td>
 
-                    <td className="px-4 py-4 font-medium text-slate-900 dark:text-white font-mono">
+                    <td className="px-4 py-4 font-medium text-slate-900 dark:text-white font-mono text-left">
                       {product.sku}
                     </td>
 
-                    <td className="px-4 py-4 text-slate-800 dark:text-slate-200">
+                    <td className="px-4 py-4 text-slate-800 dark:text-slate-200 text-left">
                       {product.name}
                     </td>
 
-                    <td className="text-center font-semibold text-green-600 dark:text-emerald-400">
+                    <td className="text-left font-semibold text-green-600 dark:text-emerald-400">
                       {product.available}
                     </td>
                   </tr>

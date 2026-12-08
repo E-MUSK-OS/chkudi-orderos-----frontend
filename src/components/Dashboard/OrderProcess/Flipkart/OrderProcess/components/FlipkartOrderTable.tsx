@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import Pagination from "@/components/ui/Pagination";
+import SearchBar from "@/components/ui/SearchBar";
 import ReactSelect, { SelectOption } from "@/components/ui/ReactSelect";
 import { FlipkartOrderItem } from "../types";
 import CopyButton from "@/components/ui/CopyButton";
@@ -223,28 +224,13 @@ export default function FlipkartOrderTable({
         {/* ROW 2 LEFT: Search Box + Connected Printer Selection */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 flex-1">
           {/* Search Box */}
-          <div className="group flex items-center gap-2.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] px-3.5 sm:px-4 py-2 sm:py-2.5 shadow-xs transition-all hover:border-[#E8C16D] hover:bg-slate-50/50 dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30 focus-within:bg-white dark:focus-within:bg-[#0B0F17] flex-1 min-w-[200px]">
-            <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
-              <Search className="h-3.5 w-3.5" />
-            </div>
-            <input aria-label="Search Order ID, Invoice #, FSN, AWB, Customer"
-              type="text"
-              placeholder="Search Order ID, Invoice #, FSN, AWB, Customer..."
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => onSearchChange("")}
-                className="grid h-5 w-5 place-items-center rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition cursor-pointer shrink-0"
-                title="Clear search"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
+          <SearchBar
+            value={searchQuery}
+            onChange={onSearchChange}
+            placeholder="Search Order ID, Invoice #, FSN, AWB, Customer..."
+            ariaLabel="Search Order ID, Invoice #, FSN, AWB, Customer"
+            className="min-w-[200px]"
+          />
 
           {/* Connected Printer Selector */}
           <div className="w-full sm:w-48 md:w-52 shrink-0">
@@ -593,35 +579,35 @@ export default function FlipkartOrderTable({
             maxHeight: isDesktop && targetHeight ? `${targetHeight - 80}px` : undefined,
           }}
         >
-          <table className="w-full min-w-[700px] border-collapse text-left text-xs sm:text-sm">
+          <table className="w-full min-w-[700px] border-collapse text-left text-xs sm:text-sm font-sans">
             {/* Table Header */}
-            <thead className="sticky top-0 z-10 border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#0A0E1A] dark:bg-[#080B11] text-[11px] sm:text-xs font-bold text-white uppercase tracking-wider shadow-xs">
-              <tr>
-                <th className="w-12 min-w-[44px] px-3 sm:px-4 py-3.5 text-center whitespace-nowrap">
-                  <div className="flex items-center justify-center">
-                    <Checkbox checked={allPageSelected} onCheckedChange={onToggleAllPage} />
-                  </div>
-                </th>
-                <th className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">
-                  Flipkart Order ID
-                </th>
-                <th className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">
-                  AWB Tracking
-                </th>
-                <th className="w-36 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">
-                  FSN Code
-                </th>
-                <th className="w-32 min-w-[110px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">
-                  Rack
-                </th>
-                <th className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">
-                  SKU
-                </th>
-                <th className="w-40 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">
-                  Customer
-                </th>
-              </tr>
-            </thead>
+            <thead className="sticky top-0 z-10 border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#0A0E1A] dark:bg-[#080B11] text-xs sm:text-sm sm:text-xs sm:text-sm font-bold text-white tracking-wider shadow-xs">
+ <tr>
+ <th className="w-12 min-w-[44px] px-3 sm:px-4 py-2.5 sm:py-3 text-left whitespace-nowrap">
+ <div className="flex items-center justify-start">
+ <Checkbox checked={allPageSelected} onCheckedChange={onToggleAllPage} />
+ </div>
+ </th>
+ <th className="w-44 min-w-[150px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ Flipkart Order ID
+ </th>
+ <th className="w-44 min-w-[150px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ AWB Tracking
+ </th>
+ <th className="w-36 min-w-[130px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ FSN Code
+ </th>
+ <th className="w-32 min-w-[110px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ Rack
+ </th>
+ <th className="w-44 min-w-[150px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ SKU
+ </th>
+ <th className="w-40 min-w-[130px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ Customer
+ </th>
+ </tr>
+ </thead>
 
             {/* Table Body */}
             <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
@@ -664,8 +650,8 @@ export default function FlipkartOrderTable({
                     className="transition hover:bg-[#FAF8F5] dark:hover:bg-white/[0.06]"
                   >
                     {/* Checkbox */}
-                    <td className="w-12 min-w-[44px] px-3 sm:px-4 py-3.5 text-center whitespace-nowrap">
-                      <div className="flex items-center justify-center">
+                    <td className="w-12 min-w-[44px] px-3 sm:px-4 py-3.5 text-left whitespace-nowrap">
+                      <div className="flex items-center justify-start">
                         <Checkbox
                           checked={selectedRows.has(item.index)}
                           onCheckedChange={(checked) =>
@@ -676,16 +662,16 @@ export default function FlipkartOrderTable({
                     </td>
 
                     {/* Order ID */}
-                    <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-semibold text-slate-900 dark:text-white whitespace-nowrap">
-                      <div className="inline-flex items-center justify-center gap-1">
+                    <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                      <div className="inline-flex items-center justify-start gap-1">
                         <span>{item.orderId}</span>
                         <CopyButton text={item.orderId} />
                       </div>
                     </td>
 
                     {/* AWB Tracking + Printed status */}
-                    <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-medium whitespace-nowrap">
-                      <div className="flex items-center justify-center gap-1.5">
+                    <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-left font-medium whitespace-nowrap">
+                      <div className="flex items-center justify-start gap-1.5">
                         <div className="inline-flex items-center gap-1">
                           <span className="font-semibold text-slate-900 dark:text-white">
                             {item.awb || "—"}
@@ -707,9 +693,9 @@ export default function FlipkartOrderTable({
                     // PREVIOUS FSN CODE COLUMN
                     // (Commented out: uncomment when switching back to FSN Code from FlipkartImport)
                     // =========================================================================
-                    <td className="w-36 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-medium text-slate-900 dark:text-white">
+                    <td className="w-36 min-w-[130px] px-3 sm:px-4 py-3.5 text-left font-medium text-slate-900 dark:text-white">
                       {item.items && item.items.length > 0 ? (
-                        <div className="flex flex-col items-center justify-center gap-0.5 py-0.5">
+                        <div className="flex flex-col items-start justify-center gap-0.5 py-0.5">
                           {item.items.map((i, idx) => {
                             const isNotLast = idx < (item.items?.length || 1) - 1;
                             const displayFsn =
@@ -719,7 +705,7 @@ export default function FlipkartOrderTable({
                             return (
                               <div
                                 key={idx}
-                                className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-center gap-1"
+                                className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-start gap-1"
                               >
                                 <span>{displayFsn}</span>
                                 {isNotLast ? (
@@ -736,9 +722,9 @@ export default function FlipkartOrderTable({
                     */}
 
                     {/* FSN matched from DB (FlipkartImports) */}
-                    <td className="w-36 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-medium text-slate-900 dark:text-white">
+                    <td className="w-36 min-w-[130px] px-3 sm:px-4 py-3.5 text-left font-medium text-slate-900 dark:text-white">
                       {item.items && item.items.length > 0 ? (
-                        <div className="flex flex-col items-center justify-center gap-0.5 py-0.5">
+                        <div className="flex flex-col items-start justify-center gap-0.5 py-0.5">
                           {item.items.map((i, idx) => {
                             const isNotLast = idx < (item.items?.length || 1) - 1;
                             const displayFsn =
@@ -748,7 +734,7 @@ export default function FlipkartOrderTable({
                             return (
                               <div
                                 key={idx}
-                                className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-center gap-1"
+                                className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-start gap-1"
                               >
                                 <span>{displayFsn}</span>
                                 {displayFsn !== "—" && <CopyButton text={displayFsn} />}
@@ -760,7 +746,7 @@ export default function FlipkartOrderTable({
                           })}
                         </div>
                       ) : (
-                        <div className="inline-flex items-center justify-center gap-1">
+                        <div className="inline-flex items-center justify-start gap-1">
                           <span>{item.fsn || "—"}</span>
                           {item.fsn && item.fsn !== "—" && <CopyButton text={item.fsn} />}
                         </div>
@@ -768,9 +754,9 @@ export default function FlipkartOrderTable({
                     </td>
 
                     {/* Rack Address matched from DB (AsinImport) */}
-                    <td className="w-32 min-w-[110px] px-3 sm:px-4 py-3.5 text-center font-medium text-slate-900 dark:text-white">
+                    <td className="w-32 min-w-[110px] px-3 sm:px-4 py-3.5 text-left font-medium text-slate-900 dark:text-white">
                       {item.items && item.items.length > 0 ? (
-                        <div className="flex flex-col items-center justify-center gap-0.5 py-0.5">
+                        <div className="flex flex-col items-start justify-center gap-0.5 py-0.5">
                           {item.items.map((i, idx) => {
                             const isNotLast = idx < (item.items?.length || 1) - 1;
                             const displayRack =
@@ -780,7 +766,7 @@ export default function FlipkartOrderTable({
                             return (
                               <div
                                 key={idx}
-                                className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-center gap-1"
+                                className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-start gap-1"
                               >
                                 <span className={displayRack && displayRack !== "—" && displayRack !== "Not assigned" ? "font-semibold text-emerald-700 dark:text-emerald-400" : ""}>
                                   {displayRack && displayRack !== "Not assigned" ? displayRack : "—"}
@@ -796,7 +782,7 @@ export default function FlipkartOrderTable({
                           })}
                         </div>
                       ) : (
-                        <div className="inline-flex items-center justify-center gap-1">
+                        <div className="inline-flex items-center justify-start gap-1">
                           <span className={item.rackAddress && item.rackAddress !== "—" && item.rackAddress !== "Not assigned" ? "font-semibold text-emerald-700 dark:text-emerald-400" : ""}>
                             {item.rackAddress && item.rackAddress !== "Not assigned" ? item.rackAddress : "—"}
                           </span>
@@ -808,8 +794,8 @@ export default function FlipkartOrderTable({
                     </td>
 
                     {/* SKU identified from Shipping Label */}
-                    <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-medium text-slate-900 dark:text-white">
-                      <div className="flex flex-col items-center justify-center gap-0.5">
+                    <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-left font-medium text-slate-900 dark:text-white">
+                      <div className="flex flex-col items-start justify-center gap-0.5">
                         {item.items && item.items.length > 0 ? (
                           item.items.map((i, idx) => {
                             const isNotLast = idx < (item.items?.length || 1) - 1;
@@ -817,7 +803,7 @@ export default function FlipkartOrderTable({
                             return (
                               <div
                                 key={idx}
-                                className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-center gap-1"
+                                className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-start gap-1"
                               >
                                 <span>{i.sku}</span>
                                 {i.sku && <CopyButton text={i.sku} />}
@@ -833,8 +819,8 @@ export default function FlipkartOrderTable({
                             );
                           })
                         ) : (
-                          <div className="flex flex-col items-center justify-center gap-0.5">
-                            <div className="inline-flex items-center justify-center gap-1">
+                          <div className="flex flex-col items-start justify-center gap-0.5">
+                            <div className="inline-flex items-center justify-start gap-1">
                               <span className="break-all sm:break-normal sm:whitespace-nowrap">{item.sku || "—"}</span>
                               {item.sku && item.sku !== "—" && <CopyButton text={item.sku} />}
                             </div>
@@ -849,7 +835,7 @@ export default function FlipkartOrderTable({
                     </td>
 
                     {/* Customer Name */}
-                    <td className="w-40 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                    <td className="w-40 min-w-[130px] px-3 sm:px-4 py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                       {item.customerName || "—"}
                     </td>
                   </tr>

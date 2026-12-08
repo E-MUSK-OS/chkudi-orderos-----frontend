@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import ThemeSelectDropdown, { ThemeSelectOption } from "@/components/ui/ThemeSelectDropdown";
 import DateRangePicker from "@/components/ui/DateRangePicker";
+import SearchBar from "@/components/ui/SearchBar";
 import { format } from "date-fns";
 
 export interface ColumnOption {
@@ -134,7 +135,7 @@ export default function PurchaseOrderFilters({
                 value={sku}
                 onChange={(e) => onSkuChange(e.target.value)}
                 placeholder="Product SKU"
-                className="h-8 sm:h-9 w-full min-w-0 pl-8 pr-2.5 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D] text-xs font-mono"
+                className="h-10 sm:h-11 w-full min-w-0 pl-8 pr-2.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D] text-xs sm:text-sm font-mono"
               />
             </div>
           </div>
@@ -147,7 +148,7 @@ export default function PurchaseOrderFilters({
               value={lotNo}
               onChange={(e) => onLotNoChange(e.target.value)}
               placeholder="Lot No"
-              className="h-8 sm:h-9 w-full min-w-0 pl-8 pr-2.5 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D] text-xs font-mono"
+              className="h-10 sm:h-11 w-full min-w-0 pl-8 pr-2.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D] text-xs sm:text-sm font-mono"
             />
           </div>
 
@@ -159,7 +160,7 @@ export default function PurchaseOrderFilters({
               value={party}
               onChange={(e) => onPartyChange(e.target.value)}
               placeholder="Party"
-              className="h-8 sm:h-9 w-full min-w-0 pl-8 pr-2.5 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D] text-xs"
+              className="h-10 sm:h-11 w-full min-w-0 pl-8 pr-2.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D] text-xs sm:text-sm"
             />
           </div>
 
@@ -170,7 +171,7 @@ export default function PurchaseOrderFilters({
               onChange={onStatusChange}
               options={statusOptions}
               className="w-full"
-              buttonClassName="w-full h-8 sm:h-9 px-3 rounded-full border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white text-xs font-semibold"
+              buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white text-xs sm:text-sm font-semibold"
             />
           </div>
 
@@ -183,7 +184,7 @@ export default function PurchaseOrderFilters({
               onClear={() => handleDateRange({ from: undefined, to: undefined })}
               placeholder="Select Date"
               className="w-full"
-              triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-8 sm:h-9 rounded-full px-3 py-0 text-xs sm:text-xs"
+              triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-10 sm:h-11 rounded-2xl px-3 py-0 text-xs sm:text-sm"
             />
           </div>
         </div>
@@ -191,32 +192,29 @@ export default function PurchaseOrderFilters({
         {/* Right Actions: Global Search, Columns dropdown, Refresh button */}
         <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full 2xl:w-auto 2xl:shrink-0 2xl:flex-nowrap">
           {/* Global search */}
-          <div className="relative w-full sm:flex-1 2xl:flex-none 2xl:w-48">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input aria-label="Global search"
-              type="text"
-              value={search}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Global search..."
-              className="h-8 sm:h-9 w-full pl-8 pr-2.5 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D] text-xs"
-            />
-          </div>
+          <SearchBar
+            value={search}
+            onChange={onSearchChange}
+            placeholder="Global search..."
+            ariaLabel="Global search"
+            className="w-full sm:flex-1 2xl:flex-none 2xl:w-48"
+          />
 
           <div className="flex items-center justify-end gap-2 w-full sm:w-auto shrink-0">
 
           {/* Columns Visibility Dropdown */}
-          <div className="relative" ref={columnsRef}>
+          <div className="static sm:relative" ref={columnsRef}>
             <button
               type="button"
               onClick={() => setColumnsOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-200 font-bold hover:border-[#E8C16D] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-200 font-bold hover:border-[#E8C16D] transition-colors cursor-pointer text-xs sm:text-sm"
             >
               <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
               <span>Columns</span>
             </button>
 
             {columnsOpen && (
-              <div className="absolute right-0 mt-1.5 w-48 rounded-xl bg-white dark:bg-[#141A29] border border-slate-200 dark:border-white/[0.08] shadow-lg p-2 z-50 space-y-1">
+              <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 w-auto sm:w-48 rounded-xl bg-white dark:bg-[#141A29] border border-slate-200 dark:border-white/[0.08] shadow-lg p-2 z-50 space-y-1">
                 <p className="text-[10px] uppercase font-bold text-slate-400 px-2 py-1">
                   Toggle Columns
                 </p>
@@ -244,7 +242,7 @@ export default function PurchaseOrderFilters({
             type="button"
             onClick={onClearFilters}
             title="Reset All Filters"
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] hover:text-[#E8C16D] transition-colors cursor-pointer"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] hover:text-[#E8C16D] transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>

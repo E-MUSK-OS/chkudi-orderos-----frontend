@@ -57,57 +57,57 @@ export default function MaterialTable({
   return (
     <div className="w-full min-w-max">
       <table className="w-full min-w-[1050px] border-collapse text-left font-sans">
-        <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold tracking-wider text-[#6A4D1D] border-b border-[#F5E6BE] dark:border-white/[0.08] dark:text-[#E8C16D] select-none shadow-xs">
-          <tr>
-            <th className="px-3 sm:px-4 py-3.5 text-center w-12">
-              <div className="flex items-center justify-center">
-                <input aria-label="Select all materials on this page"
-                  type="checkbox"
-                  checked={isAllCurrentPageSelected}
-                  ref={(el) => {
-                    if (el) el.indeterminate = isSomeCurrentPageSelected;
-                  }}
-                  onChange={() => onToggleSelectAll?.()}
-                  className="h-4 w-4 rounded border-slate-300 text-slate-900 accent-[#B88728] dark:border-white/20 dark:bg-[#161B24] dark:accent-[#E8C16D] cursor-pointer focus:ring-[#E8C16D] focus:ring-offset-0 transition"
-                  title="Select all materials on this page"
-                />
-              </div>
-            </th>
+        <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] border-b border-[#F5E6BE] dark:border-white/[0.08] dark:text-[#E8C16D] select-none shadow-xs">
+ <tr>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left w-12">
+ <div className="flex items-center justify-start">
+ <input aria-label="Select all materials on this page"
+ type="checkbox"
+ checked={isAllCurrentPageSelected}
+ ref={(el) => {
+ if (el) el.indeterminate = isSomeCurrentPageSelected;
+ }}
+ onChange={() => onToggleSelectAll?.()}
+ className="h-4 w-4 rounded border-slate-300 text-slate-900 accent-[#B88728] dark:border-white/20 dark:bg-[#161B24] dark:accent-[#E8C16D] cursor-pointer focus:ring-[#E8C16D] focus:ring-offset-0 transition"
+ title="Select all materials on this page"
+ />
+ </div>
+ </th>
 
-            <th className="px-3 sm:px-4 py-3.5 text-left font-semibold whitespace-nowrap min-w-[200px] text-[#6A4D1D] dark:text-[#E8C16D]">
-              Material Details
-            </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[200px] text-[#6A4D1D] dark:text-[#E8C16D]">
+ Material Details
+ </th>
 
-            <th className="px-3 sm:px-4 py-3.5 text-left font-semibold whitespace-nowrap min-w-[120px] text-[#6A4D1D] dark:text-[#E8C16D]">
-              Master SKU
-            </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[120px] text-[#6A4D1D] dark:text-[#E8C16D]">
+ Master SKU
+ </th>
 
-            <th className="px-3 sm:px-4 py-3.5 text-left font-semibold whitespace-nowrap min-w-[100px] text-[#6A4D1D] dark:text-[#E8C16D]">
-              Brand & Unit
-            </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px] text-[#6A4D1D] dark:text-[#E8C16D]">
+ Brand & Unit
+ </th>
 
-            <th className="px-3 sm:px-4 py-3.5 text-left font-semibold whitespace-nowrap min-w-[140px] text-[#6A4D1D] dark:text-[#E8C16D]">
-              Category
-            </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[140px] text-[#6A4D1D] dark:text-[#E8C16D]">
+ Category
+ </th>
 
-            {/* Kardex Pricing (Cost / MRP / Dealer / Retail) */}
-            <th className="px-3 sm:px-4 py-3.5 text-left font-semibold whitespace-nowrap min-w-[140px] text-[#6A4D1D] dark:text-[#E8C16D]">
-              Kardex Pricing
-            </th>
+ {/* Kardex Pricing (Cost / MRP / Dealer / Retail) */}
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[140px] text-[#6A4D1D] dark:text-[#E8C16D]">
+ Kardex Pricing
+ </th>
 
-            <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap min-w-[90px] text-[#6A4D1D] dark:text-[#E8C16D]">
-              Status
-            </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[90px] text-[#6A4D1D] dark:text-[#E8C16D]">
+ Status
+ </th>
 
-            <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap w-20 text-[#6A4D1D] dark:text-[#E8C16D]">
-              Actions
-            </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-20 text-[#6A4D1D] dark:text-[#E8C16D]">
+ Actions
+ </th>
 
-            <th className="px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap w-20 text-[#6A4D1D] dark:text-[#E8C16D]">
-              Variants
-            </th>
-          </tr>
-        </thead>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-20 text-[#6A4D1D] dark:text-[#E8C16D]">
+ Variants
+ </th>
+ </tr>
+ </thead>
 
         <tbody className="divide-y divide-[#E7E0D2] bg-white text-xs sm:text-sm font-sans dark:divide-white/[0.06] dark:bg-[#0F1626]">
           {materials.map((material) => {
@@ -121,8 +121,8 @@ export default function MaterialTable({
                       : "hover:bg-[#FFFDF8] dark:hover:bg-white/[0.02]"
                   }`}
                 >
-                <td className="px-3 sm:px-4 py-3.5 text-center w-12 align-middle">
-                  <div className="flex items-center justify-center">
+                <td className="px-3 sm:px-4 py-3.5 text-left w-12 align-middle">
+                  <div className="flex items-center justify-start">
                     <input aria-label="Select item"
                       type="checkbox"
                       checked={isSelected}
@@ -134,7 +134,7 @@ export default function MaterialTable({
                 </td>
 
                 {/* Material Details (Name, SKU, Description, Party) */}
-                <td className="px-3 sm:px-4 py-3.5 align-middle min-w-[200px] max-w-[260px]">
+                <td className="px-3 sm:px-4 py-3.5 align-middle min-w-[200px] max-w-[260px] text-left">
                   <div>
                     <p className="font-bold text-[#0A0E1A] truncate dark:text-white" title={material.materialName}>
                       {material.materialName}
@@ -171,14 +171,14 @@ export default function MaterialTable({
                 </td>
 
                 {/* Master SKU */}
-                <td className="px-3 sm:px-4 py-3.5 align-middle whitespace-nowrap">
+                <td className="px-3 sm:px-4 py-3.5 align-middle whitespace-nowrap text-left">
                   <span className="font-semibold text-slate-900 font-mono dark:text-slate-200">
                     {material.masterSku}
                   </span>
                 </td>
 
                 {/* Brand & Unit */}
-                <td className="px-3 sm:px-4 py-3.5 align-middle whitespace-nowrap">
+                <td className="px-3 sm:px-4 py-3.5 align-middle whitespace-nowrap text-left">
                   <div>
                     <span className="font-medium text-slate-800 dark:text-slate-200">
                       {material.brand || "No Brand"}
@@ -192,7 +192,7 @@ export default function MaterialTable({
                 </td>
 
                 {/* Category & Sub Category */}
-                <td className="px-3 sm:px-4 py-3.5 align-middle min-w-[140px] whitespace-nowrap">
+                <td className="px-3 sm:px-4 py-3.5 align-middle min-w-[140px] whitespace-nowrap text-left">
                   <div>
                     <span className="font-semibold text-slate-800 dark:text-slate-200">
                       {material.category}
@@ -212,7 +212,7 @@ export default function MaterialTable({
                 </td>
 
                 {/* Kardex Pricing (Material Cost, MRP, Sales Rate) */}
-                <td className="px-3 sm:px-4 py-3.5 align-middle whitespace-nowrap">
+                <td className="px-3 sm:px-4 py-3.5 align-middle whitespace-nowrap text-left">
                   <div className="space-y-0.5 text-xs font-mono">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-slate-400 dark:text-slate-500">Cost:</span>
@@ -238,15 +238,15 @@ export default function MaterialTable({
                 </td>
 
                 {/* Status */}
-                <td className="px-3 sm:px-4 py-3.5 align-middle text-center whitespace-nowrap">
-                  <div className="flex items-center justify-center">
+                <td className="px-3 sm:px-4 py-3.5 align-middle text-left whitespace-nowrap">
+                  <div className="flex items-center justify-start">
                     <MaterialStatusBadge isActive={material.isActive} />
                   </div>
                 </td>
 
                 {/* Actions */}
-                <td className="px-3 sm:px-4 py-3.5 align-middle text-center">
-                  <div className="flex items-center justify-center">
+                <td className="px-3 sm:px-4 py-3.5 align-middle text-left">
+                  <div className="flex items-center justify-start">
                     <MaterialActionMenu
                       material={material}
                       onEdit={onEdit}
@@ -257,8 +257,8 @@ export default function MaterialTable({
                 </td>
 
                 {/* Variants */}
-                <td className="px-3 sm:px-4 py-3.5 align-middle text-center">
-                  <div className="flex items-center justify-center">
+                <td className="px-3 sm:px-4 py-3.5 align-middle text-left">
+                  <div className="flex items-center justify-start">
                     <button
                       type="button"
                       onClick={() => onVariantToggle?.(material)}

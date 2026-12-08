@@ -12,6 +12,7 @@ import {
   RotateCw,
 } from "lucide-react";
 import { format } from "date-fns";
+import SearchBar from "@/components/ui/SearchBar";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import type { JournalVoucherFilterState } from "../types/journalVoucher.types";
 
@@ -81,16 +82,13 @@ export default function JournalVoucherFilters({
       {/* Left Filter Controls: Global Search -> Date */}
       <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 flex-1 min-w-0">
         {/* Global Search */}
-        <div className="relative w-full sm:w-[240px]">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451] pointer-events-none" />
-          <input aria-label="Global search"
-            type="text"
-            value={filters.search}
-            onChange={(e) => onChange("search", e.target.value)}
-            placeholder="Global search..."
-            className="w-full h-10 pl-9 pr-3.5 text-xs font-medium rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-xs hover:border-[#E8C16D] focus:outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30 dark:focus:border-[#F5C451] dark:focus:ring-[#F5C451]/30 transition-all"
-          />
-        </div>
+        <SearchBar
+          value={filters.search}
+          onChange={(val) => onChange("search", val)}
+          placeholder="Global search..."
+          ariaLabel="Global search"
+          className="w-full sm:w-[240px] flex-initial"
+        />
 
         {/* Date Range Picker */}
         <div className="w-full sm:w-[260px]">
@@ -105,7 +103,7 @@ export default function JournalVoucherFilters({
             }}
             onClear={() => onDateRangeChange("", "")}
             placeholder="Date"
-            triggerClassName="!min-w-0 w-full !h-10 !py-0 text-xs"
+            triggerClassName="!min-w-0 w-full !h-10 sm:!h-11 sm:h-11 sm:!h-11 sm:!h-11 !py-0 text-xs"
           />
         </div>
       </div>
@@ -113,18 +111,18 @@ export default function JournalVoucherFilters({
       {/* Right Columns & Table Options */}
       <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0 w-full sm:w-auto justify-start sm:justify-end">
         {/* Columns Toggle */}
-        <div ref={columnsRef} className="relative">
+        <div ref={columnsRef} className="static sm:relative">
           <button
             type="button"
             onClick={() => setColumnsOpen((o) => !o)}
-            className="inline-flex items-center gap-1.5 h-10 px-3.5 text-xs font-semibold rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.04] transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 text-xs font-semibold rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.04] transition-colors shadow-xs"
           >
             <Columns3 className="h-3.5 w-3.5 text-[#6A4D1D] dark:text-[#E8C16D]" />
             <span>Columns</span>
           </button>
 
           {columnsOpen && (
-            <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-52 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 z-50">
+            <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 w-auto sm:w-52 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 z-50">
               <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D]">
                 Visible Columns
               </div>
@@ -147,18 +145,18 @@ export default function JournalVoucherFilters({
         </div>
 
         {/* Table Settings */}
-        <div ref={settingsRef} className="relative">
+        <div ref={settingsRef} className="static sm:relative">
           <button
             type="button"
             onClick={() => setSettingsOpen((o) => !o)}
-            className="inline-flex items-center justify-center h-10 w-10 rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.04] transition-colors shadow-xs"
+            className="inline-flex items-center justify-center h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.04] transition-colors shadow-xs"
             title="Table Options"
           >
             <SlidersHorizontal className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
           </button>
 
           {settingsOpen && (
-            <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 z-50">
+            <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 w-auto sm:w-48 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 z-50">
               <button
                 type="button"
                 onClick={() => {

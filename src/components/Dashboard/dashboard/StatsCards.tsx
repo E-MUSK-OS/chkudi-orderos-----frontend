@@ -39,7 +39,7 @@ const stats = [
 
 export default function StatsCards() {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 min-[425px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 xl:gap-5">
       {stats.map((item) => {
         const isPositive = item.change.startsWith("+");
 
@@ -62,8 +62,8 @@ export default function StatsCards() {
               </div>
             </div>
 
-            <div className="relative z-10 mt-3 sm:mt-4 flex items-end justify-between gap-3">
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#0A0E1A] dark:text-white dark:tabular-nums">
+            <div className="relative z-10 mt-3 sm:mt-4 flex flex-wrap items-end justify-between gap-2">
+              <h3 className="text-xl sm:text-2xl xl:text-3xl font-black text-[#0A0E1A] dark:text-white dark:tabular-nums">
                 {item.value}
               </h3>
 

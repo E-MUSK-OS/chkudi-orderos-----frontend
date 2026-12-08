@@ -19,6 +19,7 @@ import {
 import { format, subDays } from "date-fns";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import SearchBar from "@/components/ui/SearchBar";
 import ThemeSelectDropdown, {
   ThemeSelectOption,
 } from "@/components/ui/ThemeSelectDropdown";
@@ -223,15 +224,15 @@ export default function MarketplaceReportView({
     <DashboardLayout title="Amazon Report">
       <div className="w-full space-y-4">
         {/* Top Header Card */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
                 <BarChart3 className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-base sm:text-xl font-bold text-[#0A0E1A] dark:text-white leading-snug">
+                <div className="flex flex-wrap items-center gap-2 space-y-1.5">
+                  <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                     Top performing SKUs
                   </h1>
                   <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-[#FFF9EC] text-[#B88728] border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D]">
@@ -295,13 +296,13 @@ export default function MarketplaceReportView({
                 value={rangePreset}
                 onChange={handlePresetChange}
                 options={RANGE_PRESETS}
-                buttonClassName="h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] font-semibold"
+                buttonClassName="h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] font-semibold"
               />
 
               <button
                 type="button"
                 onClick={fetchReport}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
               >
                 <RefreshCw className={`w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D] ${loading ? "animate-spin" : ""}`} />
                 <span className="hidden sm:inline">Refresh</span>
@@ -310,7 +311,7 @@ export default function MarketplaceReportView({
               <button
                 type="button"
                 onClick={handleExportCsv}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Export</span>
@@ -379,22 +380,19 @@ export default function MarketplaceReportView({
           <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 xl:flex-1 min-w-0">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="grid h-9 w-9 place-items-center rounded-full bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                   <Filter className="w-4 h-4" />
                 </div>
-                <div className="relative flex-1 min-w-0">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input aria-label="Search SKU, Order ID, AWB"
-                    type="text"
-                    value={search}
-                    onChange={(e) => {
-                      setSearch(e.target.value);
-                      setPage(1);
-                    }}
-                    placeholder="Search SKU, Order ID, AWB..."
-                    className="w-full min-w-0 h-9 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
-                  />
-                </div>
+                <SearchBar
+                  value={search}
+                  onChange={(val) => {
+                    setSearch(val);
+                    setPage(1);
+                  }}
+                  placeholder="Search SKU, Order ID, AWB..."
+                  ariaLabel="Search SKU, Order ID, AWB"
+                  className="min-w-0"
+                />
               </div>
 
               <div className="min-w-0">
@@ -408,7 +406,7 @@ export default function MarketplaceReportView({
                   placeholder="Seller Account"
                   showAllLabel
                   className="w-full"
-                  buttonClassName={`w-full justify-between h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
+                  buttonClassName={`w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
                     !accountId
                       ? "font-normal text-slate-400 dark:text-slate-400"
                       : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -427,7 +425,7 @@ export default function MarketplaceReportView({
                   placeholder="Status"
                   showAllLabel
                   className="w-full"
-                  buttonClassName={`w-full justify-between h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
+                  buttonClassName={`w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
                     !status
                       ? "font-normal text-slate-400 dark:text-slate-400"
                       : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -453,7 +451,7 @@ export default function MarketplaceReportView({
                   }}
                   placeholder="Select Date"
                   className="w-full"
-                  triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-9 sm:h-9 py-0 px-3 text-xs sm:text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                  triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-10 sm:h-11 sm:h-10 sm:h-11 py-0 px-3 text-xs sm:text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                 />
               </div>
             </div>
@@ -461,7 +459,7 @@ export default function MarketplaceReportView({
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full border border-rose-200 dark:border-rose-900/50 bg-rose-50/80 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-900/40 cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/80 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-900/40 cursor-pointer shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -898,10 +896,10 @@ function ReportTableContent({
         { key: "sellerSku", label: "Seller SKU." },
         { key: "masterSku", label: "Master SKU." },
         { key: "category", label: "Category." },
-        { key: "ordersCount", label: "Orders.", align: "right" },
-        { key: "scannedCount", label: "Scanned.", align: "right" },
-        { key: "pendingCount", label: "Pending.", align: "right" },
-        { key: "currentStock", label: "Stock.", align: "right" },
+        { key: "ordersCount", label: "Orders.", align: "left" },
+        { key: "scannedCount", label: "Scanned.", align: "left" },
+        { key: "pendingCount", label: "Pending.", align: "left" },
+        { key: "currentStock", label: "Stock.", align: "left" },
         { key: "mapped", label: "Mapping." },
       ];
     }
@@ -919,20 +917,20 @@ function ReportTableContent({
   }, [tab]);
 
   return (
-    <table className="w-full text-left border-collapse min-w-[820px]">
+    <table className="w-full text-left border-collapse min-w-[820px] font-sans">
       <thead>
-        <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase">
-          {columns.map((c) => (
-            <th
-              key={c.key}
-              className={`py-3 px-3 whitespace-nowrap ${c.align === "right" ? "text-right" : ""}`}
-            >
-              {c.label}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] ">
+ {columns.map((c) => (
+ <th
+ key={c.key}
+ className={`py-2.5 sm:py-3 px-3 whitespace-nowrap ${c.align === "right" ? "text-left" : ""}`}
+ >
+ {c.label}
+ </th>
+ ))}
+ </tr>
+ </thead>
+      <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
         {loading ? (
           <tr>
             <td colSpan={columns.length} className="py-16 text-center text-slate-400">
@@ -961,7 +959,7 @@ function ReportTableContent({
               {columns.map((col) => {
                 if (col.key === "no") {
                   return (
-                    <td key={col.key} className="py-2.5 px-3 font-mono text-slate-500">
+                    <td key={col.key} className="py-2.5 px-3 font-mono text-slate-500 text-left">
                       {(page - 1) * limit + idx + 1}
                     </td>
                   );
@@ -969,28 +967,28 @@ function ReportTableContent({
                 const val = row[col.key];
                 if (col.key === "date") {
                   return (
-                    <td key={col.key} className="py-2.5 px-3 whitespace-nowrap font-mono text-slate-600 dark:text-slate-300">
+                    <td key={col.key} className="py-2.5 px-3 whitespace-nowrap font-mono text-slate-600 dark:text-slate-300 text-left">
                       {fmtDate(val)}
                     </td>
                   );
                 }
                 if (col.key === "mapped") {
                   return (
-                    <td key={col.key} className="py-2.5 px-3 whitespace-nowrap">
+                    <td key={col.key} className="py-2.5 px-3 whitespace-nowrap text-left">
                       <StatusBadge value={val ? "Mapped" : "Unmapped"} />
                     </td>
                   );
                 }
                 if (col.key === "packStatus") {
                   return (
-                    <td key={col.key} className="py-2.5 px-3 whitespace-nowrap">
+                    <td key={col.key} className="py-2.5 px-3 whitespace-nowrap text-left">
                       <StatusBadge value={String(val || "Pending")} />
                     </td>
                   );
                 }
                 if (col.key === "orderId" || col.key === "batchNo") {
                   return (
-                    <td key={col.key} className="py-2.5 px-3 whitespace-nowrap">
+                    <td key={col.key} className="py-2.5 px-3 whitespace-nowrap text-left">
                       <span className="px-2 py-0.5 rounded-full bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D]/40 text-[#B88728] dark:text-[#E8C16D] font-mono font-semibold">
                         {val || "—"}
                       </span>
@@ -1001,7 +999,7 @@ function ReportTableContent({
                   <td
                     key={col.key}
                     className={`py-2.5 px-3 whitespace-nowrap text-[#0A0E1A] dark:text-slate-200 ${
-                      col.align === "right" ? "text-right font-mono font-semibold" : ""
+                      col.align === "right" ? "text-left font-mono font-semibold" : ""
                     }`}
                   >
                     {val ?? "—"}

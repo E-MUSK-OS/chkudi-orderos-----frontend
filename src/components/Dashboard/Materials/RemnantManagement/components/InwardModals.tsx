@@ -47,19 +47,19 @@ export function UpdateInwardQtyModal({
         <div className="space-y-2.5 text-xs">
           <div className="flex items-center justify-between gap-4">
             <span className="text-slate-500 dark:text-slate-400">Material SKU</span>
-            <span className="font-bold text-[#0A0E1A] dark:text-white text-right">
+            <span className="font-bold text-[#0A0E1A] dark:text-white text-left">
               {row.sku}
             </span>
           </div>
           <div className="flex items-center justify-between gap-4">
             <span className="text-slate-500 dark:text-slate-400">Source</span>
-            <span className="font-bold text-[#0A0E1A] dark:text-white text-right">
+            <span className="font-bold text-[#0A0E1A] dark:text-white text-left">
               {row.source}
             </span>
           </div>
           <div className="flex items-center justify-between gap-4">
             <span className="text-slate-500 dark:text-slate-400">Ref. no.</span>
-            <span className="font-bold text-[#0A0E1A] dark:text-white text-right">
+            <span className="font-bold text-[#0A0E1A] dark:text-white text-left">
               {row.refNo || "—"}
             </span>
           </div>
@@ -75,7 +75,7 @@ export function UpdateInwardQtyModal({
             step="any"
             value={qty}
             onChange={(e) => setQty(Math.max(0, parseFloat(e.target.value) || 0))}
-            className="flex-1 h-10 px-3.5 text-right font-mono text-xs font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D]"
+            className="flex-1 h-10 sm:h-11 px-3.5 text-left font-mono text-xs font-bold rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D]"
           />
           <span className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 shrink-0">
             {row.unit || "Mtr"}
@@ -86,7 +86,7 @@ export function UpdateInwardQtyModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            className="h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <X className="h-3.5 w-3.5" />
             Close
@@ -95,7 +95,7 @@ export function UpdateInwardQtyModal({
             type="button"
             disabled={saving || !isDirty}
             onClick={() => onSave(row.id, qty)}
-            className="h-10 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
+            className="h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
           >
             <Save className="h-3.5 w-3.5" />
             {saving ? "Updating..." : "Update"}
@@ -150,7 +150,7 @@ export function DeleteInwardModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer"
+            className="h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer"
           >
             Cancel
           </button>
@@ -158,7 +158,7 @@ export function DeleteInwardModal({
             type="button"
             disabled={deleting}
             onClick={() => onConfirm(row)}
-            className="h-10 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white shadow-2xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="h-10 sm:h-11 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white shadow-2xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <Trash2 className="h-3.5 w-3.5" />
             {deleting ? "Deleting..." : "Delete"}
@@ -224,7 +224,7 @@ export function BasketLabelModal({ basket, onClose }: BasketLabelModalProps) {
 
       doc.setFont("courier", "bold");
       doc.setFontSize(8);
-      doc.text(basket.barcode || "", 45, 25, { align: "center" });
+      doc.text(basket.barcode || "", 45, 25, { align: "left" });
 
       doc.setDrawColor(220, 220, 220);
       doc.line(8, 29, 82, 29);
@@ -236,9 +236,9 @@ export function BasketLabelModal({ basket, onClose }: BasketLabelModalProps) {
       doc.text("Rack No:", 10, 50);
 
       doc.setFont("helvetica", "normal");
-      doc.text(String(basket.basketName || "-"), 80, 36, { align: "right" });
-      doc.text(String(basket.basketGroup || "-"), 80, 43, { align: "right" });
-      doc.text(String(basket.rackNo || "R-01"), 80, 50, { align: "right" });
+      doc.text(String(basket.basketName || "-"), 80, 36, { align: "left" });
+      doc.text(String(basket.basketGroup || "-"), 80, 43, { align: "left" });
+      doc.text(String(basket.rackNo || "R-01"), 80, 50, { align: "left" });
 
       doc.save(`${basket.basketName || "basket"}-label.pdf`);
       toast.success("Downloaded basket label PDF");
@@ -293,7 +293,7 @@ export function BasketLabelModal({ basket, onClose }: BasketLabelModalProps) {
         <button
           type="button"
           onClick={handlePrint}
-          className="h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer"
+          className="h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer"
         >
           <Printer className="h-3.5 w-3.5" />
           Print
@@ -303,7 +303,7 @@ export function BasketLabelModal({ basket, onClose }: BasketLabelModalProps) {
           onClick={handleDownloadPdf}
           title="Download PDF"
           aria-label="Download PDF"
-          className="h-9 w-9 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] inline-flex items-center justify-center shadow-2xs cursor-pointer"
+          className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] inline-flex items-center justify-center shadow-2xs cursor-pointer"
         >
           <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
         </button>
@@ -312,7 +312,7 @@ export function BasketLabelModal({ basket, onClose }: BasketLabelModalProps) {
           onClick={handleShare}
           title="Share"
           aria-label="Share label"
-          className="h-9 w-9 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] inline-flex items-center justify-center shadow-2xs cursor-pointer"
+          className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] inline-flex items-center justify-center shadow-2xs cursor-pointer"
         >
           <Share2 className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
         </button>
@@ -321,7 +321,7 @@ export function BasketLabelModal({ basket, onClose }: BasketLabelModalProps) {
           onClick={onClose}
           title="Close"
           aria-label="Close label preview"
-          className="h-9 w-9 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-slate-200 hover:border-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 inline-flex items-center justify-center shadow-2xs cursor-pointer"
+          className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-slate-200 hover:border-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 inline-flex items-center justify-center shadow-2xs cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
@@ -355,15 +355,15 @@ export function BasketLabelModal({ basket, onClose }: BasketLabelModalProps) {
           <div className="space-y-1 text-xs border-t border-slate-200 pt-2.5">
             <div className="flex justify-between gap-2">
               <span className="font-bold">Name:</span>
-              <span className="font-semibold text-right">{basket.basketName}</span>
+              <span className="font-semibold text-left">{basket.basketName}</span>
             </div>
             <div className="flex justify-between gap-2">
               <span className="font-bold">Group:</span>
-              <span className="text-right">{basket.basketGroup}</span>
+              <span className="text-left">{basket.basketGroup}</span>
             </div>
             <div className="flex justify-between gap-2">
               <span className="font-bold">Rack No:</span>
-              <span className="text-right">{basket.rackNo || "R-01"}</span>
+              <span className="text-left">{basket.rackNo || "R-01"}</span>
             </div>
           </div>
         </div>
@@ -445,23 +445,23 @@ export function AddInwardModal({
     >
       <div className="space-y-4">
         <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-hidden">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left border-collapse text-xs font-sans">
             <thead>
-              <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                <th className="py-2.5 px-3 text-right font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                  Qty.
-                </th>
-                <th className="py-2.5 px-3 w-16 text-center font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08]" />
-                <th className="py-2.5 px-3 text-right font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                  Pcs.
-                </th>
-                <th className="py-2.5 px-2 w-12 text-center" />
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Qty.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 w-16 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08]" />
+ <th className="py-2.5 sm:py-3 px-3 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Pcs.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 w-12 text-left" />
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
               {entries.map((entry, idx) => (
                 <tr key={idx}>
-                  <td className="p-2 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                  <td className="p-2 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                     <input aria-label="Enter number"
                       type="number"
                       min={0}
@@ -475,13 +475,13 @@ export function AddInwardModal({
                           )
                         );
                       }}
-                      className="w-full h-9 px-3 text-right font-mono text-xs font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D]"
+                      className="w-full h-10 sm:h-11 px-3 text-left font-mono text-xs font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D]"
                     />
                   </td>
-                  <td className="p-2 text-center font-bold text-slate-500 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                  <td className="p-2 text-left font-bold text-slate-500 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
                     {unitLabel}
                   </td>
-                  <td className="p-2 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                  <td className="p-2 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
                     <input aria-label="Enter number"
                       type="number"
                       min={1}
@@ -495,10 +495,10 @@ export function AddInwardModal({
                           )
                         );
                       }}
-                      className="w-full h-9 px-3 text-right font-mono text-xs font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D]"
+                      className="w-full h-10 sm:h-11 px-3 text-left font-mono text-xs font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D]"
                     />
                   </td>
-                  <td className="p-2 text-center">
+                  <td className="p-2 text-left">
                     <button
                       type="button"
                       disabled={entries.length <= 1}
@@ -540,7 +540,7 @@ export function AddInwardModal({
                 options={rackOptions}
                 placeholder="Select rack"
                 className="w-full"
-                buttonClassName="w-full h-10 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 usePortal
               />
             </div>
@@ -555,7 +555,7 @@ export function AddInwardModal({
                 options={staffOptions}
                 placeholder="Select ..."
                 className="w-full"
-                buttonClassName="w-full h-10 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 usePortal
               />
             </div>
@@ -565,7 +565,7 @@ export function AddInwardModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-10 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer"
+              className="h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer"
             >
               Cancel
             </button>
@@ -584,7 +584,7 @@ export function AddInwardModal({
                   entries,
                 })
               }
-              className="h-10 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
+              className="h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
             >
               <Save className="h-3.5 w-3.5" />
               {saving ? "Saving..." : "Save"}
@@ -685,30 +685,30 @@ export function OutwardBasketModal({
     >
       <div className="space-y-4">
         <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-hidden">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left border-collapse text-xs font-sans">
             <thead>
-              <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                <th className="py-2.5 px-3 w-12 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                  <input
-                    type="checkbox"
-                    checked={allChecked}
-                    onChange={toggleAll}
-                    aria-label="Select all items"
-                    className="h-4 w-4 rounded accent-[#B88728] cursor-pointer"
-                  />
-                </th>
-                <th className="py-2.5 px-3 text-right font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                  Available Qty.
-                </th>
-                <th className="py-2.5 px-3 text-right font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                  Outward Qty.
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ <input
+ type="checkbox"
+ checked={allChecked}
+ onChange={toggleAll}
+ aria-label="Select all items"
+ className="h-4 w-4 rounded accent-[#B88728] cursor-pointer"
+ />
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ Available Qty.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ Outward Qty.
+ </th>
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
               {matchingItems.map((it) => (
                 <tr key={it.id}>
-                  <td className="p-2.5 text-center border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                  <td className="p-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
                     <input
                       type="checkbox"
                       checked={Boolean(selectedIds[it.id])}
@@ -722,7 +722,7 @@ export function OutwardBasketModal({
                       className="h-4 w-4 rounded accent-[#B88728] cursor-pointer"
                     />
                   </td>
-                  <td className="p-2.5 text-right border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                  <td className="p-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
                     <div className="font-mono font-bold text-[#0A0E1A] dark:text-white">
                       {it.qty}
                     </div>
@@ -730,7 +730,7 @@ export function OutwardBasketModal({
                       {it.unit}
                     </div>
                   </td>
-                  <td className="p-2.5">
+                  <td className="p-2.5 text-left">
                     <input aria-label="Enter number"
                       type="number"
                       min={0}
@@ -745,7 +745,7 @@ export function OutwardBasketModal({
                         setOutwardQtys((prev) => ({ ...prev, [it.id]: val }));
                         setSelectedIds((prev) => ({ ...prev, [it.id]: true }));
                       }}
-                      className="w-full h-9 px-3 text-right font-mono text-xs font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D]"
+                      className="w-full h-10 sm:h-11 px-3 text-left font-mono text-xs font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D]"
                     />
                   </td>
                 </tr>
@@ -766,7 +766,7 @@ export function OutwardBasketModal({
                 options={rackOptions}
                 placeholder="Select rack"
                 className="w-full"
-                buttonClassName="w-full h-10 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 usePortal
               />
             </div>
@@ -781,7 +781,7 @@ export function OutwardBasketModal({
                 options={staffOptions}
                 placeholder="Select ..."
                 className="w-full"
-                buttonClassName="w-full h-10 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 usePortal
               />
             </div>
@@ -791,7 +791,7 @@ export function OutwardBasketModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-10 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer"
+              className="h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer"
             >
               Cancel
             </button>
@@ -806,7 +806,7 @@ export function OutwardBasketModal({
                   entries: checkedEntries,
                 })
               }
-              className="h-10 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
+              className="h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
             >
               <Save className="h-3.5 w-3.5" />
               {saving ? "Saving..." : "Save"}

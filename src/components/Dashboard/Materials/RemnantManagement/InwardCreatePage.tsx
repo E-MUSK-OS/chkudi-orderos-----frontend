@@ -130,19 +130,22 @@ export default function InwardCreatePage() {
     <DashboardLayout title="Inward [ Basket ]">
       <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full min-h-[calc(100dvh-135px)] xl:h-[calc(100dvh-135px)] xl:overflow-hidden">
         {/* Header Card */}
-        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm flex items-center gap-3">
+        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm flex items-center gap-3">
           <Link
             href="/dashboard/inventory/material/remnant-management/inward"
             title="Back"
-            className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
-          <div>
-            <h1 className="text-base sm:text-xl font-black font-heading text-[#0A0E1A] dark:text-white">
+          <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+            <ShoppingBasket className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+          </div>
+          <div className="space-y-1.5 min-w-0">
+            <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
               Inward [ Basket ]
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
               Basket Management - Inward
             </p>
           </div>
@@ -159,7 +162,7 @@ export default function InwardCreatePage() {
                 options={skuOptions}
                 placeholder="Select Material"
                 className="w-full"
-                buttonClassName="w-full h-10 px-3 text-xs rounded-xl sm:rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 usePortal
               />
             </div>
@@ -172,14 +175,14 @@ export default function InwardCreatePage() {
                 value={barcodeSearch}
                 onChange={(e) => setBarcodeSearch(e.target.value)}
                 placeholder="Scan Basket Barcode..."
-                className="w-full h-10 pl-9 pr-3 text-xs font-medium rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 sm:h-11 pl-9 pr-3 text-xs font-medium rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D]"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setEmptyDrawerOpen(true)}
-              className="h-10 px-4 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FFF9EC] dark:bg-[#1A160E] text-xs font-bold text-[#B88728] dark:text-[#E8C16D] hover:bg-[#F5E6BE] dark:hover:bg-white/[0.08] inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FFF9EC] dark:bg-[#1A160E] text-xs font-bold text-[#B88728] dark:text-[#E8C16D] hover:bg-[#F5E6BE] dark:hover:bg-white/[0.08] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <ShoppingBasket className="h-4 w-4" />
               Empty Baskets ({emptyBaskets.length})
@@ -190,7 +193,7 @@ export default function InwardCreatePage() {
           <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-3 sm:p-4">
             {!showGrid ? (
               <div className="h-full min-h-[260px] flex flex-col items-center justify-center gap-2 text-slate-400">
-                <ShoppingBasket className="h-9 w-9 opacity-40" />
+                <ShoppingBasket className="h-10 w-10 sm:h-11 sm:w-11 opacity-40" />
                 <span className="text-xs font-medium">
                   Select a Material SKU or scan a basket barcode to view baskets
                 </span>
@@ -315,7 +318,7 @@ export default function InwardCreatePage() {
                               <span className="font-semibold text-[#0A0E1A] dark:text-slate-200 truncate">
                                 {it.sku}
                               </span>
-                              <div className="text-right shrink-0">
+                              <div className="text-left shrink-0">
                                 <div className="font-mono font-bold text-[#0A0E1A] dark:text-white">
                                   {it.qty}
                                 </div>
@@ -377,21 +380,21 @@ export default function InwardCreatePage() {
             </div>
 
             <div className="flex-1 overflow-y-auto custom-scrollbar">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full text-left border-collapse text-xs font-sans">
                 <thead className="sticky top-0 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                  <tr>
-                    <th className="py-2.5 px-4 font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                      Basket
-                    </th>
-                    <th className="py-2.5 px-4 font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                      Group
-                    </th>
-                    <th className="py-2.5 px-4 font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                      Rack
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-4 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">
+ Basket
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">
+ Group
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">
+ Rack
+ </th>
+ </tr>
+ </thead>
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                   {emptyBaskets.length === 0 ? (
                     <tr>
                       <td
@@ -415,13 +418,13 @@ export default function InwardCreatePage() {
                         }}
                         className="hover:bg-[#FEFAEE] dark:hover:bg-white/[0.04] cursor-pointer transition-colors"
                       >
-                        <td className="py-2.5 px-4 font-bold text-[#0A0E1A] dark:text-white">
+                        <td className="py-2.5 px-4 font-bold text-[#0A0E1A] dark:text-white text-left">
                           {eb.basketName}
                         </td>
-                        <td className="py-2.5 px-4 text-slate-600 dark:text-slate-300">
+                        <td className="py-2.5 px-4 text-slate-600 dark:text-slate-300 text-left">
                           {eb.basketGroup}
                         </td>
-                        <td className="py-2.5 px-4 text-slate-500 dark:text-slate-400">
+                        <td className="py-2.5 px-4 text-slate-500 dark:text-slate-400 text-left">
                           {eb.rackNo || "-"}
                         </td>
                       </tr>

@@ -186,7 +186,7 @@ export default function MaterialChallanPartyDrawer({
                 <button
                   type="button"
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className={`w-full h-9 sm:h-10 px-3.5 flex items-center justify-between rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                  className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-2xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                     dropdownOpen
                       ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#1D253B]"
                       : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#1D253B] text-slate-900 dark:text-white"
@@ -203,7 +203,7 @@ export default function MaterialChallanPartyDrawer({
                     setLedgerModalOpen(true);
                   }}
                   title="Create New Party (Ledger Book)"
-                  className="h-9 w-9 sm:h-10 sm:w-10 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#1D253B] text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] rounded-xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
+                  className="h-10 w-10 sm:h-11 sm:w-11 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#1D253B] text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] rounded-2xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
                 >
                   <UserPlus className="w-4 h-4" />
                 </button>
@@ -316,28 +316,28 @@ export default function MaterialChallanPartyDrawer({
           {/* Card 2: Pending Orders Table */}
           <div className="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#141A29] p-3.5 sm:p-4 space-y-3">
             <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#0F1626]">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full text-left border-collapse text-xs font-sans">
                 <thead>
-                  <tr className="bg-[#FFF9EC] dark:bg-[#1D253B] text-[#6A4D1D] dark:text-slate-300 border-b border-slate-200 dark:border-white/[0.06] text-[11px] font-bold">
-                    <th className="py-2.5 px-3 w-12">No.</th>
-                    <th className="py-2.5 px-2 w-8 text-center">
-                      <input aria-label="Select item"
-                        type="checkbox"
-                        checked={
-                          pendingOrders.length > 0 &&
-                          selectedOrderIds.length === pendingOrders.length
-                        }
-                        disabled={pendingOrders.length === 0}
-                        onChange={toggleAll}
-                        className="rounded accent-[#B88728] cursor-pointer"
-                      />
-                    </th>
-                    <th className="py-2.5 px-3">Order No.</th>
-                    <th className="py-2.5 px-3">Date.</th>
-                    <th className="py-2.5 px-3 text-right">Pending Qty.</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.04]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.06] text-xs sm:text-sm font-bold">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-8 text-left">
+ <input aria-label="Select item"
+ type="checkbox"
+ checked={
+ pendingOrders.length > 0 &&
+ selectedOrderIds.length === pendingOrders.length
+ }
+ disabled={pendingOrders.length === 0}
+ onChange={toggleAll}
+ className="rounded accent-[#B88728] cursor-pointer"
+ />
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Order No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Date.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Pending Qty.</th>
+ </tr>
+ </thead>
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                   {loadingOrders ? (
                     <tr>
                       <td colSpan={5} className="py-8 text-center text-slate-400">
@@ -366,8 +366,8 @@ export default function MaterialChallanPartyDrawer({
                               : "hover:bg-[#FFF9EC]/50 dark:hover:bg-white/[0.02]"
                           }`}
                         >
-                          <td className="py-2.5 px-3 font-mono text-slate-500">{idx + 1}</td>
-                          <td className="py-2.5 px-2 text-center">
+                          <td className="py-2.5 px-3 font-mono text-slate-500 text-left">{idx + 1}</td>
+                          <td className="py-2.5 px-2 text-left">
                             <button
                               type="button"
                               onClick={(e) => {
@@ -384,13 +384,13 @@ export default function MaterialChallanPartyDrawer({
                               <CheckCircle2 className="w-4 h-4" />
                             </button>
                           </td>
-                          <td className="py-2.5 px-3 font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
+                          <td className="py-2.5 px-3 font-mono font-bold text-[#B88728] dark:text-[#E8C16D] text-left">
                             {ord.orderNo}
                           </td>
-                          <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">
+                          <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300 text-left">
                             {formatDate(ord.orderDate)}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
+                          <td className="py-2.5 px-3 text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
                             {Number(ord.totalPendingQty || 0).toFixed(2)}
                           </td>
                         </tr>
@@ -405,7 +405,7 @@ export default function MaterialChallanPartyDrawer({
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>OK</span>

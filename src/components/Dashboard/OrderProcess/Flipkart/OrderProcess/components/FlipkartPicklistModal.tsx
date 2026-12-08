@@ -46,7 +46,7 @@ export default function FlipkartPicklistModal({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.08] pb-4">
           <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
               <Boxes className="h-5 w-5" />
             </div>
             <div>
@@ -94,7 +94,7 @@ export default function FlipkartPicklistModal({
             className="w-full flex items-center justify-between p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#E8C16D] bg-slate-50/50 hover:bg-[#FFF9EC] dark:bg-white/[0.02] dark:hover:bg-[#1A160E] transition-all group text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/40 group-hover:scale-105 transition-transform">
+              <div className="grid h-10 w-10 sm:h-11 sm:w-11 shrink-0 place-items-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/40 group-hover:scale-105 transition-transform">
                 <FileSpreadsheet className="h-5 w-5" />
               </div>
               <div>
@@ -122,7 +122,7 @@ export default function FlipkartPicklistModal({
             className="w-full flex items-center justify-between p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#E8C16D] bg-slate-50/50 hover:bg-[#FFF9EC] dark:bg-white/[0.02] dark:hover:bg-[#1A160E] transition-all group text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/40 group-hover:scale-105 transition-transform">
+              <div className="grid h-10 w-10 sm:h-11 sm:w-11 shrink-0 place-items-center rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/40 group-hover:scale-105 transition-transform">
                 <FileText className="h-5 w-5" />
               </div>
               <div>
@@ -147,7 +147,7 @@ export default function FlipkartPicklistModal({
             className="w-full flex items-center justify-between p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#E8C16D] bg-slate-50/50 hover:bg-[#FFF9EC] dark:bg-white/[0.02] dark:hover:bg-[#1A160E] transition-all group text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40 group-hover:scale-105 transition-transform">
+              <div className="grid h-10 w-10 sm:h-11 sm:w-11 shrink-0 place-items-center rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40 group-hover:scale-105 transition-transform">
                 <ExternalLink className="h-5 w-5" />
               </div>
               <div>
@@ -172,7 +172,7 @@ export default function FlipkartPicklistModal({
             className="w-full flex items-center justify-between p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#E8C16D] bg-slate-50/50 hover:bg-[#FFF9EC] dark:bg-white/[0.02] dark:hover:bg-[#1A160E] transition-all group text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/40 group-hover:scale-105 transition-transform">
+              <div className="grid h-10 w-10 sm:h-11 sm:w-11 shrink-0 place-items-center rounded-2xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/40 group-hover:scale-105 transition-transform">
                 <Printer className="h-5 w-5" />
               </div>
               <div>

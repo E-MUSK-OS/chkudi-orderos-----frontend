@@ -1081,7 +1081,7 @@ export default function MaterialForm({
                         })
                       }
                       title="Remove attribute"
-                      className="h-11 sm:h-12 w-full sm:w-11 flex items-center justify-center rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-slate-400 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50/60 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:border-rose-500/30 dark:hover:bg-rose-500/10 active:scale-95 transition-all cursor-pointer shadow-xs"
+                      className="h-11 sm:h-12 w-full sm:w-11 flex items-center justify-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-slate-400 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50/60 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:border-rose-500/30 dark:hover:bg-rose-500/10 active:scale-95 transition-all cursor-pointer shadow-xs"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -1436,7 +1436,7 @@ export default function MaterialForm({
               />
 
               {/* Details Compulsory Card with Toggle */}
-              <div className="h-11 sm:h-12 px-3.5 flex items-center justify-between rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50/50 dark:border-white/[0.08] dark:bg-[#0B0F17] shadow-xs">
+              <div className="h-11 sm:h-12 px-3.5 flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50/50 dark:border-white/[0.08] dark:bg-[#0B0F17] shadow-xs">
                 <div>
                   <p className="text-xs font-bold text-slate-800 dark:text-slate-200 leading-tight">
                     Details Compulsory
@@ -1495,7 +1495,7 @@ export default function MaterialForm({
               )}
             />
 
-            <div className="h-11 sm:h-12 px-3.5 flex items-center justify-between rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50/50 dark:border-white/[0.08] dark:bg-[#0B0F17] shadow-xs">
+            <div className="h-11 sm:h-12 px-3.5 flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50/50 dark:border-white/[0.08] dark:bg-[#0B0F17] shadow-xs">
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
                 Is Issuable?
               </span>
@@ -1511,7 +1511,7 @@ export default function MaterialForm({
               />
             </div>
 
-            <div className="h-11 sm:h-12 px-3.5 flex items-center justify-between rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50/50 dark:border-white/[0.08] dark:bg-[#0B0F17] shadow-xs">
+            <div className="h-11 sm:h-12 px-3.5 flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50/50 dark:border-white/[0.08] dark:bg-[#0B0F17] shadow-xs">
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
                 Is Sellable?
               </span>

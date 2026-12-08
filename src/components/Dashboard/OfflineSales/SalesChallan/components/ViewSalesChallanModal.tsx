@@ -250,15 +250,15 @@ export function DeliveryChallanSheet({ challan, company }: DeliveryChallanSheetP
 
       {/* Items Table */}
       <div className="mt-4">
-        <table className="w-full border-collapse text-[11.5px]">
+        <table className="w-full border-collapse text-[11.5px] text-left font-sans">
           <thead>
-            <tr className="bg-[#F3F5F8] text-slate-900 font-bold border-y border-slate-200">
-              <th className="py-2 px-2.5 text-left w-14">Sr.</th>
-              <th className="py-2 px-2 text-left">SKU.</th>
-              <th className="py-2 px-2 text-left w-28">Size.</th>
-              <th className="py-2 px-2.5 text-right w-28">Qty.</th>
-            </tr>
-          </thead>
+ <tr className="bg-[#F3F5F8] text-slate-900 font-bold border-y border-slate-200 border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-14">Sr.</th>
+ <th className="py-2.5 sm:py-3 px-2 text-left">SKU.</th>
+ <th className="py-2.5 sm:py-3 px-2 text-left w-28">Size.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-28">Qty.</th>
+ </tr>
+ </thead>
           <tbody>
             {items.length === 0 ? (
               <tr>
@@ -269,12 +269,12 @@ export function DeliveryChallanSheet({ challan, company }: DeliveryChallanSheetP
             ) : (
               items.map((item, idx) => (
                 <tr key={item.id || idx} className="border-b border-slate-200">
-                  <td className="py-2 px-2.5 text-slate-700">{item.itemNo || idx + 1}</td>
-                  <td className="py-2 px-2 font-medium text-slate-900">
+                  <td className="py-2 px-2.5 text-slate-700 text-left">{item.itemNo || idx + 1}</td>
+                  <td className="py-2 px-2 font-medium text-slate-900 text-left">
                     {item.sku || item.name || "-"}
                   </td>
-                  <td className="py-2 px-2 text-slate-800">{extractSizeFromSku(item.sku)}</td>
-                  <td className="py-2 px-2.5 text-right text-slate-900">
+                  <td className="py-2 px-2 text-slate-800 text-left">{extractSizeFromSku(item.sku)}</td>
+                  <td className="py-2 px-2.5 text-left text-slate-900">
                     {formatQty(item.quantity)} Pcs
                   </td>
                 </tr>
@@ -284,7 +284,7 @@ export function DeliveryChallanSheet({ challan, company }: DeliveryChallanSheetP
               <td colSpan={3} className="py-2 px-2 text-right pr-8">
                 Total
               </td>
-              <td className="py-2 px-2.5 text-right">{formatQty(computedTotalQty)}</td>
+              <td className="py-2 px-2.5 text-left">{formatQty(computedTotalQty)}</td>
             </tr>
           </tbody>
         </table>
@@ -299,7 +299,7 @@ export function DeliveryChallanSheet({ challan, company }: DeliveryChallanSheetP
                 <img
                   src={company.signatureUrl}
                   alt="Signature"
-                  className="h-10 mx-auto object-contain"
+                  className="h-10 sm:h-11 mx-auto object-contain"
                 />
               </div>
             ) : (

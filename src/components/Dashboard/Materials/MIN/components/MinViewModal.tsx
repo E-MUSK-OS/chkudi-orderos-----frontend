@@ -33,7 +33,7 @@ export default function MinViewModal({ note, onClose }: MinViewModalProps) {
   if (!note) return null;
 
   const thClass =
-    "py-2.5 px-3 border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 whitespace-nowrap";
+    "py-2.5 sm:py-3 px-3 border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 whitespace-nowrap";
   const tdClass =
     "py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] last:border-r-0";
 
@@ -90,40 +90,40 @@ export default function MinViewModal({ note, onClose }: MinViewModalProps) {
 
           <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-hidden">
             <div className="overflow-x-auto custom-scrollbar">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full text-left border-collapse text-xs font-sans">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                    <th className={`${thClass} w-12 text-center`}>No.</th>
-                    <th className={thClass}>Material SKU</th>
-                    <th className={`${thClass} text-right`}>Order Qty</th>
-                    <th className={`${thClass} text-right`}>Issue Qty</th>
-                    <th className={`${thClass} text-center`}>Takas</th>
-                    <th className={`${thClass} text-right`}>Rate</th>
-                    <th className={`${thClass} text-right`}>Total</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-xs sm:text-sm">
+ <th className={`${thClass} w-12 text-left`}>No.</th>
+ <th className={thClass}>Material SKU</th>
+ <th className={`${thClass} text-left`}>Order Qty</th>
+ <th className={`${thClass} text-left`}>Issue Qty</th>
+ <th className={`${thClass} text-left`}>Takas</th>
+ <th className={`${thClass} text-left`}>Rate</th>
+ <th className={`${thClass} text-left`}>Total</th>
+ </tr>
+ </thead>
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                   {pagedItems.map((it, i) => (
                     <tr key={it.id || i}>
-                      <td className={`${tdClass} text-center font-mono text-slate-500`}>
+                      <td className={`${tdClass} text-left font-mono text-slate-500`}>
                         {(page - 1) * limit + i + 1}
                       </td>
                       <td className={`${tdClass} font-semibold text-[#0A0E1A] dark:text-white`}>
                         {it.materialName || it.sku}
                       </td>
-                      <td className={`${tdClass} text-right font-mono`}>
+                      <td className={`${tdClass} text-left font-mono`}>
                         {Number(it.orderQty || 0).toFixed(2)}
                       </td>
-                      <td className={`${tdClass} text-right font-mono font-bold`}>
+                      <td className={`${tdClass} text-left font-mono font-bold`}>
                         {Number(it.issueQty || 0).toFixed(2)} {it.unit}
                       </td>
-                      <td className={`${tdClass} text-center font-mono`}>
+                      <td className={`${tdClass} text-left font-mono`}>
                         {Array.isArray(it.takaDetails) ? it.takaDetails.length : 0}
                       </td>
-                      <td className={`${tdClass} text-right font-mono`}>
+                      <td className={`${tdClass} text-left font-mono`}>
                         {Number(it.rate || 0).toFixed(2)}
                       </td>
-                      <td className={`${tdClass} text-right font-mono font-bold`}>
+                      <td className={`${tdClass} text-left font-mono font-bold`}>
                         {Number(it.amount || 0).toFixed(2)}
                       </td>
                     </tr>
@@ -153,7 +153,7 @@ export default function MinViewModal({ note, onClose }: MinViewModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-10 items-center rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] px-5 text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.08] cursor-pointer"
+            className="inline-flex h-10 sm:h-11 items-center rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] px-5 text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.08] cursor-pointer"
           >
             Close
           </button>

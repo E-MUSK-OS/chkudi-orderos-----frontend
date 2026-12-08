@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Barcode, Printer, Send, X } from "lucide-react";
+import { Barcode, CheckCircle2, Printer, Send, X } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import QcFilters, { QcColumnOption } from "./components/QcFilters";
@@ -185,15 +185,20 @@ export default function QcCompletedPage() {
       <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full xl:h-[calc(100dvh-135px)] xl:min-h-[520px] xl:overflow-hidden">
         {/* Header Card */}
         <div className="shrink-0">
-          <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 lg:p-7 shadow-sm">
+          <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div className="space-y-1 min-w-0">
-                <h1 className="text-xl sm:text-2xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
-                  Completed [ Quality Check ]
-                </h1>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-                  Manage quality check records
-                </p>
+              <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                  <CheckCircle2 className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+                </div>
+                <div className="min-w-0 space-y-1.5">
+                  <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
+                    Completed [ Quality Check ]
+                  </h1>
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                    Manage quality check records
+                  </p>
+                </div>
               </div>
               <div className="flex items-center gap-2 w-full md:w-auto shrink-0">
                 {barcodeOpen && (
@@ -211,7 +216,7 @@ export default function QcCompletedPage() {
                         }))
                       }
                       placeholder="Scan or enter barcode..."
-                      className="w-full h-10 pl-10 pr-8 text-xs font-medium rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/50 bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30"
+                      className="w-full h-10 sm:h-11 pl-10 pr-8 text-xs font-medium rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/50 bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30"
                     />
                     <button
                       type="button"
@@ -230,7 +235,7 @@ export default function QcCompletedPage() {
                   type="button"
                   onClick={() => setBarcodeOpen((prev) => !prev)}
                   title="Scan Barcode"
-                  className={`inline-flex h-10 w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl border shadow-xs cursor-pointer transition-colors ${
+                  className={`inline-flex h-10 sm:h-11 w-12 shrink-0 items-center justify-center rounded-2xl border shadow-xs cursor-pointer transition-colors ${
                     barcodeOpen
                       ? "border-[#E8C16D] bg-[#E8C16D] text-[#0A0E1A]"
                       : "border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#262014]"
@@ -399,7 +404,7 @@ export default function QcCompletedPage() {
             }
             router.push("/dashboard/purchase/material/debit-note/return/new");
           }}
-          className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] text-xs font-bold text-[#0A0E1A] dark:text-white cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] text-xs font-bold text-[#0A0E1A] dark:text-white cursor-pointer whitespace-nowrap"
         >
           <Send className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
           Debit Note
@@ -417,7 +422,7 @@ export default function QcCompletedPage() {
             }
             router.push("/dashboard/sales/sales-challan?fromQc=1");
           }}
-          className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] text-xs font-bold text-[#0A0E1A] dark:text-white cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] text-xs font-bold text-[#0A0E1A] dark:text-white cursor-pointer whitespace-nowrap"
         >
           <Send className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
           Sales challan
@@ -428,7 +433,7 @@ export default function QcCompletedPage() {
           onClick={() =>
             toast.info("Re-Mill Process Order page is not created yet.")
           }
-          className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] text-xs font-bold text-[#0A0E1A] dark:text-white cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] text-xs font-bold text-[#0A0E1A] dark:text-white cursor-pointer whitespace-nowrap"
         >
           <Send className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
           Re-Mill Process Order
@@ -437,7 +442,7 @@ export default function QcCompletedPage() {
         <button
           type="button"
           onClick={() => setPrintModalOpen(true)}
-          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] text-xs font-bold text-[#0A0E1A] shadow-sm cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] text-xs font-bold text-[#0A0E1A] shadow-sm cursor-pointer whitespace-nowrap"
         >
           <Printer className="w-3.5 h-3.5" />
           Print

@@ -114,36 +114,36 @@ export default function NewSalaryReportView() {
 
   return (
     <DashboardLayout title="Remuneration & Salary Report">
-      <div className="p-4 sm:p-6 space-y-4">
-        {/* Header Card matching OrderOS UI */}
-        <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-4 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shadow-xs">
-          <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-6">
+        {/* Header Card matching allui.md */}
+        <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 shadow-sm">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
             <button
               type="button"
               onClick={() =>
                 router.push("/dashboard/report/account/remuneration-salary")
               }
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] cursor-pointer transition shrink-0"
+              className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] cursor-pointer transition shrink-0"
               title="Back to Remuneration & Salary Report"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
 
-            <div className="w-10 h-10 rounded-full bg-[#FEFAEE] dark:bg-[#E8C16D]/10 border border-[#E8C16D]/30 flex items-center justify-center text-[#B88728] dark:text-[#E8C16D] shrink-0">
-              <Wallet className="w-5 h-5" />
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Wallet className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
             </div>
 
-            <div>
-              <h1 className="text-lg font-bold tracking-tight text-[#0A0E1A] dark:text-white">
+            <div className="space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 Remuneration &amp; Salary Report
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 Select period dates and generate payroll breakdown
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             <DateRangePicker
               from={parseYmd(startDate)}
               to={parseYmd(endDate)}
@@ -156,20 +156,20 @@ export default function NewSalaryReportView() {
                 setEndDate("");
               }}
               placeholder="Select date range"
-              className="w-56 shrink-0"
-              triggerClassName="w-56 sm:w-56 min-w-0 sm:min-w-0 h-9 sm:h-9 py-0 px-3.5 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F4] dark:bg-[#080B11]"
+              className="w-full sm:w-56 shrink-0"
+              triggerClassName="w-full sm:w-56 min-w-0 sm:min-w-0 h-10 sm:h-11 py-0 px-3.5 text-xs sm:text-sm rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
             />
 
             <button
               type="button"
               onClick={handleGenerate}
               disabled={generating}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-[#0A0E1A] text-xs font-bold shadow-xs cursor-pointer disabled:opacity-50 transition"
+              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] dark:bg-[#F5C451] dark:hover:bg-[#e0b040] text-[#0A0E1A] dark:text-[#080B11] text-xs sm:text-sm font-bold shadow-xs cursor-pointer disabled:opacity-50 transition active:scale-[0.98]"
             >
               {generating ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <Search className="w-3.5 h-3.5" />
+                <Search className="w-4 h-4" />
               )}
               <span>{generating ? "Generating..." : "Generate"}</span>
             </button>
@@ -177,16 +177,16 @@ export default function NewSalaryReportView() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer transition"
+              className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl border border-rose-500/30 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer transition"
               title="Reset"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-4 h-4" />
             </button>
           </div>
         </div>
 
         {/* Main Content Card */}
-        <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] shadow-xs min-h-[70vh] flex flex-col overflow-hidden">
+        <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm min-h-[70vh] flex flex-col overflow-hidden">
           {!generated ? (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
               <div className="w-12 h-12 rounded-full bg-[#FEFAEE] dark:bg-[#E8C16D]/10 border border-[#E8C16D]/30 flex items-center justify-center text-[#B88728] dark:text-[#E8C16D] mb-3">
@@ -236,7 +236,7 @@ export default function NewSalaryReportView() {
                     type="button"
                     onClick={handleSave}
                     disabled={saving}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition self-start lg:self-auto"
+                    className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] dark:bg-[#F5C451] dark:hover:bg-[#e0b040] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] shadow-xs cursor-pointer disabled:opacity-50 transition self-start lg:self-auto"
                   >
                     {saving ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -250,22 +250,22 @@ export default function NewSalaryReportView() {
 
               {/* Breakdown Table */}
               <div className="overflow-x-auto custom-scrollbar flex-1">
-                <table className="w-full text-left border-collapse min-w-[920px]">
+                <table className="w-full text-left border-collapse min-w-[920px] font-sans">
                   <thead>
-                    <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE]/70 dark:bg-[#080B11] text-[10px] font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-                      <th className="py-3 px-4 text-center w-12">NO.</th>
-                      <th className="py-3 px-4">EMP ID.</th>
-                      <th className="py-3 px-4">EMPLOYEE / PARTY.</th>
-                      <th className="py-3 px-4">DEPARTMENT.</th>
-                      <th className="py-3 px-4 text-center">TYPE.</th>
-                      <th className="py-3 px-4 text-right">EARNING.</th>
-                      <th className="py-3 px-4 text-right">DEDUCTION.</th>
-                      <th className="py-3 px-4 text-right">NET SALARY.</th>
-                      <th className="py-3 px-4 text-right">ADVANCE PAYMENT.</th>
-                      <th className="py-3 px-4 text-right">NET PAYABLE.</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-4 text-left w-12">No.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Emp ID.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Employee / Party.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Department.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Type.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Earning.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Deduction.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Net Salary.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Advance Payment.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Net Payable.</th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                     {items.length === 0 ? (
                       <tr>
                         <td
@@ -281,36 +281,36 @@ export default function NewSalaryReportView() {
                           key={it.id}
                           className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                         >
-                          <td className="py-3 px-4 text-center font-mono text-slate-400">
+                          <td className="py-3 px-4 text-left font-mono text-slate-400">
                             {idx + 1}
                           </td>
-                          <td className="py-3 px-4 font-mono">
+                          <td className="py-3 px-4 font-mono text-left">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-[#E8C16D]/30 bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#6A4D1D] dark:text-[#E8C16D]">
                               {it.employeeId}
                             </span>
                           </td>
-                          <td className="py-3 px-4 font-semibold text-[#0A0E1A] dark:text-white">
+                          <td className="py-3 px-4 font-semibold text-[#0A0E1A] dark:text-white text-left">
                             {it.fullName}
                           </td>
-                          <td className="py-3 px-4 text-slate-500 dark:text-slate-300">
+                          <td className="py-3 px-4 text-slate-500 dark:text-slate-300 text-left">
                             {it.department || "—"}
                           </td>
-                          <td className="py-3 px-4 text-center capitalize text-slate-600 dark:text-slate-300">
+                          <td className="py-3 px-4 text-left capitalize text-slate-600 dark:text-slate-300">
                             {it.type}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
                             {fmtMoney(it.earning)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-rose-500 dark:text-rose-400 whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-semibold text-rose-500 dark:text-rose-400 whitespace-nowrap">
                             {fmtMoney(it.deduction, true)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-sky-600 dark:text-sky-400 whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-semibold text-sky-600 dark:text-sky-400 whitespace-nowrap">
                             {fmtMoney(it.netSalary)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-amber-600 dark:text-amber-400 whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-semibold text-amber-600 dark:text-amber-400 whitespace-nowrap">
                             {fmtMoney(it.advancePayment)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                             {fmtMoney(it.netPayable)}
                           </td>
                         </tr>

@@ -159,11 +159,11 @@ export default function ViewSalesOrderPage() {
       </div>
 
       {/* Printable A4 Sheet */}
-      <div className="mx-auto w-full max-w-[794px] min-h-[1060px] bg-white text-slate-900 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl p-8 sm:p-10 flex flex-col justify-between print:border-none print:shadow-none print:rounded-none print:max-w-full print:min-h-0 print:p-2">
+      <div className="mx-auto w-full max-w-[794px] min-h-[1060px] bg-white text-slate-900 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl p-8 sm:p-10 flex flex-col justify-between print:border-none print:shadow-none print:rounded-none print:max-w-full print:min-h-0 print:p-2">
         <div>
           {/* Top Title */}
-          <div className="relative flex items-center justify-center mb-6 print:mb-4">
-            <h1 className="text-sm font-black tracking-wider uppercase text-slate-900">
+          <div className="relative flex items-center justify-center mb-6 print:mb-4 space-y-1.5">
+            <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
               SALES ORDER
             </h1>
             <span className="absolute right-0 text-xs font-bold uppercase tracking-wider text-slate-300">
@@ -272,16 +272,16 @@ export default function ViewSalesOrderPage() {
           <div className="mt-6 print:mt-4">
             <table className="w-full text-left border-collapse text-[11px]">
               <thead>
-                <tr className="bg-slate-100 text-slate-700 font-bold border-y border-slate-200">
-                  <th className="py-2 px-2 w-8 whitespace-nowrap">Sr.</th>
-                  <th className="py-2 px-2">Product / Material / Service SKU.</th>
-                  <th className="py-2 px-2 w-14 text-center whitespace-nowrap">Size</th>
-                  <th className="py-2 px-2 w-18 text-right whitespace-nowrap">Order Qty.</th>
-                  <th className="py-2 px-2 w-12 text-center whitespace-nowrap">Unit</th>
-                  <th className="py-2 px-2 w-24 text-right whitespace-nowrap">Rate</th>
-                  <th className="py-2 px-2 w-24 text-right whitespace-nowrap">Amount</th>
-                </tr>
-              </thead>
+ <tr className="bg-slate-100 text-slate-700 font-bold border-y border-slate-200">
+ <th className="py-2.5 sm:py-3 px-2 w-8 whitespace-nowrap">Sr.</th>
+ <th className="py-2.5 sm:py-3 px-2">Product / Material / Service SKU.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-14 text-left whitespace-nowrap">Size</th>
+ <th className="py-2.5 sm:py-3 px-2 w-18 text-left whitespace-nowrap">Order Qty.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-12 text-left whitespace-nowrap">Unit</th>
+ <th className="py-2.5 sm:py-3 px-2 w-24 text-left whitespace-nowrap">Rate</th>
+ <th className="py-2.5 sm:py-3 px-2 w-24 text-left whitespace-nowrap">Amount</th>
+ </tr>
+ </thead>
               <tbody className="divide-y divide-slate-100">
                 {(order.items || []).map((it, idx) => (
                   <tr key={it.id || idx}>

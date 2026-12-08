@@ -567,12 +567,12 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
               </div>
               <table>
                 <thead>
-                  <tr>
-                    <th>Particular</th>
-                    <th>Formula</th>
-                    <th class="num">Amount</th>
-                  </tr>
-                </thead>
+ <tr>
+ <th>Particular</th>
+ <th>Formula</th>
+ <th class="num">Amount</th>
+ </tr>
+ </thead>
                 <tbody>
                   <tr>
                     <td>Regular Pay</td>
@@ -670,17 +670,17 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
             </div>
             <table>
               <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Lot No</th>
-                  <th>Product SKU</th>
-                  <th>Department</th>
-                  <th>Process</th>
-                  <th class="num">Qty</th>
-                  <th class="num">Rate</th>
-                  <th class="num">Amount</th>
-                </tr>
-              </thead>
+ <tr>
+ <th>Date</th>
+ <th>Lot No</th>
+ <th>Product SKU</th>
+ <th>Department</th>
+ <th>Process</th>
+ <th class="num">Qty</th>
+ <th class="num">Rate</th>
+ <th class="num">Amount</th>
+ </tr>
+ </thead>
               <tbody>${entryRows}</tbody>
             </table>
           </div>
@@ -785,38 +785,38 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
 
   return (
     <DashboardLayout title="Remuneration & Salary Report">
-      <div className="p-4 sm:p-6 space-y-4">
+      <div className="flex flex-col gap-6">
         {/* Top Header Card */}
-        <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-4 sm:px-6 sm:py-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 shadow-xs">
-          <div className="flex items-center gap-3">
+        <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 shadow-sm">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
             <button
               type="button"
               onClick={() =>
                 router.push("/dashboard/report/account/remuneration-salary")
               }
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] cursor-pointer transition shrink-0"
+              className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] cursor-pointer transition shrink-0"
               title="Back"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
 
-            <div className="w-10 h-10 rounded-full bg-[#FEFAEE] dark:bg-[#E8C16D]/10 border border-[#E8C16D]/30 flex items-center justify-center text-[#B88728] dark:text-[#E8C16D] shrink-0">
-              <Wallet className="w-5 h-5" />
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Wallet className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
             </div>
 
-            <div>
-              <h1 className="text-lg font-bold tracking-tight text-[#0A0E1A] dark:text-white">
+            <div className="space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 Remuneration &amp; Salary Report
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 Remuneration &amp; Salary Report
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             {run && (
-              <span className="inline-flex items-center h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-xs font-mono font-semibold text-[#0A0E1A] dark:text-slate-200">
+              <span className="inline-flex items-center h-10 sm:h-11 px-3.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-mono font-semibold text-[#0A0E1A] dark:text-slate-200">
                 {run.periodLabel}
               </span>
             )}
@@ -826,25 +826,25 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
               onClick={() =>
                 handleExportExcel(run?.items || [], "bank-salary-report", false)
               }
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] cursor-pointer transition"
+              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] shadow-xs cursor-pointer transition active:scale-[0.98]"
             >
-              <Banknote className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+              <Banknote className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
               <span>Bank Report</span>
             </button>
 
             <button
               type="button"
               onClick={handleToggleStatus}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-[#0A0E1A] text-xs font-bold shadow-xs cursor-pointer transition"
+              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] dark:bg-[#F5C451] dark:hover:bg-[#e0b040] text-[#0A0E1A] dark:text-[#080B11] text-xs sm:text-sm font-bold shadow-xs cursor-pointer transition active:scale-[0.98]"
             >
               {run?.status === "Confirmed" ? (
                 <>
-                  <Clock className="w-3.5 h-3.5" />
+                  <Clock className="w-4 h-4" />
                   <span>Confirmed</span>
                 </>
               ) : (
                 <>
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <CheckCircle2 className="w-4 h-4" />
                   <span>Confirm</span>
                 </>
               )}
@@ -853,20 +853,20 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
             <button
               type="button"
               onClick={handleDelete}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-rose-500/30 bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 text-xs font-bold cursor-pointer transition"
+              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-rose-500/30 bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 text-xs sm:text-sm font-bold cursor-pointer transition active:scale-[0.98]"
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash2 className="w-4 h-4" />
               <span>Delete</span>
             </button>
 
-            <div className="flex items-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] p-0.5 ml-1">
+            <div className="flex items-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] p-1">
               <button
                 type="button"
                 onClick={() => {
                   setActiveTab("remuneration");
                   setSelectedParty("__all__");
                 }}
-                className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-bold cursor-pointer transition ${
+                className={`inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 rounded-xl text-xs font-bold cursor-pointer transition ${
                   activeTab === "remuneration"
                     ? "bg-[#E8C16D] text-[#0A0E1A] shadow-xs"
                     : "text-slate-500 dark:text-slate-300 hover:text-[#0A0E1A] dark:hover:text-white"
@@ -881,7 +881,7 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
                   setActiveTab("salaried");
                   setSelectedParty("__all__");
                 }}
-                className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-bold cursor-pointer transition ${
+                className={`inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 rounded-xl text-xs font-bold cursor-pointer transition ${
                   activeTab === "salaried"
                     ? "bg-[#E8C16D] text-[#0A0E1A] shadow-xs"
                     : "text-slate-500 dark:text-slate-300 hover:text-[#0A0E1A] dark:hover:text-white"
@@ -904,47 +904,47 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
             searchable
             searchPlaceholder="Search party..."
             className="w-56"
-            buttonClassName="w-full justify-between h-9 px-3.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] text-[#0A0E1A] dark:text-slate-200"
+            buttonClassName="w-full justify-between h-10 sm:h-11 px-3.5 text-xs sm:text-sm rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
           />
         </div>
 
         {/* Main Worker Table Card */}
-        <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] shadow-xs overflow-hidden">
+        <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse min-w-[920px]">
+            <table className="w-full text-left border-collapse min-w-[920px] font-sans">
               <thead>
-                <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE]/70 dark:bg-[#080B11] text-[10px] font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-                  <th className="py-3 px-4">Worker (Party)</th>
-                  <th className="py-3 px-4 text-right">Earning</th>
-                  <th className="py-3 px-4 text-right">Deduction</th>
-                  <th className="py-3 px-4 text-right">Net Salary</th>
-                  <th className="py-3 px-4 text-right">Advance Payment</th>
-                  <th className="py-3 px-4 text-right">Net Payable</th>
-                  <th className="py-3 px-4 text-center w-24">
-                    <div className="inline-flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handlePrintSlip(filteredItems)}
-                        className="text-slate-400 hover:text-[#E8C16D] cursor-pointer"
-                        title="Print / PDF"
-                      >
-                        <FileText className="w-4 h-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleExportExcel(filteredItems, `salary-${activeTab}`)
-                        }
-                        className="text-slate-400 hover:text-[#E8C16D] cursor-pointer"
-                        title="Export Excel"
-                      >
-                        <Download className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-4 text-left">Worker (Party)</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Earning</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Deduction</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Net Salary</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Advance Payment</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Net Payable</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left w-24">
+ <div className="inline-flex items-center gap-2">
+ <button
+ type="button"
+ onClick={() => handlePrintSlip(filteredItems)}
+ className="text-slate-400 hover:text-[#E8C16D] cursor-pointer"
+ title="Print / PDF"
+ >
+ <FileText className="w-4 h-4" />
+ </button>
+ <button
+ type="button"
+ onClick={() =>
+ handleExportExcel(filteredItems, `salary-${activeTab}`)
+ }
+ className="text-slate-400 hover:text-[#E8C16D] cursor-pointer"
+ title="Export Excel"
+ >
+ <Download className="w-4 h-4" />
+ </button>
+ </div>
+ </th>
+ </tr>
+ </thead>
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                 {loading ? (
                   <tr>
                     <td colSpan={7} className="py-16 text-center text-slate-400">
@@ -980,7 +980,7 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
                     return (
                       <React.Fragment key={it.id}>
                         <tr className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02] transition-colors">
-                          <td className="py-3 px-4">
+                          <td className="py-3 px-4 text-left">
                             <div className="flex items-center gap-3">
                               <button
                                 type="button"
@@ -1015,22 +1015,22 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
                               </div>
                             </div>
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
                             {fmtMoney(it.earning)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-rose-500 dark:text-rose-400 whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-semibold text-rose-500 dark:text-rose-400 whitespace-nowrap">
                             {fmtMoney(it.deduction, true)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-sky-600 dark:text-sky-400 whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-semibold text-sky-600 dark:text-sky-400 whitespace-nowrap">
                             {fmtMoney(it.netSalary)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-amber-600 dark:text-amber-400 whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-semibold text-amber-600 dark:text-amber-400 whitespace-nowrap">
                             {fmtMoney(it.advancePayment, true)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                          <td className="py-3 px-4 text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                             {fmtMoney(it.netPayable)}
                           </td>
-                          <td className="py-3 px-4 text-center">
+                          <td className="py-3 px-4 text-left">
                             <div className="inline-flex items-center gap-2">
                               <button
                                 type="button"
@@ -1058,55 +1058,55 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
                           <tr>
                             <td colSpan={7} className="p-3 bg-[#FAF8F4] dark:bg-[#080B11]">
                               {activeTab === "salaried" ? (
-                                <div className="rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] overflow-hidden">
+                                <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-hidden">
                                   <table className="w-full text-left border-collapse text-xs">
                                     <thead>
-                                      <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE]/70 dark:bg-[#0D1322] text-[10px] font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-                                        <th className="py-2.5 px-4 w-12">No</th>
-                                        <th className="py-2.5 px-4">Particular</th>
-                                        <th className="py-2.5 px-4 text-right">Hours</th>
-                                        <th className="py-2.5 px-4 text-right">Rate</th>
-                                        <th className="py-2.5 px-4 text-right">Amount</th>
-                                      </tr>
-                                    </thead>
-                                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-4 w-12 text-left">No</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Particular</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Hours</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Rate</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Amount</th>
+ </tr>
+ </thead>
+                                    <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                                       <tr className="bg-[#FEFAEE]/40 dark:bg-[#0D1322] font-bold">
                                         <td colSpan={4} className="py-2 px-4 text-[#6A4D1D] dark:text-[#E8C16D]">
                                           Earning
                                         </td>
-                                        <td className="py-2 px-4 text-right font-mono text-[#B88728] dark:text-[#E8C16D]">
+                                        <td className="py-2 px-4 text-left font-mono text-[#B88728] dark:text-[#E8C16D]">
                                           {fmtMoney(it.earning)}
                                         </td>
                                       </tr>
                                       <tr className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]">
-                                        <td className="py-2 px-4 font-mono text-slate-400">1</td>
-                                        <td className="py-2 px-4 text-[#0A0E1A] dark:text-white">
+                                        <td className="py-2 px-4 font-mono text-slate-400 text-left">1</td>
+                                        <td className="py-2 px-4 text-[#0A0E1A] dark:text-white text-left">
                                           Regular Pay
                                         </td>
-                                        <td className="py-2 px-4 text-right font-mono text-slate-500 dark:text-slate-300">
+                                        <td className="py-2 px-4 text-left font-mono text-slate-500 dark:text-slate-300">
                                           {it.salariedBreakdown?.regularHours ?? it.entries?.[0]?.qty ?? 0}
                                         </td>
-                                        <td className="py-2 px-4 text-right font-mono text-slate-500 dark:text-slate-300">
+                                        <td className="py-2 px-4 text-left font-mono text-slate-500 dark:text-slate-300">
                                           {fmtMoney(it.salariedBreakdown?.hourlyRate ?? it.entries?.[0]?.rate ?? 0)}
                                         </td>
-                                        <td className="py-2 px-4 text-right font-mono font-semibold text-[#0A0E1A] dark:text-slate-200">
+                                        <td className="py-2 px-4 text-left font-mono font-semibold text-[#0A0E1A] dark:text-slate-200">
                                           {fmtMoney(it.salariedBreakdown?.regularPay ?? it.earning)}
                                         </td>
                                       </tr>
                                       {(it.salariedBreakdown?.otHours ?? 0) > 0 ||
                                       (it.salariedBreakdown?.otPay ?? 0) > 0 ? (
                                         <tr className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]">
-                                          <td className="py-2 px-4 font-mono text-slate-400">2</td>
-                                          <td className="py-2 px-4 text-[#0A0E1A] dark:text-white">
+                                          <td className="py-2 px-4 font-mono text-slate-400 text-left">2</td>
+                                          <td className="py-2 px-4 text-[#0A0E1A] dark:text-white text-left">
                                             Base OT Pay
                                           </td>
-                                          <td className="py-2 px-4 text-right font-mono text-slate-500 dark:text-slate-300">
+                                          <td className="py-2 px-4 text-left font-mono text-slate-500 dark:text-slate-300">
                                             {it.salariedBreakdown?.otHours ?? 0}
                                           </td>
-                                          <td className="py-2 px-4 text-right font-mono text-slate-500 dark:text-slate-300">
+                                          <td className="py-2 px-4 text-left font-mono text-slate-500 dark:text-slate-300">
                                             {fmtMoney(it.salariedBreakdown?.otRate ?? 0)}
                                           </td>
-                                          <td className="py-2 px-4 text-right font-mono font-semibold text-[#0A0E1A] dark:text-slate-200">
+                                          <td className="py-2 px-4 text-left font-mono font-semibold text-[#0A0E1A] dark:text-slate-200">
                                             {fmtMoney(it.salariedBreakdown?.otPay ?? 0)}
                                           </td>
                                         </tr>
@@ -1115,15 +1115,15 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
                                         <td colSpan={4} className="py-2 px-4 text-slate-600 dark:text-slate-300">
                                           Deduction
                                         </td>
-                                        <td className="py-2 px-4 text-right font-mono text-rose-500 dark:text-rose-400">
+                                        <td className="py-2 px-4 text-left font-mono text-rose-500 dark:text-rose-400">
                                           - {fmtMoney(it.deduction)}
                                         </td>
                                       </tr>
-                                      <tr className="bg-[#FAF8F4]/70 dark:bg-[#0B0F1A] font-bold">
+                                      <tr className="bg-[#FAF8F4]/70 dark:bg-[#080B11] font-bold">
                                         <td colSpan={4} className="py-2 px-4 text-[#0A0E1A] dark:text-slate-200">
                                           Final Salary
                                         </td>
-                                        <td className="py-2 px-4 text-right font-mono text-[#0A0E1A] dark:text-white">
+                                        <td className="py-2 px-4 text-left font-mono text-[#0A0E1A] dark:text-white">
                                           {fmtMoney(it.netSalary)}
                                         </td>
                                       </tr>
@@ -1131,7 +1131,7 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
                                         <td colSpan={4} className="py-2 px-4 text-[#B88728] dark:text-[#E8C16D]">
                                           Net Payable
                                         </td>
-                                        <td className="py-2 px-4 text-right font-mono text-[#B88728] dark:text-[#E8C16D]">
+                                        <td className="py-2 px-4 text-left font-mono text-[#B88728] dark:text-[#E8C16D]">
                                           {fmtMoney(it.netPayable)}
                                         </td>
                                       </tr>
@@ -1139,7 +1139,7 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
                                   </table>
                                 </div>
                               ) : (
-                                <div className="rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] overflow-hidden">
+                                <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-hidden">
                                   <div className="px-4 py-2 border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE]/70 dark:bg-[#0D1322] flex items-center justify-between">
                                     <div className="flex items-center gap-2 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
                                       <TrendingUp className="w-3.5 h-3.5" />
@@ -1153,40 +1153,40 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
                                     </div>
                                   </div>
 
-                                  <table className="w-full text-left border-collapse text-xs">
+                                  <table className="w-full text-left border-collapse text-xs font-sans">
                                     <thead>
-                                      <tr className="border-b border-[#E7E0D2] dark:border-white/[0.06] text-[10px] font-bold uppercase tracking-wider text-[#6A4D1D]/80 dark:text-[#E8C16D]/80">
-                                        <th className="py-2 px-4">Date</th>
-                                        <th className="py-2 px-4">Lot No</th>
-                                        <th className="py-2 px-4">Product SKU</th>
-                                        <th className="py-2 px-4">Department</th>
-                                        <th className="py-2 px-4">Process Name</th>
-                                        <th className="py-2 px-4 text-right">Qty</th>
-                                        <th className="py-2 px-4 text-right">Rate</th>
-                                        <th className="py-2 px-4 text-right">Amount</th>
-                                      </tr>
-                                    </thead>
-                                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05]">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.06] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D]/80 dark:text-[#E8C16D]/80 bg-[#FEFAEE] dark:bg-[#080B11]">
+ <th className="py-2.5 sm:py-3 px-4 text-left">Date</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Lot No</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Product SKU</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Department</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Process Name</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Qty</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Rate</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left">Amount</th>
+ </tr>
+ </thead>
+                                    <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                                       {entries.map((e, eIdx) => (
                                         <tr key={eIdx} className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]">
-                                          <td className="py-2 px-4 font-mono text-slate-500 dark:text-slate-300">
+                                          <td className="py-2 px-4 font-mono text-slate-500 dark:text-slate-300 text-left">
                                             {e.date}
                                           </td>
-                                          <td className="py-2 px-4 font-mono text-[#0A0E1A] dark:text-slate-200">
+                                          <td className="py-2 px-4 font-mono text-[#0A0E1A] dark:text-slate-200 text-left">
                                             {e.lotNo}
                                           </td>
-                                          <td className="py-2 px-4 text-[#0A0E1A] dark:text-white">
+                                          <td className="py-2 px-4 text-[#0A0E1A] dark:text-white text-left">
                                             {e.sku}
                                           </td>
-                                          <td className="py-2 px-4">
+                                          <td className="py-2 px-4 text-left">
                                             <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border border-[#E8C16D]/30 bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#6A4D1D] dark:text-[#E8C16D]">
                                               {e.department}
                                             </span>
                                           </td>
-                                          <td className="py-2 px-4 text-slate-500 dark:text-slate-300">
+                                          <td className="py-2 px-4 text-slate-500 dark:text-slate-300 text-left">
                                             {e.processName}
                                           </td>
-                                          <td className="py-2 px-4 text-right font-mono">
+                                          <td className="py-2 px-4 text-left font-mono">
                                             <div className="font-semibold text-[#0A0E1A] dark:text-white">
                                               {e.qty}
                                             </div>
@@ -1194,10 +1194,10 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
                                               {e.unit}
                                             </div>
                                           </td>
-                                          <td className="py-2 px-4 text-right font-mono text-slate-500 dark:text-slate-300">
+                                          <td className="py-2 px-4 text-left font-mono text-slate-500 dark:text-slate-300">
                                             {fmtMoney(e.rate)}
                                           </td>
-                                          <td className="py-2 px-4 text-right font-mono font-semibold text-[#B88728] dark:text-[#E8C16D]">
+                                          <td className="py-2 px-4 text-left font-mono font-semibold text-[#B88728] dark:text-[#E8C16D]">
                                             {fmtMoney(e.amount)}
                                           </td>
                                         </tr>
@@ -1218,44 +1218,44 @@ export default function RemunerationSalaryDetailView({ id }: { id: string }) {
               {/* Grand Total Footer Row */}
               {filteredItems.length > 0 && (
                 <tfoot>
-                  <tr className="border-t-2 border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE]/60 dark:bg-[#080B11] text-xs font-bold">
-                    <td className="py-3 px-4 uppercase tracking-wider text-slate-500 dark:text-slate-300">
+                  <tr className="border-t-2 border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE]/60 dark:bg-[#080B11] text-xs sm:text-sm font-bold">
+                    <td className="py-3 px-4 uppercase tracking-wider text-slate-500 dark:text-slate-300 text-left">
                       GRAND TOTAL ({filteredItems.length} PARTIES)
                     </td>
-                    <td className="py-3 px-4 text-right font-mono">
-                      <div className="text-[10px] font-normal text-slate-400">
+                    <td className="py-3 px-4 text-left font-mono">
+                      <div className="text-xs sm:text-sm font-normal text-slate-400">
                         Earnings
                       </div>
                       <div className="text-emerald-600 dark:text-emerald-400">
                         {fmtMoney(totals.earning)}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono">
-                      <div className="text-[10px] font-normal text-slate-400">
+                    <td className="py-3 px-4 text-left font-mono">
+                      <div className="text-xs sm:text-sm font-normal text-slate-400">
                         Deductions
                       </div>
                       <div className="text-rose-500 dark:text-rose-400">
                         {fmtMoney(totals.deduction, true)}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono">
-                      <div className="text-[10px] font-normal text-slate-400">
+                    <td className="py-3 px-4 text-left font-mono">
+                      <div className="text-xs sm:text-sm font-normal text-slate-400">
                         Net Salary
                       </div>
                       <div className="text-sky-600 dark:text-sky-400">
                         {fmtMoney(totals.netSalary)}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono">
-                      <div className="text-[10px] font-normal text-slate-400">
+                    <td className="py-3 px-4 text-left font-mono">
+                      <div className="text-xs sm:text-sm font-normal text-slate-400">
                         Advance Payment
                       </div>
                       <div className="text-amber-600 dark:text-amber-400">
                         {fmtMoney(totals.advancePayment, true)}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono">
-                      <div className="text-[10px] font-normal text-slate-400">
+                    <td className="py-3 px-4 text-left font-mono">
+                      <div className="text-xs sm:text-sm font-normal text-slate-400">
                         Net Payable
                       </div>
                       <div className="text-[#B88728] dark:text-[#E8C16D]">

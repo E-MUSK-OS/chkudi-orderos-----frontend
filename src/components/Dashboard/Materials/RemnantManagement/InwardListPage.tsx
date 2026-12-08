@@ -13,11 +13,13 @@ import {
   Plus,
   RotateCw,
   Search,
+  ShoppingBasket,
   SlidersHorizontal,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import SearchBar from "@/components/ui/SearchBar";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import { OpeningStockColumnOption } from "../StockManagement/components/OpeningStockFilters";
 import InwardTable, { InwardSortConfig } from "./components/InwardTable";
@@ -212,20 +214,25 @@ export default function InwardListPage() {
       <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full min-h-[calc(100dvh-135px)] xl:h-[calc(100dvh-135px)] xl:min-h-[520px] xl:overflow-hidden">
         {/* Header Card */}
         <div className="shrink-0">
-          <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 lg:p-7 shadow-sm">
+          <section className="relative rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="space-y-1 min-w-0">
-                <h1 className="text-xl sm:text-2xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
-                  Inward [ Basket ]
-                </h1>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-                  Basket Management - Inward
-                </p>
+              <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                  <ShoppingBasket className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+                </div>
+                <div className="min-w-0 space-y-1.5">
+                  <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
+                    Inward [ Basket ]
+                  </h1>
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                    Basket Management - Inward
+                  </p>
+                </div>
               </div>
 
               <Link
                 href="/dashboard/inventory/material/remnant-management/inward/create"
-                className="inline-flex w-full sm:w-auto min-h-[38px] sm:h-11 items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
+                className="w-full sm:w-auto inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <Plus className="h-4 w-4 shrink-0" />
                 <span>Create</span>
@@ -235,35 +242,20 @@ export default function InwardListPage() {
         </div>
 
         {/* Filter Bar (Global search + Source + Columns + Table Options) */}
-        <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto flex-1 min-w-0">
-            <div className="relative w-full sm:w-56 md:w-72 min-w-0">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#E8C16D] pointer-events-none" />
-              <input aria-label="Global search"
-                type="search"
-                name="remnant-inward-global-search"
-                autoComplete="off"
-                value={filters.search}
-                onChange={(e) =>
-                  setFilters((p) => ({ ...p, search: e.target.value, page: 1 }))
-                }
-                placeholder="Global search..."
-                className="w-full h-10 pl-10 pr-8 text-xs font-medium rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D]"
-              />
-              {filters.search && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setFilters((p) => ({ ...p, search: "", page: 1 }))
-                  }
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
+        <div className="relative shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+          <SearchBar
+            name="remnant-inward-global-search"
+            value={filters.search}
+            onChange={(val) =>
+              setFilters((p) => ({ ...p, search: val, page: 1 }))
+            }
+            placeholder="Global search..."
+            ariaLabel="Global search"
+            className="w-full md:w-52 lg:w-72 min-w-0 flex-initial"
+          />
 
-            <div className="w-full sm:w-40 shrink-0">
+          <div className="flex flex-col min-[375px]:flex-row min-[375px]:items-center gap-2 w-full md:flex-1 min-w-0">
+            <div className="w-full min-[375px]:flex-1 md:flex-none md:w-36 lg:w-40 min-w-0">
               <ThemeSelectDropdown
                 value={filters.source}
                 onChange={(v) =>
@@ -275,29 +267,29 @@ export default function InwardListPage() {
                 ]}
                 placeholder="Source"
                 className="w-full"
-                buttonClassName="w-full h-10 px-3 text-xs rounded-xl sm:rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 usePortal
               />
             </div>
-          </div>
 
-          <div className="flex items-center justify-end gap-2 w-full sm:w-auto shrink-0">
-            <div ref={columnsRef} className="relative">
-              <button
-                type="button"
-                onClick={() => {
-                  setColumnsOpen((o) => !o);
-                  setSettingsOpen(false);
-                }}
-                className="h-10 px-3.5 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#FEFAEE] dark:hover:bg-white/[0.05] inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <Columns3 className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                Columns
-                <ChevronDown className="h-3.5 w-3.5 opacity-60" />
-              </button>
+            <div className="grid grid-cols-2 min-[375px]:flex items-center gap-2 shrink-0 md:ml-auto">
+              <div ref={columnsRef} className="static sm:relative w-full min-[375px]:w-auto">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setColumnsOpen((o) => !o);
+                    setSettingsOpen(false);
+                  }}
+                  title="Columns"
+                  className="w-full min-[375px]:w-10 min-[425px]:w-auto inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 px-3 min-[375px]:px-0 min-[425px]:px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#FEFAEE] dark:hover:bg-white/[0.05] cursor-pointer"
+                >
+                  <Columns3 className="h-4 w-4 min-[425px]:h-3.5 min-[425px]:w-3.5 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
+                  <span className="inline min-[375px]:hidden min-[425px]:inline">Columns</span>
+                  <ChevronDown className="hidden min-[425px]:block h-3.5 w-3.5 opacity-60" />
+                </button>
 
               {columnsOpen && (
-                <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#131926] p-2 shadow-xl z-40 space-y-1">
+                <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 w-auto sm:w-56 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#131926] p-2 shadow-xl z-40 space-y-1">
                   <div className="flex items-center justify-between px-2 py-1 border-b border-[#F0EAE0] dark:border-white/[0.08]">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       Visible Columns
@@ -339,24 +331,25 @@ export default function InwardListPage() {
               )}
             </div>
 
-            <div ref={settingsRef} className="relative">
+            <div ref={settingsRef} className="static sm:relative w-full min-[375px]:w-auto">
               <button
                 type="button"
                 onClick={() => {
                   setSettingsOpen((o) => !o);
                   setColumnsOpen(false);
                 }}
-                className="relative inline-flex items-center justify-center h-10 w-10 rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.04] transition-colors shadow-xs cursor-pointer"
+                className="relative w-full min-[375px]:w-10 sm:min-[375px]:w-11 inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3 min-[375px]:px-0 rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.04] transition-colors shadow-xs cursor-pointer"
                 title="Table Options"
               >
-                <SlidersHorizontal className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
+                <SlidersHorizontal className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451] shrink-0" />
+                <span className="inline min-[375px]:hidden">Filters</span>
                 {(hasActiveSorting || hasActivePinning || showSumRow || hasResettable) && (
                   <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#B88728] dark:bg-[#E8C16D]" />
                 )}
               </button>
 
               {settingsOpen && (
-                <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 z-50">
+                <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 w-auto sm:w-48 rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 z-50">
                   {[
                     {
                       key: "sort",
@@ -440,6 +433,7 @@ export default function InwardListPage() {
                 </div>
               )}
             </div>
+          </div>
           </div>
         </div>
 

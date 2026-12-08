@@ -17,6 +17,7 @@ import {
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
 import { toast } from "sonner";
+import SearchBar from "@/components/ui/SearchBar";
 
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import { usePagePermissions } from "@/utils/pagePermissions";
@@ -310,38 +311,20 @@ export default function ProductToolbar({
     <>
       <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] bg-white p-3 sm:p-4 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 sm:gap-4 dark:border-white/[0.08] dark:bg-[#0F1626]">
         {/* Left side: Searchbar matching OrderOS theme */}
-        <div className="w-full xl:w-auto xl:max-w-md xl:flex-1 transition-all">
-          <div className="group flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-3.5 sm:px-4 h-9 sm:h-10 shadow-xs transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30 focus-within:bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] dark:hover:border-[#F5C451]/50 dark:focus-within:border-[#F5C451] dark:focus-within:ring-[#F5C451]/30 dark:focus-within:bg-[#0B0F17]">
-            <div className="grid h-5 w-5 sm:h-6 sm:w-6 place-items-center rounded-md bg-[#FFF9EC] text-[#B88728] shrink-0 border border-[#E8C16D]/30 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:border-[#F5C451]/30">
-              <Search className="h-3.5 w-3.5" />
-            </div>
-            <input aria-label="Input field"
-              type="text"
-              placeholder={
-                importType === "asin"
-                  ? "Search ASIN, SKU, Rack..."
-                  : importType === "myntra"
-                    ? "Search Myntra SKU, Seller SKU, Rack..."
-                    : importType === "flipkart"
-                      ? "Search FSN, SKU, Rack..."
-                      : "Search Product / SKU..."
-              }
-              value={search}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0A0E1A] placeholder:font-normal placeholder:text-slate-400 outline-none dark:text-white dark:placeholder:text-slate-500"
-            />
-            {search && (
-              <button
-                type="button"
-                onClick={() => onSearchChange("")}
-                className="grid h-5 w-5 place-items-center rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 transition cursor-pointer shrink-0 dark:text-slate-500 dark:hover:bg-red-500/15 dark:hover:text-red-400"
-                title="Clear search"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-        </div>
+        <SearchBar
+          value={search}
+          onChange={onSearchChange}
+          placeholder={
+            importType === "asin"
+              ? "Search ASIN, SKU, Rack..."
+              : importType === "myntra"
+                ? "Search Myntra SKU, Seller SKU, Rack..."
+                : importType === "flipkart"
+                  ? "Search FSN, SKU, Rack..."
+                  : "Search Product / SKU..."
+          }
+          className="w-full xl:w-auto xl:max-w-md xl:flex-1 transition-all"
+        />
 
         {/* Right side: Filters & Actions */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full xl:w-auto">
@@ -352,7 +335,7 @@ export default function ProductToolbar({
             onChange={(val) => onStatusChange(val)}
             options={statusOptions}
             className="flex-1 sm:flex-initial min-w-[140px]"
-            buttonClassName="w-full sm:w-auto justify-between sm:justify-start rounded-full h-9 sm:h-10 px-3.5 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0B0F17] border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50"
+            buttonClassName="w-full sm:w-auto justify-between sm:justify-start rounded-2xl h-10 sm:h-11 px-3.5 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0B0F17] border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50"
             icon={<Boxes className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />}
           />
 
@@ -364,7 +347,7 @@ export default function ProductToolbar({
               onChange={(val) => onCategoryChange(val)}
               options={categoryOptions}
               className="flex-1 sm:flex-initial min-w-[140px]"
-              buttonClassName="w-full sm:w-auto justify-between sm:justify-start rounded-full h-9 sm:h-10 px-3.5 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0B0F17] border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50"
+              buttonClassName="w-full sm:w-auto justify-between sm:justify-start rounded-2xl h-10 sm:h-11 px-3.5 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0B0F17] border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50"
               icon={<Layers className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />}
             />
           )}
@@ -377,7 +360,7 @@ export default function ProductToolbar({
               onChange={(val) => onBrandChange(val)}
               options={brandOptions}
               className="flex-1 sm:flex-initial min-w-[140px]"
-              buttonClassName="w-full sm:w-auto justify-between sm:justify-start rounded-full h-9 sm:h-10 px-3.5 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0B0F17] border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50"
+              buttonClassName="w-full sm:w-auto justify-between sm:justify-start rounded-2xl h-10 sm:h-11 px-3.5 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0B0F17] border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50"
               icon={<Sparkles className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />}
             />
           )}
@@ -390,7 +373,7 @@ export default function ProductToolbar({
               onChange={(val) => onMarketplaceChange(val)}
               options={marketplaceOptions}
               className="flex-1 sm:flex-initial min-w-[140px]"
-              buttonClassName="w-full sm:w-auto justify-between sm:justify-start rounded-full h-9 sm:h-10 px-3.5 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0B0F17] border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50"
+              buttonClassName="w-full sm:w-auto justify-between sm:justify-start rounded-2xl h-10 sm:h-11 px-3.5 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0B0F17] border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50"
               icon={<Store className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />}
             />
           )}
@@ -406,7 +389,7 @@ export default function ProductToolbar({
                 ? "w-[calc(100%-44px)] sm:w-auto min-w-[calc(100%-44px)] sm:min-w-[140px] flex-1 sm:flex-initial"
                 : "flex-1 sm:flex-initial min-w-[140px]"
             }
-            buttonClassName="w-full sm:w-auto justify-between sm:justify-start rounded-full h-9 sm:h-10 px-3.5 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0B0F17] border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50"
+            buttonClassName="w-full sm:w-auto justify-between sm:justify-start rounded-2xl h-10 sm:h-11 px-3.5 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0B0F17] border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50"
             icon={<FileSpreadsheet className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />}
           />
 
@@ -419,7 +402,7 @@ export default function ProductToolbar({
                   window.location.href = "/dashboard/settings/upload-excel?tab=product";
                 }}
                 disabled={isImporting}
-                className="order-1 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-4 h-9 sm:h-10 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all shadow-xs cursor-pointer hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] disabled:opacity-50"
+                className="order-1 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-4 h-10 sm:h-11 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all shadow-xs cursor-pointer hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] disabled:opacity-50"
                 title="Upload Excel"
               >
                 <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF3D6] text-[#B88728] shrink-0 dark:bg-[#E8C16D]/20 dark:text-[#E8C16D]">
@@ -432,7 +415,7 @@ export default function ProductToolbar({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isImporting}
-                className="order-1 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-4 h-9 sm:h-10 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all shadow-xs cursor-pointer hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] disabled:opacity-50"
+                className="order-1 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-4 h-10 sm:h-11 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all shadow-xs cursor-pointer hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] disabled:opacity-50"
                 title={`Import ${importType === "asin" ? "ASIN" : importType === "myntra" ? "Myntra" : importType === "flipkart" ? "Flipkart" : "Product"} Excel`}
               >
                 <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF3D6] text-[#B88728] shrink-0 dark:bg-[#E8C16D]/20 dark:text-[#E8C16D]">
@@ -448,7 +431,7 @@ export default function ProductToolbar({
             <button
               type="button"
               onClick={handleDownloadData}
-              className="order-2 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] px-3.5 sm:px-4 h-9 sm:h-10 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#FFF3D6] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer dark:border-[#F5C451]/50 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:ring-[#F5C451]/20 dark:hover:bg-[#F5C451]/25"
+              className="order-2 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] px-3.5 sm:px-4 h-10 sm:h-11 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#FFF3D6] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer dark:border-[#F5C451]/50 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:ring-[#F5C451]/20 dark:hover:bg-[#F5C451]/25"
               title={
                 importType === "product" && selectedCount > 0
                   ? `Export ${selectedCount} selected product(s)`
@@ -468,7 +451,7 @@ export default function ProductToolbar({
             <button
               type="button"
               onClick={handleDownloadDemoSheet}
-              className="order-2 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-4 h-9 sm:h-10 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all shadow-xs cursor-pointer hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98]"
+              className="order-2 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-4 h-10 sm:h-11 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all shadow-xs cursor-pointer hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98]"
               title="Download demo Excel sheet"
             >
               <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF3D6] text-[#B88728] shrink-0 dark:bg-[#E8C16D]/20 dark:text-[#E8C16D]">
@@ -482,7 +465,7 @@ export default function ProductToolbar({
           <button
             type="button"
             onClick={onRefresh}
-            className="inline-flex items-center justify-center h-9 sm:h-10 w-9 sm:w-10 rounded-full border border-slate-200 bg-slate-50/80 hover:bg-slate-100 text-slate-700 transition-all shadow-xs active:scale-[0.98] cursor-pointer shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
+            className="inline-flex items-center justify-center h-10 sm:h-11 w-9 sm:w-10 rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-100 text-slate-700 transition-all shadow-xs active:scale-[0.98] cursor-pointer shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
             title="Refresh"
           >
             <RotateCw className="h-3.5 w-3.5 sm:h-4 sm:w-4" />

@@ -499,7 +499,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
                 value={challanNo}
                 readOnly
                 placeholder="Challan No"
-                className="flex-1 min-w-0 h-9 sm:h-10 px-3 text-xs sm:text-sm font-bold bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] rounded-xl sm:rounded-2xl text-[#B88728] dark:text-[#E8C16D] outline-none font-mono text-center shadow-2xs cursor-default select-all"
+                className="flex-1 min-w-0 h-10 sm:h-11 px-3 text-xs sm:text-sm font-bold bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] rounded-2xl text-[#B88728] dark:text-[#E8C16D] outline-none font-mono text-center shadow-2xs cursor-default select-all"
                 title="Challan No (Auto-generated)"
               />
             </div>
@@ -517,7 +517,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
                   placeholder="YYYY-MM-DD"
                   dateFormat="yyyy-MM-dd"
                   className="w-full"
-                  buttonClassName="w-full h-9 sm:h-10 px-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="w-full h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
             </div>
@@ -533,7 +533,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
                   onChange={setSalesFor}
                   options={salesForOptions}
                   className="w-full"
-                  buttonClassName="w-full h-9 sm:h-10 px-2.5 sm:px-3 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="w-full h-10 sm:h-11 px-2.5 sm:px-3 text-xs sm:text-sm font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   menuClassName="min-w-[150px]"
                 />
               </div>
@@ -566,7 +566,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
                       }
                     }}
                     placeholder="Enter custom..."
-                    className="h-9 sm:h-10 px-2.5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-[#E8C16D] rounded-xl sm:rounded-2xl text-[#0A0E1A] dark:text-white outline-none flex-1 min-w-0"
+                    className="h-10 sm:h-11 px-2.5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-[#E8C16D] rounded-2xl text-[#0A0E1A] dark:text-white outline-none flex-1 min-w-0"
                   />
                   <button
                     type="button"
@@ -578,7 +578,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
                         setCustomChallanFor("");
                       }
                     }}
-                    className="h-9 sm:h-10 px-2.5 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs shrink-0"
+                    className="h-10 sm:h-11 px-2.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs shrink-0"
                   >
                     Add
                   </button>
@@ -588,7 +588,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
                       setIsOtherChallanForActive(false);
                       setCustomChallanFor("");
                     }}
-                    className="h-9 sm:h-10 px-2 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] text-slate-500 shrink-0"
+                    className="h-10 sm:h-11 px-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] text-slate-500 shrink-0"
                   >
                     <X size={15} />
                   </button>
@@ -610,7 +610,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
                     }}
                     options={challanForOptions}
                     className="w-full"
-                    buttonClassName="w-full h-9 sm:h-10 px-2.5 sm:px-3 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                    buttonClassName="w-full h-10 sm:h-11 px-2.5 sm:px-3 text-xs sm:text-sm font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                     menuClassName="min-w-[170px]"
                   />
                 </div>
@@ -632,7 +632,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
                   options={refPartyOptions}
                   placeholder="Select ref. party"
                   className="w-full"
-                  buttonClassName="w-full h-9 sm:h-10 px-2.5 sm:px-3 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="w-full h-10 sm:h-11 px-2.5 sm:px-3 text-xs sm:text-sm font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   menuClassName="min-w-[180px]"
                 />
               </div>
@@ -648,7 +648,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
                 value={challanRefNo}
                 onChange={(e) => setChallanRefNo(e.target.value)}
                 placeholder="Ref. Challan No."
-                className="flex-1 min-w-0 h-9 sm:h-10 px-2.5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-xl sm:rounded-2xl text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D] outline-none font-mono"
+                className="flex-1 min-w-0 h-10 sm:h-11 px-2.5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D] outline-none font-mono"
               />
             </div>
 
@@ -670,7 +670,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
                   options={companyOptions}
                   placeholder="Select Company"
                   className="w-full"
-                  buttonClassName="w-full h-9 sm:h-10 px-2.5 sm:px-3 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="w-full h-10 sm:h-11 px-2.5 sm:px-3 text-xs sm:text-sm font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   menuClassName="min-w-[200px]"
                 />
               </div>
@@ -698,7 +698,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
                       : "Select Branch"
                   }
                   className="w-full"
-                  buttonClassName="w-full h-9 sm:h-10 px-2.5 sm:px-3 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                  buttonClassName="w-full h-10 sm:h-11 px-2.5 sm:px-3 text-xs sm:text-sm font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white disabled:opacity-50 disabled:cursor-not-allowed"
                   menuClassName="min-w-[180px]"
                 />
               </div>
@@ -709,7 +709,7 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
               <button
                 type="button"
                 onClick={() => setIsDrawerOpen(true)}
-                className={`w-full lg:w-auto inline-flex items-center justify-center gap-2 h-9 sm:h-10 px-4 sm:px-5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer ${selectedParty
+                className={`w-full lg:w-auto inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-4 sm:px-5 rounded-2xl text-xs sm:text-sm font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer ${selectedParty
                   ? "bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] text-[#B88728] dark:text-[#E8C16D] ring-2 ring-[#E8C16D]/30"
                   : "border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20"
                   }`}

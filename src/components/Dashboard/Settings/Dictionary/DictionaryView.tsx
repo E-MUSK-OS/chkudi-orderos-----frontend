@@ -5,6 +5,7 @@ import { BookOpen, Eye, Save, Search, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import Modal from "@/components/ui/Modal";
+import SearchBar from "@/components/ui/SearchBar";
 import ThemeSelectDropdown, { ThemeSelectOption } from "@/components/ui/ThemeSelectDropdown";
 import {
   DictionaryEntry,
@@ -166,13 +167,13 @@ export default function DictionaryView() {
     <DashboardLayout title="Dictionary">
       <div className="p-4 sm:p-6 space-y-4">
         {/* Header Card */}
-        <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-4 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="grid h-10 w-10 place-items-center rounded-full bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
               <BookOpen className="h-5 w-5" />
             </div>
-            <div className="min-w-0">
-              <h1 className="text-base sm:text-xl font-bold text-[#0A0E1A] dark:text-white leading-snug">
+            <div className="min-w-0 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 Dictionary
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -195,7 +196,7 @@ export default function DictionaryView() {
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value)}
                 placeholder="Pincode"
-                className="w-full sm:w-56 h-9 px-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="w-full sm:w-56 h-10 sm:h-11 px-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
               <ThemeSelectDropdown
                 value={pincodeState}
@@ -205,7 +206,7 @@ export default function DictionaryView() {
                 searchable
                 searchPlaceholder="Search state..."
                 className="w-full sm:w-56"
-                buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
+                buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
               <button
                 type="button"
@@ -220,7 +221,7 @@ export default function DictionaryView() {
                     }
                   )
                 }
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{savingType === "PINCODE_STATE" ? "Saving..." : "Save"}</span>
@@ -242,14 +243,14 @@ export default function DictionaryView() {
                 searchable
                 searchPlaceholder="Search marketplace..."
                 className="w-full sm:w-56"
-                buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
+                buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
               <input aria-label="2. Add Marketplace Invoice Prefix"
                 type="text"
                 value={invoicePrefix}
                 onChange={(e) => setInvoicePrefix(e.target.value)}
                 placeholder="Invoice Prefix"
-                className="w-full sm:w-56 h-9 px-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="w-full sm:w-56 h-10 sm:h-11 px-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
               <button
                 type="button"
@@ -264,7 +265,7 @@ export default function DictionaryView() {
                     }
                   )
                 }
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>
@@ -274,7 +275,7 @@ export default function DictionaryView() {
               <button
                 type="button"
                 onClick={() => setViewModalType("MARKETPLACE_PREFIX")}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
               >
                 <Eye className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                 <span>View</span>
@@ -294,14 +295,14 @@ export default function DictionaryView() {
                 options={amazonFeeOptions}
                 placeholder="Select Fee Type"
                 className="w-full sm:w-56"
-                buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
+                buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
               <input aria-label="3. Add Amazon Payment Description."
                 type="text"
                 value={paymentDescription}
                 onChange={(e) => setPaymentDescription(e.target.value)}
                 placeholder="New Payment Description"
-                className="w-full sm:w-56 h-9 px-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="w-full sm:w-56 h-10 sm:h-11 px-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
               <button
                 type="button"
@@ -315,7 +316,7 @@ export default function DictionaryView() {
                     }
                   )
                 }
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>
@@ -339,21 +340,21 @@ export default function DictionaryView() {
                 searchable
                 searchPlaceholder="Search marketplace..."
                 className="w-full sm:w-56"
-                buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
+                buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
               <input aria-label="4. Add Marketplace Commission Invoice Particular."
                 type="text"
                 value={particulars}
                 onChange={(e) => setParticulars(e.target.value)}
                 placeholder="Particulars"
-                className="w-full sm:w-44 h-9 px-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="w-full sm:w-44 h-10 sm:h-11 px-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
               <input aria-label="4. Add Marketplace Commission Invoice Particular."
                 type="text"
                 value={hsnCode}
                 onChange={(e) => setHsnCode(e.target.value)}
                 placeholder="HSN Code"
-                className="w-full sm:w-32 h-9 px-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="w-full sm:w-32 h-10 sm:h-11 px-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
               <input aria-label="4. Add Marketplace Commission Invoice Particular."
                 type="number"
@@ -361,7 +362,7 @@ export default function DictionaryView() {
                 step="any"
                 value={gstRate}
                 onChange={(e) => setGstRate(e.target.value)}
-                className="w-full sm:w-24 h-9 px-3 text-right font-mono text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="w-full sm:w-24 h-10 sm:h-11 px-3 text-right font-mono text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
               <button
                 type="button"
@@ -383,7 +384,7 @@ export default function DictionaryView() {
                     }
                   )
                 }
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>
@@ -397,7 +398,7 @@ export default function DictionaryView() {
                 onClick={() =>
                   setViewModalType("MARKETPLACE_COMMISSION_PARTICULAR")
                 }
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
               >
                 <Eye className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                 <span>View</span>
@@ -416,7 +417,7 @@ export default function DictionaryView() {
                 value={ocMarketplaceState}
                 onChange={(e) => setOcMarketplaceState(e.target.value)}
                 placeholder="Marketplace State"
-                className="w-full sm:w-56 h-9 px-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="w-full sm:w-56 h-10 sm:h-11 px-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
               <ThemeSelectDropdown
                 value={ocMappedState}
@@ -426,7 +427,7 @@ export default function DictionaryView() {
                 searchable
                 searchPlaceholder="Search state..."
                 className="w-full sm:w-56"
-                buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
+                buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
               />
               <button
                 type="button"
@@ -441,7 +442,7 @@ export default function DictionaryView() {
                     }
                   )
                 }
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>
@@ -485,53 +486,49 @@ export default function DictionaryView() {
               })}
             </div>
 
-            <div className="relative w-full sm:w-56">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input aria-label="Search saved entries"
-                type="text"
-                value={tableSearch}
-                onChange={(e) => setTableSearch(e.target.value)}
-                placeholder="Search saved entries..."
-                className="w-full h-8 pl-8 pr-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
-              />
-            </div>
+            <SearchBar
+              value={tableSearch}
+              onChange={setTableSearch}
+              placeholder="Search saved entries..."
+              className="w-full sm:w-56 flex-none"
+            />
           </div>
 
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse min-w-[640px]">
+            <table className="w-full text-left border-collapse min-w-[640px] font-sans">
               <thead>
-                <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
-                  <th className="py-2.5 px-3 text-center w-12">No.</th>
-                  <th className="py-2.5 px-3">
-                    {activeTab === "PINCODE_STATE"
-                      ? "Pincode"
-                      : activeTab === "AMAZON_PAYMENT_DESC"
-                      ? "Fee Type"
-                      : activeTab === "OC_MARKETPLACE_STATE"
-                      ? "Marketplace State"
-                      : activeTab === "MARKETPLACE_COMMISSION_PARTICULAR"
-                      ? "MarketplaceName"
-                      : "Marketplace"}
-                  </th>
-                  <th className="py-2.5 px-3">
-                    {activeTab === "PINCODE_STATE" || activeTab === "OC_MARKETPLACE_STATE"
-                      ? "State"
-                      : activeTab === "MARKETPLACE_PREFIX"
-                      ? "InvoicePrefix"
-                      : activeTab === "AMAZON_PAYMENT_DESC"
-                      ? "Payment Description"
-                      : "InvoiceParticulars"}
-                  </th>
-                  {activeTab === "MARKETPLACE_COMMISSION_PARTICULAR" && (
-                    <>
-                      <th className="py-2.5 px-3">HSNCode</th>
-                      <th className="py-2.5 px-3 text-right">TDSRate</th>
-                    </>
-                  )}
-                  <th className="py-2.5 px-3 text-center w-20">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">
+ {activeTab === "PINCODE_STATE"
+ ? "Pincode"
+ : activeTab === "AMAZON_PAYMENT_DESC"
+ ? "Fee Type"
+ : activeTab === "OC_MARKETPLACE_STATE"
+ ? "Marketplace State"
+ : activeTab === "MARKETPLACE_COMMISSION_PARTICULAR"
+ ? "MarketplaceName"
+ : "Marketplace"}
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">
+ {activeTab === "PINCODE_STATE" || activeTab === "OC_MARKETPLACE_STATE"
+ ? "State"
+ : activeTab === "MARKETPLACE_PREFIX"
+ ? "InvoicePrefix"
+ : activeTab === "AMAZON_PAYMENT_DESC"
+ ? "Payment Description"
+ : "InvoiceParticulars"}
+ </th>
+ {activeTab === "MARKETPLACE_COMMISSION_PARTICULAR" && (
+ <>
+ <th className="py-2.5 sm:py-3 px-3 text-left">HSNCode</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">TDSRate</th>
+ </>
+ )}
+ <th className="py-2.5 sm:py-3 px-3 text-left w-20">Action</th>
+ </tr>
+ </thead>
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                 {loading ? (
                   <tr>
                     <td
@@ -556,26 +553,26 @@ export default function DictionaryView() {
                       key={entry.id}
                       className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02] divide-x divide-[#E7E0D2]/40 dark:divide-white/[0.05]"
                     >
-                      <td className="py-2.5 px-3 text-center font-mono text-slate-500">
+                      <td className="py-2.5 px-3 text-left font-mono text-slate-500">
                         {idx + 1}
                       </td>
-                      <td className="py-2.5 px-3 font-medium text-[#0A0E1A] dark:text-white">
+                      <td className="py-2.5 px-3 font-medium text-[#0A0E1A] dark:text-white text-left">
                         {entry.key1}
                       </td>
-                      <td className="py-2.5 px-3 text-slate-700 dark:text-slate-200">
+                      <td className="py-2.5 px-3 text-slate-700 dark:text-slate-200 text-left">
                         {entry.value1}
                       </td>
                       {activeTab === "MARKETPLACE_COMMISSION_PARTICULAR" && (
                         <>
-                          <td className="py-2.5 px-3 font-mono text-slate-500 dark:text-slate-300">
+                          <td className="py-2.5 px-3 font-mono text-slate-500 dark:text-slate-300 text-left">
                             {entry.value2 || "-"}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono font-semibold text-[#B88728] dark:text-[#E8C16D]">
+                          <td className="py-2.5 px-3 text-left font-mono font-semibold text-[#B88728] dark:text-[#E8C16D]">
                             {Number(entry.numericValue || 0).toFixed(2)}
                           </td>
                         </>
                       )}
-                      <td className="py-2.5 px-3 text-center">
+                      <td className="py-2.5 px-3 text-left">
                         <button
                           type="button"
                           onClick={() => handleDelete(entry.id)}
@@ -606,29 +603,29 @@ export default function DictionaryView() {
         >
           <div className="space-y-3">
             <div className="max-h-[340px] overflow-y-auto custom-scrollbar rounded-xl border border-[#E7E0D2] dark:border-white/[0.08]">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full text-left border-collapse font-sans">
                 <thead className="sticky top-0 z-10">
-                  <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
-                    <th className="py-2.5 px-3">
-                      {viewModalType === "MARKETPLACE_PREFIX"
-                        ? "Marketplace"
-                        : "MarketplaceName"}
-                    </th>
-                    <th className="py-2.5 px-3">
-                      {viewModalType === "MARKETPLACE_PREFIX"
-                        ? "InvoicePrefix"
-                        : "InvoiceParticulars"}
-                    </th>
-                    {viewModalType === "MARKETPLACE_COMMISSION_PARTICULAR" && (
-                      <>
-                        <th className="py-2.5 px-3">HSNCode</th>
-                        <th className="py-2.5 px-3 text-right">TDSRate</th>
-                      </>
-                    )}
-                    <th className="py-2.5 px-3 text-center w-16">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-3 text-left">
+ {viewModalType === "MARKETPLACE_PREFIX"
+ ? "Marketplace"
+ : "MarketplaceName"}
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">
+ {viewModalType === "MARKETPLACE_PREFIX"
+ ? "InvoicePrefix"
+ : "InvoiceParticulars"}
+ </th>
+ {viewModalType === "MARKETPLACE_COMMISSION_PARTICULAR" && (
+ <>
+ <th className="py-2.5 sm:py-3 px-3 text-left">HSNCode</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">TDSRate</th>
+ </>
+ )}
+ <th className="py-2.5 sm:py-3 px-3 text-left w-16">Action</th>
+ </tr>
+ </thead>
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                   {modalEntries.length === 0 ? (
                     <tr>
                       <td
@@ -648,23 +645,23 @@ export default function DictionaryView() {
                         key={entry.id}
                         className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02] divide-x divide-[#E7E0D2]/40 dark:divide-white/[0.05]"
                       >
-                        <td className="py-2 px-3 font-medium text-[#0A0E1A] dark:text-white">
+                        <td className="py-2 px-3 font-medium text-[#0A0E1A] dark:text-white text-left">
                           {entry.key1}
                         </td>
-                        <td className="py-2 px-3 text-slate-700 dark:text-slate-200">
+                        <td className="py-2 px-3 text-slate-700 dark:text-slate-200 text-left">
                           {entry.value1}
                         </td>
                         {viewModalType === "MARKETPLACE_COMMISSION_PARTICULAR" && (
                           <>
-                            <td className="py-2 px-3 font-mono text-slate-500 dark:text-slate-300">
+                            <td className="py-2 px-3 font-mono text-slate-500 dark:text-slate-300 text-left">
                               {entry.value2 || "-"}
                             </td>
-                            <td className="py-2 px-3 text-right font-mono font-semibold text-[#B88728] dark:text-[#E8C16D]">
+                            <td className="py-2 px-3 text-left font-mono font-semibold text-[#B88728] dark:text-[#E8C16D]">
                               {Number(entry.numericValue || 0).toFixed(2)}
                             </td>
                           </>
                         )}
-                        <td className="py-2 px-3 text-center">
+                        <td className="py-2 px-3 text-left">
                           <button
                             type="button"
                             onClick={() => handleDelete(entry.id)}

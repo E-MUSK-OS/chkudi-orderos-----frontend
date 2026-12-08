@@ -36,7 +36,7 @@ export default function UserViewModal({ user, open, onClose, onEdit }: Props) {
         {/* Header */}
         <div className="flex items-center justify-between p-5 sm:p-6 border-b border-[#E7E0D2] dark:border-white/[0.08]">
           <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
               <Shield size={20} />
             </div>
             <div>
@@ -52,7 +52,7 @@ export default function UserViewModal({ user, open, onClose, onEdit }: Props) {
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] transition-colors cursor-pointer"
+            className="w-9 h-10 sm:h-11 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] transition-colors cursor-pointer"
           >
             <X size={16} />
           </button>

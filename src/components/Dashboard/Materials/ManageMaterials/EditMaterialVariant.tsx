@@ -12,6 +12,7 @@ import {
   Crop,
   ImageIcon,
   ImagePlus,
+  Layers,
   Loader2,
   Trash2,
   UploadCloud,
@@ -443,14 +444,14 @@ export default function EditMaterialVariant({
             <button
               type="button"
               onClick={() => refetchVariant()}
-              className="h-10 px-5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#131926] dark:text-slate-200 cursor-pointer"
+              className="h-10 sm:h-11 px-5 rounded-2xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#131926] dark:text-slate-200 cursor-pointer"
             >
               Retry
             </button>
             <button
               type="button"
               onClick={() => navigateBack()}
-              className="h-10 px-5 rounded-xl text-xs font-bold bg-[#0A0E1A] text-[#E8C16D] hover:bg-slate-900 dark:bg-[#F5C451] dark:text-black cursor-pointer"
+              className="h-10 sm:h-11 px-5 rounded-2xl text-xs font-bold bg-[#0A0E1A] text-[#E8C16D] hover:bg-slate-900 dark:bg-[#F5C451] dark:text-black cursor-pointer"
             >
               Back to Material Profile
             </button>
@@ -475,9 +476,13 @@ export default function EditMaterialVariant({
               <ArrowLeft size={20} className="sm:w-[22px] sm:h-[22px]" />
             </button>
 
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Layers className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+            </div>
+
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <div className="flex flex-wrap items-center gap-2 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Edit Material Variant
                 </h1>
                 {(editSku || variant.variantSku) && (
@@ -500,7 +505,7 @@ export default function EditMaterialVariant({
               type="button"
               onClick={() => navigateBack()}
               disabled={updateVariant.isPending || deleteVariant.isPending}
-              className="inline-flex flex-1 md:flex-initial min-h-[38px] sm:h-11 items-center justify-center px-4 sm:px-6 rounded-full text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 dark:hover:bg-white/[0.04] transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+              className="inline-flex flex-1 md:flex-initial min-h-[40px] sm:h-11 items-center justify-center px-4 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 dark:hover:bg-white/[0.04] transition-all cursor-pointer active:scale-95 disabled:opacity-50"
             >
               Cancel
             </button>
@@ -509,7 +514,7 @@ export default function EditMaterialVariant({
               type="submit"
               form="edit-material-variant-form"
               disabled={updateVariant.isPending || deleteVariant.isPending}
-              className="inline-flex flex-1 md:flex-initial min-h-[38px] sm:h-11 items-center justify-center gap-2 px-4 sm:px-6 rounded-full text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex flex-1 md:flex-initial min-h-[40px] sm:h-11 items-center justify-center gap-2 px-4 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {updateVariant.isPending ? (
                 <>
@@ -543,7 +548,7 @@ export default function EditMaterialVariant({
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 px-3 sm:px-6 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap",
+                    "flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 px-3 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap",
                     isActive
                       ? "bg-[#0A0E1A] text-[#E8C16D] shadow-md border border-[#0A0E1A] dark:bg-[#E8C16D] dark:text-[#0A0E1A] dark:border-[#E8C16D] dark:shadow-[0_0_16px_rgba(232,193,109,0.4)]"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.05] border border-transparent font-medium"
@@ -691,7 +696,7 @@ export default function EditMaterialVariant({
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isUploadingImage}
-                    className="flex-1 h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] text-slate-700 dark:text-slate-300 hover:border-[#E8C16D] hover:bg-[#FFF9EC]/40 dark:hover:bg-white/[0.03] transition-all cursor-pointer disabled:opacity-50"
+                    className="flex-1 h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-3 rounded-2xl text-xs sm:text-sm font-bold border border-slate-200/90 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] text-slate-700 dark:text-slate-300 hover:border-[#E8C16D] hover:bg-[#FFF9EC]/40 dark:hover:bg-white/[0.03] transition-all cursor-pointer disabled:opacity-50"
                   >
                     <Camera size={15} className="text-[#B88728] dark:text-[#F5C451]" />
                     <span>Upload Image</span>
@@ -708,7 +713,7 @@ export default function EditMaterialVariant({
                       }
                     }}
                     disabled={!hasImage || !displayedImgUrl || isUploadingImage}
-                    className="flex-1 h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#7A581F] dark:text-[#E8C16D] hover:bg-[#FBECC8] dark:hover:bg-[#262014] transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex-1 h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-3 rounded-2xl text-xs sm:text-sm font-bold border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#7A581F] dark:text-[#E8C16D] hover:bg-[#FBECC8] dark:hover:bg-[#262014] transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     title={
                       hasImage
                         ? "Adjust crop, move or zoom current image"
@@ -828,7 +833,7 @@ export default function EditMaterialVariant({
               {/* Status */}
               <div className="space-y-1.5">
                 <label className={LABEL_CLASS}>Status</label>
-                <div className="h-11 sm:h-12 px-3.5 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] flex items-center justify-between">
+                <div className="h-11 sm:h-12 px-3.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] flex items-center justify-between">
                   <span className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
                     {editStatus ? "Active" : "Inactive"}
                   </span>
@@ -873,7 +878,7 @@ export default function EditMaterialVariant({
                 type="button"
                 onClick={() => setDeleteModalOpen(true)}
                 disabled={updateVariant.isPending || deleteVariant.isPending}
-                className="w-full sm:w-auto min-h-[38px] sm:h-11 px-4 sm:px-5 rounded-full text-xs sm:text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-400 dark:border-rose-500/20 transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto min-h-[40px] sm:h-11 px-4 sm:px-5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-400 dark:border-rose-500/20 transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
               >
                 <Trash2 size={16} />
                 <span>Delete Variant</span>
@@ -884,7 +889,7 @@ export default function EditMaterialVariant({
                   type="button"
                   onClick={() => navigateBack()}
                   disabled={updateVariant.isPending || deleteVariant.isPending}
-                  className="flex-1 sm:flex-none min-h-[38px] sm:h-11 px-4 sm:px-6 rounded-full text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 disabled:opacity-50 cursor-pointer transition-all active:scale-[0.98] text-center"
+                  className="flex-1 sm:flex-none min-h-[40px] sm:h-11 px-4 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 disabled:opacity-50 cursor-pointer transition-all active:scale-[0.98] text-center"
                 >
                   Cancel
                 </button>
@@ -892,7 +897,7 @@ export default function EditMaterialVariant({
                 <button
                   type="submit"
                   disabled={updateVariant.isPending || deleteVariant.isPending}
-                  className="flex-1 sm:flex-none min-h-[38px] sm:h-11 px-4 sm:px-7 rounded-full text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-1 sm:flex-none min-h-[40px] sm:h-11 px-4 sm:px-7 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {updateVariant.isPending ? (
                     <>

@@ -122,7 +122,7 @@ const UploadQueue = () => {
                     disabled={!item.videoUrl}
                     onClick={() => window.open(item.videoUrl, "_blank")}
                     title="View Video"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-slate-600 dark:text-slate-300 transition hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#1A160E] hover:text-[#B88728] dark:hover:text-[#E8C16D] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer shadow-2xs"
+                    className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-slate-600 dark:text-slate-300 transition hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#1A160E] hover:text-[#B88728] dark:hover:text-[#E8C16D] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer shadow-2xs"
                   >
                     <Eye size={16} />
                   </button>
@@ -131,7 +131,7 @@ const UploadQueue = () => {
                     disabled={!["failed", "pending"].includes(item.status)}
                     onClick={() => retryUpload(item.id)}
                     title="Retry Upload"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-slate-600 dark:text-slate-300 transition hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#1A160E] hover:text-[#B88728] dark:hover:text-[#E8C16D] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer shadow-2xs"
+                    className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-slate-600 dark:text-slate-300 transition hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#1A160E] hover:text-[#B88728] dark:hover:text-[#E8C16D] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer shadow-2xs"
                   >
                     <RotateCcw size={16} />
                   </button>
@@ -139,7 +139,7 @@ const UploadQueue = () => {
                   <button
                     onClick={() => removeUpload(item.id)}
                     title="Remove Upload"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-slate-400 dark:text-slate-500 transition hover:border-red-200 dark:hover:border-red-900/40 hover:bg-red-50 dark:hover:bg-red-950/20 hover:text-red-600 dark:hover:text-red-400 cursor-pointer shadow-2xs"
+                    className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-slate-400 dark:text-slate-500 transition hover:border-red-200 dark:hover:border-red-900/40 hover:bg-red-50 dark:hover:bg-red-950/20 hover:text-red-600 dark:hover:text-red-400 cursor-pointer shadow-2xs"
                   >
                     <Trash2 size={16} />
                   </button>

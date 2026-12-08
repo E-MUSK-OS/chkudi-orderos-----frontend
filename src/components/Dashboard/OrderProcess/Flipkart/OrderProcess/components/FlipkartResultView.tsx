@@ -10,6 +10,7 @@ import Button from "@/components/ui/Button";
 import ReactSelect, { SelectOption } from "@/components/ui/ReactSelect";
 import { Checkbox } from "@/components/ui/checkbox";
 import Pagination from "@/components/ui/Pagination";
+import SearchBar from "@/components/ui/SearchBar";
 import {
   Printer,
   Download,
@@ -2473,16 +2474,21 @@ export default function FlipkartResultView() {
         {/* ===================================================== */}
         {/* TOP CONTAINER CARD MATCHING AMAZON ORDER PROCESS UI   */}
         {/* ===================================================== */}
-        <div ref={topCardRef} className="shrink-0 rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-7 shadow-sm">
+        <div ref={topCardRef} className="shrink-0 rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           {/* Header Row */}
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="space-y-1.5">
-              <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
-                Flipkart Order Process Results
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 break-words">
-                Files: <strong className="text-slate-800 dark:text-slate-200">{summary.pdfFileName}</strong>
-              </p>
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <CheckCircle2 className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+              </div>
+              <div className="space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                  Flipkart Order Process Results
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  Files: <strong className="text-slate-800 dark:text-slate-200">{summary.pdfFileName}</strong>
+                </p>
+              </div>
             </div>
 
             <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -2661,34 +2667,16 @@ export default function FlipkartResultView() {
                 {/* ROW 2 LEFT: Search Box + Connected Printer Selection */}
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 w-full">
                   {/* Search Box */}
-                  <div className="group flex items-center gap-2.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] px-3.5 sm:px-4 py-2 sm:py-2.5 shadow-xs transition-all hover:border-[#E8C16D] hover:bg-slate-50/50 dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30 focus-within:bg-white dark:focus-within:bg-[#0B0F17] flex-1 min-w-[200px]">
-                    <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
-                      <Search className="h-3.5 w-3.5" />
-                    </div>
-                    <input aria-label="Search Order ID, Invoice #, ASIN, AWB, Customer"
-                      type="text"
-                      placeholder="Search Order ID, Invoice #, ASIN, AWB, Customer..."
-                      value={searchQuery}
-                      onChange={(e) => {
-                        setSearchQuery(e.target.value);
-                        setPage(1);
-                      }}
-                      className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
-                    />
-                    {searchQuery && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSearchQuery("");
-                          setPage(1);
-                        }}
-                        className="grid h-5 w-5 place-items-center rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition cursor-pointer shrink-0"
-                        title="Clear search"
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    )}
-                  </div>
+                  <SearchBar
+                    value={searchQuery}
+                    onChange={(val) => {
+                      setSearchQuery(val);
+                      setPage(1);
+                    }}
+                    placeholder="Search Order ID, Invoice #, ASIN, AWB, Customer..."
+                    ariaLabel="Search Order ID, Invoice #, ASIN, AWB, Customer"
+                    className="min-w-[200px]"
+                  />
 
                   {/* Connected Printer Selector */}
                   <div className="w-full sm:w-48 md:w-52 shrink-0">
@@ -3056,33 +3044,33 @@ export default function FlipkartResultView() {
                   style={{ WebkitOverflowScrolling: "touch" }}
                 >
                   <table className="w-full min-w-[940px] lg:min-w-[1000px] border-collapse text-left font-sans relative">
-                    <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
-                      <tr>
-                        <th className="w-12 min-w-[44px] px-3 sm:px-4 py-3.5 text-center whitespace-nowrap">
-                          <div className="flex items-center justify-center">
-                            <Checkbox
-                              checked={allPageSelected}
-                              onCheckedChange={toggleAllPage}
-                            />
-                          </div>
-                        </th>
-                        <th className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">
-                          Flipkart Order ID
-                        </th>
-                        <th className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">
-                          AWB Tracking
-                        </th>
-                        <th className="w-36 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">
-                          FSN Code
-                        </th>
-                        <th className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">
-                          SKU
-                        </th>
-                        <th className="w-40 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">
-                          Customer
-                        </th>
-                      </tr>
-                    </thead>
+                    <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
+ <tr>
+ <th className="w-12 min-w-[44px] px-3 sm:px-4 py-2.5 sm:py-3 text-left whitespace-nowrap">
+ <div className="flex items-center justify-start">
+ <Checkbox
+ checked={allPageSelected}
+ onCheckedChange={toggleAllPage}
+ />
+ </div>
+ </th>
+ <th className="w-44 min-w-[150px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ Flipkart Order ID
+ </th>
+ <th className="w-44 min-w-[150px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ AWB Tracking
+ </th>
+ <th className="w-36 min-w-[130px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ FSN Code
+ </th>
+ <th className="w-44 min-w-[150px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ SKU
+ </th>
+ <th className="w-40 min-w-[130px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+ Customer
+ </th>
+ </tr>
+ </thead>
 
                     <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
                       {paginatedOrders.length === 0 ? (
@@ -3135,8 +3123,8 @@ export default function FlipkartResultView() {
                             className="transition hover:bg-[#FAF8F5] dark:hover:bg-white/[0.06]"
                           >
                             {/* Checkbox */}
-                            <td className="w-12 min-w-[44px] px-3 sm:px-4 py-3.5 text-center whitespace-nowrap">
-                              <div className="flex items-center justify-center">
+                            <td className="w-12 min-w-[44px] px-3 sm:px-4 py-3.5 text-left whitespace-nowrap">
+                              <div className="flex items-center justify-start">
                                 <Checkbox
                                   checked={selectedRows.has(item.index)}
                                   onCheckedChange={(checked) =>
@@ -3147,16 +3135,16 @@ export default function FlipkartResultView() {
                             </td>
 
                             {/* Flipkart Order ID */}
-                            <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-semibold text-slate-900 dark:text-white whitespace-nowrap">
-                              <div className="inline-flex items-center justify-center gap-1">
+                            <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                              <div className="inline-flex items-center justify-start gap-1">
                                 <span>{item.orderId}</span>
                                 <CopyButton text={item.orderId} />
                               </div>
                             </td>
 
                             {/* AWB Tracking + Printed status */}
-                            <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-medium whitespace-nowrap">
-                              <div className="flex items-center justify-center gap-1.5">
+                            <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-left font-medium whitespace-nowrap">
+                              <div className="flex items-center justify-start gap-1.5">
                                 <div className="inline-flex items-center gap-1">
                                   <span className="font-semibold text-slate-900 dark:text-white">
                                     {item.awb || "—"}
@@ -3174,9 +3162,9 @@ export default function FlipkartResultView() {
                             </td>
 
                             {/* FSN Code matched from DB */}
-                            <td className="w-36 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-medium text-slate-900 dark:text-white">
+                            <td className="w-36 min-w-[130px] px-3 sm:px-4 py-3.5 text-left font-medium text-slate-900 dark:text-white">
                               {item.items && item.items.length > 0 ? (
-                                <div className="flex flex-col items-center justify-center gap-0.5 py-0.5">
+                                <div className="flex flex-col items-start justify-center gap-0.5 py-0.5">
                                   {item.items.map((i, idx) => {
                                     const isNotLast = idx < (item.items?.length || 1) - 1;
                                     const displayFsn =
@@ -3199,7 +3187,7 @@ export default function FlipkartResultView() {
                                     return (
                                       <div
                                         key={idx}
-                                        className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-center gap-1"
+                                        className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-start gap-1"
                                       >
                                         <span
                                           className={
@@ -3236,8 +3224,8 @@ export default function FlipkartResultView() {
                                   })}
                                 </div>
                               ) : (
-                                <div className="flex flex-col items-center justify-center gap-0.5">
-                                  <div className="inline-flex items-center justify-center gap-1">
+                                <div className="flex flex-col items-start justify-center gap-0.5">
+                                  <div className="inline-flex items-center justify-start gap-1">
                                     <span>{item.fsn || "—"}</span>
                                     {item.fsn && item.fsn !== "—" && <CopyButton text={item.fsn} />}
                                   </div>
@@ -3248,7 +3236,7 @@ export default function FlipkartResultView() {
                                       ? activeReqs.reduce((s, r) => s + r.requiredQty, 0)
                                       : item.totalQuantity || 1;
                                     return (
-                                      <div className="flex flex-wrap items-center justify-center gap-1">
+                                      <div className="flex flex-wrap items-center justify-start gap-1">
                                         {totalR > 1 && (
                                           <span className="inline-flex items-center rounded bg-amber-100 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-800 dark:text-amber-300">
                                             {totalR} Pieces
@@ -3273,8 +3261,8 @@ export default function FlipkartResultView() {
                             </td>
 
                             {/* SKU identified from Shipping Label */}
-                            <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-medium text-slate-900 dark:text-white">
-                              <div className="flex flex-col items-center justify-center gap-0.5">
+                            <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-left font-medium text-slate-900 dark:text-white">
+                              <div className="flex flex-col items-start justify-center gap-0.5">
                                 {item.items && item.items.length > 0 ? (
                                   item.items.map((i, idx) => {
                                     const isNotLast = idx < (item.items?.length || 1) - 1;
@@ -3294,7 +3282,7 @@ export default function FlipkartResultView() {
                                     return (
                                       <div
                                         key={idx}
-                                        className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-center gap-1"
+                                        className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-start gap-1"
                                       >
                                         <span
                                           className={
@@ -3330,8 +3318,8 @@ export default function FlipkartResultView() {
                                     );
                                   })
                                 ) : (
-                                  <div className="flex flex-col items-center justify-center gap-0.5">
-                                    <div className="inline-flex items-center justify-center gap-1">
+                                  <div className="flex flex-col items-start justify-center gap-0.5">
+                                    <div className="inline-flex items-center justify-start gap-1">
                                       <span className="break-all sm:break-normal sm:whitespace-nowrap">{item.sku || "—"}</span>
                                       {item.sku && item.sku !== "—" && <CopyButton text={item.sku} />}
                                     </div>
@@ -3346,7 +3334,7 @@ export default function FlipkartResultView() {
                             </td>
 
                             {/* Customer Name */}
-                            <td className="w-40 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                            <td className="w-40 min-w-[130px] px-3 sm:px-4 py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                               {item.customerName || "—"}
                             </td>
                           </tr>

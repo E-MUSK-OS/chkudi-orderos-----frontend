@@ -311,7 +311,7 @@ export default function JournalVoucherForm({
                   value={searchVal}
                   onChange={(e) => setSearchVal(e.target.value)}
                   placeholder="Search account by name or code..."
-                  className="w-full h-9 pl-8 pr-3 text-xs font-medium rounded-xl bg-[#F7F5F0]/80 dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#E8C16D] dark:focus:border-[#F5C451]"
+                  className="w-full h-10 sm:h-11 pl-8 pr-3 text-xs font-medium rounded-2xl bg-[#F7F5F0]/80 dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#E8C16D] dark:focus:border-[#F5C451]"
                 />
               </div>
 
@@ -535,7 +535,7 @@ export default function JournalVoucherForm({
             value={formData.preparedBy}
             disabled
             readOnly
-            className="h-10 px-4 text-xs sm:text-sm rounded-2xl bg-[#FEFAEE]/80 dark:bg-[#080B11]/80 border border-[#E8C16D]/40 dark:border-white/[0.08] text-[#0A0E1A]/75 dark:text-white/75 font-semibold w-full sm:w-56 focus:outline-none opacity-65 blur-[0.45px] cursor-not-allowed select-none"
+            className="h-10 sm:h-11 px-4 text-xs sm:text-sm rounded-2xl bg-[#FEFAEE]/80 dark:bg-[#080B11]/80 border border-[#E8C16D]/40 dark:border-white/[0.08] text-[#0A0E1A]/75 dark:text-white/75 font-semibold w-full sm:w-56 focus:outline-none opacity-65 blur-[0.45px] cursor-not-allowed select-none"
           />
         </div>
 
@@ -545,7 +545,7 @@ export default function JournalVoucherForm({
               type="button"
               onClick={onDelete}
               disabled={deleting || saving}
-              className="inline-flex items-center gap-2 h-10 px-5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold bg-red-600 hover:bg-red-700 dark:bg-rose-600 dark:hover:bg-rose-500 text-white disabled:opacity-60 transition-colors cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-2 h-10 sm:h-11 px-5 rounded-2xl text-xs sm:text-sm font-bold bg-red-600 hover:bg-red-700 dark:bg-rose-600 dark:hover:bg-rose-500 text-white disabled:opacity-60 transition-colors cursor-pointer shadow-sm"
             >
               {deleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
               Delete
@@ -554,7 +554,7 @@ export default function JournalVoucherForm({
             <button
               type="button"
               onClick={onCancel}
-              className="h-10 px-5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F7F5F0] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+              className="h-10 sm:h-11 px-5 rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F7F5F0] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
               {isReadOnly ? "Close" : "Cancel"}
             </button>
@@ -563,7 +563,7 @@ export default function JournalVoucherForm({
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 h-10 px-6 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] disabled:opacity-60 transition-all shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-2 h-10 sm:h-11 px-6 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] disabled:opacity-60 transition-all shadow-sm cursor-pointer"
             >
               {saving ? (
                 <>

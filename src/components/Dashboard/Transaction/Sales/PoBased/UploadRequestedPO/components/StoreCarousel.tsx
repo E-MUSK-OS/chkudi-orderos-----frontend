@@ -116,7 +116,7 @@ export default function StoreCarousel({
                     <MarketplaceLogo
                       name={store.marketplaceName}
                       logoUrl={store.marketplaceLogo}
-                      className="w-10 h-10 object-contain"
+                      className="w-10 h-10 sm:h-11 object-contain"
                     />
                   </div>
 

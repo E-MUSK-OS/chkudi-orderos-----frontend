@@ -535,7 +535,7 @@ export default function WebstoreForm({
           <button
             type="button"
             onClick={handleFillDemoData}
-            className="px-4 py-1.5 rounded-full bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-95 text-[#0A0E1A] font-bold text-xs shadow-sm transition-all cursor-pointer shrink-0"
+            className="px-4 py-1.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-95 text-[#0A0E1A] font-bold text-xs shadow-sm transition-all cursor-pointer shrink-0"
           >
             Auto-fill Sample Info
           </button>
@@ -576,7 +576,7 @@ export default function WebstoreForm({
                     options={marketplaceOptions}
                     placeholder="Select Channel"
                     className="w-full"
-                    buttonClassName="w-full h-9 px-3 rounded-xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
+                    buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
                     menuClassName="w-full min-w-[220px]"
                   />
                 </div>
@@ -602,7 +602,7 @@ export default function WebstoreForm({
                     <MarketplaceLogo
                       name={marketplaceName}
                       logoUrl={marketplaceLogo}
-                      className="w-10 h-10"
+                      className="w-10 h-10 sm:h-11"
                     />
 
                     {/* Hover Overlay with Camera/Upload Icon */}
@@ -621,7 +621,7 @@ export default function WebstoreForm({
                       type="button"
                       onClick={() => logoInputRef.current?.click()}
                       disabled={isUploadingLogo}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-200 hover:border-[#E8C16D] dark:hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#E8C16D] transition-all cursor-pointer shadow-xs disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-2xl text-xs font-semibold border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-200 hover:border-[#E8C16D] dark:hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#E8C16D] transition-all cursor-pointer shadow-xs disabled:opacity-60"
                     >
                       {isUploadingLogo ? (
                         <>
@@ -678,7 +678,7 @@ export default function WebstoreForm({
                     options={parentOrChildOptions}
                     placeholder="Select..."
                     className="w-full"
-                    buttonClassName="w-full h-9 px-3 rounded-xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
+                    buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
                     menuClassName="w-full min-w-[160px]"
                   />
                 </div>
@@ -743,7 +743,7 @@ export default function WebstoreForm({
                     placeholder="YYYY-MM-DD"
                     dateFormat="yyyy-MM-dd"
                     className="w-full"
-                    buttonClassName="w-full h-9 px-3 rounded-xl text-xs justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
+                    buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl text-xs justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
                   />
                 </div>
               </div>
@@ -793,7 +793,7 @@ export default function WebstoreForm({
                     placeholder="YYYY-MM-DD"
                     dateFormat="yyyy-MM-dd"
                     className="w-full"
-                    buttonClassName="w-full h-9 px-3 rounded-xl text-xs justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
+                    buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl text-xs justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
                   />
                 </div>
               </div>
@@ -914,7 +914,7 @@ export default function WebstoreForm({
                     onChange={(val) => setIsActive(val === "Yes")}
                     options={yesNoOptions}
                     className="w-full"
-                    buttonClassName="w-full h-9 px-3 rounded-xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
+                    buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
                     menuClassName="w-full min-w-[140px]"
                   />
                 </div>
@@ -929,7 +929,7 @@ export default function WebstoreForm({
                     onChange={(val) => setReturnActive(val === "Yes")}
                     options={yesNoOptions}
                     className="w-full"
-                    buttonClassName="w-full h-9 px-3 rounded-xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
+                    buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
                     menuClassName="w-full min-w-[140px]"
                   />
                 </div>
@@ -944,7 +944,7 @@ export default function WebstoreForm({
                     onChange={(val) => setIsOnTpBased(val === "Yes")}
                     options={noYesOptions}
                     className="w-full"
-                    buttonClassName="w-full h-9 px-3 rounded-xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
+                    buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
                     menuClassName="w-full min-w-[140px]"
                   />
                 </div>
@@ -959,7 +959,7 @@ export default function WebstoreForm({
                     onChange={(val) => setIsOnResellerBased(val === "Yes")}
                     options={noYesOptions}
                     className="w-full"
-                    buttonClassName="w-full h-9 px-3 rounded-xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
+                    buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
                     menuClassName="w-full min-w-[140px]"
                   />
                 </div>
@@ -976,7 +976,7 @@ export default function WebstoreForm({
                     }
                     options={noYesOptions}
                     className="w-full"
-                    buttonClassName="w-full h-9 px-3 rounded-xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
+                    buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
                     menuClassName="w-full min-w-[140px]"
                   />
                 </div>
@@ -993,7 +993,7 @@ export default function WebstoreForm({
                     }
                     options={noYesOptions}
                     className="w-full"
-                    buttonClassName="w-full h-9 px-3 rounded-xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
+                    buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
                     menuClassName="w-full min-w-[140px]"
                   />
                 </div>
@@ -1248,7 +1248,7 @@ export default function WebstoreForm({
               type="button"
               onClick={handleTestSpapiConnection}
               disabled={isTestingSpapi}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold text-[#B88728] bg-[#FFF9EC] hover:bg-[#FDF3DC] border border-[#E8C16D]/40 transition-all cursor-pointer dark:text-[#E8C16D] dark:bg-[#1A160E] dark:border-[#E8C16D]/30 disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl text-xs font-bold text-[#B88728] bg-[#FFF9EC] hover:bg-[#FDF3DC] border border-[#E8C16D]/40 transition-all cursor-pointer dark:text-[#E8C16D] dark:bg-[#1A160E] dark:border-[#E8C16D]/30 disabled:opacity-60"
             >
               {isTestingSpapi ? (
                 <>
@@ -1294,7 +1294,7 @@ export default function WebstoreForm({
 
           onClick={onCancel}
           disabled={isSaving}
-          className="inline-flex h-11 items-center justify-center px-6 rounded-full text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+          className="inline-flex h-11 items-center justify-center px-6 rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Cancel</span>
@@ -1305,7 +1305,7 @@ export default function WebstoreForm({
 
 
           disabled={isSaving}
-          className="inline-flex h-11 items-center justify-center gap-2 px-7 rounded-full text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+          className="inline-flex h-11 items-center justify-center gap-2 px-7 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <Save className="h-3.5 w-3.5" />
           <span>{isSaving ? "Saving..." : isEdit ? "Update Webstore" : "Create Webstore"}</span>

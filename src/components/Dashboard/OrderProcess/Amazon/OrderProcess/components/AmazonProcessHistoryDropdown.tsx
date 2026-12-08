@@ -286,7 +286,7 @@ export default function AmazonProcessHistoryDropdown({
     if (historyBatches.length === 0) {
       return (
         <div className="flex flex-col items-center justify-center py-6 px-3 text-center space-y-1.5">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-slate-50 dark:bg-white/[0.04] text-slate-400 border border-slate-100 dark:border-white/[0.08]">
+          <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-slate-50 dark:bg-white/[0.04] text-slate-400 border border-slate-100 dark:border-white/[0.08]">
             <Calendar className="h-5 w-5" />
           </div>
           <p className="text-xs font-bold text-[#0A0E1A] dark:text-white">No History in Last 7 Days</p>

@@ -325,7 +325,7 @@ export default function GalleryCollectionReportModal({
                   to={dateRange.to}
                   onChange={(range) => setDateRange(range)}
                   onClear={() => setDateRange({ from: undefined, to: undefined })}
-                  triggerClassName="w-full xl:w-auto h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap justify-between xl:justify-start"
+                  triggerClassName="w-full xl:w-auto h-10 sm:h-11 px-3 sm:px-4 rounded-2xl text-[11px] sm:text-xs font-bold whitespace-nowrap justify-between xl:justify-start"
                 />
               </div>
 
@@ -339,7 +339,7 @@ export default function GalleryCollectionReportModal({
                     onChange={setVoucherTypeFilter}
                     options={voucherTypeOptions}
                     className="w-full sm:w-28"
-                    buttonClassName="w-full h-8 sm:h-9 px-2 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-bold"
+                    buttonClassName="w-full h-10 sm:h-11 px-3 sm:px-3.5 rounded-2xl text-[11px] sm:text-xs font-bold"
                   />
                 </div>
 
@@ -466,7 +466,7 @@ export default function GalleryCollectionReportModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-auto h-8 sm:h-10 px-4 sm:px-5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:bg-slate-50 dark:hover:bg-white/[0.04] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+              className="w-full sm:w-auto h-8 sm:h-10 px-4 sm:px-5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:bg-slate-50 dark:hover:bg-white/[0.04] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
               <X size={14} />
               <span>Close</span>
@@ -693,7 +693,7 @@ export default function GalleryCollectionReportModal({
                   <button
                     type="button"
                     onClick={resetCountForm}
-                    className="h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] hover:bg-slate-50 dark:hover:bg-white/[0.04] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] hover:bg-slate-50 dark:hover:bg-white/[0.04] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <RotateCcw size={13} />
                     <span>Reset</span>
@@ -701,7 +701,7 @@ export default function GalleryCollectionReportModal({
                   <button
                     type="button"
                     onClick={handleSaveCashCount}
-                    className="h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#dfb458] text-[#0A0E1A] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
+                    className="h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#dfb458] text-[#0A0E1A] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
                   >
                     <Save size={13} />
                     <span>Save</span>

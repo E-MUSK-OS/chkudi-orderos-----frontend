@@ -29,6 +29,7 @@ import {
 import { toast } from "sonner";
 
 import DashboardLayout from "../../layout/DashboardLayout";
+import SearchBar from "@/components/ui/SearchBar";
 import ActionMenu from "@/components/ui/ActionMenu";
 import ProductPagination from "./components/ProductPagination";
 import { coordinateTableWheelScroll } from "@/utils/tableScrollCoordinator";
@@ -104,7 +105,7 @@ function ProductThumbnail({
   }, [variantDirectUrl, productFallbackUrl, imagesRes, color]);
 
   return (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E8C16D]/30 bg-[#FFF9EC] text-[#B88728] dark:border-[#F5C451]/30 dark:bg-[#F5C451]/15 dark:text-[#F5C451] overflow-hidden">
+    <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E8C16D]/30 bg-[#FFF9EC] text-[#B88728] dark:border-[#F5C451]/30 dark:bg-[#F5C451]/15 dark:text-[#F5C451] overflow-hidden">
       {resolvedUrl && !imgError ? (
         <img
           src={resolvedUrl}
@@ -492,7 +493,7 @@ export default function MasterProductProfile() {
           pinSide
         )}`}
       >
-        <div className={`flex items-center justify-between gap-2 ${center ? "justify-center" : ""}`}>
+        <div className="flex items-center justify-between gap-2">
           {key !== "no" ? (
             <button
               type="button"
@@ -620,14 +621,19 @@ export default function MasterProductProfile() {
     <DashboardLayout title="Master Product Profile">
       <div className="flex flex-col gap-4 sm:gap-5 font-sans text-slate-900 dark:text-slate-100 w-full lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
         {/* Header Card matching OrderOS Light/Dark Theme */}
-        <div className="shrink-0 rounded-3xl border border-[#E7E0D2] bg-white p-4 sm:p-7 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
-          <div className="space-y-1.5 min-w-0 max-w-2xl">
-            <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
-              Master Product Profile
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Create &amp; Manage product after activation
-            </p>
+        <div className="shrink-0 rounded-3xl border border-[#E7E0D2] bg-white p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 max-w-2xl">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Shirt className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+            </div>
+            <div className="space-y-1.5 min-w-0">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                Master Product Profile
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Create &amp; Manage product after activation
+              </p>
+            </div>
           </div>
         </div>
 
@@ -638,37 +644,17 @@ export default function MasterProductProfile() {
         >
           {/* Toolbar */}
           <div className="shrink-0 p-3.5 sm:p-5 border-b border-[#EAE4D8] dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            {/* Left: Single Global Search matching OrderOS theme */}
-            <div className="w-full sm:w-auto sm:max-w-md sm:flex-1 transition-all">
-              <div className="group flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-3.5 sm:px-4 h-9 sm:h-10 shadow-xs transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30 focus-within:bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] dark:hover:border-[#F5C451]/50 dark:focus-within:border-[#F5C451] dark:focus-within:ring-[#F5C451]/30 dark:focus-within:bg-[#0B0F17]">
-                <div className="grid h-5 w-5 sm:h-6 sm:w-6 place-items-center rounded-md bg-[#FFF9EC] text-[#B88728] shrink-0 border border-[#E8C16D]/30 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:border-[#F5C451]/30">
-                  <Search className="h-3.5 w-3.5" />
-                </div>
-                <input aria-label="Global search"
-                  type="text"
-                  value={globalSearch}
-                  onChange={(e) => {
-                    setGlobalSearch(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  placeholder="Global search..."
-                  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0A0E1A] placeholder:font-normal placeholder:text-slate-400 outline-none dark:text-white dark:placeholder:text-slate-500"
-                />
-                {globalSearch && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setGlobalSearch("");
-                      setCurrentPage(1);
-                    }}
-                    className="grid h-5 w-5 place-items-center rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 transition cursor-pointer shrink-0 dark:text-slate-500 dark:hover:bg-red-500/15 dark:hover:text-red-400"
-                    title="Clear search"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </div>
-            </div>
+            {/* Left: Single Global Search */}
+            <SearchBar
+              value={globalSearch}
+              onChange={(val) => {
+                setGlobalSearch(val);
+                setCurrentPage(1);
+              }}
+              placeholder="Global search..."
+              ariaLabel="Global search"
+              className="w-full sm:w-auto sm:max-w-md sm:flex-1"
+            />
 
             {/* Right Controls */}
             <div className="flex flex-wrap items-center gap-2.5">
@@ -676,7 +662,7 @@ export default function MasterProductProfile() {
                 <button
                   type="button"
                   onClick={handleDownloadSelectedExcel}
-                  className="inline-flex h-10 items-center gap-1.5 px-3.5 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-sm transition-all active:scale-[0.97] cursor-pointer"
+                  className="inline-flex h-10 sm:h-11 items-center gap-1.5 px-3.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-sm transition-all active:scale-[0.97] cursor-pointer"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Download ({selectedVariantIds.length})</span>
@@ -692,7 +678,7 @@ export default function MasterProductProfile() {
                     setSettingsMenuOpen(false);
                     setOpenHeaderMenu(null);
                   }}
-                  className="inline-flex h-10 items-center gap-1.5 px-3.5 rounded-xl border border-[#E7E0D2] bg-white text-xs font-bold text-[#0A0E1A] hover:border-[#E8C16D] hover:bg-[#FFF9EC]/50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] transition-all cursor-pointer shadow-2xs"
+                  className="inline-flex h-10 sm:h-11 items-center gap-1.5 px-3.5 rounded-2xl border border-[#E7E0D2] bg-white text-xs font-bold text-[#0A0E1A] hover:border-[#E8C16D] hover:bg-[#FFF9EC]/50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] transition-all cursor-pointer shadow-2xs"
                 >
                   <Columns3 className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
                   <span>Columns</span>
@@ -743,7 +729,7 @@ export default function MasterProductProfile() {
                     setOpenHeaderMenu(null);
                   }}
                   title="Table Settings"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E7E0D2] bg-white text-slate-600 hover:border-[#E8C16D] hover:bg-[#FFF9EC] hover:text-[#B88728] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:text-[#F5C451] transition-all cursor-pointer shadow-2xs"
+                  className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl border border-[#E7E0D2] bg-white text-slate-600 hover:border-[#E8C16D] hover:bg-[#FFF9EC] hover:text-[#B88728] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:text-[#F5C451] transition-all cursor-pointer shadow-2xs"
                 >
                   <SlidersHorizontal className="h-4 w-4" />
                 </button>
@@ -805,69 +791,69 @@ export default function MasterProductProfile() {
           >
             <table className="w-full border-collapse text-left font-sans">
               <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] border-b border-[#F5E6BE] dark:border-white/[0.08] dark:text-[#E8C16D] select-none">
-                <tr>
-                  {orderedColumns.map((col) => (
-                    <Fragment key={col.key}>
-                      {renderColumnHeader(col.key, col.label, col.minWidth, col.center)}
-                      {col.key === "no" && (
-                        <th
-                          key="select-all"
-                          className="px-3 py-3.5 text-center w-11 border-r border-[#F5E6BE] dark:border-white/[0.08]"
-                        >
-                          <input aria-label="Select all on page"
-                            type="checkbox"
-                            checked={
-                              paginatedVariants.length > 0 &&
-                              paginatedVariants.every((v) =>
-                                selectedVariantIds.includes(v.id)
-                              )
-                            }
-                            ref={(el) => {
-                              if (el) {
-                                const some =
-                                  paginatedVariants.some((v) =>
-                                    selectedVariantIds.includes(v.id)
-                                  ) &&
-                                  !paginatedVariants.every((v) =>
-                                    selectedVariantIds.includes(v.id)
-                                  );
-                                el.indeterminate = some;
-                              }
-                            }}
-                            onChange={handleToggleSelectAll}
-                            className="h-4 w-4 rounded accent-[#B88728] dark:accent-[#F5C451] cursor-pointer"
-                            title="Select all on page"
-                          />
-                        </th>
-                      )}
-                    </Fragment>
-                  ))}
-                  {!visibleCols.no && (
-                    <th className="px-3 py-3.5 text-center w-11 border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                      <input aria-label="Select all on page"
-                        type="checkbox"
-                        checked={
-                          paginatedVariants.length > 0 &&
-                          paginatedVariants.every((v) =>
-                            selectedVariantIds.includes(v.id)
-                          )
-                        }
-                        onChange={handleToggleSelectAll}
-                        className="h-4 w-4 rounded accent-[#B88728] dark:accent-[#F5C451] cursor-pointer"
-                        title="Select all on page"
-                      />
-                    </th>
-                  )}
-                  <th className="px-4 py-3.5 text-center w-16" />
-                </tr>
-              </thead>
+ <tr>
+ {orderedColumns.map((col) => (
+ <Fragment key={col.key}>
+ {renderColumnHeader(col.key, col.label, col.minWidth, col.center)}
+ {col.key === "no" && (
+ <th
+ key="select-all"
+ className="px-3 py-2.5 sm:py-3 text-left w-11 border-r border-[#F5E6BE] dark:border-white/[0.08]"
+ >
+ <input aria-label="Select all on page"
+ type="checkbox"
+ checked={
+ paginatedVariants.length > 0 &&
+ paginatedVariants.every((v) =>
+ selectedVariantIds.includes(v.id)
+ )
+ }
+ ref={(el) => {
+ if (el) {
+ const some =
+ paginatedVariants.some((v) =>
+ selectedVariantIds.includes(v.id)
+ ) &&
+ !paginatedVariants.every((v) =>
+ selectedVariantIds.includes(v.id)
+ );
+ el.indeterminate = some;
+ }
+ }}
+ onChange={handleToggleSelectAll}
+ className="h-4 w-4 rounded accent-[#B88728] dark:accent-[#F5C451] cursor-pointer"
+ title="Select all on page"
+ />
+ </th>
+ )}
+ </Fragment>
+ ))}
+ {!visibleCols.no && (
+ <th className="px-3 py-2.5 sm:py-3 text-left w-11 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ <input aria-label="Select all on page"
+ type="checkbox"
+ checked={
+ paginatedVariants.length > 0 &&
+ paginatedVariants.every((v) =>
+ selectedVariantIds.includes(v.id)
+ )
+ }
+ onChange={handleToggleSelectAll}
+ className="h-4 w-4 rounded accent-[#B88728] dark:accent-[#F5C451] cursor-pointer"
+ title="Select all on page"
+ />
+ </th>
+ )}
+ <th className="px-4 py-2.5 sm:py-3 text-left w-16" />
+ </tr>
+ </thead>
 
-              <tbody className="divide-y divide-[#EAE4D8]/80 dark:divide-white/[0.06] text-xs">
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                 {isLoading ? (
                   Array.from({ length: 5 }).map((_, idx) => (
                     <tr key={idx} className="animate-pulse">
                       <td colSpan={6} className="px-4 py-4">
-                        <div className="h-10 rounded-xl bg-slate-100 dark:bg-white/[0.04]" />
+                        <div className="h-10 sm:h-11 rounded-xl bg-slate-100 dark:bg-white/[0.04]" />
                       </td>
                     </tr>
                   ))
@@ -928,13 +914,13 @@ export default function MasterProductProfile() {
                               <Fragment key={col.key}>
                                 <td
                                   key="no"
-                                  className={`px-4 py-3.5 text-center font-semibold text-slate-500 dark:text-slate-400 border-r border-[#EAE4D8]/80 dark:border-white/[0.06] ${pinClass}`}
+                                  className={`px-4 py-3.5 text-left font-semibold text-slate-500 dark:text-slate-400 border-r border-[#EAE4D8]/80 dark:border-white/[0.06] ${pinClass}`}
                                 >
                                   {rowNumber}
                                 </td>
                                 <td
                                   key="select-row"
-                                  className="px-3 py-3.5 text-center border-r border-[#EAE4D8]/80 dark:border-white/[0.06]"
+                                  className="px-3 py-3.5 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]"
                                 >
                                   <input aria-label="Select item"
                                     type="checkbox"
@@ -1102,7 +1088,7 @@ export default function MasterProductProfile() {
                           );
                         })}
                         {!visibleCols.no && (
-                          <td className="px-3 py-3.5 text-center border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
+                          <td className="px-3 py-3.5 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
                             <input aria-label="Select item"
                               type="checkbox"
                               checked={selectedVariantIds.includes(variant.id)}
@@ -1112,7 +1098,7 @@ export default function MasterProductProfile() {
                           </td>
                         )}
 
-                        <td className="px-4 py-3.5 text-center">
+                        <td className="px-4 py-3.5 text-left">
                           <ActionMenu
                             items={[
                               {

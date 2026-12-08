@@ -85,7 +85,7 @@ export default function CompanyCardGrid({
           fullWidth={false}
           onClick={onAddNew}
           leftIcon={<Plus size={18} />}
-          className="mt-5 h-10 px-6 text-xs sm:text-sm font-bold rounded-2xl active:scale-[0.98]"
+          className="mt-5 h-10 sm:h-11 px-6 text-xs sm:text-sm font-bold rounded-2xl active:scale-[0.98]"
         >
           Create Company
         </Button>

@@ -6,6 +6,7 @@ import { SalesInvoice } from "../types/salesInvoice.types";
 import { salesInvoiceService } from "../services/salesInvoice.service";
 import { toast } from "sonner";
 
+import SearchBar from "@/components/ui/SearchBar";
 interface InvoiceListModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -57,7 +58,7 @@ export default function InvoiceListModal({
         {/* Modal Header - Dark Obsidian Banner */}
         <div className="bg-[#0A0E1A] dark:bg-[#080B11] border-b border-slate-800 dark:border-white/[0.08] px-5 sm:px-7 py-4.5 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3.5">
-            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC]/10 text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC]/10 text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
               <FileText className="w-5 h-5 text-[#E8C16D]" />
             </div>
             <div>
@@ -77,7 +78,7 @@ export default function InvoiceListModal({
                 onClose();
                 onAddNew();
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-[#E8C16D] text-[#0A0E1A] hover:bg-[#d4af5a] transition-all shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold bg-[#E8C16D] text-[#0A0E1A] hover:bg-[#d4af5a] transition-all shadow-xs cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>New Invoice</span>
@@ -94,19 +95,15 @@ export default function InvoiceListModal({
 
         {/* Search Bar */}
         <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-white/[0.06] bg-[#FAF8F5]/60 dark:bg-[#0A0E1A]">
-          <div className="group flex items-center gap-2.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3.5 py-2 shadow-xs transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
-            <Search className="w-4 h-4 text-slate-400" />
-            <input aria-label="Search by Invoice No, Challan No, or Party Name"
-              type="text"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                loadInvoices(e.target.value);
-              }}
-              placeholder="Search by Invoice No, Challan No, or Party Name..."
-              className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
-            />
-          </div>
+          <SearchBar
+            value={search}
+            onChange={(val) => {
+              setSearch(val);
+              loadInvoices(val);
+            }}
+            placeholder="Search by Invoice No, Challan No, or Party Name..."
+            className="w-full"
+          />
         </div>
 
         {/* Invoices List / Table */}
@@ -121,50 +118,50 @@ export default function InvoiceListModal({
             </div>
           ) : (
             <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-white/[0.08]">
-              <table className="w-full text-left text-xs border-collapse">
+              <table className="w-full text-left text-xs border-collapse font-sans">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] font-bold">
-                    <th className="py-3 px-3 font-bold uppercase tracking-wider">Invoice No</th>
-                    <th className="py-3 px-3 font-bold uppercase tracking-wider">Date</th>
-                    <th className="py-3 px-3 font-bold uppercase tracking-wider">Challan No</th>
-                    <th className="py-3 px-3 font-bold uppercase tracking-wider">Party Name</th>
-                    <th className="py-3 px-3 text-right font-bold uppercase tracking-wider">Qty</th>
-                    <th className="py-3 px-3 text-right font-bold uppercase tracking-wider">Net Amount</th>
-                    <th className="py-3 px-3 text-center font-bold uppercase tracking-wider">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.04]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] font-bold text-xs sm:text-sm">
+ <th className="py-2.5 sm:py-3 px-3 font-bold tracking-wider text-left">Invoice No</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold tracking-wider text-left">Date</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold tracking-wider text-left">Challan No</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold tracking-wider text-left">Party Name</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left font-bold tracking-wider">Qty</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left font-bold tracking-wider">Net Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left font-bold tracking-wider">Action</th>
+ </tr>
+ </thead>
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                   {invoices.map((inv) => (
                     <tr
                       key={inv.id}
                       className="hover:bg-[#FFF9EC]/40 dark:hover:bg-white/[0.02] transition-colors"
                     >
-                      <td className="py-3 px-3 font-bold font-mono text-[#B88728] dark:text-[#E8C16D]">
+                      <td className="py-3 px-3 font-bold font-mono text-[#B88728] dark:text-[#E8C16D] text-left">
                         {inv.invoiceNo}
                       </td>
-                      <td className="py-3 px-3 text-slate-600 dark:text-slate-400 font-mono">
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-400 font-mono text-left">
                         {inv.invoiceDate}
                       </td>
-                      <td className="py-3 px-3 font-mono text-slate-700 dark:text-slate-300">
+                      <td className="py-3 px-3 font-mono text-slate-700 dark:text-slate-300 text-left">
                         {inv.challanNo || "-"}
                       </td>
-                      <td className="py-3 px-3 font-medium text-slate-900 dark:text-white">
+                      <td className="py-3 px-3 font-medium text-slate-900 dark:text-white text-left">
                         {inv.billingPartyName}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono font-medium">
+                      <td className="py-3 px-3 text-left font-mono font-medium">
                         {inv.totalQuantity}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono font-bold text-slate-900 dark:text-white">
+                      <td className="py-3 px-3 text-left font-mono font-bold text-slate-900 dark:text-white">
                         ₹{Number(inv.netAmount || 0).toFixed(2)}
                       </td>
-                      <td className="py-3 px-3 text-center">
+                      <td className="py-3 px-3 text-left">
                         <button
                           type="button"
                           onClick={() => {
                             onSelectInvoice(inv);
                             onClose();
                           }}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-2xl text-xs font-bold bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition-all cursor-pointer"
                         >
                           <span>Open</span>
                           <ArrowRight className="w-3.5 h-3.5" />

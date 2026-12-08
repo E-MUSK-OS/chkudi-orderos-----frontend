@@ -84,7 +84,7 @@ export default function CompanyStatsBanner({
                   {stat.value}
                 </h3>
 
-                <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-xl sm:rounded-2xl border shrink-0 bg-[#FFF9EC] text-[#B88728] border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl border shrink-0 bg-[#FFF9EC] text-[#B88728] border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                   <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                 </div>
               </div>

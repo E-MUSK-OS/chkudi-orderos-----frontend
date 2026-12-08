@@ -243,40 +243,40 @@ export default function AdditionalExpensesModal({
           {/* Expenses Table */}
           <div className="rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/50 dark:bg-[#080B11]/60 overflow-visible">
             <div className="overflow-x-auto md:overflow-visible">
-              <table className="w-full min-w-[640px] md:min-w-full text-xs text-left border-collapse">
+              <table className="w-full min-w-[640px] md:min-w-full text-xs text-left border-collapse font-sans">
                 <thead>
-                  <tr className="border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#6A4D1D] dark:text-[#E8C16D] font-bold">
-                    <th className="py-2.5 px-3 w-12 text-center border-r border-[#F5E6BE]/60 dark:border-white/[0.06] rounded-tl-xl sm:rounded-tl-2xl">
-                      No.
-                    </th>
-                    <th className="py-2.5 px-3 min-w-[165px] border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                      Particulars.
-                    </th>
-                    <th className="py-2.5 px-3 min-w-[195px] border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                      <div className="flex items-center justify-between gap-2">
-                        <span>Service Provider Name</span>
-                        <button
-                          type="button"
-                          onClick={() => setLedgerModalOpen(true)}
-                          className="grid h-6 w-6 place-items-center rounded-lg border border-[#E8C16D]/50 bg-white dark:bg-[#080B11] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition-colors cursor-pointer shrink-0"
-                          title="Add new Service Provider / Party"
-                        >
-                          <UserPlus className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </th>
-                    <th className="py-2.5 px-3 w-32 border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                      LR No.
-                    </th>
-                    <th className="py-2.5 px-3 w-32 text-right border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
-                      Amount.
-                    </th>
-                    <th className="py-2.5 px-2 w-16 text-center rounded-tr-xl sm:rounded-tr-2xl">
-                      Actions.
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#F5E6BE]/40 dark:divide-white/[0.05]">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#1A160E] text-[#6A4D1D] dark:text-[#E8C16D] font-bold text-xs sm:text-sm">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06] rounded-tl-xl sm:rounded-tl-2xl">
+ No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 min-w-[165px] border-r border-[#F5E6BE]/60 dark:border-white/[0.06] text-left">
+ Particulars.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 min-w-[195px] border-r border-[#F5E6BE]/60 dark:border-white/[0.06] text-left">
+ <div className="flex items-center justify-between gap-2">
+ <span>Service Provider Name</span>
+ <button
+ type="button"
+ onClick={() => setLedgerModalOpen(true)}
+ className="grid h-6 w-6 place-items-center rounded-lg border border-[#E8C16D]/50 bg-white dark:bg-[#080B11] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition-colors cursor-pointer shrink-0"
+ title="Add new Service Provider / Party"
+ >
+ <UserPlus className="w-3.5 h-3.5" />
+ </button>
+ </div>
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 w-32 border-r border-[#F5E6BE]/60 dark:border-white/[0.06] text-left">
+ LR No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 w-32 text-left border-r border-[#F5E6BE]/60 dark:border-white/[0.06]">
+ Amount.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 w-16 text-left rounded-tr-xl sm:rounded-tr-2xl">
+ Actions.
+ </th>
+ </tr>
+ </thead>
+                <tbody className="divide-y divide-[#F5E6BE]/40 dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                   {rows.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="py-12 px-4 text-center">
@@ -296,10 +296,10 @@ export default function AdditionalExpensesModal({
                         key={idx}
                         className="bg-white dark:bg-[#0F1626] hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition-colors"
                       >
-                        <td className="py-2 px-3 text-center font-mono font-bold text-slate-500 dark:text-slate-400 border-r border-[#F5E6BE]/40 dark:border-white/[0.05]">
+                        <td className="py-2 px-3 text-left font-mono font-bold text-slate-500 dark:text-slate-400 border-r border-[#F5E6BE]/40 dark:border-white/[0.05]">
                           {idx + 1}
                         </td>
-                        <td className="py-1.5 px-2 border-r border-[#F5E6BE]/40 dark:border-white/[0.05]">
+                        <td className="py-1.5 px-2 border-r border-[#F5E6BE]/40 dark:border-white/[0.05] text-left">
                           <ThemeSelectDropdown
                             ariaLabel="Select Particular"
                             placeholder="Select Particular"
@@ -313,7 +313,7 @@ export default function AdditionalExpensesModal({
                             menuClassName="min-w-[180px] z-[70]"
                           />
                         </td>
-                        <td className="py-1.5 px-2 border-r border-[#F5E6BE]/40 dark:border-white/[0.05]">
+                        <td className="py-1.5 px-2 border-r border-[#F5E6BE]/40 dark:border-white/[0.05] text-left">
                           <ThemeSelectDropdown
                             ariaLabel="Select Service Provider"
                             placeholder="Select Service Provider"
@@ -327,7 +327,7 @@ export default function AdditionalExpensesModal({
                             menuClassName="min-w-[200px] z-[70]"
                           />
                         </td>
-                        <td className="py-1.5 px-2 border-r border-[#F5E6BE]/40 dark:border-white/[0.05]">
+                        <td className="py-1.5 px-2 border-r border-[#F5E6BE]/40 dark:border-white/[0.05] text-left">
                           <input aria-label="Challan No"
                             type="text"
                             value={row.lrNo}
@@ -338,7 +338,7 @@ export default function AdditionalExpensesModal({
                             className="w-full h-8 px-2.5 text-xs font-mono rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
                           />
                         </td>
-                        <td className="py-1.5 px-2 border-r border-[#F5E6BE]/40 dark:border-white/[0.05]">
+                        <td className="py-1.5 px-2 border-r border-[#F5E6BE]/40 dark:border-white/[0.05] text-left">
                           <input aria-label="0"
                             type="number"
                             min="0"
@@ -351,7 +351,7 @@ export default function AdditionalExpensesModal({
                             className="w-full h-8 px-2.5 text-xs text-right font-mono font-semibold rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                           />
                         </td>
-                        <td className="py-1.5 px-2 text-center">
+                        <td className="py-1.5 px-2 text-left">
                           <button
                             type="button"
                             onClick={() => handleRemoveRow(idx)}
@@ -374,7 +374,7 @@ export default function AdditionalExpensesModal({
             <button
               type="button"
               onClick={handleAddRow}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-xs font-bold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30 transition-all cursor-pointer active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-xs font-bold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30 transition-all cursor-pointer active:scale-[0.98]"
             >
               <Plus className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
               <span>Add</span>
@@ -390,7 +390,7 @@ export default function AdditionalExpensesModal({
               <button
                 type="button"
                 onClick={handleSaveClick}
-                className="inline-flex items-center justify-center h-9 px-5 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs shadow-sm transition-all cursor-pointer active:scale-[0.98]"
+                className="inline-flex items-center justify-center h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs shadow-sm transition-all cursor-pointer active:scale-[0.98]"
               >
                 Save
               </button>

@@ -1854,7 +1854,7 @@ export default function ProductForm({
                       setValue("masterSku", val, { shouldValidate: true, shouldDirty: true });
                     }}
                     placeholder="Enter SKU..."
-                    className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
+                    className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
                   />
                   {errors.sku && <p className="text-[11px] text-rose-500">{errors.sku.message}</p>}
                 </div>
@@ -1872,7 +1872,7 @@ export default function ProductForm({
                   <input aria-label="Master SKU"
                     {...field}
                     placeholder="e.g. POLO-5244"
-                    className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
+                    className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
                   />
                   {errors.masterSku && (
                     <p className="text-[11px] text-rose-500">{errors.masterSku.message}</p>
@@ -1892,7 +1892,7 @@ export default function ProductForm({
                   <input aria-label="Name"
                     {...field}
                     placeholder="e.g. Jacquard Polo Magenta"
-                    className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
+                    className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
                   />
                   {errors.productName && (
                     <p className="text-[11px] text-rose-500">{errors.productName.message}</p>
@@ -2102,7 +2102,7 @@ export default function ProductForm({
                               {...field}
                               value={field.value ?? ""}
                               placeholder="e.g. Storage, RAM, Material, Weight..."
-                              className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
+                              className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
                             />
                           )}
                         />
@@ -2126,7 +2126,7 @@ export default function ProductForm({
                               {...field}
                               value={field.value ?? ""}
                               placeholder={dynamicPlaceholder}
-                              className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
+                              className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
                             />
                           )}
                         />
@@ -2148,7 +2148,7 @@ export default function ProductForm({
                             setDeleteAttrName(name);
                           }}
                           title="Remove attribute"
-                          className="h-11 sm:h-12 w-full sm:w-11 flex items-center justify-center rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-slate-400 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50/60 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:border-rose-500/30 dark:hover:bg-rose-500/10 active:scale-95 transition-all cursor-pointer shadow-xs"
+                          className="h-11 sm:h-12 w-full sm:w-11 flex items-center justify-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-slate-400 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50/60 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:border-rose-500/30 dark:hover:bg-rose-500/10 active:scale-95 transition-all cursor-pointer shadow-xs"
                         >
                           <Trash2 className="h-4 w-4" />
                           <span className="sm:hidden text-xs font-semibold ml-1.5 text-rose-600 dark:text-rose-400">Remove Attribute</span>
@@ -2272,7 +2272,7 @@ export default function ProductForm({
                     {...field}
                     value={field.value ?? ""}
                     placeholder="e.g. 61091000"
-                    className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
+                    className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
                   />
                   {errors.hsnCode && (
                     <p className="text-[11px] text-rose-500">{errors.hsnCode.message}</p>
@@ -2344,7 +2344,7 @@ export default function ProductForm({
               name="isActive"
               control={control}
               render={({ field }) => (
-                <div className="flex h-11 sm:h-12 items-center justify-between px-4 mt-6 rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#0B0F17] shadow-xs">
+                <div className="flex h-11 sm:h-12 items-center justify-between px-4 mt-6 rounded-2xl border border-slate-200 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#0B0F17] shadow-xs">
                   <div>
                     <span className="text-xs font-bold text-[#0A0E1A] dark:text-white">
                       Active Status
@@ -2414,7 +2414,7 @@ export default function ProductForm({
                         )
                       }
                       placeholder="0.00"
-                      className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
+                      className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
                     />
                     {errors.productCost && (
                       <p className="text-[11px] text-rose-500">{errors.productCost.message}</p>
@@ -2461,7 +2461,7 @@ export default function ProductForm({
                         )
                       }
                       placeholder="0.00"
-                      className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
+                      className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
                     />
                     {errors.dealerRate && (
                       <p className="text-[11px] text-rose-500">{errors.dealerRate.message}</p>
@@ -2520,7 +2520,7 @@ export default function ProductForm({
                 <div className="relative" ref={warehouseDropdownRef}>
                   <div
                     onClick={() => setWarehouseDropdownOpen((o) => !o)}
-                    className="min-h-11 sm:min-h-12 w-full px-3.5 py-2 rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] flex items-center justify-between gap-2 cursor-pointer hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 transition-all shadow-xs"
+                    className="min-h-11 sm:min-h-12 w-full px-3.5 py-2 rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] flex items-center justify-between gap-2 cursor-pointer hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 transition-all shadow-xs"
                   >
                     <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
                       {selectedWarehouseIds.length === 0 ? (
@@ -2654,7 +2654,7 @@ export default function ProductForm({
                                   updateWarehouseStockField(whId, "openingStock", e.target.value)
                                 }
                                 placeholder="0"
-                                className="w-full h-9 px-2.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                                className="w-full h-10 sm:h-11 px-2.5 text-xs font-semibold rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                               />
                             </div>
                             <div className="space-y-1">
@@ -2670,7 +2670,7 @@ export default function ProductForm({
                                   updateWarehouseStockField(whId, "minimumStock", e.target.value)
                                 }
                                 placeholder="0"
-                                className="w-full h-9 px-2.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                                className="w-full h-10 sm:h-11 px-2.5 text-xs font-semibold rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                               />
                             </div>
                             <div className="space-y-1">
@@ -2686,7 +2686,7 @@ export default function ProductForm({
                                   updateWarehouseStockField(whId, "reorderLevelStock", e.target.value)
                                 }
                                 placeholder="0"
-                                className="w-full h-9 px-2.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                                className="w-full h-10 sm:h-11 px-2.5 text-xs font-semibold rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                               />
                             </div>
                           </div>
@@ -2738,7 +2738,7 @@ export default function ProductForm({
                         )
                       }
                       placeholder="0"
-                      className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
+                      className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
                     />
                     {errors.openingStock && (
                       <p className="text-[11px] text-rose-500">{errors.openingStock.message}</p>
@@ -2785,7 +2785,7 @@ export default function ProductForm({
                         )
                       }
                       placeholder="0"
-                      className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
+                      className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
                     />
                     {errors.minimumStock && (
                       <p className="text-[11px] text-rose-500">{errors.minimumStock.message}</p>
@@ -2871,7 +2871,7 @@ export default function ProductForm({
                           )
                         }
                         placeholder="0.00"
-                        className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs pr-10"
+                        className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs pr-10"
                       />
                       <span className="absolute right-3.5 text-[#B88728] dark:text-[#F5C451] text-xs font-bold pointer-events-none">
                         <ListFilter size={16} />
@@ -2923,7 +2923,7 @@ export default function ProductForm({
                         )
                       }
                       placeholder="0"
-                      className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
+                      className="w-full h-11 sm:h-12 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451] focus:ring-2 focus:ring-[#E8C16D]/20 dark:focus:ring-[#F5C451]/20 transition-all placeholder:text-slate-400 shadow-xs"
                     />
                     {errors.reorderLevelStock && (
                       <p className="text-[11px] text-rose-500">{errors.reorderLevelStock.message}</p>
@@ -3029,18 +3029,18 @@ export default function ProductForm({
             <div className="overflow-hidden rounded-2xl border border-[#E7E0D2] bg-white shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626]">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[600px] border-collapse text-left font-sans">
-                  <thead className="border-b border-[#F5E6BE] bg-[#FEFAEE] text-xs font-bold tracking-wider text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
-                    <tr>
-                      <th className="px-4 py-3 text-center w-[60px] uppercase">#</th>
-                      <th className="px-4 py-3 text-left uppercase min-w-[200px]">Variant SKU</th>
-                      {(categoryConfig.hasGender || selectedGenders.length > 0) && (
-                        <th className="px-4 py-3 text-center uppercase min-w-[100px]">Gender</th>
-                      )}
-                      <th className="px-4 py-3 text-left uppercase min-w-[150px]">Cost (₹)</th>
-                      <th className="px-4 py-3 text-left uppercase min-w-[150px]">MRP (₹)</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm">
+                  <thead className="border-b border-[#F5E6BE] bg-[#FEFAEE] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
+ <tr>
+ <th className="px-4 py-2.5 sm:py-3 text-left w-[60px] ">#</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left min-w-[200px]">Variant SKU</th>
+ {(categoryConfig.hasGender || selectedGenders.length > 0) && (
+ <th className="px-4 py-2.5 sm:py-3 text-left min-w-[100px]">Gender</th>
+ )}
+ <th className="px-4 py-2.5 sm:py-3 text-left min-w-[150px]">Cost (₹)</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left min-w-[150px]">MRP (₹)</th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                     {computedVariants.map((item, idx) => {
                       const pricing = variantPricing[item.sku] || (item.id ? variantPricing[item.id] : {}) || {};
                       const currentCost =
@@ -3057,10 +3057,10 @@ export default function ProductForm({
                           key={item.sku}
                           className="hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition-colors"
                         >
-                          <td className="px-4 py-3 text-center text-slate-400 dark:text-slate-500 font-mono text-xs">
+                          <td className="px-4 py-3 text-left text-slate-400 dark:text-slate-500 font-mono text-xs">
                             {idx + 1}
                           </td>
-                          <td className="px-4 py-3 font-mono font-semibold text-slate-900 dark:text-white">
+                          <td className="px-4 py-3 font-mono font-semibold text-slate-900 dark:text-white text-left">
                             <div className="flex items-center gap-2">
                               <span>{item.sku}</span>
                               {item.color && (
@@ -3076,8 +3076,8 @@ export default function ProductForm({
                             </div>
                           </td>
                           {(categoryConfig.hasGender || selectedGenders.length > 0) && (
-                            <td className="px-4 py-3 text-center">
-                              <div className="flex flex-wrap items-center justify-center gap-1">
+                            <td className="px-4 py-3 text-left">
+                              <div className="flex flex-wrap items-center justify-start gap-1">
                                 {selectedGenders.length > 0 ? (
                                   selectedGenders.map((gen) => (
                                     <span
@@ -3093,7 +3093,7 @@ export default function ProductForm({
                               </div>
                             </td>
                           )}
-                          <td className="px-4 py-3">
+                          <td className="px-4 py-3 text-left">
                             <div className="relative flex items-center max-w-[160px]">
                               <span className="absolute left-3 text-xs font-semibold text-slate-400">₹</span>
                               <input aria-label="0.00"
@@ -3122,11 +3122,11 @@ export default function ProductForm({
                                 onChange={(e) =>
                                   handleVariantPriceChange(item.sku, "cost", e.target.value)
                                 }
-                                className="w-full h-9 pl-7 pr-3 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-slate-900 dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 transition shadow-2xs"
+                                className="w-full h-10 sm:h-11 pl-7 pr-3 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-slate-900 dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 transition shadow-2xs"
                               />
                             </div>
                           </td>
-                          <td className="px-4 py-3">
+                          <td className="px-4 py-3 text-left">
                             <div className="relative flex items-center max-w-[160px]">
                               <span className="absolute left-3 text-xs font-semibold text-slate-400">₹</span>
                               <input aria-label="0.00"
@@ -3155,7 +3155,7 @@ export default function ProductForm({
                                 onChange={(e) =>
                                   handleVariantPriceChange(item.sku, "mrp", e.target.value)
                                 }
-                                className="w-full h-9 pl-7 pr-3 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-slate-900 dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 transition shadow-2xs"
+                                className="w-full h-10 sm:h-11 pl-7 pr-3 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-slate-900 dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 transition shadow-2xs"
                               />
                             </div>
                           </td>

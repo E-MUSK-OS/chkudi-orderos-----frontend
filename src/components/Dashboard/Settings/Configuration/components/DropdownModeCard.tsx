@@ -27,7 +27,7 @@ export default function DropdownModeCard({ mode, onChange }: Props) {
       {/* Top Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pb-3 sm:pb-3.5 border-b border-[#E7E0D2]/70 dark:border-white/[0.06]">
         <div className="flex items-center gap-2.5 sm:gap-3">
-          <div className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl sm:rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0 shadow-2xs">
+          <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0 shadow-2xs">
             <SlidersHorizontal className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
           <div>

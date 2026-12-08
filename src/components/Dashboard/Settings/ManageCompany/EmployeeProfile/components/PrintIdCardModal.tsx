@@ -167,7 +167,7 @@ export default function PrintIdCardModal({
           </button>
           <button
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 h-10 px-6 rounded-full bg-[#F5C451] hover:bg-[#e8b83e] active:scale-[0.98] text-slate-900 font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-md"
+            className="inline-flex items-center gap-2 h-10 sm:h-11 px-6 rounded-2xl bg-[#F5C451] hover:bg-[#e8b83e] active:scale-[0.98] text-slate-900 font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-md"
           >
             <Printer className="w-4 h-4 stroke-[2.5]" />
             <span>Print ID Card</span>

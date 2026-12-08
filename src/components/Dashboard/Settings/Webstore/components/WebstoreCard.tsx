@@ -111,7 +111,7 @@ export default function WebstoreCard({
           <button
             type="button"
             onClick={() => onModify(store)}
-            className="px-4 py-1.5 min-h-[30px] sm:min-h-[32px] text-xs font-bold rounded-full bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-95 text-[#0A0E1A] shadow-xs transition-all cursor-pointer"
+            className="px-4 py-1.5 min-h-[30px] sm:min-h-[32px] text-xs font-bold rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-95 text-[#0A0E1A] shadow-xs transition-all cursor-pointer"
           >
             Modify
           </button>

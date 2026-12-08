@@ -15,6 +15,7 @@ import {
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import ThemeSelectDropdown, { ThemeSelectOption } from "@/components/ui/ThemeSelectDropdown";
 
+import SearchBar from "@/components/ui/SearchBar";
 export interface MaterialDebitNoteColumnOption {
   id: string;
   label: string;
@@ -116,7 +117,7 @@ export default function MaterialDebitNoteFilters({
         >
           {/* 1. Funnel Icon + Supplier */}
           <div className="flex items-center gap-2 min-w-0">
-            <div className="grid h-9 w-9 place-items-center rounded-full bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
               <Filter className="w-4 h-4" />
             </div>
             <div className="relative flex-1 min-w-0">
@@ -126,7 +127,7 @@ export default function MaterialDebitNoteFilters({
                 value={supplier}
                 onChange={(e) => onSupplierChange(e.target.value)}
                 placeholder="Supplier"
-                className="w-full min-w-0 h-9 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="w-full min-w-0 h-10 sm:h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
             </div>
           </div>
@@ -139,7 +140,7 @@ export default function MaterialDebitNoteFilters({
               value={debitNoteNo}
               onChange={(e) => onDebitNoteNoChange(e.target.value)}
               placeholder={isDiscount ? "DDN No." : "Debit Note No"}
-              className="w-full min-w-0 h-9 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+              className="w-full min-w-0 h-10 sm:h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
             />
           </div>
 
@@ -154,7 +155,7 @@ export default function MaterialDebitNoteFilters({
                 showAllLabel
                 icon={<ReceiptText className="w-3.5 h-3.5 text-slate-400" />}
                 className="w-full"
-                buttonClassName={`w-full justify-between h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
+                buttonClassName={`w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
                   !invoiceType
                     ? "font-normal text-slate-400 dark:text-slate-400"
                     : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -172,7 +173,7 @@ export default function MaterialDebitNoteFilters({
               onClear={() => handleDateRange({ from: undefined, to: undefined })}
               placeholder="Select Date"
               className="w-full"
-              triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-9 sm:h-9 py-0 px-3 text-xs sm:text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+              triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-10 sm:h-11 sm:h-10 sm:h-11 py-0 px-3 text-xs sm:text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
             />
           </div>
 
@@ -186,7 +187,7 @@ export default function MaterialDebitNoteFilters({
               showAllLabel
               icon={<Search className="w-3.5 h-3.5 text-slate-400" />}
               className="w-full"
-              buttonClassName={`w-full justify-between h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
+              buttonClassName={`w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
                 !material
                   ? "font-normal text-slate-400 dark:text-slate-400"
                   : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -197,29 +198,25 @@ export default function MaterialDebitNoteFilters({
 
         {/* Right Controls */}
         <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full 2xl:w-auto 2xl:shrink-0 2xl:flex-nowrap">
-          <div className="relative flex-1 sm:w-44 lg:w-52 2xl:w-48">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input aria-label="Global search"
-              type="text"
-              value={search}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Global search..."
-              className="w-full h-9 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
-            />
-          </div>
+          <SearchBar
+            value={search}
+            onChange={onSearchChange}
+            placeholder="Global search..."
+            className="flex-1 sm:w-44 lg:w-52 2xl:w-48"
+          />
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="relative" ref={columnsRef}>
+            <div className="static sm:relative" ref={columnsRef}>
               <button
                 type="button"
                 onClick={() => setColumnsOpen((o) => !o)}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
               >
                 <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                 <span>Columns</span>
               </button>
               {columnsOpen && (
-                <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] shadow-xl p-2 z-50 space-y-1">
+                <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 w-auto sm:w-52 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] shadow-xl p-2 z-50 space-y-1">
                   {columns.map((col) => (
                     <label
                       key={col.id}
@@ -238,17 +235,17 @@ export default function MaterialDebitNoteFilters({
               )}
             </div>
 
-            <div className="relative" ref={settingsRef}>
+            <div className="static sm:relative" ref={settingsRef}>
               <button
                 type="button"
                 onClick={() => setSettingsOpen((o) => !o)}
-                className="grid h-9 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] cursor-pointer"
+                className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] cursor-pointer"
                 title="Table Settings"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
               </button>
               {settingsOpen && (
-                <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] shadow-xl p-1.5 z-50">
+                <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 w-auto sm:w-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] shadow-xl p-1.5 z-50">
                   <button
                     type="button"
                     onClick={() => {
@@ -278,7 +275,7 @@ export default function MaterialDebitNoteFilters({
             <button
               type="button"
               onClick={onClearFilters}
-              className="grid h-9 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 cursor-pointer"
+              className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 cursor-pointer"
               title="Reset Filters"
             >
               <RotateCcw className="w-3.5 h-3.5" />

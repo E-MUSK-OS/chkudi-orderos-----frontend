@@ -318,7 +318,7 @@ export default function ForecastDateRangePicker({
           <button
             type="button"
             onClick={handleDiscard}
-            className="flex-1 md:flex-none px-3 sm:px-3.5 h-9 rounded-xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F8F8F8] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
+            className="flex-1 md:flex-none px-3 sm:px-3.5 h-10 sm:h-11 rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F8F8F8] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
           >
             Discard
           </button>
@@ -326,7 +326,7 @@ export default function ForecastDateRangePicker({
           <button
             type="button"
             onClick={handleClearDraft}
-            className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 h-9 rounded-xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 dark:hover:bg-rose-500/10 dark:hover:text-rose-400 dark:hover:border-rose-500/20 transition-colors cursor-pointer"
+            className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 h-10 sm:h-11 rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 dark:hover:bg-rose-500/10 dark:hover:text-rose-400 dark:hover:border-rose-500/20 transition-colors cursor-pointer"
           >
             <span>Clear</span>
             <Trash2 size={13} />
@@ -336,7 +336,7 @@ export default function ForecastDateRangePicker({
             type="button"
             onClick={handleApply}
             disabled={!draftRange?.from}
-            className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 h-9 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] dark:bg-[#F5C451] dark:hover:bg-[#e5b540] text-[#0A0E1A] text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+            className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 h-10 sm:h-11 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] dark:bg-[#F5C451] dark:hover:bg-[#e5b540] text-[#0A0E1A] text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
           >
             <span>Apply</span>
             <Check size={14} />

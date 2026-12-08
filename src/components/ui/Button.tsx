@@ -38,7 +38,7 @@ export default function Button({
 
   size = "md",
 
-  rounded = "rounded-xl",
+  rounded = "rounded-2xl",
 
   className,
 
@@ -63,13 +63,13 @@ export default function Button({
   };
 
   const sizes = {
-    sm: "h-10 px-4 text-sm",
+    sm: "h-10 sm:h-11 px-4 text-xs sm:text-sm",
 
-    md: "h-14 px-6 text-[15px]",
+    md: "h-12 sm:h-14 px-5 sm:px-6 text-sm sm:text-[15px]",
 
-    lg: "h-16 px-8 text-lg",
+    lg: "h-14 sm:h-16 px-6 sm:px-8 text-base sm:text-lg",
 
-    icon: "h-10 w-10 p-0",
+    icon: "h-10 w-10 sm:h-11 sm:w-11 p-0",
   };
 
   return (

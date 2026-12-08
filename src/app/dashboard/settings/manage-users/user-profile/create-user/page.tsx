@@ -46,11 +46,14 @@ export default function CreateUserPage() {
             >
               <ArrowLeft size={20} className="sm:w-[22px] sm:h-[22px]" />
             </button>
-            <div>
+            <div className="grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Users className="h-6 w-6 sm:h-7 sm:w-7" />
+            </div>
+            <div className="space-y-1.5 min-w-0">
               <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 User Profile
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 Create a new user profile with department, role, and page permissions.
               </p>
             </div>

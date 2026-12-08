@@ -100,15 +100,15 @@ const OperatorContent = ({ onLogout }: OperatorContentProps) => {
           <ScannerInput camera={camera} recorder={recorder} scanner={scanner} />
         </div>
 
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
-          <div className="h-11 sm:h-12 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 min-w-[120px] shadow-xs flex flex-col justify-center shrink-0">
+        <div className="flex flex-nowrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto shrink-0">
+          <div className="h-11 sm:h-12 flex-1 min-w-0 lg:flex-none lg:min-w-[120px] rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-3 sm:px-4 shadow-xs flex flex-col justify-center">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 leading-none">Operator</p>
             <p className="text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white truncate leading-tight mt-0.5">
               {operator?.operatorName ?? "-"}
             </p>
           </div>
 
-          <div className="h-11 sm:h-12 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 min-w-[120px] shadow-xs flex flex-col justify-center shrink-0">
+          <div className="h-11 sm:h-12 flex-1 min-w-0 lg:flex-none lg:min-w-[120px] rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-3 sm:px-4 shadow-xs flex flex-col justify-center">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 leading-none">Account</p>
             <p className="text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white truncate leading-tight mt-0.5">
               {selectedAccount?.accountName ?? "-"}
@@ -130,7 +130,7 @@ const OperatorContent = ({ onLogout }: OperatorContentProps) => {
               }
               await onLogout();
             }}
-            className="h-11 sm:h-12 flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-rose-200 dark:border-rose-500/20 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 shadow-xs transition-colors cursor-pointer shrink-0"
+            className="h-11 sm:h-12 w-11 sm:w-auto flex items-center justify-center gap-2 rounded-2xl border border-rose-200 dark:border-rose-500/20 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 sm:px-4 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 shadow-xs transition-colors cursor-pointer shrink-0"
             title="Logout Operator"
           >
             <LogOut className="h-3.5 w-3.5" />

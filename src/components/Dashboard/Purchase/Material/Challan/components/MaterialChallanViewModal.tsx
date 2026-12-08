@@ -121,7 +121,7 @@ export default function MaterialChallanViewModal({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
           <span>Back</span>
@@ -131,7 +131,7 @@ export default function MaterialChallanViewModal({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print</span>
@@ -167,7 +167,7 @@ export default function MaterialChallanViewModal({
               });
               toast.success("Material Challan PDF downloaded.");
             }}
-            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             title="Download PDF"
           >
             <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
@@ -189,7 +189,7 @@ export default function MaterialChallanViewModal({
               await navigator.clipboard?.writeText(shareText);
               toast.success("Challan details copied to clipboard.");
             }}
-            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             title="Share"
           >
             <Share2 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
@@ -197,7 +197,7 @@ export default function MaterialChallanViewModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             title="Close"
           >
             <X className="w-4 h-4" />
@@ -313,28 +313,28 @@ export default function MaterialChallanViewModal({
 
         {/* Items Table */}
         <div className="py-5">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left border-collapse text-xs font-sans">
             <thead>
-              <tr className="bg-slate-100 text-slate-800 font-bold border-y border-slate-200">
-                <th className="py-2 px-3 w-12">Sr.</th>
-                <th className="py-2 px-3">SKU.</th>
-                <th className="py-2 px-3 text-right">Received Qty.</th>
-                <th className="py-2 px-3 text-right">Rate.</th>
-                <th className="py-2 px-3 text-right">Amount.</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
+ <tr className="bg-slate-100 text-slate-800 font-bold border-y border-slate-200 border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">Sr.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">SKU.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Received Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Rate.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Amount.</th>
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-slate-100 bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
               {(challan.items || []).map((it, idx) => (
                 <tr key={it.id || idx}>
-                  <td className="py-2.5 px-3 font-mono text-slate-500">{idx + 1}</td>
-                  <td className="py-2.5 px-3 font-semibold text-slate-900">{it.sku}</td>
-                  <td className="py-2.5 px-3 text-right font-mono">
+                  <td className="py-2.5 px-3 font-mono text-slate-500 text-left">{idx + 1}</td>
+                  <td className="py-2.5 px-3 font-semibold text-slate-900 text-left">{it.sku}</td>
+                  <td className="py-2.5 px-3 text-left font-mono">
                     {Number(it.receivedQty || 0)} {it.unit || ""}
                   </td>
-                  <td className="py-2.5 px-3 text-right font-mono">
+                  <td className="py-2.5 px-3 text-left font-mono">
                     {Number(it.rate || 0).toFixed(2)} ₹
                   </td>
-                  <td className="py-2.5 px-3 text-right font-mono font-semibold">
+                  <td className="py-2.5 px-3 text-left font-mono font-semibold">
                     {Number(it.amount || 0).toFixed(2)} ₹
                   </td>
                 </tr>
@@ -342,13 +342,13 @@ export default function MaterialChallanViewModal({
             </tbody>
             <tfoot>
               <tr className="bg-slate-50 font-bold border-t border-slate-200">
-                <td className="py-2.5 px-3" />
-                <td className="py-2.5 px-3 text-center">Total</td>
-                <td className="py-2.5 px-3 text-right font-mono">
+                <td className="py-3 sm:py-3.5.5 px-3 text-left" />
+                <td className="py-3 sm:py-3.5.5 px-3 text-left">Total</td>
+                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                   {Number(challan.totalReceivedQty || 0).toFixed(2)}
                 </td>
-                <td className="py-2.5 px-3" />
-                <td className="py-2.5 px-3 text-right font-mono">
+                <td className="py-3 sm:py-3.5.5 px-3 text-left" />
+                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                   {Number(challan.totalAmount || 0).toFixed(2)} ₹
                 </td>
               </tr>
@@ -360,24 +360,24 @@ export default function MaterialChallanViewModal({
         {rollRows.length > 0 && (
           <div className="pb-6">
             <p className="text-xs font-bold text-slate-800 mb-2">Taka/Packet Details.</p>
-            <table className="w-full max-w-lg text-left border-collapse text-xs border border-slate-200">
+            <table className="w-full max-w-lg text-left border-collapse text-xs border border-slate-200 font-sans">
               <thead>
-                <tr className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
-                  <th className="py-2 px-3">SKU.</th>
-                  <th className="py-2 px-3 text-right">Taka/Packet No.</th>
-                  <th className="py-2 px-3 text-right">Qty.</th>
-                  <th className="py-2 px-3 text-right">Total Qty.</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
+ <tr className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200 text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 text-left">SKU.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Taka/Packet No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Total Qty.</th>
+ </tr>
+ </thead>
+              <tbody className="divide-y divide-slate-100 bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                 {rollRows.map((r, i) => (
                   <tr key={i}>
-                    <td className="py-2 px-3 font-medium text-slate-800">{r.sku}</td>
-                    <td className="py-2 px-3 text-right font-mono">{r.rolls}</td>
-                    <td className="py-2 px-3 text-right font-mono">
+                    <td className="py-2 px-3 font-medium text-slate-800 text-left">{r.sku}</td>
+                    <td className="py-2 px-3 text-left font-mono">{r.rolls}</td>
+                    <td className="py-2 px-3 text-left font-mono">
                       {Number(r.qty || 0).toFixed(2)} {r.unit}
                     </td>
-                    <td className="py-2 px-3 text-right font-mono font-semibold">
+                    <td className="py-2 px-3 text-left font-mono font-semibold">
                       {Number(r.realQty || 0).toFixed(2)}
                     </td>
                   </tr>

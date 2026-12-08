@@ -112,7 +112,7 @@ export default function AddBalanceModal({ open, onClose }: Props) {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="Enter amount"
-              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition hover:border-[#E8C16D] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-100 dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451]"
+              className="h-11 w-full rounded-2xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition hover:border-[#E8C16D] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-100 dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451]"
             />
           </div>
 
@@ -128,7 +128,7 @@ export default function AddBalanceModal({ open, onClose }: Props) {
                 <button
                   key={value}
                   onClick={() => setAmount(String(value))}
-                  className={`h-10 rounded-xl border text-sm font-semibold transition active:scale-[0.98] cursor-pointer ${
+                  className={`h-10 sm:h-11 rounded-2xl border text-sm font-semibold transition active:scale-[0.98] cursor-pointer ${
                     Number(amount) === value
                       ? "border-[#E8C16D] bg-[#FFF8EB] text-[#B88728] dark:border-[#F5C451] dark:bg-[#F5C451]/15 dark:text-[#F5C451]"
                       : "border-slate-200 bg-white hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-slate-300 dark:hover:border-[#F5C451]/50"
@@ -177,7 +177,7 @@ export default function AddBalanceModal({ open, onClose }: Props) {
               value={coupon}
               onChange={(e) => setCoupon(e.target.value)}
               placeholder="Enter coupon code"
-              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition hover:border-[#E8C16D] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-100 dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451]"
+              className="h-11 w-full rounded-2xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition hover:border-[#E8C16D] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-100 dark:hover:border-[#F5C451]/50 dark:focus:border-[#F5C451]"
             />
           </div>
         </div>

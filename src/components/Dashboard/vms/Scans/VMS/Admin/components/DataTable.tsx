@@ -60,36 +60,36 @@ export default function DataTable<TData>({
         className="w-full overflow-x-auto lg:flex-1 lg:min-h-0 lg:overflow-y-auto custom-scrollbar"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
-        <table className="w-full min-w-[1020px] border-collapse text-center font-sans relative">
+        <table className="w-full min-w-[1020px] border-collapse text-left font-sans relative">
           {/* Header */}
           <thead className="lg:sticky lg:top-0 z-10 text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] shadow-xs">
-            {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id}>
-                {headerGroup.headers.map((header) => {
-                  const meta = header.column.columnDef.meta as
-                    | { headerClassName?: string; cellClassName?: string }
-                    | undefined;
+ {table.getHeaderGroups().map((headerGroup) => (
+ <tr key={headerGroup.id}>
+ {headerGroup.headers.map((header) => {
+ const meta = header.column.columnDef.meta as
+ | { headerClassName?: string; cellClassName?: string }
+ | undefined;
 
-                  return (
-                    <th
-                      key={header.id}
-                      className={cn(
-                        "whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3.5 font-bold text-[#6A4D1D] dark:text-[#E8C16D] bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs",
-                        meta?.headerClassName || "text-center",
-                      )}
-                    >
-                      {header.isPlaceholder
-                        ? null
-                        : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
-                    </th>
-                  );
-                })}
-              </tr>
-            ))}
-          </thead>
+ return (
+ <th
+ key={header.id}
+ className={cn(
+ "whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs",
+ meta?.headerClassName || "text-left",
+ )}
+ >
+ {header.isPlaceholder
+ ? null
+ : flexRender(
+ header.column.columnDef.header,
+ header.getContext(),
+ )}
+ </th>
+ );
+ })}
+ </tr>
+ ))}
+ </thead>
 
           {/* Body */}
           <tbody className="bg-white dark:bg-[#0F1626] divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm font-sans">
@@ -128,7 +128,7 @@ export default function DataTable<TData>({
                         key={cell.id}
                         className={cn(
                           "px-3 sm:px-4 py-2.5 sm:py-3.5 align-middle text-slate-700 dark:text-slate-300",
-                          meta?.cellClassName || "text-center",
+                          meta?.cellClassName || "text-left",
                         )}
                       >
                         {flexRender(

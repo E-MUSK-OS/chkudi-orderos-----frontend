@@ -221,7 +221,7 @@ export default function LedgerBookModal({
         <div className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] px-4 sm:px-7 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
           <div className="flex items-start sm:items-center justify-between gap-2.5 min-w-0">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E8C16D]/30 text-[#B88728] bg-[#FFF9EC] dark:border-[#E8C16D]/40 dark:text-[#E8C16D] dark:bg-[#FFF9EC]/10 shrink-0">
+              <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl border border-[#E8C16D]/30 text-[#B88728] bg-[#FFF9EC] dark:border-[#E8C16D]/40 dark:text-[#E8C16D] dark:bg-[#FFF9EC]/10 shrink-0">
                 <BookOpen className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
               </div>
               <div className="min-w-0">
@@ -251,7 +251,7 @@ export default function LedgerBookModal({
               onClick={() => handleSave()}
               disabled={loading}
               title={`Save ${entityName}`}
-              className="w-full sm:w-auto h-9 px-4.5 bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] rounded-full flex items-center justify-center gap-1.5 text-xs font-bold shadow-xs transition-all cursor-pointer disabled:opacity-50 active:scale-[0.98] whitespace-nowrap"
+              className="w-full sm:w-auto h-10 sm:h-11 px-4.5 bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] rounded-2xl flex items-center justify-center gap-1.5 text-xs font-bold shadow-xs transition-all cursor-pointer disabled:opacity-50 active:scale-[0.98] whitespace-nowrap"
             >
               <Save className="w-3.5 h-3.5 shrink-0" />
               <span>{loading ? "Saving..." : `Save ${entityName}`}</span>
@@ -272,7 +272,7 @@ export default function LedgerBookModal({
           <button
             type="button"
             onClick={() => setActiveTab("general")}
-            className={`flex-1 sm:flex-none whitespace-nowrap text-center rounded-full transition-all cursor-pointer text-xs font-bold px-3 sm:px-5 py-2 ${
+            className={`flex-1 sm:flex-none whitespace-nowrap text-center rounded-2xl transition-all cursor-pointer text-xs font-bold px-3 sm:px-5 py-2 ${
               activeTab === "general"
                 ? "bg-[#0A0E1A] dark:bg-[#1A160E] text-[#E8C16D] shadow-xs"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04]"
@@ -283,7 +283,7 @@ export default function LedgerBookModal({
           <button
             type="button"
             onClick={() => setActiveTab("contact")}
-            className={`flex-1 sm:flex-none whitespace-nowrap text-center rounded-full transition-all cursor-pointer text-xs font-bold px-3 sm:px-5 py-2 ${
+            className={`flex-1 sm:flex-none whitespace-nowrap text-center rounded-2xl transition-all cursor-pointer text-xs font-bold px-3 sm:px-5 py-2 ${
               activeTab === "contact"
                 ? "bg-[#0A0E1A] dark:bg-[#1A160E] text-[#E8C16D] shadow-xs"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04]"
@@ -294,7 +294,7 @@ export default function LedgerBookModal({
           <button
             type="button"
             onClick={() => setActiveTab("accounting")}
-            className={`flex-1 sm:flex-none whitespace-nowrap text-center rounded-full transition-all cursor-pointer text-xs font-bold px-3 sm:px-5 py-2 ${
+            className={`flex-1 sm:flex-none whitespace-nowrap text-center rounded-2xl transition-all cursor-pointer text-xs font-bold px-3 sm:px-5 py-2 ${
               activeTab === "accounting"
                 ? "bg-[#0A0E1A] dark:bg-[#1A160E] text-[#E8C16D] shadow-xs"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04]"
@@ -353,7 +353,7 @@ export default function LedgerBookModal({
                       value={formData.accountCode}
                       onChange={(e) => handleChange("accountCode", e.target.value)}
                       placeholder="e.g. ACC-001"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all"
                     />
                   </div>
 
@@ -373,7 +373,7 @@ export default function LedgerBookModal({
                       value={formData.alias}
                       onChange={(e) => handleChange("alias", e.target.value)}
                       placeholder="e.g. Marketplace, Nickname"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -391,7 +391,7 @@ export default function LedgerBookModal({
                       onChange={(val) => handleChange("accountHead", val)}
                       options={ACCOUNT_HEAD_SELECT_OPTIONS}
                       className="w-full"
-                      buttonClassName="w-full justify-between h-11 px-5 text-xs sm:text-sm font-medium rounded-full border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                      buttonClassName="w-full justify-between h-11 px-5 text-xs sm:text-sm font-medium rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                       menuClassName="w-full min-w-full !max-w-none rounded-2xl"
                     />
                   </div>
@@ -407,7 +407,7 @@ export default function LedgerBookModal({
                       value={formData.contactPerson}
                       onChange={(e) => handleChange("contactPerson", e.target.value)}
                       placeholder="e.g. Rajesh Kumar"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -437,7 +437,7 @@ export default function LedgerBookModal({
                       value={formData.email}
                       onChange={(e) => handleChange("email", e.target.value)}
                       placeholder="party@example.com"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all"
                     />
                   </div>
 
@@ -459,14 +459,14 @@ export default function LedgerBookModal({
                           step="0.01"
                           value={formData.openingBalance}
                           onChange={(e) => handleChange("openingBalance", e.target.value)}
-                          className="w-full h-11 pl-8 pr-4 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-semibold [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                          className="w-full h-11 pl-8 pr-4 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-semibold [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                         />
                       </div>
-                      <div className="flex bg-slate-100 dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full p-1 gap-1 shrink-0 h-11 items-center">
+                      <div className="flex bg-slate-100 dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl p-1 gap-1 shrink-0 h-11 items-center">
                         <button
                           type="button"
                           onClick={() => handleChange("balanceType", "Credit")}
-                          className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
+                          className={`px-4 py-1.5 text-xs font-bold rounded-2xl transition-all cursor-pointer ${
                             formData.balanceType === "Credit"
                               ? "bg-[#E8C16D] text-[#0A0E1A] shadow-xs"
                               : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -477,7 +477,7 @@ export default function LedgerBookModal({
                         <button
                           type="button"
                           onClick={() => handleChange("balanceType", "Debit")}
-                          className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
+                          className={`px-4 py-1.5 text-xs font-bold rounded-2xl transition-all cursor-pointer ${
                             formData.balanceType === "Debit"
                               ? "bg-[#E8C16D] text-[#0A0E1A] shadow-xs"
                               : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -505,7 +505,7 @@ export default function LedgerBookModal({
                       placeholder="YYYY-MM-DD"
                       dateFormat="yyyy-MM-dd"
                       className="w-full"
-                      buttonClassName="h-11 px-5 rounded-full text-xs sm:text-sm font-medium"
+                      buttonClassName="h-11 px-5 rounded-2xl text-xs sm:text-sm font-medium"
                     />
                   </div>
 
@@ -518,7 +518,7 @@ export default function LedgerBookModal({
                       <button
                         type="button"
                         onClick={() => handleChange("isActive", true)}
-                        className={`h-11 px-4 rounded-full border-2 flex items-center justify-center gap-2 text-xs font-bold transition-all cursor-pointer ${
+                        className={`h-11 px-4 rounded-2xl border-2 flex items-center justify-center gap-2 text-xs font-bold transition-all cursor-pointer ${
                           formData.isActive
                             ? "border-emerald-400 bg-emerald-50/70 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400 shadow-xs"
                             : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-500 hover:text-slate-800 dark:hover:text-slate-300"
@@ -534,7 +534,7 @@ export default function LedgerBookModal({
                       <button
                         type="button"
                         onClick={() => handleChange("isActive", false)}
-                        className={`h-11 px-4 rounded-full border flex items-center justify-center gap-2 text-xs font-bold transition-all cursor-pointer ${
+                        className={`h-11 px-4 rounded-2xl border flex items-center justify-center gap-2 text-xs font-bold transition-all cursor-pointer ${
                           !formData.isActive
                             ? "border-rose-400 bg-rose-50/70 text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 shadow-xs"
                             : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-500 hover:text-slate-800 dark:hover:text-slate-300"
@@ -578,7 +578,7 @@ export default function LedgerBookModal({
                     value={formData.addressLine1}
                     onChange={(e) => handleChange("addressLine1", e.target.value)}
                     placeholder="Building / Flat / Street..."
-                    className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                    className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                   />
                 </div>
 
@@ -593,7 +593,7 @@ export default function LedgerBookModal({
                       value={formData.addressLine2}
                       onChange={(e) => handleChange("addressLine2", e.target.value)}
                       placeholder="Locality / Landmark"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -605,7 +605,7 @@ export default function LedgerBookModal({
                       value={formData.addressLine3}
                       onChange={(e) => handleChange("addressLine3", e.target.value)}
                       placeholder="Additional details"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                 </div>
@@ -621,7 +621,7 @@ export default function LedgerBookModal({
                       value={formData.area}
                       onChange={(e) => handleChange("area", e.target.value)}
                       placeholder="e.g. Varachha"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -633,7 +633,7 @@ export default function LedgerBookModal({
                       onChange={(val) => handleChange("country", val)}
                       options={COUNTRY_OPTIONS}
                       className="w-full"
-                      buttonClassName="w-full justify-between h-11 px-5 text-xs sm:text-sm font-medium rounded-full border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                      buttonClassName="w-full justify-between h-11 px-5 text-xs sm:text-sm font-medium rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                       menuClassName="w-full min-w-full !max-w-none rounded-2xl"
                     />
                   </div>
@@ -650,7 +650,7 @@ export default function LedgerBookModal({
                       value={formData.pincode}
                       onChange={(e) => handleChange("pincode", e.target.value)}
                       placeholder="e.g. 395006"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -662,7 +662,7 @@ export default function LedgerBookModal({
                       value={formData.state}
                       onChange={(e) => handleChange("state", e.target.value)}
                       placeholder="e.g. Gujarat"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                 </div>
@@ -679,7 +679,7 @@ export default function LedgerBookModal({
                       value={formData.phone}
                       onChange={(e) => handleChange("phone", e.target.value)}
                       placeholder="e.g. +91 9876543210"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -691,7 +691,7 @@ export default function LedgerBookModal({
                       value={formData.city}
                       onChange={(e) => handleChange("city", e.target.value)}
                       placeholder="e.g. Surat"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                 </div>
@@ -734,7 +734,7 @@ export default function LedgerBookModal({
                       handleChange("shippingAddress1", e.target.value)
                     }
                     placeholder="Building / Flat / Street..."
-                    className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                    className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                   />
                 </div>
 
@@ -752,7 +752,7 @@ export default function LedgerBookModal({
                         handleChange("shippingAddress2", e.target.value)
                       }
                       placeholder="Locality / Landmark"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -767,7 +767,7 @@ export default function LedgerBookModal({
                         handleChange("shippingAddress3", e.target.value)
                       }
                       placeholder="Additional details"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                 </div>
@@ -786,7 +786,7 @@ export default function LedgerBookModal({
                         handleChange("shippingArea", e.target.value)
                       }
                       placeholder="e.g. Varachha"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -799,7 +799,7 @@ export default function LedgerBookModal({
                       onChange={(val) => handleChange("shippingCountry", val)}
                       options={COUNTRY_OPTIONS}
                       className="w-full"
-                      buttonClassName="w-full justify-between h-11 px-5 text-xs sm:text-sm font-medium rounded-full border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white disabled:bg-slate-100 dark:disabled:bg-white/[0.04] disabled:text-slate-400 dark:disabled:text-slate-600"
+                      buttonClassName="w-full justify-between h-11 px-5 text-xs sm:text-sm font-medium rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white disabled:bg-slate-100 dark:disabled:bg-white/[0.04] disabled:text-slate-400 dark:disabled:text-slate-600"
                       menuClassName="w-full min-w-full !max-w-none rounded-2xl"
                     />
                   </div>
@@ -819,7 +819,7 @@ export default function LedgerBookModal({
                         handleChange("shippingPincode", e.target.value)
                       }
                       placeholder="e.g. 395006"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -834,7 +834,7 @@ export default function LedgerBookModal({
                         handleChange("shippingState", e.target.value)
                       }
                       placeholder="e.g. Gujarat"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                 </div>
@@ -854,7 +854,7 @@ export default function LedgerBookModal({
                         handleChange("shippingPhone", e.target.value)
                       }
                       placeholder="e.g. +91 9876543210"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -869,7 +869,7 @@ export default function LedgerBookModal({
                         handleChange("shippingCity", e.target.value)
                       }
                       placeholder="e.g. Surat"
-                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
+                      className="w-full h-11 px-5 text-xs sm:text-sm bg-white disabled:bg-slate-100 dark:bg-[#080B11] dark:disabled:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white disabled:text-slate-400 dark:disabled:text-slate-600 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all font-medium"
                     />
                   </div>
                 </div>
@@ -906,7 +906,7 @@ export default function LedgerBookModal({
                         handleChange("pan", e.target.value.toUpperCase())
                       }
                       placeholder="e.g. ABCDE1234F"
-                      className="w-full h-11 px-5 bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all uppercase font-mono text-xs sm:text-sm font-bold tracking-wider"
+                      className="w-full h-11 px-5 bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none transition-all uppercase font-mono text-xs sm:text-sm font-bold tracking-wider"
                     />
                   </div>
 
@@ -955,7 +955,7 @@ export default function LedgerBookModal({
                           placeholder="YYYY-MM-DD"
                           dateFormat="yyyy-MM-dd"
                           className="w-full"
-                          buttonClassName="h-11 px-4 rounded-full text-xs font-semibold"
+                          buttonClassName="h-11 px-4 rounded-2xl text-xs font-semibold"
                         />
                       </div>
                     </div>
@@ -981,7 +981,7 @@ export default function LedgerBookModal({
                         value={formData.cstNo}
                         onChange={(e) => handleChange("cstNo", e.target.value)}
                         placeholder="Tax No"
-                        className="w-full sm:flex-1 min-w-0 h-11 px-5 bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none text-xs sm:text-sm font-semibold"
+                        className="w-full sm:flex-1 min-w-0 h-11 px-5 bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none text-xs sm:text-sm font-semibold"
                       />
                       <div className="w-full sm:w-44 sm:shrink-0">
                         <DatePicker
@@ -991,7 +991,7 @@ export default function LedgerBookModal({
                           placeholder="YYYY-MM-DD"
                           dateFormat="yyyy-MM-dd"
                           className="w-full"
-                          buttonClassName="h-11 px-4 rounded-full text-xs font-semibold"
+                          buttonClassName="h-11 px-4 rounded-2xl text-xs font-semibold"
                         />
                       </div>
                     </div>
@@ -1008,7 +1008,7 @@ export default function LedgerBookModal({
                         value={formData.serviceTaxNo}
                         onChange={(e) => handleChange("serviceTaxNo", e.target.value)}
                         placeholder="Tax No"
-                        className="w-full sm:flex-1 min-w-0 h-11 px-5 bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none text-xs sm:text-sm font-semibold"
+                        className="w-full sm:flex-1 min-w-0 h-11 px-5 bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none text-xs sm:text-sm font-semibold"
                       />
                       <div className="w-full sm:w-44 sm:shrink-0">
                         <DatePicker
@@ -1018,7 +1018,7 @@ export default function LedgerBookModal({
                           placeholder="YYYY-MM-DD"
                           dateFormat="yyyy-MM-dd"
                           className="w-full"
-                          buttonClassName="h-11 px-4 rounded-full text-xs font-semibold"
+                          buttonClassName="h-11 px-4 rounded-2xl text-xs font-semibold"
                         />
                       </div>
                     </div>
@@ -1037,7 +1037,7 @@ export default function LedgerBookModal({
                         value={formData.otherTaxNo}
                         onChange={(e) => handleChange("otherTaxNo", e.target.value)}
                         placeholder="Other Tax ID"
-                        className="w-full sm:flex-1 min-w-0 h-11 px-5 bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none text-xs sm:text-sm font-semibold"
+                        className="w-full sm:flex-1 min-w-0 h-11 px-5 bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none text-xs sm:text-sm font-semibold"
                       />
                       <div className="w-full sm:w-44 sm:shrink-0">
                         <DatePicker
@@ -1047,7 +1047,7 @@ export default function LedgerBookModal({
                           placeholder="YYYY-MM-DD"
                           dateFormat="yyyy-MM-dd"
                           className="w-full"
-                          buttonClassName="h-11 px-4 rounded-full text-xs font-semibold"
+                          buttonClassName="h-11 px-4 rounded-2xl text-xs font-semibold"
                         />
                       </div>
                     </div>
@@ -1088,7 +1088,7 @@ export default function LedgerBookModal({
                         value={formData.billDueDays}
                         onChange={(e) => handleChange("billDueDays", e.target.value)}
                         placeholder="0"
-                        className="w-full h-11 px-5 pr-14 text-right bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none font-bold text-xs sm:text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        className="w-full h-11 px-5 pr-14 text-right bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none font-bold text-xs sm:text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       />
                       <span className="absolute right-5 top-3.5 text-xs text-slate-400 font-bold pointer-events-none">
                         Days
@@ -1109,7 +1109,7 @@ export default function LedgerBookModal({
                         value={formData.creditLimit}
                         onChange={(e) => handleChange("creditLimit", e.target.value)}
                         placeholder="0.00"
-                        className="w-full h-11 px-5 pl-8 text-right bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none font-bold text-xs sm:text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        className="w-full h-11 px-5 pl-8 text-right bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none font-bold text-xs sm:text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       />
                       <span className="absolute left-5 top-3.5 text-xs text-slate-400 font-bold pointer-events-none">
                         ₹
@@ -1130,7 +1130,7 @@ export default function LedgerBookModal({
                         value={formData.debitLimit}
                         onChange={(e) => handleChange("debitLimit", e.target.value)}
                         placeholder="0.00"
-                        className="w-full h-11 px-5 pl-8 text-right bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-full text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none font-bold text-xs sm:text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        className="w-full h-11 px-5 pl-8 text-right bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl text-[#0A0E1A] dark:text-white focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:outline-none font-bold text-xs sm:text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       />
                       <span className="absolute left-5 top-3.5 text-xs text-slate-400 font-bold pointer-events-none">
                         ₹
@@ -1148,7 +1148,7 @@ export default function LedgerBookModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 px-6 text-xs font-bold rounded-full border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-[#0A0E1A] dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] active:scale-[0.98] transition-all cursor-pointer"
+            className="h-10 sm:h-11 px-6 text-xs font-bold rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-[#0A0E1A] dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] active:scale-[0.98] transition-all cursor-pointer"
           >
             Cancel
           </button>
@@ -1156,7 +1156,7 @@ export default function LedgerBookModal({
             type="button"
             onClick={() => handleSave()}
             disabled={loading}
-            className="h-10 px-6 bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] rounded-full font-bold text-xs flex items-center gap-2 shadow-sm hover:shadow-md active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
+            className="h-10 sm:h-11 px-6 bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] rounded-2xl font-bold text-xs flex items-center gap-2 shadow-sm hover:shadow-md active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
             <span>{loading ? "Saving..." : `Save ${entityName}`}</span>

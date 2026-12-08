@@ -66,7 +66,7 @@ export default function QrCodeModal({
           {/* Animated Warning Icon */}
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-red-100 dark:bg-red-950/40 border-4 border-red-50 dark:border-red-900/30 shadow-inner">
             <div className="relative flex items-center justify-center">
-              <QrCode className="h-10 w-10 text-red-600 dark:text-red-400" />
+              <QrCode className="h-10 w-10 sm:h-11 sm:w-11 text-red-600 dark:text-red-400" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="h-12 w-1.5 rotate-45 rounded-full bg-red-600 dark:bg-red-500 ring-2 ring-white dark:ring-[#0B0F17]" />
               </div>

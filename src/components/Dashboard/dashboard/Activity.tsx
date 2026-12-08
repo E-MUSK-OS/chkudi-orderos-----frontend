@@ -19,9 +19,9 @@ const activities = [
 
 export default function Activity() {
   return (
-    <aside className="space-y-6">
+    <aside className="min-w-0 space-y-4 sm:space-y-6">
       {/* Activity Card */}
-      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E7E0D2] bg-white p-5 sm:p-6 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626] dark:shadow-sm">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E7E0D2] bg-white p-4 sm:p-5 lg:p-6 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
         {/* Top subtle luxury glass rim highlight (dark mode) */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent hidden dark:block" />
 
@@ -63,7 +63,7 @@ export default function Activity() {
       </section>
 
       {/* Summary Card */}
-      <section className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0A0E1A] p-5 sm:p-6 text-white shadow-sm dark:border-amber-500/25 dark:bg-[#0F1626] dark:text-white dark:shadow-sm">
+      <section className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0A0E1A] p-4 sm:p-5 lg:p-6 text-white shadow-sm dark:border-amber-500/25 dark:bg-[#0F1626] dark:text-white">
         {/* Top rim highlight (dark mode) */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-500/30 to-transparent hidden dark:block" />
         <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-amber-500/15 blur-2xl transition-all duration-300 group-hover:bg-amber-500/25 hidden dark:block" />

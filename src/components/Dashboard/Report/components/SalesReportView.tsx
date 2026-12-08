@@ -464,19 +464,19 @@ export default function SalesReportView() {
 
     const tableHtml = `<table>
       <thead>
-        <tr>
-          <th style="text-align:center;width:28px;">Sr.</th>
-          <th>Date.</th>
-          <th>Invoice No.</th>
-          <th>Party</th>
-          <th>SKU</th>
-          <th style="text-align:center;">Size</th>
-          <th class="num">Qty</th>
-          <th class="num">Rate</th>
-          <th class="num">Amount</th>
-          <th class="num">Net Amount</th>
-        </tr>
-      </thead>
+ <tr>
+ <th style="text-align:center;width:28px;">Sr.</th>
+ <th>Date.</th>
+ <th>Invoice No.</th>
+ <th>Party</th>
+ <th>SKU</th>
+ <th style="text-align:center;">Size</th>
+ <th class="num">Qty</th>
+ <th class="num">Rate</th>
+ <th class="num">Amount</th>
+ <th class="num">Net Amount</th>
+ </tr>
+ </thead>
       <tbody>
         ${bodyRows}
         <tr class="total-row">
@@ -1493,21 +1493,21 @@ export default function SalesReportView() {
 
     const tableHtml = `<table>
       <thead>
-        <tr>
-          <th style="text-align:center;">Sr No</th>
-          <th>Invoice No</th>
-          <th>Date</th>
-          <th class="num">Qty</th>
-          <th class="num">Taxable Amount</th>
-          <th class="num">GST Amount</th>
-          <th class="num">Credit Note</th>
-          <th class="num">TDS Amount</th>
-          <th class="num">Net Amount</th>
-          <th class="num">Received Amount</th>
-          <th class="num">Pending Amount</th>
-          <th style="text-align:center;">Payment Status</th>
-        </tr>
-      </thead>
+ <tr>
+ <th style="text-align:center;">Sr No</th>
+ <th>Invoice No</th>
+ <th>Date</th>
+ <th class="num">Qty</th>
+ <th class="num">Taxable Amount</th>
+ <th class="num">GST Amount</th>
+ <th class="num">Credit Note</th>
+ <th class="num">TDS Amount</th>
+ <th class="num">Net Amount</th>
+ <th class="num">Received Amount</th>
+ <th class="num">Pending Amount</th>
+ <th style="text-align:center;">Payment Status</th>
+ </tr>
+ </thead>
       <tbody>
         ${rowsHtml}
         <tr class="total-row">
@@ -1542,14 +1542,14 @@ export default function SalesReportView() {
           {/* Top Header Bar */}
           <div className="px-4 sm:px-6 py-4 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#0F1626]">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
                 <FileSpreadsheet className="h-5 w-5" />
               </div>
-              <div className="min-w-0">
-                <h1 className="text-base sm:text-lg font-bold text-[#0A0E1A] dark:text-white leading-snug">
+              <div className="min-w-0 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Sales Reports
                 </h1>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                   Party wise outstanding invoice(s).
                 </p>
               </div>
@@ -1558,7 +1558,7 @@ export default function SalesReportView() {
             <button
               type="button"
               onClick={() => setDrawerOpen((p) => !p)}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer transition shrink-0"
+              className="inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer transition shrink-0"
             >
               {drawerOpen ? <X className="w-3.5 h-3.5" /> : <Menu className="w-3.5 h-3.5" />}
               <span>Reports List</span>
@@ -1607,7 +1607,7 @@ export default function SalesReportView() {
                               }}
                               placeholder="Select date range"
                               className="w-full"
-                              triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-9 sm:h-9 py-0 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                              triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-10 sm:h-11 sm:h-10 sm:h-11 py-0 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                             />
                           </div>
 
@@ -1629,7 +1629,7 @@ export default function SalesReportView() {
                               ariaLabel="Party"
                               usePortal
                               className="w-full"
-                              buttonClassName="w-full h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                              buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                             />
                           </div>
 
@@ -1644,12 +1644,12 @@ export default function SalesReportView() {
                                 value={skuSearch}
                                 onChange={(e) => setSkuSearch(e.target.value)}
                                 placeholder="SKU..."
-                                className="w-full h-9 pl-8 pr-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                                className="w-full h-10 sm:h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
                               />
                             </div>
                           </div>
 
-                          <div className="inline-flex items-center p-0.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/50 dark:bg-[#080B11] h-9">
+                          <div className="inline-flex items-center p-0.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/50 dark:bg-[#080B11] h-10 sm:h-11">
                             <button
                               type="button"
                               onClick={() => setGroupBy("month-sku")}
@@ -1679,7 +1679,7 @@ export default function SalesReportView() {
                           <button
                             type="button"
                             onClick={() => setExportBarOpen((prev) => !prev)}
-                            className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border text-xs font-bold cursor-pointer transition ${
+                            className={`inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border text-xs font-bold cursor-pointer transition ${
                               exportBarOpen
                                 ? "border-[#E8C16D] bg-[#E8C16D] text-[#0A0E1A]"
                                 : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
@@ -1720,7 +1720,7 @@ export default function SalesReportView() {
                               searchPlaceholder="Search select..."
                               usePortal
                               className="flex-1 min-w-0 xl:w-full"
-                              buttonClassName={`w-full justify-between h-9 px-2.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
+                              buttonClassName={`w-full justify-between h-10 sm:h-11 px-2.5 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
                                 !detailParty
                                   ? "font-normal text-slate-400"
                                   : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -1747,7 +1747,7 @@ export default function SalesReportView() {
                               searchPlaceholder="Search select..."
                               usePortal
                               className="flex-1 min-w-0 xl:w-full"
-                              buttonClassName={`w-full justify-between h-9 px-2.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
+                              buttonClassName={`w-full justify-between h-10 sm:h-11 px-2.5 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
                                 !detailMaterialSku
                                   ? "font-normal text-slate-400"
                                   : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -1774,7 +1774,7 @@ export default function SalesReportView() {
                               searchPlaceholder="Search select..."
                               usePortal
                               className="flex-1 min-w-0 xl:w-full"
-                              buttonClassName={`w-full justify-between h-9 px-2.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
+                              buttonClassName={`w-full justify-between h-10 sm:h-11 px-2.5 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
                                 !detailProductSku
                                   ? "font-normal text-slate-400"
                                   : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -1796,7 +1796,7 @@ export default function SalesReportView() {
                               showAllLabel
                               usePortal
                               className="flex-1 min-w-0 xl:w-full"
-                              buttonClassName="w-full justify-between h-9 px-2.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] font-semibold text-[#0A0E1A] dark:text-white"
+                              buttonClassName="w-full justify-between h-10 sm:h-11 px-2.5 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] font-semibold text-[#0A0E1A] dark:text-white"
                             />
                           </div>
                         </div>
@@ -1819,7 +1819,7 @@ export default function SalesReportView() {
                             }}
                             placeholder="Select date range"
                             className="w-full sm:w-64 2xl:w-56 shrink-0"
-                            triggerClassName="w-full sm:w-64 2xl:w-56 min-w-0 sm:min-w-0 h-9 sm:h-9 py-0 px-2.5 text-xs sm:text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                            triggerClassName="w-full sm:w-64 2xl:w-56 min-w-0 sm:min-w-0 h-10 sm:h-11 sm:h-10 sm:h-11 py-0 px-2.5 text-xs sm:text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                           />
 
                           <div className="flex items-center justify-end sm:justify-start gap-1.5 shrink-0">
@@ -1827,7 +1827,7 @@ export default function SalesReportView() {
                             type="button"
                             onClick={() => setDetailExportBarOpen((prev) => !prev)}
                             disabled={!detailSearched || salesDetailRows.length === 0}
-                            className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition ${
+                            className={`inline-flex items-center gap-1.5 h-10 sm:h-11 px-3 rounded-2xl border text-xs font-bold disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition ${
                               detailExportBarOpen
                                 ? "border-[#E8C16D] bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#6A4D1D] dark:text-[#E8C16D]"
                                 : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
@@ -1840,7 +1840,7 @@ export default function SalesReportView() {
                           <button
                             type="button"
                             onClick={handleDetailReset}
-                            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+                            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
                           >
                             <span>Reset</span>
                           </button>
@@ -1849,7 +1849,7 @@ export default function SalesReportView() {
                             type="button"
                             onClick={() => fetchSalesDetail(true)}
                             disabled={loading}
-                            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
+                            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
                           >
                             <span>{loading ? "Searching..." : "Search"}</span>
                           </button>
@@ -1880,7 +1880,7 @@ export default function SalesReportView() {
                               }}
                               placeholder="Select date range"
                               className="w-full"
-                              triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-9 sm:h-9 py-0 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                              triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-10 sm:h-11 sm:h-10 sm:h-11 py-0 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                             />
                           </div>
 
@@ -1895,7 +1895,7 @@ export default function SalesReportView() {
                                 value={partySearch}
                                 onChange={(e) => setPartySearch(e.target.value)}
                                 placeholder="Party name..."
-                                className="w-full h-9 pl-8 pr-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                                className="w-full h-10 sm:h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
                               />
                             </div>
                           </div>
@@ -1909,7 +1909,7 @@ export default function SalesReportView() {
                                 prev === "summary" ? null : "summary"
                               )
                             }
-                            className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border text-xs font-bold cursor-pointer transition ${
+                            className={`inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border text-xs font-bold cursor-pointer transition ${
                               outstandingExportMode === "summary"
                                 ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D]"
                                 : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
@@ -1925,7 +1925,7 @@ export default function SalesReportView() {
                                 prev === "detail" ? null : "detail"
                               )
                             }
-                            className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl text-xs font-bold shadow-xs cursor-pointer transition ${
+                            className={`inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl text-xs font-bold shadow-xs cursor-pointer transition ${
                               outstandingExportMode === "detail"
                                 ? "bg-[#d9b25d] text-[#0A0E1A] ring-2 ring-[#E8C16D]/50"
                                 : "bg-[#E8C16D] hover:bg-[#d9b25d] text-[#0A0E1A]"
@@ -1943,23 +1943,23 @@ export default function SalesReportView() {
                   <div className="flex-1 p-4 sm:p-5 flex flex-col">
                     {selectedKey === "sales-summary" ? (
                       <div className="overflow-x-auto custom-scrollbar rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626]">
-                        <table className="w-full text-left border-collapse min-w-[920px]">
+                        <table className="w-full text-left border-collapse min-w-[920px] font-sans">
                           <thead>
-                            <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                              {groupBy === "month-sku" && (
-                                <th className="py-2.5 px-3">Month</th>
-                              )}
-                              <th className="py-2.5 px-3">SKU</th>
-                              <th className="py-2.5 px-3">Source</th>
-                              <th className="py-2.5 px-3 text-right">Sales Qty</th>
-                              <th className="py-2.5 px-3 text-right">Sales Amount</th>
-                              <th className="py-2.5 px-3 text-right">Return Qty</th>
-                              <th className="py-2.5 px-3 text-right">Return Amount</th>
-                              <th className="py-2.5 px-3 text-right">Net Qty</th>
-                              <th className="py-2.5 px-3 text-right">Net Amount</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ {groupBy === "month-sku" && (
+ <th className="py-2.5 sm:py-3 px-3 text-left">Month</th>
+ )}
+ <th className="py-2.5 sm:py-3 px-3 text-left">SKU</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Source</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Sales Qty</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Sales Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Return Qty</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Return Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Net Qty</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Net Amount</th>
+ </tr>
+ </thead>
+                          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                             {loading ? (
                               <tr>
                                 <td
@@ -1985,17 +1985,17 @@ export default function SalesReportView() {
                                   className="bg-white dark:bg-[#0F1626] hover:bg-[#FFFDF7] dark:hover:bg-white/[0.03] transition-colors"
                                 >
                                   {groupBy === "month-sku" && (
-                                    <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-300 font-medium">
+                                    <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-300 font-medium text-left">
                                       {r.month}
                                     </td>
                                   )}
-                                  <td className="py-2.5 px-3 whitespace-nowrap font-bold text-[#0A0E1A] dark:text-white">
+                                  <td className="py-2.5 px-3 whitespace-nowrap font-bold text-[#0A0E1A] dark:text-white text-left">
                                     {r.sku}
                                   </td>
-                                  <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-300">
+                                  <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-300 text-left">
                                     {r.source}
                                   </td>
-                                  <td className="py-2 px-3 text-right font-mono">
+                                  <td className="py-2 px-3 text-left font-mono">
                                     <div className="font-bold text-[#0A0E1A] dark:text-white">
                                       {r.salesQty}
                                     </div>
@@ -2003,10 +2003,10 @@ export default function SalesReportView() {
                                       {r.unit}
                                     </div>
                                   </td>
-                                  <td className="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-[#0A0E1A] dark:text-white">
+                                  <td className="py-2.5 px-3 text-left font-mono font-bold whitespace-nowrap text-[#0A0E1A] dark:text-white">
                                     {fmtMoney(r.salesAmount)}
                                   </td>
-                                  <td className="py-2 px-3 text-right font-mono">
+                                  <td className="py-2 px-3 text-left font-mono">
                                     <div className="font-bold text-slate-600 dark:text-slate-300">
                                       {r.returnQty}
                                     </div>
@@ -2014,10 +2014,10 @@ export default function SalesReportView() {
                                       {r.unit}
                                     </div>
                                   </td>
-                                  <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
+                                  <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
                                     {fmtMoney(r.returnAmount)}
                                   </td>
-                                  <td className="py-2 px-3 text-right font-mono">
+                                  <td className="py-2 px-3 text-left font-mono">
                                     <div className="font-bold text-[#0A0E1A] dark:text-white">
                                       {r.netQty}
                                     </div>
@@ -2025,7 +2025,7 @@ export default function SalesReportView() {
                                       {r.unit}
                                     </div>
                                   </td>
-                                  <td className="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
+                                  <td className="py-2.5 px-3 text-left font-mono font-bold whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
                                     {fmtMoney(r.netAmount)}
                                   </td>
                                 </tr>
@@ -2034,29 +2034,29 @@ export default function SalesReportView() {
                           </tbody>
                           {summaryRows.length > 0 && (
                             <tfoot>
-                              <tr className="border-t border-[#E8C16D]/40 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold">
+                              <tr className="border-t border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold">
                                 <td
                                   colSpan={groupBy === "month-sku" ? 3 : 2}
-                                  className="py-2.5 px-3 text-emerald-600 dark:text-emerald-400"
+                                  className="py-3 sm:py-3.5.5 px-3 text-emerald-600 dark:text-emerald-400"
                                 >
                                   total: {summaryTotal.count}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                                   {summaryTotal.salesQty.toLocaleString("en-IN")}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                                   {fmtMoney(summaryTotal.salesAmount)}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                                   {summaryTotal.returnQty.toLocaleString("en-IN")}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                                   {fmtMoney(summaryTotal.returnAmount)}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                                   {summaryTotal.netQty.toLocaleString("en-IN")}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
                                   {fmtMoney(summaryTotal.netAmount)}
                                 </td>
                               </tr>
@@ -2073,24 +2073,24 @@ export default function SalesReportView() {
                         </div>
                       ) : (
                         <div className="overflow-x-auto custom-scrollbar rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626]">
-                          <table className="w-full text-left border-collapse min-w-[1120px]">
+                          <table className="w-full text-left border-collapse min-w-[1120px] font-sans">
                             <thead>
-                              <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                                <th className="py-2.5 px-3 text-center w-14">No.</th>
-                                <th className="py-2.5 px-3">Date.</th>
-                                <th className="py-2.5 px-3">Invoice No.</th>
-                                <th className="py-2.5 px-3">Invoice Type.</th>
-                                <th className="py-2.5 px-3">Party.</th>
-                                <th className="py-2.5 px-3">Sales For.</th>
-                                <th className="py-2.5 px-3">SKU.</th>
-                                <th className="py-2.5 px-3 text-center">Size.</th>
-                                <th className="py-2.5 px-3 text-right">Qty.</th>
-                                <th className="py-2.5 px-3 text-right">Rate.</th>
-                                <th className="py-2.5 px-3 text-right">Amount.</th>
-                                <th className="py-2.5 px-3 text-right">Net Amount.</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 text-left w-14">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Date.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Invoice No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Invoice Type.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Party.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Sales For.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">SKU.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Size.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Rate.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Amount.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Net Amount.</th>
+ </tr>
+ </thead>
+                            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                               {loading ? (
                                 <tr>
                                   <td colSpan={12} className="py-16 text-center text-slate-400">
@@ -2109,40 +2109,40 @@ export default function SalesReportView() {
                                     key={it.id}
                                     className="bg-white dark:bg-[#0F1626] hover:bg-[#FFFDF7] dark:hover:bg-white/[0.03] transition-colors"
                                   >
-                                    <td className="py-2.5 px-3 text-center font-mono text-slate-500">
+                                    <td className="py-2.5 px-3 text-left font-mono text-slate-500">
                                       {idx + 1}
                                     </td>
-                                    <td className="py-2.5 px-3 font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
+                                    <td className="py-2.5 px-3 font-mono whitespace-nowrap text-slate-600 dark:text-slate-300 text-left">
                                       {fmtDate(it.date)}
                                     </td>
-                                    <td className="py-2.5 px-3 font-mono font-bold whitespace-nowrap text-[#0A0E1A] dark:text-white">
+                                    <td className="py-2.5 px-3 font-mono font-bold whitespace-nowrap text-[#0A0E1A] dark:text-white text-left">
                                       {it.invoiceNo}
                                     </td>
-                                    <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-300">
+                                    <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-300 text-left">
                                       {it.invoiceType}
                                     </td>
-                                    <td className="py-2.5 px-3 whitespace-nowrap font-semibold text-[#0A0E1A] dark:text-white">
+                                    <td className="py-2.5 px-3 whitespace-nowrap font-semibold text-[#0A0E1A] dark:text-white text-left">
                                       {it.partyName}
                                     </td>
-                                    <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-300">
+                                    <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-300 text-left">
                                       {it.source}
                                     </td>
-                                    <td className="py-2.5 px-3 whitespace-nowrap font-semibold text-[#0A0E1A] dark:text-white">
+                                    <td className="py-2.5 px-3 whitespace-nowrap font-semibold text-[#0A0E1A] dark:text-white text-left">
                                       {it.sku}
                                     </td>
-                                    <td className="py-2.5 px-3 text-center whitespace-nowrap text-slate-600 dark:text-slate-300">
+                                    <td className="py-2.5 px-3 text-left whitespace-nowrap text-slate-600 dark:text-slate-300">
                                       {it.size || ""}
                                     </td>
-                                    <td className="py-2.5 px-3 text-right font-mono font-semibold">
+                                    <td className="py-2.5 px-3 text-left font-mono font-semibold">
                                       {it.qty}
                                     </td>
-                                    <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
+                                    <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
                                       {fmtMoney(it.rate)}
                                     </td>
-                                    <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                                    <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap">
                                       {fmtMoney(it.taxableAmount)}
                                     </td>
-                                    <td className="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
+                                    <td className="py-2.5 px-3 text-left font-mono font-bold whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
                                       {fmtMoney(it.netAmount)}
                                     </td>
                                   </tr>
@@ -2151,20 +2151,20 @@ export default function SalesReportView() {
                             </tbody>
                             {salesDetailRows.length > 0 && (
                               <tfoot>
-                                <tr className="border-t border-[#E8C16D]/40 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold">
-                                  <td colSpan={8} className="py-2.5 px-3 text-emerald-600 dark:text-emerald-400">
+                                <tr className="border-t border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold">
+                                  <td colSpan={8} className="py-3 sm:py-3.5.5 px-3 text-emerald-600 dark:text-emerald-400">
                                     Total. {salesDetailTotal.count}
                                   </td>
-                                  <td className="py-2.5 px-3 text-right font-mono">
+                                  <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                                     <span className="text-slate-400 font-normal mr-1.5">Sum.</span>
                                     {salesDetailTotal.qty.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                   </td>
-                                  <td className="py-2.5 px-3" />
-                                  <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                                  <td className="py-3 sm:py-3.5.5 px-3 text-left" />
+                                  <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                                     <span className="text-slate-400 font-normal mr-1.5">Sum.</span>
                                     {fmtMoney(salesDetailTotal.taxableAmount)}
                                   </td>
-                                  <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
+                                  <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
                                     <span className="text-slate-400 font-normal mr-1.5">Sum.</span>
                                     {fmtMoney(salesDetailTotal.netAmount)}
                                   </td>
@@ -2176,22 +2176,22 @@ export default function SalesReportView() {
                       )
                     ) : (
                       <div className="overflow-x-auto custom-scrollbar rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626]">
-                        <table className="w-full text-left border-collapse min-w-[980px]">
+                        <table className="w-full text-left border-collapse min-w-[980px] font-sans">
                           <thead>
-                            <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                              <th className="py-2.5 px-3 text-center w-14">Sr No</th>
-                              <th className="py-2.5 px-3">Party Name</th>
-                              <th className="py-2.5 px-3 text-right">Qty</th>
-                              <th className="py-2.5 px-3 text-right">Taxable Amount</th>
-                              <th className="py-2.5 px-3 text-right">GST Amount</th>
-                              <th className="py-2.5 px-3 text-right">Credit Note</th>
-                              <th className="py-2.5 px-3 text-right">TDS Amount</th>
-                              <th className="py-2.5 px-3 text-right">Net Amount</th>
-                              <th className="py-2.5 px-3 text-right">Received Amount</th>
-                              <th className="py-2.5 px-3 text-right">Pending Amount</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 text-left w-14">Sr No</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Party Name</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Qty</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Taxable Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">GST Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Credit Note</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">TDS Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Net Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Received Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Pending Amount</th>
+ </tr>
+ </thead>
+                          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                             {loading ? (
                               <tr>
                                 <td colSpan={10} className="py-16 text-center text-slate-400">
@@ -2214,10 +2214,10 @@ export default function SalesReportView() {
                                   }}
                                   className="bg-white dark:bg-[#0F1626] hover:bg-[#FFFDF7] dark:hover:bg-white/[0.03] cursor-pointer font-bold transition-colors"
                                 >
-                                  <td className="py-3 px-3 text-center font-mono text-slate-500">
+                                  <td className="py-3 px-3 text-left font-mono text-slate-500">
                                     {idx + 1}
                                   </td>
-                                  <td className="py-3 px-3 whitespace-nowrap text-[#0A0E1A] dark:text-white">
+                                  <td className="py-3 px-3 whitespace-nowrap text-[#0A0E1A] dark:text-white text-left">
                                     <span className="inline-flex items-center gap-1.5">
                                       <span>{p.partyName}</span>
                                       <span className="text-[11px] font-semibold text-slate-400">
@@ -2225,28 +2225,28 @@ export default function SalesReportView() {
                                       </span>
                                     </span>
                                   </td>
-                                  <td className="py-3 px-3 text-right font-mono text-[#0A0E1A] dark:text-white">
+                                  <td className="py-3 px-3 text-left font-mono text-[#0A0E1A] dark:text-white">
                                     {p.qty}
                                   </td>
-                                  <td className="py-3 px-3 text-right font-mono whitespace-nowrap text-[#0A0E1A] dark:text-white">
+                                  <td className="py-3 px-3 text-left font-mono whitespace-nowrap text-[#0A0E1A] dark:text-white">
                                     {fmtMoney(p.taxableAmount)}
                                   </td>
-                                  <td className="py-3 px-3 text-right font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
+                                  <td className="py-3 px-3 text-left font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
                                     {fmtMoney(p.gstAmount)}
                                   </td>
-                                  <td className="py-3 px-3 text-right font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
+                                  <td className="py-3 px-3 text-left font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
                                     {fmtMoney(p.creditNoteAmount)}
                                   </td>
-                                  <td className="py-3 px-3 text-right font-mono whitespace-nowrap text-amber-600 dark:text-amber-400">
+                                  <td className="py-3 px-3 text-left font-mono whitespace-nowrap text-amber-600 dark:text-amber-400">
                                     {fmtMoney(p.tdsAmount)}
                                   </td>
-                                  <td className="py-3 px-3 text-right font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
+                                  <td className="py-3 px-3 text-left font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
                                     {fmtMoney(p.netAmount)}
                                   </td>
-                                  <td className="py-3 px-3 text-right font-mono whitespace-nowrap text-emerald-600 dark:text-emerald-400">
+                                  <td className="py-3 px-3 text-left font-mono whitespace-nowrap text-emerald-600 dark:text-emerald-400">
                                     {fmtMoney(p.receivedAmount)}
                                   </td>
-                                  <td className="py-3 px-3 text-right font-mono whitespace-nowrap text-[#0A0E1A] dark:text-white">
+                                  <td className="py-3 px-3 text-left font-mono whitespace-nowrap text-[#0A0E1A] dark:text-white">
                                     {fmtMoney(p.pendingAmount)}
                                   </td>
                                 </tr>
@@ -2255,32 +2255,32 @@ export default function SalesReportView() {
                           </tbody>
                           {parties.length > 0 && (
                             <tfoot>
-                              <tr className="border-t border-[#E8C16D]/40 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold">
-                                <td colSpan={2} className="py-2.5 px-3 text-emerald-600 dark:text-emerald-400">
+                              <tr className="border-t border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold">
+                                <td colSpan={2} className="py-3 sm:py-3.5.5 px-3 text-emerald-600 dark:text-emerald-400">
                                   Total ({grandTotal.partyCount || parties.length})
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                                   {grandTotal.qty || 0}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                                   {fmtMoney(grandTotal.taxableAmount || 0)}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                                   {fmtMoney(grandTotal.gstAmount || 0)}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                                   {fmtMoney(grandTotal.creditNoteAmount || 0)}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                                   {fmtMoney(grandTotal.tdsAmount || 0)}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
                                   {fmtMoney(grandTotal.netAmount || 0)}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-emerald-600 dark:text-emerald-400">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap text-emerald-600 dark:text-emerald-400">
                                   {fmtMoney(grandTotal.receivedAmount || 0)}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                                <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                                   {fmtMoney(grandTotal.pendingAmount || 0)}
                                 </td>
                               </tr>
@@ -2325,7 +2325,7 @@ export default function SalesReportView() {
                     value={drawerSearch}
                     onChange={(e) => setDrawerSearch(e.target.value)}
                     placeholder="Search reports..."
-                    className="w-full h-9 pl-8 pr-3 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/40 dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                    className="w-full h-10 sm:h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/40 dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
                   />
                 </div>
 
@@ -2401,13 +2401,13 @@ export default function SalesReportView() {
                     showAllLabel
                     usePortal
                     className="w-48"
-                    buttonClassName="w-full justify-between h-9 px-3.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                    buttonClassName="w-full justify-between h-10 sm:h-11 px-3.5 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                   />
 
                   <button
                     type="button"
                     onClick={() => setModalExportOpen((prev) => !prev)}
-                    className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border text-xs font-bold cursor-pointer transition ${
+                    className={`inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border text-xs font-bold cursor-pointer transition ${
                       modalExportOpen
                         ? "border-[#E8C16D] bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#6A4D1D] dark:text-[#E8C16D]"
                         : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
@@ -2421,24 +2421,24 @@ export default function SalesReportView() {
 
               <div className="p-4 sm:p-5 bg-[#FEFAEE]/25 dark:bg-[#0B0F1A]">
                 <div className="overflow-x-auto custom-scrollbar rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626]">
-                  <table className="w-full text-left border-collapse min-w-[1160px]">
+                  <table className="w-full text-left border-collapse min-w-[1160px] font-sans">
                     <thead>
-                      <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                        <th className="py-2.5 px-3 text-center w-14">Sr No</th>
-                        <th className="py-2.5 px-3">Invoice No</th>
-                        <th className="py-2.5 px-3">Date</th>
-                        <th className="py-2.5 px-3 text-right">Qty</th>
-                        <th className="py-2.5 px-3 text-right">Taxable Amount</th>
-                        <th className="py-2.5 px-3 text-right">GST Amount</th>
-                        <th className="py-2.5 px-3 text-right">Credit Note</th>
-                        <th className="py-2.5 px-3 text-right">TDS Amount</th>
-                        <th className="py-2.5 px-3 text-right">Net Amount</th>
-                        <th className="py-2.5 px-3 text-right">Received Amount</th>
-                        <th className="py-2.5 px-3 text-right">Pending Amount</th>
-                        <th className="py-2.5 px-3 text-center">Payment Status</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-3 text-left w-14">Sr No</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Invoice No</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Date</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Qty</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Taxable Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">GST Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Credit Note</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">TDS Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Net Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Received Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Pending Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Payment Status</th>
+ </tr>
+ </thead>
+                    <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                       {filteredModalItems.length === 0 ? (
                         <tr>
                           <td colSpan={12} className="py-12 text-center text-slate-400">
@@ -2455,10 +2455,10 @@ export default function SalesReportView() {
                               key={it.id}
                               className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                             >
-                              <td className="py-2.5 px-3 text-center font-mono text-slate-500">
+                              <td className="py-2.5 px-3 text-left font-mono text-slate-500">
                                 {idx + 1}
                               </td>
-                              <td className="py-2.5 px-3 whitespace-nowrap">
+                              <td className="py-2.5 px-3 whitespace-nowrap text-left">
                                 <div className="font-mono font-bold text-[#0A0E1A] dark:text-white">
                                   {it.invoiceNo}
                                 </div>
@@ -2466,34 +2466,34 @@ export default function SalesReportView() {
                                   {it.invoiceType}
                                 </div>
                               </td>
-                              <td className="py-2.5 px-3 font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
+                              <td className="py-2.5 px-3 font-mono whitespace-nowrap text-slate-600 dark:text-slate-300 text-left">
                                 {fmtDate(it.date)}
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono font-semibold">
+                              <td className="py-2.5 px-3 text-left font-mono font-semibold">
                                 {it.qty}
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                              <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap">
                                 {fmtMoney(it.taxableAmount)}
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                              <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap">
                                 {fmtMoney(it.gstAmount)}
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                              <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap">
                                 {fmtMoney(it.creditNoteAmount || 0)}
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                              <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap">
                                 {fmtMoney(it.tdsAmount || 0)}
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
+                              <td className="py-2.5 px-3 text-left font-mono font-bold whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
                                 {fmtMoney(it.netAmount)}
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-emerald-600 dark:text-emerald-400">
+                              <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap text-emerald-600 dark:text-emerald-400">
                                 {fmtMoney(it.receivedAmount)}
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap">
+                              <td className="py-2.5 px-3 text-left font-mono font-bold whitespace-nowrap">
                                 {fmtMoney(it.pendingAmount)}
                               </td>
-                              <td className="py-2.5 px-3 text-center whitespace-nowrap">
+                              <td className="py-2.5 px-3 text-left whitespace-nowrap">
                                 <span
                                   className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                                     isPaid
@@ -2518,30 +2518,30 @@ export default function SalesReportView() {
                     </tbody>
                     {filteredModalItems.length > 0 && (
                       <tfoot>
-                        <tr className="border-t border-[#E8C16D]/40 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold">
+                        <tr className="border-t border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold">
                           <td colSpan={3} />
-                          <td className="py-2.5 px-3 text-right font-mono">
+                          <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                             {filteredModalItems.reduce((s, i) => s + Number(i.qty || 0), 0)}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                          <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                             {fmtMoney(filteredModalItems.reduce((s, i) => s + Number(i.taxableAmount || 0), 0))}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                          <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                             {fmtMoney(filteredModalItems.reduce((s, i) => s + Number(i.gstAmount || 0), 0))}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                          <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                             {fmtMoney(filteredModalItems.reduce((s, i) => s + Number(i.creditNoteAmount || 0), 0))}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                          <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                             {fmtMoney(filteredModalItems.reduce((s, i) => s + Number(i.tdsAmount || 0), 0))}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
+                          <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
                             {fmtMoney(filteredModalItems.reduce((s, i) => s + Number(i.netAmount || 0), 0))}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-emerald-600 dark:text-emerald-400">
+                          <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap text-emerald-600 dark:text-emerald-400">
                             {fmtMoney(filteredModalItems.reduce((s, i) => s + Number(i.receivedAmount || 0), 0))}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                          <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                             {fmtMoney(filteredModalItems.reduce((s, i) => s + Number(i.pendingAmount || 0), 0))}
                           </td>
                           <td />

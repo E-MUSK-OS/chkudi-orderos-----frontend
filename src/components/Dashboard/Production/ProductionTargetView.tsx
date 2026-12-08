@@ -163,6 +163,7 @@ export default function ProductionTargetView() {
   const [dateRange, setDateRange] = useState<{ from?: Date; to?: Date }>({});
   const [globalSearch, setGlobalSearch] = useState("");
   const [sortBy, setSortBy] = useState("NEWEST");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   // View & Pagination
   const [viewMode, setViewMode] = useState<"grid" | "table" | "sets">("grid");
@@ -415,17 +416,17 @@ export default function ProductionTargetView() {
     <DashboardLayout title="Production Target">
       <div className="space-y-4 font-sans min-w-0 w-full xl:h-[calc(100dvh-148px)] flex flex-col">
         {/* Card 1: Top Header */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm shrink-0">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <section className="relative rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm shrink-0">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
-                <ClipboardList className="w-5 h-5" />
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
+                <ClipboardList className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
               </div>
-              <div className="min-w-0">
-                <h1 className="text-lg sm:text-xl font-black text-[#0A0E1A] dark:text-white tracking-tight leading-tight">
+              <div className="min-w-0 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Production Target
                 </h1>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                   Manage Product Production Target
                 </p>
               </div>
@@ -437,7 +438,7 @@ export default function ProductionTargetView() {
                 setSelectedTarget(null);
                 setDrawerOpen(true);
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold !text-[#0A0E1A] shadow-sm transition-all active:scale-95 cursor-pointer"
+              className="inline-flex w-full md:w-auto min-h-[40px] min-[425px]:h-11 items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-3.5 sm:px-4 text-xs min-[425px]:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer shrink-0"
             >
               <Plus className="w-4 h-4 stroke-[2.75] !text-[#0A0E1A]" />
               <span className="!text-[#0A0E1A]">Create</span>
@@ -446,9 +447,134 @@ export default function ProductionTargetView() {
         </section>
 
         {/* Card 2: Filters & Toolbar */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-3.5 shadow-sm space-y-2.5 shrink-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
+        <section className="relative rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-3.5 shadow-sm space-y-2.5 shrink-0">
+          {/* Mobile, Tablet & Laptop (< 1280px): Search + Sort + Collapsible 8-Filter Panel */}
+          <div className="xl:hidden space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Global Search */}
+              <div className="relative order-1 w-full min-[375px]:flex-1 min-[375px]:w-auto min-[425px]:min-w-[140px] md:order-2">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  aria-label="Global search"
+                  type="text"
+                  value={globalSearch}
+                  onChange={(e) => {
+                    setGlobalSearch(e.target.value);
+                    setPage(1);
+                  }}
+                  placeholder="Global search..."
+                  className="w-full h-10 sm:h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                />
+              </div>
+
+              {/* Filters Toggle */}
+              <button
+                type="button"
+                onClick={() => setFiltersOpen((o) => !o)}
+                aria-expanded={filtersOpen}
+                title="Filters"
+                className={`order-2 flex-1 min-[375px]:flex-none min-[375px]:w-10 min-[425px]:order-3 md:order-1 md:w-11 inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 px-3 min-[375px]:px-0 rounded-2xl border text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                  filtersOpen ||
+                  Boolean(
+                    lotFilter ||
+                      masterSkuFilter ||
+                      productSkuFilter ||
+                      colorFilter ||
+                      categoryFilter ||
+                      statusFilter !== "ALL" ||
+                      modeFilter !== "ALL" ||
+                      dateRange.from ||
+                      dateRange.to
+                  )
+                    ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D]"
+                    : "border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC]/60 dark:bg-[#1A160E]/60 text-[#B88728] dark:text-[#E8C16D]"
+                }`}
+              >
+                <Filter className="w-4 h-4 shrink-0" />
+                <span className="inline min-[375px]:hidden">Filters</span>
+              </button>
+
+              {/* Sort Dropdown (Grid View) */}
+              {viewMode === "grid" && (
+                <ThemeSelectDropdown
+                  value={sortBy}
+                  onChange={setSortBy}
+                  options={SORT_OPTIONS}
+                  className="order-3 flex-1 min-w-0 min-[375px]:flex-none min-[375px]:w-full min-[425px]:order-2 min-[425px]:w-36 md:order-3 md:w-40"
+                  buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                />
+              )}
+            </div>
+
+            {filtersOpen && (
+              <div className="pt-2.5 border-t border-[#E7E0D2]/60 dark:border-white/[0.06] grid grid-cols-2 md:grid-cols-4 gap-2">
+                {[
+                  { val: lotFilter, set: setLotFilter, ph: "Lot No.", span: false },
+                  { val: masterSkuFilter, set: setMasterSkuFilter, ph: "Master SKU.", span: false },
+                  { val: productSkuFilter, set: setProductSkuFilter, ph: "Product SKU.", span: false },
+                  { val: colorFilter, set: setColorFilter, ph: "Color.", span: false },
+                  { val: categoryFilter, set: setCategoryFilter, ph: "Category.", span: true },
+                ].map((f) => (
+                  <div
+                    key={f.ph}
+                    className={`relative min-w-0 ${f.span ? "col-span-2 md:col-span-1" : ""}`}
+                  >
+                    <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      aria-label={f.ph}
+                      type="text"
+                      value={f.val}
+                      onChange={(e) => {
+                        f.set(e.target.value);
+                        setPage(1);
+                      }}
+                      placeholder={f.ph}
+                      className="w-full h-10 sm:h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                    />
+                  </div>
+                ))}
+
+                <ThemeSelectDropdown
+                  value={statusFilter}
+                  onChange={(v) => {
+                    setStatusFilter(v);
+                    setPage(1);
+                  }}
+                  options={STATUS_OPTIONS}
+                  className="w-full min-w-0"
+                  buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                />
+
+                <ThemeSelectDropdown
+                  value={modeFilter}
+                  onChange={(v) => {
+                    setModeFilter(v);
+                    setPage(1);
+                  }}
+                  options={MODE_OPTIONS}
+                  className="w-full min-w-0"
+                  buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                />
+
+                <DateRangePicker
+                  from={dateRange.from}
+                  to={dateRange.to}
+                  onChange={(r) => {
+                    setDateRange(r);
+                    setPage(1);
+                  }}
+                  onClear={() => setDateRange({})}
+                  placeholder="Date Range"
+                  className="col-span-2 md:col-span-1 w-full min-w-0 sm:min-w-0"
+                  triggerClassName="w-full min-w-0 sm:min-w-0 h-10 sm:h-11 py-0 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Desktop (>= 1280px): Original 8-Filter Bar */}
+          <div className="hidden xl:flex flex-wrap items-center gap-2">
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
               <Filter className="w-4 h-4" />
             </div>
 
@@ -470,7 +596,7 @@ export default function ProductionTargetView() {
                     setPage(1);
                   }}
                   placeholder={f.ph}
-                  className="w-full h-9 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="w-full h-10 sm:h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
             ))}
@@ -483,7 +609,7 @@ export default function ProductionTargetView() {
               }}
               options={STATUS_OPTIONS}
               className="flex-1 min-w-[120px]"
-              buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+              buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
             />
 
             <ThemeSelectDropdown
@@ -494,7 +620,7 @@ export default function ProductionTargetView() {
               }}
               options={MODE_OPTIONS}
               className="flex-1 min-w-[120px]"
-              buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+              buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
             />
 
             <DateRangePicker
@@ -507,17 +633,17 @@ export default function ProductionTargetView() {
               onClear={() => setDateRange({})}
               placeholder="Select Date Range"
               className="flex-1 sm:flex-none min-w-[180px]"
-              triggerClassName="w-full h-9 sm:h-9 py-0 px-3.5 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+              triggerClassName="w-full h-10 sm:h-11 sm:h-10 sm:h-11 py-0 px-3.5 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
             />
           </div>
 
           {viewMode === "sets" ? (
             <div className="pt-2 border-t border-[#E7E0D2]/60 dark:border-white/[0.06] flex items-center justify-end gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 font-semibold">
+              <span className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 font-semibold">
                 <Layers className="w-3.5 h-3.5 text-slate-400" />
                 <span>{groupedSets.length} sets</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 font-semibold">
+              <span className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 font-semibold">
                 <Package className="w-3.5 h-3.5 text-slate-400" />
                 <span>{filteredTargets.length} items</span>
               </span>
@@ -535,7 +661,7 @@ export default function ProductionTargetView() {
                     setPage(1);
                   }}
                   placeholder="Global search..."
-                  className="w-full h-9 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="w-full h-10 sm:h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
 
@@ -563,7 +689,7 @@ export default function ProductionTargetView() {
                           setAggMenuOpen((o) => !o);
                           setColsMenuOpen(false);
                         }}
-                        className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white cursor-pointer hover:border-[#E8C16D] transition"
+                        className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white cursor-pointer hover:border-[#E8C16D] transition"
                       >
                         <Calculator className="w-3.5 h-3.5 text-slate-400" />
                         <span>Aggregations</span>
@@ -680,14 +806,14 @@ export default function ProductionTargetView() {
                     </div>
 
                     {/* Columns Toggle Dropdown */}
-                    <div ref={colsMenuRef} className="relative">
+                    <div ref={colsMenuRef} className="static sm:relative">
                       <button
                         type="button"
                         onClick={() => {
                           setColsMenuOpen((o) => !o);
                           setAggMenuOpen(false);
                         }}
-                        className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white cursor-pointer hover:border-[#E8C16D] transition"
+                        className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 text-xs sm:text-sm font-semibold rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white cursor-pointer hover:border-[#E8C16D] transition"
                       >
                         <Columns3 className="w-3.5 h-3.5 text-slate-400" />
                         <span>Columns</span>
@@ -695,7 +821,7 @@ export default function ProductionTargetView() {
                       </button>
 
                       {colsMenuOpen && (
-                        <div className="absolute right-0 mt-1.5 z-40 w-48 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#111827] shadow-2xl p-1.5 text-xs">
+                        <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 z-40 w-auto sm:w-48 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#111827] shadow-2xl p-1.5 text-xs">
                           <p className="px-2.5 py-1.5 text-[11px] font-bold text-[#0A0E1A] dark:text-white border-b border-[#E7E0D2]/60 dark:border-white/[0.08] mb-1">
                             Toggle Columns
                           </p>
@@ -737,7 +863,7 @@ export default function ProductionTargetView() {
                     </div>
 
                     {/* Table Settings Dropdown */}
-                    <div ref={tableSettingsRef} className="relative">
+                    <div ref={tableSettingsRef} className="static sm:relative">
                       <button
                         type="button"
                         onClick={() => {
@@ -746,7 +872,7 @@ export default function ProductionTargetView() {
                           setColsMenuOpen(false);
                         }}
                         title="Table Settings"
-                        className={`h-8 w-8 inline-flex items-center justify-center rounded-full border cursor-pointer transition ${
+                        className={`h-10 w-10 sm:h-11 sm:w-11 inline-flex items-center justify-center rounded-2xl border cursor-pointer transition ${
                           tableSettingsOpen
                             ? "border-[#E8C16D] bg-[#E8C16D]/10 text-[#B88728] dark:text-[#E8C16D]"
                             : "border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-400 hover:border-[#E8C16D]"
@@ -756,7 +882,7 @@ export default function ProductionTargetView() {
                       </button>
 
                       {tableSettingsOpen && (
-                        <div className="absolute right-0 mt-1.5 z-40 w-52 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#111827] shadow-2xl p-1.5 text-xs">
+                        <div className="absolute left-3 right-3 top-full sm:left-auto sm:right-0 sm:top-auto mt-1.5 z-40 w-auto sm:w-52 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#111827] shadow-2xl p-1.5 text-xs">
                           <p className="px-2.5 py-1.5 text-[11px] font-bold text-[#0A0E1A] dark:text-white border-b border-[#E7E0D2]/60 dark:border-white/[0.08] mb-1">
                             Table Settings
                           </p>
@@ -830,7 +956,7 @@ export default function ProductionTargetView() {
                     </div>
                   </div>
                 ) : (
-                  <div className="pt-2 border-t border-[#E7E0D2]/60 dark:border-white/[0.06] flex flex-wrap items-center justify-end gap-2">
+                  <div className="hidden xl:flex pt-2 border-t border-[#E7E0D2]/60 dark:border-white/[0.06] flex-wrap items-center justify-end gap-2">
                     <div className="relative w-full sm:w-56">
                       <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                       <input aria-label="Global search"
@@ -841,7 +967,7 @@ export default function ProductionTargetView() {
                           setPage(1);
                         }}
                         placeholder="Global search..."
-                        className="w-full h-9 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                        className="w-full h-10 sm:h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </div>
 
@@ -850,7 +976,7 @@ export default function ProductionTargetView() {
                       onChange={setSortBy}
                       options={SORT_OPTIONS}
                       className="w-36"
-                      buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                      buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                     />
                   </div>
                 )}
@@ -898,42 +1024,42 @@ export default function ProductionTargetView() {
               </div>
             ) : viewMode === "table" ? (
               <div className="overflow-x-auto custom-scrollbar">
-                <table className="w-full text-left border-collapse min-w-[780px]">
+                <table className="w-full text-left border-collapse min-w-[780px] font-sans">
                   <thead>
-                    <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06] whitespace-nowrap">
-                      <th className="py-3 px-3 text-center w-12">No.</th>
-                      <th className="py-3 px-2 w-10 text-center" />
-                      {visibleCols.ImageUrl && <th className="py-3 px-2 w-14 text-center" />}
-                      {visibleCols.ProductSKU && (
-                        <th className="py-3 px-3 min-w-[230px]">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setSortBy((s) => (s === "LOT_ASC" ? "NEWEST" : "LOT_ASC"))
-                            }
-                            className="inline-flex items-center gap-1.5 cursor-pointer"
-                          >
-                            <span>SKU &amp; Category</span>
-                            <ChevronDown className="w-3.5 h-3.5 opacity-60" />
-                          </button>
-                        </th>
-                      )}
-                      <th className="py-3 px-3">Size List &amp; Color.</th>
-                      {visibleCols.LotNo && <th className="py-3 px-3">Lot &amp; PT No.</th>}
-                      {visibleCols.Quantity && (
-                        <th className="py-3 px-3 text-right">
-                          <span className="inline-flex items-center gap-1.5 justify-end">
-                            <Calculator className="w-3 h-3 opacity-70" />
-                            <span>Qty.</span>
-                          </span>
-                        </th>
-                      )}
-                      <th className="py-3 px-3">Prepared By.</th>
-                      <th className="py-3 px-3 text-center">Status.</th>
-                      {visibleCols.Progress && <th className="py-3 px-3 min-w-[210px]">Progress</th>}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06] whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-10 text-left" />
+ {visibleCols.ImageUrl && <th className="py-2.5 sm:py-3 px-2 w-14 text-left" />}
+ {visibleCols.ProductSKU && (
+ <th className="py-2.5 sm:py-3 px-3 min-w-[230px] text-left">
+ <button
+ type="button"
+ onClick={() =>
+ setSortBy((s) => (s === "LOT_ASC" ? "NEWEST" : "LOT_ASC"))
+ }
+ className="inline-flex items-center gap-1.5 cursor-pointer"
+ >
+ <span>SKU &amp; Category</span>
+ <ChevronDown className="w-3.5 h-3.5 opacity-60" />
+ </button>
+ </th>
+ )}
+ <th className="py-2.5 sm:py-3 px-3 text-left">Size List &amp; Color.</th>
+ {visibleCols.LotNo && <th className="py-2.5 sm:py-3 px-3 text-left">Lot &amp; PT No.</th>}
+ {visibleCols.Quantity && (
+ <th className="py-2.5 sm:py-3 px-3 text-left">
+ <span className="inline-flex items-center gap-1.5 justify-start">
+ <Calculator className="w-3 h-3 opacity-70" />
+ <span>Qty.</span>
+ </span>
+ </th>
+ )}
+ <th className="py-2.5 sm:py-3 px-3 text-left">Prepared By.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Status.</th>
+ {visibleCols.Progress && <th className="py-2.5 sm:py-3 px-3 min-w-[210px] text-left">Progress</th>}
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                     {paginatedTargets.length === 0 ? (
                       <tr>
                         <td
@@ -948,7 +1074,7 @@ export default function ProductionTargetView() {
                           className="py-16 text-center text-slate-400"
                         >
                           <div className="flex flex-col items-center justify-center gap-2">
-                            <ClipboardList className="w-9 h-9 text-[#E8C16D]" />
+                            <ClipboardList className="w-9 h-10 sm:h-11 text-[#E8C16D]" />
                             <p className="text-xs font-medium">
                               No production targets found
                             </p>
@@ -971,10 +1097,10 @@ export default function ProductionTargetView() {
                                 : "hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                             }`}
                           >
-                            <td className="py-2.5 px-3 text-center font-mono text-slate-500">
+                            <td className="py-2.5 px-3 text-left font-mono text-slate-500">
                               {(safePage - 1) * pageSize + idx + 1}
                             </td>
-                            <td className="py-2.5 px-2 text-center">
+                            <td className="py-2.5 px-2 text-left">
                               <button
                                 type="button"
                                 onClick={(e) => {
@@ -992,22 +1118,22 @@ export default function ProductionTargetView() {
                               />
                             </td>
                             {visibleCols.ImageUrl && (
-                              <td className="py-2 px-2 text-center">
+                              <td className="py-2 px-2 text-left">
                                 {t.imageUrl ? (
                                   <img
                                     src={t.imageUrl}
                                     alt={t.productSku}
-                                    className="w-9 h-9 rounded-full object-cover border border-[#E7E0D2] dark:border-white/[0.12] mx-auto"
+                                    className="w-9 h-10 sm:h-11 rounded-2xl object-cover border border-[#E7E0D2] dark:border-white/[0.12] mx-auto"
                                   />
                                 ) : (
-                                  <div className="w-9 h-9 rounded-full bg-[#FAF8F4] dark:bg-[#141B2D] border border-[#E7E0D2] dark:border-white/[0.1] flex items-center justify-center text-[10px] font-bold text-slate-400 mx-auto">
+                                  <div className="w-9 h-10 sm:h-11 rounded-2xl bg-[#FAF8F4] dark:bg-[#141B2D] border border-[#E7E0D2] dark:border-white/[0.1] flex items-center justify-center text-[10px] font-bold text-slate-400 mx-auto">
                                     PT
                                   </div>
                                 )}
                               </td>
                             )}
                             {visibleCols.ProductSKU && (
-                              <td className="py-2.5 px-3 whitespace-nowrap">
+                              <td className="py-2.5 px-3 whitespace-nowrap text-left">
                                 <div className="space-y-0.5">
                                   <div className="flex items-center gap-1.5">
                                     <span className="text-[11px] text-slate-400">SKU.</span>
@@ -1054,7 +1180,7 @@ export default function ProductionTargetView() {
                                 </div>
                               </td>
                             )}
-                            <td className="py-2.5 px-3">
+                            <td className="py-2.5 px-3 text-left">
                               <div className="flex flex-wrap gap-1 mb-1">
                                 {(Array.isArray(t.sizeDetails) ? t.sizeDetails : [])
                                   .filter((s) => Number(s.qty) > 0)
@@ -1074,7 +1200,7 @@ export default function ProductionTargetView() {
                               )}
                             </td>
                             {visibleCols.LotNo && (
-                              <td className="py-2.5 px-3 whitespace-nowrap">
+                              <td className="py-2.5 px-3 whitespace-nowrap text-left">
                                 <p className="text-xs text-slate-400">
                                   Lot No.{" "}
                                   <strong className="font-mono text-[#0A0E1A] dark:text-white">
@@ -1090,14 +1216,14 @@ export default function ProductionTargetView() {
                               </td>
                             )}
                             {visibleCols.Quantity && (
-                              <td className="py-2.5 px-3 text-right font-mono font-bold text-sm text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                              <td className="py-2.5 px-3 text-left font-mono font-bold text-sm text-[#0A0E1A] dark:text-white whitespace-nowrap">
                                 {t.totalQty}
                               </td>
                             )}
-                            <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap text-left">
                               {t.preparedBy || preparedBy}
                             </td>
-                            <td className="py-2.5 px-3 text-center whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-left whitespace-nowrap">
                               <button
                                 type="button"
                                 onClick={(e) => {
@@ -1114,7 +1240,7 @@ export default function ProductionTargetView() {
                               </button>
                             </td>
                             {visibleCols.Progress && (
-                              <td className="py-2.5 px-3">
+                              <td className="py-2.5 px-3 text-left">
                                 <div className="space-y-1.5">
                                   <div className="flex items-center justify-between text-[11px]">
                                     <span className="text-slate-500 dark:text-slate-300 font-medium">
@@ -1170,13 +1296,13 @@ export default function ProductionTargetView() {
                   </tbody>
                   {(colAggs.ProductSKU || colAggs.Quantity || aggregationMode !== "none") && (
                     <tfoot>
-                      <tr className="border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#0F1626] text-xs font-bold divide-x divide-[#E7E0D2]/40 dark:divide-white/[0.05]">
-                        <td className="py-2 px-3 whitespace-nowrap font-mono text-[#0A0E1A] dark:text-white" colSpan={2}>
+                      <tr className="border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#0F1626] text-xs sm:text-sm font-bold divide-x divide-[#E7E0D2]/40 dark:divide-white/[0.05]">
+                        <td className="py-3 sm:py-3.5 px-3 whitespace-nowrap font-mono text-[#0A0E1A] dark:text-white" colSpan={2}>
                           Total. {filteredTargets.length}
                         </td>
-                        {visibleCols.ImageUrl && <td className="py-2 px-2" />}
+                        {visibleCols.ImageUrl && <td className="py-3 sm:py-3.5 px-2 text-left" />}
                         {visibleCols.ProductSKU && (
-                          <td className="py-2 px-3 text-[#B88728] dark:text-[#E8C16D] font-mono">
+                          <td className="py-3 sm:py-3.5 px-3 text-[#B88728] dark:text-[#E8C16D] font-mono text-left">
                             {colAggs.ProductSKU
                               ? `${colAggs.ProductSKU}. ${computeAggValue(
                                   filteredTargets,
@@ -1186,10 +1312,10 @@ export default function ProductionTargetView() {
                               : ""}
                           </td>
                         )}
-                        <td className="py-2 px-3" />
-                        {visibleCols.LotNo && <td className="py-2 px-3" />}
+                        <td className="py-3 sm:py-3.5 px-3 text-left" />
+                        {visibleCols.LotNo && <td className="py-3 sm:py-3.5 px-3 text-left" />}
                         {visibleCols.Quantity && (
-                          <td className="py-2 px-3 text-right text-[#0A0E1A] dark:text-white font-mono">
+                          <td className="py-3 sm:py-3.5 px-3 text-left text-[#0A0E1A] dark:text-white font-mono">
                             {aggregationMode === "summary" ? (
                               <div className="space-y-0.5">
                                 <div className="flex items-center justify-between gap-3">
@@ -1223,9 +1349,9 @@ export default function ProductionTargetView() {
                             )}
                           </td>
                         )}
-                        <td className="py-2 px-3" />
-                        <td className="py-2 px-3" />
-                        {visibleCols.Progress && <td className="py-2 px-3" />}
+                        <td className="py-3 sm:py-3.5 px-3 text-left" />
+                        <td className="py-3 sm:py-3.5 px-3 text-left" />
+                        {visibleCols.Progress && <td className="py-3 sm:py-3.5 px-3 text-left" />}
                       </tr>
                     </tfoot>
                   )}
@@ -1307,10 +1433,10 @@ export default function ProductionTargetView() {
                                   <img
                                     src={lead.imageUrl}
                                     alt={lead.productSku}
-                                    className="w-11 h-11 rounded-full object-cover border border-[#E7E0D2] dark:border-white/[0.12] shrink-0"
+                                    className="w-11 h-11 rounded-2xl object-cover border border-[#E7E0D2] dark:border-white/[0.12] shrink-0"
                                   />
                                 ) : (
-                                  <div className="w-11 h-11 rounded-full bg-[#FAF8F4] dark:bg-[#141B2D] border border-[#E7E0D2] dark:border-white/[0.1] flex items-center justify-center text-[10px] font-bold text-slate-400 shrink-0">
+                                  <div className="w-11 h-11 rounded-2xl bg-[#FAF8F4] dark:bg-[#141B2D] border border-[#E7E0D2] dark:border-white/[0.1] flex items-center justify-center text-[10px] font-bold text-slate-400 shrink-0">
                                     PT
                                   </div>
                                 )}
@@ -1400,17 +1526,17 @@ export default function ProductionTargetView() {
 
                         {/* Right Items Table */}
                         <div className="xl:col-span-8 overflow-x-auto custom-scrollbar">
-                          <table className="w-full text-left border-collapse min-w-[540px] text-xs">
+                          <table className="w-full text-left border-collapse min-w-[540px] text-xs font-sans">
                             <thead>
-                              <tr className="border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F4]/50 dark:bg-[#080B11] text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
-                                <th className="py-2.5 px-3">SKU / LOT</th>
-                                <th className="py-2.5 px-3">Category</th>
-                                <th className="py-2.5 px-3">Color</th>
-                                <th className="py-2.5 px-3 text-right">Qty.</th>
-                                <th className="py-2.5 px-3 text-center">Status</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05]">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 text-left">SKU / LOT</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Category</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Color</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Status</th>
+ </tr>
+ </thead>
+                            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                               {setGroup.items.map((item) => (
                                 <tr
                                   key={item.id}
@@ -1424,7 +1550,7 @@ export default function ProductionTargetView() {
                                       : "hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                                   }`}
                                 >
-                                  <td className="py-2.5 px-3">
+                                  <td className="py-2.5 px-3 text-left">
                                     <div className="flex items-center gap-2">
                                       {item.imageUrl ? (
                                         <img
@@ -1452,17 +1578,17 @@ export default function ProductionTargetView() {
                                       </div>
                                     </div>
                                   </td>
-                                  <td className="py-2.5 px-3">
+                                  <td className="py-2.5 px-3 text-left">
                                     <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FAF8F4] dark:bg-white/[0.06] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-slate-200">
                                       {item.category || "-"}
                                     </span>
                                   </td>
-                                  <td className="py-2.5 px-3">
+                                  <td className="py-2.5 px-3 text-left">
                                     <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FAF8F4] dark:bg-white/[0.06] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-slate-200">
                                       {item.color || "-"}
                                     </span>
                                   </td>
-                                  <td className="py-2.5 px-3 text-right font-mono text-[11px] whitespace-nowrap">
+                                  <td className="py-2.5 px-3 text-left font-mono text-[11px] whitespace-nowrap">
                                     <p className="text-slate-500 dark:text-slate-400">
                                       Target.{" "}
                                       <strong className="text-[#0A0E1A] dark:text-white">
@@ -1478,7 +1604,7 @@ export default function ProductionTargetView() {
                                       </strong>
                                     </p>
                                   </td>
-                                  <td className="py-2.5 px-3 text-center">
+                                  <td className="py-2.5 px-3 text-left">
                                     <button
                                       type="button"
                                       onClick={(e) => {
@@ -1506,7 +1632,7 @@ export default function ProductionTargetView() {
               )
             ) : paginatedTargets.length === 0 ? (
               <div className="h-full min-h-[200px] flex flex-col items-center justify-center gap-2 text-slate-400">
-                <ClipboardList className="w-10 h-10 text-[#E8C16D]" />
+                <ClipboardList className="w-10 h-10 sm:h-11 text-[#E8C16D]" />
                 <p className="text-xs font-medium">No production targets found</p>
               </div>
             ) : (
@@ -1577,10 +1703,10 @@ export default function ProductionTargetView() {
                               <img
                                 src={t.imageUrl}
                                 alt={t.productSku}
-                                className="w-11 h-11 rounded-lg object-cover border border-[#E7E0D2] dark:border-white/[0.12] shrink-0"
+                                className="w-11 h-11 rounded-2xl object-cover border border-[#E7E0D2] dark:border-white/[0.12] shrink-0"
                               />
                             ) : (
-                              <div className="w-11 h-11 rounded-lg bg-[#FAF8F4] dark:bg-[#141B2D] border border-[#E7E0D2] dark:border-white/[0.1] flex items-center justify-center text-[10px] font-bold text-slate-400 shrink-0">
+                              <div className="w-11 h-11 rounded-2xl bg-[#FAF8F4] dark:bg-[#141B2D] border border-[#E7E0D2] dark:border-white/[0.1] flex items-center justify-center text-[10px] font-bold text-slate-400 shrink-0">
                                 PT
                               </div>
                             )}

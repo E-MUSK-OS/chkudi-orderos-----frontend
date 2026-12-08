@@ -20,7 +20,7 @@ export default function SectionCard({
       className={`rounded-xl sm:rounded-2xl border border-[#E7E0D2] bg-white shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626] overflow-hidden ${className}`}
     >
       <div className="flex items-start gap-3 sm:gap-4 border-b border-[#E7E0D2] px-3.5 sm:px-6 py-3.5 sm:py-5 dark:border-white/[0.08]">
-        <div className="grid h-9 w-9 sm:h-11 sm:w-11 place-items-center rounded-xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:border-[#F5C451]/30">
+        <div className="grid h-10 w-10 sm:h-11 sm:w-11 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:border-[#F5C451]/30">
           {icon}
         </div>
 

@@ -81,16 +81,16 @@ interface ColumnDef {
 }
 
 const COLUMNS: ColumnDef[] = [
-  { key: "no", label: "No.", align: "center", widthClass: "w-14", defaultWidth: 56 },
+  { key: "no", label: "No.", align: "left", widthClass: "w-14", defaultWidth: 56 },
   { key: "voucherNo", label: "Voucher No.", sortKey: "voucherNo", defaultWidth: 120 },
   { key: "date", label: "Date.", sortKey: "date", defaultWidth: 120 },
   { key: "entryType", label: "Entry Type.", sortKey: "entryType", defaultWidth: 130 },
   { key: "bankBookName", label: "Bank Book.", sortKey: "bankBookName", defaultWidth: 160 },
   { key: "partyName", label: "Party.", sortKey: "partyName", defaultWidth: 200 },
   { key: "chequeDetails", label: "Cheque Details", sortKey: "bankName", defaultWidth: 200 },
-  { key: "payment", label: "Payment", sortKey: "amount", align: "right", defaultWidth: 150 },
-  { key: "receipt", label: "Receipt", sortKey: "amount", align: "right", defaultWidth: 150 },
-  { key: "actions", label: "Actions", align: "center", widthClass: "w-28", defaultWidth: 112 },
+  { key: "payment", label: "Payment", sortKey: "amount", align: "left", defaultWidth: 150 },
+  { key: "receipt", label: "Receipt", sortKey: "amount", align: "left", defaultWidth: 150 },
+  { key: "actions", label: "Actions", align: "left", widthClass: "w-28", defaultWidth: 112 },
 ];
 
 export default function BankVoucherTable({
@@ -253,7 +253,7 @@ export default function BankVoucherTable({
           <td
             key={col.key}
             style={pin.style}
-            className={`px-3 sm:px-4 py-2.5 text-center text-[#8B7D65] dark:text-slate-400 tabular-nums ${cellBorder} ${pin.className}`}
+            className={`px-3 sm:px-4 py-2.5 text-left text-[#8B7D65] dark:text-slate-400 tabular-nums ${cellBorder} ${pin.className}`}
           >
             {startIndex + rowIdx + 1}
           </td>
@@ -331,7 +331,7 @@ export default function BankVoucherTable({
           <td
             key={col.key}
             style={pin.style}
-            className={`px-3 sm:px-4 py-2.5 whitespace-nowrap text-right font-medium tabular-nums ${cellBorder} ${pin.className}`}
+            className={`px-3 sm:px-4 py-2.5 whitespace-nowrap text-left font-medium tabular-nums ${cellBorder} ${pin.className}`}
           >
             {isPayment ? `₹ ${formatINR(v.amount)} Cr.` : "0"}
           </td>
@@ -341,7 +341,7 @@ export default function BankVoucherTable({
           <td
             key={col.key}
             style={pin.style}
-            className={`px-3 sm:px-4 py-2.5 whitespace-nowrap text-right font-medium tabular-nums ${cellBorder} ${pin.className}`}
+            className={`px-3 sm:px-4 py-2.5 whitespace-nowrap text-left font-medium tabular-nums ${cellBorder} ${pin.className}`}
           >
             {isReceipt ? `₹ ${formatINR(v.amount)} Dr.` : "0"}
           </td>
@@ -351,7 +351,7 @@ export default function BankVoucherTable({
           <td
             key={col.key}
             style={pin.style}
-            className={`px-3 sm:px-4 py-2.5 text-center whitespace-nowrap ${cellBorder} ${pin.className}`}
+            className={`px-3 sm:px-4 py-2.5 text-left whitespace-nowrap ${cellBorder} ${pin.className}`}
           >
             <div className="flex items-center justify-center gap-1">
               <button
@@ -396,82 +396,78 @@ export default function BankVoucherTable({
         className="w-full min-h-0 flex-1 overflow-x-auto overflow-y-auto custom-scrollbar overscroll-contain"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
-        <table className="w-full min-w-[1050px] text-left border-collapse">
-          <thead className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-semibold tracking-wide text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none">
-            <tr>
-              {orderedColumns.map((col) => {
-                const isSorted = col.sortKey && sortField === col.sortKey;
-                const isPinned = pinnedColumns[col.key];
-                const isMenuOpen = openMenuCol === col.key;
-                const pin = getPinStyleAndClass(col.key, "head");
+        <table className="w-full min-w-[1050px] text-left border-collapse font-sans">
+          <thead className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none">
+ <tr>
+ {orderedColumns.map((col) => {
+ const isSorted = col.sortKey && sortField === col.sortKey;
+ const isPinned = pinnedColumns[col.key];
+ const isMenuOpen = openMenuCol === col.key;
+ const pin = getPinStyleAndClass(col.key, "head");
 
-                return (
-                  <th
-                    key={col.key}
-                    ref={(el) => {
-                      thRefs.current[col.key] = el;
-                    }}
-                    style={pin.style}
-                    className={`group relative whitespace-nowrap px-3 sm:px-4 py-3 ${col.widthClass || ""} ${headBorder} ${pin.className}`}
-                  >
-                    <div
-                      className={`flex items-center gap-1.5 ${
-                        col.align === "right"
-                          ? "justify-end"
-                          : col.align === "center"
-                          ? "justify-center"
-                          : "justify-between"
-                      }`}
-                    >
-                      {col.sortKey ? (
-                        <button
-                          type="button"
-                          onClick={() => onSortChange(col.sortKey!)}
-                          className="inline-flex items-center gap-1 cursor-pointer hover:opacity-80"
-                        >
-                          <span>{col.label}</span>
-                          <span
-                            className={`transition-opacity duration-150 ${
-                              isSorted
-                                ? "opacity-100"
-                                : "opacity-0 group-hover:opacity-100"
-                            }`}
-                          >
-                            {isSorted ? (
-                              sortAsc ? (
-                                <ArrowUp className="h-3 w-3" />
-                              ) : (
-                                <ArrowDown className="h-3 w-3" />
-                              )
-                            ) : (
-                              <ArrowUpDown className="h-3 w-3 opacity-60" />
-                            )}
-                          </span>
-                        </button>
-                      ) : (
-                        <span>{col.label}</span>
-                      )}
+ return (
+ <th
+ key={col.key}
+ ref={(el) => {
+ thRefs.current[col.key] = el;
+ }}
+ style={pin.style}
+ className={`group relative whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 ${col.widthClass || ""} ${headBorder} ${pin.className}`}
+ >
+ <div
+ className={`flex items-center gap-1.5 ${
+ "justify-between"
+ }`}
+ >
+ {col.sortKey ? (
+ <button
+ type="button"
+ onClick={() => onSortChange(col.sortKey!)}
+ className="inline-flex items-center gap-1 cursor-pointer hover:opacity-80 py-2.5 sm:py-3"
+ >
+ <span>{col.label}</span>
+ <span
+ className={`transition-opacity duration-150 ${
+ isSorted
+ ? "opacity-100"
+ : "opacity-0 group-hover:opacity-100"
+ }`}
+ >
+ {isSorted ? (
+ sortAsc ? (
+ <ArrowUp className="h-3 w-3" />
+ ) : (
+ <ArrowDown className="h-3 w-3" />
+ )
+ ) : (
+ <ArrowUpDown className="h-3 w-3 opacity-60" />
+ )}
+ </span>
+ </button>
+ ) : (
+ <span>{col.label}</span>
+ )}
 
-                      <button
-                        type="button"
-                        onClick={(e) => handleOpenColMenu(e, col.key)}
-                        title="Column options"
-                        className={`p-1 rounded-md hover:bg-[#F5E6BE]/60 dark:hover:bg-white/[0.1] transition-opacity duration-150 cursor-pointer ${
-                          isMenuOpen || isPinned
-                            ? "opacity-100"
-                            : "opacity-0 group-hover:opacity-100"
-                        }`}
-                      >
-                        <MoreVertical className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
+ <button
+ type="button"
+ onClick={(e) => handleOpenColMenu(e, col.key)}
+ title="Column options"
+ className={`p-1 rounded-md hover:bg-[#F5E6BE]/60 dark:hover:bg-white/[0.1] transition-opacity duration-150 cursor-pointer ${
+ isMenuOpen || isPinned
+ ? "opacity-100"
+ : "opacity-0 group-hover:opacity-100"
+ }`}
+ >
+ <MoreVertical className="h-3.5 w-3.5" />
+ </button>
+ </div>
+ </th>
+ );
+ })}
+ </tr>
+ </thead>
 
-          <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06] text-xs sm:text-[13px] text-[#0A0E1A] dark:text-slate-200">
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm sm:text-[13px] text-[#0A0E1A] dark:text-slate-200 bg-white dark:bg-[#0F1626]">
             {loading ? (
               <tr>
                 <td colSpan={orderedColumns.length || 1} className="py-16 text-center">
@@ -501,7 +497,7 @@ export default function BankVoucherTable({
 
           {/* Summary / Aggregation Footer Row */}
           {showAggregations && !loading && (
-            <tfoot className="bg-[#FEFAEE]/95 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs font-semibold text-[#0A0E1A] dark:text-slate-100">
+            <tfoot className="bg-[#FEFAEE]/95 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-slate-100">
               <tr>
                 {orderedColumns.map((col, idx) => {
                   const pin = getPinStyleAndClass(col.key, "foot");
@@ -510,7 +506,7 @@ export default function BankVoucherTable({
                       <td
                         key={col.key}
                         style={pin.style}
-                        className={`px-3 sm:px-4 py-2.5 whitespace-nowrap ${headBorder} ${pin.className}`}
+                        className={`px-3 sm:px-4 py-3 sm:py-3.5.5 whitespace-nowrap ${headBorder} ${pin.className}`}
                       >
                         Total. {total}
                       </td>
@@ -521,7 +517,7 @@ export default function BankVoucherTable({
                       <td
                         key={col.key}
                         style={pin.style}
-                        className={`px-3 sm:px-4 py-2.5 text-right tabular-nums whitespace-nowrap ${headBorder} ${pin.className}`}
+                        className={`px-3 sm:px-4 py-3 sm:py-3.5.5 text-left tabular-nums whitespace-nowrap ${headBorder} ${pin.className}`}
                       >
                         <span className="text-[#8B7D65] dark:text-slate-400 mr-2">Sum.</span>
                         {formatSum(totalPaymentSum)}
@@ -533,7 +529,7 @@ export default function BankVoucherTable({
                       <td
                         key={col.key}
                         style={pin.style}
-                        className={`px-3 sm:px-4 py-2.5 text-right tabular-nums whitespace-nowrap ${headBorder} ${pin.className}`}
+                        className={`px-3 sm:px-4 py-3 sm:py-3.5.5 text-left tabular-nums whitespace-nowrap ${headBorder} ${pin.className}`}
                       >
                         <span className="text-[#8B7D65] dark:text-slate-400 mr-2">Sum.</span>
                         {formatSum(totalReceiptSum)}
@@ -544,7 +540,7 @@ export default function BankVoucherTable({
                     <td
                       key={col.key}
                       style={pin.style}
-                      className={`px-3 sm:px-4 py-2.5 ${headBorder} ${pin.className}`}
+                      className={`px-3 sm:px-4 py-3 sm:py-3.5.5 ${headBorder} ${pin.className}`}
                     />
                   );
                 })}

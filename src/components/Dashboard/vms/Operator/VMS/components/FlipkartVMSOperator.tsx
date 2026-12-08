@@ -59,6 +59,7 @@ import FlipkartStageTransitionModal from "./FlipkartStageTransitionModal";
 import { isQrCode } from "../utils/validateTracking";
 import Input from "@/components/ui/Input";
 
+import SearchBar from "@/components/ui/SearchBar";
 interface OrderRequirement {
   sku: string;
   fsn?: string;
@@ -1378,7 +1379,7 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
                       : "Scan tracking ID with scanner (Manual typing disabled)..."
                   }
                   containerClassName="space-y-0"
-                  className="!h-11 sm:!h-12 w-full px-3.5 sm:px-4 bg-white dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white font-mono font-bold text-xs sm:text-sm border-2 border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D] outline-none shadow-xs rounded-xl sm:rounded-2xl placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 cursor-default"
+                  className="!h-11 sm:!h-12 w-full px-3.5 sm:px-4 bg-white dark:bg-[#0B0F17] text-[#0A0E1A] dark:text-white font-mono font-bold text-xs sm:text-sm border-2 border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D] outline-none shadow-xs rounded-2xl placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 cursor-default"
                 />
               </div>
 
@@ -1393,7 +1394,7 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
                   if (raw) handleBarcodeScan(raw);
                 }}
                 disabled={isProcessingPrint || (!barcodeInput.trim() && !recorder.isRecorderRunning())}
-                className="h-11 sm:h-12 shrink-0 flex items-center justify-center gap-2 bg-[#0A0E1A] dark:bg-[#080B11] hover:bg-[#161D2E] dark:hover:bg-[#131926] border border-[#0A0E1A] dark:border-white/[0.08] px-4 sm:px-5 font-semibold text-xs sm:text-sm text-white dark:text-[#E8C16D] transition disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer shadow-xs rounded-xl sm:rounded-2xl"
+                className="h-11 sm:h-12 shrink-0 flex items-center justify-center gap-2 bg-[#0A0E1A] dark:bg-[#080B11] hover:bg-[#161D2E] dark:hover:bg-[#131926] border border-[#0A0E1A] dark:border-white/[0.08] px-4 sm:px-5 font-semibold text-xs sm:text-sm text-white dark:text-[#E8C16D] transition disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer shadow-xs rounded-2xl"
               >
                 <span>Submit</span>
                 <Send className="h-3.5 w-3.5" />
@@ -1416,7 +1417,7 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
               type="button"
               onClick={handleReturnToFlipkartResult}
               disabled={isReturning}
-              className="h-11 sm:h-12 flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] hover:bg-slate-50 dark:hover:bg-white/[0.04] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white shadow-xs transition-colors cursor-pointer disabled:opacity-60 shrink-0"
+              className="h-11 sm:h-12 flex items-center justify-center gap-2 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] hover:bg-slate-50 dark:hover:bg-white/[0.04] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white shadow-xs transition-colors cursor-pointer disabled:opacity-60 shrink-0"
               title="Back to Order Process"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
@@ -1427,7 +1428,7 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
           )}
 
           {/* Operator Card */}
-          <div className="h-11 sm:h-12 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 min-w-[120px] shadow-xs flex flex-col justify-center shrink-0">
+          <div className="h-11 sm:h-12 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 min-w-[120px] shadow-xs flex flex-col justify-center shrink-0">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 leading-none">
               Operator
             </p>
@@ -1437,7 +1438,7 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
           </div>
 
           {/* Account Card */}
-          <div className="h-11 sm:h-12 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 min-w-[120px] shadow-xs flex flex-col justify-center shrink-0">
+          <div className="h-11 sm:h-12 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 min-w-[120px] shadow-xs flex flex-col justify-center shrink-0">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 leading-none">
               Account
             </p>
@@ -1462,7 +1463,7 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
               }
               await onLogout();
             }}
-            className="h-11 sm:h-12 flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-rose-200 dark:border-rose-500/20 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 shadow-xs transition-colors cursor-pointer shrink-0"
+            className="h-11 sm:h-12 flex items-center justify-center gap-2 rounded-2xl border border-rose-200 dark:border-rose-500/20 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 shadow-xs transition-colors cursor-pointer shrink-0"
             title="Logout Operator"
           >
             <LogOut className="h-3.5 w-3.5" />
@@ -1561,34 +1562,15 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
             {/* Table Toolbar */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
               {/* Search Box */}
-              <div className="group flex items-center gap-2.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] px-3.5 sm:px-4 py-2 sm:py-2.5 shadow-xs transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30 flex-1 max-w-md">
-                <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
-                  <Search className="h-3.5 w-3.5" />
-                </div>
-                <input aria-label="Search Order ID, Invoice #, FSN, AWB, Customer"
-                  type="text"
-                  placeholder="Search Order ID, Invoice #, FSN, AWB, Customer..."
-                  value={tableSearchQuery}
-                  onChange={(e) => {
-                    setTableSearchQuery(e.target.value);
-                    setTablePage(1);
-                  }}
-                  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
-                />
-                {tableSearchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTableSearchQuery("");
-                      setTablePage(1);
-                    }}
-                    className="grid h-5 w-5 place-items-center rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition cursor-pointer shrink-0"
-                    title="Clear search"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </div>
+              <SearchBar
+                value={tableSearchQuery}
+                onChange={(val) => {
+                  setTableSearchQuery(val);
+                  setTablePage(1);
+                }}
+                placeholder="Search Order ID, Invoice #, FSN, AWB, Customer..."
+                className="flex-1 max-w-md"
+              />
 
               {/* Action Buttons: Show Printed / Back to Unprinted & Print Selected */}
               <div className="flex items-center gap-2">
@@ -1657,23 +1639,23 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
             <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm">
               <div className="w-full overflow-x-auto max-h-[500px] overflow-y-auto custom-scrollbar">
                 <table className="w-full min-w-[940px] lg:min-w-[1000px] border-collapse text-left font-sans relative">
-                  <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
-                    <tr>
-                      <th className="w-12 min-w-[44px] px-3 sm:px-4 py-3.5 text-center whitespace-nowrap">
-                        <div className="flex items-center justify-center">
-                          <Checkbox
-                            checked={allPageSelected}
-                            onCheckedChange={toggleAllPage}
-                          />
-                        </div>
-                      </th>
-                      <th className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">Flipkart Order ID</th>
-                      <th className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">AWB Tracking</th>
-                      <th className="w-36 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">FSN Code</th>
-                      <th className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">SKU</th>
-                      <th className="w-40 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-semibold whitespace-nowrap">Customer</th>
-                    </tr>
-                  </thead>
+                  <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
+ <tr>
+ <th className="w-12 min-w-[44px] px-3 sm:px-4 py-2.5 sm:py-3 text-left whitespace-nowrap">
+ <div className="flex items-center justify-start">
+ <Checkbox
+ checked={allPageSelected}
+ onCheckedChange={toggleAllPage}
+ />
+ </div>
+ </th>
+ <th className="w-44 min-w-[150px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Flipkart Order ID</th>
+ <th className="w-44 min-w-[150px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">AWB Tracking</th>
+ <th className="w-36 min-w-[130px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">FSN Code</th>
+ <th className="w-44 min-w-[150px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">SKU</th>
+ <th className="w-40 min-w-[130px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Customer</th>
+ </tr>
+ </thead>
                   <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
                     {paginatedOrders.length === 0 ? (
                       <tr>
@@ -1723,19 +1705,19 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
                               : ""
                           }`}
                         >
-                          <td className="w-12 min-w-[44px] px-3 sm:px-4 py-3.5 text-center whitespace-nowrap">
-                            <div className="flex items-center justify-center">
+                          <td className="w-12 min-w-[44px] px-3 sm:px-4 py-3.5 text-left whitespace-nowrap">
+                            <div className="flex items-center justify-start">
                               <Checkbox
                                 checked={selectedRows.has(item.index)}
                                 onCheckedChange={(checked: boolean | "indeterminate") => handleSelectRow(item.index, Boolean(checked))}
                               />
                             </div>
                           </td>
-                          <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                          <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                             {item.orderId}
                           </td>
-                          <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-medium whitespace-nowrap">
-                            <div className="flex items-center justify-center gap-1.5">
+                          <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-left font-medium whitespace-nowrap">
+                            <div className="flex items-center justify-start gap-1.5">
                               <span className="font-semibold text-slate-900 dark:text-white">{item.awb || "—"}</span>
                               {printedOrders.has(item.pageIndex) && (
                                 <span className="inline-flex items-center gap-1 rounded-md bg-blue-50 dark:bg-blue-950/40 border border-blue-200/60 dark:border-blue-800/40 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300">
@@ -1744,9 +1726,9 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
                               )}
                             </div>
                           </td>
-                          <td className="w-36 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-medium text-slate-900 dark:text-white font-mono">
+                          <td className="w-36 min-w-[130px] px-3 sm:px-4 py-3.5 text-left font-medium text-slate-900 dark:text-white font-mono">
                             {item.items && item.items.length > 0 ? (
-                              <div className="flex flex-col items-center justify-center gap-0.5 py-0.5">
+                              <div className="flex flex-col items-start justify-center gap-0.5 py-0.5">
                                 {item.items.map((i, idx) => {
                                   const isNotLast = idx < (item.items?.length || 1) - 1;
                                   const displayFsn =
@@ -1758,7 +1740,7 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
                                   return (
                                     <div
                                       key={idx}
-                                      className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-center gap-1 font-mono"
+                                      className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-start gap-1 font-mono"
                                     >
                                       <span>{displayFsn}</span>
                                       {isNotLast ? (
@@ -1777,8 +1759,8 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
                               </span>
                             )}
                           </td>
-                          <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-center font-medium text-slate-900 dark:text-white">
-                            <div className="flex flex-col items-center justify-center gap-0.5">
+                          <td className="w-44 min-w-[150px] px-3 sm:px-4 py-3.5 text-left font-medium text-slate-900 dark:text-white">
+                            <div className="flex flex-col items-start justify-center gap-0.5">
                               {item.items && item.items.length > 0 ? (
                                 item.items.map((i, idx) => {
                                   const isNotLast = idx < (item.items?.length || 1) - 1;
@@ -1786,7 +1768,7 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
                                   return (
                                     <div
                                       key={idx}
-                                      className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-center gap-1"
+                                      className="break-all sm:break-normal sm:whitespace-nowrap flex flex-wrap sm:flex-nowrap items-center justify-start gap-1"
                                     >
                                       <span>{i.sku}</span>
                                       {itemQty > 1 && (
@@ -1801,7 +1783,7 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
                                   );
                                 })
                               ) : (
-                                <div className="flex flex-col items-center justify-center gap-0.5">
+                                <div className="flex flex-col items-start justify-center gap-0.5">
                                   <span className="break-all sm:break-normal sm:whitespace-nowrap">{item.sku || "—"}</span>
                                   {Boolean(item.totalQuantity && item.totalQuantity > 1) && (
                                     <span className="inline-flex items-center rounded bg-amber-100 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-800 dark:text-amber-300 ml-0.5">
@@ -1812,7 +1794,7 @@ export const FlipkartVMSOperator: React.FC<FlipkartVMSOperatorProps> = ({
                               )}
                             </div>
                           </td>
-                          <td className="w-40 min-w-[130px] px-3 sm:px-4 py-3.5 text-center font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                          <td className="w-40 min-w-[130px] px-3 sm:px-4 py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                             {item.customerName || "—"}
                           </td>
                         </tr>

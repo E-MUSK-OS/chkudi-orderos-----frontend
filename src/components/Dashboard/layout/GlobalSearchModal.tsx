@@ -317,7 +317,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: Props) {
                   {/* Left: Icon in rounded container */}
                   <div className="flex items-center gap-3 min-w-0 flex-1">
                     <div
-                      className={`h-9 w-9 shrink-0 flex items-center justify-center rounded-xl border transition ${
+                      className={`h-10 w-10 sm:h-11 sm:w-11 shrink-0 flex items-center justify-center rounded-2xl border transition ${
                         isSelected
                           ? "bg-amber-100/80 border-amber-200/80 text-[#B88728] dark:bg-white/[0.12] dark:border-white/10 dark:text-white"
                           : "bg-slate-100 border-slate-200/60 text-slate-500 group-hover:text-[#0A0E1A] group-hover:bg-slate-200/70 dark:bg-white/[0.05] dark:border-white/[0.06] dark:text-slate-400 dark:group-hover:text-white dark:group-hover:bg-white/[0.08]"

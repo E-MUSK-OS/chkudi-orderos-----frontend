@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ClipboardList, Loader2, Plus, Save, Send, Trash2 } from "lucide-react";
+import { ArrowLeft, ClipboardList, Loader2, Plus, Save, Send, ShieldCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DatePicker from "@/components/ui/DatePicker";
@@ -307,24 +307,27 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
       ) : (
         <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full xl:h-[calc(100dvh-135px)] xl:min-h-[520px] xl:overflow-hidden">
           {/* 1. Header Card */}
-          <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
+          <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => router.push(isEdit ? COMPLETED_ROUTE : PENDING_ROUTE)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] cursor-pointer"
+                  className="inline-flex h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 items-center justify-center rounded-2xl border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] cursor-pointer"
                   title="Back"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
-                <h1 className="text-xl sm:text-2xl font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
+                <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D] space-y-1.5">
+                  <ShieldCheck className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+                </div>
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Quality Check
                 </h1>
               </div>
 
               <div className="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto">
-                <div className="w-full sm:w-auto h-10 px-3.5 rounded-xl sm:rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center justify-center">
+                <div className="w-full sm:w-auto h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center justify-center">
                   {qcNo || "QC/2026-2027/1"}
                 </div>
                 <div className="w-full sm:w-36">
@@ -335,7 +338,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     placeholder="YYYY-MM-DD"
                     dateFormat="yyyy-MM-dd"
                     className="w-full"
-                    buttonClassName="h-10 px-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                    buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   />
                 </div>
               </div>
@@ -404,7 +407,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     readOnly={isReadOnly}
                     disabled={isReadOnly}
                     onChange={(e) => setWidth(parseFloat(e.target.value) || 0)}
-                    className={`${isReadOnly ? readOnlyCls : inputCls} text-right font-mono`}
+                    className={`${isReadOnly ? readOnlyCls : inputCls} text-left font-mono`}
                   />
                 </div>
                 <div className="space-y-1">
@@ -417,7 +420,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     readOnly={isReadOnly}
                     disabled={isReadOnly}
                     onChange={(e) => setGsm(parseFloat(e.target.value) || 0)}
-                    className={`${isReadOnly ? readOnlyCls : inputCls} text-right font-mono`}
+                    className={`${isReadOnly ? readOnlyCls : inputCls} text-left font-mono`}
                   />
                 </div>
               </div>
@@ -433,7 +436,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     type="button"
                     disabled={isReadOnly}
                     onClick={() => setQcType(mode)}
-                    className={`h-10 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
+                    className={`h-10 sm:h-11 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                       isReadOnly ? "cursor-not-allowed opacity-70" : "cursor-pointer"
                     } ${
                       active
@@ -471,7 +474,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                       value={originalQty}
                       readOnly
                       disabled
-                      className={`${readOnlyCls} text-right font-mono`}
+                      className={`${readOnlyCls} text-left font-mono`}
                     />
                   </div>
                   <div className="space-y-1">
@@ -483,7 +486,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                       value={originalRate}
                       readOnly
                       disabled
-                      className={`${readOnlyCls} text-right font-mono`}
+                      className={`${readOnlyCls} text-left font-mono`}
                     />
                   </div>
                   <div className="space-y-1">
@@ -498,7 +501,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                       disabled={isReadOnly}
                       value={passedQty || 0}
                       onChange={(e) => setPassedQty(parseFloat(e.target.value) || 0)}
-                      className={`${isReadOnly ? readOnlyCls : inputCls} text-right font-mono`}
+                      className={`${isReadOnly ? readOnlyCls : inputCls} text-left font-mono`}
                     />
                   </div>
                   <div className="space-y-1">
@@ -513,7 +516,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                       disabled={isReadOnly}
                       value={failedQty || 0}
                       onChange={(e) => setFailedQty(parseFloat(e.target.value) || 0)}
-                      className={`${isReadOnly ? readOnlyCls : inputCls} text-right font-mono`}
+                      className={`${isReadOnly ? readOnlyCls : inputCls} text-left font-mono`}
                     />
                   </div>
                   <div className="space-y-1">
@@ -528,7 +531,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                       disabled={isReadOnly}
                       value={shortQty || 0}
                       onChange={(e) => setShortQty(parseFloat(e.target.value) || 0)}
-                      className={`${isReadOnly ? readOnlyCls : inputCls} text-right font-mono`}
+                      className={`${isReadOnly ? readOnlyCls : inputCls} text-left font-mono`}
                     />
                   </div>
                   <div className="space-y-1">
@@ -543,11 +546,11 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                       disabled={isReadOnly}
                       value={finalRate || 0}
                       onChange={(e) => setFinalRate(parseFloat(e.target.value) || 0)}
-                      className={`${isReadOnly ? readOnlyCls : inputCls} text-right font-mono`}
+                      className={`${isReadOnly ? readOnlyCls : inputCls} text-left font-mono`}
                     />
                   </div>
                 </div>
-                <div className="text-right text-xs font-bold text-[#0A0E1A] dark:text-white">
+                <div className="text-left text-xs font-bold text-[#0A0E1A] dark:text-white">
                   Total Qty:{" "}
                   <span className="font-mono text-[#B88728] dark:text-[#E8C16D]">
                     {reduceTotalQty.toFixed(2)}
@@ -569,7 +572,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                       value={originalQty}
                       readOnly
                       disabled
-                      className={`${readOnlyCls} text-right font-mono`}
+                      className={`${readOnlyCls} text-left font-mono`}
                     />
                   </div>
                   <div className="space-y-1">
@@ -581,7 +584,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                       value={originalRate}
                       readOnly
                       disabled
-                      className={`${readOnlyCls} text-right font-mono`}
+                      className={`${readOnlyCls} text-left font-mono`}
                     />
                   </div>
                   <div className="space-y-1">
@@ -594,7 +597,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                       step="any"
                       value={failedQty || 0}
                       onChange={(e) => setFailedQty(parseFloat(e.target.value) || 0)}
-                      className={`${inputCls} text-right font-mono`}
+                      className={`${inputCls} text-left font-mono`}
                     />
                   </div>
                   <div className="space-y-1">
@@ -607,7 +610,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                       step="any"
                       value={shortQty || 0}
                       onChange={(e) => setShortQty(parseFloat(e.target.value) || 0)}
-                      className={`${inputCls} text-right font-mono`}
+                      className={`${inputCls} text-left font-mono`}
                     />
                   </div>
                   <div className="space-y-1">
@@ -620,7 +623,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                       step="any"
                       value={finalRate || 0}
                       onChange={(e) => setFinalRate(parseFloat(e.target.value) || 0)}
-                      className={`${inputCls} text-right font-mono`}
+                      className={`${inputCls} text-left font-mono`}
                     />
                   </div>
                 </div>
@@ -633,7 +636,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     <button
                       type="button"
                       onClick={handleAddSplitRow}
-                      className="inline-flex h-8 items-center gap-1 px-3 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] cursor-pointer"
+                      className="inline-flex h-10 sm:h-11 items-center gap-1.5 px-3.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add Row
@@ -641,19 +644,19 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                   </div>
 
                   <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto custom-scrollbar">
-                    <table className="w-full text-left border-collapse text-xs">
+                    <table className="w-full text-left border-collapse text-xs font-sans">
                       <thead>
-                        <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[#6A4D1D] dark:text-[#E8C16D]">
-                          <th className="py-2 px-2.5 text-center w-10">No.</th>
-                          <th className="py-2 px-2.5 min-w-[110px]">Taka No.</th>
-                          <th className="py-2 px-2.5 text-right min-w-[110px]">QC Passed Qty.</th>
-                          <th className="py-2 px-2.5 text-right min-w-[85px]">Width.</th>
-                          <th className="py-2 px-2.5 text-right min-w-[85px]">GSM.</th>
-                          <th className="py-2 px-2.5 text-right min-w-[100px]">Final Rate.</th>
-                          <th className="py-2 px-2.5 text-center w-14">Action.</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[#6A4D1D] dark:text-[#E8C16D] text-xs sm:text-sm">
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 min-w-[110px] text-left">Taka No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left min-w-[110px]">QC Passed Qty.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left min-w-[85px]">Width.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left min-w-[85px]">GSM.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left min-w-[100px]">Final Rate.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-14">Action.</th>
+ </tr>
+ </thead>
+                      <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                         {splitDetails.length === 0 ? (
                           <tr>
                             <td colSpan={7} className="py-10 text-center text-slate-400">
@@ -666,10 +669,10 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                         ) : (
                           splitDetails.map((row, idx) => (
                             <tr key={idx}>
-                              <td className="py-1.5 px-2.5 text-center font-mono text-slate-500">
+                              <td className="py-1.5 px-2.5 text-left font-mono text-slate-500">
                                 {idx + 1}
                               </td>
-                              <td className="py-1.5 px-2.5">
+                              <td className="py-1.5 px-2.5 text-left">
                                 <input aria-label="Input field"
                                   type="text"
                                   value={row.takaNo}
@@ -683,7 +686,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                                   className="w-full h-8 px-2 rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] font-mono text-xs"
                                 />
                               </td>
-                              <td className="py-1.5 px-2.5">
+                              <td className="py-1.5 px-2.5 text-left">
                                 <input aria-label="Enter number"
                                   type="number"
                                   min={0}
@@ -698,10 +701,10 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                                       )
                                     )
                                   }
-                                  className="w-full h-8 px-2 text-right rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] font-mono text-xs"
+                                  className="w-full h-8 px-2 text-left rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] font-mono text-xs"
                                 />
                               </td>
-                              <td className="py-1.5 px-2.5">
+                              <td className="py-1.5 px-2.5 text-left">
                                 <input aria-label="Enter number"
                                   type="number"
                                   min={0}
@@ -716,10 +719,10 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                                       )
                                     )
                                   }
-                                  className="w-full h-8 px-2 text-right rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] font-mono text-xs"
+                                  className="w-full h-8 px-2 text-left rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] font-mono text-xs"
                                 />
                               </td>
-                              <td className="py-1.5 px-2.5">
+                              <td className="py-1.5 px-2.5 text-left">
                                 <input aria-label="Enter number"
                                   type="number"
                                   min={0}
@@ -734,10 +737,10 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                                       )
                                     )
                                   }
-                                  className="w-full h-8 px-2 text-right rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] font-mono text-xs"
+                                  className="w-full h-8 px-2 text-left rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] font-mono text-xs"
                                 />
                               </td>
-                              <td className="py-1.5 px-2.5">
+                              <td className="py-1.5 px-2.5 text-left">
                                 <input aria-label="Enter number"
                                   type="number"
                                   min={0}
@@ -752,10 +755,10 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                                       )
                                     )
                                   }
-                                  className="w-full h-8 px-2 text-right rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] font-mono text-xs"
+                                  className="w-full h-8 px-2 text-left rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] font-mono text-xs"
                                 />
                               </td>
-                              <td className="py-1.5 px-2.5 text-center">
+                              <td className="py-1.5 px-2.5 text-left">
                                 <button
                                   type="button"
                                   onClick={() =>
@@ -788,7 +791,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     value={originalQty}
                     readOnly
                     disabled
-                    className={`${readOnlyCls} text-right font-mono`}
+                    className={`${readOnlyCls} text-left font-mono`}
                   />
                 </div>
                 <div className="space-y-1">
@@ -800,7 +803,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     value={originalRate}
                     readOnly
                     disabled
-                    className={`${readOnlyCls} text-right font-mono`}
+                    className={`${readOnlyCls} text-left font-mono`}
                   />
                 </div>
                 <div className="space-y-1">
@@ -813,7 +816,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     step="any"
                     value={rejectQty || 0}
                     onChange={(e) => setRejectQty(parseFloat(e.target.value) || 0)}
-                    className={`${inputCls} text-right font-mono`}
+                    className={`${inputCls} text-left font-mono`}
                   />
                 </div>
                 <div className="space-y-1">
@@ -826,7 +829,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     step="any"
                     value={shortQty || 0}
                     onChange={(e) => setShortQty(parseFloat(e.target.value) || 0)}
-                    className={`${inputCls} text-right font-mono`}
+                    className={`${inputCls} text-left font-mono`}
                   />
                 </div>
                 <div className="space-y-1">
@@ -839,7 +842,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     step="any"
                     value={finalRate || 0}
                     onChange={(e) => setFinalRate(parseFloat(e.target.value) || 0)}
-                    className={`${inputCls} text-right font-mono`}
+                    className={`${inputCls} text-left font-mono`}
                   />
                 </div>
               </div>
@@ -859,7 +862,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     value={preparedBy}
                     disabled
                     readOnly
-                    className="h-10 w-full xl:w-44 px-3.5 text-xs font-bold rounded-xl bg-[#F7F5F0] dark:bg-[#131B2E] border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-100 cursor-not-allowed"
+                    className="h-10 sm:h-11 w-full xl:w-44 px-3.5 text-xs font-bold rounded-2xl bg-[#F7F5F0] dark:bg-[#131B2E] border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-100 cursor-not-allowed"
                   />
                 </div>
 
@@ -875,7 +878,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                       placeholder="Select ..."
                       disabled={isReadOnly}
                       className="w-full"
-                      buttonClassName="w-full h-10 text-xs rounded-xl"
+                      buttonClassName="w-full h-10 sm:h-11 text-xs rounded-2xl"
                       menuClassName="w-full min-w-[220px]"
                       usePortal
                     />
@@ -893,7 +896,7 @@ export default function QcCheckFormPage({ qcId }: QcCheckFormPageProps) {
                     disabled={isReadOnly}
                     onChange={(e) => setRemarks(e.target.value)}
                     placeholder="Write remarks"
-                    className="h-10 w-full px-3.5 text-xs font-medium rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D] disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="h-10 sm:h-11 w-full px-3.5 text-xs font-medium rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D] disabled:opacity-60 disabled:cursor-not-allowed"
                   />
                 </div>
               </div>

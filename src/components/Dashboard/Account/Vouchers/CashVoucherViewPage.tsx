@@ -132,7 +132,7 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
       doc.setFont("helvetica", "bold");
       doc.setFontSize(13);
       doc.setTextColor(30, 41, 59);
-      doc.text(heading, pageW / 2, y, { align: "center" });
+      doc.text(heading, pageW / 2, y, { align: "left" });
       y += 10;
 
       // Company Header (Left) + Date/No (Right)
@@ -141,8 +141,8 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.5);
       doc.setTextColor(71, 85, 105);
-      doc.text(`Date. ${formatDate(voucher.date)}`, pageW - margin, y, { align: "right" });
-      doc.text(`No. ${voucher.voucherNo}`, pageW - margin, y + 4.5, { align: "right" });
+      doc.text(`Date. ${formatDate(voucher.date)}`, pageW - margin, y, { align: "left" });
+      doc.text(`No. ${voucher.voucherNo}`, pageW - margin, y + 4.5, { align: "left" });
 
       y += 5;
       for (const line of compAddr) {
@@ -217,7 +217,7 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
         doc.text(k, rightStart, rightY);
         doc.setFont("helvetica", "bold");
         doc.setTextColor(30, 41, 59);
-        doc.text(val, pageW - margin, rightY, { align: "right" });
+        doc.text(val, pageW - margin, rightY, { align: "left" });
         rightY += 5;
       }
 
@@ -237,7 +237,7 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
       doc.setFont("helvetica", "bold");
       doc.setFontSize(12);
       doc.setTextColor(30, 41, 59);
-      doc.text(`Rs. ${formatINR(voucher.amount)}`, pageW - margin, y + 2, { align: "right" });
+      doc.text(`Rs. ${formatINR(voucher.amount)}`, pageW - margin, y + 2, { align: "left" });
 
       y += Math.max(wrappedSummary.length * 4.5, 8) + 4;
       doc.line(margin, y, pageW - margin, y);
@@ -271,16 +271,16 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
       doc.setFont("helvetica", "italic");
       doc.setFontSize(8.5);
       doc.setTextColor(148, 163, 184);
-      doc.text("signature", pageW - margin - 20, sigY, { align: "center" });
+      doc.text("signature", pageW - margin - 20, sigY, { align: "left" });
       doc.line(pageW - margin - 42, sigY + 2, pageW - margin, sigY + 2);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8.5);
       doc.setTextColor(30, 41, 59);
-      doc.text(`For ${compName}`, pageW - margin - 20, sigY + 6.5, { align: "center" });
+      doc.text(`For ${compName}`, pageW - margin - 20, sigY + 6.5, { align: "left" });
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7.5);
       doc.setTextColor(100, 116, 139);
-      doc.text("AUTHORIZED SIGNATORY", pageW - margin - 20, sigY + 10.5, { align: "center" });
+      doc.text("AUTHORIZED SIGNATORY", pageW - margin - 20, sigY + 10.5, { align: "left" });
 
       // Footer
       const footerY = sigY + 16;
@@ -290,10 +290,10 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
         `Thank you for your business! For any inquiries, please contact us at ${company?.phone || "8200705348"} or ${company?.email || "netuorderos@gmail.com"}. Visit our website:`,
         pageW / 2,
         footerY + 5,
-        { align: "center" }
+        { align: "left" }
       );
       doc.text(company?.website || "https://netuorderos.io", pageW / 2, footerY + 9.5, {
-        align: "center",
+        align: "left",
       });
 
       const slug = voucher.entryType.toLowerCase().replace(/\s+/g, "-");
@@ -381,7 +381,7 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
           <button
             type="button"
             onClick={() => router.push(LIST_ROUTE)}
-            className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             <span>Back</span>
@@ -391,7 +391,7 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print</span>
@@ -400,7 +400,7 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
               type="button"
               onClick={handleDownloadPdf}
               title="Download PDF"
-              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             </button>
@@ -408,7 +408,7 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
               type="button"
               onClick={handleShare}
               title="Share"
-              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
             </button>
@@ -416,7 +416,7 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
               type="button"
               onClick={() => router.push(LIST_ROUTE)}
               title="Close"
-              className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -573,27 +573,27 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
 
         {/* Voucher Breakdown Table */}
         <div className="overflow-x-auto my-4">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left border-collapse text-xs font-sans">
             <thead>
-              <tr className="bg-slate-100 text-[#1E293B] border-y border-slate-200">
-                <th className="py-2.5 px-3 font-bold">Sr.</th>
-                <th className="py-2.5 px-3 font-bold">Type.</th>
-                <th className="py-2.5 px-3 font-bold">Invoice No.</th>
-                <th className="py-2.5 px-3 font-bold">Ref No.</th>
-                <th className="py-2.5 px-3 font-bold text-right">Invoice Amount.</th>
-                <th className="py-2.5 px-3 font-bold text-right">settlement Amount.</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200 border-b border-slate-200">
+ <tr className="bg-slate-100 text-[#1E293B] border-y border-slate-200 border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Sr.</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Type.</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Invoice No.</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Ref No.</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Invoice Amount.</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">settlement Amount.</th>
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-slate-200 border-b border-slate-200 bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
               <tr>
-                <td className="py-2.5 px-3 tabular-nums">1</td>
-                <td className="py-2.5 px-3">{voucher.entryType} Voucher</td>
-                <td className="py-2.5 px-3 tabular-nums">{voucher.voucherNo}</td>
-                <td className="py-2.5 px-3">{voucher.refNo || ""}</td>
-                <td className="py-2.5 px-3 text-right tabular-nums">
+                <td className="py-2.5 px-3 tabular-nums text-left">1</td>
+                <td className="py-2.5 px-3 text-left">{voucher.entryType} Voucher</td>
+                <td className="py-2.5 px-3 tabular-nums text-left">{voucher.voucherNo}</td>
+                <td className="py-2.5 px-3 text-left">{voucher.refNo || ""}</td>
+                <td className="py-2.5 px-3 text-left tabular-nums">
                   {voucher.amount} ₹
                 </td>
-                <td className="py-2.5 px-3 text-right tabular-nums">
+                <td className="py-2.5 px-3 text-left tabular-nums">
                   {voucher.amount} ₹
                 </td>
               </tr>
@@ -610,7 +610,7 @@ export default function CashVoucherViewPage({ voucherId }: CashVoucherViewPagePr
                   <img
                     src={signatureSrc}
                     alt="Signature"
-                    className="h-10 mx-auto object-contain"
+                    className="h-10 sm:h-11 mx-auto object-contain"
                   />
                 </div>
               ) : (

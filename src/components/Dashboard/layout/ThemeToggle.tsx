@@ -17,7 +17,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={!mounted ? "Toggle theme" : theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      className="group relative grid h-11 w-11 place-items-center rounded-xl border border-[#E7E0D2] bg-white text-slate-600 shadow-xs transition-all hover:border-[#E8C16D] hover:bg-[#FFF8E7] hover:text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:bg-[#131B2E] dark:hover:text-[#F5C451] cursor-pointer shrink-0"
+      className="group relative grid h-11 w-11 place-items-center rounded-2xl border border-[#E7E0D2] bg-white text-slate-600 shadow-xs transition-all hover:border-[#E8C16D] hover:bg-[#FFF8E7] hover:text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:bg-[#131B2E] dark:hover:text-[#F5C451] cursor-pointer shrink-0"
     >
       {!mounted ? (
         <div className="h-[18px] w-[18px]" />

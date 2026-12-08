@@ -89,7 +89,7 @@ export default function DeleteModal({
               fullWidth={false}
               onClick={onClose}
               disabled={loading}
-              className="w-full sm:w-auto sm:min-w-[130px] rounded-xl sm:rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] h-10 sm:h-11 text-xs sm:text-sm font-semibold"
+              className="w-full sm:w-auto sm:min-w-[130px] rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] h-10 sm:h-11 text-xs sm:text-sm font-semibold"
             >
               Cancel
             </Button>
@@ -101,7 +101,7 @@ export default function DeleteModal({
               loading={loading}
               onClick={onDelete}
               leftIcon={<Trash2 size={16} />}
-              className="w-full sm:w-auto sm:min-w-[130px] rounded-xl sm:rounded-2xl bg-red-600 hover:bg-red-700 text-white shadow-sm shadow-red-200 dark:shadow-none h-10 sm:h-11 text-xs sm:text-sm font-bold"
+              className="w-full sm:w-auto sm:min-w-[130px] rounded-2xl bg-red-600 hover:bg-red-700 text-white shadow-sm shadow-red-200 dark:shadow-none h-10 sm:h-11 text-xs sm:text-sm font-bold"
             >
               Delete
             </Button>

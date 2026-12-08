@@ -424,35 +424,40 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
   };
 
   const thClass =
-    "py-2.5 px-2 border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0";
+    "py-2.5 sm:py-3 px-2 border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0";
   const tdClass =
     "py-2 px-2 border-r border-[#F0EAE0] dark:border-white/[0.06] last:border-r-0 align-middle";
 
   return (
     <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full xl:h-[calc(100dvh-135px)] xl:min-h-[520px] xl:overflow-hidden">
       {/* 1. Top Header Card matching SalesOrderCreateForm & UI.md */}
-      <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 shadow-sm">
+      <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-between gap-3">
-          <div className="space-y-1 min-w-0">
-            <h1 className="text-xl sm:text-2xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
-              MIN [ Material Issue Note ]
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-              Manage Material Issue Note
-            </p>
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <ClipboardCheck className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+            </div>
+            <div className="min-w-0 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
+                MIN [ Material Issue Note ]
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Manage Material Issue Note
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2.5 w-full lg:w-auto lg:ml-auto">
             <button
               type="button"
               onClick={onBack}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px]"
             >
               <ArrowLeft className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
               <span>Back to List</span>
             </button>
 
-            <div className="w-full sm:w-auto h-10 px-3.5 rounded-xl sm:rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center justify-center select-all">
+            <div className="w-full sm:w-auto h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center justify-center select-all">
               {minNo || "MIN/2026-2027/1"}
             </div>
 
@@ -464,7 +469,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                 placeholder="YYYY-MM-DD"
                 dateFormat="yyyy-MM-dd"
                 className="w-full"
-                buttonClassName="h-10 px-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
 
@@ -472,7 +477,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
               type="button"
               disabled={saving}
               onClick={handleSubmit}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md cursor-pointer min-h-[40px] shrink-0 disabled:opacity-50"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md cursor-pointer min-h-[40px] shrink-0 disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? "Saving..." : isEdit ? "Update" : "Create"}</span>
@@ -483,39 +488,56 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
 
       {/* 2. Meta Bar */}
       <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
-          <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-3 w-full sm:w-auto">
-            <div className="grid grid-cols-[92px_minmax(0,1fr)] sm:flex items-center gap-2 w-full sm:w-auto">
-              <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
+        {/* Mobile & Tablet (< lg) Header Row */}
+        <div className="flex items-center justify-between gap-2 mb-3 lg:hidden">
+          <h2 className="text-sm font-bold text-[#0A0E1A] dark:text-white">
+            Issue details
+          </h2>
+          <button
+            type="button"
+            onClick={() => setPartyDrawerOpen(true)}
+            className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-full text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-1 ring-[#E8C16D]/25"
+          >
+            <Eye className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate max-w-[140px]">
+              {selectedParty ? selectedParty.partyName : "Select Party"}
+            </span>
+          </button>
+        </div>
+
+        <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-between gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:flex lg:flex-wrap lg:items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+            <div className="col-span-2 md:col-span-1 flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2 w-full lg:w-auto">
+              <label className="text-[11px] lg:text-xs font-bold text-slate-600 dark:text-slate-300 lg:text-[#0A0E1A] lg:dark:text-slate-200 whitespace-nowrap">
                 Department
               </label>
-              <div className="w-full sm:w-auto sm:min-w-[180px]">
+              <div className="w-full lg:w-auto lg:min-w-[180px]">
                 <ThemeSelectDropdown
                   value={department}
                   onChange={setDepartment}
                   options={departmentOptions}
                   placeholder="Select Department"
                   className="w-full"
-                  buttonClassName="w-full h-10 px-3.5 text-xs font-semibold rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="w-full h-10 sm:h-11 px-3.5 text-xs font-semibold rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   menuClassName="w-full min-w-[210px]"
                   usePortal
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-[92px_minmax(0,1fr)] sm:flex items-center gap-2 w-full sm:w-auto">
-              <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
+            <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2 w-full lg:w-auto">
+              <label className="text-[11px] lg:text-xs font-bold text-slate-600 dark:text-slate-300 lg:text-[#0A0E1A] lg:dark:text-slate-200 whitespace-nowrap">
                 Lots
               </label>
-              <span className="w-full sm:w-auto inline-flex h-10 items-center px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] font-mono text-xs font-bold text-[#B88728] dark:text-[#E8C16D] select-all truncate">
+              <span className="w-full lg:w-auto inline-flex h-10 sm:h-11 items-center px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] font-mono text-xs font-bold text-[#B88728] dark:text-[#E8C16D] select-all truncate">
                 {selectedLots.length > 0
                   ? selectedLots.map((l) => l.lotNo).join(", ")
                   : "No lots"}
               </span>
             </div>
 
-            <div className="grid grid-cols-[92px_minmax(0,1fr)] sm:flex items-center gap-2 w-full sm:w-auto">
-              <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
+            <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2 w-full lg:w-auto">
+              <label className="text-[11px] lg:text-xs font-bold text-slate-600 dark:text-slate-300 lg:text-[#0A0E1A] lg:dark:text-slate-200 whitespace-nowrap">
                 Ref. No.
               </label>
               <input aria-label="Ref. No."
@@ -523,12 +545,12 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                 value={refNo}
                 onChange={(e) => setRefNo(e.target.value)}
                 placeholder="Reference No."
-                className="w-full sm:w-36 h-10 px-3.5 text-xs font-medium rounded-2xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
+                className="w-full lg:w-36 h-10 sm:h-11 px-3.5 text-xs font-medium rounded-2xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="grid grid-cols-[92px_minmax(0,1fr)] sm:flex items-center gap-2 w-full sm:w-auto">
-              <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
+            <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2 w-full lg:w-auto">
+              <label className="text-[11px] lg:text-xs font-bold text-slate-600 dark:text-slate-300 lg:text-[#0A0E1A] lg:dark:text-slate-200 whitespace-nowrap">
                 Ref. Master.
               </label>
               <input aria-label="Ref. Master."
@@ -536,12 +558,12 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                 value={refMaster}
                 onChange={(e) => setRefMaster(e.target.value)}
                 placeholder="-"
-                className="w-full sm:w-28 h-10 px-3.5 text-xs font-medium rounded-2xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
+                className="w-full lg:w-28 h-10 sm:h-11 px-3.5 text-xs font-medium rounded-2xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="grid grid-cols-[92px_minmax(0,1fr)] sm:flex items-center gap-2 w-full sm:w-auto">
-              <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
+            <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2 w-full lg:w-auto">
+              <label className="text-[11px] lg:text-xs font-bold text-slate-600 dark:text-slate-300 lg:text-[#0A0E1A] lg:dark:text-slate-200 whitespace-nowrap">
                 MIO No.
               </label>
               <input aria-label="MIO No."
@@ -549,16 +571,16 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                 value={mioNo}
                 onChange={(e) => setMioNo(e.target.value)}
                 placeholder="MIO No."
-                className="w-full sm:w-32 h-10 px-3.5 text-xs font-medium rounded-2xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
+                className="w-full lg:w-32 h-10 sm:h-11 px-3.5 text-xs font-medium rounded-2xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto sm:ml-auto">
+          <div className="hidden lg:flex items-center gap-2 w-auto ml-auto">
             <button
               type="button"
               onClick={() => setPartyDrawerOpen(true)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 px-4 rounded-2xl text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/25"
+              className="w-auto inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/25"
             >
               <Eye className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate max-w-[180px]">
@@ -569,29 +591,288 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
         </div>
       </section>
 
-      {/* Main Content Area (Full-width table + slide-over Party Details drawer) */}
+      {/* Main Content Area (Mobile/Tablet Card List + Desktop Table + slide-over Party Details drawer) */}
       <div className="relative flex-1 min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
-        <div className="w-full flex-1 min-h-0 overflow-y-auto overflow-x-auto xl:overflow-x-hidden custom-scrollbar">
-          <table className="w-full text-left border-collapse">
+        {/* Mobile & Tablet (< lg): Card Layout */}
+        <div className="lg:hidden flex-1 min-h-0 overflow-y-auto custom-scrollbar p-3.5 sm:p-4 space-y-3">
+          <div className="flex items-center justify-between md:hidden">
+            <h2 className="text-sm font-bold text-[#0A0E1A] dark:text-white">
+              Items ({items.length})
+            </h2>
+            <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
+              Showing {pagedItems.length} of {items.length}
+            </span>
+          </div>
+
+          {items.length === 0 ? (
+            <div className="py-12 text-center text-xs text-slate-400">
+              No data available. Click &ldquo;+ Add&rdquo; below to add materials.
+            </div>
+          ) : (
+            pagedItems.map(({ item: row, realIdx }) => {
+              const unitLabel = (row.unit || "KG").toUpperCase();
+              const rowWidth = row.width ?? (row.assessment as any)?.width ?? "";
+              const rowGsm = row.gsm ?? (row.assessment as any)?.gsm ?? "";
+              const rowAlter = row.isAlter ?? (row.assessment as any)?.isAlter ?? false;
+
+              return (
+                <div
+                  key={realIdx}
+                  className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/35 dark:bg-[#080B11]/60 p-3 sm:p-3.5 space-y-2.5"
+                >
+                  {/* Row 1: Index + Material SKU Dropdown + Delete */}
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-mono font-bold text-slate-400 dark:text-slate-500 w-5 shrink-0 text-center">
+                      {realIdx + 1}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <MaterialSkuDropdown
+                        value={row.sku}
+                        category=""
+                        materials={materials}
+                        onSelectMaterial={(mat) => handleSelectMaterial(realIdx, mat)}
+                        onSelectCustom={(skuText) => {
+                          setItems((prev) =>
+                            prev.map((it, i) =>
+                              i === realIdx
+                                ? { ...it, sku: skuText, materialName: skuText }
+                                : it
+                            )
+                          );
+                        }}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveRow(realIdx)}
+                      title="Delete row"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/60 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 cursor-pointer"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {/* Row 2: Stock Info (2 cols on mobile, 4 cols on tablet) */}
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-2 pb-2.5 border-b border-[#F0EAE0] dark:border-white/[0.06] text-xs">
+                    <div>
+                      <div className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                        Real stock
+                      </div>
+                      <div className="font-mono font-bold text-[#0A0E1A] dark:text-white mt-0.5">
+                        {Number(row.realStock || 0)}{" "}
+                        <span className="text-[10px] font-semibold text-slate-400">{unitLabel}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                        Available stock
+                      </div>
+                      <div className="font-mono font-bold text-[#0A0E1A] dark:text-white mt-0.5">
+                        {Number(row.availableStock || 0)}{" "}
+                        <span className="text-[10px] font-semibold text-slate-400">{unitLabel}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                        Party available
+                      </div>
+                      <div className="font-mono font-bold text-[#0A0E1A] dark:text-white mt-0.5">
+                        {Number(row.partyAvailableStock || 0)}{" "}
+                        <span className="text-[10px] font-semibold text-slate-400">{unitLabel}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                        Order qty
+                      </div>
+                      <div className="font-mono font-bold text-[#0A0E1A] dark:text-white mt-0.5">
+                        {Number(row.orderQty || 0).toFixed(2)}{" "}
+                        <span className="text-[10px] font-semibold text-slate-400">{row.unit || "Kg"}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Row 3: Quantity, Rate, Width, GSM (2x2 on mobile, 4 cols on tablet) */}
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        Quantity
+                      </label>
+                      <input
+                        aria-label="Quantity"
+                        type="number"
+                        step="0.01"
+                        value={row.issueQty || ""}
+                        onChange={(e) => {
+                          const qty = Number(e.target.value) || 0;
+                          setItems((prev) =>
+                            prev.map((it, i) =>
+                              i === realIdx
+                                ? {
+                                    ...it,
+                                    issueQty: qty,
+                                    amount:
+                                      Math.round(qty * (Number(it.rate) || 0) * 100) / 100,
+                                  }
+                                : it
+                            )
+                          );
+                        }}
+                        placeholder="0"
+                        className="w-full h-10 px-3 text-left font-mono font-bold text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        Rate
+                      </label>
+                      <input
+                        aria-label="Rate"
+                        type="number"
+                        step="0.01"
+                        value={row.rate || ""}
+                        onChange={(e) => {
+                          const rate = Number(e.target.value) || 0;
+                          setItems((prev) =>
+                            prev.map((it, i) =>
+                              i === realIdx
+                                ? {
+                                    ...it,
+                                    rate,
+                                    amount:
+                                      Math.round((Number(it.issueQty) || 0) * rate * 100) / 100,
+                                  }
+                                : it
+                            )
+                          );
+                        }}
+                        placeholder="0"
+                        className="w-full h-10 px-3 text-left font-mono text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        Width
+                      </label>
+                      <input
+                        aria-label="Width"
+                        type="text"
+                        value={rowWidth}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setItems((prev) =>
+                            prev.map((it, i) =>
+                              i === realIdx ? { ...it, width: val } : it
+                            )
+                          );
+                        }}
+                        placeholder="0"
+                        className="w-full h-10 px-3 text-left font-mono text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        GSM
+                      </label>
+                      <input
+                        aria-label="GSM"
+                        type="text"
+                        value={rowGsm}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setItems((prev) =>
+                            prev.map((it, i) =>
+                              i === realIdx ? { ...it, gsm: val } : it
+                            )
+                          );
+                        }}
+                        placeholder="0"
+                        className="w-full h-10 px-3 text-left font-mono text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 4: Detail, Assess, Alter (equal 3-col on mobile, right-aligned on tablet) */}
+                  <div className="grid grid-cols-3 md:flex md:items-center md:justify-end gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenTakaModal(realIdx)}
+                      className={`inline-flex h-9 md:px-3.5 items-center justify-center gap-1.5 rounded-xl border text-xs font-bold cursor-pointer transition-colors ${(row.takaDetails?.length || 0) > 0
+                        ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D]"
+                        : "border-rose-300 dark:border-rose-500/40 bg-rose-50/60 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                        }`}
+                    >
+                      <List className="w-3.5 h-3.5 shrink-0" />
+                      <span>Detail</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!row.sku) {
+                          toast.error("Please select a Material Name first.");
+                          return;
+                        }
+                        setAssessmentModalIdx(realIdx);
+                      }}
+                      className={`inline-flex h-9 md:px-3.5 items-center justify-center gap-1.5 rounded-xl border text-xs font-bold cursor-pointer transition-colors ${row.assessment
+                        ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D]"
+                        : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:bg-[#FEFAEE] dark:hover:bg-[#131B2E]"
+                        }`}
+                    >
+                      <ClipboardCheck className="w-3.5 h-3.5 shrink-0" />
+                      <span>Assess</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setItems((prev) =>
+                          prev.map((it, i) =>
+                            i === realIdx ? { ...it, isAlter: !rowAlter } : it
+                          )
+                        );
+                      }}
+                      className={`inline-flex h-9 md:px-3.5 items-center justify-center gap-1.5 rounded-xl border text-xs font-bold cursor-pointer transition-colors ${rowAlter
+                        ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D]"
+                        : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:bg-[#FEFAEE] dark:hover:bg-[#131B2E]"
+                        }`}
+                    >
+                      <RefreshCw className="w-3.5 h-3.5 shrink-0" />
+                      <span>Alter</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* Laptop & Desktop (>= lg): Table Layout */}
+        <div className="hidden lg:block w-full flex-1 min-h-0 overflow-y-auto overflow-x-auto xl:overflow-x-hidden custom-scrollbar">
+          <table className="w-full text-left border-collapse font-sans">
             <thead>
-              <tr className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-                <th className={`${thClass} w-10 text-center`}>No.</th>
-                <th className={`${thClass} min-w-[160px]`}>Material Name.</th>
-                <th className={`${thClass} text-right`}>Real Stock.</th>
-                <th className={`${thClass} text-right`}>Available Stock.</th>
-                <th className={`${thClass} text-right`}>Party Available Stock.</th>
-                <th className={`${thClass} text-right w-20`}>Order Qty.</th>
-                <th className={`${thClass} text-center w-16`}>Detail.</th>
-                <th className={`${thClass} text-center w-20`}>Assessment.</th>
-                <th className={`${thClass} text-right w-20`}>Quantity.</th>
-                <th className={`${thClass} text-right w-20`}>Rate.</th>
-                <th className={`${thClass} text-right w-16`}>Width.</th>
-                <th className={`${thClass} text-right w-16`}>GSM.</th>
-                <th className={`${thClass} text-center w-14`}>Alter.</th>
-                <th className={`${thClass} text-center w-12`} />
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06] text-xs">
+ <tr className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className={`${thClass} w-10 text-left`}>No.</th>
+ <th className={`${thClass} min-w-[160px]`}>Material Name.</th>
+ <th className={`${thClass} text-left`}>Real Stock.</th>
+ <th className={`${thClass} text-left`}>Available Stock.</th>
+ <th className={`${thClass} text-left`}>Party Available Stock.</th>
+ <th className={`${thClass} text-left w-20`}>Order Qty.</th>
+ <th className={`${thClass} text-left w-16`}>Detail.</th>
+ <th className={`${thClass} text-left w-20`}>Assessment.</th>
+ <th className={`${thClass} text-left w-20`}>Quantity.</th>
+ <th className={`${thClass} text-left w-20`}>Rate.</th>
+ <th className={`${thClass} text-left w-16`}>Width.</th>
+ <th className={`${thClass} text-left w-16`}>GSM.</th>
+ <th className={`${thClass} text-left w-14`}>Alter.</th>
+ <th className={`${thClass} text-left w-12`} />
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
               {items.length === 0 ? (
                 <tr>
                   <td colSpan={14} className="py-16 text-center text-slate-400">
@@ -609,7 +890,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                       key={realIdx}
                       className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.02]"
                     >
-                      <td className={`${tdClass} text-center font-mono text-slate-500`}>
+                      <td className={`${tdClass} text-left font-mono text-slate-500`}>
                         {realIdx + 1}
                       </td>
                       <td className={tdClass}>
@@ -629,33 +910,33 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                           }}
                         />
                       </td>
-                      <td className={`${tdClass} text-right font-mono`}>
+                      <td className={`${tdClass} text-left font-mono`}>
                         <div className="font-bold text-[#0A0E1A] dark:text-white">
                           {Number(row.realStock || 0)}
                         </div>
                         <div className="text-[10px] text-slate-400">{unitLabel}</div>
                       </td>
-                      <td className={`${tdClass} text-right font-mono`}>
+                      <td className={`${tdClass} text-left font-mono`}>
                         <div className="font-bold text-[#0A0E1A] dark:text-white">
                           {Number(row.availableStock || 0)}
                         </div>
                         <div className="text-[10px] text-slate-400">{unitLabel}</div>
                       </td>
-                      <td className={`${tdClass} text-right font-mono`}>
+                      <td className={`${tdClass} text-left font-mono`}>
                         <div className="font-bold text-[#0A0E1A] dark:text-white">
                           {Number(row.partyAvailableStock || 0)}
                         </div>
                         <div className="text-[10px] text-slate-400">{unitLabel}</div>
                       </td>
-                      <td className={`${tdClass} text-right font-mono font-semibold text-[#0A0E1A] dark:text-slate-100 whitespace-nowrap`}>
+                      <td className={`${tdClass} text-left font-mono font-semibold text-[#0A0E1A] dark:text-slate-100 whitespace-nowrap`}>
                         {Number(row.orderQty || 0).toFixed(2)} {row.unit || "Kg"}
                       </td>
-                      <td className={`${tdClass} text-center`}>
+                      <td className={`${tdClass} text-left`}>
                         <button
                           type="button"
                           onClick={() => handleOpenTakaModal(realIdx)}
                           title="Taka Details"
-                          className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border cursor-pointer transition-colors ${(row.takaDetails?.length || 0) > 0
+                          className={`inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border cursor-pointer transition-colors ${(row.takaDetails?.length || 0) > 0
                             ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D]"
                             : "border-rose-300 dark:border-rose-500/40 bg-rose-50/60 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400"
                             }`}
@@ -663,7 +944,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                           <List className="w-4 h-4" />
                         </button>
                       </td>
-                      <td className={`${tdClass} text-center`}>
+                      <td className={`${tdClass} text-left`}>
                         <button
                           type="button"
                           onClick={() => {
@@ -674,7 +955,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                             setAssessmentModalIdx(realIdx);
                           }}
                           title="Stock Assessment"
-                          className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border cursor-pointer transition-colors ${row.assessment
+                          className={`inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border cursor-pointer transition-colors ${row.assessment
                             ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D]"
                             : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:bg-[#FEFAEE] dark:hover:bg-[#131B2E]"
                             }`}
@@ -704,7 +985,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                             );
                           }}
                           placeholder="0"
-                          className="w-20 h-9 px-2 text-right font-mono font-bold text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                          className="w-20 h-10 sm:h-11 px-2 text-left font-mono font-bold text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
                         />
                       </td>
                       <td className={tdClass}>
@@ -729,7 +1010,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                             );
                           }}
                           placeholder="0"
-                          className="w-20 h-9 px-2 text-right font-mono text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                          className="w-20 h-10 sm:h-11 px-2 text-left font-mono text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
                         />
                       </td>
                       <td className={tdClass}>
@@ -745,7 +1026,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                             );
                           }}
                           placeholder="0"
-                          className="w-16 h-9 px-2 text-right font-mono text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                          className="w-16 h-10 sm:h-11 px-2 text-left font-mono text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
                         />
                       </td>
                       <td className={tdClass}>
@@ -761,10 +1042,10 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                             );
                           }}
                           placeholder="0"
-                          className="w-16 h-9 px-2 text-right font-mono text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                          className="w-16 h-10 sm:h-11 px-2 text-left font-mono text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
                         />
                       </td>
-                      <td className={`${tdClass} text-center`}>
+                      <td className={`${tdClass} text-left`}>
                         <button
                           type="button"
                           onClick={() => {
@@ -775,7 +1056,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                             );
                           }}
                           title="Toggle Alter"
-                          className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border cursor-pointer transition-colors ${rowAlter
+                          className={`inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border cursor-pointer transition-colors ${rowAlter
                             ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D]"
                             : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-slate-500 dark:text-slate-300 hover:bg-[#FEFAEE] dark:hover:bg-[#131B2E]"
                             }`}
@@ -783,12 +1064,12 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                           <RefreshCw className="w-3.5 h-3.5" />
                         </button>
                       </td>
-                      <td className={`${tdClass} text-center`}>
+                      <td className={`${tdClass} text-left`}>
                         <button
                           type="button"
                           onClick={() => handleRemoveRow(realIdx)}
                           title="Delete row"
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 cursor-pointer"
+                          className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -802,18 +1083,18 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
         </div>
 
         {/* Add Row + Global Search + Totals Summary */}
-        <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 p-3.5 border-t border-[#F0EAE0] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#080B11]/80">
-          <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
+        <div className="shrink-0 flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-between gap-2.5 sm:gap-3 p-3.5 border-t border-[#F0EAE0] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#080B11]/80">
+          <div className="flex items-center gap-2.5 w-full lg:flex-1 min-w-0">
             <button
               type="button"
               onClick={handleAddRow}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] px-4 text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer shrink-0"
+              className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] px-4 text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
               Add
             </button>
 
-            <div className="relative flex-1 max-w-sm min-w-[140px]">
+            <div className="relative flex-1 lg:max-w-sm min-w-[140px]">
               <Barcode className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input aria-label="Scan Barcode"
                 type="text"
@@ -821,7 +1102,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                 onChange={(e) => setScanBarcode(e.target.value)}
                 onKeyDown={handleScanBarcodeEnter}
                 placeholder="Scan Barcode"
-                className="w-full h-10 pl-10 pr-8 text-xs font-medium rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D] transition-all"
+                className="w-full h-10 sm:h-11 pl-10 pr-8 text-xs font-medium rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D] transition-all"
               />
               {scanBarcode && (
                 <button
@@ -836,7 +1117,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-[#0A0E1A] dark:text-slate-100 shrink-0">
+          <div className="flex flex-wrap items-center justify-between md:justify-start gap-3 sm:gap-4 text-xs font-bold text-[#0A0E1A] dark:text-slate-100 shrink-0 w-full lg:w-auto">
             <span>
               <span className="text-slate-500 dark:text-slate-400 font-semibold mr-1">
                 Total Items:
@@ -988,7 +1269,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
             <button
               type="button"
               onClick={() => setPartyDrawerOpen(false)}
-              className="h-9 px-6 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] text-xs font-bold cursor-pointer"
+              className="h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] text-xs font-bold cursor-pointer"
             >
               OK
             </button>
@@ -999,10 +1280,10 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
       {/* Bottom Footer Bar */}
       <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 shadow-sm">
         <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 xl:flex xl:flex-wrap xl:items-center gap-3 sm:gap-4 flex-1">
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:flex xl:flex-wrap xl:items-center gap-2.5 sm:gap-4 flex-1">
             {/* Prepared By - Disabled, NOT blurred, completely readable */}
-            <div className="flex items-center gap-2.5 w-full md:flex-col md:items-start xl:flex-row xl:items-center xl:w-auto">
-              <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
+            <div className="col-span-2 md:col-span-1 flex flex-col items-start gap-1.5 xl:flex-row xl:items-center xl:gap-2.5 w-full xl:w-auto">
+              <label className="text-[11px] xl:text-xs font-bold text-slate-600 dark:text-slate-300 xl:text-[#0A0E1A] xl:dark:text-slate-200 whitespace-nowrap">
                 Prepared By.
               </label>
               <input aria-label="Prepared By."
@@ -1010,13 +1291,13 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                 value={preparedBy}
                 disabled
                 readOnly
-                className="h-10 w-full xl:w-44 px-3.5 text-xs font-bold rounded-xl bg-[#F7F5F0] dark:bg-[#131B2E] border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-100 cursor-not-allowed select-text"
+                className="h-10 sm:h-11 w-full xl:w-44 px-3.5 text-xs font-bold rounded-2xl bg-[#F7F5F0] dark:bg-[#131B2E] border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-100 cursor-not-allowed select-text"
               />
             </div>
 
             {/* Issue By */}
-            <div className="flex items-center gap-2.5 w-full md:flex-col md:items-start xl:flex-row xl:items-center xl:w-auto">
-              <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
+            <div className="flex flex-col items-start gap-1.5 xl:flex-row xl:items-center xl:gap-2.5 w-full xl:w-auto">
+              <label className="text-[11px] xl:text-xs font-bold text-slate-600 dark:text-slate-300 xl:text-[#0A0E1A] xl:dark:text-slate-200 whitespace-nowrap">
                 Issue By
               </label>
               <div className="w-full xl:w-52">
@@ -1026,7 +1307,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                   options={staffOptions}
                   placeholder="Select ..."
                   className="w-full"
-                  buttonClassName="w-full h-10 text-xs rounded-xl"
+                  buttonClassName="w-full h-10 sm:h-11 text-xs rounded-2xl"
                   menuClassName="w-full min-w-[240px]"
                   usePortal
                 />
@@ -1034,8 +1315,8 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
             </div>
 
             {/* Checked By */}
-            <div className="flex items-center gap-2.5 w-full md:flex-col md:items-start xl:flex-row xl:items-center xl:w-auto">
-              <label className="text-xs font-bold text-[#0A0E1A] dark:text-slate-200 whitespace-nowrap">
+            <div className="flex flex-col items-start gap-1.5 xl:flex-row xl:items-center xl:gap-2.5 w-full xl:w-auto">
+              <label className="text-[11px] xl:text-xs font-bold text-slate-600 dark:text-slate-300 xl:text-[#0A0E1A] xl:dark:text-slate-200 whitespace-nowrap">
                 Checked By
               </label>
               <div className="w-full xl:w-52">
@@ -1045,7 +1326,7 @@ export default function MinForm({ minToEdit, onBack, onSaved }: MinFormProps) {
                   options={staffOptions}
                   placeholder="Select ..."
                   className="w-full"
-                  buttonClassName="w-full h-10 text-xs rounded-xl"
+                  buttonClassName="w-full h-10 sm:h-11 text-xs rounded-2xl"
                   menuClassName="w-full min-w-[240px]"
                   usePortal
                 />

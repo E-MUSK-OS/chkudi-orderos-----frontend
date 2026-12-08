@@ -118,7 +118,7 @@ export default function MarketplaceAccountCard({
 
         <button
           onClick={() => onEdit(account)}
-          className="flex h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-xs sm:text-sm font-semibold text-slate-700 shadow-2xs transition-all hover:border-[#E8C16D] hover:bg-slate-50 hover:text-[#0A0E1A] active:scale-[0.98] dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.08] cursor-pointer"
+          className="flex h-10 sm:h-11 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 text-xs sm:text-sm font-semibold text-slate-700 shadow-2xs transition-all hover:border-[#E8C16D] hover:bg-slate-50 hover:text-[#0A0E1A] active:scale-[0.98] dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.08] cursor-pointer"
         >
           <Pencil size={15} />
 
@@ -127,7 +127,7 @@ export default function MarketplaceAccountCard({
 
         <button
           onClick={() => onDelete(account)}
-          className="flex h-9 items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 text-xs sm:text-sm font-semibold text-red-600 shadow-2xs transition-all hover:bg-red-100 hover:border-red-300 active:scale-[0.98] dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20 cursor-pointer"
+          className="flex h-10 sm:h-11 items-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-3.5 text-xs sm:text-sm font-semibold text-red-600 shadow-2xs transition-all hover:bg-red-100 hover:border-red-300 active:scale-[0.98] dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20 cursor-pointer"
         >
           <Trash2 size={15} />
 

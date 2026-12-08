@@ -34,7 +34,7 @@ export const FlipkartStageTransitionModal: React.FC<FlipkartStageTransitionModal
       <div className="relative w-full max-w-lg overflow-hidden rounded-3xl border-2 border-[#E8C16D] bg-white dark:bg-[#0F1626] p-6 sm:p-8 shadow-2xl text-center">
         {/* Top Glowing Icon */}
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#FDF2D1] to-[#FFF9EC] dark:from-[#251E11] dark:to-[#1A160E] border-2 border-[#E8C16D] shadow-md animate-bounce">
-          <CheckCircle2 className="h-9 w-9 text-emerald-600 dark:text-emerald-400" />
+          <CheckCircle2 className="h-10 w-10 sm:h-11 sm:w-11 text-emerald-600 dark:text-emerald-400" />
         </div>
 
         {/* Stage Name Badge */}

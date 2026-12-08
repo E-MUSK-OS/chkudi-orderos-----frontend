@@ -89,7 +89,7 @@ export function StockAssessmentEditModal({
               <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 sm:text-right">
                 Available Stock.
               </label>
-              <div className="h-10 px-3 rounded-xl border border-sky-200 dark:border-sky-500/25 bg-sky-50 dark:bg-sky-500/10 flex items-center justify-end font-mono text-xs font-bold text-sky-900 dark:text-sky-200">
+              <div className="h-10 sm:h-11 px-3 rounded-2xl border border-sky-200 dark:border-sky-500/25 bg-sky-50 dark:bg-sky-500/10 flex items-center justify-end font-mono text-xs font-bold text-sky-900 dark:text-sky-200">
                 {available} {unitLabel}
               </div>
             </div>
@@ -103,7 +103,7 @@ export function StockAssessmentEditModal({
                 step="any"
                 value={realStock}
                 onChange={(e) => setRealStock(parseFloat(e.target.value) || 0)}
-                className="w-full h-10 px-3 text-right font-mono text-xs font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D]"
+                className="w-full h-10 sm:h-11 px-3 text-right font-mono text-xs font-bold rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/30 focus:border-[#E8C16D]"
               />
             </div>
 
@@ -112,7 +112,7 @@ export function StockAssessmentEditModal({
                 Surplus / Short.
               </label>
               <div
-                className={`h-10 px-3 rounded-xl border flex items-center justify-end font-mono text-xs font-bold ${
+                className={`h-10 sm:h-11 px-3 rounded-2xl border flex items-center justify-end font-mono text-xs font-bold ${
                   diff > 0
                     ? "border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                     : diff < 0
@@ -134,7 +134,7 @@ export function StockAssessmentEditModal({
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
               placeholder="Enter remark."
-              className="w-full h-10 px-3.5 text-xs font-medium rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D]"
+              className="w-full h-10 sm:h-11 px-3.5 text-xs font-medium rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D]"
             />
           </div>
         </div>
@@ -143,7 +143,7 @@ export function StockAssessmentEditModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] inline-flex items-center gap-1.5 cursor-pointer"
+            className="h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] inline-flex items-center gap-1.5 cursor-pointer"
           >
             <X className="h-3.5 w-3.5" />
             Close
@@ -152,7 +152,7 @@ export function StockAssessmentEditModal({
             type="button"
             disabled={saving || !isDirty}
             onClick={() => onSave(row.id, { realStock, remarks })}
-            className="h-10 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
+            className="h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
           >
             <Save className="h-3.5 w-3.5" />
             {saving ? "Saving..." : "Save"}
@@ -271,7 +271,7 @@ export function StockAssessmentStatusModal({
               { value: "Rejected", label: "Rejected" },
             ]}
             className="w-full"
-            buttonClassName="w-full h-10 px-3.5 text-xs font-bold rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+            buttonClassName="w-full h-10 sm:h-11 px-3.5 text-xs font-bold rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
             usePortal
           />
         </div>
@@ -298,7 +298,7 @@ export function StockAssessmentStatusModal({
                 onPaste={handlePinPaste}
                 aria-label={`PIN digit ${idx + 1}`}
                 style={{ WebkitTextSecurity: "disc" } as React.CSSProperties}
-                className="h-11 w-11 text-center font-mono text-base font-black rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
+                className="h-11 w-11 text-center font-mono text-base font-black rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
               />
             ))}
           </div>
@@ -308,7 +308,7 @@ export function StockAssessmentStatusModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer"
+            className="h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer"
           >
             Cancel
           </button>
@@ -316,7 +316,7 @@ export function StockAssessmentStatusModal({
             type="button"
             disabled={saving || !isDirty || !isPinComplete}
             onClick={() => onSave(row.id, status, pinValue)}
-            className="h-10 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
+            className="h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
           >
             <Save className="h-3.5 w-3.5" />
             {saving ? "Saving..." : "Save Changes"}
@@ -364,7 +364,7 @@ export function StockAssessmentDeleteModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer"
+            className="h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer"
           >
             Cancel
           </button>
@@ -372,7 +372,7 @@ export function StockAssessmentDeleteModal({
             type="button"
             disabled={deleting}
             onClick={() => onConfirm(row)}
-            className="h-10 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white shadow-2xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="h-10 sm:h-11 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white shadow-2xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <Trash2 className="h-3.5 w-3.5" />
             {deleting ? "Deleting..." : "Delete"}

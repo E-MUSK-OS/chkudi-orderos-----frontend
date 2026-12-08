@@ -559,17 +559,17 @@ export default function SalesOrderCreateForm({
   return (
     <div className="space-y-4 font-sans">
       {/* 1. Top Header Bar */}
-      <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
+      <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
               <ClipboardList className="w-5 h-5" />
             </div>
-            <div>
-              <h1 className="text-lg sm:text-xl font-black text-[#0A0E1A] dark:text-white tracking-tight">
+            <div className="space-y-1.5 min-w-0">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 Order [ Sale ]
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 Offline Sales • Sales Order
               </p>
             </div>
@@ -579,13 +579,13 @@ export default function SalesOrderCreateForm({
             <button
               type="button"
               onClick={onCancel}
-              className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px]"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px]"
             >
               <ArrowLeft className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
               <span>Back to List</span>
             </button>
 
-            <div className="h-9 sm:h-10 px-3.5 rounded-xl sm:rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center select-all">
+            <div className="h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center select-all">
               {orderNo || "SO/2026-2027/1"}
             </div>
             <div className="w-36">
@@ -596,7 +596,7 @@ export default function SalesOrderCreateForm({
                 placeholder="YYYY-MM-DD"
                 dateFormat="yyyy-MM-dd"
                 className="w-full"
-                buttonClassName="h-9 sm:h-10 px-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
 
@@ -604,7 +604,7 @@ export default function SalesOrderCreateForm({
               type="button"
               onClick={handleSubmit}
               disabled={isSaving}
-              className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[40px] shrink-0 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[40px] shrink-0 disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               <span>{isSaving ? "Saving..." : "Save Order"}</span>
@@ -626,7 +626,7 @@ export default function SalesOrderCreateForm({
                   value={salesFor}
                   onChange={setSalesFor}
                   options={salesForOptions}
-                  buttonClassName="h-9 px-3 text-xs font-semibold rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="h-10 sm:h-11 px-3 text-xs font-semibold rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
             </div>
@@ -640,7 +640,7 @@ export default function SalesOrderCreateForm({
                 value={poNo}
                 onChange={(e) => setPoNo(e.target.value)}
                 placeholder="PO No."
-                className="h-9 w-36 px-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 w-36 px-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -656,7 +656,7 @@ export default function SalesOrderCreateForm({
                   placeholder="PO Date"
                   dateFormat="yyyy-MM-dd"
                   className="w-full"
-                  buttonClassName="h-9 px-3 rounded-full text-xs font-semibold border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="h-10 sm:h-11 px-3 rounded-2xl text-xs font-semibold border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
             </div>
@@ -666,7 +666,7 @@ export default function SalesOrderCreateForm({
             <button
               type="button"
               onClick={() => setPartyDrawerOpen(true)}
-              className={`inline-flex items-center gap-2 h-9 px-4 rounded-full text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer ${
+              className={`inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer ${
                 selectedParty
                   ? "bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30"
                   : "border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20"
@@ -686,21 +686,21 @@ export default function SalesOrderCreateForm({
         {/* Items Table */}
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-5 shadow-sm space-y-4">
           <div className="overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
-            <table className="w-full text-left border-collapse min-w-[780px]">
+            <table className="w-full text-left border-collapse min-w-[780px] font-sans">
               <thead>
-                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                  <th className="py-2.5 px-3 text-center w-12">No.</th>
-                  <th className="py-2.5 px-3 min-w-[240px]">
-                    Product / Material / Service SKU.
-                  </th>
-                  <th className="py-2.5 px-3 w-28">Size</th>
-                  <th className="py-2.5 px-3 w-28 text-right">Qty.</th>
-                  <th className="py-2.5 px-3 w-32 text-right">Rate.</th>
-                  <th className="py-2.5 px-3 w-32 text-right">Amount.</th>
-                  <th className="py-2.5 px-3 w-12 text-center">Del.</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 min-w-[240px] text-left">
+ Product / Material / Service SKU.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Size</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-32 text-left">Rate.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-32 text-left">Amount.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">Del.</th>
+ </tr>
+ </thead>
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                 {items.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-16 text-center">
@@ -723,10 +723,10 @@ export default function SalesOrderCreateForm({
                       key={idx}
                       className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                     >
-                      <td className="py-2 px-3 text-center font-mono text-slate-500">
+                      <td className="py-2 px-3 text-left font-mono text-slate-500">
                         {idx + 1}
                       </td>
-                      <td className="py-2 px-3">
+                      <td className="py-2 px-3 text-left">
                         <div className="w-full min-w-[220px]">
                           <ProductSkuDropdown
                             value={row.sku}
@@ -736,7 +736,7 @@ export default function SalesOrderCreateForm({
                           />
                         </div>
                       </td>
-                      <td className="py-2 px-3">
+                      <td className="py-2 px-3 text-left">
                         <input aria-label="Size"
                           type="text"
                           value={row.size || ""}
@@ -745,7 +745,7 @@ export default function SalesOrderCreateForm({
                           className="w-24 h-8 px-2 text-xs text-center rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2 px-3 text-right">
+                      <td className="py-2 px-3 text-left">
                         <input aria-label="Enter number"
                           type="number"
                           min={0}
@@ -756,7 +756,7 @@ export default function SalesOrderCreateForm({
                           className="w-24 h-8 px-2 text-xs text-right font-mono font-bold rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2 px-3 text-right">
+                      <td className="py-2 px-3 text-left">
                         <input aria-label="Enter number"
                           type="number"
                           min={0}
@@ -766,10 +766,10 @@ export default function SalesOrderCreateForm({
                           className="w-28 h-8 px-2 text-xs text-right font-mono font-bold rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                      <td className="py-2 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                         ₹ {Number(row.amount || 0).toFixed(2)}
                       </td>
-                      <td className="py-2 px-3 text-center">
+                      <td className="py-2 px-3 text-left">
                         <button
                           type="button"
                           onClick={() => handleRemoveRow(idx)}
@@ -791,7 +791,7 @@ export default function SalesOrderCreateForm({
               <button
                 type="button"
                 onClick={handleAddRow}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add</span>
@@ -807,7 +807,7 @@ export default function SalesOrderCreateForm({
               <button
                 type="button"
                 onClick={() => uploadInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-200 text-xs font-bold hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#E8C16D] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-200 text-xs font-bold hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#E8C16D] cursor-pointer transition-colors"
                 title="Upload Excel / CSV (.xlsx, .xls, .csv)"
               >
                 <Upload className="w-3.5 h-3.5" />
@@ -845,7 +845,7 @@ export default function SalesOrderCreateForm({
                   value={remarks}
                   onChange={(e) => setRemarks(e.target.value)}
                   placeholder="Remark"
-                  className="w-full h-9 px-3 text-xs rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
             </div>
@@ -864,7 +864,7 @@ export default function SalesOrderCreateForm({
                     setExpRequiredDays(days);
                     setExpDeliveryDate(addDaysToDateStr(orderDate, days));
                   }}
-                  className="h-9 w-20 px-2.5 text-xs text-right font-mono rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="h-10 sm:h-11 w-20 px-2.5 text-xs text-right font-mono rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
 
@@ -880,7 +880,7 @@ export default function SalesOrderCreateForm({
                     placeholder="YYYY-MM-DD"
                     dateFormat="yyyy-MM-dd"
                     className="w-full"
-                    buttonClassName="h-9 px-2.5 rounded-xl text-xs font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                    buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   />
                 </div>
               </div>
@@ -894,7 +894,7 @@ export default function SalesOrderCreateForm({
                     value={deliveryStatus}
                     onChange={setDeliveryStatus}
                     options={orderStatusOptions}
-                    buttonClassName="h-9 px-3 text-xs font-semibold rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                    buttonClassName="h-10 sm:h-11 px-3 text-xs font-semibold rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   />
                 </div>
               </div>
@@ -911,7 +911,7 @@ export default function SalesOrderCreateForm({
                   type="text"
                   value={preparedBy}
                   readOnly
-                  className="h-9 w-28 px-3 text-xs font-bold rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] text-[#B88728] dark:text-[#E8C16D] outline-none cursor-not-allowed"
+                  className="h-10 sm:h-11 w-28 px-3 text-xs font-bold rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] text-[#B88728] dark:text-[#E8C16D] outline-none cursor-not-allowed"
                 />
               </div>
 
@@ -924,7 +924,7 @@ export default function SalesOrderCreateForm({
                   min={0}
                   value={soDays}
                   onChange={(e) => setSoDays(Number(e.target.value) || 0)}
-                  className="h-9 w-20 px-2.5 text-xs text-right font-mono rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="h-10 sm:h-11 w-20 px-2.5 text-xs text-right font-mono rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
             </div>
@@ -933,7 +933,7 @@ export default function SalesOrderCreateForm({
               type="button"
               onClick={handleSubmit}
               disabled={isSaving}
-              className="inline-flex items-center gap-2 h-9 sm:h-10 px-6 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
               <span>{isSaving ? "Saving..." : "Save"}</span>
@@ -981,7 +981,7 @@ export default function SalesOrderCreateForm({
                     <button
                       type="button"
                       onClick={() => setPartyDropdownOpen((o) => !o)}
-                      className={`w-full h-9 sm:h-10 px-3.5 flex items-center justify-between rounded-xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${
+                      className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-2xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${
                         partyDropdownOpen
                           ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
                           : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
@@ -996,7 +996,7 @@ export default function SalesOrderCreateForm({
                   <button
                     type="button"
                     onClick={() => toast.info("Add new party from Ledger Book")}
-                    className="h-9 w-9 sm:h-10 sm:w-10 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
+                    className="h-10 w-10 sm:h-11 sm:w-11 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-2xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
                     title="Add New Party"
                   >
                     <UserPlus className="w-4 h-4" />
@@ -1094,7 +1094,7 @@ export default function SalesOrderCreateForm({
               <button
                 type="button"
                 onClick={() => setPartyDrawerOpen(false)}
-                className="h-9 px-5 rounded-xl bg-[#E8C16D] text-[#0A0E1A] text-xs font-bold cursor-pointer"
+                className="h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] text-[#0A0E1A] text-xs font-bold cursor-pointer"
               >
                 OK
               </button>

@@ -116,7 +116,7 @@ export default function MyntraModal({ open, item, onClose }: Props) {
       {/* Header */}
       <div className="-mx-3.5 sm:-mx-6 -mt-3.5 sm:-mt-6 border-b border-[#E7EAF0] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-[#080B11] px-4 sm:px-6 py-3.5 sm:py-5">
         <div className="flex items-center gap-3 sm:gap-4">
-          <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-[#0A0E1A] dark:bg-[#131926] text-[#E8C16D] dark:text-[#F5C451]">
+          <div className="flex h-10 w-10 sm:h-11 sm:w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0A0E1A] dark:bg-[#131926] text-[#E8C16D] dark:text-[#F5C451]">
             {item ? <Pencil size={20} className="sm:w-[22px] sm:h-[22px]" /> : <Plus size={20} className="sm:w-[22px] sm:h-[22px]" />}
           </div>
 

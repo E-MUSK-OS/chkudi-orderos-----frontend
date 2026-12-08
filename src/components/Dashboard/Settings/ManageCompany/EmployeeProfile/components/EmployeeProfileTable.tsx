@@ -76,48 +76,48 @@ export default function EmployeeProfileTable({
         className="w-full overflow-x-auto min-h-0 overflow-y-auto custom-scrollbar overscroll-contain rounded-t-2xl sm:rounded-t-3xl"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
-        <table className="w-full min-w-[1100px] text-left border-collapse">
+        <table className="w-full min-w-[1100px] text-left border-collapse font-sans">
           {/* Table Header matching OrderOS standard & Ledger Book */}
-          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none shadow-xs">
-            <tr>
-              {isVisible("no") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 text-center font-semibold text-[#6A4D1D] dark:text-[#E8C16D] w-12">No.</th>
-              )}
-              {isVisible("name") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Name.</th>
-              )}
-              {isVisible("employeeId") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Employee Id.</th>
-              )}
-              {isVisible("designation") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Designation.</th>
-              )}
-              {isVisible("departments") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Departments.</th>
-              )}
-              {isVisible("machineCode") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Machine Code.</th>
-              )}
-              {isVisible("contactNo") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Contact No.</th>
-              )}
-              {isVisible("aadhaarNo") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Aadhaar No.</th>
-              )}
-              {isVisible("status") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Status.</th>
-              )}
-              {isVisible("addedEditedBy") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Added / Edited By</th>
-              )}
-              {isVisible("actions") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 text-center font-semibold text-[#6A4D1D] dark:text-[#E8C16D] w-36">Actions</th>
-              )}
-            </tr>
-          </thead>
+          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none shadow-xs">
+ <tr>
+ {isVisible("no") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] w-12">No.</th>
+ )}
+ {isVisible("name") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Name.</th>
+ )}
+ {isVisible("employeeId") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Employee Id.</th>
+ )}
+ {isVisible("designation") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Designation.</th>
+ )}
+ {isVisible("departments") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Departments.</th>
+ )}
+ {isVisible("machineCode") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Machine Code.</th>
+ )}
+ {isVisible("contactNo") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Contact No.</th>
+ )}
+ {isVisible("aadhaarNo") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Aadhaar No.</th>
+ )}
+ {isVisible("status") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Status.</th>
+ )}
+ {isVisible("addedEditedBy") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Added / Edited By</th>
+ )}
+ {isVisible("actions") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] w-36">Actions</th>
+ )}
+ </tr>
+ </thead>
 
           {/* Table Body */}
-          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs font-sans">
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
             {isLoading ? (
               <tr>
                 <td colSpan={11} className="py-12 sm:py-16 text-center text-slate-500 dark:text-slate-400">
@@ -147,14 +147,14 @@ export default function EmployeeProfileTable({
                   >
                     {/* Row Number */}
                     {isVisible("no") && (
-                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-center text-slate-500 dark:text-slate-400 text-xs font-mono font-medium">
+                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-left text-slate-500 dark:text-slate-400 text-xs font-mono font-medium">
                         {rowNumber}
                       </td>
                     )}
 
                     {/* Name + Logo Avatar */}
                     {isVisible("name") && (
-                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4">
+                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-left">
                         <div className="flex items-center gap-2.5 sm:gap-3">
                           <div className="w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-full bg-slate-100 border border-[#E7E0D2] dark:bg-slate-800/80 dark:border-white/[0.1] flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
                             {emp.photoUrl ? (
@@ -181,49 +181,49 @@ export default function EmployeeProfileTable({
 
                     {/* Employee ID */}
                     {isVisible("employeeId") && (
-                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 font-mono font-medium text-slate-800 dark:text-slate-200 text-[11px]">
+                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 font-mono font-medium text-slate-800 dark:text-slate-200 text-[11px] text-left">
                         {emp.employeeId}
                       </td>
                     )}
 
                     {/* Designation */}
                     {isVisible("designation") && (
-                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-800 dark:text-slate-300 font-medium text-xs">
+                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-800 dark:text-slate-300 font-medium text-xs text-left">
                         {emp.designation}
                       </td>
                     )}
 
                     {/* Department */}
                     {isVisible("departments") && (
-                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-800 dark:text-slate-300 font-medium text-xs">
+                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-800 dark:text-slate-300 font-medium text-xs text-left">
                         {emp.department}
                       </td>
                     )}
 
                     {/* Machine Code */}
                     {isVisible("machineCode") && (
-                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300 font-mono text-[11px]">
+                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300 font-mono text-[11px] text-left">
                         {emp.machineCode || "—"}
                       </td>
                     )}
 
                     {/* Contact No */}
                     {isVisible("contactNo") && (
-                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300 font-mono text-[11px]">
+                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300 font-mono text-[11px] text-left">
                         {emp.contactNo}
                       </td>
                     )}
 
                     {/* Aadhaar No */}
                     {isVisible("aadhaarNo") && (
-                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300 font-mono text-[11px]">
+                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300 font-mono text-[11px] text-left">
                         {emp.aadhaarNo || "—"}
                       </td>
                     )}
 
                     {/* Status */}
                     {isVisible("status") && (
-                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4">
+                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-left">
                         {emp.isActive ? (
                           <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] font-semibold bg-[#EAFBF3] text-emerald-600 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/50 shadow-xs">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
@@ -240,7 +240,7 @@ export default function EmployeeProfileTable({
 
                     {/* Added / Edited By */}
                     {isVisible("addedEditedBy") && (
-                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300">
+                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300 text-left">
                         {creatorName || dateFormatted ? (
                           <div className="space-y-1 text-[11px]">
                             {creatorName && (
@@ -268,8 +268,8 @@ export default function EmployeeProfileTable({
 
                     {/* Actions (View, Edit, Print ID Card, Delete) matching Ledger Book */}
                     {isVisible("actions") && (
-                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-center">
-                        <div className="flex items-center justify-center gap-1.5">
+                      <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-left">
+                        <div className="flex items-center justify-start gap-1.5">
                           {/* View Button */}
                           <Link
                             href={`/dashboard/setting/manage-company/employee-profile/view/${emp.id}`}

@@ -399,7 +399,7 @@ export default function GalleryPrintPreviewModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 px-3.5 rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="h-10 sm:h-11 px-3.5 rounded-2xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <X size={14} />
             <span>Close</span>
@@ -411,7 +411,7 @@ export default function GalleryPrintPreviewModal({
             onClick={handleDownloadPdf}
             title="Download PDF"
             aria-label="Download PDF"
-            className="h-9 w-9 rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 flex items-center justify-center cursor-pointer transition-colors disabled:opacity-50"
+            className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 flex items-center justify-center cursor-pointer transition-colors disabled:opacity-50"
           >
             {generatingPdf ? (
               <Loader2 size={15} className="animate-spin" />
@@ -425,7 +425,7 @@ export default function GalleryPrintPreviewModal({
             onClick={handleShare}
             title="Share"
             aria-label="Share"
-            className="h-9 w-9 rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 flex items-center justify-center cursor-pointer transition-colors"
+            className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 flex items-center justify-center cursor-pointer transition-colors"
           >
             <Share2 size={15} />
           </button>
@@ -433,7 +433,7 @@ export default function GalleryPrintPreviewModal({
           <button
             type="button"
             onClick={handlePrint}
-            className="h-9 px-4 rounded-xl bg-white hover:bg-slate-100 text-[#0A0E1A] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm transition-colors"
+            className="h-10 sm:h-11 px-4 rounded-2xl bg-white hover:bg-slate-100 text-[#0A0E1A] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm transition-colors"
           >
             <Printer size={14} />
             <span>Print</span>

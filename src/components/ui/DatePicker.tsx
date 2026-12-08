@@ -251,9 +251,23 @@ export default function DatePicker({
         captionLayout={captionLayout}
         selected={dateObj}
         onSelect={handleSelect}
+        className="p-0.5 [--cell-size:32px] sm:[--cell-size:33px]"
+        classNames={{
+          month: "flex w-fit flex-col gap-1.5",
+          month_caption: "flex h-8 w-full items-center justify-center px-8",
+          button_previous:
+            "flex h-8 w-8 items-center justify-center border border-[#E7E0D2] bg-[#E8C16D] text-black hover:bg-[#ddb75d] rounded-md transition dark:border-white/[0.08] dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540]",
+          button_next:
+            "flex h-8 w-8 items-center justify-center border border-[#E7E0D2] bg-[#E8C16D] text-black hover:bg-[#ddb75d] rounded-md transition dark:border-white/[0.08] dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540]",
+          weekdays: "flex",
+          weekday:
+            "w-(--cell-size) text-center rounded-(--cell-radius) text-[0.75rem] font-bold text-slate-700 dark:text-slate-400 select-none pb-0.5",
+          week: "mt-0.5 flex w-full",
+          day: "group/day relative h-(--cell-size) w-(--cell-size) rounded-(--cell-radius) p-0 text-center text-slate-800 dark:text-slate-200 select-none flex items-center justify-center",
+        }}
       />
 
-      <div className="mt-2 pt-2 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between text-xs">
+      <div className="mt-1.5 pt-1.5 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between text-xs">
         <button
           type="button"
           onClick={handleClear}
@@ -308,7 +322,7 @@ export default function DatePicker({
             onBlur={handleInputBlur}
             placeholder={placeholder}
             className={cn(
-              "w-full h-10 pl-3.5 pr-11 rounded-xl text-xs sm:text-sm bg-white border text-[#0A0E1A] placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30 transition-all shadow-xs",
+              "w-full h-10 sm:h-11 pl-3.5 pr-11 rounded-2xl text-xs sm:text-sm bg-white border text-[#0A0E1A] placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30 transition-all shadow-xs",
               "border-[#E7E0D2] dark:border-white/[0.08] dark:bg-[#161B26] dark:text-white dark:placeholder:text-slate-500",
               error && "border-rose-500 focus:border-rose-500 ring-1 ring-rose-500/30",
               disabled && "opacity-50 cursor-not-allowed",
@@ -341,7 +355,7 @@ export default function DatePicker({
                 align={align || "end"}
                 sideOffset={6}
                 className={cn(
-                  "w-auto border border-[#E7E0D2] bg-white p-3 shadow-2xl rounded-2xl",
+                  "w-auto border border-[#E7E0D2] bg-white p-2 sm:p-2.5 shadow-2xl rounded-2xl",
                   "dark:border-white/[0.1] dark:bg-[#0F1626] dark:text-slate-100 animate-in fade-in-0 zoom-in-95 z-50",
                   popoverClassName
                 )}
@@ -365,7 +379,7 @@ export default function DatePicker({
           disabled={disabled}
           onClick={() => setOpen((prev) => !prev)}
           className={cn(
-            "flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-2xl border px-3.5 text-xs sm:text-sm transition-all outline-none select-none",
+            "flex h-10 sm:h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-2xl border px-3.5 text-xs sm:text-sm transition-all outline-none select-none",
             "border-slate-200 bg-white text-slate-800 hover:border-slate-300",
             "dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white dark:hover:border-white/[0.15]",
             open && "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 dark:border-[#E8C16D]",
@@ -418,7 +432,7 @@ export default function DatePicker({
         <PopoverTrigger
           disabled={disabled}
           className={cn(
-            "flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-2xl border px-3.5 text-xs sm:text-sm transition-all outline-none select-none",
+            "flex h-10 sm:h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-2xl border px-3.5 text-xs sm:text-sm transition-all outline-none select-none",
             "border-slate-200 bg-white text-slate-800 hover:border-slate-300",
             "dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white dark:hover:border-white/[0.15]",
             open && "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 dark:border-[#E8C16D]",
@@ -465,7 +479,7 @@ export default function DatePicker({
           align={align}
           sideOffset={6}
           className={cn(
-            "w-auto border border-[#E7E0D2] bg-white p-3 shadow-2xl rounded-2xl",
+            "w-auto border border-[#E7E0D2] bg-white p-2 sm:p-2.5 shadow-2xl rounded-2xl",
             "dark:border-white/[0.1] dark:bg-[#0F1626] dark:text-slate-100 animate-in fade-in-0 zoom-in-95",
             popoverClassName
           )}

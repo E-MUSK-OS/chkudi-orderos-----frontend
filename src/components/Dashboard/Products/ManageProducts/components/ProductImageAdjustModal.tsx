@@ -529,7 +529,7 @@ export default function ProductImageAdjustModal({
               <div className="flex items-center justify-around gap-3 pt-1">
                 {/* Navbar / Table Thumbnail */}
                 <div className="flex flex-col items-center gap-1">
-                  <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#E8C16D] shadow-xs">
+                  <div className="relative w-10 h-10 sm:h-11 rounded-2xl overflow-hidden border-2 border-[#E8C16D] shadow-xs">
                     {previewDataUrl ? (
                       <img
                         src={previewDataUrl}
@@ -591,7 +591,7 @@ export default function ProductImageAdjustModal({
             type="button"
             onClick={onClose}
             disabled={isUploading}
-            className="h-10 px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.04] transition cursor-pointer disabled:opacity-50"
+            className="h-10 sm:h-11 px-4 sm:px-5 rounded-2xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.04] transition cursor-pointer disabled:opacity-50"
           >
             Cancel
           </button>
@@ -600,7 +600,7 @@ export default function ProductImageAdjustModal({
             type="button"
             onClick={handleApplyAndConfirm}
             disabled={isUploading || !imageObj}
-            className="h-10 px-5 sm:px-6 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-[#E8C16D] to-[#D4AF5A] hover:from-[#d4af5a] hover:to-[#B88728] text-[#0A0E1A] transition shadow-md hover:shadow-lg cursor-pointer disabled:opacity-60 flex items-center gap-2"
+            className="h-10 sm:h-11 px-5 sm:px-6 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-[#E8C16D] to-[#D4AF5A] hover:from-[#d4af5a] hover:to-[#B88728] text-[#0A0E1A] transition shadow-md hover:shadow-lg cursor-pointer disabled:opacity-60 flex items-center gap-2"
           >
             {isUploading ? (
               <>

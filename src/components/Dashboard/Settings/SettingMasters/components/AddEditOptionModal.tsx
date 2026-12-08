@@ -201,7 +201,7 @@ export default function AddEditOptionModal({
                     if (labelError) setLabelError("");
                   }}
                   placeholder="e.g. Navy Blue, Sky Blue, Forest Green"
-                  className={`w-full h-11 px-3.5 rounded-xl border ${
+                  className={`w-full h-11 px-3.5 rounded-2xl border ${
                     labelError
                       ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
                       : "border-slate-200 dark:border-white/[0.08] focus:border-[#E8C16D] focus:ring-[#E8C16D]/20"
@@ -228,7 +228,7 @@ export default function AddEditOptionModal({
                   {/* Color Picker Swatch Button */}
                   <div className="relative shrink-0">
                     <div
-                      className="w-11 h-11 rounded-xl border border-slate-300 dark:border-white/[0.15] shadow-xs flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                      className="w-11 h-11 rounded-2xl border border-slate-300 dark:border-white/[0.15] shadow-xs flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
                       style={{ backgroundColor: isValidHex(value) ? value : "#000000" }}
                     >
                       <Pipette className="w-4 h-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]" />
@@ -259,7 +259,7 @@ export default function AddEditOptionModal({
                       }}
                       placeholder="#000000"
                       maxLength={7}
-                      className={`w-full h-11 px-3.5 rounded-xl border ${
+                      className={`w-full h-11 px-3.5 rounded-2xl border ${
                         valueError
                           ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
                           : "border-slate-200 dark:border-white/[0.08] focus:border-[#E8C16D] focus:ring-[#E8C16D]/20"
@@ -322,7 +322,7 @@ export default function AddEditOptionModal({
                 }}
                 placeholder={selectedGroup?.label ? `Enter ${selectedGroup.label.toLowerCase()}...` : "Enter option..."}
                 onFocus={(e) => e.target.select()}
-                className={`w-full h-11 px-3.5 rounded-xl border ${
+                className={`w-full h-11 px-3.5 rounded-2xl border ${
                   labelError
                     ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
                     : "border-slate-200 dark:border-white/[0.08] focus:border-[#E8C16D] focus:ring-[#E8C16D]/20"
@@ -368,14 +368,14 @@ export default function AddEditOptionModal({
               type="button"
               onClick={onClose}
               disabled={isSaving}
-              className="px-4 sm:px-5 py-2 rounded-full min-h-[38px] sm:h-10 border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer"
+              className="px-4 sm:px-5 py-2 rounded-2xl min-h-[40px] sm:h-10 sm:h-11 border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSaving || !label.trim()}
-              className="px-5 sm:px-6 py-2 rounded-full min-h-[38px] sm:h-10 bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50 active:scale-[0.98]"
+              className="px-5 sm:px-6 py-2 rounded-2xl min-h-[40px] sm:h-10 sm:h-11 bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50 active:scale-[0.98]"
             >
               {isSaving
                 ? "Saving..."

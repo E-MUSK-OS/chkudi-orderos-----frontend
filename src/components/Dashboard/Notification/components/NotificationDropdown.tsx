@@ -39,7 +39,7 @@ export default function NotificationDropdown({ onClose }: Props) {
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#E7E0D2] bg-[#0A0E1A] px-5 py-3.5 dark:border-white/[0.08] dark:bg-[#080B11]/80">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-[#C89B3C] dark:border dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-[#F5C451] dark:shadow-[0_0_12px_rgba(245,196,81,0.15)]">
+          <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-amber-100 text-[#C89B3C] dark:border dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-[#F5C451] dark:shadow-[0_0_12px_rgba(245,196,81,0.15)]">
             <Bell size={16} />
           </div>
 

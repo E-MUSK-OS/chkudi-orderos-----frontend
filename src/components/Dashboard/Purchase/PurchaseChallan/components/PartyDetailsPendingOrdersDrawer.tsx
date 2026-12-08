@@ -196,7 +196,7 @@ export default function PartyDetailsPendingOrdersDrawer({
                 <button
                   type="button"
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className={`w-full h-9 sm:h-10 px-3.5 flex items-center justify-between rounded-xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${dropdownOpen
+                  className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-2xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${dropdownOpen
                     ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#171C28]"
                     : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
                     }`}
@@ -216,7 +216,7 @@ export default function PartyDetailsPendingOrdersDrawer({
                   setLedgerModalOpen(true);
                 }}
                 title="Create New Supplier (Ledger Book)"
-                className="h-9 w-9 sm:h-10 sm:w-10 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
+                className="h-10 w-10 sm:h-11 sm:w-11 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-2xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
               >
                 <UserPlus className="w-4 h-4" />
               </button>
@@ -284,7 +284,7 @@ export default function PartyDetailsPendingOrdersDrawer({
             <div className="flex items-stretch gap-3">
               {/* Avatar Box on Left */}
               <div className="w-24 sm:w-28 rounded-xl bg-slate-100 dark:bg-[#171C28] border border-slate-200/80 dark:border-white/[0.06] flex items-center justify-center shrink-0 text-slate-600 dark:text-white">
-                <User className="w-9 h-9 sm:w-10 sm:h-10 stroke-[1.5]" />
+                <User className="w-9 h-10 sm:h-11 sm:w-10 sm:h-10 sm:h-11 stroke-[1.5]" />
               </div>
 
               {/* 2x2 Grid of 4 distinct rounded boxes matching Image 2 */}
@@ -335,35 +335,35 @@ export default function PartyDetailsPendingOrdersDrawer({
           {/* CARD 2: PENDING ORDERS Table with vertical dividing lines and inside OK button matching Image 2 */}
           <div className="rounded-2xl border border-[#E8C16D]/50 dark:border-[#E8C16D]/40 overflow-hidden bg-white dark:bg-[#121620]">
             {/* Table Header with Vertical Divider Lines */}
-            <table className="w-full text-left text-xs border-collapse">
+            <table className="w-full text-left text-xs border-collapse font-sans">
               <thead>
-                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] font-bold text-[#6A4D1D] dark:text-[#E8C16D] select-none whitespace-nowrap">
-                  <th className="py-2.5 px-3 w-12 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    No.
-                  </th>
-                  <th className="py-2.5 px-2 w-10 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    <input aria-label="Select item"
-                      type="checkbox"
-                      checked={
-                        pendingOrders.length > 0 &&
-                        selectedOrderIds.length === pendingOrders.length
-                      }
-                      onChange={handleToggleSelectAll}
-                      disabled={pendingOrders.length === 0}
-                      className="rounded border-slate-300 dark:border-white/20 text-[#E8C16D] focus:ring-[#E8C16D] cursor-pointer"
-                    />
-                  </th>
-                  <th className="py-2.5 px-3 font-bold border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    Lot No.
-                  </th>
-                  <th className="py-2.5 px-3 font-bold border-r border-[#F5E6BE] dark:border-white/[0.08]">
-                    Order No.
-                  </th>
-                  <th className="py-2.5 px-3 font-bold text-right">
-                    Total Qty.
-                  </th>
-                </tr>
-              </thead>
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] font-bold text-[#6A4D1D] dark:text-[#E8C16D] select-none whitespace-nowrap text-xs sm:text-sm">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 w-10 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ <input aria-label="Select item"
+ type="checkbox"
+ checked={
+ pendingOrders.length > 0 &&
+ selectedOrderIds.length === pendingOrders.length
+ }
+ onChange={handleToggleSelectAll}
+ disabled={pendingOrders.length === 0}
+ className="rounded border-slate-300 dark:border-white/20 text-[#E8C16D] focus:ring-[#E8C16D] cursor-pointer"
+ />
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold border-r border-[#F5E6BE] dark:border-white/[0.08] text-left">
+ Lot No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold border-r border-[#F5E6BE] dark:border-white/[0.08] text-left">
+ Order No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">
+ Total Qty.
+ </th>
+ </tr>
+ </thead>
 
               <tbody>
                 {loadingOrders ? (
@@ -407,11 +407,11 @@ export default function PartyDetailsPendingOrdersDrawer({
                           : ""
                           }`}
                       >
-                        <td className="py-2.5 px-3 text-center text-slate-500 font-mono text-[11px] border-r border-slate-100 dark:border-white/[0.04]">
+                        <td className="py-2.5 px-3 text-left text-slate-500 font-mono text-[11px] border-r border-slate-100 dark:border-white/[0.04]">
                           {idx + 1}
                         </td>
                         <td
-                          className="py-2.5 px-2 text-center border-r border-slate-100 dark:border-white/[0.04]"
+                          className="py-2.5 px-2 text-left border-r border-slate-100 dark:border-white/[0.04]"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <input aria-label="Select item"
@@ -421,13 +421,13 @@ export default function PartyDetailsPendingOrdersDrawer({
                             className="rounded border-slate-300 dark:border-white/20 text-[#E8C16D] focus:ring-[#E8C16D] cursor-pointer"
                           />
                         </td>
-                        <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white border-r border-slate-100 dark:border-white/[0.04]">
+                        <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white border-r border-slate-100 dark:border-white/[0.04] text-left">
                           {ord.lotNo || "—"}
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-slate-700 dark:text-slate-300 text-[11px] border-r border-slate-100 dark:border-white/[0.04]">
+                        <td className="py-2.5 px-3 font-mono text-slate-700 dark:text-slate-300 text-[11px] border-r border-slate-100 dark:border-white/[0.04] text-left">
                           {ord.orderNo || ord.poNo || "—"}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-900 dark:text-[#E8C16D]">
+                        <td className="py-2.5 px-3 text-left font-mono font-bold text-slate-900 dark:text-[#E8C16D]">
                           {ord.totalQty}
                         </td>
                       </tr>
@@ -442,7 +442,7 @@ export default function PartyDetailsPendingOrdersDrawer({
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-slate-300 dark:border-white/20 bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.08] dark:hover:bg-white/[0.14] text-slate-800 dark:text-white font-bold text-xs transition-all shadow-2xs active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-2xl border border-slate-300 dark:border-white/20 bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.08] dark:hover:bg-white/[0.14] text-slate-800 dark:text-white font-bold text-xs transition-all shadow-2xs active:scale-95 cursor-pointer"
               >
                 <PlusCircle className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 <span>OK</span>

@@ -19,6 +19,7 @@ import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import CreateTransferModal from "../../Transfer/components/CreateTransferModal";
 import { usePagePermissions } from "@/utils/pagePermissions";
 
+import SearchBar from "@/components/ui/SearchBar";
 interface Props {
   filters: InventoryFilters;
   setFilters: React.Dispatch<React.SetStateAction<InventoryFilters>>;
@@ -149,54 +150,70 @@ const InventoryToolbar = ({
   );
 
   const renderActions = (
-    className = "flex items-center gap-1.5 sm:gap-2.5 shrink-0",
-    mobileStacked = false
+    className = "flex items-center gap-1.5 sm:gap-2 shrink-0",
+    responsive = false
   ) => (
     <div className={className}>
-      {/* Transfer Button */}
-      <button
-        type="button"
-        onClick={() => setTransferOpen(true)}
-        className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-slate-200 bg-white px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 focus-within:border-[#E8C16D] active:scale-[0.98] shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-white dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] ${
-          mobileStacked ? "w-full sm:w-auto" : ""
-        }`}
-      >
-        <div className="grid h-4.5 w-4.5 sm:h-5 sm:w-5 place-items-center rounded-md bg-[#FFF9EC] text-[#B88728] shrink-0 dark:bg-[#F5C451]/15 dark:text-[#F5C451]">
-          <ArrowRightLeft className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-        </div>
-        <span>Transfer</span>
-      </button>
-
+      {/* Top pair on <375px (Transfer + Import) */}
       <div
         className={
-          mobileStacked
-            ? "flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto"
-            : "flex items-center gap-1.5 sm:gap-2.5 shrink-0"
+          responsive
+            ? "grid grid-cols-2 min-[375px]:contents gap-2"
+            : "contents"
         }
       >
+        {/* Transfer Button */}
+        <button
+          type="button"
+          onClick={() => setTransferOpen(true)}
+          title="Transfer"
+          className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-slate-200 bg-white px-2.5 xl:px-3.5 py-2 sm:py-2.5 text-xs xl:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 focus-within:border-[#E8C16D] active:scale-[0.98] shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-white dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] ${
+            responsive ? "w-full min-[375px]:w-10 min-[425px]:w-auto md:flex-1 xl:flex-none min-[375px]:px-0 min-[425px]:px-2.5 md:px-3.5" : ""
+          }`}
+        >
+          <div className="grid h-4.5 w-4.5 sm:h-5 sm:w-5 place-items-center rounded-md bg-[#FFF9EC] text-[#B88728] shrink-0 dark:bg-[#F5C451]/15 dark:text-[#F5C451]">
+            <ArrowRightLeft className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+          </div>
+          <span className={responsive ? "inline min-[375px]:hidden min-[425px]:inline" : ""}>
+            Transfer
+          </span>
+        </button>
+
         {/* Import Button */}
         {canCreate && (
           <button
             type="button"
             onClick={() => setImportOpen(true)}
-            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-slate-200 bg-white px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 focus-within:border-[#E8C16D] active:scale-[0.98] shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-white dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] ${
-              mobileStacked ? "flex-1 sm:flex-none" : ""
+            title="Import"
+            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-slate-200 bg-white px-2.5 xl:px-3.5 py-2 sm:py-2.5 text-xs xl:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 focus-within:border-[#E8C16D] active:scale-[0.98] shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-white dark:hover:border-[#F5C451]/50 dark:hover:bg-white/[0.04] ${
+              responsive ? "w-full min-[375px]:w-10 min-[425px]:w-auto md:flex-1 xl:flex-none min-[375px]:px-0 min-[425px]:px-2.5 md:px-3.5" : ""
             }`}
           >
             <div className="grid h-4.5 w-4.5 sm:h-5 sm:w-5 place-items-center rounded-md bg-slate-100 text-slate-700 shrink-0 dark:bg-white/[0.06] dark:text-slate-300">
               <Upload className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
             </div>
-            <span>Import</span>
+            <span className={responsive ? "inline min-[375px]:hidden min-[425px]:inline" : ""}>
+              Import
+            </span>
           </button>
         )}
+      </div>
 
+      {/* Bottom pair on <375px (Export + Refresh) */}
+      <div
+        className={
+          responsive
+            ? "flex items-center gap-2 min-[375px]:contents"
+            : "contents"
+        }
+      >
         {/* Export Button */}
         <button
           type="button"
           onClick={onExport}
           disabled={isExporting}
-          className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#FFF3D6] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer disabled:opacity-50 shrink-0 dark:border-[#F5C451]/50 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:ring-[#F5C451]/20 dark:hover:bg-[#F5C451]/25 ${
-            mobileStacked ? "flex-1 sm:flex-none" : ""
+          className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] px-2.5 xl:px-3.5 py-2 sm:py-2.5 text-xs xl:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#FFF3D6] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer disabled:opacity-50 shrink-0 dark:border-[#F5C451]/50 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:ring-[#F5C451]/20 dark:hover:bg-[#F5C451]/25 ${
+            responsive ? "flex-1 xl:flex-none" : ""
           }`}
           title="Export inventory"
         >
@@ -219,7 +236,7 @@ const InventoryToolbar = ({
             }));
             onRefresh();
           }}
-          className="inline-flex items-center justify-center h-9 sm:h-10 w-9 sm:w-10 rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-100 text-slate-700 transition-all shadow-xs active:scale-[0.98] cursor-pointer shrink-0 ml-auto sm:ml-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
+          className="inline-flex items-center justify-center h-10 sm:h-11 w-10 rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-100 text-slate-700 transition-all shadow-xs active:scale-[0.98] cursor-pointer shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
           title="Reset & Refresh Inventory"
         >
           <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -231,31 +248,31 @@ const InventoryToolbar = ({
   return (
     <>
       <div className="rounded-2xl border border-[#E7E0D2] bg-white p-3.5 sm:p-4 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
-        {/* Desktop View (xl: and above >= 1280px / 1440px / 1920px): Single Row */}
+        {/* Desktop View (xl: and above >= 1280px): Single Row */}
         <div className="hidden xl:flex xl:items-center xl:justify-between gap-3 sm:gap-4">
           {renderSearch("w-72 xl:w-80 2xl:w-96 transition-all")}
           <div className="flex items-center gap-2 sm:gap-2.5">
             {renderWarehouse()}
             {renderStatus()}
-            {renderActions()}
+            {renderActions("flex items-center gap-1.5 sm:gap-2.5 shrink-0")}
           </div>
         </div>
 
-        {/* Laptop / Tablet / Mobile View (< xl, e.g. 1024px) */}
+        {/* Mobile / Tablet / Laptop View (< xl, e.g. 1024px) */}
         <div className="xl:hidden space-y-2 sm:space-y-3">
           {/* Row 1: Search + Warehouse + Status */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
-            {renderSearch("w-full sm:flex-1 sm:min-w-[200px]")}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-2.5">
-              {renderWarehouse("w-full sm:w-auto shrink-0", true)}
-              {renderStatus("w-full sm:w-auto shrink-0", true)}
+          <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2 md:gap-3">
+            {renderSearch("w-full md:flex-1 md:min-w-[200px]")}
+            <div className="grid grid-cols-1 min-[375px]:grid-cols-2 md:flex items-center gap-2 md:gap-2.5 shrink-0">
+              {renderWarehouse("w-full md:w-auto shrink-0", true)}
+              {renderStatus("w-full md:w-auto shrink-0", true)}
             </div>
           </div>
 
           {/* Row 2: Action Buttons */}
           <div className="flex items-center justify-start w-full">
             {renderActions(
-              "flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-2.5 w-full sm:w-auto",
+              "flex flex-col min-[375px]:flex-row items-stretch min-[375px]:items-center gap-2 md:gap-2.5 w-full xl:w-auto",
               true
             )}
           </div>

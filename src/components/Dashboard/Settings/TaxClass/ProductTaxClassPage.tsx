@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Edit3, Loader2, PlusCircle, Search, Trash2, X } from "lucide-react";
+import { Edit3, Loader2, Percent, PlusCircle, Search, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import SearchBar from "@/components/ui/SearchBar";
 import Pagination from "@/components/ui/Pagination";
 import ActionMenu from "@/components/ui/ActionMenu";
 import Modal from "@/components/ui/Modal";
@@ -95,44 +96,36 @@ export default function ProductTaxClassPage() {
     <DashboardLayout title="Product Tax Class">
       <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
         {/* Page Header Card matching UI.md */}
-        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 lg:p-7 shadow-sm">
+        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="space-y-1 min-w-0">
-              <h1 className="text-xl sm:text-2xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
-                Product Tax Class
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-                Manage product tax classes including VAT, CST, CST Form C, Additional Tax, GST, and state.
-              </p>
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <Percent className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+              </div>
+              <div className="min-w-0 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
+                  Product Tax Class
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  Manage product tax classes including VAT, CST, CST Form C, Additional Tax, GST, and state.
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
-              <div className="relative w-full sm:w-64">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B88728] dark:text-[#F5C451] pointer-events-none" />
-                <input
-                  type="text"
-                  aria-label="Search product tax class"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search tax class or state..."
-                  className="w-full h-11 pl-10 pr-8 text-xs sm:text-sm font-medium rounded-2xl bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D] transition-colors"
-                />
-                {search && (
-                  <button
-                    type="button"
-                    onClick={() => setSearch("")}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-red-500 cursor-pointer"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </div>
+              <SearchBar
+                value={search}
+                onChange={setSearch}
+                placeholder="Search tax class or state..."
+                ariaLabel="Search product tax class"
+                className="w-full sm:w-64 flex-initial"
+              />
 
               {canCreate && (
                 <button
                   type="button"
                   onClick={handleOpenCreate}
-                  className="inline-flex w-full sm:w-auto min-h-[42px] sm:h-11 items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-5 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
+                  className="w-full sm:w-auto inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   <PlusCircle className="h-4 w-4 shrink-0 stroke-[2.5]" />
                   <span>Create</span>
@@ -145,38 +138,38 @@ export default function ProductTaxClassPage() {
         {/* Table Card */}
         <section className="flex-1 min-h-0 flex flex-col max-h-[65dvh] lg:max-h-none rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-sm overflow-hidden">
           <div className="flex-1 min-h-0 w-full overflow-auto custom-scrollbar">
-            <table className="w-full min-w-[820px] border-collapse text-center">
-              <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                <tr>
-                  <th className="px-4 py-3.5 border-r border-[#F0EAE0] dark:border-white/[0.06] w-20 text-center">
-                    Sr.No.
-                  </th>
-                  <th className="px-4 py-3.5 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center">
-                    Tax Class
-                  </th>
-                  <th className="px-4 py-3.5 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center">
-                    VAT
-                  </th>
-                  <th className="px-4 py-3.5 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center">
-                    CST
-                  </th>
-                  <th className="px-4 py-3.5 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center">
-                    CSTFormC
-                  </th>
-                  <th className="px-4 py-3.5 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center">
-                    AdditionalTax
-                  </th>
-                  <th className="px-4 py-3.5 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center">
-                    GST
-                  </th>
-                  <th className="px-4 py-3.5 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center">
-                    State
-                  </th>
-                  <th className="px-4 py-3.5 text-center w-24">Action</th>
-                </tr>
-              </thead>
+            <table className="w-full min-w-[820px] border-collapse text-left font-sans">
+              <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
+ <tr>
+ <th className="px-4 py-2.5 sm:py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] w-20 text-left">
+ Sr.No.
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ Tax Class
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ VAT
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ CST
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ CSTFormC
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ AdditionalTax
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ GST
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ State
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left w-24">Action</th>
+ </tr>
+ </thead>
 
-              <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06] text-xs sm:text-[13px] text-[#0A0E1A] dark:text-slate-200">
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm sm:text-[13px] text-[#0A0E1A] dark:text-slate-200 bg-white dark:bg-[#0F1626]">
                 {loading ? (
                   <tr>
                     <td colSpan={9} className="py-16 text-center">
@@ -201,32 +194,32 @@ export default function ProductTaxClassPage() {
                       key={item.id}
                       className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03] transition-colors"
                     >
-                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] font-semibold">
+                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] font-semibold text-left">
                         {(page - 1) * limit + idx + 1}
                       </td>
-                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] font-bold">
+                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] font-bold text-left">
                         {item.name}
                       </td>
-                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center tabular-nums">
+                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left tabular-nums">
                         {fmtRate(item.vat)}
                       </td>
-                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center tabular-nums">
+                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left tabular-nums">
                         {fmtRate(item.cst)}
                       </td>
-                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center tabular-nums">
+                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left tabular-nums">
                         {fmtRate(item.cstFormC)}
                       </td>
-                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center tabular-nums">
+                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left tabular-nums">
                         {fmtRate(item.additionalTax)}
                       </td>
-                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center font-semibold tabular-nums">
+                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left font-semibold tabular-nums">
                         {fmtRate(item.gst)}
                       </td>
-                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] font-medium">
+                      <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] font-medium text-left">
                         {item.state}
                       </td>
-                      <td className="px-4 py-2.5 text-center">
-                        <div className="inline-flex items-center justify-center gap-1">
+                      <td className="px-4 py-2.5 text-left">
+                        <div className="inline-flex items-center justify-start gap-1">
                           {canUpdate && (
                             <button
                               type="button"
@@ -306,7 +299,7 @@ export default function ProductTaxClassPage() {
           <button
             type="button"
             onClick={() => setDeletingItem(null)}
-            className="inline-flex h-10 items-center justify-center rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F8F8F8] dark:hover:bg-white/[0.08] cursor-pointer"
+            className="inline-flex h-10 sm:h-11 items-center justify-center rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F8F8F8] dark:hover:bg-white/[0.08] cursor-pointer"
           >
             Cancel
           </button>
@@ -314,7 +307,7 @@ export default function ProductTaxClassPage() {
             type="button"
             onClick={handleConfirmDelete}
             disabled={deleting}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-2xl bg-red-600 hover:bg-red-700 dark:bg-rose-600 dark:hover:bg-rose-500 px-5 text-xs sm:text-sm font-bold text-white cursor-pointer disabled:opacity-60"
+            className="inline-flex h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl bg-red-600 hover:bg-red-700 dark:bg-rose-600 dark:hover:bg-rose-500 px-5 text-xs sm:text-sm font-bold text-white cursor-pointer disabled:opacity-60"
           >
             {deleting && <Loader2 className="h-4 w-4 animate-spin" />}
             <span>Delete</span>

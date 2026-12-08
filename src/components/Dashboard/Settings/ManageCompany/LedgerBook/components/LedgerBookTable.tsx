@@ -68,45 +68,45 @@ export default function LedgerBookTable({
         className="w-full overflow-x-auto min-h-0 overflow-y-auto custom-scrollbar overscroll-contain rounded-t-2xl sm:rounded-t-3xl"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
-        <table className="w-full min-w-[1050px] text-left border-collapse">
+        <table className="w-full min-w-[1050px] text-left border-collapse font-sans">
           {/* Table Header matching OrderOS standard */}
-          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none shadow-xs">
-            <tr>
-              {isColVisible("no") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 text-center font-semibold text-[#6A4D1D] dark:text-[#E8C16D] w-12">No.</th>
-              )}
-              {isColVisible("logo") && (
-                <th className="whitespace-nowrap px-3 py-3 sm:py-3.5 text-center font-semibold text-[#6A4D1D] dark:text-[#E8C16D] w-14">Logo</th>
-              )}
-              {isColVisible("partyName") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Ledger Name.</th>
-              )}
-              {isColVisible("accountCode") && (
-                <th className="whitespace-nowrap px-3 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Code.</th>
-              )}
-              {isColVisible("accountHead") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Account Head.</th>
-              )}
-              {isColVisible("contactPerson") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Contact Name.</th>
-              )}
-              {isColVisible("gstin") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">GSTN.</th>
-              )}
-              {isColVisible("email") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">EMail Id.</th>
-              )}
-              {isColVisible("addedBy") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">Added / Edited By</th>
-              )}
-              {isColVisible("actions") && (
-                <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 text-center font-semibold text-[#6A4D1D] dark:text-[#E8C16D] w-28">Actions</th>
-              )}
-            </tr>
-          </thead>
+          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none shadow-xs">
+ <tr>
+ {isColVisible("no") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] w-12">No.</th>
+ )}
+ {isColVisible("logo") && (
+ <th className="whitespace-nowrap px-3 py-2.5 sm:py-3 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] w-14">Logo</th>
+ )}
+ {isColVisible("partyName") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Ledger Name.</th>
+ )}
+ {isColVisible("accountCode") && (
+ <th className="whitespace-nowrap px-3 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Code.</th>
+ )}
+ {isColVisible("accountHead") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Account Head.</th>
+ )}
+ {isColVisible("contactPerson") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Contact Name.</th>
+ )}
+ {isColVisible("gstin") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">GSTN.</th>
+ )}
+ {isColVisible("email") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">EMail Id.</th>
+ )}
+ {isColVisible("addedBy") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">Added / Edited By</th>
+ )}
+ {isColVisible("actions") && (
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] w-28">Actions</th>
+ )}
+ </tr>
+ </thead>
 
           {/* Table Body */}
-          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs font-sans">
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
             {loading ? (
               <tr>
                 <td colSpan={10} className="py-12 sm:py-16 text-center text-slate-500 dark:text-slate-400">
@@ -138,14 +138,14 @@ export default function LedgerBookTable({
                   >
                   {/* Row Number */}
                   {isColVisible("no") && (
-                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-center text-slate-500 dark:text-slate-400 text-xs font-mono font-medium">
+                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-left text-slate-500 dark:text-slate-400 text-xs font-mono font-medium">
                       {rowNumber}
                     </td>
                   )}
 
                   {/* Logo Avatar */}
                   {isColVisible("logo") && (
-                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 text-center">
+                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 text-left">
                       <div className="w-8.5 h-8.5 sm:w-9 sm:h-9 mx-auto rounded-full bg-slate-100 border border-[#E7E0D2] dark:bg-slate-800/80 dark:border-white/[0.1] flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
                         {item.logoUrl ? (
                           <img
@@ -162,7 +162,7 @@ export default function LedgerBookTable({
 
                   {/* Ledger Name */}
                   {isColVisible("partyName") && (
-                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 font-semibold text-slate-900 dark:text-white tracking-wide">
+                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 font-semibold text-slate-900 dark:text-white tracking-wide text-left">
                       <span
                         className="hover:text-[#B88728] dark:hover:text-[#E8C16D] transition-colors cursor-pointer"
                         onClick={() => onView(item)}
@@ -174,28 +174,28 @@ export default function LedgerBookTable({
 
                   {/* Code */}
                   {isColVisible("accountCode") && (
-                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 text-slate-700 dark:text-slate-300 font-mono text-[11px]">
+                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 text-slate-700 dark:text-slate-300 font-mono text-[11px] text-left">
                       {item.accountCode || item.alias || "—"}
                     </td>
                   )}
 
                   {/* Account Head */}
                   {isColVisible("accountHead") && (
-                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-800 dark:text-slate-300 font-medium text-xs">
+                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-800 dark:text-slate-300 font-medium text-xs text-left">
                       {item.accountHead || "Sundry Debtors"}
                     </td>
                   )}
 
                   {/* Contact Name */}
                   {isColVisible("contactPerson") && (
-                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-800 dark:text-slate-300 font-medium">
+                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-800 dark:text-slate-300 font-medium text-left">
                       {item.contactPerson || "—"}
                     </td>
                   )}
 
                   {/* GSTN */}
                   {isColVisible("gstin") && (
-                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 font-mono text-[11px]">
+                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 font-mono text-[11px] text-left">
                       {hasGst ? (
                         <span className="text-slate-800 dark:text-slate-200">{item.gstin}</span>
                       ) : (
@@ -206,7 +206,7 @@ export default function LedgerBookTable({
 
                   {/* Email Id */}
                   {isColVisible("email") && (
-                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300 text-xs">
+                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300 text-xs text-left">
                       {hasEmail ? (
                         <span className="text-slate-700 dark:text-slate-300 hover:text-[#B88728] dark:hover:text-[#E8C16D] transition-colors">
                           {item.email}
@@ -219,7 +219,7 @@ export default function LedgerBookTable({
 
                   {/* Added / Edited By */}
                   {isColVisible("addedBy") && (
-                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300">
+                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300 text-left">
                       {creatorName || dateFormatted ? (
                         <div className="space-y-1 text-[11px]">
                           {creatorName && (
@@ -247,8 +247,8 @@ export default function LedgerBookTable({
 
                   {/* Actions (View, Edit, Delete) */}
                   {isColVisible("actions") && (
-                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-center">
-                      <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+                    <td className="whitespace-nowrap py-2.5 sm:py-3.5 px-3 sm:px-4 text-left">
+                      <div className="flex items-center justify-start gap-1.5 sm:gap-2">
                         {/* View Button */}
                         <button
                           type="button"

@@ -117,7 +117,7 @@ function CreateBranchModal({
         {/* Header */}
         <div className="flex items-start justify-between mb-1">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#FFF9EC] border border-[#E8C16D]/30 text-[#B88728] dark:bg-[#1A160E] dark:border-[#E8C16D]/40 dark:text-[#E8C16D] flex items-center justify-center shrink-0">
+            <div className="w-9 h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/30 text-[#B88728] dark:bg-[#1A160E] dark:border-[#E8C16D]/40 dark:text-[#E8C16D] flex items-center justify-center shrink-0">
               <Building2 size={16} />
             </div>
             <div>
@@ -786,12 +786,15 @@ export default function CompanyProfileViewPage({ id: propId }: CompanyProfileVie
                   <button
                     type="button"
                     onClick={handleBack}
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] hover:bg-[#E8C16D] hover:text-[#0A0E1A] flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-2xs"
+                    className="w-9 h-10 sm:h-11 sm:w-10 sm:h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] hover:bg-[#E8C16D] hover:text-[#0A0E1A] flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-2xs"
                     title="Back to Company Profiles"
                   >
                     <ArrowLeft size={18} />
                   </button>
-                  <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                  <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D] space-y-1.5">
+                    <Building2 className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+                  </div>
+                  <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                     Company Profile
                   </h1>
                 </div>
@@ -804,7 +807,7 @@ export default function CompanyProfileViewPage({ id: propId }: CompanyProfileVie
               {/* Action Buttons */}
               <div className="grid grid-cols-3 gap-2 w-full md:w-auto md:flex md:items-center md:gap-3 shrink-0">
                 {/* Active / Draft Status Switch */}
-                <div className="inline-flex min-h-[38px] sm:h-11 sm:h-12 items-center justify-center gap-2 sm:gap-2.5 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAFAF8] dark:bg-white/[0.04] px-2 sm:px-4 shadow-2xs">
+                <div className="inline-flex min-h-[40px] sm:h-11 sm:h-12 items-center justify-center gap-2 sm:gap-2.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAFAF8] dark:bg-white/[0.04] px-2 sm:px-4 shadow-2xs">
                   <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
                     {companyStatusNorm === "ACTIVE" ? "Active" : "Draft"}
                   </span>
@@ -833,7 +836,7 @@ export default function CompanyProfileViewPage({ id: propId }: CompanyProfileVie
                 <button
                   type="button"
                   onClick={handleEdit}
-                  className="inline-flex min-h-[38px] sm:h-11 sm:h-12 items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-3 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
+                  className="inline-flex min-h-[40px] sm:h-11 sm:h-12 items-center justify-center gap-1.5 sm:gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-3 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
                   title="Edit Company"
                 >
                   <Edit3 size={15} className="text-[#0A0E1A] shrink-0" />
@@ -844,7 +847,7 @@ export default function CompanyProfileViewPage({ id: propId }: CompanyProfileVie
                 <button
                   type="button"
                   onClick={() => setDeleteModalOpen(true)}
-                  className="inline-flex min-h-[38px] sm:h-11 sm:h-12 items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/30 px-3 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/60 transition-all cursor-pointer shadow-xs shrink-0"
+                  className="inline-flex min-h-[40px] sm:h-11 sm:h-12 items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/30 px-3 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/60 transition-all cursor-pointer shadow-xs shrink-0"
                   title="Delete Company"
                 >
                   <Trash2 size={15} className="shrink-0" />

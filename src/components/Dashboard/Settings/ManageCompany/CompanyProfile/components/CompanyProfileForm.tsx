@@ -931,19 +931,22 @@ export default function CompanyProfileForm({
       {/* ========================================================================= */}
       {/* 1. TOP HEADER BAR matching Main Company Profile Header UI                  */}
       {/* ========================================================================= */}
-      <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-7 shadow-sm">
+      <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="space-y-1.5 min-w-0 max-w-2xl">
             <div className="flex items-center gap-3.5">
               <button
                 type="button"
                 onClick={onBack}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] hover:bg-[#E8C16D] hover:text-[#0A0E1A] flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-2xs"
+                className="w-9 h-10 sm:h-11 sm:w-10 sm:h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] hover:bg-[#E8C16D] hover:text-[#0A0E1A] flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-2xs"
                 title="Back to Company Profiles"
               >
                 <ArrowLeft size={18} />
               </button>
-              <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D] space-y-1.5">
+                <Building2 className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+              </div>
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 Company Profile
               </h1>
             </div>
@@ -978,7 +981,7 @@ export default function CompanyProfileForm({
               type="button"
               onClick={() => setActiveTab(tab.key)}
               className={cn(
-                "flex-1 flex items-center justify-center gap-2 py-2 px-3 sm:px-6 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap",
+                "flex-1 flex items-center justify-center gap-2 py-2 px-3 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap",
                 isActive
                   ? "bg-[#0A0E1A] text-[#E8C16D] shadow-md border border-[#0A0E1A] dark:bg-[#E8C16D] dark:text-[#0A0E1A] dark:border-[#E8C16D] dark:shadow-[0_0_16px_rgba(232,193,109,0.35)]"
                   : "text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.05] border border-transparent font-medium"
@@ -1014,7 +1017,7 @@ export default function CompanyProfileForm({
           <div className="w-full">
             {/* Header matching image icon box */}
             <div className="flex items-center gap-3.5 mb-6">
-              <div className="w-10 h-10 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="w-10 h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
                 <Building2 size={18} />
               </div>
               <div>
@@ -1211,7 +1214,7 @@ export default function CompanyProfileForm({
           <div className="w-full">
             {/* Header */}
             <div className="flex items-center gap-3.5 mb-6">
-              <div className="w-10 h-10 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="w-10 h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
                 <MapPin size={18} />
               </div>
               <div>
@@ -1595,7 +1598,7 @@ export default function CompanyProfileForm({
           <div className="w-full">
             {/* Header */}
             <div className="flex items-center gap-3.5 mb-6">
-              <div className="w-10 h-10 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="w-10 h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
                 <Landmark size={18} />
               </div>
               <div>
@@ -2038,7 +2041,7 @@ export default function CompanyProfileForm({
           <div className="w-full">
             {/* Header */}
             <div className="flex items-center gap-3.5 mb-6">
-              <div className="w-10 h-10 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="w-10 h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
                 <Upload size={18} />
               </div>
               <div>
@@ -2139,7 +2142,7 @@ export default function CompanyProfileForm({
           <div className="w-full">
             {/* Header */}
             <div className="flex items-center gap-3.5 mb-6">
-              <div className="w-10 h-10 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="w-10 h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
                 <FileText size={18} />
               </div>
               <div>

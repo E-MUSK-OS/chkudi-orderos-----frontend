@@ -637,7 +637,7 @@ export default function BankVoucherForm({
                         value={partySearch}
                         onChange={(e) => setPartySearch(e.target.value)}
                         placeholder="Search party by name or code..."
-                        className="w-full h-9 pl-8 pr-3 text-xs font-medium rounded-xl bg-[#F7F5F0]/80 dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#E8C16D] dark:focus:border-[#F5C451]"
+                        className="w-full h-10 sm:h-11 pl-8 pr-3 text-xs font-medium rounded-2xl bg-[#F7F5F0]/80 dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#E8C16D] dark:focus:border-[#F5C451]"
                       />
                     </div>
 
@@ -967,26 +967,26 @@ export default function BankVoucherForm({
           </div>
 
           <div className="w-full overflow-x-auto custom-scrollbar">
-            <table className="w-full min-w-[1150px] text-left border-collapse">
-              <thead className="bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-semibold text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                <tr>
-                  <th className="px-3 py-2.5 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">No.</th>
-                  <th className="px-3 py-2.5 border-r border-[#F5E6BE] dark:border-white/[0.08]">Sr No.</th>
-                  <th className="px-3 py-2.5 border-r border-[#F5E6BE] dark:border-white/[0.08]">Type.</th>
-                  <th className="px-3 py-2.5 border-r border-[#F5E6BE] dark:border-white/[0.08]">Invoice Type.</th>
-                  <th className="px-3 py-2.5 border-r border-[#F5E6BE] dark:border-white/[0.08]">Date.</th>
-                  <th className="px-3 py-2.5 border-r border-[#F5E6BE] dark:border-white/[0.08]">Party Bill No.</th>
-                  <th className="px-3 py-2.5 text-right border-r border-[#F5E6BE] dark:border-white/[0.08]">Net Amt.</th>
-                  <th className="px-3 py-2.5 text-right border-r border-[#F5E6BE] dark:border-white/[0.08]">DN Amt.</th>
-                  <th className="px-3 py-2.5 text-right border-r border-[#F5E6BE] dark:border-white/[0.08]">DDN Amt.</th>
-                  <th className="px-3 py-2.5 text-right border-r border-[#F5E6BE] dark:border-white/[0.08]">Prev. Paid Amt.</th>
-                  <th className="px-3 py-2.5 text-right border-r border-[#F5E6BE] dark:border-white/[0.08]">Pending Amt.</th>
-                  <th className="px-3 py-2.5 text-right border-r border-[#F5E6BE] dark:border-white/[0.08]">Cumulative Pending Amt.</th>
-                  <th className="px-3 py-2.5 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">Status.</th>
-                  <th className="px-3 py-2.5 text-right w-36">Paid Amt.</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06] text-xs text-[#0A0E1A] dark:text-slate-200">
+            <table className="w-full min-w-[1150px] text-left border-collapse font-sans">
+              <thead className="bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
+ <tr>
+ <th className="px-3 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">No.</th>
+ <th className="px-3 py-2.5 sm:py-3 border-r border-[#F5E6BE] dark:border-white/[0.08] text-left">Sr No.</th>
+ <th className="px-3 py-2.5 sm:py-3 border-r border-[#F5E6BE] dark:border-white/[0.08] text-left">Type.</th>
+ <th className="px-3 py-2.5 sm:py-3 border-r border-[#F5E6BE] dark:border-white/[0.08] text-left">Invoice Type.</th>
+ <th className="px-3 py-2.5 sm:py-3 border-r border-[#F5E6BE] dark:border-white/[0.08] text-left">Date.</th>
+ <th className="px-3 py-2.5 sm:py-3 border-r border-[#F5E6BE] dark:border-white/[0.08] text-left">Party Bill No.</th>
+ <th className="px-3 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Net Amt.</th>
+ <th className="px-3 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">DN Amt.</th>
+ <th className="px-3 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">DDN Amt.</th>
+ <th className="px-3 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Prev. Paid Amt.</th>
+ <th className="px-3 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Pending Amt.</th>
+ <th className="px-3 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Cumulative Pending Amt.</th>
+ <th className="px-3 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Status.</th>
+ <th className="px-3 py-2.5 sm:py-3 text-left w-36">Paid Amt.</th>
+ </tr>
+ </thead>
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm text-[#0A0E1A] dark:text-slate-200 bg-white dark:bg-[#0F1626]">
                 {loadingInvoices ? (
                   <tr>
                     <td colSpan={14} className="py-8 text-center text-slate-400">
@@ -1008,20 +1008,20 @@ export default function BankVoucherForm({
                       `₹ ${Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
                     return (
                       <tr key={row.id} className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03]">
-                        <td className="px-3 py-2.5 text-center border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{idx + 1}</td>
-                        <td className="px-3 py-2.5 font-medium border-r border-[#F0EAE0] dark:border-white/[0.06]">{row.srNo}</td>
-                        <td className="px-3 py-2.5 border-r border-[#F0EAE0] dark:border-white/[0.06]">{row.type}</td>
-                        <td className="px-3 py-2.5 border-r border-[#F0EAE0] dark:border-white/[0.06]">{row.invoiceType}</td>
-                        <td className="px-3 py-2.5 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{row.date}</td>
-                        <td className="px-3 py-2.5 border-r border-[#F0EAE0] dark:border-white/[0.06]">{row.partyBillNo}</td>
-                        <td className="px-3 py-2.5 text-right border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{fmt(row.netAmt)}</td>
-                        <td className="px-3 py-2.5 text-right border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{fmt(row.dnAmt)}</td>
-                        <td className="px-3 py-2.5 text-right border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{fmt(row.ddnAmt)}</td>
-                        <td className="px-3 py-2.5 text-right border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{fmt(row.prevPaidAmt)}</td>
-                        <td className="px-3 py-2.5 text-right border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{fmt(row.pendingAmt)}</td>
-                        <td className="px-3 py-2.5 text-right border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{fmt(row.cumulativePendingAmt)}</td>
-                        <td className="px-3 py-2.5 text-center border-r border-[#F0EAE0] dark:border-white/[0.06]">{row.status}</td>
-                        <td className="px-3 py-2 text-right">
+                        <td className="px-3 py-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{idx + 1}</td>
+                        <td className="px-3 py-2.5 font-medium border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">{row.srNo}</td>
+                        <td className="px-3 py-2.5 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">{row.type}</td>
+                        <td className="px-3 py-2.5 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">{row.invoiceType}</td>
+                        <td className="px-3 py-2.5 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums text-left">{row.date}</td>
+                        <td className="px-3 py-2.5 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">{row.partyBillNo}</td>
+                        <td className="px-3 py-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{fmt(row.netAmt)}</td>
+                        <td className="px-3 py-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{fmt(row.dnAmt)}</td>
+                        <td className="px-3 py-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{fmt(row.ddnAmt)}</td>
+                        <td className="px-3 py-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{fmt(row.prevPaidAmt)}</td>
+                        <td className="px-3 py-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{fmt(row.pendingAmt)}</td>
+                        <td className="px-3 py-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06] tabular-nums">{fmt(row.cumulativePendingAmt)}</td>
+                        <td className="px-3 py-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">{row.status}</td>
+                        <td className="px-3 py-2 text-left">
                           <div className="relative">
                             <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">₹</span>
                             <input aria-label="Enter number"
@@ -1043,28 +1043,28 @@ export default function BankVoucherForm({
                   })
                 )}
               </tbody>
-              <tfoot className="bg-[#FEFAEE]/80 dark:bg-[#080B11]/90 border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold text-[#0A0E1A] dark:text-slate-100">
+              <tfoot className="bg-[#FEFAEE]/80 dark:bg-[#080B11]/90 border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-slate-100">
                 <tr>
-                  <td colSpan={6} className="px-3 py-2.5 border-r border-[#F5E6BE] dark:border-white/[0.08]">
+                  <td colSpan={6} className="px-3 py-3 sm:py-3.5.5 border-r border-[#F5E6BE] dark:border-white/[0.08]">
                     Total. {settlementRows.length}
                   </td>
-                  <td className="px-3 py-2.5 text-right tabular-nums border-r border-[#F5E6BE] dark:border-white/[0.08]">
+                  <td className="px-3 py-3 sm:py-3.5.5 text-left tabular-nums border-r border-[#F5E6BE] dark:border-white/[0.08]">
                     ₹ {settlementTotals.netAmt.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </td>
-                  <td className="px-3 py-2.5 text-right tabular-nums border-r border-[#F5E6BE] dark:border-white/[0.08]">
+                  <td className="px-3 py-3 sm:py-3.5.5 text-left tabular-nums border-r border-[#F5E6BE] dark:border-white/[0.08]">
                     ₹ {settlementTotals.dnAmt.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </td>
-                  <td className="px-3 py-2.5 text-right tabular-nums border-r border-[#F5E6BE] dark:border-white/[0.08]">
+                  <td className="px-3 py-3 sm:py-3.5.5 text-left tabular-nums border-r border-[#F5E6BE] dark:border-white/[0.08]">
                     ₹ {settlementTotals.ddnAmt.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </td>
-                  <td className="px-3 py-2.5 text-right tabular-nums border-r border-[#F5E6BE] dark:border-white/[0.08]">
+                  <td className="px-3 py-3 sm:py-3.5.5 text-left tabular-nums border-r border-[#F5E6BE] dark:border-white/[0.08]">
                     ₹ {settlementTotals.prevPaidAmt.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </td>
-                  <td className="px-3 py-2.5 text-right tabular-nums border-r border-[#F5E6BE] dark:border-white/[0.08]">
+                  <td className="px-3 py-3 sm:py-3.5.5 text-left tabular-nums border-r border-[#F5E6BE] dark:border-white/[0.08]">
                     ₹ {settlementTotals.pendingAmt.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </td>
                   <td colSpan={2} className="border-r border-[#F5E6BE] dark:border-white/[0.08]"></td>
-                  <td className="px-3 py-2.5 text-right tabular-nums text-[#B88728] dark:text-[#F5C451]">
+                  <td className="px-3 py-3 sm:py-3.5.5 text-left tabular-nums text-[#B88728] dark:text-[#F5C451]">
                     ₹ {settlementTotals.paidAmt.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </td>
                 </tr>
@@ -1085,7 +1085,7 @@ export default function BankVoucherForm({
             value={formData.preparedBy}
             disabled
             readOnly
-            className="h-10 px-4 text-xs sm:text-sm rounded-2xl bg-[#FEFAEE]/80 dark:bg-[#080B11]/80 border border-[#E8C16D]/40 dark:border-white/[0.08] text-[#0A0E1A]/75 dark:text-white/75 font-semibold w-full sm:w-56 focus:outline-none opacity-65 blur-[0.45px] cursor-not-allowed select-none"
+            className="h-10 sm:h-11 px-4 text-xs sm:text-sm rounded-2xl bg-[#FEFAEE]/80 dark:bg-[#080B11]/80 border border-[#E8C16D]/40 dark:border-white/[0.08] text-[#0A0E1A]/75 dark:text-white/75 font-semibold w-full sm:w-56 focus:outline-none opacity-65 blur-[0.45px] cursor-not-allowed select-none"
           />
         </div>
 
@@ -1095,7 +1095,7 @@ export default function BankVoucherForm({
               type="button"
               onClick={onDelete}
               disabled={deleting || saving}
-              className="inline-flex items-center gap-2 h-10 px-5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold bg-red-600 hover:bg-red-700 dark:bg-rose-600 dark:hover:bg-rose-500 text-white disabled:opacity-60 transition-colors cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-2 h-10 sm:h-11 px-5 rounded-2xl text-xs sm:text-sm font-bold bg-red-600 hover:bg-red-700 dark:bg-rose-600 dark:hover:bg-rose-500 text-white disabled:opacity-60 transition-colors cursor-pointer shadow-sm"
             >
               {deleting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1108,7 +1108,7 @@ export default function BankVoucherForm({
             <button
               type="button"
               onClick={onCancel}
-              className="h-10 px-5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F7F5F0] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+              className="h-10 sm:h-11 px-5 rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] dark:border-white/[0.12] text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F7F5F0] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
               {isReadOnly ? "Close" : "Cancel"}
             </button>
@@ -1117,7 +1117,7 @@ export default function BankVoucherForm({
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 h-10 px-6 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] disabled:opacity-60 transition-all shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-2 h-10 sm:h-11 px-6 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] disabled:opacity-60 transition-all shadow-sm cursor-pointer"
             >
               {saving ? (
                 <>

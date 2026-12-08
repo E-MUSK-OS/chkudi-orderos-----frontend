@@ -306,177 +306,177 @@ export default function PurchaseInvoiceTable({
         className="w-full overflow-x-auto min-h-0 overflow-y-auto custom-scrollbar overscroll-contain"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
-        <table className="w-full min-w-[1300px] text-left border-collapse">
+        <table className="w-full min-w-[1300px] text-left border-collapse font-sans">
           {/* Header matching Image 2 columns */}
-          <thead className="lg:sticky lg:top-0 z-10 border-b border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] dark:border-white/[0.08] select-none text-[#6A4D1D] dark:text-white font-bold text-xs shadow-xs">
-            <tr>
-              {/* 1. No. */}
-              {isColVisible("no") && (
-                <th className="px-3.5 py-3 text-center text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] w-12 whitespace-nowrap">
-                  No.
-                </th>
-              )}
+          <thead className="lg:sticky lg:top-0 z-10 border-b border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] dark:border-white/[0.08] select-none text-[#6A4D1D] dark:text-white font-bold text-xs sm:text-sm shadow-xs">
+ <tr>
+ {/* 1. No. */}
+ {isColVisible("no") && (
+ <th className="px-3.5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] w-12 whitespace-nowrap">
+ No.
+ </th>
+ )}
 
-              {/* 2. Invoice No. */}
-              {isColVisible("invoiceNo") && (
-                <th
-                  onClick={() => handleSort("invoiceNo")}
-                  className="px-3.5 py-3 text-left font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
-                >
-                  <div className="flex items-center gap-1.5">
-                    <span>Invoice No.</span>
-                    <ArrowUpDown className={`h-3 w-3 ${sortField === "invoiceNo" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
-                  </div>
-                </th>
-              )}
+ {/* 2. Invoice No. */}
+ {isColVisible("invoiceNo") && (
+ <th
+ onClick={() => handleSort("invoiceNo")}
+ className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
+ >
+ <div className="flex items-center gap-1.5">
+ <span>Invoice No.</span>
+ <ArrowUpDown className={`h-3 w-3 ${sortField === "invoiceNo" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
+ </div>
+ </th>
+ )}
 
-              {/* 3. Lot No. & Product SKU */}
-              {isColVisible("lotSku") && (
-                <th className="px-3.5 py-3 text-left font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                  Lot No. & Product SKU
-                </th>
-              )}
+ {/* 3. Lot No. & Product SKU */}
+ {isColVisible("lotSku") && (
+ <th className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ Lot No. & Product SKU
+ </th>
+ )}
 
-              {/* 4. Date. */}
-              {isColVisible("date") && (
-                <th
-                  onClick={() => handleSort("invoiceDate")}
-                  className="px-3.5 py-3 text-left font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
-                >
-                  <div className="flex items-center gap-1.5">
-                    <span>Date.</span>
-                    <ArrowUpDown className={`h-3 w-3 ${sortField === "invoiceDate" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
-                  </div>
-                </th>
-              )}
+ {/* 4. Date. */}
+ {isColVisible("date") && (
+ <th
+ onClick={() => handleSort("invoiceDate")}
+ className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
+ >
+ <div className="flex items-center gap-1.5">
+ <span>Date.</span>
+ <ArrowUpDown className={`h-3 w-3 ${sortField === "invoiceDate" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
+ </div>
+ </th>
+ )}
 
-              {/* 5. Party. */}
-              {isColVisible("party") && (
-                <th
-                  onClick={() => handleSort("billingPartyName")}
-                  className="px-3.5 py-3 text-left font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
-                >
-                  <div className="flex items-center gap-1.5">
-                    <span>Party.</span>
-                    <ArrowUpDown className={`h-3 w-3 ${sortField === "billingPartyName" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
-                  </div>
-                </th>
-              )}
+ {/* 5. Party. */}
+ {isColVisible("party") && (
+ <th
+ onClick={() => handleSort("billingPartyName")}
+ className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
+ >
+ <div className="flex items-center gap-1.5">
+ <span>Party.</span>
+ <ArrowUpDown className={`h-3 w-3 ${sortField === "billingPartyName" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
+ </div>
+ </th>
+ )}
 
-              {/* 6. Party Bill No. */}
-              {isColVisible("partyBillNo") && (
-                <th
-                  onClick={() => handleSort("challanNo")}
-                  className="px-3.5 py-3 text-left font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
-                >
-                  <div className="flex items-center gap-1.5">
-                    <span>Party Bill No.</span>
-                    <ArrowUpDown className={`h-3 w-3 ${sortField === "challanNo" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
-                  </div>
-                </th>
-              )}
+ {/* 6. Party Bill No. */}
+ {isColVisible("partyBillNo") && (
+ <th
+ onClick={() => handleSort("challanNo")}
+ className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
+ >
+ <div className="flex items-center gap-1.5">
+ <span>Party Bill No.</span>
+ <ArrowUpDown className={`h-3 w-3 ${sortField === "challanNo" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
+ </div>
+ </th>
+ )}
 
-              {/* 7. Invoice Type. */}
-              {isColVisible("invoiceType") && (
-                <th
-                  onClick={() => handleSort("invoiceType")}
-                  className="px-3.5 py-3 text-left font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
-                >
-                  <div className="flex items-center gap-1.5">
-                    <span>Invoice Type.</span>
-                    <ArrowUpDown className={`h-3 w-3 ${sortField === "invoiceType" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
-                  </div>
-                </th>
-              )}
+ {/* 7. Invoice Type. */}
+ {isColVisible("invoiceType") && (
+ <th
+ onClick={() => handleSort("invoiceType")}
+ className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
+ >
+ <div className="flex items-center gap-1.5">
+ <span>Invoice Type.</span>
+ <ArrowUpDown className={`h-3 w-3 ${sortField === "invoiceType" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
+ </div>
+ </th>
+ )}
 
-              {/* 8. Qty. */}
-              {isColVisible("qty") && (
-                <th
-                  onClick={() => handleSort("totalQuantity")}
-                  className="px-3.5 py-3 text-right font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
-                >
-                  <div className="flex items-center justify-end gap-1.5">
-                    <Package className="h-3.5 w-3.5 opacity-60" />
-                    <span>Qty.</span>
-                    <ArrowUpDown className={`h-3 w-3 ${sortField === "totalQuantity" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
-                  </div>
-                </th>
-              )}
+ {/* 8. Qty. */}
+ {isColVisible("qty") && (
+ <th
+ onClick={() => handleSort("totalQuantity")}
+ className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ <Package className="h-3.5 w-3.5 opacity-60" />
+ <span>Qty.</span>
+ <ArrowUpDown className={`h-3 w-3 ${sortField === "totalQuantity" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
+ </div>
+ </th>
+ )}
 
-              {/* 9. Net Amount. */}
-              {isColVisible("netAmount") && (
-                <th
-                  onClick={() => handleSort("netAmount")}
-                  className="px-3.5 py-3 text-right font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
-                >
-                  <div className="flex items-center justify-end gap-1.5">
-                    <Receipt className="h-3.5 w-3.5 opacity-60" />
-                    <span>Net Amount.</span>
-                    <ArrowUpDown className={`h-3 w-3 ${sortField === "netAmount" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
-                  </div>
-                </th>
-              )}
+ {/* 9. Net Amount. */}
+ {isColVisible("netAmount") && (
+ <th
+ onClick={() => handleSort("netAmount")}
+ className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ <Receipt className="h-3.5 w-3.5 opacity-60" />
+ <span>Net Amount.</span>
+ <ArrowUpDown className={`h-3 w-3 ${sortField === "netAmount" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
+ </div>
+ </th>
+ )}
 
-              {/* 10. Debit Note. */}
-              {isColVisible("debitNote") && (
-                <th className="px-3.5 py-3 text-right font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                  <div className="flex items-center justify-end gap-1.5">
-                    <FileText className="h-3.5 w-3.5 opacity-60" />
-                    <span>Debit Note.</span>
-                  </div>
-                </th>
-              )}
+ {/* 10. Debit Note. */}
+ {isColVisible("debitNote") && (
+ <th className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <div className="flex items-center justify-start gap-1.5">
+ <FileText className="h-3.5 w-3.5 opacity-60" />
+ <span>Debit Note.</span>
+ </div>
+ </th>
+ )}
 
-              {/* 11. Paid. */}
-              {isColVisible("paid") && (
-                <th className="px-3.5 py-3 text-right font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                  <div className="flex items-center justify-end gap-1.5">
-                    <CreditCard className="h-3.5 w-3.5 opacity-60" />
-                    <span>Paid.</span>
-                  </div>
-                </th>
-              )}
+ {/* 11. Paid. */}
+ {isColVisible("paid") && (
+ <th className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <div className="flex items-center justify-start gap-1.5">
+ <CreditCard className="h-3.5 w-3.5 opacity-60" />
+ <span>Paid.</span>
+ </div>
+ </th>
+ )}
 
-              {/* 12. Balance. */}
-              {isColVisible("balance") && (
-                <th className="px-3.5 py-3 text-right font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                  <div className="flex items-center justify-end gap-1.5">
-                    <Scale className="h-3.5 w-3.5 opacity-60" />
-                    <span>Balance.</span>
-                  </div>
-                </th>
-              )}
+ {/* 12. Balance. */}
+ {isColVisible("balance") && (
+ <th className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <div className="flex items-center justify-start gap-1.5">
+ <Scale className="h-3.5 w-3.5 opacity-60" />
+ <span>Balance.</span>
+ </div>
+ </th>
+ )}
 
-              {/* 13. Payment Status. */}
-              {isColVisible("paymentStatus") && (
-                <th
-                  onClick={() => handleSort("status")}
-                  className="px-3.5 py-3 text-center font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
-                >
-                  <div className="flex items-center justify-center gap-1.5">
-                    <span>Payment Status.</span>
-                    <ArrowUpDown className={`h-3 w-3 ${sortField === "status" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
-                  </div>
-                </th>
-              )}
+ {/* 13. Payment Status. */}
+ {isColVisible("paymentStatus") && (
+ <th
+ onClick={() => handleSort("status")}
+ className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
+ >
+ <div className="flex items-center justify-start gap-1.5">
+ <span>Payment Status.</span>
+ <ArrowUpDown className={`h-3 w-3 ${sortField === "status" ? "opacity-100 text-[#F5C451]" : "opacity-40"}`} />
+ </div>
+ </th>
+ )}
 
-              {/* 14. DN Status. */}
-              {isColVisible("dnStatus") && (
-                <th className="px-3.5 py-3 text-center font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                  DN Status.
-                </th>
-              )}
+ {/* 14. DN Status. */}
+ {isColVisible("dnStatus") && (
+ <th className="px-3.5 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ DN Status.
+ </th>
+ )}
 
-              {/* 15. Actions */}
-              {isColVisible("actions") && (
-                <th className="px-4 py-3 text-center font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                  Actions
-                </th>
-              )}
-            </tr>
-          </thead>
+ {/* 15. Actions */}
+ {isColVisible("actions") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ Actions
+ </th>
+ )}
+ </tr>
+ </thead>
 
-          <tbody className="divide-y divide-slate-100 text-xs sm:text-sm dark:divide-white/[0.04]">
+          <tbody className="divide-y divide-[#E7E0D2] text-xs sm:text-sm dark:divide-white/[0.06] bg-white dark:bg-[#0F1626]">
             {loading ? (
               <tr>
                 <td colSpan={15} className="py-24 text-center text-slate-500 dark:text-slate-400">
@@ -521,21 +521,21 @@ export default function PurchaseInvoiceTable({
                   >
                     {/* 1. No. */}
                     {isColVisible("no") && (
-                      <td className="px-3.5 py-2.5 text-center text-slate-500 dark:text-slate-400 font-medium whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 text-left text-slate-500 dark:text-slate-400 font-medium whitespace-nowrap">
                         {(page - 1) * limit + index + 1}
                       </td>
                     )}
 
                     {/* 2. Invoice No. */}
                     {isColVisible("invoiceNo") && (
-                      <td className="px-3.5 py-2.5 font-bold font-mono text-slate-900 dark:text-white whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 font-bold font-mono text-slate-900 dark:text-white whitespace-nowrap text-left">
                         {inv.invoiceNo || "-"}
                       </td>
                     )}
 
                     {/* 3. Lot No. & Product SKU */}
                     {isColVisible("lotSku") && (
-                      <td className="px-3.5 py-2.5 whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 whitespace-nowrap text-left">
                         <span
                           title={lotSkuInfo.title || lotSkuInfo.text}
                           className="font-semibold text-slate-800 dark:text-slate-200 font-mono text-xs"
@@ -547,14 +547,14 @@ export default function PurchaseInvoiceTable({
 
                     {/* 4. Date. */}
                     {isColVisible("date") && (
-                      <td className="px-3.5 py-2.5 text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 text-slate-600 dark:text-slate-400 whitespace-nowrap text-left">
                         {formatDateDisplay(inv.invoiceDate)}
                       </td>
                     )}
 
                     {/* 5. Party. */}
                     {isColVisible("party") && (
-                      <td className="px-3.5 py-2.5 font-bold text-slate-900 dark:text-white max-w-[200px] truncate">
+                      <td className="px-3.5 py-2.5 font-bold text-slate-900 dark:text-white max-w-[200px] truncate text-left">
                         <span title={inv.billingPartyName}>
                           {inv.billingPartyName || "-"}
                         </span>
@@ -563,56 +563,56 @@ export default function PurchaseInvoiceTable({
 
                     {/* 6. Party Bill No. */}
                     {isColVisible("partyBillNo") && (
-                      <td className="px-3.5 py-2.5 font-medium font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 font-medium font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap text-left">
                         {inv.challan?.partyChallanNo || inv.challanNo || "-"}
                       </td>
                     )}
 
                     {/* 7. Invoice Type. */}
                     {isColVisible("invoiceType") && (
-                      <td className="px-3.5 py-2.5 text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap text-left">
                         {inv.invoiceType || "Tax Invoice"}
                       </td>
                     )}
 
                     {/* 8. Qty. */}
                     {isColVisible("qty") && (
-                      <td className="px-3.5 py-2.5 text-right font-medium font-mono text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 text-left font-medium font-mono text-slate-800 dark:text-slate-200 whitespace-nowrap">
                         {formatQty(inv.totalQuantity)}
                       </td>
                     )}
 
                     {/* 9. Net Amount. */}
                     {isColVisible("netAmount") && (
-                      <td className="px-3.5 py-2.5 text-right font-bold font-mono text-slate-900 dark:text-white whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 text-left font-bold font-mono text-slate-900 dark:text-white whitespace-nowrap">
                         ₹{formatCurrency(inv.netAmount)}
                       </td>
                     )}
 
                     {/* 10. Debit Note. */}
                     {isColVisible("debitNote") && (
-                      <td className="px-3.5 py-2.5 text-right font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 text-left font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap">
                         0.00
                       </td>
                     )}
 
                     {/* 11. Paid. */}
                     {isColVisible("paid") && (
-                      <td className="px-3.5 py-2.5 text-right text-emerald-600 dark:text-emerald-400 font-semibold font-mono whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 text-left text-emerald-600 dark:text-emerald-400 font-semibold font-mono whitespace-nowrap">
                         {paidAmount > 0 ? `₹${formatCurrency(paidAmount)}` : "0.00"}
                       </td>
                     )}
 
                     {/* 12. Balance. */}
                     {isColVisible("balance") && (
-                      <td className="px-3.5 py-2.5 text-right font-bold font-mono text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 text-left font-bold font-mono text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                         ₹{formatCurrency(balanceAmount)}
                       </td>
                     )}
 
                     {/* 13. Payment Status. */}
                     {isColVisible("paymentStatus") && (
-                      <td className="px-3.5 py-2.5 text-center whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 text-left whitespace-nowrap">
                         <span
                           className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                             dueInfo.isPaid
@@ -629,7 +629,7 @@ export default function PurchaseInvoiceTable({
 
                     {/* 14. DN Status. */}
                     {isColVisible("dnStatus") && (
-                      <td className="px-3.5 py-2.5 text-center whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 text-left whitespace-nowrap">
                         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08]">
                           -
                         </span>
@@ -638,8 +638,8 @@ export default function PurchaseInvoiceTable({
 
                     {/* 15. Actions */}
                     {isColVisible("actions") && (
-                      <td className="px-4 py-2.5 text-center whitespace-nowrap">
-                        <div className="flex items-center justify-center gap-1">
+                      <td className="px-4 py-2.5 text-left whitespace-nowrap">
+                        <div className="flex items-center justify-start gap-1">
                           {onView && (
                             <button
                               type="button"
@@ -695,7 +695,7 @@ export default function PurchaseInvoiceTable({
 
                 {/* Qty */}
                 {isColVisible("qty") && (
-                  <td className="px-3.5 py-3 text-right whitespace-nowrap font-mono font-bold text-slate-900 dark:text-white">
+                  <td className="px-3.5 py-3 text-left whitespace-nowrap font-mono font-bold text-slate-900 dark:text-white">
                     <span className="text-slate-500 dark:text-slate-400 mr-1.5 font-sans font-semibold text-[11px]">Sum.</span>
                     {formatQty(calculatedSumQty)}
                   </td>
@@ -703,7 +703,7 @@ export default function PurchaseInvoiceTable({
 
                 {/* Net Amount */}
                 {isColVisible("netAmount") && (
-                  <td className="px-3.5 py-3 text-right whitespace-nowrap font-mono font-bold text-slate-900 dark:text-white">
+                  <td className="px-3.5 py-3 text-left whitespace-nowrap font-mono font-bold text-slate-900 dark:text-white">
                     <span className="text-slate-500 dark:text-slate-400 mr-1.5 font-sans font-semibold text-[11px]">Sum.</span>
                     ₹{formatCurrency(calculatedSumNetAmount)}
                   </td>
@@ -711,7 +711,7 @@ export default function PurchaseInvoiceTable({
 
                 {/* Debit Note */}
                 {isColVisible("debitNote") && (
-                  <td className="px-3.5 py-3 text-right whitespace-nowrap font-mono font-bold text-slate-900 dark:text-white">
+                  <td className="px-3.5 py-3 text-left whitespace-nowrap font-mono font-bold text-slate-900 dark:text-white">
                     <span className="text-slate-500 dark:text-slate-400 mr-1.5 font-sans font-semibold text-[11px]">Sum.</span>
                     0.00
                   </td>
@@ -719,7 +719,7 @@ export default function PurchaseInvoiceTable({
 
                 {/* Paid */}
                 {isColVisible("paid") && (
-                  <td className="px-3.5 py-3 text-right whitespace-nowrap font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                  <td className="px-3.5 py-3 text-left whitespace-nowrap font-mono font-bold text-emerald-600 dark:text-emerald-400">
                     <span className="text-slate-500 dark:text-slate-400 mr-1.5 font-sans font-semibold text-[11px]">Sum.</span>
                     ₹{formatCurrency(calculatedSumPaid)}
                   </td>
@@ -727,7 +727,7 @@ export default function PurchaseInvoiceTable({
 
                 {/* Balance */}
                 {isColVisible("balance") && (
-                  <td className="px-3.5 py-3 text-right whitespace-nowrap font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
+                  <td className="px-3.5 py-3 text-left whitespace-nowrap font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
                     <span className="text-slate-500 dark:text-slate-400 mr-1.5 font-sans font-semibold text-[11px]">Sum.</span>
                     ₹{formatCurrency(calculatedSumBalance)}
                   </td>

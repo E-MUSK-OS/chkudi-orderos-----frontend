@@ -73,25 +73,25 @@ const AccountTable: React.FC<Props> = ({
       >
         <table className="w-full min-w-[600px] border-collapse text-left font-sans">
           <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-[0_1px_0_0_#F5E6BE] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.08)]">
-            <tr>
-              <th className="px-4 sm:px-5 py-2.5 sm:py-3.5 text-left font-semibold">
-                Account Name
-              </th>
-              <th className="px-4 sm:px-5 py-2.5 sm:py-3.5 text-center font-semibold w-32">
-                Actions
-              </th>
-            </tr>
-          </thead>
+ <tr>
+ <th className="px-4 sm:px-5 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold">
+ Account Name
+ </th>
+ <th className="px-4 sm:px-5 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold w-32">
+ Actions
+ </th>
+ </tr>
+ </thead>
 
           <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
             {paginatedAccounts.map((account) => (
-              <tr key={account.id} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.06] transition-colors">
-                <td className="px-4 sm:px-5 py-2.5 sm:py-3.5 font-semibold text-slate-900 dark:text-white">
+              <tr key={account.id} className="hover:bg-[#FAF8F5] dark:hover:bg-white/[0.06] transition-colors">
+                <td className="px-4 sm:px-5 py-2.5 sm:py-3.5 font-semibold text-slate-900 dark:text-white text-left">
                   {account.accountName}
                 </td>
 
-                <td className="px-4 sm:px-5 py-2.5 sm:py-3.5 text-center">
-                  <div className="flex items-center justify-center gap-2">
+                <td className="px-4 sm:px-5 py-2.5 sm:py-3.5 text-left">
+                  <div className="flex items-center justify-start gap-2">
                     <button
                       type="button"
                       onClick={() => onEdit(account)}

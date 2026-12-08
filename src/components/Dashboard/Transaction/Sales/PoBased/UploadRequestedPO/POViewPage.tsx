@@ -291,10 +291,10 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
               >
                 <ArrowLeft className="h-5 w-5 stroke-[2.5]" />
               </button>
-              <div className="grid h-9 w-9 sm:h-11 sm:w-11 place-items-center rounded-xl sm:rounded-2xl bg-rose-50 text-rose-600 border border-rose-200/80 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-900/40 shrink-0 shadow-2xs mt-0.5 sm:mt-0">
+              <div className="grid h-10 w-10 sm:h-11 sm:w-11 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-rose-50 text-rose-600 border border-rose-200/80 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-900/40 shrink-0 shadow-2xs mt-0.5 sm:mt-0">
                 <FileSpreadsheet className="h-5 w-5 sm:h-6 sm:w-6 stroke-[2.2]" />
               </div>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 space-y-1.5">
                 <h1 className="text-base sm:text-2xl md:text-[26px] font-bold tracking-tight text-[#0A0E1A] dark:text-white leading-snug sm:leading-tight break-words">
                   Purchase Order #{po.poNumber}
                 </h1>

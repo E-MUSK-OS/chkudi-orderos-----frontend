@@ -103,7 +103,7 @@ export default function MaterialDebitNoteView({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F5E6BE] dark:hover:bg-[#131B2E] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
           <span>Back</span>
@@ -113,7 +113,7 @@ export default function MaterialDebitNoteView({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-2xs transition-all cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print</span>
@@ -121,7 +121,7 @@ export default function MaterialDebitNoteView({
           <button
             type="button"
             onClick={() => window.print()}
-            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             title="Download PDF"
           >
             <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
@@ -146,7 +146,7 @@ export default function MaterialDebitNoteView({
               await navigator.clipboard?.writeText(shareText);
               toast.success("Debit Note details copied to clipboard.");
             }}
-            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#131B2E] text-[#0A0E1A] dark:text-white border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             title="Share"
           >
             <Share2 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
@@ -154,7 +154,7 @@ export default function MaterialDebitNoteView({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 w-9 rounded-xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white dark:bg-[#080B11] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-[#0A0E1A] dark:text-white hover:text-rose-600 dark:hover:text-rose-400 border border-[#E7E0D2] dark:border-white/[0.12] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             title="Close"
           >
             <X className="w-4 h-4" />
@@ -279,69 +279,69 @@ export default function MaterialDebitNoteView({
 
         {/* Two-Row Items Table matching reference */}
         <div className="py-5">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left border-collapse text-xs font-sans">
             <thead>
-              <tr className="bg-slate-100 text-slate-800 font-bold border-t border-slate-200">
-                <th className="pt-2 pb-1 px-2.5 w-10">Sr.</th>
-                <th className="pt-2 pb-1 px-2.5">SKU.</th>
-                <th className="pt-2 pb-1 px-2.5 text-right">Qty.</th>
-                <th className="pt-2 pb-1 px-2.5 text-right">Rate.</th>
-                <th className="pt-2 pb-1 px-2.5 text-right">Less.Disc.</th>
-                <th className="pt-2 pb-1 px-2.5 text-right">SGST.</th>
-                <th className="pt-2 pb-1 px-2.5 text-right" />
-              </tr>
-              <tr className="bg-slate-100 text-slate-600 font-semibold border-b border-slate-200">
-                <th className="pt-0.5 pb-2 px-2.5" />
-                <th className="pt-0.5 pb-2 px-2.5">HSN - Invoice No.</th>
-                <th className="pt-0.5 pb-2 px-2.5" />
-                <th className="pt-0.5 pb-2 px-2.5 text-right">Gross Amt.</th>
-                <th className="pt-0.5 pb-2 px-2.5 text-right">Taxable Amount.</th>
-                <th className="pt-0.5 pb-2 px-2.5 text-right">CGST.</th>
-                <th className="pt-0.5 pb-2 px-2.5 text-right">Total.</th>
-              </tr>
-            </thead>
+ <tr className="bg-slate-100 text-slate-800 font-bold border-t border-slate-200 border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="pt-2 pb-1 px-2.5 w-10 text-left py-2.5 sm:py-3">Sr.</th>
+ <th className="pt-2 pb-1 px-2.5 text-left py-2.5 sm:py-3">SKU.</th>
+ <th className="pt-2 pb-1 px-2.5 text-left py-2.5 sm:py-3">Qty.</th>
+ <th className="pt-2 pb-1 px-2.5 text-left py-2.5 sm:py-3">Rate.</th>
+ <th className="pt-2 pb-1 px-2.5 text-left py-2.5 sm:py-3">Less.Disc.</th>
+ <th className="pt-2 pb-1 px-2.5 text-left py-2.5 sm:py-3">SGST.</th>
+ <th className="pt-2 pb-1 px-2.5 text-left py-2.5 sm:py-3" />
+ </tr>
+ <tr className="bg-slate-100 text-slate-600 font-bold border-b border-slate-200 text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="pt-0.5 pb-2 px-2.5 text-left py-2.5 sm:py-3" />
+ <th className="pt-0.5 pb-2 px-2.5 text-left py-2.5 sm:py-3">HSN - Invoice No.</th>
+ <th className="pt-0.5 pb-2 px-2.5 text-left py-2.5 sm:py-3" />
+ <th className="pt-0.5 pb-2 px-2.5 text-left py-2.5 sm:py-3">Gross Amt.</th>
+ <th className="pt-0.5 pb-2 px-2.5 text-left py-2.5 sm:py-3">Taxable Amount.</th>
+ <th className="pt-0.5 pb-2 px-2.5 text-left py-2.5 sm:py-3">CGST.</th>
+ <th className="pt-0.5 pb-2 px-2.5 text-left py-2.5 sm:py-3">Total.</th>
+ </tr>
+ </thead>
             <tbody>
               {(debitNote.items || []).map((it, idx) => {
                 const hsnInv = [it.hsnCode, it.refInvoiceNo].filter(Boolean).join(" - ") || "-";
                 return (
                   <React.Fragment key={it.id || idx}>
                     <tr className="border-t border-slate-100">
-                      <td className="pt-2.5 pb-1 px-2.5 font-mono text-slate-500 align-top">
+                      <td className="pt-2.5 pb-1 px-2.5 font-mono text-slate-500 align-top text-left">
                         {idx + 1}
                       </td>
-                      <td className="pt-2.5 pb-1 px-2.5 font-semibold text-slate-900">
+                      <td className="pt-2.5 pb-1 px-2.5 font-semibold text-slate-900 text-left">
                         {it.sku}
                       </td>
-                      <td className="pt-2.5 pb-1 px-2.5 text-right font-mono align-top">
+                      <td className="pt-2.5 pb-1 px-2.5 text-left font-mono align-top">
                         {Number(it.qty || 0)} {it.unit || ""}
                       </td>
-                      <td className="pt-2.5 pb-1 px-2.5 text-right font-mono align-top">
+                      <td className="pt-2.5 pb-1 px-2.5 text-left font-mono align-top">
                         {Number(it.rate || 0).toFixed(2)} ₹
                       </td>
-                      <td className="pt-2.5 pb-1 px-2.5 text-right font-mono align-top">
+                      <td className="pt-2.5 pb-1 px-2.5 text-left font-mono align-top">
                         {Number(it.discAmount || 0).toFixed(2)} ₹
                       </td>
-                      <td className="pt-2.5 pb-1 px-2.5 text-right font-mono align-top">
+                      <td className="pt-2.5 pb-1 px-2.5 text-left font-mono align-top">
                         {Number(it.sgstAmount || 0).toFixed(2)} ₹
                       </td>
-                      <td className="pt-2.5 pb-1 px-2.5" />
+                      <td className="pt-2.5 pb-1 px-2.5 text-left" />
                     </tr>
                     <tr className="border-b border-slate-200 text-slate-700">
-                      <td className="pt-0.5 pb-2.5 px-2.5" />
-                      <td className="pt-0.5 pb-2.5 px-2.5 font-mono text-[11px]">
+                      <td className="pt-0.5 pb-2.5 px-2.5 text-left" />
+                      <td className="pt-0.5 pb-2.5 px-2.5 font-mono text-[11px] text-left">
                         {hsnInv}
                       </td>
-                      <td className="pt-0.5 pb-2.5 px-2.5" />
-                      <td className="pt-0.5 pb-2.5 px-2.5 text-right font-mono">
+                      <td className="pt-0.5 pb-2.5 px-2.5 text-left" />
+                      <td className="pt-0.5 pb-2.5 px-2.5 text-left font-mono">
                         {Number(it.amount || 0).toFixed(2)} ₹
                       </td>
-                      <td className="pt-0.5 pb-2.5 px-2.5 text-right font-mono">
+                      <td className="pt-0.5 pb-2.5 px-2.5 text-left font-mono">
                         {Number(it.taxableAmount || 0).toFixed(2)} ₹
                       </td>
-                      <td className="pt-0.5 pb-2.5 px-2.5 text-right font-mono">
+                      <td className="pt-0.5 pb-2.5 px-2.5 text-left font-mono">
                         {Number(it.cgstAmount || 0).toFixed(2)} ₹
                       </td>
-                      <td className="pt-0.5 pb-2.5 px-2.5 text-right font-mono font-bold text-slate-900">
+                      <td className="pt-0.5 pb-2.5 px-2.5 text-left font-mono font-bold text-slate-900">
                         {Number(it.netAmount || 0).toFixed(2)} ₹
                       </td>
                     </tr>

@@ -31,7 +31,7 @@ export default function DeleteDebitNoteModal({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-rose-500/10 text-rose-500">
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-rose-500/10 text-rose-500">
               <Trash2 className="w-5 h-5" />
             </div>
             <div>
@@ -61,7 +61,7 @@ export default function DeleteDebitNoteModal({
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="h-9 px-4 rounded-xl border border-slate-200 dark:border-white/[0.1] text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] cursor-pointer"
+            className="h-10 sm:h-11 px-4 rounded-2xl border border-slate-200 dark:border-white/[0.1] text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] cursor-pointer"
           >
             Cancel
           </button>
@@ -69,7 +69,7 @@ export default function DeleteDebitNoteModal({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className="h-9 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
+            className="h-10 sm:h-11 px-4 rounded-2xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
           >
             {loading ? "Deleting..." : "Delete"}
           </button>

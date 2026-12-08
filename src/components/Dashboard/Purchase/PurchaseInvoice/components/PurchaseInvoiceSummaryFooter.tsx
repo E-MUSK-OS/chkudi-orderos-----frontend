@@ -173,7 +173,7 @@ export default function PurchaseInvoiceSummaryFooter({
               disabled={disabled}
               onChange={(e) => onChange({ ewayBillNo: e.target.value })}
               placeholder="Enter E-Way Bill Number"
-              className="w-full h-9 px-2.5 text-xs font-mono text-slate-800 dark:text-white bg-slate-50 dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-xl focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 focus:outline-none transition-all"
+              className="w-full h-10 sm:h-11 px-2.5 text-xs font-mono text-slate-800 dark:text-white bg-slate-50 dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] rounded-2xl focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 focus:outline-none transition-all"
             />
           </div>
 
@@ -390,7 +390,7 @@ export default function PurchaseInvoiceSummaryFooter({
                         onChange({ receivedAmount: val === "" ? 0 : Number(val) });
                       }}
                       placeholder="0"
-                      className="w-full h-9 pl-6 pr-2.5 text-right font-mono text-xs font-bold text-slate-800 dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.1] rounded-xl focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 focus:outline-none"
+                      className="w-full h-10 sm:h-11 pl-6 pr-2.5 text-right font-mono text-xs font-bold text-slate-800 dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.1] rounded-2xl focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -425,7 +425,7 @@ export default function PurchaseInvoiceSummaryFooter({
                       }}
                       placeholder="Select Mode"
                       className="w-full"
-                      buttonClassName="w-full h-9 px-2.5 text-xs font-semibold rounded-xl justify-between border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                      buttonClassName="w-full h-10 sm:h-11 px-2.5 text-xs font-semibold rounded-2xl justify-between border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                       menuClassName="min-w-[200px]"
                     />
                   </div>
@@ -453,7 +453,7 @@ export default function PurchaseInvoiceSummaryFooter({
                       onChange={(val) => onChange({ receiptAccount: val })}
                       placeholder="Select Account"
                       className="w-full"
-                      buttonClassName="w-full h-9 px-2.5 text-xs font-semibold rounded-xl justify-between border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                      buttonClassName="w-full h-10 sm:h-11 px-2.5 text-xs font-semibold rounded-2xl justify-between border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                       menuClassName="min-w-[220px]"
                     />
                   </div>
@@ -480,7 +480,7 @@ export default function PurchaseInvoiceSummaryFooter({
                         onChange={(val) => onChange({ transactionType: val })}
                         placeholder="Select Type"
                         className="w-full"
-                        buttonClassName="w-full h-9 px-2.5 text-xs font-semibold rounded-xl justify-between border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                        buttonClassName="w-full h-10 sm:h-11 px-2.5 text-xs font-semibold rounded-2xl justify-between border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                         menuClassName="min-w-[170px]"
                       />
                     </div>
@@ -499,7 +499,7 @@ export default function PurchaseInvoiceSummaryFooter({
                         placeholder="YYYY-MM-DD"
                         dateFormat="yyyy-MM-dd"
                         className="w-full"
-                        buttonClassName="h-9 text-xs w-full rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                        buttonClassName="h-10 sm:h-11 text-xs w-full rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                         disabled={disabled}
                       />
                     </div>
@@ -518,7 +518,7 @@ export default function PurchaseInvoiceSummaryFooter({
                         disabled={disabled}
                         onChange={(e) => onChange({ chequeNo: e.target.value })}
                         placeholder={getTransactionRefLabel(formData.transactionType)}
-                        className="w-full h-9 px-2.5 text-xs font-mono text-slate-800 dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.1] rounded-xl focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 focus:outline-none"
+                        className="w-full h-10 sm:h-11 px-2.5 text-xs font-mono text-slate-800 dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.1] rounded-2xl focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 focus:outline-none"
                       />
                     </div>
 
@@ -533,7 +533,7 @@ export default function PurchaseInvoiceSummaryFooter({
                         disabled={disabled}
                         onChange={(e) => onChange({ bankName: e.target.value })}
                         placeholder="Bank Name"
-                        className="w-full h-9 px-2.5 text-xs text-slate-800 dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.1] rounded-xl focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 focus:outline-none"
+                        className="w-full h-10 sm:h-11 px-2.5 text-xs text-slate-800 dark:text-white bg-white dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.1] rounded-2xl focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 focus:outline-none"
                       />
                     </div>
                   </div>

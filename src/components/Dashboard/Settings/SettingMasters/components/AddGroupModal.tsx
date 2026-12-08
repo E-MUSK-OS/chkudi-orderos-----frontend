@@ -68,7 +68,7 @@ export default function AddGroupModal({
               value={groupName}
               onChange={(e) => setGroupName(e.target.value)}
               placeholder="e.g. Warehouse Zone, Courier Partner, Fabric Type"
-              className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 shadow-xs"
+              className="w-full h-11 px-3.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 shadow-xs"
               autoFocus
             />
             <p className="mt-1 text-[11px] text-slate-400">
@@ -85,7 +85,7 @@ export default function AddGroupModal({
               value={initialValue}
               onChange={(e) => setInitialValue(e.target.value)}
               placeholder="e.g. Zone A (North), BlueDart Express"
-              className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 shadow-xs"
+              className="w-full h-11 px-3.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 shadow-xs"
             />
           </div>
 
@@ -95,14 +95,14 @@ export default function AddGroupModal({
               type="button"
               onClick={onClose}
               disabled={isCreating}
-              className="px-4 sm:px-5 py-2 rounded-full min-h-[38px] sm:h-10 border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer"
+              className="px-4 sm:px-5 py-2 rounded-2xl min-h-[40px] sm:h-10 sm:h-11 border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isCreating || !groupName.trim()}
-              className="px-5 sm:px-6 py-2 rounded-full min-h-[38px] sm:h-10 bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50 active:scale-[0.98]"
+              className="px-5 sm:px-6 py-2 rounded-2xl min-h-[40px] sm:h-10 sm:h-11 bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50 active:scale-[0.98]"
             >
               {isCreating ? "Creating..." : "Create Group"}
             </button>

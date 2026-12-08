@@ -167,7 +167,7 @@ export default function Header({
             type="button"
             aria-label="Open Sidebar"
             onClick={() => setSidebarOpen(true)}
-            className="grid h-11 w-11 place-items-center rounded-xl border border-[#E7E0D2] bg-white text-[#0A0E1A] shadow-xs hover:border-[#E8C16D] hover:text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-200 dark:hover:border-[#F5C451]/50 dark:hover:text-[#F5C451] lg:hidden transition-all cursor-pointer shrink-0"
+            className="grid h-11 w-11 place-items-center rounded-2xl border border-[#E7E0D2] bg-white text-[#0A0E1A] shadow-xs hover:border-[#E8C16D] hover:text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-200 dark:hover:border-[#F5C451]/50 dark:hover:text-[#F5C451] lg:hidden transition-all cursor-pointer shrink-0"
           >
             <Menu size={20} />
           </button>
@@ -176,7 +176,7 @@ export default function Header({
             type="button"
             aria-label={sidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
             onClick={() => setSidebarCollapsed((prev) => !prev)}
-            className="hidden h-11 w-11 place-items-center rounded-xl border border-[#E7E0D2] bg-white text-slate-600 shadow-xs transition-all hover:border-[#E8C16D] hover:bg-[#FFF8E7] hover:text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:bg-[#131B2E] dark:hover:text-[#F5C451] lg:grid cursor-pointer shrink-0"
+            className="hidden h-11 w-11 place-items-center rounded-2xl border border-[#E7E0D2] bg-white text-slate-600 shadow-xs transition-all hover:border-[#E8C16D] hover:bg-[#FFF8E7] hover:text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:bg-[#131B2E] dark:hover:text-[#F5C451] lg:grid cursor-pointer shrink-0"
           >
             {sidebarCollapsed ? (
               <PanelLeftOpen size={18} />
@@ -189,7 +189,7 @@ export default function Header({
           <button
             type="button"
             onClick={() => setSearchModalOpen(true)}
-            className="hidden h-11 max-w-md flex-1 items-center justify-between gap-2.5 rounded-xl border border-[#E7E0D2] bg-white px-3.5 shadow-xs transition-all hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#0F1626] dark:hover:border-[#F5C451]/50 md:flex shrink-0 cursor-pointer text-left group"
+            className="hidden h-11 max-w-md flex-1 items-center justify-between gap-2.5 rounded-2xl border border-[#E7E0D2] bg-white px-3.5 shadow-xs transition-all hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#0F1626] dark:hover:border-[#F5C451]/50 md:flex shrink-0 cursor-pointer text-left group"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <Search
@@ -210,12 +210,12 @@ export default function Header({
             type="button"
             aria-label="Search"
             onClick={() => setSearchModalOpen(true)}
-            className="grid h-11 w-11 place-items-center rounded-xl border border-[#E7E0D2] bg-white text-slate-600 shadow-xs hover:border-[#E8C16D] hover:text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:text-[#F5C451] md:hidden transition-all cursor-pointer shrink-0"
+            className="grid h-11 w-11 place-items-center rounded-2xl border border-[#E7E0D2] bg-white text-slate-600 shadow-xs hover:border-[#E8C16D] hover:text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:text-[#F5C451] md:hidden transition-all cursor-pointer shrink-0"
           >
             <Search size={18} />
           </button>
 
-          <div className="hidden xl:flex h-11 items-center gap-3 rounded-xl border border-[#E7E0D2] bg-white px-3.5 shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626] shrink-0">
+          <div className="hidden xl:flex h-11 items-center gap-3 rounded-2xl border border-[#E7E0D2] bg-white px-3.5 shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626] shrink-0">
             <span className="text-xs font-semibold text-[#0A0E1A] dark:text-slate-200">
               {formattedDate}
             </span>
@@ -234,7 +234,7 @@ export default function Header({
                   <button
                     type="button"
                     onClick={() => router.push("/dashboard/warehouse")}
-                    className="group relative grid h-11 w-11 place-items-center rounded-xl border border-[#E7E0D2] bg-white text-slate-600 shadow-xs transition-all hover:border-[#E8C16D] hover:bg-[#FFF8E7] hover:text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:bg-[#131B2E] dark:hover:text-[#F5C451] cursor-pointer shrink-0"
+                    className="group relative grid h-11 w-11 place-items-center rounded-2xl border border-[#E7E0D2] bg-white text-slate-600 shadow-xs transition-all hover:border-[#E8C16D] hover:bg-[#FFF8E7] hover:text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:bg-[#131B2E] dark:hover:text-[#F5C451] cursor-pointer shrink-0"
                   >
                     <Warehouse size={18} />
 
@@ -248,7 +248,7 @@ export default function Header({
                   <button
                     type="button"
                     onClick={() => setNotificationOpen((prev) => !prev)}
-                    className="group relative grid h-11 w-11 place-items-center rounded-xl border border-[#E7E0D2] bg-white text-slate-600 shadow-xs transition-all hover:border-[#E8C16D] hover:bg-[#FFF8E7] hover:text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:bg-[#131B2E] dark:hover:text-[#F5C451] cursor-pointer shrink-0"
+                    className="group relative grid h-11 w-11 place-items-center rounded-2xl border border-[#E7E0D2] bg-white text-slate-600 shadow-xs transition-all hover:border-[#E8C16D] hover:bg-[#FFF8E7] hover:text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-300 dark:hover:border-[#F5C451]/50 dark:hover:bg-[#131B2E] dark:hover:text-[#F5C451] cursor-pointer shrink-0"
                   >
                     <Bell size={18} />
 

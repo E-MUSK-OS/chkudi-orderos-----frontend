@@ -50,41 +50,41 @@ export default function WarehouseTable({
   return (
     <div className="overflow-hidden rounded-2xl border border-[#E7E0D2] bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[750px]">
-          <thead className="border-b border-[#F5E6BE] bg-[#FEFAEE] dark:bg-none dark:border-white/[0.08] dark:bg-[#080B11]">
-            <tr>
-              <th className="px-6 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-                Warehouse
-              </th>
+        <table className="w-full min-w-[750px] text-left font-sans">
+          <thead className="border-b border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] dark:border-white/[0.08] dark:bg-[#080B11]">
+ <tr>
+ <th className="px-6 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ Warehouse
+ </th>
 
-              <th className="px-6 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-                Contact
-              </th>
+ <th className="px-6 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ Contact
+ </th>
 
-              <th className="px-6 py-3.5 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-                Default
-              </th>
+ <th className="px-6 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ Default
+ </th>
 
-              <th className="px-6 py-3.5 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-                Active
-              </th>
+ <th className="px-6 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ Active
+ </th>
 
-              <th className="px-6 py-3.5 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-                Actions
-              </th>
-            </tr>
-          </thead>
+ <th className="px-6 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ Actions
+ </th>
+ </tr>
+ </thead>
 
-          <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {paginatedWarehouses.map((warehouse) => (
               <tr
                 key={warehouse.id}
                 className="border-b border-slate-100 transition-colors hover:bg-slate-50/80 dark:border-white/[0.06] dark:hover:bg-white/[0.03]"
               >
                 {/* Warehouse */}
-                <td className="px-6 py-4">
+                <td className="px-6 py-4 text-left">
                   <div className="flex items-start gap-3">
-                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                    <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                       <WarehouseIcon className="h-5 w-5" />
                     </div>
 
@@ -105,7 +105,7 @@ export default function WarehouseTable({
                 </td>
 
                 {/* Contact */}
-                <td className="px-6 py-4">
+                <td className="px-6 py-4 text-left">
                   <div>
                     <p className="font-medium text-slate-900 dark:text-white">{warehouse.contactPerson}</p>
 
@@ -114,7 +114,7 @@ export default function WarehouseTable({
                 </td>
 
                 {/* Default */}
-                <td className="px-6 py-4 text-center">
+                <td className="px-6 py-4 text-left">
                   {warehouse.isDefault ? (
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF9EC] px-2.5 py-1 text-xs font-semibold text-[#B88728] border border-[#E8C16D]/30 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:border-[#F5C451]/30">
                       <Star size={13} />
@@ -126,8 +126,8 @@ export default function WarehouseTable({
                 </td>
 
                 {/* Status */}
-                <td className="px-6 py-4">
-                  <div className="flex justify-center">
+                <td className="px-6 py-4 text-left">
+                  <div className="flex justify-start">
                     <Switch
                       checked={warehouse.isActive}
                       onCheckedChange={(checked: boolean) => {
@@ -139,8 +139,8 @@ export default function WarehouseTable({
                 </td>
 
                 {/* Actions */}
-                <td className="px-6 py-4">
-                  <div className="flex items-center justify-center">
+                <td className="px-6 py-4 text-left">
+                  <div className="flex items-center justify-start">
                     <WarehouseActionMenu
                       isActive={warehouse.isActive}
                       onEdit={() => onEdit(warehouse)}

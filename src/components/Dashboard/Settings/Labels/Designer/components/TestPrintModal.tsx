@@ -505,7 +505,7 @@ export function TestPrintModal({
             variant="outline"
             onClick={onClose}
             disabled={isPrinting}
-            className="w-full sm:w-auto text-xs sm:text-sm h-10"
+            className="w-full sm:w-auto text-xs sm:text-sm h-10 sm:h-11"
           >
             Cancel
           </Button>
@@ -515,7 +515,7 @@ export function TestPrintModal({
             onClick={handleBrowserPrint}
             disabled={isPrinting}
             leftIcon={isPrinting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Printer className="w-4 h-4" />}
-            className="w-full sm:w-auto text-xs sm:text-sm h-10"
+            className="w-full sm:w-auto text-xs sm:text-sm h-10 sm:h-11"
           >
             Browser Print (Default)
           </Button>
@@ -525,7 +525,7 @@ export function TestPrintModal({
             onClick={handleSilentPrint}
             disabled={isPrinting || helperStatus !== "online" || !selectedPrinter}
             leftIcon={isPrinting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Printer className="w-4 h-4" />}
-            className="w-full sm:w-auto text-xs sm:text-sm h-10 bg-[#E8C16D] text-[#0A0E1A] hover:bg-[#d4ae5c] font-semibold"
+            className="w-full sm:w-auto text-xs sm:text-sm h-10 sm:h-11 bg-[#E8C16D] text-[#0A0E1A] hover:bg-[#d4ae5c] font-semibold"
           >
             Silent Print (Extension)
           </Button>

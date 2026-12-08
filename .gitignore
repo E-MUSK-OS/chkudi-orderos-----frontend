@@ -32,6 +32,8 @@ brain.md
 
 #UI
 UI.md
+allui.md
+responsiveUi.md
 
 # debug
 npm-debug.log*

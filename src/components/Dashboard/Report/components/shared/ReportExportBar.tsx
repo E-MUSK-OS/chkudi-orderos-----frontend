@@ -35,7 +35,7 @@ export default function ReportExportBar({
       <button
         type="button"
         onClick={onExportExcel}
-        className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+        className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
       >
         <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
         <span>Export Excel</span>
@@ -44,7 +44,7 @@ export default function ReportExportBar({
       <button
         type="button"
         onClick={onExportPdf}
-        className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition"
+        className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition"
       >
         <FileText className="w-3.5 h-3.5" />
         <span>Export PDF</span>

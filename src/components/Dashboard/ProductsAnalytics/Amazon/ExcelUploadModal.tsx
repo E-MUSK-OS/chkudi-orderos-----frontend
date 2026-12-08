@@ -233,7 +233,7 @@ export default function ExcelUploadModal({
             <button
               type="button"
               onClick={downloadAmazonAnalyticsDemoSheet}
-              className="inline-flex h-8 sm:h-8.5 items-center gap-1.5 rounded-xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#1A160E] px-3.5 text-xs font-bold text-[#0A0E1A] dark:text-[#E8C16D] shadow-2xs transition-all active:scale-[0.98] cursor-pointer shrink-0"
+              className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-white dark:bg-[#080B11] hover:bg-[#FFF9EC] dark:hover:bg-[#1A160E] px-3.5 text-xs font-bold text-[#0A0E1A] dark:text-[#E8C16D] shadow-2xs transition-all active:scale-[0.98] cursor-pointer shrink-0"
             >
               <FileDown className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
               <span>Download Demo Sheet</span>
@@ -254,7 +254,7 @@ export default function ExcelUploadModal({
                     : "border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5]/80 dark:bg-[#080B11]/80 hover:border-[#E8C16D] hover:bg-[#FFF9EC]/40 dark:hover:bg-[#1A160E]/40"
                 }`}
               >
-                <div className="mb-2 sm:mb-3 grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-xl sm:rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D]/40 text-[#B88728] dark:text-[#E8C16D] shadow-xs transition-transform group-hover:scale-105">
+                <div className="mb-2 sm:mb-3 grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D]/40 text-[#B88728] dark:text-[#E8C16D] shadow-xs transition-transform group-hover:scale-105">
                   <UploadCloud className="h-5 w-5 sm:h-7 sm:w-7" />
                 </div>
 
@@ -274,7 +274,7 @@ export default function ExcelUploadModal({
               <div className="flex flex-col justify-between rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-[#080B11] p-3.5 sm:p-4 shadow-xs">
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-2xs">
                   <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
+                    <div className="grid h-10 w-10 sm:h-11 sm:w-11 shrink-0 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
                       <FileSpreadsheet className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -306,14 +306,14 @@ export default function ExcelUploadModal({
                   <button
                     onClick={onClose}
                     disabled={isUploading}
-                    className="h-10 sm:h-12 inline-flex items-center justify-center rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-4 sm:px-5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition active:scale-[0.98] cursor-pointer"
+                    className="h-10 sm:h-11 sm:h-12 inline-flex items-center justify-center rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-4 sm:px-5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition active:scale-[0.98] cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={handleUploadToServer}
                     disabled={isUploading}
-                    className="h-10 sm:h-12 inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-5 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] transition shadow-xs active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                    className="h-10 sm:h-11 sm:h-12 inline-flex items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-5 sm:px-6 text-xs sm:text-sm font-bold text-[#0A0E1A] hover:bg-[#d4af5a] transition shadow-xs active:scale-[0.98] disabled:opacity-50 cursor-pointer"
                   >
                     {isUploading ? (
                       <>

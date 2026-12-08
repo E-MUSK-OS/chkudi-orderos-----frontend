@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import { Search, Plus, Edit3, Trash2, X, RefreshCw, ArrowDownAZ, ArrowUpZA, ArrowUpDown, RotateCcw } from "lucide-react";
 import { SettingOptionItem, FieldGroup } from "../types/settingMasters.types";
 
+import SearchBar from "@/components/ui/SearchBar";
 interface GroupValuesPanelProps {
   selectedGroup: FieldGroup | null;
   options: SettingOptionItem[];
@@ -165,36 +166,19 @@ export default function GroupValuesPanel({
         </div>
 
         <div className="flex items-center gap-2 max-w-sm w-full justify-end min-w-0">
-          <div className="relative flex-1 group min-w-0">
-            <div className="flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3 py-1.5 sm:py-2 h-9 sm:h-10 transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/20 shadow-2xs">
-              <div className="grid h-5 w-5 place-items-center rounded-full bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
-                <Search className="h-3 w-3" />
-              </div>
-              <input aria-label="Search values"
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search values..."
-                className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:font-normal placeholder:text-slate-400 outline-none"
-              />
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => setSearch("")}
-                  className="grid h-4 w-4 place-items-center rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-white"
-                >
-                  <X className="h-3 w-3" />
-                </button>
-              )}
-            </div>
-          </div>
+          <SearchBar
+            value={search}
+            onChange={setSearch}
+            placeholder="Search values..."
+            className="flex-1 min-w-0"
+          />
 
           {/* Reset Filter & Sort Button */}
           <button
             type="button"
             onClick={handleReset}
             disabled={!isFilteredOrSorted}
-            className={`grid h-9 w-9 sm:h-9.5 sm:w-9.5 place-items-center rounded-full border transition-all cursor-pointer shadow-2xs shrink-0 ${
+            className={`grid h-10 w-10 sm:h-11 sm:w-11 sm:h-10 sm:h-11.5 sm:w-9.5 place-items-center rounded-2xl border transition-all cursor-pointer shadow-2xs shrink-0 ${
               isFilteredOrSorted
                 ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#E8C16D]/20 active:scale-95"
                 : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-300 dark:text-slate-600 cursor-not-allowed opacity-60"
@@ -263,7 +247,7 @@ export default function GroupValuesPanel({
             <button
               type="button"
               onClick={onOpenAddModal}
-              className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E8C16D] text-[#0A0E1A] text-xs font-bold hover:bg-[#d4af5a] transition-all cursor-pointer shadow-xs active:scale-[0.98]"
+              className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-[#E8C16D] text-[#0A0E1A] text-xs font-bold hover:bg-[#d4af5a] transition-all cursor-pointer shadow-xs active:scale-[0.98]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>{isColorGroup ? "Add First Color" : "Add First Option"}</span>
@@ -369,7 +353,7 @@ export default function GroupValuesPanel({
           <button
             type="button"
             onClick={onOpenAddModal}
-            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#E8C16D] transition-all cursor-pointer shadow-2xs active:scale-[0.98] min-h-[36px] sm:h-10"
+            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#E8C16D] transition-all cursor-pointer shadow-2xs active:scale-[0.98] min-h-[36px] sm:h-10 sm:h-11"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>{isColorGroup ? "Add Color" : "Add"}</span>

@@ -392,17 +392,17 @@ export default function CreateCuttingOrderView() {
     <DashboardLayout title="Create Cutting Order">
       <div className="space-y-4 font-sans min-w-0 w-full">
         {/* 1. Top Header Bar */}
-        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
+        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
                 <ClipboardList className="w-5 h-5" />
               </div>
-              <div>
-                <h1 className="text-lg sm:text-xl font-black text-[#0A0E1A] dark:text-white tracking-tight">
+              <div className="space-y-1.5 min-w-0">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Order [ Cutting ]
                 </h1>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                   In House • Cutting Order
                 </p>
               </div>
@@ -414,13 +414,13 @@ export default function CreateCuttingOrderView() {
                 onClick={() =>
                   router.push("/dashboard/production/in-house/cutting/order")
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px] w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20 active:scale-[0.98] cursor-pointer min-h-[40px] w-full sm:w-auto"
               >
                 <ArrowLeft className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
                 <span>Back to List</span>
               </button>
 
-              <div className="h-10 px-2 sm:px-3.5 rounded-xl sm:rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-[11px] sm:text-sm flex items-center justify-center whitespace-nowrap select-all w-full sm:w-auto">
+              <div className="h-10 sm:h-11 px-2 sm:px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-[11px] sm:text-sm flex items-center justify-center whitespace-nowrap select-all w-full sm:w-auto">
                 {orderNo}
               </div>
 
@@ -432,7 +432,7 @@ export default function CreateCuttingOrderView() {
                   placeholder="YYYY-MM-DD"
                   dateFormat="yyyy-MM-dd"
                   className="w-full"
-                  buttonClassName="h-10 px-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs sm:text-sm font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
 
@@ -440,7 +440,7 @@ export default function CreateCuttingOrderView() {
                 type="button"
                 onClick={handleSave}
                 disabled={saving}
-                className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-3 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[40px] w-full sm:w-auto shrink-0 disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-3 sm:px-6 py-2 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-md hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer min-h-[40px] w-full sm:w-auto shrink-0 disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 <span>
@@ -469,7 +469,7 @@ export default function CreateCuttingOrderView() {
                     searchPlaceholder="Search lot..."
                     usePortal
                     className="flex-1 sm:flex-none sm:w-48 lg:w-36 xl:w-48 min-w-0"
-                    buttonClassName="w-full justify-between h-9 px-3 text-xs font-semibold rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                    buttonClassName="w-full justify-between h-10 sm:h-11 px-3 text-xs font-semibold rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   />
                 </div>
 
@@ -482,7 +482,7 @@ export default function CreateCuttingOrderView() {
                     value={referenceNo}
                     onChange={(e) => setReferenceNo(e.target.value)}
                     placeholder="Reference No."
-                    className="h-9 flex-1 sm:flex-none sm:w-40 lg:w-32 xl:w-40 min-w-0 px-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                    className="h-10 sm:h-11 flex-1 sm:flex-none sm:w-40 lg:w-32 xl:w-40 min-w-0 px-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                   />
                 </div>
               </div>
@@ -575,22 +575,22 @@ export default function CreateCuttingOrderView() {
                 </h2>
 
                 <div className="w-full overflow-x-auto custom-scrollbar rounded-xl border border-[#E7E0D2] dark:border-white/[0.08]">
-                  <table className="w-full text-left border-collapse text-xs">
+                  <table className="w-full text-left border-collapse text-xs font-sans">
                     <thead>
-                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                        <th className="py-2 px-2.5 text-center w-10">No.</th>
-                        <th className="py-2 px-2.5">Size.</th>
-                        <th className="py-2 px-2.5 text-right">Target.</th>
-                        <th className="py-2 px-2.5 text-right">Pending.</th>
-                        <th className="py-2 px-2.5 text-right w-20">Order.</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Size.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Target.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Pending.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-20">Order.</th>
+ </tr>
+ </thead>
+                    <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                       {sizes.length === 0 ? (
                         <tr>
                           <td colSpan={5} className="py-10 text-center">
                             <div className="flex flex-col items-center justify-center gap-2 text-slate-400">
-                              <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
+                              <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
                                 <ClipboardList className="w-5 h-5" />
                               </div>
                               <p className="text-xs font-medium">
@@ -602,25 +602,25 @@ export default function CreateCuttingOrderView() {
                       ) : (
                         sizes.map((row, idx) => (
                           <tr key={row.size + idx}>
-                            <td className="py-2 px-2.5 text-center font-mono text-slate-500">
+                            <td className="py-2 px-2.5 text-left font-mono text-slate-500">
                               {idx + 1}
                             </td>
-                            <td className="py-2 px-2.5 font-mono font-bold text-[#0A0E1A] dark:text-white">
+                            <td className="py-2 px-2.5 font-mono font-bold text-[#0A0E1A] dark:text-white text-left">
                               {row.size}
                             </td>
-                            <td className="py-2 px-2.5 text-right font-mono text-slate-500">
+                            <td className="py-2 px-2.5 text-left font-mono text-slate-500">
                               <div>{row.target}</div>
                               <div className="text-[9px] font-sans text-slate-400 leading-none mt-0.5">
                                 PCS
                               </div>
                             </td>
-                            <td className="py-2 px-2.5 text-right font-mono text-slate-500">
+                            <td className="py-2 px-2.5 text-left font-mono text-slate-500">
                               <div>{row.pending}</div>
                               <div className="text-[9px] font-sans text-slate-400 leading-none mt-0.5">
                                 PCS
                               </div>
                             </td>
-                            <td className="py-1.5 px-2 text-right">
+                            <td className="py-1.5 px-2 text-left">
                               <input
                                 type="number"
                                 min={0}
@@ -681,46 +681,46 @@ export default function CreateCuttingOrderView() {
                     </span>
                   </div>
                   <div className="overflow-x-auto flex-1">
-                    <table className="w-full text-xs">
+                    <table className="w-full text-xs text-left font-sans">
                       <thead>
-                        <tr className="bg-[#FAF8F4] dark:bg-[#0D1322] border-b border-[#E7E0D2]/70 dark:border-white/[0.06] text-[#8E6518] dark:text-[#E8C16D] text-[11px] font-bold">
-                          <th className="py-2 px-3 text-left">Size</th>
-                          <th className="py-2 px-3 text-right">Target</th>
-                          <th className="py-2 px-3 text-right">Past</th>
-                          <th className="py-2 px-3 text-right">Pending</th>
-                          <th className="py-2 px-3 text-right">Order</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.05]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.06] text-[#8E6518] dark:text-[#E8C16D] text-xs sm:text-sm font-bold font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 text-left">Size</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Target</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Past</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Pending</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Order</th>
+ </tr>
+ </thead>
+                      <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                         {sizes.map((row) => (
                           <tr
                             key={row.size}
                             className="hover:bg-[#FAF8F4]/50 dark:hover:bg-white/[0.02]"
                           >
-                            <td className="py-2 px-3 font-bold text-[#0A0E1A] dark:text-white">
+                            <td className="py-2 px-3 font-bold text-[#0A0E1A] dark:text-white text-left">
                               {row.size}
                             </td>
-                            <td className="py-2 px-3 text-right font-mono text-slate-500 dark:text-slate-300">
+                            <td className="py-2 px-3 text-left font-mono text-slate-500 dark:text-slate-300">
                               {row.target}
                             </td>
-                            <td className="py-2 px-3 text-right font-mono text-slate-500 dark:text-slate-400">
+                            <td className="py-2 px-3 text-left font-mono text-slate-500 dark:text-slate-400">
                               0
                             </td>
-                            <td className="py-2 px-3 text-right font-mono text-slate-500 dark:text-slate-300">
+                            <td className="py-2 px-3 text-left font-mono text-slate-500 dark:text-slate-300">
                               {row.pending}
                             </td>
-                            <td className="py-2 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                            <td className="py-2 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                               {row.order}
                             </td>
                           </tr>
                         ))}
                       </tbody>
                       <tfoot>
-                        <tr className="border-t border-[#E7E0D2]/70 dark:border-white/[0.06] bg-[#FAF8F4]/60 dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white">
-                          <td colSpan={4} className="py-2 px-3 text-right">
+                        <tr className="border-t border-[#E7E0D2]/70 dark:border-white/[0.06] bg-[#FAF8F4]/60 dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
+                          <td colSpan={4} className="py-3 sm:py-3.5 px-3 text-left">
                             Total:
                           </td>
-                          <td className="py-2 px-3 text-right font-mono">
+                          <td className="py-3 sm:py-3.5 px-3 text-left font-mono">
                             {totalSizeOrderQty}
                           </td>
                         </tr>
@@ -850,25 +850,25 @@ export default function CreateCuttingOrderView() {
             </div>
 
             <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
-              <table className="w-full text-left border-collapse min-w-[960px]">
+              <table className="w-full text-left border-collapse min-w-[960px] font-sans">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                    <th className="py-2.5 px-3 text-center w-12">No.</th>
-                    <th className="py-2.5 px-3 min-w-[220px]">Material SKU.</th>
-                    <th className="py-2.5 px-3 w-28 text-right">Order Qty.</th>
-                    <th className="py-2.5 px-3 w-32 text-right">Avg Consumption.</th>
-                    <th className="py-2.5 px-3 w-28 text-right">Required Qty.</th>
-                    <th className="py-2.5 px-3 w-24 text-right">Real Stock.</th>
-                    <th className="py-2.5 px-3 w-28 text-right">Available Stock.</th>
-                    <th className="py-2.5 px-3 w-36 text-right">Party Available Stock.</th>
-                    {isEditing && (
-                      <th className="py-2.5 px-3 w-24 text-right">Issue Qty.</th>
-                    )}
-                    <th className="py-2.5 px-3 w-24 text-center">Alteration.</th>
-                    <th className="py-2.5 px-2 w-10 text-center" />
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 min-w-[220px] text-left">Material SKU.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Order Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-32 text-left">Avg Consumption.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Required Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-24 text-left">Real Stock.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Available Stock.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-36 text-left">Party Available Stock.</th>
+ {isEditing && (
+ <th className="py-2.5 sm:py-3 px-3 w-24 text-left">Issue Qty.</th>
+ )}
+ <th className="py-2.5 sm:py-3 px-3 w-24 text-left">Alteration.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-10 text-left" />
+ </tr>
+ </thead>
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                   {items.length === 0 ? (
                     <tr>
                       <td colSpan={isEditing ? 11 : 10} className="py-10 text-center">
@@ -888,10 +888,10 @@ export default function CreateCuttingOrderView() {
                         key={idx}
                         className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                       >
-                        <td className="py-2.5 px-3 text-center font-mono text-slate-500">
+                        <td className="py-2.5 px-3 text-left font-mono text-slate-500">
                           {idx + 1}
                         </td>
-                        <td className="py-2.5 px-3">
+                        <td className="py-2.5 px-3 text-left">
                           {row.materialName && editingMaterialIdx !== idx ? (
                             <button
                               type="button"
@@ -917,53 +917,53 @@ export default function CreateCuttingOrderView() {
                                 searchPlaceholder="Search material..."
                                 usePortal
                                 className="w-full"
-                                buttonClassName="w-full justify-between h-8 px-2.5 text-xs rounded-lg border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                                buttonClassName="w-full justify-between h-8 px-2.5 text-xs rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                               />
                             </div>
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                        <td className="py-2.5 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                           {Number(row.quantity || 0)}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                        <td className="py-2.5 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                           <div>{Number(row.avgConsumption ?? 1)}</div>
                           <div className="text-[9px] font-sans font-normal text-slate-400 uppercase mt-0.5">
                             {row.unit || "KG"}
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
+                        <td className="py-2.5 px-3 text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
                           <div>{Number(row.requiredQty || 0).toFixed(2)}</div>
                           <div className="text-[9px] font-sans font-normal text-slate-400 uppercase mt-0.5">
                             {row.unit || "KG"}
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-slate-500 dark:text-slate-300">
+                        <td className="py-2.5 px-3 text-left font-mono text-slate-500 dark:text-slate-300">
                           <div>{Number(row.realStock || 0).toFixed(2)}</div>
                           <div className="text-[9px] font-sans text-slate-400 uppercase mt-0.5">
                             {row.unit || "KG"}
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-slate-500 dark:text-slate-300">
+                        <td className="py-2.5 px-3 text-left font-mono text-slate-500 dark:text-slate-300">
                           <div>{Number(row.availableStock || 0).toFixed(2)}</div>
                           <div className="text-[9px] font-sans text-slate-400 uppercase mt-0.5">
                             {row.unit || "KG"}
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-slate-500 dark:text-slate-300">
+                        <td className="py-2.5 px-3 text-left font-mono text-slate-500 dark:text-slate-300">
                           <div>{Number(row.partyAvailableStock || 0).toFixed(2)}</div>
                           <div className="text-[9px] font-sans text-slate-400 uppercase mt-0.5">
                             {row.unit || "KG"}
                           </div>
                         </td>
                         {isEditing && (
-                          <td className="py-2.5 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                          <td className="py-2.5 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                             <div>{Number(row.issueQty ?? 0)}</div>
                             <div className="text-[9px] font-sans font-normal text-slate-400 uppercase mt-0.5">
                               {row.unit || "KG"}
                             </div>
                           </td>
                         )}
-                        <td className="py-2.5 px-3 text-center">
+                        <td className="py-2.5 px-3 text-left">
                           {editingAlterationIdx === idx ? (
                             <input
                               type="number"
@@ -989,7 +989,7 @@ export default function CreateCuttingOrderView() {
                             </button>
                           )}
                         </td>
-                        <td className="py-2.5 px-2 text-center">
+                        <td className="py-2.5 px-2 text-left">
                           <button
                             type="button"
                             onClick={() => removeMaterialRow(idx)}
@@ -1019,7 +1019,7 @@ export default function CreateCuttingOrderView() {
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
                     placeholder="Write remarks"
-                    className="w-full h-9 px-3 text-xs rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                    className="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                   />
                 </div>
 
@@ -1032,7 +1032,7 @@ export default function CreateCuttingOrderView() {
                     value={preparedBy}
                     onChange={(e) => setPreparedBy(e.target.value)}
                     placeholder="Prepared By"
-                    className="h-9 w-36 px-3 text-xs font-semibold rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                    className="h-10 sm:h-11 w-36 px-3 text-xs font-semibold rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                   />
                 </div>
 
@@ -1048,7 +1048,7 @@ export default function CreateCuttingOrderView() {
                       placeholder="YYYY-MM-DD"
                       dateFormat="yyyy-MM-dd"
                       className="w-full"
-                      buttonClassName="h-9 px-2.5 rounded-xl text-xs font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                      buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                     />
                   </div>
                 </div>
@@ -1060,7 +1060,7 @@ export default function CreateCuttingOrderView() {
                     type="button"
                     onClick={handleDelete}
                     disabled={deleting || saving}
-                    className="inline-flex items-center justify-center gap-2 h-9 sm:h-10 px-5 rounded-xl sm:rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span>{deleting ? "Deleting..." : "Delete"}</span>
@@ -1070,7 +1070,7 @@ export default function CreateCuttingOrderView() {
                   type="button"
                   onClick={handleSave}
                   disabled={saving || deleting}
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto h-9 sm:h-10 px-6 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
                 >
                   {isEditing ? (
                     <Save className="w-4 h-4" />
@@ -1115,7 +1115,7 @@ export default function CreateCuttingOrderView() {
                   options={WORKSITE_OPTIONS}
                   usePortal
                   className="w-24 sm:w-28"
-                  buttonClassName="w-full justify-between h-8 px-2 sm:px-2.5 text-xs font-semibold rounded-lg border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
+                  buttonClassName="w-full justify-between h-8 px-2 sm:px-2.5 text-xs font-semibold rounded-xl border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
                 />
                 <button
                   type="button"
@@ -1138,7 +1138,7 @@ export default function CreateCuttingOrderView() {
                       <button
                         type="button"
                         onClick={() => setPartyDropdownOpen((o) => !o)}
-                        className={`w-full h-9 sm:h-10 px-3.5 flex items-center justify-between rounded-xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${
+                        className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-2xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${
                           partyDropdownOpen
                             ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
                             : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
@@ -1153,7 +1153,7 @@ export default function CreateCuttingOrderView() {
                     <button
                       type="button"
                       onClick={() => setLedgerModalOpen(true)}
-                      className="h-9 w-9 sm:h-10 sm:w-10 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
+                      className="h-10 w-10 sm:h-11 sm:w-11 border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#171C28] text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-2xl flex items-center justify-center shrink-0 shadow-2xs transition-all cursor-pointer"
                       title="Add New Master / Party"
                     >
                       <UserPlus className="w-4 h-4" />
@@ -1258,40 +1258,40 @@ export default function CreateCuttingOrderView() {
                         value={drawerLotSearch}
                         onChange={(e) => setDrawerLotSearch(e.target.value)}
                         placeholder="Global search..."
-                        className="w-full h-8 pl-8 pr-3 text-xs rounded-full border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white outline-none focus:border-[#E8C16D]"
+                        className="w-full h-10 sm:h-11 pl-9 pr-3.5 text-xs sm:text-sm rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white outline-none focus:border-[#E8C16D]"
                       />
                     </div>
                   </div>
 
                   <div className="rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] overflow-hidden">
                     <div className="max-h-60 overflow-y-auto custom-scrollbar">
-                      <table className="w-full text-left border-collapse text-xs">
+                      <table className="w-full text-left border-collapse text-xs font-sans">
                         <thead>
-                          <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
-                            <th className="py-2 px-2.5 text-center w-10">No.</th>
-                            <th className="py-2 px-2 w-8 text-center">
-                              <input
-                                type="checkbox"
-                                checked={
-                                  lots.length > 0 &&
-                                  selectedDrawerLots.length === lots.length
-                                }
-                                onChange={(e) => {
-                                  if (e.target.checked) {
-                                    setSelectedDrawerLots(lots.map((l) => l.lotNo));
-                                  } else {
-                                    setSelectedDrawerLots([]);
-                                  }
-                                }}
-                                className="rounded border-slate-300 accent-[#E8C16D] cursor-pointer"
-                              />
-                            </th>
-                            <th className="py-2 px-2.5">Lot No.</th>
-                            <th className="py-2 px-2.5 whitespace-nowrap">Date.</th>
-                            <th className="py-2 px-2.5 text-right whitespace-nowrap">Qty.</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
+ <th className="py-2.5 sm:py-3 px-2 w-8 text-left">
+ <input
+ type="checkbox"
+ checked={
+ lots.length > 0 &&
+ selectedDrawerLots.length === lots.length
+ }
+ onChange={(e) => {
+ if (e.target.checked) {
+ setSelectedDrawerLots(lots.map((l) => l.lotNo));
+ } else {
+ setSelectedDrawerLots([]);
+ }
+ }}
+ className="rounded border-slate-300 accent-[#E8C16D] cursor-pointer"
+ />
+ </th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left">Lot No.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 whitespace-nowrap text-left">Date.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left whitespace-nowrap">Qty.</th>
+ </tr>
+ </thead>
+                        <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                           {(() => {
                             const q = drawerLotSearch.trim().toLowerCase();
                             const visibleLots = q
@@ -1338,11 +1338,11 @@ export default function CreateCuttingOrderView() {
                                   }}
                                   className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.03] cursor-pointer"
                                 >
-                                  <td className="py-2 px-2.5 text-center font-mono text-slate-500">
+                                  <td className="py-2 px-2.5 text-left font-mono text-slate-500">
                                     {idx + 1}
                                   </td>
                                   <td
-                                    className="py-2 px-2 text-center"
+                                    className="py-2 px-2 text-left"
                                     onClick={(e) => e.stopPropagation()}
                                   >
                                     <input
@@ -1364,7 +1364,7 @@ export default function CreateCuttingOrderView() {
                                       className="rounded border-slate-300 accent-[#E8C16D] cursor-pointer"
                                     />
                                   </td>
-                                  <td className="py-2 px-2.5">
+                                  <td className="py-2 px-2.5 text-left">
                                     <div className="font-mono font-bold text-slate-900 dark:text-white">
                                       {l.lotNo}
                                     </div>
@@ -1374,10 +1374,10 @@ export default function CreateCuttingOrderView() {
                                       </div>
                                     )}
                                   </td>
-                                  <td className="py-2 px-2.5 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                                  <td className="py-2 px-2.5 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap text-left">
                                     {dStr}
                                   </td>
-                                  <td className="py-2 px-2.5 text-right font-mono font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                                  <td className="py-2 px-2.5 text-left font-mono font-bold text-slate-900 dark:text-white whitespace-nowrap">
                                     <div>{l.totalQty || 0}</div>
                                     <div className="text-[9px] text-slate-400">
                                       PCS
@@ -1403,7 +1403,7 @@ export default function CreateCuttingOrderView() {
                     }
                     setPartyDrawerOpen(false);
                   }}
-                  className="inline-flex items-center gap-1.5 h-9 px-5 rounded-xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] text-xs font-bold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] text-xs font-bold cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>OK</span>

@@ -63,7 +63,7 @@ export default function ActiveSessions() {
     <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-5 sm:p-7 shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-white/[0.06]">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF9EC] text-[#B88728] dark:bg-[#F5C451]/10 dark:text-[#F5C451]">
+          <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FFF9EC] text-[#B88728] dark:bg-[#F5C451]/10 dark:text-[#F5C451]">
             <Shield size={20} />
           </div>
           <div>

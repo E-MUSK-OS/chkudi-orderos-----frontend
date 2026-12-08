@@ -272,7 +272,7 @@ export default function TakaIssueModal({
   };
 
   const thClass =
-    "py-2.5 px-2.5 border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 whitespace-nowrap";
+    "py-2.5 sm:py-3 px-2.5 border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 whitespace-nowrap";
   const tdClass =
     "py-2 px-2.5 border-r border-[#F0EAE0] dark:border-white/[0.06] last:border-r-0";
 
@@ -290,7 +290,7 @@ export default function TakaIssueModal({
             </p>
           </div>
           <div className="flex items-center gap-4">
-            <div className="text-right">
+            <div className="text-left">
               <div className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                 Date : {formatDateDisplay(issueDate)}
               </div>
@@ -354,7 +354,7 @@ export default function TakaIssueModal({
           {activeTab === "inventory" && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] px-3 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] shrink-0">
+                <span className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] px-3 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] shrink-0">
                   <Barcode className="w-4 h-4" />
                   Scan
                 </span>
@@ -364,12 +364,12 @@ export default function TakaIssueModal({
                   onChange={(e) => setScanInput(e.target.value)}
                   onKeyDown={handleScanEnter}
                   placeholder="Scan here..."
-                  className="w-full h-10 px-3.5 text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
+                  className="w-full h-10 sm:h-11 px-3.5 text-xs rounded-2xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
                 />
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] px-3 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] shrink-0">
+                <span className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] px-3 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] shrink-0">
                   <Barcode className="w-4 h-4" />
                   Remove Scan
                 </span>
@@ -379,7 +379,7 @@ export default function TakaIssueModal({
                   onChange={(e) => setRemoveScanInput(e.target.value)}
                   onKeyDown={handleRemoveScanEnter}
                   placeholder="Scan to remove..."
-                  className="w-full h-10 px-3.5 text-xs rounded-xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
+                  className="w-full h-10 sm:h-11 px-3.5 text-xs rounded-2xl bg-white dark:bg-[#080B11] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
                 />
               </div>
             </div>
@@ -415,23 +415,23 @@ export default function TakaIssueModal({
                 </div>
               </div>
               <div className="overflow-auto custom-scrollbar flex-1 min-h-[200px] max-h-[300px]">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="w-full text-left border-collapse text-xs font-sans">
                   <thead>
-                    <tr className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                      <th className={`${thClass} w-10 text-center`}>No.</th>
-                      <th className={thClass}>
-                        {activeTab === "inventory" ? "Taka No." : "Basket."}
-                      </th>
-                      <th className={`${thClass} text-right`}>Qty.</th>
-                      {activeTab === "inventory" && <th className={thClass}>Width.</th>}
-                      {activeTab === "inventory" && <th className={thClass}>GSM.</th>}
-                      <th className={thClass}>
-                        {activeTab === "inventory" ? "Barcode." : "Basket Barcode."}
-                      </th>
-                      <th className={`${thClass} text-center w-14`}>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className={`${thClass} w-10 text-left`}>No.</th>
+ <th className={thClass}>
+ {activeTab === "inventory" ? "Taka No." : "Basket."}
+ </th>
+ <th className={`${thClass} text-left`}>Qty.</th>
+ {activeTab === "inventory" && <th className={thClass}>Width.</th>}
+ {activeTab === "inventory" && <th className={thClass}>GSM.</th>}
+ <th className={thClass}>
+ {activeTab === "inventory" ? "Barcode." : "Basket Barcode."}
+ </th>
+ <th className={`${thClass} text-left w-14`}>Action</th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                     {pagedAvailable.length === 0 ? (
                       <tr>
                         <td
@@ -450,13 +450,13 @@ export default function TakaIssueModal({
                           key={t.takaId}
                           className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03]"
                         >
-                          <td className={`${tdClass} text-center font-mono text-slate-500`}>
+                          <td className={`${tdClass} text-left font-mono text-slate-500`}>
                             {(availPage - 1) * availLimit + i + 1}
                           </td>
                           <td className={`${tdClass} font-semibold text-[#0A0E1A] dark:text-white`}>
                             {t.takaNo}
                           </td>
-                          <td className={`${tdClass} text-right font-mono`}>
+                          <td className={`${tdClass} text-left font-mono`}>
                             {Number(t.qty || 0).toFixed(2)}
                           </td>
                           {activeTab === "inventory" && (
@@ -468,7 +468,7 @@ export default function TakaIssueModal({
                           <td className={`${tdClass} font-mono text-[11px]`}>
                             {t.barcode || "-"}
                           </td>
-                          <td className={`${tdClass} text-center`}>
+                          <td className={`${tdClass} text-left`}>
                             <button
                               type="button"
                               onClick={() => moveToIssue(t)}
@@ -529,23 +529,23 @@ export default function TakaIssueModal({
                 </div>
               </div>
               <div className="overflow-auto custom-scrollbar flex-1 min-h-[200px] max-h-[300px]">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="w-full text-left border-collapse text-xs font-sans">
                   <thead>
-                    <tr className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                      <th className={`${thClass} w-10 text-center`}>No.</th>
-                      <th className={thClass}>
-                        {activeTab === "inventory" ? "Taka No." : "Basket."}
-                      </th>
-                      <th className={`${thClass} text-right`}>Qty.</th>
-                      {activeTab === "inventory" && <th className={thClass}>Width.</th>}
-                      {activeTab === "inventory" && <th className={thClass}>GSM.</th>}
-                      <th className={thClass}>
-                        {activeTab === "inventory" ? "Barcode." : "Basket Barcode."}
-                      </th>
-                      <th className={`${thClass} text-center w-20`}>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className={`${thClass} w-10 text-left`}>No.</th>
+ <th className={thClass}>
+ {activeTab === "inventory" ? "Taka No." : "Basket."}
+ </th>
+ <th className={`${thClass} text-left`}>Qty.</th>
+ {activeTab === "inventory" && <th className={thClass}>Width.</th>}
+ {activeTab === "inventory" && <th className={thClass}>GSM.</th>}
+ <th className={thClass}>
+ {activeTab === "inventory" ? "Barcode." : "Basket Barcode."}
+ </th>
+ <th className={`${thClass} text-left w-20`}>Action</th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                     {pagedSelected.length === 0 ? (
                       <tr>
                         <td
@@ -564,7 +564,7 @@ export default function TakaIssueModal({
                           key={t.takaId}
                           className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03]"
                         >
-                          <td className={`${tdClass} text-center font-mono text-slate-500`}>
+                          <td className={`${tdClass} text-left font-mono text-slate-500`}>
                             {(issuePage - 1) * issueLimit + i + 1}
                           </td>
                           <td className={`${tdClass} font-semibold text-emerald-700 dark:text-emerald-400`}>
@@ -578,7 +578,7 @@ export default function TakaIssueModal({
                               onChange={(e) =>
                                 updateSelectedQty(t.takaId, Number(e.target.value) || 0)
                               }
-                              className="w-20 h-8 px-2 text-right font-mono font-bold text-xs rounded-xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.12] text-emerald-700 dark:text-emerald-400"
+                              className="w-20 h-8 px-2 text-left font-mono font-bold text-xs rounded-xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.12] text-emerald-700 dark:text-emerald-400"
                             />
                           </td>
                           {activeTab === "inventory" && (
@@ -590,7 +590,7 @@ export default function TakaIssueModal({
                           <td className={`${tdClass} font-mono text-[11px]`}>
                             {t.barcode || "-"}
                           </td>
-                          <td className={`${tdClass} text-center`}>
+                          <td className={`${tdClass} text-left`}>
                             <button
                               type="button"
                               onClick={() => removeFromIssue(t.takaId)}
@@ -636,7 +636,7 @@ export default function TakaIssueModal({
                 value={manualTakaNo}
                 onChange={(e) => setManualTakaNo(e.target.value)}
                 placeholder="Taka No."
-                className="h-9 px-3 text-xs rounded-xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                className="h-10 sm:h-11 px-3 text-xs rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
               />
               <input aria-label="Enter number"
                 type="number"
@@ -644,33 +644,33 @@ export default function TakaIssueModal({
                 value={manualQty}
                 onChange={(e) => setManualQty(e.target.value)}
                 placeholder={`Qty (${unit})`}
-                className="h-9 px-3 text-xs rounded-xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                className="h-10 sm:h-11 px-3 text-xs rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
               />
               <input aria-label="Width"
                 type="text"
                 value={manualWidth}
                 onChange={(e) => setManualWidth(e.target.value)}
                 placeholder="Width"
-                className="h-9 px-3 text-xs rounded-xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                className="h-10 sm:h-11 px-3 text-xs rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
               />
               <input aria-label="GSM"
                 type="text"
                 value={manualGsm}
                 onChange={(e) => setManualGsm(e.target.value)}
                 placeholder="GSM"
-                className="h-9 px-3 text-xs rounded-xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                className="h-10 sm:h-11 px-3 text-xs rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
               />
               <input aria-label="Barcode"
                 type="text"
                 value={manualBarcode}
                 onChange={(e) => setManualBarcode(e.target.value)}
                 placeholder="Barcode"
-                className="h-9 px-3 text-xs rounded-xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
+                className="h-10 sm:h-11 px-3 text-xs rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white"
               />
               <button
                 type="button"
                 onClick={handleAddManualTaka}
-                className="h-9 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] cursor-pointer"
+                className="h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Taka
@@ -782,7 +782,7 @@ export default function TakaIssueModal({
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-10 items-center gap-1.5 rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] px-4 text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.08] cursor-pointer"
+              className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] px-4 text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.08] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
               Cancel
@@ -790,7 +790,7 @@ export default function TakaIssueModal({
             <button
               type="button"
               onClick={() => onSave(selectedTakas, issueQtySum)}
-              className="inline-flex h-10 items-center gap-1.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] px-5 text-xs font-bold text-[#0A0E1A] shadow-sm cursor-pointer"
+              className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] px-5 text-xs font-bold text-[#0A0E1A] shadow-sm cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               Save ({selectedTakas.length} items)

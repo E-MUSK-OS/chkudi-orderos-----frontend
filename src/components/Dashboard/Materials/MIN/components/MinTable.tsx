@@ -33,12 +33,12 @@ interface ColumnMeta {
 }
 
 const COLUMN_META: ColumnMeta[] = [
-  { id: "no", label: "No.", align: "center", sortable: false, widthPx: 46, minWidthClass: "w-11" },
+  { id: "no", label: "No.", align: "left", sortable: false, widthPx: 46, minWidthClass: "w-11" },
   { id: "minNo", label: "MIN No.", align: "left", sortable: true, widthPx: 125, minWidthClass: "" },
   { id: "lotProduct", label: "Lot No. & Product SKU.", align: "left", sortable: false, widthPx: 155, minWidthClass: "" },
   { id: "date", label: "Date.", align: "left", sortable: true, widthPx: 95, minWidthClass: "" },
   { id: "materialSku", label: "Material SKU.", align: "left", sortable: false, widthPx: 165, minWidthClass: "" },
-  { id: "issueQty", label: "Issue Qty.", align: "right", sortable: true, widthPx: 95, minWidthClass: "" },
+  { id: "issueQty", label: "Issue Qty.", align: "left", sortable: true, widthPx: 95, minWidthClass: "" },
   { id: "partyName", label: "Party Name.", align: "left", sortable: true, widthPx: 125, minWidthClass: "" },
   { id: "refNo", label: "Ref.No.", align: "left", sortable: true, widthPx: 120, minWidthClass: "" },
   { id: "department", label: "Department.", align: "left", sortable: true, widthPx: 100, minWidthClass: "" },
@@ -149,7 +149,7 @@ export default function MinTable({
   const visibleColCount = orderedColumns.length + 1;
 
   const thClass =
-    "py-2.5 px-2.5 border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 select-none";
+    "py-2.5 sm:py-3 px-2.5 border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 select-none";
   const tdClass =
     "py-2 px-2.5 border-r border-[#F0EAE0] dark:border-white/[0.06] last:border-r-0 align-top";
 
@@ -198,7 +198,7 @@ export default function MinTable({
           <td
             key={col.id}
             style={pinStyle}
-            className={`${tdClass} ${col.minWidthClass} ${pinClass} text-center font-mono text-slate-500 dark:text-slate-400`}
+            className={`${tdClass} ${col.minWidthClass} ${pinClass} text-left font-mono text-slate-500 dark:text-slate-400`}
           >
             {(page - 1) * limit + idx + 1}
           </td>
@@ -272,7 +272,7 @@ export default function MinTable({
           <td
             key={col.id}
             style={pinStyle}
-            className={`${tdClass} ${col.minWidthClass} ${pinClass} text-right font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap`}
+            className={`${tdClass} ${col.minWidthClass} ${pinClass} text-left font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap`}
           >
             {Number(note.totalIssueQty || 0).toFixed(2)}
           </td>
@@ -328,181 +328,177 @@ export default function MinTable({
       className="flex-1 min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden"
     >
       <div className="w-full flex-1 min-h-0 overflow-y-auto overflow-x-auto xl:overflow-x-hidden custom-scrollbar">
-        <table className="w-full min-h-full text-left border-collapse">
+        <table className="w-full min-h-full text-left border-collapse font-sans">
           <thead>
-            <tr className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-              {orderedColumns.map((col) => {
-                if (col.id === "no") {
-                  return (
-                    <th
-                      key={col.id}
-                      style={stickyOffsets[col.id]}
-                      className={`${thClass} ${col.minWidthClass} ${getPinHeaderClass(col.id)} text-center`}
-                    >
-                      No.
-                    </th>
-                  );
-                }
+ <tr className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ {orderedColumns.map((col) => {
+ if (col.id === "no") {
+ return (
+ <th
+ key={col.id}
+ style={stickyOffsets[col.id]}
+ className={`${thClass} ${col.minWidthClass} ${getPinHeaderClass(col.id)} text-left`}
+ >
+ No.
+ </th>
+ );
+ }
 
-                const active = sortConfig.key === col.id && Boolean(sortConfig.direction);
-                const pinSide = pinnedCols[col.id] || null;
-                const isMenuOpen = openHeaderMenu === col.id;
+ const active = sortConfig.key === col.id && Boolean(sortConfig.direction);
+ const pinSide = pinnedCols[col.id] || null;
+ const isMenuOpen = openHeaderMenu === col.id;
 
-                return (
-                  <th
-                    key={col.id}
-                    style={stickyOffsets[col.id]}
-                    className={`group relative ${thClass} ${col.minWidthClass} ${getPinHeaderClass(col.id)}`}
-                  >
-                    <div
-                      className={`flex items-center gap-2 ${
-                        col.align === "right"
-                          ? "justify-end"
-                          : col.align === "center"
-                            ? "justify-center"
-                            : "justify-between"
-                      }`}
-                    >
-                      {col.sortable ? (
-                        <button
-                          type="button"
-                          onClick={() => onToggleSort(col.id)}
-                          title={`Sort by ${col.label}`}
-                          className="truncate text-left hover:text-[#B88728] dark:hover:text-[#F5C451] transition-colors cursor-pointer"
-                        >
-                          {col.label}
-                        </button>
-                      ) : (
-                        <span className="truncate">{col.label}</span>
-                      )}
+ return (
+ <th
+ key={col.id}
+ style={stickyOffsets[col.id]}
+ className={`group relative ${thClass} ${col.minWidthClass} ${getPinHeaderClass(col.id)}`}
+ >
+ <div
+ className={`flex items-center gap-2 ${
+ "justify-between"
+ }`}
+ >
+ {col.sortable ? (
+ <button
+ type="button"
+ onClick={() => onToggleSort(col.id)}
+ title={`Sort by ${col.label}`}
+ className="truncate text-left hover:text-[#B88728] dark:hover:text-[#F5C451] transition-colors cursor-pointer py-2.5 sm:py-3"
+ >
+ {col.label}
+ </button>
+ ) : (
+ <span className="truncate">{col.label}</span>
+ )}
 
-                      <div
-                        className={`flex items-center gap-0.5 shrink-0 transition-opacity ${
-                          active || isMenuOpen || pinSide
-                            ? "opacity-100"
-                            : "opacity-0 group-hover:opacity-100"
-                        }`}
-                      >
-                        {col.sortable && (
-                          <button
-                            type="button"
-                            onClick={() => onToggleSort(col.id)}
-                            title="Sort column"
-                            className={`p-1 rounded-md transition-colors cursor-pointer ${
-                              active
-                                ? "text-[#B88728] dark:text-[#F5C451] bg-[#FFF9EC] dark:bg-white/[0.08]"
-                                : "text-slate-400 hover:text-[#6A4D1D] dark:hover:text-[#E8C16D] hover:bg-black/5 dark:hover:bg-white/[0.06]"
-                            }`}
-                          >
-                            {active && sortConfig.direction === "asc" ? (
-                              <ArrowUp className="h-3.5 w-3.5" />
-                            ) : active && sortConfig.direction === "desc" ? (
-                              <ArrowDown className="h-3.5 w-3.5" />
-                            ) : (
-                              <ChevronsUpDown className="h-3.5 w-3.5" />
-                            )}
-                          </button>
-                        )}
+ <div
+ className={`flex items-center gap-0.5 shrink-0 transition-opacity ${
+ active || isMenuOpen || pinSide
+ ? "opacity-100"
+ : "opacity-0 group-hover:opacity-100"
+ }`}
+ >
+ {col.sortable && (
+ <button
+ type="button"
+ onClick={() => onToggleSort(col.id)}
+ title="Sort column"
+ className={`p-1 rounded-md transition-colors cursor-pointer ${
+ active
+ ? "text-[#B88728] dark:text-[#F5C451] bg-[#FFF9EC] dark:bg-white/[0.08]"
+ : "text-slate-400 hover:text-[#6A4D1D] dark:hover:text-[#E8C16D] hover:bg-black/5 dark:hover:bg-white/[0.06]"
+ }`}
+ >
+ {active && sortConfig.direction === "asc" ? (
+ <ArrowUp className="h-3.5 w-3.5" />
+ ) : active && sortConfig.direction === "desc" ? (
+ <ArrowDown className="h-3.5 w-3.5" />
+ ) : (
+ <ChevronsUpDown className="h-3.5 w-3.5" />
+ )}
+ </button>
+ )}
 
-                        <button
-                          type="button"
-                          onClick={() => setOpenHeaderMenu(isMenuOpen ? null : col.id)}
-                          title="Column options"
-                          className="p-1 rounded-md text-slate-400 hover:text-[#6A4D1D] dark:hover:text-[#E8C16D] hover:bg-black/5 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                        >
-                          <MoreHorizontal className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
+ <button
+ type="button"
+ onClick={() => setOpenHeaderMenu(isMenuOpen ? null : col.id)}
+ title="Column options"
+ className="p-1 rounded-md text-slate-400 hover:text-[#6A4D1D] dark:hover:text-[#E8C16D] hover:bg-black/5 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+ >
+ <MoreHorizontal className="h-3.5 w-3.5" />
+ </button>
+ </div>
+ </div>
 
-                    {isMenuOpen && (
-                      <div className="absolute right-2 top-full mt-1 w-44 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#131926] p-1.5 shadow-xl z-50 space-y-0.5 text-xs font-semibold normal-case tracking-normal text-slate-700 dark:text-slate-200">
-                        {col.sortable && (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                onSortChange(col.id, "asc");
-                                setOpenHeaderMenu(null);
-                              }}
-                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer text-left"
-                            >
-                              <ArrowUp className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-                              <span>Sort Ascending</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                onSortChange(col.id, "desc");
-                                setOpenHeaderMenu(null);
-                              }}
-                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer text-left"
-                            >
-                              <ArrowDown className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-                              <span>Sort Descending</span>
-                            </button>
-                          </>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onPinColumn(col.id, "left");
-                            setOpenHeaderMenu(null);
-                          }}
-                          className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer text-left ${
-                            pinSide === "left" ? "text-[#B88728] dark:text-[#F5C451]" : ""
-                          }`}
-                        >
-                          <Pin className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-                          <span>Pin to Left</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onPinColumn(col.id, "right");
-                            setOpenHeaderMenu(null);
-                          }}
-                          className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer text-left ${
-                            pinSide === "right" ? "text-[#B88728] dark:text-[#F5C451]" : ""
-                          }`}
-                        >
-                          <Pin className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451] rotate-90" />
-                          <span>Pin to Right</span>
-                        </button>
-                        {pinSide && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              onPinColumn(col.id, null);
-                              setOpenHeaderMenu(null);
-                            }}
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer text-left"
-                          >
-                            <PinOff className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
-                            <span>Unpin</span>
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onHideColumn(col.id);
-                            setOpenHeaderMenu(null);
-                          }}
-                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer text-left"
-                        >
-                          <EyeOff className="h-3.5 w-3.5 text-slate-400" />
-                          <span>Hide Column</span>
-                        </button>
-                      </div>
-                    )}
-                  </th>
-                );
-              })}
-              <th className={`${thClass} w-28 text-center`}>Actions</th>
-            </tr>
-          </thead>
+ {isMenuOpen && (
+ <div className="absolute right-2 top-full mt-1 w-44 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#131926] p-1.5 shadow-xl z-50 space-y-0.5 text-xs sm:text-sm font-bold normal-case tracking-normal text-[#6A4D1D] dark:text-slate-200">
+ {col.sortable && (
+ <>
+ <button
+ type="button"
+ onClick={() => {
+ onSortChange(col.id, "asc");
+ setOpenHeaderMenu(null);
+ }}
+ className="w-full flex items-center gap-2 px-2.5 py-2.5 sm:py-3 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer text-left"
+ >
+ <ArrowUp className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
+ <span>Sort Ascending</span>
+ </button>
+ <button
+ type="button"
+ onClick={() => {
+ onSortChange(col.id, "desc");
+ setOpenHeaderMenu(null);
+ }}
+ className="w-full flex items-center gap-2 px-2.5 py-2.5 sm:py-3 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer text-left"
+ >
+ <ArrowDown className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
+ <span>Sort Descending</span>
+ </button>
+ </>
+ )}
+ <button
+ type="button"
+ onClick={() => {
+ onPinColumn(col.id, "left");
+ setOpenHeaderMenu(null);
+ }}
+ className={`w-full flex items-center gap-2 px-2.5 py-2.5 sm:py-3 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer text-left ${
+ pinSide === "left" ? "text-[#B88728] dark:text-[#F5C451]" : ""
+ }`}
+ >
+ <Pin className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
+ <span>Pin to Left</span>
+ </button>
+ <button
+ type="button"
+ onClick={() => {
+ onPinColumn(col.id, "right");
+ setOpenHeaderMenu(null);
+ }}
+ className={`w-full flex items-center gap-2 px-2.5 py-2.5 sm:py-3 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer text-left ${
+ pinSide === "right" ? "text-[#B88728] dark:text-[#F5C451]" : ""
+ }`}
+ >
+ <Pin className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451] rotate-90" />
+ <span>Pin to Right</span>
+ </button>
+ {pinSide && (
+ <button
+ type="button"
+ onClick={() => {
+ onPinColumn(col.id, null);
+ setOpenHeaderMenu(null);
+ }}
+ className="w-full flex items-center gap-2 px-2.5 py-2.5 sm:py-3 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer text-left"
+ >
+ <PinOff className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />
+ <span>Unpin</span>
+ </button>
+ )}
+ <button
+ type="button"
+ onClick={() => {
+ onHideColumn(col.id);
+ setOpenHeaderMenu(null);
+ }}
+ className="w-full flex items-center gap-2 px-2.5 py-2.5 sm:py-3 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer text-left"
+ >
+ <EyeOff className="h-3.5 w-3.5 text-slate-400" />
+ <span>Hide Column</span>
+ </button>
+ </div>
+ )}
+ </th>
+ );
+ })}
+ <th className={`${thClass} w-28 text-left`}>Actions</th>
+ </tr>
+ </thead>
 
-          <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06] text-xs sm:text-[13px]">
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm sm:text-[13px] bg-white dark:bg-[#0F1626]">
             {loading ? (
               <tr>
                 <td colSpan={visibleColCount} className="py-12 text-center text-slate-400">
@@ -532,8 +528,8 @@ export default function MinTable({
                   className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03] transition-colors"
                 >
                   {orderedColumns.map((col) => renderCellContent(col, note, idx))}
-                  <td className={`${tdClass} text-center whitespace-nowrap`}>
-                    <div className="inline-flex items-center justify-center gap-1">
+                  <td className={`${tdClass} text-left whitespace-nowrap`}>
+                    <div className="inline-flex items-center justify-start gap-1">
                       <button
                         type="button"
                         onClick={() => onView(note)}
@@ -571,7 +567,7 @@ export default function MinTable({
           </tbody>
 
           {showSumRow && (
-            <tfoot className="sticky bottom-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] shadow-[0_-1px_0_0_#E7E0D2] dark:shadow-[0_-1px_0_0_rgba(255,255,255,0.08)] text-xs font-bold text-[#0A0E1A] dark:text-white">
+            <tfoot className="sticky bottom-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] shadow-[0_-1px_0_0_#E7E0D2] dark:shadow-[0_-1px_0_0_rgba(255,255,255,0.08)] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
               <tr>
                 {orderedColumns.map((col, idx) => {
                   const pinStyle = stickyOffsets[col.id];
@@ -592,9 +588,9 @@ export default function MinTable({
                       <td
                         key={col.id}
                         style={pinStyle}
-                        className={`${tdClass} ${pinFoot} text-right font-mono text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap`}
+                        className={`${tdClass} ${pinFoot} text-left font-mono text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap`}
                       >
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 mr-2">
+                        <span className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mr-2">
                           Sum.
                         </span>
                         {Number(sumIssueQty || 0).toLocaleString("en-IN", {

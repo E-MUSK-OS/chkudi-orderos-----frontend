@@ -108,42 +108,42 @@ export default function ViewCuttingLayerReturnModal({ id }: { id: string }) {
               <h3 className="font-bold text-[#0A0E1A] dark:text-white mb-2">
                 Layer Details
               </h3>
-              <table className="w-full border-collapse border border-[#E7E0D2] dark:border-white/[0.08]">
+              <table className="w-full border-collapse border border-[#E7E0D2] dark:border-white/[0.08] text-left font-sans">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D]">
-                    <th className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
-                      Batch
-                    </th>
-                    <th className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
-                      Lot &amp; SKU
-                    </th>
-                    <th className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
-                      Size
-                    </th>
-                    <th className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-right">
-                      Layers
-                    </th>
-                    <th className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-right">
-                      Pcs
-                    </th>
-                  </tr>
-                </thead>
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm">
+ <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ Batch
+ </th>
+ <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ Lot &amp; SKU
+ </th>
+ <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ Size
+ </th>
+ <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ Layers
+ </th>
+ <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ Pcs
+ </th>
+ </tr>
+ </thead>
                 <tbody>
                   {(record.layerDetails || []).map((r, i) => (
                     <tr key={i}>
-                      <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] font-mono">
+                      <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] font-mono text-left">
                         {r.batchNo || "-"}
                       </td>
-                      <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08]">
+                      <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
                         {r.materialName || `${r.lotNo || "-"} • ${r.productSku || "-"}`}
                       </td>
-                      <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08]">
+                      <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
                         {r.size || r.unit || "-"}
                       </td>
-                      <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-right font-mono">
+                      <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left font-mono">
                         {r.layerCount ?? r.layers ?? 0}
                       </td>
-                      <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-right font-mono font-bold">
+                      <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left font-mono font-bold">
                         {r.totalPcs ?? r.pcs ?? 0}
                       </td>
                     </tr>
@@ -157,42 +157,42 @@ export default function ViewCuttingLayerReturnModal({ id }: { id: string }) {
                 <h3 className="font-bold text-[#0A0E1A] dark:text-white mb-2">
                   Material Return
                 </h3>
-                <table className="w-full border-collapse border border-[#E7E0D2] dark:border-white/[0.08]">
+                <table className="w-full border-collapse border border-[#E7E0D2] dark:border-white/[0.08] text-left font-sans">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D]">
-                      <th className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
-                        Material
-                      </th>
-                      <th className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-right">
-                        Issued
-                      </th>
-                      <th className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-right">
-                        Used
-                      </th>
-                      <th className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-right">
-                        Return
-                      </th>
-                      <th className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-right">
-                        Wastage
-                      </th>
-                    </tr>
-                  </thead>
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm">
+ <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ Material
+ </th>
+ <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ Issued
+ </th>
+ <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ Used
+ </th>
+ <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ Return
+ </th>
+ <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ Wastage
+ </th>
+ </tr>
+ </thead>
                   <tbody>
                     {record.returnMaterials.map((m, i) => (
                       <tr key={i}>
-                        <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08]">
+                        <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
                           {m.materialName} ({m.unit})
                         </td>
-                        <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-right font-mono">
+                        <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left font-mono">
                           {m.issuedQty}
                         </td>
-                        <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-right font-mono">
+                        <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left font-mono">
                           {m.usedQty}
                         </td>
-                        <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-right font-mono font-bold">
+                        <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left font-mono font-bold">
                           {m.returnQty}
                         </td>
-                        <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-right font-mono">
+                        <td className="p-2 border border-[#E7E0D2] dark:border-white/[0.08] text-left font-mono">
                           {m.shortQty ?? m.wastageQty ?? 0}
                         </td>
                       </tr>

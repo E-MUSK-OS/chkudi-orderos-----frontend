@@ -42,17 +42,17 @@ export default function FulfillmentReportPage() {
     <DashboardLayout title="Fulfillment Report">
       <div className="space-y-4 font-sans">
         {/* Top Header */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-7 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+              <div className="grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
                 <ClipboardCheck className="w-5 h-5" />
               </div>
-              <div>
-                <h1 className="text-lg sm:text-xl font-black text-[#0A0E1A] dark:text-white tracking-tight">
+              <div className="space-y-1.5 min-w-0">
+                <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Fulfillment Report [ Sales Order ]
                 </h1>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                   Offline Sales • Sales Order Fulfillment
                 </p>
               </div>
@@ -68,10 +68,10 @@ export default function FulfillmentReportPage() {
                 <span>Back to List</span>
               </button>
 
-              <div className="h-9 sm:h-10 px-3.5 rounded-xl sm:rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center">
+              <div className="h-9 sm:h-10 px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center">
                 {order?.orderNo || "SO/2026-2027/1"}
               </div>
-              <div className="h-9 sm:h-10 px-3.5 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white flex items-center">
+              <div className="h-9 sm:h-10 px-3.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white flex items-center">
                 {formatDate(order?.orderDate)}
               </div>
             </div>
@@ -111,17 +111,17 @@ export default function FulfillmentReportPage() {
         <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-hidden shadow-sm">
           <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full min-w-[820px] text-left border-collapse text-xs">
-              <thead className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F1E8D0] dark:border-white/[0.08] text-[#6A4D1D] dark:text-[#E8C16D] font-bold uppercase tracking-wider text-[11px]">
-                <tr>
-                  <th className="py-3.5 px-4 text-center w-14">No.</th>
-                  <th className="py-3.5 px-4">Product SKU.</th>
-                  <th className="py-3.5 px-4 w-24">Size.</th>
-                  <th className="py-3.5 px-4 text-right w-32">Required.</th>
-                  <th className="py-3.5 px-4 text-right w-32">In Stock.</th>
-                  <th className="py-3.5 px-4 text-right w-32">In Production.</th>
-                  <th className="py-3.5 px-4 text-center w-44">Fulfillment Status</th>
-                </tr>
-              </thead>
+              <thead className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F1E8D0] dark:border-white/[0.08] text-[#6A4D1D] dark:text-[#E8C16D] font-bold tracking-wider text-[11px]">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-4 text-left w-14">No.</th>
+ <th className="py-2.5 sm:py-3 px-4">Product SKU.</th>
+ <th className="py-2.5 sm:py-3 px-4 w-24">Size.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left w-32">Required.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left w-32">In Stock.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left w-32">In Production.</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left w-44">Fulfillment Status</th>
+ </tr>
+ </thead>
               <tbody className="divide-y divide-[#F1E8D0]/60 dark:divide-white/[0.06]">
                 {loading ? (
                   <tr>

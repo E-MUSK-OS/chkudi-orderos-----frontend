@@ -123,7 +123,7 @@ export default function PageAccessSelect({ value = [], onChange, error, maxAllow
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search Pages..."
-                className="w-full h-9 pl-9 pr-3 rounded-xl text-xs bg-slate-50 dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 sm:h-11 pl-9 pr-3 rounded-2xl text-xs bg-slate-50 dark:bg-[#080B11] border border-slate-200 dark:border-white/[0.08] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#E8C16D]"
               />
             </div>
 

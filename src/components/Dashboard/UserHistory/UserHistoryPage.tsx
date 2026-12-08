@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import SearchBar from "@/components/ui/SearchBar";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import Pagination from "@/components/ui/Pagination";
 import UserHistoryDatePicker, { getTodayStr } from "./components/UserHistoryDatePicker";
@@ -375,15 +376,20 @@ export default function UserHistoryPage() {
       <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
         {/* Header Card matching Settings / BankVoucher UI */}
         <div className="shrink-0">
-          <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 lg:p-7 shadow-sm">
+          <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="space-y-1 min-w-0">
-                <h1 className="text-xl sm:text-2xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
-                  User History
-                </h1>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-                  Audit trail of all User, Admin &amp; SuperAdmin actions across OrderOS.
-                </p>
+              <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                  <History className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+                </div>
+                <div className="min-w-0 space-y-1.5">
+                  <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
+                    User History
+                  </h1>
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                    Audit trail of all User, Admin &amp; SuperAdmin actions across OrderOS.
+                  </p>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 shrink-0">
@@ -393,7 +399,7 @@ export default function UserHistoryPage() {
                     fetchUsers();
                     fetchLogs();
                   }}
-                  className="inline-flex w-full sm:w-auto min-h-[38px] sm:h-11 items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs"
+                  className="inline-flex w-full md:w-auto min-h-[40px] min-[425px]:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs"
                 >
                   <RefreshCw className={`h-4 w-4 shrink-0 ${loadingLogs ? "animate-spin" : ""}`} />
                   <span>Refresh</span>
@@ -401,7 +407,7 @@ export default function UserHistoryPage() {
                 <button
                   type="button"
                   onClick={handleExportCsv}
-                  className="inline-flex w-full sm:w-auto min-h-[38px] sm:h-11 items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
+                  className="inline-flex w-full md:w-auto min-h-[40px] min-[425px]:h-11 items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
                 >
                   <Download className="h-4 w-4 shrink-0" />
                   <span>Export CSV</span>
@@ -431,7 +437,7 @@ export default function UserHistoryPage() {
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
                   placeholder="Filter name or role..."
-                  className="w-full h-9 pl-8 pr-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D]"
+                  className="w-full h-10 sm:h-11 pl-8 pr-3 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D]"
                 />
               </div>
             </div>
@@ -535,25 +541,13 @@ export default function UserHistoryPage() {
             {/* Filter Toolbar Card */}
             <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-3.5 sm:px-5 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
               {/* Global Search (Left Side) */}
-              <div className="relative w-full sm:w-72 md:w-80">
-                <Search className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input aria-label="Global search"
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Global search..."
-                  className="w-full h-10 pl-9 pr-8 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-medium text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/25"
-                />
-                {search && (
-                  <button
-                    type="button"
-                    onClick={() => setSearch("")}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
+              <SearchBar
+                value={search}
+                onChange={setSearch}
+                placeholder="Global search..."
+                ariaLabel="Global search"
+                className="w-full sm:w-72 md:w-80 flex-initial"
+              />
 
               {/* Date Picker & Action Dropdown (Right Side, Same h-10 Height) */}
               <div className="grid grid-cols-2 sm:flex items-center gap-2 shrink-0">
@@ -576,7 +570,7 @@ export default function UserHistoryPage() {
                     placeholder="Action"
                     align="right"
                     className="w-full sm:w-auto"
-                    buttonClassName="w-full sm:w-auto justify-between !h-10 !py-0 !rounded-xl text-xs"
+                    buttonClassName="w-full sm:w-auto justify-between !h-10 sm:!h-11 sm:h-11 sm:!h-11 !py-0 !rounded-2xl text-xs sm:text-sm"
                   />
                 </div>
               </div>
@@ -588,37 +582,37 @@ export default function UserHistoryPage() {
                 className="flex-1 w-full overflow-x-auto min-h-0 overflow-y-auto custom-scrollbar overscroll-contain rounded-t-2xl sm:rounded-t-3xl"
                 style={{ WebkitOverflowScrolling: "touch" }}
               >
-                <table className="w-full min-w-[780px] text-left border-collapse">
-                  <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none shadow-xs">
-                    <tr>
-                      <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 text-center font-semibold text-[#6A4D1D] dark:text-[#E8C16D] w-12">
-                        No.
-                      </th>
-                      <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">
-                        Date &amp; Time.
-                      </th>
-                      <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">
-                        User.
-                      </th>
-                      <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">
-                        Action.
-                      </th>
-                      <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">
-                        Module.
-                      </th>
-                      <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">
-                        Activity.
-                      </th>
-                      <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 font-semibold text-[#6A4D1D] dark:text-[#E8C16D]">
-                        IP Address.
-                      </th>
-                      <th className="whitespace-nowrap px-3 sm:px-4 py-3 sm:py-3.5 text-center font-semibold text-[#6A4D1D] dark:text-[#E8C16D] w-20">
-                        Details
-                      </th>
-                    </tr>
-                  </thead>
+                <table className="w-full min-w-[780px] text-left border-collapse font-sans">
+                  <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none shadow-xs">
+ <tr>
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] w-12">
+ No.
+ </th>
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">
+ Date &amp; Time.
+ </th>
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">
+ User.
+ </th>
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">
+ Action.
+ </th>
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">
+ Module.
+ </th>
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">
+ Activity.
+ </th>
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-[#6A4D1D] dark:text-[#E8C16D] text-left">
+ IP Address.
+ </th>
+ <th className="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold text-[#6A4D1D] dark:text-[#E8C16D] w-20">
+ Details
+ </th>
+ </tr>
+ </thead>
 
-                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs font-sans">
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
                     {loadingLogs ? (
                       <tr>
                         <td colSpan={8} className="py-12 sm:py-16 text-center text-slate-500 dark:text-slate-400">
@@ -650,10 +644,10 @@ export default function UserHistoryPage() {
                             key={log.id}
                             className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03] transition-colors"
                           >
-                            <td className="px-3 sm:px-4 py-3 text-center font-semibold text-slate-500 dark:text-slate-400">
+                            <td className="px-3 sm:px-4 py-3 text-left font-semibold text-slate-500 dark:text-slate-400">
                               {startIndex + idx + 1}
                             </td>
-                            <td className="px-3 sm:px-4 py-3 whitespace-nowrap">
+                            <td className="px-3 sm:px-4 py-3 whitespace-nowrap text-left">
                               <div className="font-semibold text-[#0A0E1A] dark:text-white">
                                 {formatIstParts(log.createdAt).dmy}
                               </div>
@@ -661,13 +655,13 @@ export default function UserHistoryPage() {
                                 {formatIstParts(log.createdAt).time12}
                               </div>
                             </td>
-                            <td className="px-3 sm:px-4 py-3 whitespace-nowrap">
+                            <td className="px-3 sm:px-4 py-3 whitespace-nowrap text-left">
                               <div className="font-bold text-[#0A0E1A] dark:text-white">
                                 {log.userName}
                               </div>
                               <div className="mt-0.5">{getRoleBadge(log.userRole)}</div>
                             </td>
-                            <td className="px-3 sm:px-4 py-3 whitespace-nowrap">
+                            <td className="px-3 sm:px-4 py-3 whitespace-nowrap text-left">
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 {getActionBadge(log.action)}
                                 {log.details?.status === "FAILED" && (
@@ -677,10 +671,10 @@ export default function UserHistoryPage() {
                                 )}
                               </div>
                             </td>
-                            <td className="px-3 sm:px-4 py-3 whitespace-nowrap font-semibold text-[#0A0E1A] dark:text-slate-200">
+                            <td className="px-3 sm:px-4 py-3 whitespace-nowrap font-semibold text-[#0A0E1A] dark:text-slate-200 text-left">
                               {log.module}
                             </td>
-                            <td className="px-3 sm:px-4 py-3 max-w-md">
+                            <td className="px-3 sm:px-4 py-3 max-w-md text-left">
                               <div className="font-medium text-[#0A0E1A] dark:text-slate-100">
                                 {log.description}
                               </div>
@@ -719,10 +713,10 @@ export default function UserHistoryPage() {
                                 </div>
                               )}
                             </td>
-                            <td className="px-3 sm:px-4 py-3 whitespace-nowrap font-mono text-[11px] text-slate-600 dark:text-slate-300">
+                            <td className="px-3 sm:px-4 py-3 whitespace-nowrap font-mono text-[11px] text-slate-600 dark:text-slate-300 text-left">
                               {formatIpDisplay(log.ipAddress)}
                             </td>
-                            <td className="px-3 sm:px-4 py-3 text-center whitespace-nowrap">
+                            <td className="px-3 sm:px-4 py-3 text-left whitespace-nowrap">
                               <button
                                 type="button"
                                 onClick={() => setSelectedLog(log)}
@@ -772,7 +766,7 @@ export default function UserHistoryPage() {
             {/* Modal Header */}
             <div className="shrink-0 px-5 sm:px-7 py-4 sm:py-5 border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/70 dark:bg-[#080B11] flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-[#E8C16D]/20 dark:bg-[#E8C16D]/15 border border-[#E8C16D]/40 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 sm:h-11 rounded-2xl bg-[#E8C16D]/20 dark:bg-[#E8C16D]/15 border border-[#E8C16D]/40 flex items-center justify-center shrink-0">
                   <History className="w-5 h-5 text-[#6A4D1D] dark:text-[#E8C16D]" />
                 </div>
                 <div className="min-w-0">
@@ -787,7 +781,7 @@ export default function UserHistoryPage() {
               <button
                 type="button"
                 onClick={() => setSelectedLog(null)}
-                className="h-9 w-9 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] flex items-center justify-center text-slate-500 hover:text-rose-500 transition-colors cursor-pointer shrink-0"
+                className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] flex items-center justify-center text-slate-500 hover:text-rose-500 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -940,24 +934,24 @@ export default function UserHistoryPage() {
                     Field Changes ({selectedLog.details.changes.length})
                   </div>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse text-xs">
+                    <table className="w-full text-left border-collapse text-xs font-sans">
                       <thead>
-                        <tr className="border-b border-[#E7E0D2]/70 dark:border-white/[0.06] bg-white dark:bg-[#0F1626] text-[11px] text-slate-500 dark:text-slate-400">
-                          <th className="py-2 px-3 font-semibold">Field</th>
-                          <th className="py-2 px-3 font-semibold">Before</th>
-                          <th className="py-2 px-3 font-semibold">After</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626]">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.06] bg-white dark:bg-[#080B11] text-xs sm:text-sm text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Field</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">Before</th>
+ <th className="py-2.5 sm:py-3 px-3 font-bold text-left">After</th>
+ </tr>
+ </thead>
+                      <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                         {selectedLog.details.changes.map((ch: any, idx: number) => (
                           <tr key={idx}>
-                            <td className="py-2 px-3 font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                            <td className="py-2 px-3 font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap text-left">
                               {ch.label || ch.field}
                             </td>
-                            <td className="py-2 px-3 text-rose-600 dark:text-rose-400 line-through">
+                            <td className="py-2 px-3 text-rose-600 dark:text-rose-400 line-through text-left">
                               {ch.before}
                             </td>
-                            <td className="py-2 px-3 text-emerald-600 dark:text-emerald-400 font-semibold">
+                            <td className="py-2 px-3 text-emerald-600 dark:text-emerald-400 font-semibold text-left">
                               {ch.after}
                             </td>
                           </tr>
@@ -1000,7 +994,7 @@ export default function UserHistoryPage() {
               <button
                 type="button"
                 onClick={() => setSelectedLog(null)}
-                className="h-10 px-6 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] text-xs font-bold transition-colors cursor-pointer shadow-2xs"
+                className="h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] text-xs font-bold transition-colors cursor-pointer shadow-2xs"
               >
                 Close
               </button>

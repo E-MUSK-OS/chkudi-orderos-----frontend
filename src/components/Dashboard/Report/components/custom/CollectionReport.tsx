@@ -242,18 +242,18 @@ export default function CollectionReport() {
   </div>
   <table>
     <thead>
-      <tr>
-        <th style="text-align:center;width:30px;">Sr.</th>
-        <th>Date</th>
-        <th>Mode</th>
-        <th>Voucher No</th>
-        <th>Book</th>
-        <th>Party Name</th>
-        <th>Type</th>
-        <th>Narration</th>
-        <th class="num">Amount</th>
-      </tr>
-    </thead>
+ <tr>
+ <th style="text-align:center;width:30px;">Sr.</th>
+ <th>Date</th>
+ <th>Mode</th>
+ <th>Voucher No</th>
+ <th>Book</th>
+ <th>Party Name</th>
+ <th>Type</th>
+ <th>Narration</th>
+ <th class="num">Amount</th>
+ </tr>
+ </thead>
     <tbody>
       ${bodyRows}
       <tr class="total-row">
@@ -305,7 +305,7 @@ export default function CollectionReport() {
                   searchable
                   searchPlaceholder="Search party..."
                   className="w-auto min-w-[180px] max-w-[260px]"
-                  buttonClassName="w-full justify-between gap-2 h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] whitespace-nowrap"
+                  buttonClassName="w-full justify-between gap-2 h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] whitespace-nowrap"
                 />
               </div>
 
@@ -325,7 +325,7 @@ export default function CollectionReport() {
                   ]}
                   placeholder="All"
                   className="w-auto min-w-[140px]"
-                  buttonClassName="w-full justify-between gap-2 h-9 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] whitespace-nowrap"
+                  buttonClassName="w-full justify-between gap-2 h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] whitespace-nowrap"
                 />
               </div>
 
@@ -348,7 +348,7 @@ export default function CollectionReport() {
                 type="button"
                 onClick={handleReset}
                 disabled={loading}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer disabled:opacity-50 transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer disabled:opacity-50 transition"
               >
                 <span>Reset</span>
               </button>
@@ -357,7 +357,7 @@ export default function CollectionReport() {
                 type="button"
                 onClick={handleSearch}
                 disabled={loading}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
               >
                 <span>{loading ? "Searching..." : "Search"}</span>
               </button>
@@ -366,7 +366,7 @@ export default function CollectionReport() {
                 type="button"
                 onClick={() => setExportBarOpen((prev) => !prev)}
                 disabled={!searched || rows.length === 0}
-                className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border text-xs font-bold disabled:opacity-45 cursor-pointer transition ${
+                className={`inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border text-xs font-bold disabled:opacity-45 cursor-pointer transition ${
                   exportBarOpen
                     ? "border-[#E8C16D] bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#6A4D1D] dark:text-[#E8C16D]"
                     : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
@@ -393,51 +393,51 @@ export default function CollectionReport() {
             </div>
           ) : (
             <div className="overflow-x-auto custom-scrollbar rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] flex-1">
-              <table className="w-full text-left border-collapse min-w-[920px]">
+              <table className="w-full text-left border-collapse min-w-[920px] font-sans">
                 <thead>
-                  <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
-                    <th className="py-2.5 px-3 text-center w-12">No.</th>
-                    <th className="py-2.5 px-3 whitespace-nowrap">Date.</th>
-                    <th className="py-2.5 px-3">Mode.</th>
-                    <th className="py-2.5 px-3">Voucher No.</th>
-                    <th className="py-2.5 px-3">Book.</th>
-                    <th className="py-2.5 px-3">Party Name.</th>
-                    <th className="py-2.5 px-3">Type.</th>
-                    <th className="py-2.5 px-3">Narration.</th>
-                    <th className="py-2.5 px-3 text-right">Amount.</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap text-left">Date.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Mode.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Voucher No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Book.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Party Name.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Type.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Narration.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Amount.</th>
+ </tr>
+ </thead>
+                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                   {rows.map((r, idx) => (
                     <tr
                       key={idx}
                       className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02] divide-x divide-[#E7E0D2]/40 dark:divide-white/[0.05]"
                     >
-                      <td className="py-2.5 px-3 text-center font-mono text-slate-500">
+                      <td className="py-2.5 px-3 text-left font-mono text-slate-500">
                         {idx + 1}
                       </td>
-                      <td className="py-2.5 px-3 font-mono whitespace-nowrap text-[#0A0E1A] dark:text-white">
+                      <td className="py-2.5 px-3 font-mono whitespace-nowrap text-[#0A0E1A] dark:text-white text-left">
                         {r.date ? fmtDate(r.date) : "-"}
                       </td>
-                      <td className="py-2.5 px-3 text-[#0A0E1A] dark:text-white">
+                      <td className="py-2.5 px-3 text-[#0A0E1A] dark:text-white text-left">
                         {r.mode || "-"}
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[#0A0E1A] dark:text-white">
+                      <td className="py-2.5 px-3 font-mono text-[#0A0E1A] dark:text-white text-left">
                         {r.voucherNo || "-"}
                       </td>
-                      <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">
+                      <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300 text-left">
                         {r.book || "-"}
                       </td>
-                      <td className="py-2.5 px-3 font-medium text-[#0A0E1A] dark:text-white">
+                      <td className="py-2.5 px-3 font-medium text-[#0A0E1A] dark:text-white text-left">
                         {r.partyName || "-"}
                       </td>
-                      <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">
+                      <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300 text-left">
                         {r.entryType || "-"}
                       </td>
-                      <td className="py-2.5 px-3 text-slate-500 dark:text-slate-300 max-w-[240px] truncate">
+                      <td className="py-2.5 px-3 text-slate-500 dark:text-slate-300 max-w-[240px] truncate text-left">
                         {r.narration || "-"}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-semibold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                      <td className="py-2.5 px-3 text-left font-mono font-semibold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                         {fmtMoney(r.amount || 0)}
                       </td>
                     </tr>
@@ -445,11 +445,11 @@ export default function CollectionReport() {
                 </tbody>
                 {totalRow && rows.length > 0 && (
                   <tfoot>
-                    <tr className="border-t border-[#E8C16D]/40 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
-                      <td colSpan={8} className="py-2.5 px-3 text-[#0A0E1A] dark:text-white">
+                    <tr className="border-t border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
+                      <td colSpan={8} className="py-3 sm:py-3.5.5 px-3 text-[#0A0E1A] dark:text-white">
                         Total. {totalRow.count || rows.length}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
+                      <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
                         <span className="text-slate-600 dark:text-slate-400 mr-1.5 font-semibold">
                           Sum.
                         </span>

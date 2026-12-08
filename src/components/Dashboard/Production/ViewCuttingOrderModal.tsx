@@ -302,43 +302,43 @@ export default function ViewCuttingOrderModal({
           <div className="text-[11px] font-semibold text-slate-400 mb-2">
             Order Details.
           </div>
-          <table className="w-full text-left border-collapse text-[11.5px]">
+          <table className="w-full text-left border-collapse text-[11.5px] font-sans">
             <thead>
-              <tr className="bg-slate-100 text-slate-700 font-bold border-y border-slate-200">
-                <th className="py-2 px-3 w-12">Sr.</th>
-                <th className="py-2 px-3">Material Name.</th>
-                <th className="py-2 px-3 w-28">Color.</th>
-                <th className="py-2 px-3 text-right w-28">Order Qty.</th>
-                <th className="py-2 px-3 w-20">Unit</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200">
+ <tr className="bg-slate-100 text-slate-700 font-bold border-y border-slate-200 border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">Sr.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Material Name.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Color.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-28">Order Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 w-20 text-left">Unit</th>
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-slate-200 bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
               {items.map((it, idx) => (
                 <tr key={idx}>
-                  <td className="py-2 px-3 text-slate-600">{idx + 1}</td>
-                  <td className="py-2 px-3 font-medium text-slate-900">
+                  <td className="py-2 px-3 text-slate-600 text-left">{idx + 1}</td>
+                  <td className="py-2 px-3 font-medium text-slate-900 text-left">
                     {it.materialName}
                   </td>
-                  <td className="py-2 px-3 text-slate-700">
+                  <td className="py-2 px-3 text-slate-700 text-left">
                     {extractColor(it as any)}
                   </td>
-                  <td className="py-2 px-3 text-right font-semibold text-slate-900">
+                  <td className="py-2 px-3 text-left font-semibold text-slate-900">
                     {formatQty(it.quantity)}
                   </td>
-                  <td className="py-2 px-3 text-slate-700">{it.unit || "Pcs"}</td>
+                  <td className="py-2 px-3 text-slate-700 text-left">{it.unit || "Pcs"}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
               <tr className="border-y border-slate-200 font-bold text-slate-900">
-                <td className="py-2 px-3" />
-                <td className="py-2 px-3 text-center" colSpan={2}>
+                <td className="py-3 sm:py-3.5 px-3 text-left" />
+                <td className="py-3 sm:py-3.5 px-3 text-left" colSpan={2}>
                   Total
                 </td>
-                <td className="py-2 px-3 text-right">
+                <td className="py-3 sm:py-3.5 px-3 text-left">
                   {formatQty(totalOrderQty)}
                 </td>
-                <td className="py-2 px-3" />
+                <td className="py-3 sm:py-3.5 px-3 text-left" />
               </tr>
             </tfoot>
           </table>

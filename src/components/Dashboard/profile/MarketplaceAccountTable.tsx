@@ -32,43 +32,43 @@ export default function MarketplaceAccountTable({
   return (
     <div className="overflow-hidden rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] shadow-xs">
       <div className="overflow-x-auto custom-scrollbar" style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-x pan-y" }}>
-        <table className="w-full min-w-[720px]">
-          <thead className="bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] font-bold">
-            <tr>
-              <th className="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">
-                Marketplace
-              </th>
+        <table className="w-full min-w-[720px] text-left font-sans">
+          <thead className="bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] font-bold">
+ <tr>
+ <th className="px-5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider">
+ Marketplace
+ </th>
 
-              <th className="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">
-                Seller
-              </th>
+ <th className="px-5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider">
+ Seller
+ </th>
 
-              <th className="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">
-                Seller Code
-              </th>
+ <th className="px-5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider">
+ Seller Code
+ </th>
 
-              <th className="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">
-                Display Name
-              </th>
+ <th className="px-5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider">
+ Display Name
+ </th>
 
-              <th className="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">
-                Status
-              </th>
+ <th className="px-5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider">
+ Status
+ </th>
 
-              <th className="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider">
-                Connection
-              </th>
+ <th className="px-5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider">
+ Connection
+ </th>
 
-              <th className="px-5 py-3.5 text-center text-xs font-bold uppercase tracking-wider">
-                Actions
-              </th>
-            </tr>
-          </thead>
+ <th className="px-5 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-bold tracking-wider">
+ Actions
+ </th>
+ </tr>
+ </thead>
 
-          <tbody className="divide-y divide-[#EEF2F7] dark:divide-white/[0.06]">
+          <tbody className="divide-y divide-[#EEF2F7] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {accounts.map((account) => (
               <tr key={account.id} className="border-t border-[#E7E0D2] transition hover:bg-[#FCFBF8] dark:border-white/[0.04] dark:hover:bg-white/[0.06]">
-                <td className="px-5 py-3.5">
+                <td className="px-5 py-3.5 text-left">
                   <div className="flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-50 dark:bg-white/[0.04] p-1.5 border border-slate-200/60 dark:border-white/[0.08] shrink-0">
                       <img
@@ -78,7 +78,7 @@ export default function MarketplaceAccountTable({
                           ] || "/marketplaces/default.png"
                         }
                         alt={account.marketplace.marketplaceName}
-                        className="h-10 w-10 object-contain"
+                        className="h-10 w-10 sm:h-11 sm:w-11 object-contain"
                       />
                     </div>
 
@@ -94,17 +94,17 @@ export default function MarketplaceAccountTable({
                   </div>
                 </td>
 
-                <td className="px-5 py-3.5 text-sm font-semibold text-slate-800 dark:text-slate-200">{account.sellerName}</td>
+                <td className="px-5 py-3.5 text-sm font-semibold text-slate-800 dark:text-slate-200 text-left">{account.sellerName}</td>
 
-                <td className="px-5 py-3.5 text-sm font-mono font-medium text-slate-700 dark:text-slate-300">
+                <td className="px-5 py-3.5 text-sm font-mono font-medium text-slate-700 dark:text-slate-300 text-left">
                   {account.sellerCode}
                 </td>
 
-                <td className="px-5 py-3.5 text-sm text-slate-700 dark:text-slate-300">
+                <td className="px-5 py-3.5 text-sm text-slate-700 dark:text-slate-300 text-left">
                   {account.displayName || "--"}
                 </td>
 
-                <td className="px-5 py-3.5">
+                <td className="px-5 py-3.5 text-left">
                   <div className="flex items-center gap-3">
                     <Switch
                       checked={account.isActive}
@@ -121,7 +121,7 @@ export default function MarketplaceAccountTable({
                   </div>
                 </td>
 
-                <td className="px-5 py-3.5">
+                <td className="px-5 py-3.5 text-left">
                   {account.connectionStatus === "CONNECTED" ? (
                     <Button
                       variant="secondary"
@@ -142,8 +142,8 @@ export default function MarketplaceAccountTable({
                   )}
                 </td>
 
-                <td className="px-5 py-3.5">
-                  <div className="flex justify-center items-center gap-2">
+                <td className="px-5 py-3.5 text-left">
+                  <div className="flex justify-start items-center gap-2">
                     <button
                       type="button"
                       onClick={() => onEdit(account)}

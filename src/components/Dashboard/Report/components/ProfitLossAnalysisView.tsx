@@ -293,13 +293,13 @@ export default function ProfitLossAnalysisView() {
     <DashboardLayout title="Profit & Loss Analysis [ Offline Sales ]">
       <div className="w-full p-4 sm:p-6 space-y-4">
         {/* Top Page Header */}
-        <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-4 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="grid h-10 w-10 place-items-center rounded-full bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
               <TrendingUp className="h-5 w-5" />
             </div>
-            <div className="min-w-0">
-              <h1 className="text-base sm:text-xl font-bold text-[#0A0E1A] dark:text-white leading-snug">
+            <div className="min-w-0 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 Profit &amp; Loss Analysis{" "}
                 <span className="inline-block whitespace-nowrap">[ Offline Sales ]</span>
               </h1>
@@ -312,7 +312,7 @@ export default function ProfitLossAnalysisView() {
           <button
             type="button"
             onClick={handleDownloadClick}
-            className={`inline-flex items-center gap-2 h-9 sm:h-10 px-4 rounded-xl border text-xs sm:text-sm font-bold cursor-pointer transition shrink-0 ${
+            className={`inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl border text-xs sm:text-sm font-bold cursor-pointer transition shrink-0 ${
               downloadBarOpen
                 ? "border-[#E8C16D] bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#6A4D1D] dark:text-[#E8C16D]"
                 : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0B0F1A] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
@@ -346,7 +346,7 @@ export default function ProfitLossAnalysisView() {
                   }}
                   placeholder="Select date range"
                   className="w-full"
-                  triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-9 sm:h-9 py-0 px-2.5 xl:px-3 text-xs sm:text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626]"
+                  triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-10 sm:h-11 sm:h-10 sm:h-11 py-0 px-2.5 xl:px-3 text-xs sm:text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626]"
                 />
               </div>
 
@@ -362,7 +362,7 @@ export default function ProfitLossAnalysisView() {
                   placeholder="Select category"
                   showAllLabel
                   className="w-full"
-                  buttonClassName={`w-full justify-between h-9 px-2.5 xl:px-3 text-xs sm:text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] ${
+                  buttonClassName={`w-full justify-between h-10 sm:h-11 px-2.5 xl:px-3 text-xs sm:text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] ${
                     !category
                       ? "font-normal text-slate-400"
                       : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -382,7 +382,7 @@ export default function ProfitLossAnalysisView() {
                   placeholder="Select master SKU"
                   showAllLabel
                   className="w-full"
-                  buttonClassName={`w-full justify-between h-9 px-2.5 xl:px-3 text-xs sm:text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] ${
+                  buttonClassName={`w-full justify-between h-10 sm:h-11 px-2.5 xl:px-3 text-xs sm:text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] ${
                     !masterSku
                       ? "font-normal text-slate-400"
                       : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -402,7 +402,7 @@ export default function ProfitLossAnalysisView() {
                   placeholder="Select product SKU"
                   showAllLabel
                   className="w-full"
-                  buttonClassName={`w-full justify-between h-9 px-2.5 xl:px-3 text-xs sm:text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] ${
+                  buttonClassName={`w-full justify-between h-10 sm:h-11 px-2.5 xl:px-3 text-xs sm:text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] ${
                     !productSku
                       ? "font-normal text-slate-400"
                       : "font-semibold text-[#0A0E1A] dark:text-white"
@@ -421,7 +421,7 @@ export default function ProfitLossAnalysisView() {
                   options={MISSING_COST_OPTIONS}
                   showAllLabel
                   className="w-full"
-                  buttonClassName="w-full justify-between h-9 px-2.5 xl:px-3 text-xs sm:text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] font-semibold text-[#0A0E1A] dark:text-white"
+                  buttonClassName="w-full justify-between h-10 sm:h-11 px-2.5 xl:px-3 text-xs sm:text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] font-semibold text-[#0A0E1A] dark:text-white"
                 />
               </div>
 
@@ -430,7 +430,7 @@ export default function ProfitLossAnalysisView() {
                 <button
                   type="button"
                   onClick={() => setIncludeAllCompany((p) => !p)}
-                  className="inline-flex items-center gap-2 h-9 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-xs font-semibold text-[#0A0E1A] dark:text-white cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-2 h-10 sm:h-11 px-3 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] text-xs font-semibold text-[#0A0E1A] dark:text-white cursor-pointer shrink-0"
                 >
                   <span
                     className={`grid h-4 w-4 place-items-center rounded border transition ${
@@ -448,7 +448,7 @@ export default function ProfitLossAnalysisView() {
                   type="button"
                   onClick={handleSearchClick}
                   disabled={loading}
-                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition shrink-0"
+                  className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition shrink-0"
                 >
                   <Search className="w-3.5 h-3.5" />
                   <span>{loading ? "Loading..." : "Search"}</span>
@@ -457,7 +457,7 @@ export default function ProfitLossAnalysisView() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] cursor-pointer transition shrink-0"
+                  className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] cursor-pointer transition shrink-0"
                 >
                   <X className="w-3.5 h-3.5" />
                   <span>Reset</span>
@@ -484,22 +484,22 @@ export default function ProfitLossAnalysisView() {
           ) : (
             <div className="flex-1 flex flex-col justify-between p-4 sm:p-5 gap-4">
               <div className="overflow-x-auto custom-scrollbar rounded-xl border border-[#E7E0D2] dark:border-white/[0.08]">
-                <table className="w-full text-left border-collapse min-w-[1050px]">
+                <table className="w-full text-left border-collapse min-w-[1050px] font-sans">
                   <thead>
-                    <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
-                      <th className="py-3 px-3 w-12 text-center">No.</th>
-                      <th className="py-3 px-3 min-w-[260px]">SKUs &amp; Category.</th>
-                      <th className="py-3 px-3 text-right">Units.</th>
-                      <th className="py-3 px-3 text-right">Avg Sales Rate.</th>
-                      <th className="py-3 px-3 text-right">Sales Amount.</th>
-                      <th className="py-3 px-3 text-right">Avg Cost.</th>
-                      <th className="py-3 px-3 text-right">Cost Amount.</th>
-                      <th className="py-3 px-3 text-right">P/L Amount.</th>
-                      <th className="py-3 px-3 text-right">P/L %.</th>
-                      <th className="py-3 px-3 text-right">P/L Amount / Pcs.</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 min-w-[260px] text-left">SKUs &amp; Category.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Units.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Avg Sales Rate.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Sales Amount.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Avg Cost.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Cost Amount.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">P/L Amount.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">P/L %.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">P/L Amount / Pcs.</th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                     {loading ? (
                       <tr>
                         <td colSpan={10} className="py-16 text-center text-slate-400">
@@ -528,19 +528,19 @@ export default function ProfitLossAnalysisView() {
                             key={r.id || idx}
                             className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02] transition-colors divide-x divide-[#E7E0D2]/50 dark:divide-white/[0.06]"
                           >
-                            <td className="py-3 px-3 text-center font-mono text-slate-500">
+                            <td className="py-3 px-3 text-left font-mono text-slate-500">
                               {(page - 1) * limit + idx + 1}
                             </td>
-                            <td className="py-3 px-3">
+                            <td className="py-3 px-3 text-left">
                               <div className="flex items-center gap-3 min-w-0">
                                 {r.imageUrl ? (
                                   <img
                                     src={r.imageUrl}
                                     alt={r.productSku}
-                                    className="h-10 w-10 rounded-full object-cover border border-[#E8C16D]/30 shrink-0"
+                                    className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl object-cover border border-[#E8C16D]/30 shrink-0"
                                   />
                                 ) : (
-                                  <div className="grid h-10 w-10 place-items-center rounded-full bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 font-bold text-[11px] shrink-0">
+                                  <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 font-bold text-[11px] shrink-0">
                                     {monogram}
                                   </div>
                                 )}
@@ -575,28 +575,28 @@ export default function ProfitLossAnalysisView() {
                                 </div>
                               </div>
                             </td>
-                            <td className="py-3 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white">
+                            <td className="py-3 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
                               {r.units}
                             </td>
-                            <td className="py-3 px-3 text-right font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                            <td className="py-3 px-3 text-left font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
                               {fmtMoney(r.avgSalesRate)}
                             </td>
-                            <td className="py-3 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                            <td className="py-3 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                               {fmtMoney(r.salesAmount)}
                             </td>
-                            <td className="py-3 px-3 text-right font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                            <td className="py-3 px-3 text-left font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
                               {fmtMoney(r.avgCost)}
                             </td>
-                            <td className="py-3 px-3 text-right font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                            <td className="py-3 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                               {fmtMoney(r.costAmount)}
                             </td>
-                            <td className={`py-3 px-3 text-right font-mono font-bold whitespace-nowrap ${plColor}`}>
+                            <td className={`py-3 px-3 text-left font-mono font-bold whitespace-nowrap ${plColor}`}>
                               {fmtMoney(r.plAmount)}
                             </td>
-                            <td className={`py-3 px-3 text-right font-mono font-bold whitespace-nowrap ${plColor}`}>
+                            <td className={`py-3 px-3 text-left font-mono font-bold whitespace-nowrap ${plColor}`}>
                               {Number(r.plPercent || 0).toFixed(2)}%
                             </td>
-                            <td className={`py-3 px-3 text-right font-mono font-bold whitespace-nowrap ${plColor}`}>
+                            <td className={`py-3 px-3 text-left font-mono font-bold whitespace-nowrap ${plColor}`}>
                               {fmtMoney(r.plPerPcs)}
                             </td>
                           </tr>
@@ -606,23 +606,23 @@ export default function ProfitLossAnalysisView() {
                   </tbody>
                   {summary && rows.length > 0 && (
                     <tfoot>
-                      <tr className="border-t border-[#E8C16D]/40 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
+                      <tr className="border-t border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
                         <td colSpan={2} className="py-3 px-3 text-[#0A0E1A] dark:text-white">
                           Total. {total}
                         </td>
-                        <td className="py-3 px-3 text-right font-mono text-[#0A0E1A] dark:text-white">
+                        <td className="py-3 px-3 text-left font-mono text-[#0A0E1A] dark:text-white">
                           {summary.totalUnits}
                         </td>
-                        <td className="py-3 px-3" />
-                        <td className="py-3 px-3 text-right font-mono text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                        <td className="py-3 px-3 text-left" />
+                        <td className="py-3 px-3 text-left font-mono text-[#0A0E1A] dark:text-white whitespace-nowrap">
                           {fmtMoney(summary.totalSalesAmount)}
                         </td>
-                        <td className="py-3 px-3" />
-                        <td className="py-3 px-3 text-right font-mono text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                        <td className="py-3 px-3 text-left" />
+                        <td className="py-3 px-3 text-left font-mono text-[#0A0E1A] dark:text-white whitespace-nowrap">
                           {fmtMoney(summary.totalCostAmount)}
                         </td>
                         <td
-                          className={`py-3 px-3 text-right font-mono whitespace-nowrap ${
+                          className={`py-3 px-3 text-left font-mono whitespace-nowrap ${
                             summary.totalPlAmount >= 0
                               ? "text-emerald-600 dark:text-emerald-400"
                               : "text-rose-600 dark:text-rose-400"
@@ -631,7 +631,7 @@ export default function ProfitLossAnalysisView() {
                           {fmtMoney(summary.totalPlAmount)}
                         </td>
                         <td
-                          className={`py-3 px-3 text-right font-mono whitespace-nowrap ${
+                          className={`py-3 px-3 text-left font-mono whitespace-nowrap ${
                             summary.totalPlPercent >= 0
                               ? "text-emerald-600 dark:text-emerald-400"
                               : "text-rose-600 dark:text-rose-400"
@@ -640,7 +640,7 @@ export default function ProfitLossAnalysisView() {
                           {summary.totalPlPercent.toFixed(2)}%
                         </td>
                         <td
-                          className={`py-3 px-3 text-right font-mono whitespace-nowrap ${
+                          className={`py-3 px-3 text-left font-mono whitespace-nowrap ${
                             summary.totalPlPerPcs >= 0
                               ? "text-emerald-600 dark:text-emerald-400"
                               : "text-rose-600 dark:text-rose-400"

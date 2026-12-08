@@ -794,11 +794,14 @@ export default function EmployeeProfileForm({
                   onClick={() =>
                     router.push("/dashboard/setting/manage-company/employee-profile")
                   }
-                  className="w-10 h-10 rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] hover:bg-[#E8C16D] hover:text-[#0A0E1A] flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-2xs"
+                  className="w-10 h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] hover:bg-[#E8C16D] hover:text-[#0A0E1A] flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-2xs"
                   title="Back to Employee Profile"
                 >
                   <ArrowLeft size={18} />
                 </button>
+                <div className="grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D] space-y-1.5">
+                  <User className="h-6 w-6 sm:h-7 sm:w-7" />
+                </div>
                 <h1 className="text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Employee Profile
                 </h1>
@@ -814,7 +817,7 @@ export default function EmployeeProfileForm({
               <button
                 type="button"
                 onClick={() => handleChange("isActive", !formData.isActive)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 dark:bg-[#1A160E] dark:text-[#E8C16D] shadow-xs cursor-pointer hover:border-[#E8C16D] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl text-xs font-semibold bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 dark:bg-[#1A160E] dark:text-[#E8C16D] shadow-xs cursor-pointer hover:border-[#E8C16D] transition-colors"
                 title="Click to toggle active status"
               >
                 <Check size={12} className={cn("stroke-[3]", formData.isActive ? "text-[#B88728] dark:text-[#E8C16D]" : "opacity-40")} />
@@ -853,7 +856,7 @@ export default function EmployeeProfileForm({
                 type="button"
                 onClick={() => setActiveTab(tab.key)}
                 className={cn(
-                  "flex-1 flex items-center justify-center gap-2 py-2 px-3 sm:px-6 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap",
+                  "flex-1 flex items-center justify-center gap-2 py-2 px-3 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap",
                   isActive
                     ? "bg-[#0A0E1A] text-[#E8C16D] shadow-md border border-[#0A0E1A] dark:bg-[#E8C16D] dark:text-[#0A0E1A] dark:border-[#E8C16D] dark:shadow-[0_0_16px_rgba(232,193,109,0.35)]"
                     : "text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.05] border border-transparent font-medium"
@@ -889,7 +892,7 @@ export default function EmployeeProfileForm({
               <div className="w-full">
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
+                    <div className="w-10 h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
                       <User size={18} />
                     </div>
                     <div>
@@ -1267,7 +1270,7 @@ export default function EmployeeProfileForm({
             {activeTab === "bank" && (
               <div className="w-full">
                 <div className="flex items-center gap-3.5 mb-6">
-                  <div className="w-10 h-10 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
+                  <div className="w-10 h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
                     <Landmark size={18} />
                   </div>
                   <div>
@@ -1483,7 +1486,7 @@ export default function EmployeeProfileForm({
             {activeTab === "photo" && (
               <div className="w-full">
                 <div className="flex items-center gap-3.5 mb-6">
-                  <div className="w-10 h-10 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
+                  <div className="w-10 h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
                     <Upload size={18} />
                   </div>
                   <div>
@@ -1583,7 +1586,7 @@ export default function EmployeeProfileForm({
             {activeTab === "documents" && (
               <div className="w-full">
                 <div className="flex items-center gap-3.5 mb-6">
-                  <div className="w-10 h-10 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
+                  <div className="w-10 h-10 sm:h-11 rounded-2xl bg-[#FFF9EC] border border-[#E8C16D]/40 text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0 shadow-2xs">
                     <FileText size={18} />
                   </div>
                   <div>

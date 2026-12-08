@@ -75,7 +75,7 @@ export default function UploadAttendanceModal({
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-[#E7E0D2] bg-[#FAF8F5] dark:border-white/[0.08] dark:bg-[#080B11]">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] shrink-0">
+            <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] shrink-0">
               <FileSpreadsheet size={20} />
             </div>
             <div>
@@ -161,7 +161,7 @@ export default function UploadAttendanceModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+            className="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -169,7 +169,7 @@ export default function UploadAttendanceModal({
             type="button"
             onClick={handleUpload}
             disabled={!selectedFile || uploading}
-            className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.98] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {uploading ? (
               <Loader2 size={16} className="animate-spin text-[#0A0E1A]" />

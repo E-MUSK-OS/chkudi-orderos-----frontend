@@ -95,40 +95,40 @@ const InventoryTable = ({
         style={{ WebkitOverflowScrolling: "touch" }}
       >
         <table className="w-full min-w-[950px] lg:min-w-[1100px] border-collapse text-left font-sans relative">
-          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-none text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] border-b border-[#F5E6BE] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#F5C451] shadow-xs">
-            <tr>
-              <th className="px-3 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold whitespace-nowrap w-[240px] max-w-[280px]">
-                Product
-              </th>
-              <th className="px-3 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold whitespace-nowrap w-[150px] min-w-[130px]">
-                Variant SKU
-              </th>
-              <th className="px-3 sm:px-4 py-2.5 sm:py-3.5 text-center font-semibold whitespace-nowrap min-w-[150px]">
-                Warehouse
-              </th>
-              <th className="px-3 sm:px-4 py-2.5 sm:py-3.5 text-center font-semibold whitespace-nowrap min-w-[100px]">
-                Available
-              </th>
-              <th className="px-3 sm:px-4 py-2.5 sm:py-3.5 text-center font-semibold whitespace-nowrap min-w-[100px]">
-                Reserved
-              </th>
-              <th className="px-3 sm:px-4 py-2.5 sm:py-3.5 text-center font-semibold whitespace-nowrap min-w-[100px]">
-                Incoming
-              </th>
-              <th className="px-3 sm:px-4 py-2.5 sm:py-3.5 text-center font-semibold whitespace-nowrap min-w-[100px]">
-                Damaged
-              </th>
-              <th className="px-3 sm:px-4 py-2.5 sm:py-3.5 text-center font-semibold whitespace-nowrap min-w-[100px]">
-                Reorder
-              </th>
-              <th className="px-3 sm:px-4 py-2.5 sm:py-3.5 text-center font-semibold whitespace-nowrap min-w-[130px]">
-                Status
-              </th>
-              <th className="px-3 sm:px-4 py-2.5 sm:py-3.5 text-center font-semibold whitespace-nowrap w-20">
-                Action
-              </th>
-            </tr>
-          </thead>
+          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] border-b border-[#F5E6BE] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#F5C451] shadow-xs">
+ <tr>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-[240px] max-w-[280px]">
+ Product
+ </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-[150px] min-w-[130px]">
+ Variant SKU
+ </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[150px]">
+ Warehouse
+ </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
+ Available
+ </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
+ Reserved
+ </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
+ Incoming
+ </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
+ Damaged
+ </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
+ Reorder
+ </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[130px]">
+ Status
+ </th>
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-20">
+ Action
+ </th>
+ </tr>
+ </thead>
 
           <tbody className="divide-y divide-[#E7E0D2] bg-white text-xs sm:text-sm font-sans dark:divide-white/[0.06] dark:bg-[#0F1626]">
             {inventories.map((inventory) => {
@@ -202,8 +202,8 @@ const InventoryTable = ({
                   </td>
 
                   {/* Warehouse */}
-                  <td className="px-3 sm:px-4 py-3.5 text-center">
-                    <div className="flex flex-col items-center">
+                  <td className="px-3 sm:px-4 py-3.5 text-left">
+                    <div className="flex flex-col items-start">
                       <span className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-200">
                         {inventory.warehouse?.warehouseName || "-"}
                       </span>
@@ -216,7 +216,7 @@ const InventoryTable = ({
                   </td>
 
                   {/* Available */}
-                  <td className="px-3 sm:px-4 py-3.5 text-center">
+                  <td className="px-3 sm:px-4 py-3.5 text-left">
                     <span
                       className={`text-xs sm:text-sm font-bold ${
                         isOutOfStock
@@ -231,21 +231,21 @@ const InventoryTable = ({
                   </td>
 
                   {/* Reserved */}
-                  <td className="px-3 sm:px-4 py-3.5 text-center">
+                  <td className="px-3 sm:px-4 py-3.5 text-left">
                     <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-300">
                       {inventory.reservedStock?.toLocaleString() ?? 0}
                     </span>
                   </td>
 
                   {/* Incoming */}
-                  <td className="px-3 sm:px-4 py-3.5 text-center">
+                  <td className="px-3 sm:px-4 py-3.5 text-left">
                     <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-300">
                       {inventory.incomingStock?.toLocaleString() ?? 0}
                     </span>
                   </td>
 
                   {/* Damaged */}
-                  <td className="px-3 sm:px-4 py-3.5 text-center">
+                  <td className="px-3 sm:px-4 py-3.5 text-left">
                     <span
                       className={`text-xs sm:text-sm font-semibold ${
                         (inventory.damagedStock || 0) > 0
@@ -258,14 +258,14 @@ const InventoryTable = ({
                   </td>
 
                   {/* Reorder Level */}
-                  <td className="px-3 sm:px-4 py-3.5 text-center">
+                  <td className="px-3 sm:px-4 py-3.5 text-left">
                     <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-300">
                       {inventory.reorderLevel?.toLocaleString() ?? 0}
                     </span>
                   </td>
 
                   {/* Status */}
-                  <td className="px-3 sm:px-4 py-3.5 text-center whitespace-nowrap">
+                  <td className="px-3 sm:px-4 py-3.5 text-left whitespace-nowrap">
                     {isOutOfStock ? (
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-400">
                         <AlertCircle className="h-3.5 w-3.5" />
@@ -285,8 +285,8 @@ const InventoryTable = ({
                   </td>
 
                   {/* Action */}
-                  <td className="px-3 sm:px-4 py-3.5 text-center">
-                    <div className="flex items-center justify-center">
+                  <td className="px-3 sm:px-4 py-3.5 text-left">
+                    <div className="flex items-center justify-start">
                       <InventoryActionMenu
                         inventory={inventory}
                         onEdit={onEdit}

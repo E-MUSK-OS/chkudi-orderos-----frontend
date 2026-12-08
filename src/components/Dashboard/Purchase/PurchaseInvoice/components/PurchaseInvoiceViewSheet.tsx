@@ -244,27 +244,27 @@ export function PurchaseInvoiceSheet({
 
       {/* Items Table */}
       <div className="mt-1">
-        <table className="w-full border-collapse text-[11.5px]">
+        <table className="w-full border-collapse text-[11.5px] text-left font-sans">
           <thead>
-            <tr className="bg-[#F3F5F8] text-slate-900 font-bold border-t border-slate-200">
-              <th className="py-1.5 px-2.5 text-left w-10">Sr.</th>
-              <th className="py-1.5 px-2 text-left">SKU.</th>
-              <th className="py-1.5 px-2 text-right w-20">Qty.</th>
-              <th className="py-1.5 px-2 text-right w-24">Rate.</th>
-              <th className="py-1.5 px-2 text-right w-24">Disc.</th>
-              <th className="py-1.5 px-2 text-right w-24">SGST.</th>
-              <th className="py-1.5 px-2.5 text-right w-28"></th>
-            </tr>
-            <tr className="bg-[#F3F5F8] text-slate-900 font-bold border-b border-slate-200">
-              <th className="pb-1.5 px-2.5 text-left"></th>
-              <th className="pb-1.5 px-2 text-left">HSN.</th>
-              <th className="pb-1.5 px-2 text-right"></th>
-              <th className="pb-1.5 px-2 text-right">Gross Amt.</th>
-              <th className="pb-1.5 px-2 text-right">Taxable Amount.</th>
-              <th className="pb-1.5 px-2 text-right">CGST.</th>
-              <th className="pb-1.5 px-2.5 text-right">Total.</th>
-            </tr>
-          </thead>
+ <tr className="bg-[#F3F5F8] text-slate-900 font-bold border-t border-slate-200 border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">Sr.</th>
+ <th className="py-2.5 sm:py-3 px-2 text-left">SKU.</th>
+ <th className="py-2.5 sm:py-3 px-2 text-left w-20">Qty.</th>
+ <th className="py-2.5 sm:py-3 px-2 text-left w-24">Rate.</th>
+ <th className="py-2.5 sm:py-3 px-2 text-left w-24">Disc.</th>
+ <th className="py-2.5 sm:py-3 px-2 text-left w-24">SGST.</th>
+ <th className="py-2.5 sm:py-3 px-2.5 text-left w-28"></th>
+ </tr>
+ <tr className="bg-[#F3F5F8] text-slate-900 font-bold border-b border-slate-200 text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="pb-1.5 px-2.5 text-left py-2.5 sm:py-3"></th>
+ <th className="pb-1.5 px-2 text-left py-2.5 sm:py-3">HSN.</th>
+ <th className="pb-1.5 px-2 text-left py-2.5 sm:py-3"></th>
+ <th className="pb-1.5 px-2 text-left py-2.5 sm:py-3">Gross Amt.</th>
+ <th className="pb-1.5 px-2 text-left py-2.5 sm:py-3">Taxable Amount.</th>
+ <th className="pb-1.5 px-2 text-left py-2.5 sm:py-3">CGST.</th>
+ <th className="pb-1.5 px-2.5 text-left py-2.5 sm:py-3">Total.</th>
+ </tr>
+ </thead>
           <tbody>
             {items.length === 0 ? (
               <tr>
@@ -276,10 +276,10 @@ export function PurchaseInvoiceSheet({
               items.map((item, idx) => (
                 <React.Fragment key={item.id || idx}>
                   <tr className="border-t border-slate-200">
-                    <td className="pt-2.5 pb-0.5 px-2.5 align-top text-slate-700">
+                    <td className="pt-2.5 pb-0.5 px-2.5 align-top text-slate-700 text-left">
                       {item.itemNo || idx + 1}
                     </td>
-                    <td className="pt-2.5 pb-0.5 px-2 align-top">
+                    <td className="pt-2.5 pb-0.5 px-2 align-top text-left">
                       <div className="font-semibold text-slate-900">
                         {item.particular || item.sku}
                       </div>
@@ -289,34 +289,34 @@ export function PurchaseInvoiceSheet({
                         </div>
                       )}
                     </td>
-                    <td className="pt-2.5 pb-0.5 px-2 text-right align-top text-slate-800">
+                    <td className="pt-2.5 pb-0.5 px-2 text-left align-top text-slate-800">
                       {formatQty(item.quantity)}
                     </td>
-                    <td className="pt-2.5 pb-0.5 px-2 text-right align-top text-slate-800">
+                    <td className="pt-2.5 pb-0.5 px-2 text-left align-top text-slate-800">
                       {formatCurrency(item.rate)} ₹
                     </td>
-                    <td className="pt-2.5 pb-0.5 px-2 text-right align-top text-slate-800">
+                    <td className="pt-2.5 pb-0.5 px-2 text-left align-top text-slate-800">
                       {formatCurrency(item.discountAmount)} ₹
                     </td>
-                    <td className="pt-2.5 pb-0.5 px-2 text-right align-top text-slate-800">
+                    <td className="pt-2.5 pb-0.5 px-2 text-left align-top text-slate-800">
                       {formatCurrency(item.sgstAmount)} ₹
                     </td>
-                    <td className="pt-2.5 pb-0.5 px-2.5 text-right align-top"></td>
+                    <td className="pt-2.5 pb-0.5 px-2.5 text-left align-top"></td>
                   </tr>
                   <tr className="border-b border-slate-200">
-                    <td className="pt-0.5 pb-2 px-2.5"></td>
-                    <td className="pt-0.5 pb-2 px-2 text-slate-700">{item.hsn || "-"}</td>
-                    <td className="pt-0.5 pb-2 px-2"></td>
-                    <td className="pt-0.5 pb-2 px-2 text-right font-bold text-slate-900">
+                    <td className="pt-0.5 pb-2 px-2.5 text-left"></td>
+                    <td className="pt-0.5 pb-2 px-2 text-slate-700 text-left">{item.hsn || "-"}</td>
+                    <td className="pt-0.5 pb-2 px-2 text-left"></td>
+                    <td className="pt-0.5 pb-2 px-2 text-left font-bold text-slate-900">
                       {formatCurrency(item.amount)} ₹
                     </td>
-                    <td className="pt-0.5 pb-2 px-2 text-right font-bold text-slate-900">
+                    <td className="pt-0.5 pb-2 px-2 text-left font-bold text-slate-900">
                       {formatCurrency(item.taxableAmount)} ₹
                     </td>
-                    <td className="pt-0.5 pb-2 px-2 text-right text-slate-800">
+                    <td className="pt-0.5 pb-2 px-2 text-left text-slate-800">
                       {formatCurrency(item.cgstAmount)} ₹
                     </td>
-                    <td className="pt-0.5 pb-2 px-2.5 text-right font-bold text-slate-900">
+                    <td className="pt-0.5 pb-2 px-2.5 text-left font-bold text-slate-900">
                       {formatCurrency(item.total)} ₹
                     </td>
                   </tr>
@@ -423,7 +423,7 @@ export function PurchaseInvoiceSheet({
                 <img
                   src={company.signatureUrl}
                   alt="Signature"
-                  className="h-10 mx-auto object-contain"
+                  className="h-10 sm:h-11 mx-auto object-contain"
                 />
               </div>
             ) : (

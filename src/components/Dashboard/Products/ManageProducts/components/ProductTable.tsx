@@ -249,51 +249,51 @@ export default function ProductTable({
     <div className={tableWrapperClassName || "w-full min-w-0"}>
       <table className="w-full min-w-[1250px] border-collapse text-left font-sans">
         <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] border-b border-[#F5E6BE] dark:border-white/[0.08] dark:text-[#E8C16D] select-none shadow-xs">
-          <tr>
-            <th className="px-4 py-3.5 text-center w-12">
-              <div className="flex items-center justify-center">
-                <input aria-label="Select all products on this page"
-                  type="checkbox"
-                  checked={isAllCurrentPageSelected}
-                  ref={(el) => {
-                    if (el) el.indeterminate = isSomeCurrentPageSelected;
-                  }}
-                  onChange={() => onToggleSelectAll?.()}
-                  className="h-4 w-4 rounded border-slate-300 text-[#0A0E1A] accent-[#0A0E1A] dark:accent-[#F5C451] cursor-pointer focus:ring-[#E8C16D] focus:ring-offset-0 transition"
-                  title="Select all products on this page"
-                />
-              </div>
-            </th>
+ <tr>
+ <th className="px-4 py-2.5 sm:py-3 text-left w-12">
+ <div className="flex items-center justify-start">
+ <input aria-label="Select all products on this page"
+ type="checkbox"
+ checked={isAllCurrentPageSelected}
+ ref={(el) => {
+ if (el) el.indeterminate = isSomeCurrentPageSelected;
+ }}
+ onChange={() => onToggleSelectAll?.()}
+ className="h-4 w-4 rounded border-slate-300 text-[#0A0E1A] accent-[#0A0E1A] dark:accent-[#F5C451] cursor-pointer focus:ring-[#E8C16D] focus:ring-offset-0 transition"
+ title="Select all products on this page"
+ />
+ </div>
+ </th>
 
-            <th className="px-4 py-3.5 text-center font-semibold min-w-[240px]">
-              Product Details
-            </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold min-w-[240px]">
+ Product Details
+ </th>
 
-            <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap w-[150px]">
-              Master SKU
-            </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-[150px]">
+ Master SKU
+ </th>
 
-            <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap w-[130px]">
-              Brand & Unit
-            </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-[130px]">
+ Brand & Unit
+ </th>
 
-            <th className="px-4 py-3.5 text-center font-semibold min-w-[200px]">
-              Category
-            </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold min-w-[200px]">
+ Category
+ </th>
 
-            <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap w-28">
-              Status
-            </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-28">
+ Status
+ </th>
 
-            <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap w-20">
-              Actions
-            </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-20">
+ Actions
+ </th>
 
-            <th className="px-4 py-3.5 text-center font-semibold whitespace-nowrap w-20">
-              Variants
-            </th>
-          </tr>
-        </thead>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-20">
+ Variants
+ </th>
+ </tr>
+ </thead>
 
         <tbody className="divide-y divide-[#E7E0D2] bg-white text-xs sm:text-sm font-sans dark:divide-white/[0.06] dark:bg-[#0F1626]">
           {products.map((product) => {
@@ -307,8 +307,8 @@ export default function ProductTable({
                       : "hover:bg-slate-50/80 dark:hover:bg-white/[0.06]"
                   }`}
                 >
-                  <td className="px-4 py-3.5 text-center w-12 align-middle">
-                    <div className="flex items-center justify-center">
+                  <td className="px-4 py-3.5 text-left w-12 align-middle">
+                    <div className="flex items-center justify-start">
                       <input aria-label="Select item"
                         type="checkbox"
                         checked={isSelected}
@@ -320,13 +320,13 @@ export default function ProductTable({
                   </td>
 
                   {/* Product Details (Name, SKU, Description, Party) */}
-                  <td className="px-4 py-3.5 align-middle text-center min-w-[240px]">
-                    <div className="flex flex-col items-center">
-                      <p className="font-bold text-[#0A0E1A] truncate dark:text-white text-center" title={product.productName}>
+                  <td className="px-4 py-3.5 align-middle text-left min-w-[240px]">
+                    <div className="flex flex-col items-start">
+                      <p className="font-bold text-[#0A0E1A] truncate dark:text-white text-left" title={product.productName}>
                         {product.productName}
                       </p>
 
-                      <div className="mt-1 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px]">
+                      <div className="mt-1 flex flex-wrap items-center justify-start gap-x-2.5 gap-y-1 text-[11px]">
                         {product.sku && (
                           <span className="inline-flex items-center gap-1 font-mono text-slate-500 dark:text-slate-400">
                             <span className="text-slate-400 dark:text-slate-500 font-normal">SKU:</span>
@@ -390,20 +390,20 @@ export default function ProductTable({
                   </td>
 
                   {/* Master SKU */}
-                  <td className="px-4 py-3.5 align-middle text-center whitespace-nowrap w-[150px]">
+                  <td className="px-4 py-3.5 align-middle text-left whitespace-nowrap w-[150px]">
                     <span className="font-semibold text-slate-900 font-mono dark:text-slate-200">
                       {product.masterSku}
                     </span>
                   </td>
 
                   {/* Brand & Unit */}
-                  <td className="px-4 py-3.5 align-middle text-center whitespace-nowrap w-[130px]">
-                    <div className="flex flex-col items-center">
-                      <span className="font-medium text-slate-800 dark:text-slate-200 text-center">
+                  <td className="px-4 py-3.5 align-middle text-left whitespace-nowrap w-[130px]">
+                    <div className="flex flex-col items-start">
+                      <span className="font-medium text-slate-800 dark:text-slate-200 text-left">
                         {product.brand || "No Brand"}
                       </span>
                       {product.unit && (
-                        <p className="text-[11px] text-slate-400 dark:text-slate-500 text-center">
+                        <p className="text-[11px] text-slate-400 dark:text-slate-500 text-left">
                           Unit: {product.unit}
                         </p>
                       )}
@@ -411,12 +411,12 @@ export default function ProductTable({
                   </td>
 
                   {/* Category & Attributes */}
-                  <td className="px-4 py-3.5 align-middle text-center min-w-[200px]">
-                    <div className="flex flex-col items-center">
-                      <span className="font-semibold text-slate-800 dark:text-slate-200 text-center">
+                  <td className="px-4 py-3.5 align-middle text-left min-w-[200px]">
+                    <div className="flex flex-col items-start">
+                      <span className="font-semibold text-slate-800 dark:text-slate-200 text-left">
                         {product.category}
                       </span>
-                      <div className="mt-1 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+                      <div className="mt-1 flex flex-wrap items-center justify-start gap-x-2.5 gap-y-1">
                         {getProductAttributeItems(product).map((attr, idx) => {
                           const hasValues = attr.values.length > 0;
                           return (
@@ -439,15 +439,15 @@ export default function ProductTable({
                     </div>
                   </td>
 
-                  <td className="px-4 py-3.5 align-middle text-center whitespace-nowrap w-28">
-                    <div className="flex items-center justify-center">
+                  <td className="px-4 py-3.5 align-middle text-left whitespace-nowrap w-28">
+                    <div className="flex items-center justify-start">
                       <ProductStatusBadge isActive={product.isActive} />
                     </div>
                   </td>
 
                   {/* Actions */}
-                  <td className="px-4 py-3.5 align-middle text-center whitespace-nowrap w-20">
-                    <div className="flex items-center justify-center">
+                  <td className="px-4 py-3.5 align-middle text-left whitespace-nowrap w-20">
+                    <div className="flex items-center justify-start">
                       <ProductActionMenu
                         product={product}
 
@@ -459,8 +459,8 @@ export default function ProductTable({
                   </td>
 
                   {/* Variants */}
-                  <td className="px-4 py-3.5 align-middle text-center whitespace-nowrap w-20">
-                    <div className="flex items-center justify-center">
+                  <td className="px-4 py-3.5 align-middle text-left whitespace-nowrap w-20">
+                    <div className="flex items-center justify-start">
                       <button
                         type="button"
                         onClick={() => onVariantToggle(product)}

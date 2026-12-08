@@ -299,48 +299,48 @@ export default function ViewChallanModal({
 
             <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E8C16D]/50 dark:border-[#E8C16D]/30 bg-white dark:bg-[#0F1626] shadow-xs">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[#6A4D1D] dark:text-white font-bold">
-                    <tr>
-                      <th className="px-4 py-3 text-center w-12 font-bold uppercase tracking-wider">
-                        #
-                      </th>
-                      <th className="px-4 py-3 font-bold uppercase tracking-wider">
-                        Particulars SKU
-                      </th>
-                      <th className="px-4 py-3 font-bold uppercase tracking-wider">
-                        Particulars Name
-                      </th>
-                      {isPurchase && (
-                        <>
-                          <th className="px-4 py-3 font-bold uppercase tracking-wider">
-                            Lot No
-                          </th>
-                          <th className="px-4 py-3 font-bold uppercase tracking-wider">
-                            Party Challan No
-                          </th>
-                          <th className="px-4 py-3 text-center font-bold uppercase tracking-wider">
-                            Ordered
-                          </th>
-                          <th className="px-4 py-3 text-center font-bold uppercase tracking-wider">
-                            Received
-                          </th>
-                        </>
-                      )}
-                      {!isPurchase && (
-                        <th className="px-4 py-3 text-center font-bold uppercase tracking-wider">
-                          Dispatched Qty
-                        </th>
-                      )}
-                      <th className="px-4 py-3 text-right font-bold uppercase tracking-wider">
-                        Rate (₹)
-                      </th>
-                      <th className="px-4 py-3 text-right font-bold uppercase tracking-wider">
-                        Amount (₹)
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.04]">
+                <table className="w-full text-left text-xs border-collapse font-sans">
+                  <thead className="bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[#6A4D1D] dark:text-white font-bold">
+ <tr>
+ <th className="px-4 py-2.5 sm:py-3 text-left w-12 font-bold tracking-wider">
+ #
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 font-bold tracking-wider text-left">
+ Particulars SKU
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 font-bold tracking-wider text-left">
+ Particulars Name
+ </th>
+ {isPurchase && (
+ <>
+ <th className="px-4 py-2.5 sm:py-3 font-bold tracking-wider text-left">
+ Lot No
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 font-bold tracking-wider text-left">
+ Party Challan No
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Ordered
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Received
+ </th>
+ </>
+ )}
+ {!isPurchase && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Dispatched Qty
+ </th>
+ )}
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Rate (₹)
+ </th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Amount (₹)
+ </th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                     {challan.items && challan.items.length > 0 ? (
                       challan.items.map((item: any, idx: number) => {
                         const itemQty = isPurchase ? item.receivedQty : item.quantity;
@@ -359,13 +359,13 @@ export default function ViewChallanModal({
                                 : "bg-white dark:bg-[#0F1626]"
                               }`}
                           >
-                            <td className="px-4 py-3 text-center text-slate-400 font-mono">
+                            <td className="px-4 py-3 text-left text-slate-400 font-mono">
                               {item.itemNo || idx + 1}
                             </td>
-                            <td className="px-4 py-3 font-mono font-bold text-[#B88728] dark:text-[#E8C16D]">
+                            <td className="px-4 py-3 font-mono font-bold text-[#B88728] dark:text-[#E8C16D] text-left">
                               {item.sku}
                             </td>
-                            <td className="px-4 py-3 font-medium text-slate-800 dark:text-slate-200">
+                            <td className="px-4 py-3 font-medium text-slate-800 dark:text-slate-200 text-left">
                               {item.name || "-"}
                               {(item.size || item.soNo) && (
                                 <div className="text-[10px] text-slate-400 font-mono">
@@ -381,16 +381,16 @@ export default function ViewChallanModal({
 
                             {isPurchase && (
                               <>
-                                <td className="px-4 py-3 font-mono font-semibold text-slate-800 dark:text-slate-200">
+                                <td className="px-4 py-3 font-mono font-semibold text-slate-800 dark:text-slate-200 text-left">
                                   {item.lotNo || (challan as any)?.lotNo || "-"}
                                 </td>
-                                <td className="px-4 py-3 font-mono text-slate-600 dark:text-slate-400">
+                                <td className="px-4 py-3 font-mono text-slate-600 dark:text-slate-400 text-left">
                                   {item.partyChallanNo || "-"}
                                 </td>
-                                <td className="px-4 py-3 text-center text-slate-600 dark:text-slate-300 font-semibold">
+                                <td className="px-4 py-3 text-left text-slate-600 dark:text-slate-300 font-semibold">
                                   {item.orderedQty || 0}
                                 </td>
-                                <td className="px-4 py-3 text-center">
+                                <td className="px-4 py-3 text-left">
                                   <span className="inline-flex items-center justify-center min-w-[28px] px-3.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/50 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                                     {item.receivedQty}
                                   </span>
@@ -399,17 +399,17 @@ export default function ViewChallanModal({
                             )}
 
                             {!isPurchase && (
-                              <td className="px-4 py-3 text-center">
+                              <td className="px-4 py-3 text-left">
                                 <span className="inline-flex items-center justify-center min-w-[28px] px-3.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/50 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                                   {item.quantity}
                                 </span>
                               </td>
                             )}
 
-                            <td className="px-4 py-3 text-right font-mono font-medium text-slate-700 dark:text-slate-300">
+                            <td className="px-4 py-3 text-left font-mono font-medium text-slate-700 dark:text-slate-300">
                               ₹{(Number(item.rate) || 0).toLocaleString()}
                             </td>
-                            <td className="px-4 py-3 text-right font-mono font-bold text-slate-900 dark:text-white">
+                            <td className="px-4 py-3 text-left font-mono font-bold text-slate-900 dark:text-white">
                               ₹{itemAmt.toLocaleString()}
                             </td>
                           </tr>
@@ -469,7 +469,7 @@ export default function ViewChallanModal({
             <button
               type="button"
               onClick={handlePrint}
-              className="h-10 px-5 text-xs font-bold rounded-full border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-[#0A0E1A] dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] active:scale-[0.98] transition-all cursor-pointer flex items-center gap-2"
+              className="h-10 sm:h-11 px-5 text-xs font-bold rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-[#0A0E1A] dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] active:scale-[0.98] transition-all cursor-pointer flex items-center gap-2"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>Print</span>
@@ -482,7 +482,7 @@ export default function ViewChallanModal({
                   onClose();
                   onEdit(challan);
                 }}
-                className="h-10 px-6 bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] rounded-full font-bold text-xs shadow-xs hover:shadow-md active:scale-[0.98] transition-all cursor-pointer"
+                className="h-10 sm:h-11 px-6 bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] rounded-2xl font-bold text-xs shadow-xs hover:shadow-md active:scale-[0.98] transition-all cursor-pointer"
               >
                 Edit Challan
               </button>
@@ -491,7 +491,7 @@ export default function ViewChallanModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-10 px-6 text-xs font-bold rounded-full border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-[#0A0E1A] dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] active:scale-[0.98] transition-all cursor-pointer"
+              className="h-10 sm:h-11 px-6 text-xs font-bold rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-[#0A0E1A] dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.08] active:scale-[0.98] transition-all cursor-pointer"
             >
               Close
             </button>

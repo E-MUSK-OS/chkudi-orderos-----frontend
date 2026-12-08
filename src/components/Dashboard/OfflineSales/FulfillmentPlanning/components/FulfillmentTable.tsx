@@ -150,86 +150,86 @@ export default function FulfillmentTable({
   return (
     <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-hidden shadow-sm">
       <div ref={scrollContainerRef} className="overflow-x-auto custom-scrollbar">
-        <table className="w-full min-w-[1050px] text-left border-collapse text-xs">
-          <thead className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F1E8D0] dark:border-white/[0.08] text-[#6A4D1D] dark:text-[#E8C16D] font-bold uppercase tracking-wider text-[11px]">
-            <tr>
-              <th className="py-3.5 px-3 text-center w-12">No.</th>
-              <th className="py-3.5 px-2 text-center w-10">
-                <input
-                  type="checkbox"
-                  checked={allVisibleSelected}
-                  onChange={toggleAllVisible}
-                  aria-label="Select all rows"
-                  className="h-3.5 w-3.5 rounded border-slate-300 dark:border-white/20 accent-[#E8C16D] cursor-pointer align-middle"
-                />
-              </th>
-              {isColVisible("date") && (
-                <th
-                  className="py-3.5 px-3 cursor-pointer select-none whitespace-nowrap"
-                  onClick={() => handleSort("orderDate")}
-                >
-                  Date.
-                </th>
-              )}
-              {isColVisible("orderNo") && (
-                <th
-                  className="py-3.5 px-3 cursor-pointer select-none whitespace-nowrap"
-                  onClick={() => handleSort("orderNo")}
-                >
-                  Order No.
-                </th>
-              )}
-              {isColVisible("party") && (
-                <th
-                  className="py-3.5 px-3 cursor-pointer select-none whitespace-nowrap"
-                  onClick={() => handleSort("partyName")}
-                >
-                  Party.
-                </th>
-              )}
-              {isColVisible("contactNo") && (
-                <th className="py-3.5 px-3 whitespace-nowrap">Contact No.</th>
-              )}
-              {isColVisible("orderQty") && (
-                <th
-                  className="py-3.5 px-3 text-right cursor-pointer select-none whitespace-nowrap"
-                  onClick={() => handleSort("orderQty")}
-                >
-                  Order Qty.
-                </th>
-              )}
-              {isColVisible("deliveredQty") && (
-                <th className="py-3.5 px-3 text-right whitespace-nowrap">
-                  Delivered Qty.
-                </th>
-              )}
-              {isColVisible("pendingQty") && (
-                <th className="py-3.5 px-3 text-right whitespace-nowrap">
-                  Pending Qty.
-                </th>
-              )}
-              {isColVisible("totalAmount") && (
-                <th
-                  className="py-3.5 px-3 text-right cursor-pointer select-none whitespace-nowrap"
-                  onClick={() => handleSort("totalAmount")}
-                >
-                  Total Amount.
-                </th>
-              )}
-              {isColVisible("expDeliveryDate") && (
-                <th className="py-3.5 px-3 whitespace-nowrap">
-                  Exp. Delivery Date.
-                </th>
-              )}
-              {isColVisible("status") && (
-                <th className="py-3.5 px-3 text-center whitespace-nowrap">
-                  Status.
-                </th>
-              )}
-            </tr>
-          </thead>
+        <table className="w-full min-w-[1050px] text-left border-collapse text-xs font-sans">
+          <thead className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[#6A4D1D] dark:text-[#E8C16D] font-bold tracking-wider text-xs sm:text-sm">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
+ <th className="py-2.5 sm:py-3 px-2 text-left w-10">
+ <input
+ type="checkbox"
+ checked={allVisibleSelected}
+ onChange={toggleAllVisible}
+ aria-label="Select all rows"
+ className="h-3.5 w-3.5 rounded border-slate-300 dark:border-white/20 accent-[#E8C16D] cursor-pointer align-middle"
+ />
+ </th>
+ {isColVisible("date") && (
+ <th
+ className="py-2.5 sm:py-3 px-3 cursor-pointer select-none whitespace-nowrap text-left"
+ onClick={() => handleSort("orderDate")}
+ >
+ Date.
+ </th>
+ )}
+ {isColVisible("orderNo") && (
+ <th
+ className="py-2.5 sm:py-3 px-3 cursor-pointer select-none whitespace-nowrap text-left"
+ onClick={() => handleSort("orderNo")}
+ >
+ Order No.
+ </th>
+ )}
+ {isColVisible("party") && (
+ <th
+ className="py-2.5 sm:py-3 px-3 cursor-pointer select-none whitespace-nowrap text-left"
+ onClick={() => handleSort("partyName")}
+ >
+ Party.
+ </th>
+ )}
+ {isColVisible("contactNo") && (
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap text-left">Contact No.</th>
+ )}
+ {isColVisible("orderQty") && (
+ <th
+ className="py-2.5 sm:py-3 px-3 text-left cursor-pointer select-none whitespace-nowrap"
+ onClick={() => handleSort("orderQty")}
+ >
+ Order Qty.
+ </th>
+ )}
+ {isColVisible("deliveredQty") && (
+ <th className="py-2.5 sm:py-3 px-3 text-left whitespace-nowrap">
+ Delivered Qty.
+ </th>
+ )}
+ {isColVisible("pendingQty") && (
+ <th className="py-2.5 sm:py-3 px-3 text-left whitespace-nowrap">
+ Pending Qty.
+ </th>
+ )}
+ {isColVisible("totalAmount") && (
+ <th
+ className="py-2.5 sm:py-3 px-3 text-left cursor-pointer select-none whitespace-nowrap"
+ onClick={() => handleSort("totalAmount")}
+ >
+ Total Amount.
+ </th>
+ )}
+ {isColVisible("expDeliveryDate") && (
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap text-left">
+ Exp. Delivery Date.
+ </th>
+ )}
+ {isColVisible("status") && (
+ <th className="py-2.5 sm:py-3 px-3 text-left whitespace-nowrap">
+ Status.
+ </th>
+ )}
+ </tr>
+ </thead>
 
-          <tbody className="divide-y divide-[#F1E8D0]/60 dark:divide-white/[0.06]">
+          <tbody className="divide-y divide-[#F1E8D0]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {loading ? (
               <tr>
                 <td colSpan={visibleColCount} className="py-12 text-center text-slate-400">
@@ -263,10 +263,10 @@ export default function FulfillmentTable({
                     key={so.id}
                     className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.02] transition-colors"
                   >
-                    <td className="py-3 px-3 text-center font-mono font-bold text-slate-500 dark:text-slate-400">
+                    <td className="py-3 px-3 text-left font-mono font-bold text-slate-500 dark:text-slate-400">
                       {rowNum}
                     </td>
-                    <td className="py-3 px-2 text-center">
+                    <td className="py-3 px-2 text-left">
                       <input
                         type="checkbox"
                         checked={selectedIds.includes(so.id)}
@@ -276,54 +276,54 @@ export default function FulfillmentTable({
                       />
                     </td>
                     {isColVisible("date") && (
-                      <td className="py-3 px-3 whitespace-nowrap font-mono text-slate-600 dark:text-slate-300">
+                      <td className="py-3 px-3 whitespace-nowrap font-mono text-slate-600 dark:text-slate-300 text-left">
                         {formatDate(so.orderDate)}
                       </td>
                     )}
                     {isColVisible("orderNo") && (
-                      <td className="py-3 px-3 whitespace-nowrap">
+                      <td className="py-3 px-3 whitespace-nowrap text-left">
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40">
                           {so.orderNo}
                         </span>
                       </td>
                     )}
                     {isColVisible("party") && (
-                      <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                      <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap text-left">
                         {so.party?.partyName || so.partyName}
                       </td>
                     )}
                     {isColVisible("contactNo") && (
-                      <td className="py-3 px-3 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      <td className="py-3 px-3 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap text-left">
                         {so.contactNo || so.party?.phone || "-"}
                       </td>
                     )}
                     {isColVisible("orderQty") && (
-                      <td className="py-3 px-3 text-right font-mono font-bold text-slate-800 dark:text-white whitespace-nowrap">
+                      <td className="py-3 px-3 text-left font-mono font-bold text-slate-800 dark:text-white whitespace-nowrap">
                         {Number(so.orderQty || 0).toFixed(2)}
                       </td>
                     )}
                     {isColVisible("deliveredQty") && (
-                      <td className="py-3 px-3 text-right font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      <td className="py-3 px-3 text-left font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
                         {Number(so.deliveredQty || 0).toFixed(2)}
                       </td>
                     )}
                     {isColVisible("pendingQty") && (
-                      <td className="py-3 px-3 text-right font-mono font-bold text-slate-800 dark:text-white whitespace-nowrap">
+                      <td className="py-3 px-3 text-left font-mono font-bold text-slate-800 dark:text-white whitespace-nowrap">
                         {Number(so.pendingQty || 0).toFixed(2)}
                       </td>
                     )}
                     {isColVisible("totalAmount") && (
-                      <td className="py-3 px-3 text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                      <td className="py-3 px-3 text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                         ₹ {Number(so.totalAmount || 0).toFixed(2)}
                       </td>
                     )}
                     {isColVisible("expDeliveryDate") && (
-                      <td className="py-3 px-3 whitespace-nowrap font-mono text-slate-600 dark:text-slate-300">
+                      <td className="py-3 px-3 whitespace-nowrap font-mono text-slate-600 dark:text-slate-300 text-left">
                         {formatDate(so.expDeliveryDate)}
                       </td>
                     )}
                     {isColVisible("status") && (
-                      <td className="py-3 px-3 text-center whitespace-nowrap">
+                      <td className="py-3 px-3 text-left whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() =>
@@ -346,44 +346,44 @@ export default function FulfillmentTable({
           </tbody>
 
           {showAggregations && (
-            <tfoot className="border-t border-[#E8C16D]/40 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold">
+            <tfoot className="border-t border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold">
               <tr>
-                <td className="py-2.5 px-3" />
-                <td className="py-2.5 px-2" />
+                <td className="py-3 sm:py-3.5.5 px-3 text-left" />
+                <td className="py-3 sm:py-3.5.5 px-2 text-left" />
                 {isColVisible("date") && (
-                  <td className="py-2.5 px-3 text-slate-500 dark:text-slate-400">
+                  <td className="py-3 sm:py-3.5.5 px-3 text-slate-500 dark:text-slate-400 text-left">
                     Total. {sortedData.length}
                   </td>
                 )}
-                {isColVisible("orderNo") && <td className="py-2.5 px-3" />}
-                {isColVisible("party") && <td className="py-2.5 px-3" />}
+                {isColVisible("orderNo") && <td className="py-3 sm:py-3.5.5 px-3 text-left" />}
+                {isColVisible("party") && <td className="py-3 sm:py-3.5.5 px-3 text-left" />}
                 {isColVisible("contactNo") && (
-                  <td className="py-2.5 px-3 text-right text-slate-500 dark:text-slate-400">
+                  <td className="py-3 sm:py-3.5.5 px-3 text-left text-slate-500 dark:text-slate-400">
                     Sum.
                   </td>
                 )}
                 {isColVisible("orderQty") && (
-                  <td className="py-2.5 px-3 text-right font-mono text-slate-900 dark:text-white">
+                  <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono text-slate-900 dark:text-white">
                     {totalOrderQtySum.toFixed(2)}
                   </td>
                 )}
                 {isColVisible("deliveredQty") && (
-                  <td className="py-2.5 px-3 text-right font-mono text-slate-900 dark:text-white">
+                  <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono text-slate-900 dark:text-white">
                     {totalDeliveredQtySum.toFixed(2)}
                   </td>
                 )}
                 {isColVisible("pendingQty") && (
-                  <td className="py-2.5 px-3 text-right font-mono text-slate-900 dark:text-white">
+                  <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono text-slate-900 dark:text-white">
                     {totalPendingQtySum.toFixed(2)}
                   </td>
                 )}
                 {isColVisible("totalAmount") && (
-                  <td className="py-2.5 px-3 text-right font-mono text-[#B88728] dark:text-[#E8C16D]">
+                  <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono text-[#B88728] dark:text-[#E8C16D]">
                     {totalAmountSum.toFixed(2)}
                   </td>
                 )}
-                {isColVisible("expDeliveryDate") && <td className="py-2.5 px-3" />}
-                {isColVisible("status") && <td className="py-2.5 px-3" />}
+                {isColVisible("expDeliveryDate") && <td className="py-3 sm:py-3.5.5 px-3 text-left" />}
+                {isColVisible("status") && <td className="py-3 sm:py-3.5.5 px-3 text-left" />}
               </tr>
             </tfoot>
           )}

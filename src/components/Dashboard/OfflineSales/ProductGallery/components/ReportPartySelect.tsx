@@ -79,7 +79,7 @@ export default function ReportPartySelect({
       <button
         type="button"
         onClick={() => setOpen((p) => !p)}
-        className={`w-full h-9 px-2.5 rounded-xl border text-xs font-bold flex items-center justify-between gap-1.5 transition-all cursor-pointer ${
+        className={`w-full h-10 sm:h-11 px-2.5 rounded-2xl border text-xs font-bold flex items-center justify-between gap-1.5 transition-all cursor-pointer ${
           open
             ? "border-[#E8C16D] bg-[#FFF9EC] text-[#6A4D1D] dark:border-[#F5C451] dark:bg-[#1A160E] dark:text-[#F5C451]"
             : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50"

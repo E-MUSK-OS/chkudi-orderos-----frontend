@@ -197,7 +197,7 @@ export default function PreviewDialog({ open, onOpenChange, item }: Props) {
             variant="outline"
             fullWidth={false}
             onClick={() => onOpenChange(false)}
-            className="w-full sm:w-auto border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-50 dark:hover:bg-white/[0.04] rounded-xl sm:rounded-2xl px-5 h-10 sm:h-11 text-xs sm:text-sm"
+            className="w-full sm:w-auto border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-50 dark:hover:bg-white/[0.04] rounded-2xl px-5 h-10 sm:h-11 text-xs sm:text-sm"
           >
             Close
           </Button>
@@ -215,7 +215,7 @@ export default function PreviewDialog({ open, onOpenChange, item }: Props) {
                 fullWidth={false}
                 leftIcon={<Download size={16} />}
                 onClick={handleDownload}
-                className="w-full sm:w-auto bg-[#E8C16D] text-[#0A0E1A] font-bold hover:bg-[#d4af5a] shadow-sm rounded-xl sm:rounded-2xl px-5 h-10 sm:h-11 text-xs sm:text-sm"
+                className="w-full sm:w-auto bg-[#E8C16D] text-[#0A0E1A] font-bold hover:bg-[#d4af5a] shadow-sm rounded-2xl px-5 h-10 sm:h-11 text-xs sm:text-sm"
               >
                 Download
               </Button>

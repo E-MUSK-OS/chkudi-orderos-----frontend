@@ -337,7 +337,7 @@ export function PropertiesPanel({
             <div className="flex gap-2">
               <button
                 onClick={() => handleSettingsChange('colorMode', 'color')}
-                className={`flex-1 h-9 rounded-sm border text-xs font-medium transition-colors ${(settings.colorMode ?? 'color') === 'color'
+                className={`flex-1 h-10 sm:h-11 rounded-sm border text-xs font-medium transition-colors ${(settings.colorMode ?? 'color') === 'color'
                     ? 'bg-[#E8C16D] text-[#0A0E1A] border-[#E8C16D]'
                     : 'bg-transparent text-gray-300 border-stone-700 hover:border-stone-500'
                   }`}
@@ -346,7 +346,7 @@ export function PropertiesPanel({
               </button>
               <button
                 onClick={convertAllToMonochrome}
-                className={`flex-1 h-9 rounded-sm border text-xs font-medium transition-colors ${(settings.colorMode ?? 'color') === 'monochrome'
+                className={`flex-1 h-10 sm:h-11 rounded-sm border text-xs font-medium transition-colors ${(settings.colorMode ?? 'color') === 'monochrome'
                     ? 'bg-[#E8C16D] text-[#0A0E1A] border-[#E8C16D]'
                     : 'bg-transparent text-gray-300 border-stone-700 hover:border-stone-500'
                   }`}
@@ -688,7 +688,7 @@ export function PropertiesPanel({
               <label className="text-xs text-gray-400">X (mm)</label>
               <input aria-label="X (mm)"
                 type="number"
-                className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 sm:h-11 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                 value={selectedElement.x}
                 onChange={(e) => handleUpdate('x', Number(e.target.value))}
                 onBlur={handleCommit}
@@ -698,7 +698,7 @@ export function PropertiesPanel({
               <label className="text-xs text-gray-400">Y (mm)</label>
               <input aria-label="Y (mm)"
                 type="number"
-                className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 sm:h-11 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                 value={selectedElement.y}
                 onChange={(e) => handleUpdate('y', Number(e.target.value))}
                 onBlur={handleCommit}
@@ -709,7 +709,7 @@ export function PropertiesPanel({
               <input aria-label="Width (mm)"
                 type="number"
                 min={1}
-                className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 sm:h-11 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                 value={selectedElement.width}
                 onChange={(e) => handleUpdate('width', Math.max(1, Number(e.target.value)))}
                 onBlur={handleCommit}
@@ -720,7 +720,7 @@ export function PropertiesPanel({
               <input aria-label="Height (mm)"
                 type="number"
                 min={1}
-                className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 sm:h-11 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                 value={selectedElement.height}
                 onChange={(e) => handleUpdate('height', Math.max(1, Number(e.target.value)))}
                 onBlur={handleCommit}
@@ -830,7 +830,7 @@ export function PropertiesPanel({
                 <input aria-label="Font Size (pt)"
                   type="number"
                   min={1}
-                  className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
+                  className="w-full h-10 sm:h-11 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                   value={(selectedElement as TextElement).fontSize}
                   onChange={(e) => {
                     const val = Number(e.target.value);
@@ -895,14 +895,14 @@ export function PropertiesPanel({
                 <div className="flex items-center gap-2">
                   <input aria-label="Color"
                     type="color"
-                    className="w-9 h-9 border border-stone-800 p-0 rounded-sm"
+                    className="w-9 h-10 sm:h-11 border border-stone-800 p-0 rounded-sm"
                     value={(selectedElement as TextElement).color || '#000000'}
                     onChange={(e) => handleUpdate('color', e.target.value)}
                     onBlur={handleCommit}
                   />
                   <input aria-label="Color"
                     type="text"
-                    className="flex-1 h-9 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] text-xs"
+                    className="flex-1 h-10 sm:h-11 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] text-xs"
                     value={(selectedElement as TextElement).color || '#000000'}
                     onChange={(e) => handleUpdate('color', e.target.value)}
                     onBlur={handleCommit}
@@ -914,7 +914,7 @@ export function PropertiesPanel({
                 <input aria-label="Max Lines"
                   type="number"
                   min={0}
-                  className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] text-sm"
+                  className="w-full h-10 sm:h-11 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] text-sm"
                   value={(selectedElement as TextElement).maxLines || 0}
                   onChange={(e) => {
                     const val = Number(e.target.value) || undefined;
@@ -954,7 +954,7 @@ export function PropertiesPanel({
               <label className="text-xs text-gray-400">Value</label>
               <input aria-label="Value"
                 type="text"
-                className="w-full h-9 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 sm:h-11 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                 value={(selectedElement as BarcodeElement).content}
                 onChange={(e) => handleUpdate('content', e.target.value)}
                 onBlur={handleCommit}
@@ -1003,7 +1003,7 @@ export function PropertiesPanel({
                       type="number"
                       min={6}
                       max={36}
-                      className="w-full h-9 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
+                      className="w-full h-10 sm:h-11 px-2 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                       value={(selectedElement as BarcodeElement).fontSize || 10}
                       onChange={(e) => handleUpdate('fontSize', Number(e.target.value))}
                       onBlur={handleCommit}
@@ -1065,14 +1065,14 @@ export function PropertiesPanel({
                   <div className="flex items-center gap-2">
                     <input aria-label="Text Color"
                       type="color"
-                      className="w-9 h-9 border border-stone-800 p-0 rounded-sm"
+                      className="w-9 h-10 sm:h-11 border border-stone-800 p-0 rounded-sm"
                       value={(selectedElement as BarcodeElement).color || '#000000'}
                       onChange={(e) => handleUpdate('color', e.target.value)}
                       onBlur={handleCommit}
                     />
                     <input aria-label="Text Color"
                       type="text"
-                      className="flex-1 h-9 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
+                      className="flex-1 h-10 sm:h-11 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                       value={(selectedElement as BarcodeElement).color || '#000000'}
                       onChange={(e) => handleUpdate('color', e.target.value)}
                       onBlur={handleCommit}
@@ -1173,7 +1173,7 @@ export function PropertiesPanel({
                 <input aria-label="Or paste URL here"
                   type="text"
                   placeholder="Or paste URL here..."
-                  className="w-full h-9 px-3 bg-transparent text-gray-300 border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] text-xs truncate"
+                  className="w-full h-10 sm:h-11 px-3 bg-transparent text-gray-300 border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D] text-xs truncate"
                   value={(selectedElement as ImageElement).imageUrl}
                   onChange={(e) => handleUpdate('imageUrl', e.target.value)}
                   onBlur={handleCommit}
@@ -1226,7 +1226,7 @@ export function PropertiesPanel({
                 type="number"
                 min={0}
                 step={0.1}
-                className="w-full h-9 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 sm:h-11 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                 value={(selectedElement as ShapeElement).borderWidth}
                 onChange={(e) => handleUpdate('borderWidth', Number(e.target.value))}
                 onBlur={handleCommit}
@@ -1237,14 +1237,14 @@ export function PropertiesPanel({
               <div className="flex items-center gap-2">
                 <input aria-label="Stroke Color"
                   type="color"
-                  className="w-9 h-9 border border-stone-800 p-0 rounded-sm"
+                  className="w-9 h-10 sm:h-11 border border-stone-800 p-0 rounded-sm"
                   value={(selectedElement as ShapeElement).borderColor}
                   onChange={(e) => handleUpdate('borderColor', e.target.value)}
                   onBlur={handleCommit}
                 />
                 <input aria-label="Stroke Color"
                   type="text"
-                  className="flex-1 h-9 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
+                  className="flex-1 h-10 sm:h-11 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                   value={(selectedElement as ShapeElement).borderColor}
                   onChange={(e) => handleUpdate('borderColor', e.target.value)}
                   onBlur={handleCommit}
@@ -1257,14 +1257,14 @@ export function PropertiesPanel({
                 <div className="flex items-center gap-2">
                   <input aria-label="Fill Color"
                     type="color"
-                    className="w-9 h-9 border border-stone-800 p-0 rounded-sm"
+                    className="w-9 h-10 sm:h-11 border border-stone-800 p-0 rounded-sm"
                     value={(selectedElement as ShapeElement).fillColor || '#ffffff'}
                     onChange={(e) => handleUpdate('fillColor', e.target.value)}
                     onBlur={handleCommit}
                   />
                   <input aria-label="Fill Color"
                     type="text"
-                    className="flex-1 h-9 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
+                    className="flex-1 h-10 sm:h-11 px-3 bg-transparent text-white border border-stone-800 rounded-sm focus:outline-none focus:border-[#E8C16D]"
                     value={(selectedElement as ShapeElement).fillColor || ''}
                     placeholder="transparent"
                     onChange={(e) => handleUpdate('fillColor', e.target.value)}

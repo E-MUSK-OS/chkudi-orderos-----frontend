@@ -95,7 +95,7 @@ export default function GallerySelectedProductsSidebar({
                 className="flex items-center gap-2.5 rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/50 dark:bg-[#0B0F17] p-2"
               >
                 {/* Thumbnail */}
-                <div className="h-10 w-10 rounded-lg bg-white border border-slate-100 dark:border-white/[0.06] shrink-0 overflow-hidden flex items-center justify-center">
+                <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-white border border-slate-100 dark:border-white/[0.06] shrink-0 overflow-hidden flex items-center justify-center">
                   {card.imageUrl && !imgErrors[card.cardId] ? (
                     <img
                       src={card.imageUrl}
@@ -164,7 +164,7 @@ export default function GallerySelectedProductsSidebar({
           ]}
           dropDirection="up"
           className="flex-1 min-w-0"
-          buttonClassName="w-full h-9 px-2.5 rounded-xl text-[11px] font-bold"
+          buttonClassName="w-full h-10 sm:h-11 px-2.5 rounded-2xl text-[11px] font-bold"
           menuClassName="min-w-[180px]"
         />
 
@@ -172,7 +172,7 @@ export default function GallerySelectedProductsSidebar({
           type="button"
           disabled={updating || selectedCards.length === 0}
           onClick={onUpdatePrices}
-          className="h-9 px-3 rounded-xl text-xs font-bold border border-[#E8C16D]/60 bg-[#E8C16D] hover:bg-[#dfb458] text-[#0A0E1A] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-1 shrink-0 shadow-2xs"
+          className="h-10 sm:h-11 px-3 rounded-2xl text-xs font-bold border border-[#E8C16D]/60 bg-[#E8C16D] hover:bg-[#dfb458] text-[#0A0E1A] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-1 shrink-0 shadow-2xs"
         >
           {updating ? (
             <Loader2 size={13} className="animate-spin" />
@@ -185,7 +185,7 @@ export default function GallerySelectedProductsSidebar({
           disabled={selectedCards.length === 0}
           onClick={onExportPdf}
           title="Export Selected Products PDF"
-          className="h-9 px-3 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#131926] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-1.5 shrink-0 shadow-2xs"
+          className="h-10 sm:h-11 px-3 rounded-2xl text-xs font-bold border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#131926] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-1.5 shrink-0 shadow-2xs"
         >
           <FileText size={13} className="text-[#B88728] dark:text-[#F5C451]" />
           <span>PDF</span>

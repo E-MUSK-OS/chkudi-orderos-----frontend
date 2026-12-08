@@ -57,7 +57,7 @@ export default function LogoutModal({
           <div className="mt-6 grid grid-cols-2 gap-3">
             <button
               onClick={onClose}
-              className="h-11 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-white cursor-pointer"
+              className="h-11 rounded-2xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-white cursor-pointer"
             >
               Cancel
             </button>
@@ -65,7 +65,7 @@ export default function LogoutModal({
             <button
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="flex h-11 items-center justify-center gap-2 rounded-xl bg-red-600 text-xs sm:text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-50 dark:bg-gradient-to-r dark:from-rose-600 dark:to-rose-700 dark:shadow-[0_0_20px_rgba(244,63,94,0.3)] dark:hover:brightness-110 cursor-pointer"
+              className="flex h-11 items-center justify-center gap-2 rounded-2xl bg-red-600 text-xs sm:text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-50 dark:bg-gradient-to-r dark:from-rose-600 dark:to-rose-700 dark:shadow-[0_0_20px_rgba(244,63,94,0.3)] dark:hover:brightness-110 cursor-pointer"
             >
               <LogOut size={16} />
               {isLoggingOut ? "Logging out..." : "Logout"}

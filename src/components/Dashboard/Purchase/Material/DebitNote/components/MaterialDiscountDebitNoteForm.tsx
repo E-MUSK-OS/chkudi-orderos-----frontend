@@ -413,12 +413,12 @@ export default function MaterialDiscountDebitNoteForm({
   return (
     <div className="space-y-4 pb-6">
       {/* Top Header Bar */}
-      <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-5 py-3.5 shadow-sm">
+      <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+          <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0 space-y-1.5">
             <FileMinus2 className="w-5 h-5" />
           </div>
-          <h1 className="text-base sm:text-lg font-bold text-[#0A0E1A] dark:text-white tracking-tight">
+          <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
             Discount Debit Note [ Material &amp; Service ]
           </h1>
         </div>
@@ -427,13 +427,13 @@ export default function MaterialDiscountDebitNoteForm({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-4 rounded-full border border-[#E7E0D2] dark:border-[#E8C16D]/30 bg-white dark:bg-[#1A160E] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-[#E8C16D]/30 bg-white dark:bg-[#1A160E] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-[#262014] transition-all cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to List</span>
           </button>
 
-          <div className="h-9 px-4 inline-flex items-center rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold font-mono">
+          <div className="h-10 sm:h-11 px-4 inline-flex items-center rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold font-mono">
             {debitNoteNo}
           </div>
 
@@ -450,7 +450,7 @@ export default function MaterialDiscountDebitNoteForm({
           <button
             type="button"
             onClick={() => setPartyDrawerOpen(true)}
-            className="inline-flex items-center gap-2 h-9 px-4 rounded-full text-xs font-semibold border border-[#E8C16D]/50 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#E8C16D]/15 transition cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl text-xs font-semibold border border-[#E8C16D]/50 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#E8C16D]/15 transition cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>{selectedParty?.partyName || "Select Party"}</span>
@@ -473,7 +473,7 @@ export default function MaterialDiscountDebitNoteForm({
                 onChange={setInvoiceType}
                 options={invoiceTypeOptions}
                 placeholder="Select..."
-                buttonClassName="w-full justify-between h-9 px-3.5 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] font-semibold text-[#0A0E1A] dark:text-white"
+                buttonClassName="w-full justify-between h-10 sm:h-11 px-3.5 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] font-semibold text-[#0A0E1A] dark:text-white"
               />
             </div>
           </div>
@@ -487,7 +487,7 @@ export default function MaterialDiscountDebitNoteForm({
               value={partyBillNo}
               onChange={(e) => setPartyBillNo(e.target.value)}
               placeholder="Party Bill No"
-              className="w-44 h-9 px-3.5 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+              className="w-44 h-10 sm:h-11 px-3.5 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
             />
           </div>
         </div>
@@ -511,40 +511,40 @@ export default function MaterialDiscountDebitNoteForm({
       {/* Main Items Table + Tax Summary Container */}
       <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 shadow-sm space-y-4">
         <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[1320px]">
+          <table className="w-full text-left border-collapse min-w-[1320px] font-sans">
             <thead className="bg-[#FEFAEE] dark:bg-[#080B11]">
-              <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
-                <th className="py-3 px-3 whitespace-nowrap">No.</th>
-                <th className="py-3 px-3 whitespace-nowrap min-w-[190px]">Material.</th>
-                <th className="py-3 px-3 whitespace-nowrap w-24">HSN Code.</th>
-                <th className="py-3 px-3 whitespace-nowrap w-20 text-right">Qty.</th>
-                <th className="py-3 px-3 whitespace-nowrap w-16 text-center">Unit.</th>
-                <th className="py-3 px-3 whitespace-nowrap w-24 text-right">Rate.</th>
-                <th className="py-3 px-3 whitespace-nowrap w-24 text-right">Amt.</th>
-                <th className="py-3 px-3 whitespace-nowrap w-20 text-right">Disc %.</th>
-                <th className="py-3 px-3 whitespace-nowrap w-24 text-right">Disc Amt.</th>
-                <th className="py-3 px-3 whitespace-nowrap w-24 text-right">
-                  Taxable Amt.
-                </th>
-                <th className="py-3 px-3 whitespace-nowrap w-16 text-right">SGST %.</th>
-                <th className="py-3 px-3 whitespace-nowrap w-24 text-right">
-                  SGST Amt.
-                </th>
-                <th className="py-3 px-3 whitespace-nowrap w-16 text-right">CGST %.</th>
-                <th className="py-3 px-3 whitespace-nowrap w-24 text-right">
-                  CGST Amt.
-                </th>
-                <th className="py-3 px-3 whitespace-nowrap w-16 text-right">IGST %.</th>
-                <th className="py-3 px-3 whitespace-nowrap w-24 text-right">
-                  IGST Amt.
-                </th>
-                <th className="py-3 px-3 whitespace-nowrap w-24 text-right">
-                  Net Amt.
-                </th>
-                <th className="py-3 px-3 whitespace-nowrap w-12 text-center">Del.</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap min-w-[190px] text-left">Material.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-24 text-left">HSN Code.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-20 text-left">Qty.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-16 text-left">Unit.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-24 text-left">Rate.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-24 text-left">Amt.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-20 text-left">Disc %.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-24 text-left">Disc Amt.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-24 text-left">
+ Taxable Amt.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-16 text-left">SGST %.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-24 text-left">
+ SGST Amt.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-16 text-left">CGST %.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-24 text-left">
+ CGST Amt.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-16 text-left">IGST %.</th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-24 text-left">
+ IGST Amt.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-24 text-left">
+ Net Amt.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap w-12 text-left">Del.</th>
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
               {items.length === 0 ? (
                 <tr>
                   <td colSpan={18} className="py-16 text-center">
@@ -564,8 +564,8 @@ export default function MaterialDiscountDebitNoteForm({
               ) : (
                 items.map((row, idx) => (
                 <tr key={idx} className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]">
-                  <td className="py-2.5 px-2 font-mono text-slate-500">{idx + 1}</td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-2 font-mono text-slate-500 text-left">{idx + 1}</td>
+                  <td className="py-2.5 px-2 text-left">
                     <MaterialSkuDropdown
                       value={row.sku}
                       category=""
@@ -574,7 +574,7 @@ export default function MaterialDiscountDebitNoteForm({
                       onSelectCustom={(skuText) => updateRow(idx, { sku: skuText })}
                     />
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-2 text-left">
                     <input aria-label="HSN"
                       type="text"
                       value={row.hsnCode || ""}
@@ -583,7 +583,7 @@ export default function MaterialDiscountDebitNoteForm({
                       className="w-full h-8 px-2 text-xs rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-2 text-left">
                     <input aria-label="Enter number"
                       type="number"
                       min={0}
@@ -595,10 +595,10 @@ export default function MaterialDiscountDebitNoteForm({
                       className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </td>
-                  <td className="py-2.5 px-2 text-center text-slate-600 dark:text-slate-300 font-semibold">
+                  <td className="py-2.5 px-2 text-left text-slate-600 dark:text-slate-300 font-semibold">
                     {row.unit || "Pcs"}
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-2 text-left">
                     <input aria-label="Enter number"
                       type="number"
                       min={0}
@@ -610,10 +610,10 @@ export default function MaterialDiscountDebitNoteForm({
                       className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </td>
-                  <td className="py-2.5 px-2 text-right font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                  <td className="py-2.5 px-2 text-left font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">
                     ₹ {Number(row.amount || 0).toFixed(2)}
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-2 text-left">
                     <input aria-label="Enter number"
                       type="number"
                       min={0}
@@ -627,7 +627,7 @@ export default function MaterialDiscountDebitNoteForm({
                       className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-2 text-left">
                     <input aria-label="Enter number"
                       type="number"
                       min={0}
@@ -642,10 +642,10 @@ export default function MaterialDiscountDebitNoteForm({
                       className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </td>
-                  <td className="py-2.5 px-2 text-right font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                  <td className="py-2.5 px-2 text-left font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">
                     ₹ {Number(row.taxableAmount || 0).toFixed(2)}
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-2 text-left">
                     <input aria-label="Enter number"
                       type="number"
                       min={0}
@@ -659,10 +659,10 @@ export default function MaterialDiscountDebitNoteForm({
                       className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </td>
-                  <td className="py-2.5 px-2 text-right font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                  <td className="py-2.5 px-2 text-left font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
                     ₹ {Number(row.sgstAmount || 0).toFixed(2)}
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-2 text-left">
                     <input aria-label="Enter number"
                       type="number"
                       min={0}
@@ -676,10 +676,10 @@ export default function MaterialDiscountDebitNoteForm({
                       className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </td>
-                  <td className="py-2.5 px-2 text-right font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                  <td className="py-2.5 px-2 text-left font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
                     ₹ {Number(row.cgstAmount || 0).toFixed(2)}
                   </td>
-                  <td className="py-2.5 px-2">
+                  <td className="py-2.5 px-2 text-left">
                     <input aria-label="Enter number"
                       type="number"
                       min={0}
@@ -693,13 +693,13 @@ export default function MaterialDiscountDebitNoteForm({
                       className="w-full h-8 px-2 text-xs text-right font-mono rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </td>
-                  <td className="py-2.5 px-2 text-right font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                  <td className="py-2.5 px-2 text-left font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
                     ₹ {Number(row.igstAmount || 0).toFixed(2)}
                   </td>
-                  <td className="py-2.5 px-2 text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                  <td className="py-2.5 px-2 text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                     ₹ {Number(row.netAmount || 0).toFixed(2)}
                   </td>
-                  <td className="py-2.5 px-2 text-center">
+                  <td className="py-2.5 px-2 text-left">
                     <button
                       type="button"
                       onClick={() => removeRow(idx)}
@@ -858,7 +858,7 @@ export default function MaterialDiscountDebitNoteForm({
             value={remarks}
             onChange={(e) => setRemarks(e.target.value)}
             placeholder="Enter any remarks or notes here."
-            className="w-full max-w-xl h-9 px-3.5 text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+            className="w-full max-w-xl h-10 sm:h-11 px-3.5 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
           />
         </div>
 
@@ -871,7 +871,7 @@ export default function MaterialDiscountDebitNoteForm({
               type="text"
               readOnly
               value={preparedBy || "User"}
-              className="w-44 h-9 px-3.5 text-xs font-semibold rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-slate-50 dark:bg-[#080B11] text-slate-700 dark:text-slate-200 outline-none cursor-default"
+              className="w-44 h-10 sm:h-11 px-3.5 text-xs font-semibold rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-slate-50 dark:bg-[#080B11] text-slate-700 dark:text-slate-200 outline-none cursor-default"
             />
           </div>
 
@@ -879,7 +879,7 @@ export default function MaterialDiscountDebitNoteForm({
             type="button"
             disabled={saving}
             onClick={handleSave}
-            className="inline-flex items-center justify-center gap-2 h-9 px-6 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d9b25e] text-[#0A0E1A] shadow-sm transition disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-6 rounded-2xl text-xs font-bold bg-[#E8C16D] hover:bg-[#d9b25e] text-[#0A0E1A] shadow-sm transition disabled:opacity-60 cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{saving ? "Saving..." : "Save"}</span>

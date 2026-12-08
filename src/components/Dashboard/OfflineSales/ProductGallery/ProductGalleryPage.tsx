@@ -1046,14 +1046,19 @@ export default function ProductGalleryPage() {
     <DashboardLayout title="Product Gallery">
       <div className="space-y-4 sm:space-y-5 font-sans">
         {/* Top Header Card */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#EAE4D8] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 sm:px-7 py-3.5 sm:py-5 shadow-sm flex items-start sm:items-center justify-between gap-3">
-          <div className="space-y-1 min-w-0">
-            <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
-              Product Gallery
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Manage sales product gallery, filter & revise prices, print catalog, and build quick carts.
-            </p>
+        <section className="rounded-2xl sm:rounded-3xl border border-[#EAE4D8] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm flex items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Package className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+            </div>
+            <div className="min-w-0 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                Product Gallery
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Manage sales product gallery, filter & revise prices, print catalog, and build quick carts.
+              </p>
+            </div>
           </div>
 
           {/* Top-Right Menu Icon -> Sales Report & Collection Report (img-1) */}
@@ -1063,7 +1068,7 @@ export default function ProductGalleryPage() {
               onClick={() => setReportsMenuOpen((p) => !p)}
               title="Reports"
               aria-label="Open Reports Menu"
-              className={`h-9.5 w-9.5 sm:h-10 sm:w-10 rounded-full border flex items-center justify-center transition-all cursor-pointer shadow-xs ${reportsMenuOpen
+              className={`h-10 sm:h-11.5 w-9.5 sm:h-10 sm:h-11 sm:w-10 rounded-2xl border flex items-center justify-center transition-all cursor-pointer shadow-xs ${reportsMenuOpen
                   ? "border-[#E8C16D] bg-[#FFF9EC] text-[#B88728] dark:border-[#F5C451] dark:bg-[#1A160E] dark:text-[#F5C451]"
                   : "border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#F5C451]"
                 }`}
@@ -1126,7 +1131,7 @@ export default function ProductGalleryPage() {
                       setPage(1);
                     }}
                     placeholder="Search..."
-                    className="w-full h-9.5 pl-8.5 pr-7 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/60 dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white placeholder:font-normal placeholder:text-slate-400 outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 transition-all"
+                    className="w-full h-10 sm:h-11 pl-8.5 pr-7 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/60 dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white placeholder:font-normal placeholder:text-slate-400 outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 transition-all"
                   />
                   {search && (
                     <button
@@ -1152,7 +1157,7 @@ export default function ProductGalleryPage() {
                   options={categoryOptions}
                   placeholder="Category"
                   className="w-[calc(50%-4px)] sm:w-36"
-                  buttonClassName="w-full h-9.5 px-3 rounded-xl text-xs font-bold"
+                  buttonClassName="w-full h-10 sm:h-11.5 px-3 rounded-2xl text-xs font-bold"
                   menuClassName="min-w-[220px]"
                 />
 
@@ -1166,7 +1171,7 @@ export default function ProductGalleryPage() {
                   options={availabilityOptions}
                   placeholder="Public"
                   className="w-[calc(50%-4px)] sm:w-28"
-                  buttonClassName="w-full h-9.5 px-3 rounded-xl text-xs font-bold"
+                  buttonClassName="w-full h-10 sm:h-11.5 px-3 rounded-2xl text-xs font-bold"
                 />
 
                 {/* Sort Dropdown */}
@@ -1179,7 +1184,7 @@ export default function ProductGalleryPage() {
                   options={sortOptions}
                   placeholder="Sort"
                   className="w-[calc(50%-4px)] sm:w-32"
-                  buttonClassName="w-full h-9.5 px-3 rounded-xl text-xs font-bold"
+                  buttonClassName="w-full h-10 sm:h-11.5 px-3 rounded-2xl text-xs font-bold"
                   menuClassName="min-w-[200px]"
                 />
 
@@ -1190,7 +1195,7 @@ export default function ProductGalleryPage() {
                     onClick={() => refetch()}
                     disabled={isFetching}
                     title="Refresh Gallery"
-                    className="h-9.5 w-9.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#F5C451] transition-all cursor-pointer disabled:opacity-50"
+                    className="h-10 sm:h-11 w-9.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#F5C451] transition-all cursor-pointer disabled:opacity-50"
                   >
                     <RotateCw
                       size={14}
@@ -1215,7 +1220,7 @@ export default function ProductGalleryPage() {
                     }}
                     title="Select Products for Revised Prices or PDF"
                     aria-label="Select Products"
-                    className={`relative h-9.5 w-9.5 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${selectionMode
+                    className={`relative h-10 sm:h-11 w-9.5 rounded-2xl border flex items-center justify-center transition-all cursor-pointer ${selectionMode
                         ? "border-[#0A0E1A] bg-[#0A0E1A] text-white dark:border-white dark:bg-white dark:text-[#0A0E1A] shadow-xs"
                         : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#F5C451]"
                       }`}
@@ -1237,7 +1242,7 @@ export default function ProductGalleryPage() {
                         setMoreMenuOpen(false);
                       }}
                       title="Filter by Price Range"
-                      className={`h-9.5 px-3 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer ${pricePopoverOpen || isPriceRangeActive
+                      className={`h-10 sm:h-11 px-3 rounded-2xl border text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer ${pricePopoverOpen || isPriceRangeActive
                           ? "border-[#E8C16D] bg-[#FFF9EC] text-[#6A4D1D] dark:border-[#F5C451] dark:bg-[#1A160E] dark:text-[#E8C16D]"
                           : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
                         }`}
@@ -1282,7 +1287,7 @@ export default function ProductGalleryPage() {
                         setPricePopoverOpen(false);
                       }}
                       title="Display Options, Filters & Print Gallery"
-                      className={`relative h-9.5 w-9.5 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${moreMenuOpen || hasActiveMoreFilters
+                      className={`relative h-10 sm:h-11 w-9.5 rounded-2xl border flex items-center justify-center transition-all cursor-pointer ${moreMenuOpen || hasActiveMoreFilters
                           ? "border-[#E8C16D] bg-[#FFF9EC] text-[#B88728] dark:border-[#F5C451] dark:bg-[#1A160E] dark:text-[#F5C451]"
                           : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:border-[#E8C16D]"
                         }`}
@@ -1525,7 +1530,7 @@ export default function ProductGalleryPage() {
                     setCustomPriceRange(null);
                     setPage(1);
                   }}
-                  className="mt-2 h-9 px-4 rounded-xl text-xs font-bold bg-[#E8C16D] text-[#0A0E1A] cursor-pointer"
+                  className="mt-2 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold bg-[#E8C16D] text-[#0A0E1A] cursor-pointer"
                 >
                   Reset All Filters
                 </button>
@@ -1735,7 +1740,7 @@ export default function ProductGalleryPage() {
                           }}
                           title={`${cartTab.name}${cartTab.party ? ` • ${cartTab.party.partyName}` : ""}`}
                           aria-label={`Open ${cartTab.name}`}
-                          className={`relative h-9 w-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${isActiveCart
+                          className={`relative h-10 w-10 sm:h-11 sm:w-11 rounded-2xl flex items-center justify-center transition-all cursor-pointer ${isActiveCart
                               ? "bg-[#0A0E1A] text-white dark:bg-slate-100 dark:text-[#0A0E1A] shadow-sm"
                               : "border border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 hover:border-[#E8C16D]"
                             }`}
@@ -1981,7 +1986,7 @@ export default function ProductGalleryPage() {
                   }
                   title="Download Image"
                   aria-label="Download Image"
-                  className="h-9.5 w-9.5 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-[#080B11] text-slate-700 dark:text-slate-200 hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#F5C451] flex items-center justify-center transition-all cursor-pointer disabled:opacity-50"
+                  className="h-10 sm:h-11 w-9.5 rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-[#080B11] text-slate-700 dark:text-slate-200 hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#F5C451] flex items-center justify-center transition-all cursor-pointer disabled:opacity-50"
                 >
                   <Download size={16} />
                 </button>
@@ -1998,7 +2003,7 @@ export default function ProductGalleryPage() {
                       setPreviewAngleIndex(0);
                       handleOpenVariantEdit(id, col, pid);
                     }}
-                    className="h-9.5 px-3.5 inline-flex items-center gap-1.5 rounded-xl text-xs font-bold bg-[#E8C16D] hover:bg-[#dfb458] text-[#0A0E1A] transition-all cursor-pointer shadow-xs"
+                    className="h-10 sm:h-11 px-3.5 inline-flex items-center gap-1.5 rounded-2xl text-xs font-bold bg-[#E8C16D] hover:bg-[#dfb458] text-[#0A0E1A] transition-all cursor-pointer shadow-xs"
                   >
                     <Pencil size={13} />
                     <span>Edit Variant</span>
@@ -2014,7 +2019,7 @@ export default function ProductGalleryPage() {
                   }}
                   title="Close Preview"
                   aria-label="Close Preview"
-                  className="h-9.5 w-9.5 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-500 hover:text-rose-600 hover:border-rose-300 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:border-rose-500/40 flex items-center justify-center transition-all cursor-pointer"
+                  className="h-10 sm:h-11 w-9.5 rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-500 hover:text-rose-600 hover:border-rose-300 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:border-rose-500/40 flex items-center justify-center transition-all cursor-pointer"
                 >
                   <X size={16} />
                 </button>

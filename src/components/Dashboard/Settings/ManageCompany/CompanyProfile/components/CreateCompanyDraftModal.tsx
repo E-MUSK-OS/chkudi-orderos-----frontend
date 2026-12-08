@@ -118,7 +118,7 @@ export default function CreateCompanyDraftModal({
             placeholder="ENTER COMPANY NAME"
             autoFocus
             disabled={loading}
-            className={`w-full h-11 px-4 text-xs sm:text-sm font-medium rounded-xl sm:rounded-2xl border transition-all uppercase tracking-wide outline-none ${
+            className={`w-full h-11 px-4 text-xs sm:text-sm font-medium rounded-2xl border transition-all uppercase tracking-wide outline-none ${
               error && !companyName.trim()
                 ? "border-rose-500 bg-rose-500/5 focus:ring-2 focus:ring-rose-500/20"
                 : "border-[#E7E0D2] bg-[#FAF8F5] text-[#0A0E1A] placeholder:text-slate-400 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:bg-white dark:bg-[#080B11] dark:border-white/[0.1] dark:text-white dark:focus:bg-[#080B11]"
@@ -140,7 +140,7 @@ export default function CreateCompanyDraftModal({
               placeholder="ENTER YOUR GST NUMBER"
               maxLength={15}
               disabled={loading}
-              className={`w-full h-11 px-4 pr-16 text-xs sm:text-sm font-mono rounded-xl sm:rounded-2xl border transition-all uppercase tracking-wider outline-none ${
+              className={`w-full h-11 px-4 pr-16 text-xs sm:text-sm font-mono rounded-2xl border transition-all uppercase tracking-wider outline-none ${
                 error && (!gstNumber.trim() || gstNumber.length !== 15)
                   ? "border-rose-500 bg-rose-500/5 focus:ring-2 focus:ring-rose-500/20"
                   : "border-[#E7E0D2] bg-[#FAF8F5] text-[#0A0E1A] placeholder:text-slate-400 focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 focus:bg-white dark:bg-[#080B11] dark:border-white/[0.1] dark:text-white dark:focus:bg-[#080B11]"
@@ -193,7 +193,7 @@ export default function CreateCompanyDraftModal({
             type="button"
             onClick={handleClose}
             disabled={loading}
-            className="w-full sm:w-auto px-5 h-11 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-[#FEFAEE] hover:text-[#6A4D1D] hover:border-[#E8C16D] dark:hover:bg-white/[0.08] dark:hover:text-white active:scale-[0.98] transition cursor-pointer disabled:opacity-50"
+            className="w-full sm:w-auto px-5 h-11 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-[#FEFAEE] hover:text-[#6A4D1D] hover:border-[#E8C16D] dark:hover:bg-white/[0.08] dark:hover:text-white active:scale-[0.98] transition cursor-pointer disabled:opacity-50"
           >
             Cancel
           </button>
@@ -201,7 +201,7 @@ export default function CreateCompanyDraftModal({
           <button
             type="submit"
             disabled={loading || gstNumber.length === 0 || companyName.trim().length === 0}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 h-11 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-xs transition active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 h-11 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] text-[#0A0E1A] shadow-xs transition active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <>

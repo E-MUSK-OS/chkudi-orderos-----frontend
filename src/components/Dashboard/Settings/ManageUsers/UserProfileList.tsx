@@ -199,19 +199,24 @@ export default function UserProfileList() {
       {/* Top Header Card matching Material Profile & Company Profile */}
       <div
         ref={headerCardRef}
-        className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-7 shadow-sm"
+        className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm"
       >
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="space-y-1.5 min-w-0 max-w-2xl">
-            <div className="flex items-center gap-3">
-              <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
-                User Profile
-              </h1>
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 max-w-2xl">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Users className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
             </div>
+            <div className="space-y-1.5 min-w-0">
+              <div className="flex items-center gap-3 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                  User Profile
+                </h1>
+              </div>
 
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
-              Manage users and rights
-            </p>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+                Manage users and rights
+              </p>
+            </div>
           </div>
 
           {canCreate && (
@@ -219,7 +224,7 @@ export default function UserProfileList() {
               <button
                 type="button"
                 onClick={() => router.push("/dashboard/settings/manage-users/user-profile/create-user")}
-                className="inline-flex min-h-[38px] sm:h-12 items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
+                className="inline-flex h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 h-10 sm:h-11 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
               >
                 <Plus size={18} strokeWidth={2.5} />
                 <span>Create User</span>
@@ -257,7 +262,7 @@ export default function UserProfileList() {
           <div className="flex-1 rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm flex flex-col min-h-0 max-h-full overflow-hidden">
             <div
               ref={cardsContainerRef}
-              className="w-full min-h-0 sm:overflow-y-auto custom-scrollbar flex-1 p-4 sm:p-7"
+              className="w-full min-h-0 sm:overflow-y-auto custom-scrollbar flex-1 p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7"
               style={{ WebkitOverflowScrolling: "touch" }}
             >
               {isLoading ? (
@@ -356,7 +361,7 @@ export default function UserProfileList() {
           <div className="relative w-full max-w-md rounded-3xl border border-red-200/80 dark:border-red-900/40 bg-white dark:bg-[#0B0F17] p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
-                <div className="grid h-10 w-10 place-items-center rounded-2xl bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800/40">
+                <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800/40">
                   <Trash2 className="h-5 w-5" />
                 </div>
                 <div>

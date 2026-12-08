@@ -218,7 +218,7 @@ export default function PurchaseBarcodeScanModal({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#E7E0D2] dark:border-white/[0.08] p-4 bg-slate-50 dark:bg-[#080B11]">
           <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center border border-teal-500/20">
+            <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center border border-teal-500/20">
               <ScanBarcode className="h-5 w-5" />
             </div>
             <div>
@@ -255,7 +255,7 @@ export default function PurchaseBarcodeScanModal({
                 onKeyDown={handleKeyDown}
                 disabled={isProcessing}
                 placeholder="Point scanner gun and scan..."
-                className="w-full h-11 pl-3.5 pr-20 text-sm font-mono tracking-wide rounded-xl border border-slate-300 dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition-all shadow-inner"
+                className="w-full h-11 pl-3.5 pr-20 text-sm font-mono tracking-wide rounded-2xl border border-slate-300 dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition-all shadow-inner"
               />
               <button
                 type="button"

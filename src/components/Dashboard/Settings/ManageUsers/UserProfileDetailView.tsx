@@ -516,11 +516,14 @@ export default function UserProfileDetailView({ userId }: Props) {
                 >
                   <ArrowLeft size={22} />
                 </button>
-                <div>
+                <div className="grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                  <UserIcon className="h-6 w-6 sm:h-7 sm:w-7" />
+                </div>
+                <div className="space-y-1.5 min-w-0">
                   <h1 className="text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                     User Profile
                   </h1>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                     Detailed view of user profile, company associations, and system rights matrix.
                   </p>
                 </div>
@@ -532,7 +535,7 @@ export default function UserProfileDetailView({ userId }: Props) {
                   <button
                     type="button"
                     onClick={() => router.push(`/dashboard/settings/manage-users/user-profile/edit-user/${user.id}`)}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] hover:bg-slate-50 dark:hover:bg-white/[0.04] hover:border-[#E8C16D] text-slate-800 dark:text-white px-5 sm:px-6 text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.97]"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] hover:bg-slate-50 dark:hover:bg-white/[0.04] hover:border-[#E8C16D] text-slate-800 dark:text-white px-5 sm:px-6 text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.97]"
                   >
                     <Edit2 size={15} className="text-[#B88728] dark:text-[#E8C16D]" />
                     <span>Edit</span>
@@ -543,7 +546,7 @@ export default function UserProfileDetailView({ userId }: Props) {
                   <button
                     type="button"
                     onClick={() => setDeleteModalOpen(true)}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-red-200 dark:border-red-900/40 bg-red-50/70 dark:bg-red-950/30 text-xs sm:text-sm font-bold text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/40 transition-all shadow-xs active:scale-[0.97] cursor-pointer px-5 sm:px-6"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-red-200 dark:border-red-900/40 bg-red-50/70 dark:bg-red-950/30 text-xs sm:text-sm font-bold text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/40 transition-all shadow-xs active:scale-[0.97] cursor-pointer px-5 sm:px-6"
                   >
                     <Trash2 size={15} />
                     <span>Delete</span>
@@ -556,7 +559,7 @@ export default function UserProfileDetailView({ userId }: Props) {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               {/* Creation Date */}
               <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xs">
-                <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+                <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
                   <Calendar size={18} />
                 </div>
                 <div className="min-w-0">
@@ -571,7 +574,7 @@ export default function UserProfileDetailView({ userId }: Props) {
 
               {/* Created By */}
               <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xs">
-                <div className="grid h-10 w-10 place-items-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 shrink-0">
+                <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 shrink-0">
                   <UserIcon size={18} />
                 </div>
                 <div className="min-w-0">
@@ -586,7 +589,7 @@ export default function UserProfileDetailView({ userId }: Props) {
 
               {/* Last Updated */}
               <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xs">
-                <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+                <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
                   <Calendar size={18} />
                 </div>
                 <div className="min-w-0">
@@ -601,7 +604,7 @@ export default function UserProfileDetailView({ userId }: Props) {
 
               {/* Last Updated By */}
               <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xs">
-                <div className="grid h-10 w-10 place-items-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shrink-0">
+                <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shrink-0">
                   <UserIcon size={18} />
                 </div>
                 <div className="min-w-0">
@@ -754,7 +757,7 @@ export default function UserProfileDetailView({ userId }: Props) {
                     <button
                       type="button"
                       onClick={() => setResetModalOpen(true)}
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:bg-slate-50 dark:hover:bg-white/[0.04] text-[#0A0E1A] dark:text-white px-5 sm:px-6 text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.97]"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:bg-slate-50 dark:hover:bg-white/[0.04] text-[#0A0E1A] dark:text-white px-5 sm:px-6 text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.97]"
                     >
                       <KeyRound size={15} className="text-[#B88728] dark:text-[#E8C16D]" />
                       <span>Reset Password</span>
@@ -806,7 +809,7 @@ export default function UserProfileDetailView({ userId }: Props) {
                           value={permSearch}
                           onChange={(e) => setPermSearch(e.target.value)}
                           placeholder="Search pages..."
-                          className="w-full h-9 sm:h-10 pl-10 pr-8 text-xs font-medium rounded-full border border-[#E7E0D2] bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/20 focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#080B11] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#F5C451] dark:focus:ring-[#F5C451]/20 transition-all shadow-xs"
+                          className="w-full h-10 sm:h-11 pl-10 pr-8 text-xs font-medium rounded-2xl border border-[#E7E0D2] bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/20 focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#080B11] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#F5C451] dark:focus:ring-[#F5C451]/20 transition-all shadow-xs"
                         />
                         {permSearch && (
                           <button
@@ -825,7 +828,7 @@ export default function UserProfileDetailView({ userId }: Props) {
                           <button
                             type="button"
                             onClick={handleResetToDefault}
-                            className="inline-flex items-center gap-2 h-10 px-4 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.04] hover:border-[#E8C16D] transition-all shadow-xs cursor-pointer active:scale-[0.98] whitespace-nowrap"
+                            className="inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.04] hover:border-[#E8C16D] transition-all shadow-xs cursor-pointer active:scale-[0.98] whitespace-nowrap"
                           >
                             <RotateCcw size={14} className="text-[#B88728] dark:text-[#E8C16D]" />
                             <span>Reset to Default</span>
@@ -837,7 +840,7 @@ export default function UserProfileDetailView({ userId }: Props) {
                             type="button"
                             onClick={handleSaveRights}
                             disabled={updateUserMutation.isPending}
-                            className="inline-flex items-center gap-2 h-10 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer active:scale-[0.98] disabled:opacity-60 whitespace-nowrap"
+                            className="inline-flex items-center gap-2 h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer active:scale-[0.98] disabled:opacity-60 whitespace-nowrap"
                           >
                             <Save size={15} />
                             <span>Save Rights</span>
@@ -854,58 +857,58 @@ export default function UserProfileDetailView({ userId }: Props) {
                   className="overflow-x-auto min-h-0 sm:overflow-y-auto custom-scrollbar flex-1 bg-white dark:bg-[#0F1626]"
                   style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-x pan-y" }}
                 >
-                  <table className="w-full min-w-[720px] text-left text-xs sm:text-sm">
-                    <thead className="lg:sticky lg:top-0 z-10 border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#0F1626] text-[#6A4D1D] dark:text-[#E8C16D] font-bold uppercase text-[11px] sm:text-xs tracking-wider shadow-xs">
-                      <tr>
-                        <th className="py-3.5 px-4 w-12 text-center">No.</th>
-                        <th className="py-3.5 px-4 min-w-[240px]">Page</th>
-                        <th className="py-3.5 px-4 text-center min-w-[120px]">
-                          <button
-                            type="button"
-                            disabled={!canEditUser}
-                            onClick={handleToggleAllCategory}
-                            className={`inline-flex items-center gap-1.5 font-bold uppercase transition ${canEditUser ? "cursor-pointer hover:opacity-80" : "cursor-default opacity-80"
-                              }`}
-                          >
-                            <div
-                              className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${isAllCategoryGranted
-                                ? "bg-[#E8C16D] border-[#E8C16D] text-[#0A0E1A]"
-                                : "border-slate-400 dark:border-white/[0.3] bg-transparent"
-                                }`}
-                            >
-                              {isAllCategoryGranted && <Check size={10} strokeWidth={3} />}
-                            </div>
-                            <span>All Rights</span>
-                          </button>
-                        </th>
-                        <th className="py-3.5 px-4 text-center min-w-[110px]">
-                          <span className="inline-flex items-center gap-1 justify-center">
-                            <Plus size={12} className="stroke-[2.5]" />
-                            <span>Create</span>
-                          </span>
-                        </th>
-                        <th className="py-3.5 px-4 text-center min-w-[110px]">
-                          <span className="inline-flex items-center gap-1 justify-center">
-                            <Eye size={12} />
-                            <span>Read</span>
-                          </span>
-                        </th>
-                        <th className="py-3.5 px-4 text-center min-w-[110px]">
-                          <span className="inline-flex items-center gap-1 justify-center">
-                            <Edit2 size={12} />
-                            <span>Update</span>
-                          </span>
-                        </th>
-                        <th className="py-3.5 px-4 text-center min-w-[110px]">
-                          <span className="inline-flex items-center gap-1 justify-center">
-                            <Trash2 size={12} />
-                            <span>Delete</span>
-                          </span>
-                        </th>
-                      </tr>
-                    </thead>
+                  <table className="w-full min-w-[720px] text-left text-xs sm:text-sm font-sans">
+                    <thead className="lg:sticky lg:top-0 z-10 border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] font-bold text-xs sm:text-sm sm:text-xs sm:text-sm tracking-wider shadow-xs">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-4 w-12 text-left">No.</th>
+ <th className="py-2.5 sm:py-3 px-4 min-w-[240px] text-left">Page</th>
+ <th className="py-2.5 sm:py-3 px-4 text-left min-w-[120px]">
+ <button
+ type="button"
+ disabled={!canEditUser}
+ onClick={handleToggleAllCategory}
+ className={`inline-flex items-center gap-1.5 font-bold transition ${canEditUser ? "cursor-pointer hover:opacity-80" : "cursor-default opacity-80"
+ }`}
+ >
+ <div
+ className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${isAllCategoryGranted
+ ? "bg-[#E8C16D] border-[#E8C16D] text-[#0A0E1A]"
+ : "border-slate-400 dark:border-white/[0.3] bg-transparent"
+ }`}
+ >
+ {isAllCategoryGranted && <Check size={10} strokeWidth={3} />}
+ </div>
+ <span>All Rights</span>
+ </button>
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 text-left min-w-[110px]">
+ <span className="inline-flex items-center gap-1 justify-start">
+ <Plus size={12} className="stroke-[2.5]" />
+ <span>Create</span>
+ </span>
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 text-left min-w-[110px]">
+ <span className="inline-flex items-center gap-1 justify-start">
+ <Eye size={12} />
+ <span>Read</span>
+ </span>
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 text-left min-w-[110px]">
+ <span className="inline-flex items-center gap-1 justify-start">
+ <Edit2 size={12} />
+ <span>Update</span>
+ </span>
+ </th>
+ <th className="py-2.5 sm:py-3 px-4 text-left min-w-[110px]">
+ <span className="inline-flex items-center gap-1 justify-start">
+ <Trash2 size={12} />
+ <span>Delete</span>
+ </span>
+ </th>
+ </tr>
+ </thead>
 
-                    <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626]">
+                    <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                       {paginatedPermissions.map((row, index) => {
                         const rowNumber = (permPage - 1) * permPageSize + index + 1;
                         const isRowAllGranted = row.create && row.read && row.update && row.delete;
@@ -916,12 +919,12 @@ export default function UserProfileDetailView({ userId }: Props) {
                             className="hover:bg-[#FFF9EC]/40 dark:hover:bg-white/[0.04] transition-colors"
                           >
                             {/* No */}
-                            <td className="py-3.5 px-4 text-center font-bold text-slate-400">
+                            <td className="py-3.5 px-4 text-left font-bold text-slate-400">
                               {rowNumber}
                             </td>
 
                             {/* Page Title & Description */}
-                            <td className="py-3.5 px-4">
+                            <td className="py-3.5 px-4 text-left">
                               <div className="font-extrabold text-[#0A0E1A] dark:text-white text-xs sm:text-sm">
                                 {row.name}
                               </div>
@@ -931,7 +934,7 @@ export default function UserProfileDetailView({ userId }: Props) {
                             </td>
 
                             {/* All Rights Toggle */}
-                            <td className="py-3.5 px-4 text-center">
+                            <td className="py-3.5 px-4 text-left">
                               <button
                                 type="button"
                                 disabled={!canEditUser}
@@ -955,7 +958,7 @@ export default function UserProfileDetailView({ userId }: Props) {
                             </td>
 
                             {/* Create */}
-                            <td className="py-3.5 px-4 text-center">
+                            <td className="py-3.5 px-4 text-left">
                               <button
                                 type="button"
                                 disabled={!canEditUser}
@@ -979,7 +982,7 @@ export default function UserProfileDetailView({ userId }: Props) {
                             </td>
 
                             {/* Read */}
-                            <td className="py-3.5 px-4 text-center">
+                            <td className="py-3.5 px-4 text-left">
                               <button
                                 type="button"
                                 disabled={!canEditUser}
@@ -1003,7 +1006,7 @@ export default function UserProfileDetailView({ userId }: Props) {
                             </td>
 
                             {/* Update */}
-                            <td className="py-3.5 px-4 text-center">
+                            <td className="py-3.5 px-4 text-left">
                               <button
                                 type="button"
                                 disabled={!canEditUser}
@@ -1027,7 +1030,7 @@ export default function UserProfileDetailView({ userId }: Props) {
                             </td>
 
                             {/* Delete */}
-                            <td className="py-3.5 px-4 text-center">
+                            <td className="py-3.5 px-4 text-left">
                               <button
                                 type="button"
                                 disabled={!canEditUser}

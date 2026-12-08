@@ -66,7 +66,7 @@ export default function POHistoryList({
         className="flex items-center justify-between p-3.5 sm:p-4 border-b border-[#E7E0D2] dark:border-white/[0.06] bg-white dark:bg-[#0F1626] cursor-pointer select-none"
       >
         <div className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shadow-xs shrink-0">
+          <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shadow-xs shrink-0">
             <History className="h-5 w-5" />
           </div>
           <div>
@@ -90,19 +90,19 @@ export default function POHistoryList({
       {isExpanded && (
         <>
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead className="bg-[#FEFAEE] dark:bg-none dark:bg-white/[0.03] text-[#6A4D1D] dark:text-slate-300 font-bold uppercase tracking-wider text-[11px] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                <tr>
-                  <th className="px-4 py-3.5">PO Number</th>
-                  <th className="px-4 py-3.5">Date</th>
-                  <th className="px-4 py-3.5 text-center">Items</th>
-                  <th className="px-4 py-3.5 text-center">Total Units</th>
-                  <th className="px-4 py-3.5 text-right">Total Amount</th>
-                  <th className="px-4 py-3.5 text-center">Status</th>
-                  <th className="px-4 py-3.5 text-center w-28">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
+            <table className="w-full text-left border-collapse font-sans">
+              <thead className="bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] font-bold tracking-wider text-xs sm:text-sm border-b border-[#F5E6BE] dark:border-white/[0.08]">
+ <tr>
+ <th className="px-4 py-2.5 sm:py-3 text-left">PO Number</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left">Date</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left">Items</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left">Total Units</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left">Total Amount</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left">Status</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left w-28">Actions</th>
+ </tr>
+ </thead>
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                 {paginatedList.map((po) => {
                   const isCurrentlyViewing = viewingPoId === po.id;
                   return (
@@ -116,38 +116,38 @@ export default function POHistoryList({
                       )}
                     >
                       {/* PO Number Badge */}
-                      <td className="px-4 py-3.5 font-bold font-mono text-slate-900 dark:text-white">
+                      <td className="px-4 py-3.5 font-bold font-mono text-slate-900 dark:text-white text-left">
                         <span className="inline-flex items-center px-2.5 py-1 rounded-xl bg-slate-100 text-slate-900 font-bold border border-slate-200 dark:bg-white/[0.06] dark:text-[#E8C16D] dark:border-white/[0.1]">
                           {po.poNumber}
                         </span>
                       </td>
 
                       {/* Date */}
-                      <td className="px-4 py-3.5 text-slate-600 dark:text-slate-300 font-medium whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-slate-600 dark:text-slate-300 font-medium whitespace-nowrap text-left">
                         {po.poDate}
                       </td>
 
                       {/* Items */}
-                      <td className="px-4 py-3.5 text-center font-medium text-slate-700 dark:text-slate-300">
+                      <td className="px-4 py-3.5 text-left font-medium text-slate-700 dark:text-slate-300">
                         {po.itemsCount}
                       </td>
 
                       {/* Quantity Badge */}
-                      <td className="px-4 py-3.5 text-center">
+                      <td className="px-4 py-3.5 text-left">
                         <span className="inline-flex items-center justify-center min-w-[28px] px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                           {po.totalQuantity}
                         </span>
                       </td>
 
                       {/* Total Amount */}
-                      <td className="px-4 py-3.5 text-right font-semibold text-slate-800 dark:text-slate-100">
+                      <td className="px-4 py-3.5 text-left font-semibold text-slate-800 dark:text-slate-100">
                         {po.totalAmount > 0
                           ? `₹${po.totalAmount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`
                           : <span className="text-slate-300 dark:text-slate-600">-</span>}
                       </td>
 
                       {/* Status Pill */}
-                      <td className="px-4 py-3.5 text-center whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-left whitespace-nowrap">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/40">
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           {po.status || "Uploaded"}
@@ -155,8 +155,8 @@ export default function POHistoryList({
                       </td>
 
                       {/* Actions */}
-                      <td className="px-4 py-3.5 text-center">
-                        <div className="flex items-center justify-center gap-1.5">
+                      <td className="px-4 py-3.5 text-left">
+                        <div className="flex items-center justify-start gap-1.5">
                           <Link
                             href={`/dashboard/transaction/sales/po-based/upload-requested-po/view/${encodeURIComponent(po.id)}`}
                             title="View PO Line Items in New Page"

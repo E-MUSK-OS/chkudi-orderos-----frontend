@@ -14,6 +14,7 @@ import {
   Check,
 } from "lucide-react";
 import { cn, getAvailableVerticalSpace } from "@/lib/utils";
+import SearchBar from "@/components/ui/SearchBar";
 import { CompanyFilterState } from "../types/company.types";
 import ThemeSelectDropdown, {
   ThemeSelectOption,
@@ -92,7 +93,7 @@ function SettingsDropdown({
         onClick={toggle}
         title="Table Settings"
         className={cn(
-          "inline-flex items-center gap-2 h-9 sm:h-10 px-3 sm:px-4 rounded-full border text-xs font-semibold transition-all cursor-pointer shadow-xs select-none",
+          "inline-flex items-center gap-2 h-9 sm:h-10 px-3 sm:px-4 rounded-2xl border text-xs font-semibold transition-all cursor-pointer shadow-xs select-none",
           "border-[#E7E0D2] bg-white text-[#0A0E1A] hover:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#0F1626] dark:text-white dark:hover:border-[#E8C16D]",
           open && "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 dark:border-[#F5C451] dark:ring-[#F5C451]/30"
         )}
@@ -200,26 +201,14 @@ export default function CompanyFilterBar({
     <div className="space-y-3">
       {/* Searchbar + Filter Pills matching media_1793780330613_48c59a6f.png */}
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] p-3 sm:p-4 rounded-2xl sm:rounded-3xl shadow-sm">
-        {/* Search Input matching pill style */}
-        <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#B88728] dark:text-[#E8C16D]" />
-          <input aria-label="Search by store name, company or marketplace"
-            type="text"
-            placeholder="Search by store name, company or marketplace..."
-            value={filters.search}
-            onChange={(e) => onFilterChange("search", e.target.value)}
-            className="w-full h-9 sm:h-10 pl-9 sm:pl-10 pr-9 text-xs font-medium rounded-full border border-[#E7E0D2] bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/20 focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#080B11] dark:text-slate-100 transition-all shadow-xs"
-          />
-          {filters.search && (
-            <button
-              type="button"
-              onClick={() => onFilterChange("search", "")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
-        </div>
+        {/* Search Input */}
+        <SearchBar
+          value={filters.search}
+          onChange={(val) => onFilterChange("search", val)}
+          placeholder="Search by store name, company or marketplace..."
+          ariaLabel="Search by store name, company or marketplace"
+          className="max-w-md"
+        />
 
         {/* Controls matching pill style in media_1793780330613_48c59a6f.png */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
@@ -230,7 +219,7 @@ export default function CompanyFilterBar({
             onChange={(val) => onFilterChange("status", val)}
             options={statusFilterOptions}
             icon={<Clock className="h-3.5 w-3.5" />}
-            buttonClassName="rounded-full h-9 sm:h-10 px-3 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.1] hover:border-[#E8C16D]"
+            buttonClassName="rounded-2xl h-10 sm:h-11 px-3 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.1] hover:border-[#E8C16D]"
             menuClassName="w-44 rounded-2xl"
           />
 
@@ -242,7 +231,7 @@ export default function CompanyFilterBar({
             options={sortFilterOptions}
             icon={<ArrowUpDown className="h-3.5 w-3.5" />}
             placeholder="Sort"
-            buttonClassName="rounded-full h-9 sm:h-10 px-3 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.1] hover:border-[#E8C16D]"
+            buttonClassName="rounded-2xl h-10 sm:h-11 px-3 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.1] hover:border-[#E8C16D]"
             menuClassName="w-44 rounded-2xl"
           />
 
@@ -258,7 +247,7 @@ export default function CompanyFilterBar({
               type="button"
               onClick={onResetFilters}
               title="Reset Filters"
-              className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-3 sm:px-4 rounded-full border border-rose-200 dark:border-rose-900/50 bg-rose-50/80 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-900/40 transition-colors cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3 sm:px-4 rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/80 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-900/40 transition-colors cursor-pointer shadow-xs"
             >
               <RotateCcw className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
               <span>Reset</span>
@@ -266,7 +255,7 @@ export default function CompanyFilterBar({
           )}
 
           {/* Layout Mode Toggle (Grid vs Table) */}
-          <div className="flex items-center h-9 sm:h-10 rounded-full border border-[#E7E0D2] bg-slate-100/70 dark:border-white/[0.1] dark:bg-[#080B11] p-0.5 sm:p-1 ml-1">
+          <div className="flex items-center h-10 sm:h-11 rounded-2xl border border-[#E7E0D2] bg-slate-100/70 dark:border-white/[0.1] dark:bg-[#080B11] p-0.5 sm:p-1 ml-1">
             <button
               type="button"
               onClick={() => onLayoutModeChange("grid")}

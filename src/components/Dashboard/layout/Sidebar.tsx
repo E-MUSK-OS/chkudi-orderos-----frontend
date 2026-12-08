@@ -599,7 +599,7 @@ export default function Sidebar({
           ${sidebarCollapsed ? "lg:justify-center" : "justify-between"}`}
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#F5C451] via-[#E8B83D] to-[#D99A1E] font-black text-xl text-[#080B11] shadow-[0_0_16px_rgba(245,196,81,0.35)]">
+              <div className="grid h-10 w-10 sm:h-11 sm:w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#F5C451] via-[#E8B83D] to-[#D99A1E] font-black text-xl text-[#080B11] shadow-[0_0_16px_rgba(245,196,81,0.35)]">
                 OS
               </div>
 
@@ -616,7 +616,7 @@ export default function Sidebar({
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
-              className="grid h-10 w-10 place-items-center rounded-lg text-slate-400 hover:bg-white/[0.08] hover:text-white lg:hidden cursor-pointer"
+              className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl text-slate-400 hover:bg-white/[0.08] hover:text-white lg:hidden cursor-pointer"
             >
               <X size={20} />
             </button>
@@ -678,11 +678,11 @@ export default function Sidebar({
             </span>
 
             {sidebarCollapsed && (
-              <div className="hidden lg:flex h-10 w-10 mx-auto items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.02]">
+              <div className="hidden lg:flex h-10 w-10 sm:h-11 sm:w-11 mx-auto items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.02]">
                 <img
                   src="/image/netu-logo.jpeg"
                   alt="NetuTechno"
-                  className="h-10 w-10 object-contain"
+                  className="h-10 w-10 sm:h-11 sm:w-11 object-contain"
                 />
               </div>
             )}

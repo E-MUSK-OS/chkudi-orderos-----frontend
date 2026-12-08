@@ -18,6 +18,7 @@ import Pagination from "@/components/ui/Pagination";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
+import SearchBar from "@/components/ui/SearchBar";
 interface POItemsTableProps {
   items: RequestedPOItem[];
   poNumber?: string;
@@ -647,7 +648,7 @@ export default function POItemsTable({
       {/* Top Card Header with Summary and Metrics */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-5 border-b border-[#E7E0D2] dark:border-white/[0.06] bg-white dark:bg-[#0F1626] shrink-0">
         <div className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shadow-xs shrink-0">
+          <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shadow-xs shrink-0">
             <FileSpreadsheet className="h-5 w-5" />
           </div>
           <div>
@@ -738,16 +739,12 @@ export default function POItemsTable({
       {/* Toolbar: Search Bar on Left + ASIN Scan Bar on Right */}
       <div className="px-4 py-3 bg-[#FAF8F5] dark:bg-[#0A0E1A]/40 border-b border-[#E7E0D2] dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-3 shrink-0">
         {/* Left: Search Bar */}
-        <div className="relative w-full sm:w-64 shrink-0">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-          <input aria-label="Search in all columns"
-            type="text"
-            value={searchQuery}
-            onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Search in all columns..."
-            className="w-full h-9 pl-8 pr-3 text-xs rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-800 dark:text-slate-100 outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30 transition-all shadow-2xs"
-          />
-        </div>
+        <SearchBar
+          value={searchQuery}
+          onChange={handleSearchChange}
+          placeholder="Search in all columns..."
+          className="w-full sm:w-64 flex-none shrink-0"
+        />
 
         {/* Right: Scan ASIN Barcode Bar */}
         <div className="flex-1 min-w-[280px] sm:max-w-xl">
@@ -809,26 +806,26 @@ export default function POItemsTable({
           isDesktop && targetHeight ? "flex-1 overflow-y-auto min-h-0 custom-scrollbar" : ""
         )}
       >
-        <table className="w-full min-w-[900px] text-left border-collapse">
+        <table className="w-full min-w-[900px] text-left border-collapse font-sans">
           {/* Header styled with Dark Obsidian & Gold palette */}
-          <thead className="lg:sticky lg:top-0 z-10 border-b border-[#F5E6BE] bg-[#FEFAEE] dark:bg-none dark:border-white/[0.08] dark:bg-[#080B11] select-none shadow-xs">
-            <tr>
-              <th className="px-4 py-3.5 w-14 text-center text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
-                #
-              </th>
-              {dynamicColumns.map((colName) => (
-                <th
-                  key={colName}
-                  className={`px-4 py-3.5 ${getHeaderAlignment(colName)} text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap`}
-                >
-                  {colName}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <thead className="lg:sticky lg:top-0 z-10 border-b border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] dark:border-white/[0.08] dark:bg-[#080B11] select-none shadow-xs">
+ <tr>
+ <th className="px-4 py-2.5 sm:py-3 w-14 text-left text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ #
+ </th>
+ {dynamicColumns.map((colName) => (
+ <th
+ key={colName}
+ className={`px-4 py-2.5 sm:py-3 ${getHeaderAlignment(colName)} text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap`}
+ >
+ {colName}
+ </th>
+ ))}
+ </tr>
+ </thead>
 
           {/* Table Body */}
-          <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
             {paginatedItems.map((item, idx) => {
               const isHighlighted = highlightedItemId === item.id;
               return (
@@ -838,7 +835,7 @@ export default function POItemsTable({
                   className="border-b border-slate-100 transition-colors hover:bg-slate-50/80 dark:border-white/[0.06] dark:hover:bg-white/[0.03]"
                 >
                   {/* Line number */}
-                  <td className="px-4 py-3.5 text-center text-slate-400 font-medium">
+                  <td className="px-4 py-3.5 text-left text-slate-400 font-medium">
                     {(currentPage - 1) * pageSize + idx + 1}
                   </td>
 

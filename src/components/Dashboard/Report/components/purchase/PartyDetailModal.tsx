@@ -66,12 +66,12 @@ export default function PartyDetailModal({
                   ]}
                   showAllLabel
                   className="w-48"
-                  buttonClassName="w-full justify-between h-9 px-3.5 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                  buttonClassName="w-full justify-between h-10 sm:h-11 px-3.5 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 />
                 <button
                   type="button"
                   onClick={onToggleExport}
-                  className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold cursor-pointer transition ${
+                  className={`inline-flex items-center gap-1.5 h-10 sm:h-11 px-3 rounded-2xl border text-xs font-bold cursor-pointer transition ${
                     exportOpen
                       ? "border-[#E8C16D] bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#6A4D1D] dark:text-[#E8C16D]"
                       : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
@@ -85,27 +85,27 @@ export default function PartyDetailModal({
 
             <div className="p-4 sm:p-5 bg-[#FEFAEE]/25 dark:bg-[#0B0F1A]">
               <div className="overflow-x-auto custom-scrollbar rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626]">
-                <table className="w-full text-left border-collapse min-w-[1280px]">
+                <table className="w-full text-left border-collapse min-w-[1280px] font-sans">
                   <thead>
-                    <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                      <th className="py-2.5 px-3 text-center w-14">Sr No</th>
-                      <th className="py-2.5 px-3">Date</th>
-                      <th className="py-2.5 px-3">Party Bill No.</th>
-                      <th className="py-2.5 px-3">Invoice No</th>
-                      <th className="py-2.5 px-3">Source Type</th>
-                      <th className="py-2.5 px-3 text-right">Qty</th>
-                      <th className="py-2.5 px-3 text-right">Taxable Amount</th>
-                      <th className="py-2.5 px-3 text-right">GST Amount</th>
-                      <th className="py-2.5 px-3 text-right">Debit Note</th>
-                      <th className="py-2.5 px-3 text-right">Discount Debit Note</th>
-                      <th className="py-2.5 px-3 text-right">TDS Amount</th>
-                      <th className="py-2.5 px-3 text-right">Net Amount</th>
-                      <th className="py-2.5 px-3 text-right">Paid Amount</th>
-                      <th className="py-2.5 px-3 text-right">Pending Amount</th>
-                      <th className="py-2.5 px-3 text-center">Payment Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <th className="py-2.5 sm:py-3 px-3 text-left w-14">Sr No</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Date</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Party Bill No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Invoice No</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Source Type</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Qty</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Taxable Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">GST Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Debit Note</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Discount Debit Note</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">TDS Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Net Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Paid Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Pending Amount</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Payment Status</th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                     {filteredItems.length === 0 ? (
                       <tr>
                         <td colSpan={15} className="py-12 text-center text-slate-400">
@@ -122,16 +122,16 @@ export default function PartyDetailModal({
                             key={it.id}
                             className="hover:bg-[#FFFDF7] dark:hover:bg-white/[0.02]"
                           >
-                            <td className="py-2.5 px-3 text-center font-mono text-slate-500">
+                            <td className="py-2.5 px-3 text-left font-mono text-slate-500">
                               {idx + 1}
                             </td>
-                            <td className="py-2.5 px-3 font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
+                            <td className="py-2.5 px-3 font-mono whitespace-nowrap text-slate-600 dark:text-slate-300 text-left">
                               {fmtDate(it.date, "—")}
                             </td>
-                            <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-300">
+                            <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-300 text-left">
                               {it.partyBillNo || "-"}
                             </td>
-                            <td className="py-2.5 px-3 whitespace-nowrap">
+                            <td className="py-2.5 px-3 whitespace-nowrap text-left">
                               <div className="font-mono font-bold text-[#0A0E1A] dark:text-white">
                                 {it.invoiceNo}
                               </div>
@@ -139,37 +139,37 @@ export default function PartyDetailModal({
                                 {it.invoiceType}
                               </div>
                             </td>
-                            <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-300">
+                            <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-300 text-left">
                               {it.invoiceFor}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono font-semibold">
+                            <td className="py-2.5 px-3 text-left font-mono font-semibold">
                               {it.qty}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap">
                               {fmtMoney(it.taxableAmount)}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap">
                               {fmtMoney(it.gstAmount ?? it.sgst + it.cgst + it.igst)}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap">
                               {fmtMoney(it.debitNoteAmount || 0)}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap">
                               {fmtMoney(it.discountDebitNoteAmount || 0)}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-amber-600 dark:text-amber-400">
+                            <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap text-amber-600 dark:text-amber-400">
                               {fmtMoney(it.tds || 0)}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
+                            <td className="py-2.5 px-3 text-left font-mono font-bold whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
                               {fmtMoney(it.netAmount)}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-emerald-600 dark:text-emerald-400">
+                            <td className="py-2.5 px-3 text-left font-mono whitespace-nowrap text-emerald-600 dark:text-emerald-400">
                               {fmtMoney(it.paidAmount)}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-left font-mono font-bold whitespace-nowrap">
                               {fmtMoney(it.balanceAmount)}
                             </td>
-                            <td className="py-2.5 px-3 text-center whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-left whitespace-nowrap">
                               <span
                                 className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                                   isPaid
@@ -194,12 +194,12 @@ export default function PartyDetailModal({
                   </tbody>
                   {filteredItems.length > 0 && (
                     <tfoot>
-                      <tr className="border-t border-[#E8C16D]/40 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold">
+                      <tr className="border-t border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold">
                         <td colSpan={5} />
-                        <td className="py-2.5 px-3 text-right font-mono">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono">
                           {filteredItems.reduce((s, i) => s + Number(i.qty || 0), 0)}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                           {fmtMoney(
                             filteredItems.reduce(
                               (s, i) => s + Number(i.taxableAmount || 0),
@@ -207,7 +207,7 @@ export default function PartyDetailModal({
                             )
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                           {fmtMoney(
                             filteredItems.reduce(
                               (s, i) =>
@@ -216,7 +216,7 @@ export default function PartyDetailModal({
                             )
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                           {fmtMoney(
                             filteredItems.reduce(
                               (s, i) => s + Number(i.debitNoteAmount || 0),
@@ -224,7 +224,7 @@ export default function PartyDetailModal({
                             )
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                           {fmtMoney(
                             filteredItems.reduce(
                               (s, i) => s + Number(i.discountDebitNoteAmount || 0),
@@ -232,12 +232,12 @@ export default function PartyDetailModal({
                             )
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                           {fmtMoney(
                             filteredItems.reduce((s, i) => s + Number(i.tds || 0), 0)
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap text-[#B88728] dark:text-[#E8C16D]">
                           {fmtMoney(
                             filteredItems.reduce(
                               (s, i) => s + Number(i.netAmount || 0),
@@ -245,7 +245,7 @@ export default function PartyDetailModal({
                             )
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap text-emerald-600 dark:text-emerald-400">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap text-emerald-600 dark:text-emerald-400">
                           {fmtMoney(
                             filteredItems.reduce(
                               (s, i) => s + Number(i.paidAmount || 0),
@@ -253,7 +253,7 @@ export default function PartyDetailModal({
                             )
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                        <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono whitespace-nowrap">
                           {fmtMoney(
                             filteredItems.reduce(
                               (s, i) => s + Number(i.balanceAmount || 0),

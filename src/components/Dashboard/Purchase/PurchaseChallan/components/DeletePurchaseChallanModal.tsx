@@ -29,7 +29,7 @@ export default function DeletePurchaseChallanModal({
         fullWidth={false}
         onClick={onClose}
         disabled={loading}
-        className="rounded-2xl active:scale-[0.98] h-10 px-4 text-xs font-semibold"
+        className="rounded-2xl active:scale-[0.98] h-10 sm:h-11 px-4 text-xs font-semibold"
       >
         Cancel
       </Button>
@@ -39,7 +39,7 @@ export default function DeletePurchaseChallanModal({
         fullWidth={false}
         onClick={onConfirm}
         disabled={loading}
-        className="rounded-2xl active:scale-[0.98] h-10 px-5 text-xs font-bold"
+        className="rounded-2xl active:scale-[0.98] h-10 sm:h-11 px-5 text-xs font-bold"
       >
         {loading ? "Deleting..." : "Delete Purchase Challan"}
       </Button>

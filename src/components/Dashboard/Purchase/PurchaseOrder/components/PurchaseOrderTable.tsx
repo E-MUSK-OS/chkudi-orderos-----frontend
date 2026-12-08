@@ -111,78 +111,78 @@ export default function PurchaseOrderTable({
         className="w-full overflow-x-auto min-h-0 overflow-y-auto custom-scrollbar"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
-        <table className="w-full min-w-[1100px] text-left border-collapse">
+        <table className="w-full min-w-[1100px] text-left border-collapse font-sans">
           {/* Header styled with SaaS Dark Obsidian & Gold palette matching Purchase Challan */}
-          <thead className="lg:sticky lg:top-0 z-10 border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] select-none text-[#6A4D1D] dark:text-[#E8C16D] font-bold shadow-xs whitespace-nowrap text-xs">
-            <tr>
-              {isColVisible("no") && (
-                <th className="px-3.5 py-3.5 text-center w-12 font-bold uppercase tracking-wider">
-                  No.
-                </th>
-              )}
-              {isColVisible("orderNo") && (
-                <th className="px-4 py-3.5 text-left font-bold uppercase tracking-wider">
-                  Order No.
-                </th>
-              )}
-              {isColVisible("lotNoSku") && (
-                <th className="px-4 py-3.5 text-left font-bold uppercase tracking-wider">
-                  Lot No. & Product SKU
-                </th>
-              )}
-              {isColVisible("date") && (
-                <th className="px-4 py-3.5 text-left font-bold uppercase tracking-wider">
-                  Date.
-                </th>
-              )}
-              {isColVisible("party") && (
-                <th className="px-4 py-3.5 text-left font-bold uppercase tracking-wider">
-                  Party.
-                </th>
-              )}
-              {isColVisible("contactNo") && (
-                <th className="px-4 py-3.5 text-left font-bold uppercase tracking-wider">
-                  Contact No.
-                </th>
-              )}
-              {isColVisible("orderQty") && (
-                <th className="px-4 py-3.5 text-center font-bold uppercase tracking-wider">
-                  Order Qty.
-                </th>
-              )}
-              {isColVisible("receivedQty") && (
-                <th className="px-4 py-3.5 text-center font-bold uppercase tracking-wider">
-                  Received Qty.
-                </th>
-              )}
-              {isColVisible("pendingQty") && (
-                <th className="px-4 py-3.5 text-center font-bold uppercase tracking-wider">
-                  Pending Qty.
-                </th>
-              )}
-              {isColVisible("totalAmount") && (
-                <th className="px-4 py-3.5 text-right font-bold uppercase tracking-wider">
-                  Total Amount.
-                </th>
-              )}
-              {isColVisible("status") && (
-                <th className="px-4 py-3.5 text-center font-bold uppercase tracking-wider">
-                  Status.
-                </th>
-              )}
-              {isColVisible("poDays") && (
-                <th className="px-4 py-3.5 text-center font-bold uppercase tracking-wider">
-                  PO Days.
-                </th>
-              )}
-              <th className="px-4 py-3.5 text-center font-bold uppercase tracking-wider w-24">
-                Actions
-              </th>
-            </tr>
-          </thead>
+          <thead className="lg:sticky lg:top-0 z-10 border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] select-none text-[#6A4D1D] dark:text-[#E8C16D] font-bold shadow-xs whitespace-nowrap text-xs sm:text-sm">
+ <tr>
+ {isColVisible("no") && (
+ <th className="px-3.5 py-2.5 sm:py-3 text-left w-12 font-bold tracking-wider">
+ No.
+ </th>
+ )}
+ {isColVisible("orderNo") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Order No.
+ </th>
+ )}
+ {isColVisible("lotNoSku") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Lot No. & Product SKU
+ </th>
+ )}
+ {isColVisible("date") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Date.
+ </th>
+ )}
+ {isColVisible("party") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Party.
+ </th>
+ )}
+ {isColVisible("contactNo") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Contact No.
+ </th>
+ )}
+ {isColVisible("orderQty") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Order Qty.
+ </th>
+ )}
+ {isColVisible("receivedQty") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Received Qty.
+ </th>
+ )}
+ {isColVisible("pendingQty") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Pending Qty.
+ </th>
+ )}
+ {isColVisible("totalAmount") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Total Amount.
+ </th>
+ )}
+ {isColVisible("status") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ Status.
+ </th>
+ )}
+ {isColVisible("poDays") && (
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider">
+ PO Days.
+ </th>
+ )}
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold tracking-wider w-24">
+ Actions
+ </th>
+ </tr>
+ </thead>
 
           {/* Table Body */}
-          <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
+          <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
             {loading ? (
               <tr>
                 <td
@@ -236,12 +236,12 @@ export default function PurchaseOrderTable({
                     className="border-b border-slate-100 transition-colors hover:bg-slate-50/80 dark:border-white/[0.06] dark:hover:bg-white/[0.03]"
                   >
                     {isColVisible("no") && (
-                      <td className="px-3.5 py-3.5 text-center text-slate-400 font-mono text-[11px]">
+                      <td className="px-3.5 py-3.5 text-left text-slate-400 font-mono text-[11px]">
                         {(page - 1) * limit + idx + 1}
                       </td>
                     )}
                     {isColVisible("orderNo") && (
-                      <td className="px-4 py-3.5 font-semibold font-mono text-xs text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                      <td className="px-4 py-3.5 font-semibold font-mono text-xs text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap text-left">
                         {ord.orderNo}
                       </td>
                     )}
@@ -275,37 +275,37 @@ export default function PurchaseOrderTable({
                       </td>
                     )}
                     {isColVisible("orderQty") && (
-                      <td className="px-4 py-3.5 text-center font-mono font-bold text-slate-800 dark:text-slate-100">
+                      <td className="px-4 py-3.5 text-left font-mono font-bold text-slate-800 dark:text-slate-100">
                         {ord.totalOrderedQty}
                       </td>
                     )}
                     {isColVisible("receivedQty") && (
-                      <td className="px-4 py-3.5 text-center font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                      <td className="px-4 py-3.5 text-left font-mono font-bold text-emerald-600 dark:text-emerald-400">
                         {ord.totalReceivedQty}
                       </td>
                     )}
                     {isColVisible("pendingQty") && (
-                      <td className="px-4 py-3.5 text-center font-mono font-bold text-amber-600 dark:text-[#E8C16D]">
+                      <td className="px-4 py-3.5 text-left font-mono font-bold text-amber-600 dark:text-[#E8C16D]">
                         {ord.totalPendingQty}
                       </td>
                     )}
                     {isColVisible("totalAmount") && (
-                      <td className="px-4 py-3.5 text-right font-mono font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-left font-mono font-bold text-slate-900 dark:text-white whitespace-nowrap">
                         ₹ {ord.totalAmount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                       </td>
                     )}
                     {isColVisible("status") && (
-                      <td className="px-4 py-3.5 text-center whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-left whitespace-nowrap">
                         {getStatusBadge(ord.status)}
                       </td>
                     )}
                     {isColVisible("poDays") && (
-                      <td className="px-4 py-3.5 text-center font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-left font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
                         {poDays} Days
                       </td>
                     )}
-                    <td className="px-4 py-3.5 text-center">
-                      <div className="flex items-center justify-center gap-1.5">
+                    <td className="px-4 py-3.5 text-left">
+                      <div className="flex items-center justify-start gap-1.5">
                         <button
                           type="button"
                           onClick={() => onEdit(ord)}
@@ -332,33 +332,33 @@ export default function PurchaseOrderTable({
 
           {/* Table Summary Footer matching Purchase Challan - only shown when there are orders */}
           {!loading && orders.length > 0 && (
-            <tfoot className="border-t-2 border-[#E7E0D2] dark:border-white/[0.1] bg-slate-50/80 dark:bg-[#080B11]/90 font-bold text-xs select-none">
+            <tfoot className="border-t-2 border-[#E7E0D2] dark:border-white/[0.1] bg-slate-50/80 dark:bg-[#080B11]/90 font-bold text-xs sm:text-sm select-none">
               <tr>
                 {prefixSpan > 0 && (
                   <td
                     colSpan={prefixSpan}
-                    className="px-4 py-3.5 text-right text-slate-700 dark:text-slate-200 font-bold uppercase tracking-wider"
+                    className="px-4 py-3.5 text-left text-slate-700 dark:text-slate-200 font-bold uppercase tracking-wider"
                   >
                     Sum.
                   </td>
                 )}
                 {isColVisible("orderQty") && (
-                  <td className="px-4 py-3.5 text-center font-mono font-bold text-slate-900 dark:text-slate-100">
+                  <td className="px-4 py-3.5 text-left font-mono font-bold text-slate-900 dark:text-slate-100">
                     {sumOrderedQty.toFixed(2)}
                   </td>
                 )}
                 {isColVisible("receivedQty") && (
-                  <td className="px-4 py-3.5 text-center font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                  <td className="px-4 py-3.5 text-left font-mono font-bold text-emerald-600 dark:text-emerald-400">
                     {sumReceivedQty.toFixed(2)}
                   </td>
                 )}
                 {isColVisible("pendingQty") && (
-                  <td className="px-4 py-3.5 text-center font-mono font-bold text-amber-600 dark:text-[#E8C16D]">
+                  <td className="px-4 py-3.5 text-left font-mono font-bold text-amber-600 dark:text-[#E8C16D]">
                     {sumPendingQty.toFixed(2)}
                   </td>
                 )}
                 {isColVisible("totalAmount") && (
-                  <td className="px-4 py-3.5 text-right font-mono font-bold text-slate-900 dark:text-white">
+                  <td className="px-4 py-3.5 text-left font-mono font-bold text-slate-900 dark:text-white">
                     ₹ {sumTotalAmount.toFixed(2)}
                   </td>
                 )}

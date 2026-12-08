@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import { Search, X, ArrowDownAZ, ArrowUpZA, RotateCcw } from "lucide-react";
 import { FieldGroup } from "../types/settingMasters.types";
 
+import SearchBar from "@/components/ui/SearchBar";
 interface FieldGroupsPanelProps {
   groups: FieldGroup[];
   selectedGroup: FieldGroup | null;
@@ -56,36 +57,19 @@ export default function FieldGroupsPanel({
     <div className="flex flex-col h-auto lg:h-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
       {/* Top Search & Filter Bar */}
       <div className="p-2.5 sm:p-3.5 border-b border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] flex items-center gap-2">
-        <div className="relative flex-1 group min-w-0">
-          <div className="flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3 py-1.5 sm:py-2 h-9 sm:h-10 transition-all hover:border-[#E8C16D] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/20 shadow-2xs">
-            <div className="grid h-5 w-5 place-items-center rounded-full bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/30">
-              <Search className="h-3 w-3" />
-            </div>
-            <input aria-label="Search groups"
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search groups..."
-              className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white placeholder:font-normal placeholder:text-slate-400 outline-none"
-            />
-            {search && (
-              <button
-                type="button"
-                onClick={() => setSearch("")}
-                className="grid h-4 w-4 place-items-center rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-white"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            )}
-          </div>
-        </div>
+        <SearchBar
+          value={search}
+          onChange={setSearch}
+          placeholder="Search groups..."
+          className="flex-1 min-w-0"
+        />
 
         {/* Reset Filter Icon */}
         <button
           type="button"
           onClick={handleReset}
           disabled={!isFilteredOrSorted}
-          className={`grid h-9 w-9 sm:h-9.5 sm:w-9.5 place-items-center rounded-full border transition-all cursor-pointer shadow-2xs shrink-0 ${
+          className={`grid h-10 w-10 sm:h-11 sm:w-11 sm:h-10 sm:h-11.5 sm:w-9.5 place-items-center rounded-2xl border transition-all cursor-pointer shadow-2xs shrink-0 ${
             isFilteredOrSorted
               ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#E8C16D]/20 active:scale-95"
               : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-300 dark:text-slate-600 cursor-not-allowed opacity-60"

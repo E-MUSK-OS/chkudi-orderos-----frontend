@@ -422,7 +422,7 @@ export default function SizeMultiSelect({
                     onChange={(e) => setInputVal(e.target.value)}
                     onKeyDown={handleKeyDown}
                     placeholder={`Type ${attributeName.toLowerCase()} (e.g. 10x12, 12x14, S, 500ml) & hit Enter...`}
-                    className="w-full h-10 px-3 text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-white transition-all"
+                    className="w-full h-10 sm:h-11 px-3 text-xs font-semibold rounded-2xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/20 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-white transition-all"
                   />
                   {inputVal && (
                     <button

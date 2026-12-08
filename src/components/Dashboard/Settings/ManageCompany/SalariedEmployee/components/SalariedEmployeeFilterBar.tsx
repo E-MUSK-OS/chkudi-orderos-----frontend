@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { SalariedEmployeeFilterState } from "../types/salariedEmployee.types";
 import { cn, getAvailableVerticalSpace } from "@/lib/utils";
+import SearchBar from "@/components/ui/SearchBar";
 
 interface SalariedEmployeeFilterBarProps {
   filters: SalariedEmployeeFilterState;
@@ -87,7 +88,7 @@ export default function SalariedEmployeeFilterBar({
               onFilterChange({ employeeName: e.target.value, page: 1 })
             }
             placeholder="Name"
-            className="w-full h-9 sm:h-10 pl-10 pr-8 text-xs font-medium rounded-full border border-[#E7E0D2] bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/20 focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#080B11] dark:text-slate-100 transition-all shadow-xs"
+            className="w-full h-10 sm:h-11 pl-10 pr-8 text-xs font-medium rounded-2xl border border-[#E7E0D2] bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/20 focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#080B11] dark:text-slate-100 transition-all shadow-xs"
           />
           {filters.employeeName && (
             <button
@@ -105,7 +106,7 @@ export default function SalariedEmployeeFilterBar({
           <button
             type="button"
             onClick={onResetFilters}
-            className="hidden sm:inline-flex items-center gap-1.5 h-9 sm:h-10 px-3.5 sm:px-4 rounded-full border border-rose-200 dark:border-rose-900/50 bg-rose-50/80 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-900/40 transition-colors cursor-pointer shadow-xs"
+            className="hidden sm:inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 sm:px-4 rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/80 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-900/40 transition-colors cursor-pointer shadow-xs"
             title="Reset filters"
           >
             <RotateCcw className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
@@ -116,26 +117,14 @@ export default function SalariedEmployeeFilterBar({
 
       {/* Right side: Global search & Columns dropdown */}
       <div className="flex items-center gap-2 sm:gap-2.5 w-full xl:w-auto">
-        {/* Global Search Pill Input */}
-        <div className="relative flex-1 min-w-0 sm:min-w-[240px]">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#B88728] dark:text-[#E8C16D]" />
-          <input aria-label="Global search"
-            type="text"
-            value={filters.search}
-            onChange={(e) => onFilterChange({ search: e.target.value, page: 1 })}
-            placeholder="Global search..."
-            className="w-full h-9 sm:h-10 pl-9 sm:pl-10 pr-8 text-xs font-medium rounded-full border border-[#E7E0D2] bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/20 focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#080B11] dark:text-slate-100 transition-all shadow-xs"
-          />
-          {filters.search && (
-            <button
-              type="button"
-              onClick={() => onFilterChange({ search: "", page: 1 })}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
-        </div>
+        {/* Global Search Input */}
+        <SearchBar
+          value={filters.search}
+          onChange={(val) => onFilterChange({ search: val, page: 1 })}
+          placeholder="Global search..."
+          ariaLabel="Global search"
+          className="min-w-0 sm:min-w-[240px]"
+        />
 
         {/* Columns Toggle Dropdown matching Ledger Book UI theme */}
         <div className="relative shrink-0" ref={columnsDropdownRef}>
@@ -144,7 +133,7 @@ export default function SalariedEmployeeFilterBar({
             aria-label="Toggle Columns"
             onClick={handleToggleColumns}
             className={cn(
-              "inline-flex items-center gap-2 h-9 sm:h-10 px-3 sm:px-4 rounded-full border text-xs font-semibold transition-all cursor-pointer shadow-xs select-none",
+              "inline-flex items-center gap-2 h-9 sm:h-10 px-3 sm:px-4 rounded-2xl border text-xs font-semibold transition-all cursor-pointer shadow-xs select-none",
               "border-[#E7E0D2] bg-white text-[#0A0E1A] hover:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#0F1626] dark:text-white dark:hover:border-[#E8C16D]",
               columnsDropdownOpen &&
                 "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 dark:border-[#E8C16D] dark:ring-[#E8C16D]/30"
@@ -221,7 +210,7 @@ export default function SalariedEmployeeFilterBar({
           <button
             type="button"
             onClick={onResetFilters}
-            className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-3.5 sm:px-4 rounded-full border border-rose-200 dark:border-rose-900/50 bg-rose-50/80 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-900/40 transition-colors cursor-pointer shadow-xs shrink-0"
+            className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 sm:px-4 rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/80 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-900/40 transition-colors cursor-pointer shadow-xs shrink-0"
             title="Reset filters"
           >
             <RotateCcw className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />

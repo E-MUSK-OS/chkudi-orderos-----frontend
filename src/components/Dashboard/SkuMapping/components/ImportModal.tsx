@@ -114,7 +114,7 @@ export default function ImportSkuMappingModal({
             <button
               type="button"
               onClick={() => downloadDemoSheet()}
-              className="inline-flex h-8 sm:h-8.5 items-center justify-center gap-1.5 rounded-xl border border-[#E8C16D] bg-white dark:bg-[#131926] hover:bg-[#FFF9EC] dark:hover:bg-[#E8C16D]/20 px-3 text-xs font-bold text-[#0A0E1A] dark:text-[#F5C451] shadow-2xs transition-all active:scale-[0.98] cursor-pointer shrink-0"
+              className="inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-[#E8C16D] bg-white dark:bg-[#131926] hover:bg-[#FFF9EC] dark:hover:bg-[#E8C16D]/20 px-3 text-xs font-bold text-[#0A0E1A] dark:text-[#F5C451] shadow-2xs transition-all active:scale-[0.98] cursor-pointer shrink-0"
               title="Download sample template"
             >
               <Download size={13} className="text-[#B88728] dark:text-[#F5C451]" />
@@ -176,7 +176,7 @@ export default function ImportSkuMappingModal({
           {file && (
             <div className="flex items-center justify-between rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-white/[0.03] p-3.5 sm:p-4 shadow-xs">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#E8C16D]/10 border border-[#E8C16D]/30 text-[#B88728] dark:text-[#F5C451]">
+                <div className="grid h-10 w-10 sm:h-11 sm:w-11 shrink-0 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#E8C16D]/10 border border-[#E8C16D]/30 text-[#B88728] dark:text-[#F5C451]">
                   <FileSpreadsheet size={20} />
                 </div>
 

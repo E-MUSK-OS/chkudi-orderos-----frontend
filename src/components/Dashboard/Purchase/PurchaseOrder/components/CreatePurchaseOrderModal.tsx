@@ -256,7 +256,7 @@ export default function CreatePurchaseOrderModal({
               </label>
               <div
                 onClick={() => setPartyDropdownOpen((prev) => !prev)}
-                className="h-10 px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] flex items-center justify-between cursor-pointer hover:border-[#E8C16D]"
+                className="h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] flex items-center justify-between cursor-pointer hover:border-[#E8C16D]"
               >
                 <div className="flex items-center gap-2 truncate">
                   <User className="w-4 h-4 text-slate-400 shrink-0" />
@@ -315,7 +315,7 @@ export default function CreatePurchaseOrderModal({
                 value={orderNo}
                 onChange={(e) => setOrderNo(e.target.value)}
                 placeholder="PO-1"
-                className="h-10 w-full px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white font-mono font-bold outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 w-full px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white font-mono font-bold outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -329,7 +329,7 @@ export default function CreatePurchaseOrderModal({
                 value={lotNo}
                 onChange={(e) => setLotNo(e.target.value)}
                 placeholder="Lot No"
-                className="h-10 w-full px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white font-mono outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 w-full px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white font-mono outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -344,7 +344,7 @@ export default function CreatePurchaseOrderModal({
                 onChange={(_, val) => setOrderDate(val || todayStr)}
                 placeholder="YYYY-MM-DD"
                 dateFormat="yyyy-MM-dd"
-                buttonClassName="h-10 w-full px-3 rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white font-semibold"
+                buttonClassName="h-10 sm:h-11 w-full px-3 rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white font-semibold"
               />
             </div>
 
@@ -359,7 +359,7 @@ export default function CreatePurchaseOrderModal({
                 onChange={(_, val) => setDeliveryDate(val || "")}
                 placeholder="YYYY-MM-DD"
                 dateFormat="yyyy-MM-dd"
-                buttonClassName="h-10 w-full px-3 rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white font-semibold"
+                buttonClassName="h-10 sm:h-11 w-full px-3 rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white font-semibold"
               />
             </div>
 
@@ -372,7 +372,7 @@ export default function CreatePurchaseOrderModal({
                 value={status}
                 onChange={setStatus}
                 options={statusOptions}
-                buttonClassName="h-10 w-full px-3 rounded-xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white font-semibold"
+                buttonClassName="h-10 sm:h-11 w-full px-3 rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white font-semibold"
               />
             </div>
 
@@ -386,7 +386,7 @@ export default function CreatePurchaseOrderModal({
                 value={remarks}
                 onChange={(e) => setRemarks(e.target.value)}
                 placeholder="Remarks / Terms"
-                className="h-10 w-full px-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 w-full px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
           </div>
@@ -400,7 +400,7 @@ export default function CreatePurchaseOrderModal({
               <button
                 type="button"
                 onClick={handleAddItem}
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] text-[#B88728] dark:text-[#E8C16D] font-bold hover:bg-[#FFF3D6] transition-colors cursor-pointer text-xs"
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] text-[#B88728] dark:text-[#E8C16D] font-bold hover:bg-[#FFF3D6] transition-colors cursor-pointer text-xs"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Item</span>
@@ -408,29 +408,29 @@ export default function CreatePurchaseOrderModal({
             </div>
 
             <div className="border border-slate-200 dark:border-white/[0.08] rounded-xl overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
+              <table className="w-full text-left text-xs border-collapse font-sans">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#141A29] border-b border-[#F5E6BE] dark:border-white/[0.08] font-bold text-[#6A4D1D] dark:text-white">
-                    <th className="py-2 px-2 text-center w-10">No.</th>
-                    <th className="py-2 px-3">Product SKU *</th>
-                    <th className="py-2 px-3">Particulars / Name</th>
-                    <th className="py-2 px-2 text-center w-16">Size</th>
-                    <th className="py-2 px-3 text-right w-24">Order Qty *</th>
-                    <th className="py-2 px-3 text-right w-24">Rate (₹)</th>
-                    <th className="py-2 px-3 text-right w-28">Amount (₹)</th>
-                    <th className="py-2 px-2 text-center w-10">Del.</th>
-                  </tr>
-                </thead>
+ <tr className="bg-[#FEFAEE] dark:bg-[#141A29] border-b border-[#F5E6BE] dark:border-white/[0.08] font-bold text-[#6A4D1D] dark:text-white text-xs sm:text-sm">
+ <th className="py-2.5 sm:py-3 px-2 text-left w-10">No.</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Product SKU *</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left">Particulars / Name</th>
+ <th className="py-2.5 sm:py-3 px-2 text-left w-16">Size</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-24">Order Qty *</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-24">Rate (₹)</th>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-28">Amount (₹)</th>
+ <th className="py-2.5 sm:py-3 px-2 text-left w-10">Del.</th>
+ </tr>
+ </thead>
                 <tbody>
                   {items.map((it, idx) => (
                     <tr
                       key={idx}
                       className="border-b border-slate-100 dark:border-white/[0.04]"
                     >
-                      <td className="py-2 px-2 text-center text-slate-400 font-mono text-[11px]">
+                      <td className="py-2 px-2 text-left text-slate-400 font-mono text-[11px]">
                         {idx + 1}
                       </td>
-                      <td className="py-2 px-2">
+                      <td className="py-2 px-2 text-left">
                         <input aria-label="Product SKU"
                           type="text"
                           value={it.sku}
@@ -439,7 +439,7 @@ export default function CreatePurchaseOrderModal({
                           className="h-8 w-full px-2 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white font-mono text-xs outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2 px-2">
+                      <td className="py-2 px-2 text-left">
                         <input aria-label="Product Title"
                           type="text"
                           value={it.name}
@@ -448,7 +448,7 @@ export default function CreatePurchaseOrderModal({
                           className="h-8 w-full px-2 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white text-xs outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2 px-2 text-center">
+                      <td className="py-2 px-2 text-left">
                         <input aria-label="M"
                           type="text"
                           value={it.size || ""}
@@ -457,7 +457,7 @@ export default function CreatePurchaseOrderModal({
                           className="h-8 w-14 px-1 text-center rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white text-xs outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2 px-2 text-right">
+                      <td className="py-2 px-2 text-left">
                         <input aria-label="Enter number"
                           type="number"
                           min="0"
@@ -466,7 +466,7 @@ export default function CreatePurchaseOrderModal({
                           className="h-8 w-20 px-2 text-right font-mono font-bold rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white text-xs outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2 px-2 text-right">
+                      <td className="py-2 px-2 text-left">
                         <input aria-label="Enter number"
                           type="number"
                           min="0"
@@ -476,10 +476,10 @@ export default function CreatePurchaseOrderModal({
                           className="h-8 w-20 px-2 text-right font-mono rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white text-xs outline-none focus:border-[#E8C16D]"
                         />
                       </td>
-                      <td className="py-2 px-3 text-right font-mono font-bold text-slate-800 dark:text-slate-100">
+                      <td className="py-2 px-3 text-left font-mono font-bold text-slate-800 dark:text-slate-100">
                         ₹ {Number(it.amount || 0).toFixed(2)}
                       </td>
-                      <td className="py-2 px-2 text-center">
+                      <td className="py-2 px-2 text-left">
                         <button
                           type="button"
                           onClick={() => handleRemoveItem(idx)}
@@ -494,14 +494,14 @@ export default function CreatePurchaseOrderModal({
                 </tbody>
                 <tfoot>
                   <tr className="bg-slate-50 dark:bg-[#141A29]/80 border-t border-slate-200 dark:border-white/[0.08] font-bold">
-                    <td colSpan={4} className="py-2 px-3 text-right uppercase text-slate-400">
+                    <td colSpan={4} className="py-3 sm:py-3.5 px-3 text-left uppercase text-slate-400">
                       Total:
                     </td>
-                    <td className="py-2 px-3 text-right font-mono text-slate-900 dark:text-white">
+                    <td className="py-3 sm:py-3.5 px-3 text-left font-mono text-slate-900 dark:text-white">
                       {totalQty}
                     </td>
                     <td></td>
-                    <td className="py-2 px-3 text-right font-mono text-slate-900 dark:text-white">
+                    <td className="py-3 sm:py-3.5 px-3 text-left font-mono text-slate-900 dark:text-white">
                       ₹ {totalAmount.toFixed(2)}
                     </td>
                     <td></td>
@@ -516,14 +516,14 @@ export default function CreatePurchaseOrderModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-10 px-4 rounded-xl border border-slate-200 dark:border-white/[0.08] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05] transition-colors cursor-pointer"
+              className="h-10 sm:h-11 px-4 rounded-2xl border border-slate-200 dark:border-white/[0.08] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05] transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSaving}
-              className="inline-flex items-center gap-2 h-10 px-6 rounded-xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold transition-all shadow-md active:scale-[0.98] cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold transition-all shadow-md active:scale-[0.98] cursor-pointer disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               <span>{isSaving ? "Saving..." : orderToEdit ? "Update Order" : "Save Order"}</span>

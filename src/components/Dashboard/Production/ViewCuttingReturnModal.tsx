@@ -459,39 +459,39 @@ export default function ViewCuttingReturnModal({ id }: { id: string }) {
             <div className="sm:col-span-5 sm:pl-4 sm:border-l border-slate-200 space-y-3 text-[11px]">
               {sizeSummary.list.length > 0 && (
                 <div className="border border-slate-200 rounded-md overflow-hidden">
-                  <table className="w-full text-center border-collapse text-[11px]">
+                  <table className="w-full text-left border-collapse text-[11px] font-sans">
                     <thead>
-                      <tr className="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
-                        <th className="py-1.5 px-2 border-r border-slate-200">
-                          Size
-                        </th>
-                        {sizeSummary.list.map((s) => (
-                          <th
-                            key={s.size}
-                            className="py-1.5 px-2 border-r border-slate-200"
-                          >
-                            {s.size}
-                          </th>
-                        ))}
-                        <th className="py-1.5 px-2 font-bold text-slate-900">
-                          Total
-                        </th>
-                      </tr>
-                    </thead>
+ <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-2 border-r border-slate-200 text-left">
+ Size
+ </th>
+ {sizeSummary.list.map((s) => (
+ <th
+ key={s.size}
+ className="py-2.5 sm:py-3 px-2 border-r border-slate-200 text-left"
+ >
+ {s.size}
+ </th>
+ ))}
+ <th className="py-2.5 sm:py-3 px-2 font-bold text-slate-900 text-left">
+ Total
+ </th>
+ </tr>
+ </thead>
                     <tbody>
                       <tr className="text-slate-900">
-                        <td className="py-1.5 px-2 bg-slate-50 font-semibold text-slate-600 border-r border-slate-200">
+                        <td className="py-1.5 px-2 bg-slate-50 font-semibold text-slate-600 border-r border-slate-200 text-left">
                           Qty
                         </td>
                         {sizeSummary.list.map((s) => (
                           <td
                             key={s.size}
-                            className="py-1.5 px-2 border-r border-slate-200 font-medium"
+                            className="py-1.5 px-2 border-r border-slate-200 font-medium text-left"
                           >
                             {fmtQty(s.receivedQty)}
                           </td>
                         ))}
-                        <td className="py-1.5 px-2 font-bold text-slate-900">
+                        <td className="py-1.5 px-2 font-bold text-slate-900 text-left">
                           {fmtQty(sizeSummary.total)}
                         </td>
                       </tr>
@@ -524,20 +524,20 @@ export default function ViewCuttingReturnModal({ id }: { id: string }) {
           {/* Bundle / Stitching Table */}
           <div className="pb-6">
             {viewMode === "return" ? (
-              <table className="w-full border-collapse text-[11.5px] border border-slate-200">
+              <table className="w-full border-collapse text-[11.5px] border border-slate-200 text-left font-sans">
                 <thead>
-                  <tr className="bg-slate-100 text-slate-700 font-bold">
-                    <th className="py-2 px-3 border border-slate-200 text-center w-16">
-                      Sr.
-                    </th>
-                    <th className="py-2 px-3 border border-slate-200 text-center">
-                      Bundle No.
-                    </th>
-                    <th className="py-2 px-3 border border-slate-200 text-right w-28">
-                      Qty(PCS).
-                    </th>
-                  </tr>
-                </thead>
+ <tr className="bg-slate-100 text-slate-700 font-bold border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-3 border border-slate-200 text-left w-16">
+ Sr.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 border border-slate-200 text-left">
+ Bundle No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-3 border border-slate-200 text-left w-28">
+ Qty(PCS).
+ </th>
+ </tr>
+ </thead>
                 <tbody>
                   {bundleRows.length === 0 ? (
                     <tr>
@@ -551,13 +551,13 @@ export default function ViewCuttingReturnModal({ id }: { id: string }) {
                   ) : (
                     bundleRows.map((row, idx) => (
                       <tr key={idx} className="break-inside-avoid">
-                        <td className="py-1.5 px-3 border border-slate-200 text-center text-slate-700">
+                        <td className="py-1.5 px-3 border border-slate-200 text-left text-slate-700">
                           {idx + 1}
                         </td>
-                        <td className="py-1.5 px-3 border border-slate-200 text-center font-medium text-slate-900">
+                        <td className="py-1.5 px-3 border border-slate-200 text-left font-medium text-slate-900">
                           {row.bundleNo}
                         </td>
-                        <td className="py-1.5 px-3 border border-slate-200 text-right font-medium text-slate-900">
+                        <td className="py-1.5 px-3 border border-slate-200 text-left font-medium text-slate-900">
                           {fmtQty(row.qty)}
                         </td>
                       </tr>
@@ -566,39 +566,39 @@ export default function ViewCuttingReturnModal({ id }: { id: string }) {
                 </tbody>
               </table>
             ) : (
-              <table className="w-full border-collapse text-[11.5px] border border-slate-200">
+              <table className="w-full border-collapse text-[11.5px] border border-slate-200 text-left font-sans">
                 <thead>
-                  <tr className="bg-slate-100 text-slate-700 font-bold">
-                    <th className="py-2 px-2 border border-slate-200 text-center w-10">
-                      Sr.
-                    </th>
-                    <th className="py-2 px-2 border border-slate-200 text-center w-24">
-                      Bundle No.
-                    </th>
-                    <th className="py-2 px-2 border border-slate-200 text-right w-16">
-                      Qty (PCS).
-                    </th>
-                    <th className="py-2 px-2 border border-slate-200 text-center w-24">
-                      Date.
-                    </th>
-                    {STITCHING_OPERATIONS.map((op) => (
-                      <th
-                        key={op}
-                        className="p-1.5 border border-slate-200 h-24 align-bottom text-left"
-                      >
-                        <div
-                          style={{
-                            writingMode: "vertical-rl",
-                            transform: "rotate(180deg)",
-                          }}
-                          className="inline-block whitespace-nowrap text-[11px] font-bold text-slate-700"
-                        >
-                          {op}
-                        </div>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
+ <tr className="bg-slate-100 text-slate-700 font-bold border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className="py-2.5 sm:py-3 px-2 border border-slate-200 text-left w-10">
+ Sr.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 border border-slate-200 text-left w-24">
+ Bundle No.
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 border border-slate-200 text-left w-16">
+ Qty (PCS).
+ </th>
+ <th className="py-2.5 sm:py-3 px-2 border border-slate-200 text-left w-24">
+ Date.
+ </th>
+ {STITCHING_OPERATIONS.map((op) => (
+ <th
+ key={op}
+ className="p-1.5 border border-slate-200 h-24 align-bottom text-left py-2.5 sm:py-3"
+ >
+ <div
+ style={{
+ writingMode: "vertical-rl",
+ transform: "rotate(180deg)",
+ }}
+ className="inline-block whitespace-nowrap text-[11px] font-bold text-slate-700"
+ >
+ {op}
+ </div>
+ </th>
+ ))}
+ </tr>
+ </thead>
                 <tbody>
                   {bundleRows.length === 0 ? (
                     <tr>
@@ -612,20 +612,20 @@ export default function ViewCuttingReturnModal({ id }: { id: string }) {
                   ) : (
                     bundleRows.map((row, idx) => (
                       <tr key={idx} className="break-inside-avoid">
-                        <td className="py-1.5 px-2 border border-slate-200 text-center text-slate-700">
+                        <td className="py-1.5 px-2 border border-slate-200 text-left text-slate-700">
                           {idx + 1}
                         </td>
-                        <td className="py-1.5 px-2 border border-slate-200 text-center font-medium text-slate-900">
+                        <td className="py-1.5 px-2 border border-slate-200 text-left font-medium text-slate-900">
                           {row.bundleNo}
                         </td>
-                        <td className="py-1.5 px-2 border border-slate-200 text-right font-medium text-slate-900">
+                        <td className="py-1.5 px-2 border border-slate-200 text-left font-medium text-slate-900">
                           {fmtQty(row.qty)}
                         </td>
-                        <td className="py-1.5 px-2 border border-slate-200" />
+                        <td className="py-1.5 px-2 border border-slate-200 text-left" />
                         {STITCHING_OPERATIONS.map((op) => (
                           <td
                             key={op}
-                            className="py-1.5 px-2 border border-slate-200"
+                            className="py-1.5 px-2 border border-slate-200 text-left"
                           />
                         ))}
                       </tr>

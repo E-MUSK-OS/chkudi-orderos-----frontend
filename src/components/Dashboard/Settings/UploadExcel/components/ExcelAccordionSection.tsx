@@ -188,7 +188,7 @@ export default function ExcelAccordionSection({
                 type="button"
                 onClick={handleBlankTemplateClick}
                 disabled={isDownloading}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] px-3.5 sm:px-6 py-2 sm:py-2.5 min-h-[38px] sm:h-11 text-xs sm:text-sm font-bold shadow-xs hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] px-3.5 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:h-11 text-xs sm:text-sm font-bold shadow-xs hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial whitespace-nowrap"
               >
                 {isDownloading ? (
                   <Loader2 className="h-4 w-4 animate-spin text-[#B88728] dark:text-[#E8C16D] shrink-0" />
@@ -202,7 +202,7 @@ export default function ExcelAccordionSection({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploading}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] px-4 sm:px-6 py-2 sm:py-2.5 min-h-[38px] sm:h-11 text-xs sm:text-sm font-bold shadow-sm cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] px-4 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:h-11 text-xs sm:text-sm font-bold shadow-sm cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial whitespace-nowrap"
               >
                 {isUploading ? (
                   <Loader2 className="h-4 w-4 animate-spin text-[#0A0E1A] shrink-0" />
@@ -247,7 +247,7 @@ export default function ExcelAccordionSection({
                           type="button"
                           onClick={() => handleToggleField(field)}
                           className={cn(
-                            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-all select-none border",
+                            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs transition-all select-none border",
                             isSelected
                               ? "bg-[#FFF9EC] dark:bg-transparent border-[#B88728] dark:border-white text-[#B88728] dark:text-white font-semibold shadow-2xs"
                               : "bg-white dark:bg-[#1A1D27] border-slate-300 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500",
@@ -326,7 +326,7 @@ export default function ExcelAccordionSection({
                                   ? "warehouses"
                                   : label
                               }`}
-                              buttonClassName="h-8.5 sm:h-9 px-3.5 text-xs rounded-xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
+                              buttonClassName="h-10 sm:h-11 px-3.5 text-xs sm:text-sm rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
                               onOpenChange={(open) => setActiveDropdownKey((prev) => (open ? filterKey : prev === filterKey ? null : prev))}
                             />
                           </div>
@@ -342,7 +342,7 @@ export default function ExcelAccordionSection({
                             value={typeof currentVal === "string" ? currentVal : "All"}
                             onChange={(val) => handleFilterChange(filterKey, val)}
                             options={options as ThemeSelectOption[]}
-                              buttonClassName="h-8.5 sm:h-9 px-3.5 text-xs rounded-xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
+                              buttonClassName="h-10 sm:h-11 px-3.5 text-xs sm:text-sm rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
                               onOpenChange={(open) => setActiveDropdownKey((prev) => (open ? filterKey : prev === filterKey ? null : prev))}
                           />
                         </div>
@@ -358,7 +358,7 @@ export default function ExcelAccordionSection({
                   type="button"
                   onClick={handleDownloadClick}
                   disabled={isDownloading}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] px-3.5 sm:px-6 py-2 sm:py-2.5 min-h-[38px] sm:h-11 text-xs sm:text-sm font-bold shadow-xs hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] px-3.5 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:h-11 text-xs sm:text-sm font-bold shadow-xs hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial whitespace-nowrap"
               >
                 {isDownloading ? (
                   <Loader2 className="h-4 w-4 animate-spin text-[#B88728] dark:text-[#E8C16D] shrink-0" />
@@ -372,7 +372,7 @@ export default function ExcelAccordionSection({
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isUploading}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] px-4 sm:px-6 py-2 sm:py-2.5 min-h-[38px] sm:h-11 text-xs sm:text-sm font-bold shadow-sm cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] px-4 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:h-11 text-xs sm:text-sm font-bold shadow-sm cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial whitespace-nowrap"
               >
                 {isUploading ? (
                   <Loader2 className="h-4 w-4 animate-spin text-[#0A0E1A] shrink-0" />

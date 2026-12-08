@@ -73,7 +73,7 @@ export default function DeleteInvoiceModal({
             onClick={onClose}
             disabled={isDeleting}
             fullWidth={false}
-            className="rounded-2xl h-10 px-5 text-xs font-semibold active:scale-[0.98]"
+            className="rounded-2xl h-10 sm:h-11 px-5 text-xs font-semibold active:scale-[0.98]"
           >
             Cancel
           </Button>
@@ -83,7 +83,7 @@ export default function DeleteInvoiceModal({
             onClick={onConfirm}
             disabled={isDeleting}
             fullWidth={false}
-            className="rounded-2xl h-10 px-5 text-xs font-bold active:scale-[0.98]"
+            className="rounded-2xl h-10 sm:h-11 px-5 text-xs font-bold active:scale-[0.98]"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>{isDeleting ? "Deleting..." : "Delete Invoice"}</span>

@@ -611,15 +611,20 @@ export default function UpdateInventoryPage() {
         className="w-full flex flex-col gap-4 sm:gap-5 font-sans w-full pb-8 lg:pb-0 lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden"
       >
         {/* Header + Scanner Card */}
-        <section className="w-full shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 shadow-sm space-y-4">
+        <section className="w-full shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <h1 className="text-lg sm:text-2xl font-black tracking-tight text-[#0A0E1A] dark:text-white">
-                Update Inventory
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                Scan ASIN barcode to fetch SKU, Color, Size, and update Current Stock.
-              </p>
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+              <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <Barcode className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+              </div>
+              <div className="min-w-0 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                  Update Inventory
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  Scan ASIN barcode to fetch SKU, Color, Size, and update Current Stock.
+                </p>
+              </div>
             </div>
 
             {warehouses.length > 1 && (
@@ -839,7 +844,7 @@ export default function UpdateInventoryPage() {
                                     (Number.isFinite(draftNum) ? draftNum : row.currentStock) - 1
                                   )
                                 }
-                                className="h-9 w-9 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
+                                className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
@@ -854,7 +859,7 @@ export default function UpdateInventoryPage() {
                                     [row.variantId]: e.target.value,
                                   }))
                                 }
-                                className="h-9 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
+                                className="h-10 sm:h-11 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
                               />
                               <button
                                 type="button"
@@ -864,7 +869,7 @@ export default function UpdateInventoryPage() {
                                     (Number.isFinite(draftNum) ? draftNum : row.currentStock) + 1
                                   )
                                 }
-                                className="h-9 w-9 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
+                                className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
                               >
                                 <Plus className="h-3.5 w-3.5" />
                               </button>
@@ -884,7 +889,7 @@ export default function UpdateInventoryPage() {
                                     (Number.isFinite(draftNum) ? draftNum : row.currentStock) - 1
                                   )
                                 }
-                                className="h-9 w-9 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
+                                className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
@@ -899,7 +904,7 @@ export default function UpdateInventoryPage() {
                                     [row.variantId]: e.target.value,
                                   }))
                                 }
-                                className="h-9 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
+                                className="h-10 sm:h-11 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
                               />
                               <button
                                 type="button"
@@ -909,7 +914,7 @@ export default function UpdateInventoryPage() {
                                     (Number.isFinite(draftNum) ? draftNum : row.currentStock) + 1
                                   )
                                 }
-                                className="h-9 w-9 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
+                                className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
                               >
                                 <Plus className="h-3.5 w-3.5" />
                               </button>
@@ -922,7 +927,7 @@ export default function UpdateInventoryPage() {
                           type="button"
                           onClick={() => handleDoneRow(row)}
                           disabled={isUpdating}
-                          className={`w-full h-10 rounded-xl px-4 text-xs font-bold transition active:scale-[0.98] cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                          className={`w-full h-10 sm:h-11 rounded-2xl px-4 text-xs font-bold transition active:scale-[0.98] cursor-pointer inline-flex items-center justify-center gap-1.5 ${
                             isDone && !hasChanged
                               ? "bg-emerald-600 text-white"
                               : hasChanged
@@ -945,19 +950,19 @@ export default function UpdateInventoryPage() {
                   ref={tableContainerRef}
                   className="hidden md:block w-full lg:flex-1 lg:min-h-0 overflow-x-auto overflow-y-auto"
                 >
-                  <table className="w-full border-collapse text-center font-sans text-sm">
+                  <table className="w-full border-collapse text-left font-sans text-sm">
                     <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                      <tr>
-                        <th className="px-4 py-3.5 w-14 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">No.</th>
-                        <th className="px-4 py-3.5 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">Master SKU</th>
-                        <th className="px-4 py-3.5 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">Variant SKU</th>
-                        <th className="px-4 py-3.5 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">ASIN</th>
-                        <th className="px-4 py-3.5 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">Current Stock</th>
-                        <th className="px-4 py-3.5 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">Stock</th>
-                        <th className="px-4 py-3.5 text-center">Action</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#EAE4D8]/80 dark:divide-white/[0.06]">
+ <tr>
+ <th className="px-4 py-2.5 sm:py-3 w-14 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">No.</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Master SKU</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Variant SKU</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">ASIN</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Current Stock</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Stock</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left">Action</th>
+ </tr>
+ </thead>
+                    <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                       {paginatedCatalogRows.map((row, idx) => {
                         const rowNumber = (safeCatalogPage - 1) * catalogPageSize + idx + 1;
                         const isFirstInMasterGroup =
@@ -983,18 +988,18 @@ export default function UpdateInventoryPage() {
                             key={row.variantId}
                             className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.025] transition-colors"
                           >
-                            <td className="px-4 py-3 text-center font-semibold text-slate-500 dark:text-slate-400 border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
+                            <td className="px-4 py-3 text-left font-semibold text-slate-500 dark:text-slate-400 border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
                               {rowNumber}
                             </td>
                             {isFirstInMasterGroup && (
                               <td
                                 rowSpan={masterSpan}
-                                className="px-4 py-3 text-center font-bold text-[#0A0E1A] dark:text-white align-middle border-r border-[#EAE4D8]/80 dark:border-white/[0.06] bg-[#FFFDF8]/70 dark:bg-white/[0.015]"
+                                className="px-4 py-3 text-left font-bold text-[#0A0E1A] dark:text-white align-middle border-r border-[#EAE4D8]/80 dark:border-white/[0.06] bg-[#FFFDF8]/70 dark:bg-white/[0.015]"
                               >
                                 {row.masterSku}
                               </td>
                             )}
-                            <td className="px-4 py-3 text-center border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
+                            <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -1002,13 +1007,13 @@ export default function UpdateInventoryPage() {
                                     `/dashboard/settings/manage-product/product-profile/edit-product-varient/${row.variantId}?from=update-inventory`
                                   )
                                 }
-                                className="font-bold text-[#B88728] dark:text-[#F5C451] hover:underline text-center cursor-pointer"
+                                className="font-bold text-[#B88728] dark:text-[#F5C451] hover:underline text-left cursor-pointer"
                               >
                                 {row.sku}
                               </button>
                             </td>
-                            <td className="px-4 py-3 text-center font-semibold text-[#0A0E1A] dark:text-white border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
-                              <div className="inline-flex items-center justify-center gap-1.5">
+                            <td className="px-4 py-3 text-left font-semibold text-[#0A0E1A] dark:text-white border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
+                              <div className="inline-flex items-center justify-start gap-1.5">
                                 <span>{row.asin}</span>
                                 {row.asin !== "--" && (
                                   <button
@@ -1022,7 +1027,7 @@ export default function UpdateInventoryPage() {
                                 )}
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-center border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
+                            <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
                               <div className="inline-flex items-center justify-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FFFDF5] dark:bg-[#131926] overflow-hidden">
                                 <button
                                   type="button"
@@ -1063,8 +1068,8 @@ export default function UpdateInventoryPage() {
                                 </button>
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-center border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
-                              <div className="inline-flex items-center justify-center gap-2">
+                            <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
+                              <div className="inline-flex items-center justify-start gap-2">
                                 <div className="inline-flex items-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FFFDF5] dark:bg-[#131926] overflow-hidden">
                                   <button
                                     type="button"
@@ -1111,7 +1116,7 @@ export default function UpdateInventoryPage() {
                                 )}
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-center">
+                            <td className="px-4 py-3 text-left">
                               <button
                                 type="button"
                                 onClick={() => handleDoneRow(row)}
@@ -1273,7 +1278,7 @@ export default function UpdateInventoryPage() {
                               onClick={() =>
                                 setDraftNumber(row, (Number.isFinite(draftNum) ? draftNum : row.currentStock) - 1)
                               }
-                              className="h-9 w-9 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
+                              className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
@@ -1288,14 +1293,14 @@ export default function UpdateInventoryPage() {
                                   [row.variantId]: e.target.value,
                                 }));
                               }}
-                              className="h-9 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
+                              className="h-10 sm:h-11 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
                             />
                             <button
                               type="button"
                               onClick={() =>
                                 setDraftNumber(row, (Number.isFinite(draftNum) ? draftNum : row.currentStock) + 1)
                               }
-                              className="h-9 w-9 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
+                              className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
                             >
                               <Plus className="h-3.5 w-3.5" />
                             </button>
@@ -1312,7 +1317,7 @@ export default function UpdateInventoryPage() {
                               onClick={() =>
                                 setDraftNumber(row, (Number.isFinite(draftNum) ? draftNum : row.currentStock) - 1)
                               }
-                              className="h-9 w-9 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
+                              className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
@@ -1327,14 +1332,14 @@ export default function UpdateInventoryPage() {
                                   [row.variantId]: e.target.value,
                                 }));
                               }}
-                              className="h-9 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
+                              className="h-10 sm:h-11 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
                             />
                             <button
                               type="button"
                               onClick={() =>
                                 setDraftNumber(row, (Number.isFinite(draftNum) ? draftNum : row.currentStock) + 1)
                               }
-                              className="h-9 w-9 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
+                              className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
                             >
                               <Plus className="h-3.5 w-3.5" />
                             </button>
@@ -1347,7 +1352,7 @@ export default function UpdateInventoryPage() {
                         type="button"
                         onClick={() => handleDoneRow(row)}
                         disabled={isUpdating}
-                        className={`w-full h-10 rounded-xl px-4 text-xs font-bold transition active:scale-[0.98] cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                        className={`w-full h-10 sm:h-11 rounded-2xl px-4 text-xs font-bold transition active:scale-[0.98] cursor-pointer inline-flex items-center justify-center gap-1.5 ${
                           isDone && !hasChanged
                             ? "bg-emerald-600 text-white"
                             : hasChanged
@@ -1370,19 +1375,19 @@ export default function UpdateInventoryPage() {
                 ref={tableContainerRef}
                 className="hidden md:block w-full lg:flex-1 lg:min-h-0 overflow-x-auto overflow-y-auto"
               >
-                <table className="w-full border-collapse text-center font-sans text-sm">
+                <table className="w-full border-collapse text-left font-sans text-sm">
                   <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                    <tr>
-                      <th className="px-4 py-3.5 w-14 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">No.</th>
-                      <th className="px-4 py-3.5 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">Size</th>
-                      <th className="px-4 py-3.5 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">ASIN</th>
-                      <th className="px-4 py-3.5 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">Variant SKU</th>
-                      <th className="px-4 py-3.5 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">Current Stock</th>
-                      <th className="px-4 py-3.5 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">Stock</th>
-                      <th className="px-4 py-3.5 text-center">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#EAE4D8]/80 dark:divide-white/[0.06]">
+ <tr>
+ <th className="px-4 py-2.5 sm:py-3 w-14 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">No.</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Size</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">ASIN</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Variant SKU</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Current Stock</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Stock</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left">Action</th>
+ </tr>
+ </thead>
+                  <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                     {activeColorGroup.items.map((row, idx) => {
                       const isHighlighted = highlightedVariantIds.includes(row.variantId);
                       const draftStr = getDraftValue(row);
@@ -1401,18 +1406,18 @@ export default function UpdateInventoryPage() {
                               : "hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.025]"
                           }`}
                         >
-                          <td className="px-4 py-3 text-center font-semibold text-slate-500 dark:text-slate-400 border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
+                          <td className="px-4 py-3 text-left font-semibold text-slate-500 dark:text-slate-400 border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
                             {idx + 1}
                           </td>
 
-                          <td className="px-4 py-3 text-center border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
+                          <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
                             <span className="inline-flex items-center justify-center rounded-lg border border-[#E8C16D]/40 dark:border-[#F5C451]/30 bg-[#FFF9EC] dark:bg-[#F5C451]/10 px-2.5 py-0.5 text-xs font-bold text-[#B88728] dark:text-[#F5C451]">
                               {row.size}
                             </span>
                           </td>
 
-                          <td className="px-4 py-3 text-center font-semibold text-[#0A0E1A] dark:text-white border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
-                            <div className="inline-flex items-center justify-center gap-1.5">
+                          <td className="px-4 py-3 text-left font-semibold text-[#0A0E1A] dark:text-white border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
+                            <div className="inline-flex items-center justify-start gap-1.5">
                               <span>{row.asin}</span>
                               {row.asin !== "--" && (
                                 <button
@@ -1427,7 +1432,7 @@ export default function UpdateInventoryPage() {
                             </div>
                           </td>
 
-                          <td className="px-4 py-3 text-center border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
+                          <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
                             <button
                               type="button"
                               onClick={() =>
@@ -1435,14 +1440,14 @@ export default function UpdateInventoryPage() {
                                   `/dashboard/settings/manage-product/product-profile/edit-product-varient/${row.variantId}?from=update-inventory`
                                 )
                               }
-                              className="font-bold text-[#B88728] dark:text-[#F5C451] hover:underline text-center cursor-pointer"
+                              className="font-bold text-[#B88728] dark:text-[#F5C451] hover:underline text-left cursor-pointer"
                             >
                               {row.sku}
                             </button>
                           </td>
 
-                          <td className="px-4 py-3 text-center border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
-                            <div className="inline-flex items-center justify-center gap-2">
+                          <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
+                            <div className="inline-flex items-center justify-start gap-2">
                               <div className="inline-flex items-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#131926] overflow-hidden">
                                 <button
                                   type="button"
@@ -1487,8 +1492,8 @@ export default function UpdateInventoryPage() {
                             </div>
                           </td>
 
-                          <td className="px-4 py-3 text-center border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
-                            <div className="inline-flex items-center justify-center gap-2">
+                          <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
+                            <div className="inline-flex items-center justify-start gap-2">
                               <div className="inline-flex items-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#131926] overflow-hidden">
                                 <button
                                   type="button"
@@ -1538,8 +1543,8 @@ export default function UpdateInventoryPage() {
                             </div>
                           </td>
 
-                          <td className="px-4 py-3 text-center">
-                            <div className="inline-flex items-center justify-center gap-2">
+                          <td className="px-4 py-3 text-left">
+                            <div className="inline-flex items-center justify-start gap-2">
                               <button
                                 type="button"
                                 onClick={() => handleDoneRow(row)}

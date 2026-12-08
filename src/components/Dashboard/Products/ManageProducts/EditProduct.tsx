@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter, useParams, useSearchParams } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Trash2, AlertCircle, Loader2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Trash2, AlertCircle, Loader2, Package } from "lucide-react";
 import DashboardLayout from "../../layout/DashboardLayout";
 import ProductForm from "./components/ProductForm";
 import DeleteProductModal from "./components/DeleteProductModal";
@@ -73,7 +73,7 @@ export default function EditProduct({
           <button
             type="button"
             onClick={() => router.push(returnPath)}
-            className="h-10 px-5 rounded-2xl text-xs font-bold bg-[#E8C16D] text-[#0A0E1A]"
+            className="h-10 sm:h-11 px-5 rounded-2xl text-xs font-bold bg-[#E8C16D] text-[#0A0E1A]"
           >
             Back to Product Profile
           </button>
@@ -97,9 +97,13 @@ export default function EditProduct({
               <ArrowLeft size={20} className="sm:w-[22px] sm:h-[22px]" />
             </button>
 
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Package className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
+            </div>
+
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <div className="flex items-center gap-2 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Edit Product Profile
                 </h1>
                 {product?.productName && (
@@ -120,7 +124,7 @@ export default function EditProduct({
               type="button"
               onClick={() => router.push(returnPath)}
               disabled={loading || deleteLoading}
-              className="inline-flex flex-1 md:flex-initial min-h-[38px] sm:h-11 items-center justify-center px-4 sm:px-6 rounded-full text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+              className="inline-flex flex-1 md:flex-initial min-h-[40px] sm:h-11 items-center justify-center px-4 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
             >
               Cancel
             </button>
@@ -129,7 +133,7 @@ export default function EditProduct({
               type="submit"
               form="product-form"
               disabled={loading || isLoading || !product || deleteLoading}
-              className="inline-flex flex-1 md:flex-initial min-h-[38px] sm:h-11 items-center justify-center gap-2 px-4 sm:px-6 rounded-full text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex flex-1 md:flex-initial min-h-[40px] sm:h-11 items-center justify-center gap-2 px-4 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>
@@ -175,21 +179,21 @@ export default function EditProduct({
               <button
                 type="button"
                 onClick={() => refetch()}
-                className="h-10 px-5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#131926] dark:text-slate-200 cursor-pointer"
+                className="h-10 sm:h-11 px-5 rounded-2xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#131926] dark:text-slate-200 cursor-pointer"
               >
                 Retry
               </button>
               <button
                 type="button"
                 onClick={() => router.push(returnPath)}
-                className="h-10 px-5 rounded-xl text-xs font-bold bg-[#0A0E1A] text-[#E8C16D] hover:bg-slate-900 dark:bg-[#F5C451] dark:text-black cursor-pointer"
+                className="h-10 sm:h-11 px-5 rounded-2xl text-xs font-bold bg-[#0A0E1A] text-[#E8C16D] hover:bg-slate-900 dark:bg-[#F5C451] dark:text-black cursor-pointer"
               >
                 Back to Product Profile
               </button>
             </div>
           </div>
         ) : (
-          <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-7 shadow-sm">
+          <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
             <ProductForm
               key={`edit-${product.id}`}
               mode="edit"
@@ -205,7 +209,7 @@ export default function EditProduct({
                   type="button"
                   onClick={() => setDeleteModalOpen(true)}
                   disabled={loading || deleteLoading}
-                  className="w-full sm:w-auto min-h-[38px] sm:h-11 px-4 sm:px-5 rounded-full text-xs sm:text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-400 dark:border-rose-500/20 transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
+                  className="w-full sm:w-auto min-h-[40px] sm:h-11 px-4 sm:px-5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-400 dark:border-rose-500/20 transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
                 >
                   <Trash2 size={16} />
                   <span>Delete Product</span>
@@ -217,7 +221,7 @@ export default function EditProduct({
                   type="button"
                   onClick={() => router.push(returnPath)}
                   disabled={loading || deleteLoading}
-                  className="flex-1 sm:flex-none min-h-[38px] sm:h-11 px-4 sm:px-6 rounded-full text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 disabled:opacity-50 cursor-pointer transition-all active:scale-[0.98] text-center"
+                  className="flex-1 sm:flex-none min-h-[40px] sm:h-11 px-4 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 disabled:opacity-50 cursor-pointer transition-all active:scale-[0.98] text-center"
                 >
                   Cancel
                 </button>
@@ -226,7 +230,7 @@ export default function EditProduct({
                   type="submit"
                   form="product-form"
                   disabled={loading || deleteLoading}
-                  className="flex-1 sm:flex-none min-h-[38px] sm:h-11 px-4 sm:px-7 rounded-full text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-1 sm:flex-none min-h-[40px] sm:h-11 px-4 sm:px-7 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {loading ? (
                     <>

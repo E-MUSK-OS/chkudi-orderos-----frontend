@@ -160,34 +160,30 @@ export const getColumns = ({
     id: "actions",
     header: "Actions",
     meta: {
-      headerClassName: "w-56 min-w-[215px] text-center",
-      cellClassName: "w-56 min-w-[215px] text-center",
+      headerClassName: "w-28 min-w-[100px] text-center",
+      cellClassName: "w-28 min-w-[100px] text-center",
     },
     cell: ({ row }) => (
       <div className="flex items-center justify-center gap-2 whitespace-nowrap">
-        <Button
-          size="sm"
-          variant="secondary"
-          fullWidth={false}
-          rounded="rounded-xl"
-          leftIcon={<Download size={15} />}
+        <button
+          type="button"
+          title="Download"
+          aria-label="Download"
           onClick={() => onDownload(row.original)}
-          className="h-8 sm:h-9 px-2.5 sm:px-3.5 text-xs font-semibold border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] shadow-2xs whitespace-nowrap cursor-pointer"
+          className="grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] transition-all shadow-2xs active:scale-95 cursor-pointer"
         >
-          Download
-        </Button>
+          <Download size={16} />
+        </button>
 
-        <Button
-          size="sm"
-          variant="secondary"
-          fullWidth={false}
-          rounded="rounded-xl"
-          leftIcon={<Trash2 size={15} />}
+        <button
+          type="button"
+          title="Delete"
+          aria-label="Delete"
           onClick={() => onDelete(row.original)}
-          className="h-8 sm:h-9 px-2.5 sm:px-3.5 text-xs font-semibold border border-rose-200 dark:border-rose-500/20 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 shadow-2xs whitespace-nowrap cursor-pointer"
+          className="grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-xl border border-rose-200 dark:border-rose-500/20 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 transition-all shadow-2xs active:scale-95 cursor-pointer"
         >
-          Delete
-        </Button>
+          <Trash2 size={16} />
+        </button>
       </div>
     ),
   },

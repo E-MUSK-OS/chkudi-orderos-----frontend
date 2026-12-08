@@ -108,65 +108,65 @@ export default function CreditNoteTable({
   return (
     <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-hidden shadow-sm">
       <div ref={scrollContainerRef} className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
-          <thead className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F1E8D0] dark:border-white/[0.08] text-[#6A4D1D] dark:text-[#E8C16D] font-bold uppercase tracking-wider text-[11px]">
-            <tr>
-              <th className="py-3.5 px-3 text-center w-12">NO.</th>
-              {isColVisible("creditNoteNo") && (
-                <th
-                  className="py-3.5 px-3 cursor-pointer select-none whitespace-nowrap"
-                  onClick={() => handleSort("creditNoteNo")}
-                >
-                  Credit Note No.
-                </th>
-              )}
-              {isColVisible("date") && (
-                <th
-                  className="py-3.5 px-3 cursor-pointer select-none whitespace-nowrap"
-                  onClick={() => handleSort("creditNoteDate")}
-                >
-                  Date.
-                </th>
-              )}
-              {isColVisible("partyName") && (
-                <th
-                  className="py-3.5 px-3 cursor-pointer select-none whitespace-nowrap"
-                  onClick={() => handleSort("billingPartyName")}
-                >
-                  Party Name.
-                </th>
-              )}
-              {isColVisible("quantity") && (
-                <th
-                  className="py-3.5 px-3 text-right cursor-pointer select-none whitespace-nowrap"
-                  onClick={() => handleSort("totalQuantity")}
-                >
-                  Quantity.
-                </th>
-              )}
-              {isColVisible("netAmount") && (
-                <th
-                  className="py-3.5 px-3 text-right cursor-pointer select-none whitespace-nowrap"
-                  onClick={() => handleSort("netAmount")}
-                >
-                  Net Amount.
-                </th>
-              )}
-              {isColVisible("salesFor") && (
-                <th className="py-3.5 px-3 whitespace-nowrap">Sales For.</th>
-              )}
-              {isColVisible("invoiceType") && (
-                <th className="py-3.5 px-3 whitespace-nowrap">Invoice Type.</th>
-              )}
-              {isColVisible("preparedBy") && (
-                <th className="py-3.5 px-3 whitespace-nowrap">Prepared By.</th>
-              )}
-              {isColVisible("actions") && (
-                <th className="py-3.5 px-3 text-center whitespace-nowrap">Actions</th>
-              )}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] text-xs">
+        <table className="w-full text-left border-collapse font-sans">
+          <thead className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[#6A4D1D] dark:text-[#E8C16D] font-bold tracking-wider text-xs sm:text-sm">
+ <tr>
+ <th className="py-2.5 sm:py-3 px-3 text-left w-12">NO.</th>
+ {isColVisible("creditNoteNo") && (
+ <th
+ className="py-2.5 sm:py-3 px-3 cursor-pointer select-none whitespace-nowrap text-left"
+ onClick={() => handleSort("creditNoteNo")}
+ >
+ Credit Note No.
+ </th>
+ )}
+ {isColVisible("date") && (
+ <th
+ className="py-2.5 sm:py-3 px-3 cursor-pointer select-none whitespace-nowrap text-left"
+ onClick={() => handleSort("creditNoteDate")}
+ >
+ Date.
+ </th>
+ )}
+ {isColVisible("partyName") && (
+ <th
+ className="py-2.5 sm:py-3 px-3 cursor-pointer select-none whitespace-nowrap text-left"
+ onClick={() => handleSort("billingPartyName")}
+ >
+ Party Name.
+ </th>
+ )}
+ {isColVisible("quantity") && (
+ <th
+ className="py-2.5 sm:py-3 px-3 text-left cursor-pointer select-none whitespace-nowrap"
+ onClick={() => handleSort("totalQuantity")}
+ >
+ Quantity.
+ </th>
+ )}
+ {isColVisible("netAmount") && (
+ <th
+ className="py-2.5 sm:py-3 px-3 text-left cursor-pointer select-none whitespace-nowrap"
+ onClick={() => handleSort("netAmount")}
+ >
+ Net Amount.
+ </th>
+ )}
+ {isColVisible("salesFor") && (
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap text-left">Sales For.</th>
+ )}
+ {isColVisible("invoiceType") && (
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap text-left">Invoice Type.</th>
+ )}
+ {isColVisible("preparedBy") && (
+ <th className="py-2.5 sm:py-3 px-3 whitespace-nowrap text-left">Prepared By.</th>
+ )}
+ {isColVisible("actions") && (
+ <th className="py-2.5 sm:py-3 px-3 text-left whitespace-nowrap">Actions</th>
+ )}
+ </tr>
+ </thead>
+          <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
             {loading ? (
               <tr>
                 <td colSpan={visibleColCount} className="py-12 text-center text-slate-400">
@@ -192,57 +192,57 @@ export default function CreditNoteTable({
                     key={cn.id}
                     className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.02] transition-colors"
                   >
-                    <td className="py-3 px-3 text-center font-mono font-bold text-slate-500 dark:text-slate-400">
+                    <td className="py-3 px-3 text-left font-mono font-bold text-slate-500 dark:text-slate-400">
                       {rowNum}
                     </td>
                     {isColVisible("creditNoteNo") && (
-                      <td className="py-3 px-3 whitespace-nowrap">
+                      <td className="py-3 px-3 whitespace-nowrap text-left">
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40">
                           {cn.creditNoteNo}
                         </span>
                       </td>
                     )}
                     {isColVisible("date") && (
-                      <td className="py-3 px-3 whitespace-nowrap font-mono text-slate-600 dark:text-slate-300">
+                      <td className="py-3 px-3 whitespace-nowrap font-mono text-slate-600 dark:text-slate-300 text-left">
                         {formatDate(cn.creditNoteDate)}
                       </td>
                     )}
                     {isColVisible("partyName") && (
-                      <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                      <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap text-left">
                         {cn.party?.partyName || cn.billingPartyName}
                       </td>
                     )}
                     {isColVisible("quantity") && (
-                      <td className="py-3 px-3 text-right font-mono font-bold text-slate-800 dark:text-white whitespace-nowrap">
+                      <td className="py-3 px-3 text-left font-mono font-bold text-slate-800 dark:text-white whitespace-nowrap">
                         {Number(cn.totalQuantity || 0).toFixed(2)}
                       </td>
                     )}
                     {isColVisible("netAmount") && (
-                      <td className="py-3 px-3 text-right font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                      <td className="py-3 px-3 text-left font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                         ₹ {Number(cn.netAmount || 0).toFixed(2)}
                       </td>
                     )}
                     {isColVisible("salesFor") && (
-                      <td className="py-3 px-3 whitespace-nowrap">
+                      <td className="py-3 px-3 whitespace-nowrap text-left">
                         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
                           {cn.salesFor || "Product"}
                         </span>
                       </td>
                     )}
                     {isColVisible("invoiceType") && (
-                      <td className="py-3 px-3 whitespace-nowrap">
+                      <td className="py-3 px-3 whitespace-nowrap text-left">
                         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
                           {cn.invoiceType}
                         </span>
                       </td>
                     )}
                     {isColVisible("preparedBy") && (
-                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap text-left">
                         {cn.preparedBy || "-"}
                       </td>
                     )}
                     {isColVisible("actions") && (
-                      <td className="py-3 px-3 text-center whitespace-nowrap">
+                      <td className="py-3 px-3 text-left whitespace-nowrap">
                         <div className="inline-flex items-center gap-1.5">
                           <button
                             type="button"
@@ -269,30 +269,30 @@ export default function CreditNoteTable({
             )}
           </tbody>
           {showAggregations && (
-            <tfoot className="border-t border-[#E8C16D]/40 bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold">
+            <tfoot className="border-t border-[#F5E6BE] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold">
               <tr>
-                <td className="py-2.5 px-3" />
-                {isColVisible("creditNoteNo") && <td className="py-2.5 px-3" />}
-                {isColVisible("date") && <td className="py-2.5 px-3" />}
+                <td className="py-3 sm:py-3.5.5 px-3 text-left" />
+                {isColVisible("creditNoteNo") && <td className="py-3 sm:py-3.5.5 px-3 text-left" />}
+                {isColVisible("date") && <td className="py-3 sm:py-3.5.5 px-3 text-left" />}
                 {isColVisible("partyName") && (
-                  <td className="py-2.5 px-3 text-right text-slate-500 dark:text-slate-400">
+                  <td className="py-3 sm:py-3.5.5 px-3 text-left text-slate-500 dark:text-slate-400">
                     Sum.
                   </td>
                 )}
                 {isColVisible("quantity") && (
-                  <td className="py-2.5 px-3 text-right font-mono text-slate-900 dark:text-white">
+                  <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono text-slate-900 dark:text-white">
                     {totalQtySum.toFixed(2)}
                   </td>
                 )}
                 {isColVisible("netAmount") && (
-                  <td className="py-2.5 px-3 text-right font-mono text-[#B88728] dark:text-[#E8C16D]">
+                  <td className="py-3 sm:py-3.5.5 px-3 text-left font-mono text-[#B88728] dark:text-[#E8C16D]">
                     {totalAmountSum.toFixed(2)}
                   </td>
                 )}
-                {isColVisible("salesFor") && <td className="py-2.5 px-3" />}
-                {isColVisible("invoiceType") && <td className="py-2.5 px-3" />}
-                {isColVisible("preparedBy") && <td className="py-2.5 px-3" />}
-                {isColVisible("actions") && <td className="py-2.5 px-3" />}
+                {isColVisible("salesFor") && <td className="py-3 sm:py-3.5.5 px-3 text-left" />}
+                {isColVisible("invoiceType") && <td className="py-3 sm:py-3.5.5 px-3 text-left" />}
+                {isColVisible("preparedBy") && <td className="py-3 sm:py-3.5.5 px-3 text-left" />}
+                {isColVisible("actions") && <td className="py-3 sm:py-3.5.5 px-3 text-left" />}
               </tr>
             </tfoot>
           )}

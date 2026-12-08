@@ -115,7 +115,7 @@ export default function DeleteBatchConfirmModal({
               <motion.div
                 animate={{ scale: [0.96, 1.04, 0.96] }}
                 transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-                className="grid h-11 w-11 sm:h-12 sm:w-12 place-items-center rounded-full bg-[#0A0E1A] border-2 border-rose-500 shadow-md text-white"
+                className="grid h-11 w-11 sm:h-12 sm:w-12 place-items-center rounded-2xl bg-[#0A0E1A] border-2 border-rose-500 shadow-md text-white"
               >
                 <Trash2 className="h-5 w-5 text-rose-500 animate-pulse" />
               </motion.div>
@@ -191,7 +191,7 @@ export default function DeleteBatchConfirmModal({
               type="button"
               disabled={isLoading}
               onClick={onClose}
-              className="w-full sm:flex-1 inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:bg-slate-100 dark:hover:bg-white/[0.04] px-4 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 transition-all active:scale-[0.98] cursor-pointer shadow-xs disabled:opacity-50"
+              className="w-full sm:flex-1 inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:bg-slate-100 dark:hover:bg-white/[0.04] px-4 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 transition-all active:scale-[0.98] cursor-pointer shadow-xs disabled:opacity-50"
             >
               Cancel
             </button>
@@ -200,7 +200,7 @@ export default function DeleteBatchConfirmModal({
               type="button"
               disabled={isLoading}
               onClick={onConfirm}
-              className="w-full sm:flex-1 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-rose-700 hover:from-red-700 hover:to-rose-800 px-5 text-xs sm:text-sm font-black text-white shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
+              className="w-full sm:flex-1 inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-rose-700 hover:from-red-700 hover:to-rose-800 px-5 text-xs sm:text-sm font-black text-white shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
             >
               {isLoading ? (
                 <>

@@ -139,11 +139,11 @@ export default function ProductSetStockModal({
 
         doc.setFont("helvetica", "bold");
         doc.setFontSize(9);
-        doc.text(brandName || companyName || "CHIKUDI", 45, 24, { align: "center" });
+        doc.text(brandName || companyName || "CHIKUDI", 45, 24, { align: "left" });
 
         doc.setFont("courier", "bold");
         doc.setFontSize(8);
-        doc.text(item.sku || "", 45, 30, { align: "center" });
+        doc.text(item.sku || "", 45, 30, { align: "left" });
 
         doc.setDrawColor(220, 220, 220);
         doc.line(8, 33, 82, 33);
@@ -151,7 +151,7 @@ export default function ProductSetStockModal({
         doc.setFont("helvetica", "bold");
         doc.setFontSize(9);
         doc.text(`Size: ${entry.size}`, 10, 41);
-        doc.text(`Qty: ${entry.receivedQty}`, 80, 41, { align: "right" });
+        doc.text(`Qty: ${entry.receivedQty}`, 80, 41, { align: "left" });
 
         doc.setFont("helvetica", "normal");
         doc.setFontSize(8);
@@ -191,7 +191,7 @@ export default function ProductSetStockModal({
   };
 
   const thCls =
-    "py-2.5 px-3 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 whitespace-nowrap";
+    "py-2.5 sm:py-3 px-3 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 whitespace-nowrap";
   const tdCls =
     "py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] last:border-r-0 align-middle";
 
@@ -213,13 +213,13 @@ export default function ProductSetStockModal({
           <div className="grid grid-cols-1 gap-2 text-xs">
             <div className="flex items-center justify-between gap-4">
               <span className="text-slate-500 dark:text-slate-400">SKU</span>
-              <span className="font-bold text-[#0A0E1A] dark:text-white text-right break-all">
+              <span className="font-bold text-[#0A0E1A] dark:text-white text-left break-all">
                 {item.sku}
               </span>
             </div>
             <div className="flex items-center justify-between gap-4">
               <span className="text-slate-500 dark:text-slate-400">Name</span>
-              <span className="font-bold text-[#0A0E1A] dark:text-white text-right break-all">
+              <span className="font-bold text-[#0A0E1A] dark:text-white text-left break-all">
                 {item.productName || item.sku}
               </span>
             </div>
@@ -262,7 +262,7 @@ export default function ProductSetStockModal({
                 options={mpOptions}
                 placeholder="Select..."
                 className="w-full"
-                buttonClassName="w-full h-10 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 usePortal
               />
             </div>
@@ -280,7 +280,7 @@ export default function ProductSetStockModal({
                 options={labelOptions}
                 placeholder="Select..."
                 className="w-full"
-                buttonClassName="w-full h-10 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 usePortal
               />
             </div>
@@ -298,7 +298,7 @@ export default function ProductSetStockModal({
                 options={companyOptions}
                 placeholder="Select..."
                 className="w-full"
-                buttonClassName="w-full h-10 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 usePortal
               />
             </div>
@@ -316,7 +316,7 @@ export default function ProductSetStockModal({
                 options={brandOptions}
                 placeholder="Select..."
                 className="w-full"
-                buttonClassName="w-full h-10 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                buttonClassName="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                 usePortal
               />
             </div>
@@ -325,35 +325,35 @@ export default function ProductSetStockModal({
 
         {/* Size Table */}
         <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-x-auto custom-scrollbar">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left border-collapse text-xs font-sans">
             <thead>
-              <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08]">
-                <th className={`${thCls} w-14 text-center`}>No.</th>
-                <th className={`${thCls} text-center min-w-[90px]`}>Size</th>
-                <th className={`${thCls} text-right min-w-[140px]`}>Received Qty.</th>
-                <th className={`${thCls} text-right min-w-[130px]`}>Rate</th>
-                <th className={`${thCls} w-16 text-center`}>
-                  <button
-                    type="button"
-                    onClick={() => openLabelPreview(sizeRows)}
-                    title="Print all labels"
-                    className="inline-flex items-center justify-center h-7 w-7 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] text-[#B88728] dark:text-[#E8C16D] cursor-pointer"
-                  >
-                    <Printer className="h-4 w-4" />
-                  </button>
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#F0EAE0] dark:divide-white/[0.06]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <th className={`${thCls} w-14 text-left`}>No.</th>
+ <th className={`${thCls} text-left min-w-[90px]`}>Size</th>
+ <th className={`${thCls} text-left min-w-[140px]`}>Received Qty.</th>
+ <th className={`${thCls} text-left min-w-[130px]`}>Rate</th>
+ <th className={`${thCls} w-16 text-left`}>
+ <button
+ type="button"
+ onClick={() => openLabelPreview(sizeRows)}
+ title="Print all labels"
+ className="inline-flex items-center justify-center h-7 w-7 rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] text-[#B88728] dark:text-[#E8C16D] cursor-pointer py-2.5 sm:py-3"
+ >
+ <Printer className="h-4 w-4" />
+ </button>
+ </th>
+ </tr>
+ </thead>
+            <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
               {sizeRows.map((row, idx) => (
                 <tr
                   key={`${row.size}-${idx}`}
                   className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.02]"
                 >
-                  <td className={`${tdCls} text-center font-mono text-slate-500`}>
+                  <td className={`${tdCls} text-left font-mono text-slate-500`}>
                     {idx + 1}
                   </td>
-                  <td className={`${tdCls} text-center font-bold text-[#0A0E1A] dark:text-white`}>
+                  <td className={`${tdCls} text-left font-bold text-[#0A0E1A] dark:text-white`}>
                     {row.size}
                   </td>
                   <td className={tdCls}>
@@ -367,7 +367,7 @@ export default function ProductSetStockModal({
                           receivedQty: Math.max(0, parseFloat(e.target.value) || 0),
                         })
                       }
-                      className="w-full h-9 px-3 text-right font-mono font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
+                      className="w-full h-10 sm:h-11 px-3 text-left font-mono font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
                     />
                   </td>
                   <td className={tdCls}>
@@ -381,10 +381,10 @@ export default function ProductSetStockModal({
                           rate: Math.max(0, parseFloat(e.target.value) || 0),
                         })
                       }
-                      className="w-full h-9 px-3 text-right font-mono font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
+                      className="w-full h-10 sm:h-11 px-3 text-left font-mono font-bold rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:outline-none focus:border-[#E8C16D]"
                     />
                   </td>
-                  <td className={`${tdCls} text-center`}>
+                  <td className={`${tdCls} text-left`}>
                     <button
                       type="button"
                       onClick={() => openLabelPreview([row])}
@@ -399,13 +399,13 @@ export default function ProductSetStockModal({
             </tbody>
             <tfoot>
               <tr className="bg-[#FEFAEE]/80 dark:bg-[#080B11]/80 border-t border-[#E7E0D2] dark:border-white/[0.08] font-bold">
-                <td className={`${tdCls} text-center text-[#0A0E1A] dark:text-white`}>
+                <td className={`${tdCls} text-left text-[#0A0E1A] dark:text-white`}>
                   Total
                 </td>
-                <td className={`${tdCls} text-center text-slate-500`}>
+                <td className={`${tdCls} text-left text-slate-500`}>
                   {sizeRows.length} sizes
                 </td>
-                <td className={`${tdCls} text-right font-mono text-[#0A0E1A] dark:text-white`}>
+                <td className={`${tdCls} text-left font-mono text-[#0A0E1A] dark:text-white`}>
                   {totalQty}
                 </td>
                 <td className={tdCls} colSpan={2} />
@@ -419,7 +419,7 @@ export default function ProductSetStockModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] inline-flex items-center gap-1.5 cursor-pointer"
+            className="h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] inline-flex items-center gap-1.5 cursor-pointer"
           >
             <X className="h-3.5 w-3.5" />
             Cancel
@@ -436,7 +436,7 @@ export default function ProductSetStockModal({
                 sizeDetails: sizeRows,
               })
             }
-            className="h-10 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
+            className="h-10 sm:h-11 px-5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer transition-opacity disabled:opacity-45 disabled:hover:bg-[#E8C16D] disabled:cursor-not-allowed"
           >
             <CheckCircle2 className="h-3.5 w-3.5" />
             {saving ? "Saving..." : "Save Stock"}
@@ -471,7 +471,7 @@ export default function ProductSetStockModal({
             <button
               type="button"
               onClick={() => window.print()}
-              className="h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-10 sm:h-11 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#d8b05c] text-xs font-bold text-[#0A0E1A] shadow-2xs inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" />
               Print
@@ -480,7 +480,7 @@ export default function ProductSetStockModal({
               type="button"
               onClick={handleDownloadLabelsPdf}
               title="Download PDF"
-              className="h-9 w-9 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] inline-flex items-center justify-center shadow-2xs cursor-pointer"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] inline-flex items-center justify-center shadow-2xs cursor-pointer"
             >
               <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
             </button>
@@ -488,7 +488,7 @@ export default function ProductSetStockModal({
               type="button"
               onClick={handleShareLabels}
               title="Share"
-              className="h-9 w-9 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] inline-flex items-center justify-center shadow-2xs cursor-pointer"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] inline-flex items-center justify-center shadow-2xs cursor-pointer"
             >
               <Share2 className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
             </button>
@@ -496,7 +496,7 @@ export default function ProductSetStockModal({
               type="button"
               onClick={() => setPreviewEntries(null)}
               title="Close"
-              className="h-9 w-9 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-slate-200 hover:border-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 inline-flex items-center justify-center shadow-2xs cursor-pointer"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] text-[#0A0E1A] dark:text-slate-200 hover:border-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 inline-flex items-center justify-center shadow-2xs cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>

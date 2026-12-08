@@ -93,7 +93,7 @@ export default function ProfileDropdown({ setLogoutOpen }: Props) {
         <button
           type="button"
           onClick={() => setProfileOpen((prev) => !prev)}
-          className="flex h-11 w-11 sm:w-auto sm:min-w-56 items-center justify-center sm:justify-start gap-2.5 rounded-xl border border-[#E7E0D2] bg-white px-0 sm:px-3 text-left shadow-xs transition-all hover:border-[#E8C16D] hover:bg-[#FFF8E7] cursor-pointer dark:border-white/[0.08] dark:bg-[#0F1626] dark:hover:border-[#F5C451]/40 dark:hover:bg-[#131B2E] shrink-0"
+          className="flex h-11 w-11 sm:w-auto sm:min-w-56 items-center justify-center sm:justify-start gap-2.5 rounded-2xl border border-[#E7E0D2] bg-white px-0 sm:px-3 text-left shadow-xs transition-all hover:border-[#E8C16D] hover:bg-[#FFF8E7] cursor-pointer dark:border-white/[0.08] dark:bg-[#0F1626] dark:hover:border-[#F5C451]/40 dark:hover:bg-[#131B2E] shrink-0"
         >
           <div className="relative shrink-0">
             {avatarSrc && !avatarError ? (
@@ -163,7 +163,7 @@ export default function ProfileDropdown({ setLogoutOpen }: Props) {
             >
               <div className="border-b border-[#E7E0D2] dark:border-white/[0.08] px-3 py-2.5 flex items-center gap-2.5">
                 {avatarSrc && !avatarError ? (
-                  <div className="relative h-9 w-9 rounded-xl overflow-hidden border border-[#E8C16D]/40 shrink-0">
+                  <div className="relative h-10 w-10 sm:h-11 sm:w-11 rounded-2xl overflow-hidden border border-[#E8C16D]/40 shrink-0">
                     <Image
                       src={getAvatarUrl(avatarSrc)}
                       alt={user?.fullName || "User"}
@@ -174,7 +174,7 @@ export default function ProfileDropdown({ setLogoutOpen }: Props) {
                     />
                   </div>
                 ) : (
-                  <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#E8C16D] via-[#DBA742] to-[#B88728] text-xs font-black uppercase text-[#0A0E1A] shrink-0 select-none shadow-xs">
+                  <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-gradient-to-br from-[#E8C16D] via-[#DBA742] to-[#B88728] text-xs font-black uppercase text-[#0A0E1A] shrink-0 select-none shadow-xs">
                     {getInitials(user?.fullName, user?.email)}
                   </div>
                 )}
@@ -193,7 +193,7 @@ export default function ProfileDropdown({ setLogoutOpen }: Props) {
                   <Link
                     href="/profile"
                     onClick={() => setProfileOpen(false)}
-                    className="flex h-9 w-full items-center gap-2.5 rounded-xl px-2.5 text-xs font-semibold text-[#0A0E1A] transition-colors hover:bg-[#F7F5F0] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-[#F5C451]"
+                    className="flex h-10 sm:h-11 w-full items-center gap-2.5 rounded-2xl px-2.5 text-xs font-semibold text-[#0A0E1A] transition-colors hover:bg-[#F7F5F0] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-[#F5C451]"
                   >
                     <UserRound size={16} />
                     Profile
@@ -204,7 +204,7 @@ export default function ProfileDropdown({ setLogoutOpen }: Props) {
                   <Link
                     href="/warehouse"
                     onClick={() => setProfileOpen(false)}
-                    className="flex h-9 w-full items-center gap-2.5 rounded-xl px-2.5 text-xs font-semibold text-[#0A0E1A] transition-colors hover:bg-[#F7F5F0] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-[#F5C451]"
+                    className="flex h-10 sm:h-11 w-full items-center gap-2.5 rounded-2xl px-2.5 text-xs font-semibold text-[#0A0E1A] transition-colors hover:bg-[#F7F5F0] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-[#F5C451]"
                   >
                     <Warehouse size={16} />
                     Warehouse
@@ -215,7 +215,7 @@ export default function ProfileDropdown({ setLogoutOpen }: Props) {
                   <Link
                     href="/wallet"
                     onClick={() => setProfileOpen(false)}
-                    className="flex h-9 w-full items-center gap-2.5 rounded-xl px-2.5 text-xs font-semibold text-[#0A0E1A] transition-colors hover:bg-[#F7F5F0] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-[#F5C451]"
+                    className="flex h-10 sm:h-11 w-full items-center gap-2.5 rounded-2xl px-2.5 text-xs font-semibold text-[#0A0E1A] transition-colors hover:bg-[#F7F5F0] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-[#F5C451]"
                   >
                     <Wallet size={16} />
                     Wallet
@@ -228,7 +228,7 @@ export default function ProfileDropdown({ setLogoutOpen }: Props) {
               <button
                 type="button"
                 onClick={openLogoutModal}
-                className="flex h-9 w-full items-center gap-2.5 rounded-xl px-2.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 dark:text-rose-400 dark:hover:bg-rose-500/10 dark:hover:text-rose-300 cursor-pointer"
+                className="flex h-10 sm:h-11 w-full items-center gap-2.5 rounded-2xl px-2.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 dark:text-rose-400 dark:hover:bg-rose-500/10 dark:hover:text-rose-300 cursor-pointer"
               >
                 <LogOut size={16} />
                 Logout

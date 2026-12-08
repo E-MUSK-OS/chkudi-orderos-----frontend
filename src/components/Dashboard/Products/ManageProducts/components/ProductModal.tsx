@@ -39,7 +39,7 @@ export default function ProductModal({
             type="button"
             onClick={onDeleteClick}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-4 h-11 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm border border-rose-200 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-400 dark:border-rose-500/20 transition-all cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 h-11 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm border border-rose-200 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-400 dark:border-rose-500/20 transition-all cursor-pointer disabled:opacity-50"
           >
             <Trash2 size={16} />
             <span>Delete</span>
@@ -55,7 +55,7 @@ export default function ProductModal({
           type="button"
           onClick={onClose}
           disabled={loading}
-          className="min-h-[42px] sm:min-h-[44px] h-11 px-6 rounded-xl text-xs sm:text-sm font-bold active:scale-[0.98] border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#131926] dark:text-slate-200 disabled:opacity-50 cursor-pointer"
+          className="min-h-[42px] sm:min-h-[44px] h-11 px-6 rounded-2xl text-xs sm:text-sm font-bold active:scale-[0.98] border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#131926] dark:text-slate-200 disabled:opacity-50 cursor-pointer"
         >
           Cancel
         </button>
@@ -64,7 +64,7 @@ export default function ProductModal({
           type="submit"
           form="product-form"
           disabled={loading}
-          className="min-h-[42px] sm:min-h-[44px] h-11 px-7 rounded-xl text-xs sm:text-sm font-bold border border-[#E8C16D]/60 dark:border-transparent bg-[#FEFAEE] text-[#6A4D1D] hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] ring-1 ring-[#E8C16D]/20 dark:ring-0 dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540] active:scale-[0.98] shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-all"
+          className="min-h-[42px] sm:min-h-[44px] h-11 px-7 rounded-2xl text-xs sm:text-sm font-bold border border-[#E8C16D]/60 dark:border-transparent bg-[#FEFAEE] text-[#6A4D1D] hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] ring-1 ring-[#E8C16D]/20 dark:ring-0 dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540] active:scale-[0.98] shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-all"
         >
           {loading ? (
             <>

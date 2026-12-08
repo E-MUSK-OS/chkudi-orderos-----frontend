@@ -179,19 +179,19 @@ export default function MaterialDiscountDebitNotePage() {
     <DashboardLayout title="Discount Debit Note [ Material & Service ]">
       <div className="space-y-4">
         {/* Header Card */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 sm:px-5 py-4 shadow-sm">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
-            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
-              <FileMinus2 className="w-5 h-5" />
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+              <FileMinus2 className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
             </div>
-            <div className="min-w-0">
-              <h1 className="text-sm sm:text-base xl:text-xl font-bold text-[#0A0E1A] dark:text-white tracking-tight leading-snug">
+            <div className="min-w-0 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 Discount Debit Note{" "}
                 <span className="inline-block whitespace-nowrap">
                   [ Material &amp; Service ]
                 </span>
               </h1>
-              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 {headerSubtitle}
               </p>
             </div>
@@ -203,7 +203,7 @@ export default function MaterialDiscountDebitNotePage() {
                 <button
                   type="button"
                   onClick={handleBulkDelete}
-                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-semibold border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl text-xs font-semibold border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Delete ({selectedIds.length})</span>
@@ -211,7 +211,7 @@ export default function MaterialDiscountDebitNotePage() {
                 <button
                   type="button"
                   onClick={() => handleExport(selectedIds)}
-                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-semibold border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl text-xs font-semibold border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] transition cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download ({selectedIds.length})</span>
@@ -222,18 +222,18 @@ export default function MaterialDiscountDebitNotePage() {
             <button
               type="button"
               onClick={() => handleExport()}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-full text-xs font-semibold border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-slate-200 hover:border-[#E8C16D] transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3.5 sm:px-4 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer shrink-0"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#B88728] dark:text-[#E8C16D]" />
               <span>Download</span>
             </button>
 
             <button
               type="button"
               onClick={() => router.push("/dashboard/purchase/material/debit-note/discount/new")}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-xs font-bold bg-[#E8C16D] hover:bg-[#d9b25e] text-[#0A0E1A] shadow-sm transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3.5 sm:px-4 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer shrink-0"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               <span>Create</span>
             </button>
           </div>
