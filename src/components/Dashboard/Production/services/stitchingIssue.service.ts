@@ -24,6 +24,8 @@ export interface SpiBundleRow {
   cprNo?: string;
   rateMode?: string;
   workerCode?: string;
+  labelSelected?: boolean;
+  labelQty?: number;
   remarks?: string;
 }
 
