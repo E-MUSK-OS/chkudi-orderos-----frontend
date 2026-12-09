@@ -21,17 +21,6 @@ import { toast } from "sonner";
 import ThemeSelectDropdown, {
   ThemeSelectOption,
 } from "@/components/ui/ThemeSelectDropdown";
-import DropdownWithOther, {
-  type DropdownOption,
-} from "@/components/Dashboard/Products/ManageProducts/components/DropdownWithOther";
-import { useDropdownOptions } from "@/components/Dashboard/Products/ManageProducts/hooks/useDropdownOptions";
-import {
-  buildMergedOptions,
-  normalizeKey,
-  OPTION_RENAMED_EVENT,
-  remapRenamedValue,
-  type DropdownSyncDetail,
-} from "@/utils/dropdownOptions.utils";
 import DatePicker from "@/components/ui/DatePicker";
 import { cn, getMediaUrl } from "@/lib/utils";
 
@@ -42,6 +31,42 @@ interface LedgerBookFormProps {
 }
 
 type TabType = "general" | "contact" | "accounting" | "logo";
+
+const ACCOUNT_HEAD_VALUES = [
+  "Advertisement",
+  "Agent/Broker/Contractor",
+  "Bank A/c",
+  "Buildings",
+  "Capital A/C",
+  "Cash A/C",
+  "Closing Stock",
+  "Duties And Taxes",
+  "Expense A/C",
+  "Fixed Asset",
+  "Sundry Debtors",
+  "Investments",
+  "Lib Provisions",
+  "Loans & Advances",
+  "Open Stock",
+  "Other Liabilities",
+  "Provisions",
+  "Purchase A/C",
+  "Purchase Return",
+  "Salary A/C",
+  "Sales A/C",
+  "Sales Return",
+  "Secure Loans",
+  "Stock In Trade",
+  "Sundry Creditors",
+  "Unsecure Loans",
+  "Expense A/C (P & L)",
+  "Expense A/C (Trading)",
+  "Furniture Assets",
+  "Income A/C (P & L)",
+  "Income A/C (Trading)",
+  "Expense On Product A/C",
+  "Employee",
+];
 
 const INDIAN_STATES = [
   "Gujarat",
@@ -83,10 +108,6 @@ export default function LedgerBookForm({
 
   const isEditMode = Boolean(initialLedger?.id);
 
-  // Fetch dynamic dropdown options from DB
-  const { data: dropdownResponse } = useDropdownOptions();
-  const dropdownData = dropdownResponse?.data;
-
   // Today's formatted date: DD-MM-YYYY
   const todayFormatted = useMemo(() => {
     const d = new Date();
@@ -96,23 +117,10 @@ export default function LedgerBookForm({
     return `${year}-${month}-${day}`;
   }, []);
 
-  // Dynamic accountHeadOptions synced with DB Setting Masters
-  const accountHeadOptions: DropdownOption[] = useMemo(() => {
-    return buildMergedOptions("accounthead", [], dropdownData?.savedOptions);
-  }, [dropdownData]);
-
-  useEffect(() => {
-    const handleOptionRenamed = (e: Event) => {
-      const detail = (e as CustomEvent<DropdownSyncDetail>)?.detail;
-      if (!detail?.field || normalizeKey(detail.field) !== "accounthead") return;
-      setFormData((prev) => {
-        const next = remapRenamedValue(prev.accountHead, detail);
-        return next ? { ...prev, accountHead: next } : prev;
-      });
-    };
-    window.addEventListener(OPTION_RENAMED_EVENT, handleOptionRenamed);
-    return () => window.removeEventListener(OPTION_RENAMED_EVENT, handleOptionRenamed);
-  }, []);
+  const accountHeadOptions: ThemeSelectOption[] = useMemo(
+    () => ACCOUNT_HEAD_VALUES.map((head) => ({ value: head, label: head })),
+    []
+  );
 
   const balanceTypeOptions: ThemeSelectOption[] = useMemo(
     () => [
@@ -682,7 +690,7 @@ export default function LedgerBookForm({
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D] space-y-1.5">
                 <BookOpen className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
               </div>
-              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                 Ledger Book
               </h1>
             </div>
@@ -833,15 +841,14 @@ export default function LedgerBookForm({
                   <label className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight mb-1.5 block">
                     Account Head. <span className="text-rose-500 font-bold ml-0.5">*</span>
                   </label>
-                  <DropdownWithOther
-                    hideLabel
-                    label="Account Head"
-                    required
+                  <ThemeSelectDropdown
+                    ariaLabel="Account Head"
                     value={formData.accountHead || "Sundry Debtors"}
                     onChange={(val) => handleChange("accountHead", val)}
                     options={accountHeadOptions}
+                    searchable
+                    usePortal
                     placeholder="Select Account Head"
-                    fieldKey="accounthead"
                     className="w-full"
                     buttonClassName={cn(
                       dropdownButtonClassName,

@@ -15,7 +15,6 @@ export const normalizeFieldKey = (key: string): string => {
 
 // Comprehensive mapping of known normalized field keys to clean human labels
 export const KNOWN_FIELD_LABELS: Record<string, string> = {
-  accounthead: "Account Head",
   accounttype: "Account Type",
   advertisement: "Advertisement",
   agentbrokercontractor: "Agent/Broker/Contractor",
@@ -134,7 +133,6 @@ export const humanizeFieldKey = (rawKey: string): string => {
 };
 
 export const INITIAL_FIELD_GROUPS: FieldGroup[] = [
-  { id: "accounthead", no: 1, field: "accounthead", label: "Account Head", totalCount: 6, activeCount: 6 },
   { id: "accounttype", no: 2, field: "accounttype", label: "Account Type", totalCount: 4, activeCount: 4 },
   { id: "advertisement", no: 3, field: "advertisement", label: "Advertisement", totalCount: 4, activeCount: 4 },
   { id: "agentbrokercontractor", no: 4, field: "agentbrokercontractor", label: "Agent/Broker/Contractor", totalCount: 3, activeCount: 3 },

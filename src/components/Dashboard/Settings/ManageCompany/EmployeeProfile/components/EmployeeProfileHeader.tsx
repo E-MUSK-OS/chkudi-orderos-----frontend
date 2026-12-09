@@ -15,7 +15,7 @@ export default function EmployeeProfileHeader() {
           </div>
           <div className="space-y-1.5 min-w-0">
             <div className="flex items-center gap-3 space-y-1.5">
-              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
                 Employee Profile
               </h1>
             </div>
@@ -28,19 +28,19 @@ export default function EmployeeProfileHeader() {
         </div>
 
         {/* Action Button matching theme */}
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="grid grid-cols-2 md:flex items-center gap-2 sm:gap-3 w-full md:w-auto shrink-0">
           <Link
             href="/dashboard/settings/upload-excel?tab=employee"
-            className="inline-flex min-h-[40px] sm:min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs"
+            className="inline-flex w-full md:w-auto min-h-[40px] sm:min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs whitespace-nowrap"
             title="Upload Excel"
           >
-            <FileSpreadsheet size={16} />
+            <FileSpreadsheet size={16} className="shrink-0" />
             <span>Upload Excel</span>
           </Link>
 
           <Link
             href="/dashboard/setting/manage-company/employee-profile/new"
-            className="inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
+            className="inline-flex w-full md:w-auto h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-3 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
           >
             <Plus size={18} strokeWidth={2.5} />
             <span>Create Employee</span>

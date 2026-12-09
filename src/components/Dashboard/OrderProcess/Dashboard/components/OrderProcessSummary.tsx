@@ -19,7 +19,7 @@ export default function OrderProcessSummary({
 }: Props) {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+      <div className="grid grid-cols-1 min-[425px]:grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
@@ -31,7 +31,7 @@ export default function OrderProcessSummary({
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+    <div className="grid grid-cols-1 min-[425px]:grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
       {/* 1. Total Orders Card (All total orders according to active channel filter) */}
       <article className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-500/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] dark:hover:shadow-blue-500/10 flex flex-col justify-between">
         <div className="flex items-center justify-between gap-1">

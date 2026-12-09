@@ -211,8 +211,8 @@ export default function CashVoucherTable({
   };
 
   const startIndex = (page - 1) * limit;
-  const cellBorder = "border-r border-[#F0EAE0] dark:border-white/[0.06] last:border-r-0";
-  const headBorder = "border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0";
+  const cellBorder = "";
+  const headBorder = "";
 
   const getPinStyleAndClass = (key: string, surface: "head" | "body" | "foot") => {
     const side = pinnedColumns[key];

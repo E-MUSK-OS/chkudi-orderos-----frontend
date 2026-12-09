@@ -15,6 +15,7 @@ interface Props<TData> {
   loading?: boolean;
   pagination?: React.ReactNode;
   tableContainerRef?: React.RefObject<HTMLDivElement | null>;
+  renderMobileCard?: (item: TData, index: number) => React.ReactNode;
 }
 
 export default function DataTable<TData>({
@@ -23,6 +24,7 @@ export default function DataTable<TData>({
   loading = false,
   pagination,
   tableContainerRef,
+  renderMobileCard,
 }: Props<TData>) {
   const [mounted, setMounted] = useState(false);
   const internalRef = useRef<HTMLDivElement>(null);
@@ -55,9 +57,29 @@ export default function DataTable<TData>({
 
   return (
     <div className="lg:h-full flex flex-col lg:min-h-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm">
+      {renderMobileCard && (
+        <div className="md:hidden p-3 min-[375px]:p-3.5 min-[425px]:p-4 space-y-3">
+          {loading ? (
+            <div className="py-12 text-center text-slate-500 dark:text-slate-400">
+              <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#0A0E1A] dark:border-[#E8C16D] border-r-transparent mb-3" />
+              <p className="text-xs font-medium">Loading VMS records...</p>
+            </div>
+          ) : data.length === 0 ? (
+            <div className="py-12 text-center text-slate-500 dark:text-slate-400 font-semibold text-xs">
+              No VMS Records Found
+            </div>
+          ) : (
+            data.map((item, idx) => renderMobileCard(item, idx))
+          )}
+        </div>
+      )}
+
       <div
         ref={resolvedRef}
-        className="w-full overflow-x-auto lg:flex-1 lg:min-h-0 lg:overflow-y-auto custom-scrollbar"
+        className={cn(
+          "w-full overflow-x-auto lg:flex-1 lg:min-h-0 lg:overflow-y-auto custom-scrollbar",
+          renderMobileCard && "hidden md:block"
+        )}
         style={{ WebkitOverflowScrolling: "touch" }}
       >
         <table className="w-full min-w-[1020px] border-collapse text-left font-sans relative">

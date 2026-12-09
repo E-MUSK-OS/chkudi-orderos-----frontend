@@ -336,7 +336,7 @@ export default function CreateMaterialIssueOrderView() {
                 <ClipboardList className="w-5 h-5" />
               </div>
               <div className="space-y-1.5 min-w-0">
-                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Order [ Material Issue ]
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">

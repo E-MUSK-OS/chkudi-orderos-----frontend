@@ -90,7 +90,8 @@ export default function ProductRateReportView() {
   useEffect(() => {
     if (!settingsOpen) return;
     const handleClickOutside = (e: MouseEvent) => {
-      if (settingsRef.current && !settingsRef.current.contains(e.target as Node)) {
+      const target = e.target as HTMLElement | null;
+      if (!target?.closest("[data-pr-settings]")) {
         setSettingsOpen(false);
       }
     };
@@ -260,13 +261,13 @@ export default function ProductRateReportView() {
     <DashboardLayout title="Product Sales Rate">
       <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full lg:h-[calc(100dvh-135px)] lg:min-h-[520px] lg:overflow-hidden">
         {/* Header Card */}
-        <div className="relative shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+        <div className="relative shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
             <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
               <IndianRupee className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
             </div>
-            <div className="min-w-0 space-y-1.5">
-              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
                 Product Sales Rate
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -278,7 +279,7 @@ export default function ProductRateReportView() {
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex items-center justify-center gap-2 px-4 h-10 sm:h-11 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] text-xs font-bold transition-colors cursor-pointer w-full sm:w-auto sm:self-center"
+            className="inline-flex items-center justify-center gap-2 px-4 h-10 sm:h-11 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] text-xs font-bold transition-colors cursor-pointer w-full md:w-auto shrink-0 whitespace-nowrap"
           >
             <Download size={15} />
             Export Excel
@@ -288,7 +289,7 @@ export default function ProductRateReportView() {
         {/* Main Report Card */}
         <div className="flex-1 min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
           {/* Controls Bar */}
-          <div className="shrink-0 p-3.5 sm:p-5 border-b border-[#F0EAE0] dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+          <div className="relative shrink-0 p-3.5 sm:p-5 border-b border-[#F0EAE0] dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
             <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
               <div className="w-full sm:w-fit sm:min-w-[155px] sm:max-w-[260px]">
                 <ThemeSelectDropdown
@@ -333,7 +334,7 @@ export default function ProductRateReportView() {
                 </div>
 
                 {/* Table Settings Popover Button (mobile: right of Table/Matrix; desktop: pushed right via justify-between) */}
-                <div className="sm:hidden static sm:relative shrink-0" ref={settingsRef}>
+                <div className="sm:hidden static shrink-0" data-pr-settings>
                   <button
                     type="button"
                     onClick={() => setSettingsOpen((prev) => !prev)}
@@ -393,7 +394,7 @@ export default function ProductRateReportView() {
 
             <div className="hidden sm:flex items-center justify-end gap-2">
               {/* Table Settings Popover Button (desktop) */}
-              <div className="static sm:relative" ref={settingsRef}>
+              <div className="relative" data-pr-settings>
                 <button
                   type="button"
                   onClick={() => setSettingsOpen((prev) => !prev)}

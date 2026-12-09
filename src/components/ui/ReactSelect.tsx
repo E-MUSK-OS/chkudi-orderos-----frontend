@@ -134,6 +134,8 @@ export default function ReactSelect({
       ...base,
       height,
       padding: `0 ${paddingHorizontal}px`,
+      overflow: "hidden",
+      flexWrap: "nowrap",
     }),
 
     input: (base) => ({
@@ -147,12 +149,19 @@ export default function ReactSelect({
       color: resolvedTextColor,
       fontSize,
       fontWeight: 600,
+      whiteSpace: "nowrap",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
     }),
 
     placeholder: (base) => ({
       ...base,
       color: resolvedPlaceholderColor,
       fontSize,
+      whiteSpace: "nowrap",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      maxWidth: "100%",
     }),
 
     indicatorSeparator: () => ({

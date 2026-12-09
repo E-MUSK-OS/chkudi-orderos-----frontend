@@ -34,7 +34,7 @@ export default function StatsCards() {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
+      <div className="grid grid-cols-1 min-[425px]:grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
         {[1, 2, 3].map((item) => (
           <div
             key={item}
@@ -76,7 +76,7 @@ export default function StatsCards() {
   };
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
+    <div className="grid grid-cols-1 min-[425px]:grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
       {stats.map((item) => {
         const Icon = item.icon;
         const style = badgeStyles[item.title] || badgeStyles["Total TAG"];

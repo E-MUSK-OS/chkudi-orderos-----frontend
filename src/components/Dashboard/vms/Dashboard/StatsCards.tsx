@@ -110,7 +110,7 @@ export default function StatsCards() {
           </div>
 
           <div className="mt-3 md:mt-4 flex items-end justify-between gap-2">
-            <h3 className="text-2xl md:text-[26px] lg:text-3xl font-black text-[#0A0E1A] dark:text-white">
+            <h3 className="text-2xl md:text-[22px] lg:text-[24px] xl:text-[26px] lg:text-3xl font-black text-[#0A0E1A] dark:text-white">
               {item.value}
             </h3>
             <span

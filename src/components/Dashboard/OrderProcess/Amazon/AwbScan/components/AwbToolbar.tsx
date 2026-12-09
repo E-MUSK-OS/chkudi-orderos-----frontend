@@ -57,20 +57,20 @@ export default function AwbToolbar({
     }
   }, [selectedDate]);
   return (
-    <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-3 sm:gap-4">
+    <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 sm:gap-3">
       {/* Search Input */}
       <SearchBar
         value={search}
         onChange={onSearchChange}
         placeholder="Search Tracking ID, Order ID, Invoice, Customer..."
         ariaLabel="Search Tracking ID, Order ID, Invoice, Customer"
-        className="w-full xl:max-w-md sm:w-80 md:w-96 lg:w-[420px] flex-initial"
+        className="w-full min-w-0 xl:max-w-md flex-initial"
       />
 
       {/* Filter Tabs & Controls */}
-      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full xl:w-auto shrink-0">
+      <div className="flex flex-col min-[375px]:flex-row min-[375px]:flex-wrap items-stretch min-[375px]:items-center gap-2 sm:gap-2.5 w-full xl:w-auto shrink-0">
         {/* Status Tabs */}
-        <div className="inline-flex h-10 sm:h-11 items-center rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.04] p-1 shadow-xs">
+        <div className="grid grid-cols-3 md:inline-flex h-10 sm:h-11 items-center rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.04] p-1 shadow-xs w-full md:w-auto">
           <button
             type="button"
             onClick={() => onStatusFilterChange("ALL")}
@@ -108,12 +108,12 @@ export default function AwbToolbar({
           </button>
         </div>
 
-        {/* Date Filter + Export (equal width on mobile) */}
-        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+        {/* Date Filter + Export + Refresh */}
+        <div className="grid grid-cols-2 min-[375px]:flex min-[375px]:items-center gap-2 sm:gap-2.5 w-full md:w-auto">
           {/* Date Filter matching Product Analytics UI */}
-          <div className="relative flex items-center w-full sm:w-auto">
+          <div className="relative flex items-center col-span-2 min-[375px]:flex-1 md:flex-initial min-w-0">
             <Popover open={isDatePopoverOpen} onOpenChange={setIsDatePopoverOpen}>
-              <PopoverTrigger className="inline-flex w-full sm:w-auto h-10 sm:h-11 items-center justify-between sm:justify-start gap-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131926] px-3 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 dark:hover:bg-white/[0.03] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
+              <PopoverTrigger className="inline-flex w-full md:w-auto h-10 sm:h-11 items-center justify-between md:justify-start gap-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#131926] px-3 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 dark:hover:bg-white/[0.03] focus-within:border-[#E8C16D] focus-within:ring-2 focus-within:ring-[#E8C16D]/30 min-w-0">
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#F5C451] shrink-0 border border-[#E8C16D]/30 dark:border-[#E8C16D]/20">
                     <CalendarIcon className="h-3.5 w-3.5" />
@@ -186,23 +186,23 @@ export default function AwbToolbar({
             type="button"
             onClick={onExport}
             disabled={isLoading}
-            className="group inline-flex w-full sm:w-auto h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-emerald-600 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 transition-all duration-200 shadow-xs hover:bg-emerald-600 dark:hover:bg-emerald-600 hover:text-white dark:hover:text-white hover:shadow-md active:scale-[0.98] cursor-pointer disabled:opacity-50"
+            className="group inline-flex w-full min-[375px]:w-auto h-10 sm:h-11 items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-emerald-600 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-3 sm:px-4 text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 transition-all duration-200 shadow-xs hover:bg-emerald-600 dark:hover:bg-emerald-600 hover:text-white dark:hover:text-white hover:shadow-md active:scale-[0.98] cursor-pointer disabled:opacity-50 shrink-0"
           >
-            <Download className="h-4 w-4 transition-colors" />
+            <Download className="h-4 w-4 transition-colors shrink-0" />
             <span>Export</span>
           </button>
-        </div>
 
-        {/* Refresh Button with black background, gold text, and gold hover effect */}
-        <button
-          type="button"
-          onClick={onRefresh}
-          disabled={isLoading}
-          className="group inline-flex h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#131926] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#F5C451] transition-all duration-200 shadow-xs hover:border-[#E8C16D] hover:bg-[#FDF2D1] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 hover:shadow-md active:scale-[0.98] cursor-pointer disabled:opacity-50"
-        >
-          <RefreshCw className={`h-4 w-4 text-[#6A4D1D] dark:text-[#E8C16D] transition-colors group-hover:text-[#4A3514] dark:group-hover:text-[#0A0E1A] ${isLoading ? "animate-spin" : ""}`} />
-          <span>Refresh</span>
-        </button>
+          {/* Refresh Button */}
+          <button
+            type="button"
+            onClick={onRefresh}
+            disabled={isLoading}
+            className="group inline-flex w-full min-[375px]:w-auto h-10 sm:h-11 items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#131926] px-3 sm:px-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#F5C451] transition-all duration-200 shadow-xs hover:border-[#E8C16D] hover:bg-[#FDF2D1] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 hover:shadow-md active:scale-[0.98] cursor-pointer disabled:opacity-50 shrink-0"
+          >
+            <RefreshCw className={`h-4 w-4 text-[#6A4D1D] dark:text-[#E8C16D] transition-colors group-hover:text-[#4A3514] dark:group-hover:text-[#0A0E1A] shrink-0 ${isLoading ? "animate-spin" : ""}`} />
+            <span>Refresh</span>
+          </button>
+        </div>
       </div>
     </div>
   );

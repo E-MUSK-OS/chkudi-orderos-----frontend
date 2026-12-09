@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  Download,
   AlertTriangle,
   Copy,
   Palette,
@@ -21,6 +22,7 @@ import {
   Plus,
 } from "lucide-react";
 import { toast } from "sonner";
+import * as XLSX from "xlsx";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import Pagination from "@/components/ui/Pagination";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
@@ -48,6 +50,8 @@ interface InventoryRow {
   inventoryId: string | null;
   warehouseName: string;
   asin: string;
+  myntraSku: string;
+  fsnCode: string;
   sku: string;
   masterSku: string;
   productName: string;
@@ -163,6 +167,8 @@ export default function UpdateInventoryPage() {
         inventoryId: inv?.id ?? null,
         warehouseName: inv?.warehouse?.warehouseName || "Default",
         asin: (variant.asin || variant.product?.asin || "--").trim() || "--",
+        myntraSku: (variant.myntraSku || "").trim() || "--",
+        fsnCode: (variant.fsnCode || "").trim() || "--",
         sku: variant.variantSku || "--",
         masterSku: variant.product?.masterSku || "--",
         productName: variant.product?.productName || variant.product?.masterSku || "--",
@@ -187,15 +193,62 @@ export default function UpdateInventoryPage() {
     return map;
   }, [rowByVariantId]);
 
+  const handleDownloadInventoryExcel = useCallback(() => {
+    const allRows = Array.from(rowByVariantId.values()).sort((a, b) =>
+      (a.masterSku || "").localeCompare(b.masterSku || "") ||
+      (a.sku || "").localeCompare(b.sku || "")
+    );
+
+    if (allRows.length === 0) {
+      toast.info("No product inventory records available to download.");
+      return;
+    }
+
+    const activeWarehouseName =
+      warehouses.find((w) => w.id === effectiveWarehouseId)?.warehouseName ||
+      "All Warehouses";
+
+    const exportRows = allRows.map((row) => {
+      const inv = inventoryByVariantId.get(row.variantId);
+      const reservedStock = typeof inv?.reservedStock === "number" ? inv.reservedStock : 0;
+      return {
+        "Product Master SKU": row.masterSku,
+        "Variant SKU": row.sku,
+        ASIN: row.asin,
+        "Current Stock": row.currentStock,
+        Stock: row.currentStock + reservedStock,
+        "Warehouse Name": row.warehouseName === "Default" ? activeWarehouseName : row.warehouseName,
+      };
+    });
+
+    const ws = XLSX.utils.json_to_sheet(exportRows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Product Inventory");
+    const safeWh = activeWarehouseName.replace(/[^a-zA-Z0-9_-]+/g, "_");
+    const dateStr = new Date().toISOString().slice(0, 10);
+    XLSX.writeFile(wb, `Product_Inventory_${safeWh}_${dateStr}.xlsx`);
+    toast.success(`Downloaded ${exportRows.length} product inventory records.`);
+  }, [rowByVariantId, inventoryByVariantId, warehouses, effectiveWarehouseId]);
+
   // Fast ASIN lookup
   const asinMap = useMemo(() => {
     const map = new Map<string, InventoryRow[]>();
-    for (const row of rowByVariantId.values()) {
-      if (!row.asin || row.asin === "--") continue;
-      const key = row.asin.toUpperCase();
+    const addKey = (rawVal: string | undefined, row: InventoryRow) => {
+      if (!rawVal || rawVal === "--") return;
+      const key = rawVal.toUpperCase();
       const existing = map.get(key);
-      if (existing) existing.push(row);
-      else map.set(key, [row]);
+      if (existing) {
+        if (!existing.some((r) => r.variantId === row.variantId)) {
+          existing.push(row);
+        }
+      } else {
+        map.set(key, [row]);
+      }
+    };
+    for (const row of rowByVariantId.values()) {
+      addKey(row.asin, row);
+      addKey(row.myntraSku, row);
+      addKey(row.fsnCode, row);
     }
     return map;
   }, [rowByVariantId]);
@@ -345,9 +398,9 @@ export default function UpdateInventoryPage() {
         setHighlightedVariantIds([]);
         setFeedback({
           type: "warning",
-          text: `No product found in Product table for ASIN "${cleanUpper}".`,
+          text: `No product found in Product table for "${cleanUpper}".`,
         });
-        toast.warning(`ASIN "${cleanUpper}" not found`);
+        toast.warning(`Code "${cleanUpper}" not found`);
         return false;
       }
 
@@ -383,7 +436,7 @@ export default function UpdateInventoryPage() {
         type: "success",
         text: `Verified Master SKU: ${first.masterSku} • Loaded ${groupIds.length} variant${
           groupIds.length === 1 ? "" : "s"
-        } (Scanned ASIN: ${cleanUpper})`,
+        } (Scanned: ${cleanUpper})`,
       });
 
       if (!isMobileDevice() && !isCameraOpen) {
@@ -618,42 +671,55 @@ export default function UpdateInventoryPage() {
                 <Barcode className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
               </div>
               <div className="min-w-0 space-y-1.5">
-                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Update Inventory
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Scan ASIN barcode to fetch SKU, Color, Size, and update Current Stock.
+                  Scan ASIN, Myntra SKU, or FSN barcode to fetch SKU, Color, Size, and update Current Stock.
                 </p>
               </div>
             </div>
 
-            {warehouses.length > 1 && (
-              <div className="w-full sm:w-auto sm:min-w-[220px] sm:max-w-xs min-w-0 shrink-0">
-                <ThemeSelectDropdown
-                  ariaLabel="Select Warehouse"
-                  value={effectiveWarehouseId}
-                  onChange={(val) => {
-                    setSelectedWarehouseId(val);
-                    setStockDrafts({});
-                    setDoneVariantIds({});
-                  }}
-                  options={warehouseOptions}
-                  placeholder="Select Warehouse"
-                  align="right"
-                  className="w-full"
-                  buttonClassName="w-full justify-between dark:bg-[#131926] dark:border-white/[0.08]"
-                  menuClassName="w-full min-w-[220px]"
-                  icon={<Warehouse className="h-3.5 w-3.5" />}
-                />
-              </div>
-            )}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0">
+              <button
+                type="button"
+                onClick={handleDownloadInventoryExcel}
+                disabled={isLoadingVariants || isLoadingInventories}
+                className="inline-flex w-full sm:w-auto h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-4 py-2 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs disabled:opacity-50 whitespace-nowrap"
+                title="Download all product inventory details as Excel"
+              >
+                <Download className="h-4 w-4 shrink-0" />
+                <span>Download</span>
+              </button>
+
+              {warehouses.length > 1 && (
+                <div className="w-full sm:w-auto sm:min-w-[220px] sm:max-w-xs min-w-0 shrink-0">
+                  <ThemeSelectDropdown
+                    ariaLabel="Select Warehouse"
+                    value={effectiveWarehouseId}
+                    onChange={(val) => {
+                      setSelectedWarehouseId(val);
+                      setStockDrafts({});
+                      setDoneVariantIds({});
+                    }}
+                    options={warehouseOptions}
+                    placeholder="Select Warehouse"
+                    align="right"
+                    className="w-full"
+                    buttonClassName="w-full justify-between dark:bg-[#131926] dark:border-white/[0.08]"
+                    menuClassName="w-full min-w-[220px]"
+                    icon={<Warehouse className="h-3.5 w-3.5" />}
+                  />
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Scan Bar */}
           <div className="flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1 flex items-center">
               <Search className="absolute left-3.5 h-4 w-4 text-slate-400 pointer-events-none" />
-              <input aria-label="Scan or enter ASIN barcode (e.g. B0...)"
+              <input aria-label="Scan or enter ASIN, Myntra SKU, or FSN barcode"
                 ref={inputRef}
                 type="text"
                 value={scanInput}
@@ -669,7 +735,7 @@ export default function UpdateInventoryPage() {
                     inputRef.current.setSelectionRange(0, inputRef.current.value.length);
                   }
                 }}
-                placeholder="Scan or enter ASIN barcode (e.g. B0...)"
+                placeholder="Scan or enter ASIN, Myntra SKU, or FSN barcode..."
                 autoComplete="off"
                 spellCheck={false}
                 className="h-12 w-full rounded-2xl border-2 border-[#E8C16D]/70 bg-[#FFFDF5] dark:bg-[#131926] focus:bg-white dark:focus:bg-[#131926] pl-10 pr-10 text-sm sm:text-base font-mono font-bold text-[#0A0E1A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-sans placeholder:font-normal outline-none transition focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30"
@@ -815,16 +881,42 @@ export default function UpdateInventoryPage() {
                           >
                             {row.sku}
                           </button>
-                          <div className="flex items-center gap-1.5 font-sans text-xs text-slate-500 dark:text-slate-400">
-                            <span>ASIN: {row.asin}</span>
-                            {row.asin !== "--" && (
-                              <button
-                                type="button"
-                                onClick={() => handleCopy(row.asin, "ASIN")}
-                                className="p-0.5 text-slate-400 hover:text-[#B88728] cursor-pointer"
-                              >
-                                <Copy className="h-3.5 w-3.5" />
-                              </button>
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs text-slate-500 dark:text-slate-400">
+                            <span className="inline-flex items-center gap-1">
+                              <span>ASIN: {row.asin}</span>
+                              {row.asin !== "--" && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopy(row.asin, "ASIN")}
+                                  className="p-0.5 text-slate-400 hover:text-[#B88728] cursor-pointer"
+                                >
+                                  <Copy className="h-3.5 w-3.5" />
+                                </button>
+                              )}
+                            </span>
+                            {row.myntraSku !== "--" && (
+                              <span className="inline-flex items-center gap-1">
+                                <span>Myntra: {row.myntraSku}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopy(row.myntraSku, "Myntra SKU")}
+                                  className="p-0.5 text-slate-400 hover:text-[#B88728] cursor-pointer"
+                                >
+                                  <Copy className="h-3.5 w-3.5" />
+                                </button>
+                              </span>
+                            )}
+                            {row.fsnCode !== "--" && (
+                              <span className="inline-flex items-center gap-1">
+                                <span>FSN: {row.fsnCode}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopy(row.fsnCode, "FSN Code")}
+                                  className="p-0.5 text-slate-400 hover:text-[#B88728] cursor-pointer"
+                                >
+                                  <Copy className="h-3.5 w-3.5" />
+                                </button>
+                              </span>
                             )}
                           </div>
                         </div>
@@ -1013,17 +1105,45 @@ export default function UpdateInventoryPage() {
                               </button>
                             </td>
                             <td className="px-4 py-3 text-left font-semibold text-[#0A0E1A] dark:text-white border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
-                              <div className="inline-flex items-center justify-start gap-1.5">
-                                <span>{row.asin}</span>
-                                {row.asin !== "--" && (
-                                  <button
-                                    type="button"
-                                    onClick={() => handleCopy(row.asin, "ASIN")}
-                                    className="p-1 rounded-md text-slate-400 hover:text-[#B88728] dark:hover:text-[#F5C451] cursor-pointer"
-                                    title="Copy ASIN"
-                                  >
-                                    <Copy className="h-3.5 w-3.5" />
-                                  </button>
+                              <div className="space-y-1">
+                                <div className="inline-flex items-center justify-start gap-1.5">
+                                  <span>{row.asin}</span>
+                                  {row.asin !== "--" && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleCopy(row.asin, "ASIN")}
+                                      className="p-1 rounded-md text-slate-400 hover:text-[#B88728] dark:hover:text-[#F5C451] cursor-pointer"
+                                      title="Copy ASIN"
+                                    >
+                                      <Copy className="h-3.5 w-3.5" />
+                                    </button>
+                                  )}
+                                </div>
+                                {row.myntraSku !== "--" && (
+                                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                                    <span>Myntra: {row.myntraSku}</span>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleCopy(row.myntraSku, "Myntra SKU")}
+                                      className="p-0.5 rounded-md text-slate-400 hover:text-[#B88728] dark:hover:text-[#F5C451] cursor-pointer"
+                                      title="Copy Myntra SKU"
+                                    >
+                                      <Copy className="h-3 w-3" />
+                                    </button>
+                                  </div>
+                                )}
+                                {row.fsnCode !== "--" && (
+                                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                                    <span>FSN: {row.fsnCode}</span>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleCopy(row.fsnCode, "FSN Code")}
+                                      className="p-0.5 rounded-md text-slate-400 hover:text-[#B88728] dark:hover:text-[#F5C451] cursor-pointer"
+                                      title="Copy FSN Code"
+                                    >
+                                      <Copy className="h-3 w-3" />
+                                    </button>
+                                  </div>
                                 )}
                               </div>
                             </td>
@@ -1252,16 +1372,42 @@ export default function UpdateInventoryPage() {
                         >
                           {row.sku}
                         </button>
-                        <div className="flex items-center gap-1.5 font-sans text-xs text-slate-500 dark:text-slate-400">
-                          <span>ASIN: {row.asin}</span>
-                          {row.asin !== "--" && (
-                            <button
-                              type="button"
-                              onClick={() => handleCopy(row.asin, "ASIN")}
-                              className="p-0.5 text-slate-400 hover:text-[#B88728] cursor-pointer"
-                            >
-                              <Copy className="h-3.5 w-3.5" />
-                            </button>
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs text-slate-500 dark:text-slate-400">
+                          <span className="inline-flex items-center gap-1">
+                            <span>ASIN: {row.asin}</span>
+                            {row.asin !== "--" && (
+                              <button
+                                type="button"
+                                onClick={() => handleCopy(row.asin, "ASIN")}
+                                className="p-0.5 text-slate-400 hover:text-[#B88728] cursor-pointer"
+                              >
+                                <Copy className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                          </span>
+                          {row.myntraSku !== "--" && (
+                            <span className="inline-flex items-center gap-1">
+                              <span>Myntra: {row.myntraSku}</span>
+                              <button
+                                type="button"
+                                onClick={() => handleCopy(row.myntraSku, "Myntra SKU")}
+                                className="p-0.5 text-slate-400 hover:text-[#B88728] cursor-pointer"
+                              >
+                                <Copy className="h-3.5 w-3.5" />
+                              </button>
+                            </span>
+                          )}
+                          {row.fsnCode !== "--" && (
+                            <span className="inline-flex items-center gap-1">
+                              <span>FSN: {row.fsnCode}</span>
+                              <button
+                                type="button"
+                                onClick={() => handleCopy(row.fsnCode, "FSN Code")}
+                                className="p-0.5 text-slate-400 hover:text-[#B88728] cursor-pointer"
+                              >
+                                <Copy className="h-3.5 w-3.5" />
+                              </button>
+                            </span>
                           )}
                         </div>
                       </div>
@@ -1417,17 +1563,45 @@ export default function UpdateInventoryPage() {
                           </td>
 
                           <td className="px-4 py-3 text-left font-semibold text-[#0A0E1A] dark:text-white border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
-                            <div className="inline-flex items-center justify-start gap-1.5">
-                              <span>{row.asin}</span>
-                              {row.asin !== "--" && (
-                                <button
-                                  type="button"
-                                  onClick={() => handleCopy(row.asin, "ASIN")}
-                                  className="p-1 rounded-md text-slate-400 hover:text-[#B88728] dark:hover:text-[#F5C451] cursor-pointer"
-                                  title="Copy ASIN"
-                                >
-                                  <Copy className="h-3.5 w-3.5" />
-                                </button>
+                            <div className="space-y-1">
+                              <div className="inline-flex items-center justify-start gap-1.5">
+                                <span>{row.asin}</span>
+                                {row.asin !== "--" && (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCopy(row.asin, "ASIN")}
+                                    className="p-1 rounded-md text-slate-400 hover:text-[#B88728] dark:hover:text-[#F5C451] cursor-pointer"
+                                    title="Copy ASIN"
+                                  >
+                                    <Copy className="h-3.5 w-3.5" />
+                                  </button>
+                                )}
+                              </div>
+                              {row.myntraSku !== "--" && (
+                                <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                                  <span>Myntra: {row.myntraSku}</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCopy(row.myntraSku, "Myntra SKU")}
+                                    className="p-0.5 rounded-md text-slate-400 hover:text-[#B88728] dark:hover:text-[#F5C451] cursor-pointer"
+                                    title="Copy Myntra SKU"
+                                  >
+                                    <Copy className="h-3 w-3" />
+                                  </button>
+                                </div>
+                              )}
+                              {row.fsnCode !== "--" && (
+                                <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                                  <span>FSN: {row.fsnCode}</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCopy(row.fsnCode, "FSN Code")}
+                                    className="p-0.5 rounded-md text-slate-400 hover:text-[#B88728] dark:hover:text-[#F5C451] cursor-pointer"
+                                    title="Copy FSN Code"
+                                  >
+                                    <Copy className="h-3 w-3" />
+                                  </button>
+                                </div>
                               )}
                             </div>
                           </td>

@@ -23,7 +23,7 @@ export default function SalariedEmployeeHeader({
           </div>
           <div className="space-y-1.5 min-w-0">
             <div className="flex items-center gap-3 space-y-1.5">
-              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
                 Salaried Employee
               </h1>
             </div>
@@ -36,11 +36,11 @@ export default function SalariedEmployeeHeader({
         </div>
 
         {/* Action Buttons matching theme */}
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
           {/* Upload Excel Button */}
           <Link
             href="/dashboard/settings/upload-excel?tab=salaried"
-            className="inline-flex min-h-[40px] sm:min-h-[44px] items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
+            className="inline-flex w-full md:w-auto min-h-[40px] sm:min-h-[44px] items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0 whitespace-nowrap"
             title="Upload Excel"
           >
             <FileSpreadsheet size={16} />

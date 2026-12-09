@@ -163,7 +163,7 @@ export default function ViewSalesOrderPage() {
         <div>
           {/* Top Title */}
           <div className="relative flex items-center justify-center mb-6 print:mb-4 space-y-1.5">
-            <h1 className="text-xl sm:text-2xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+            <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
               SALES ORDER
             </h1>
             <span className="absolute right-0 text-xs font-bold uppercase tracking-wider text-slate-300">

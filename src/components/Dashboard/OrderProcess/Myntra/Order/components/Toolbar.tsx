@@ -48,36 +48,56 @@ const Toolbar = ({
       key: "OPEN" as const,
       label: "Open Orders",
       count: counts.OPEN,
-      icon: <PackageOpen className="h-5 w-5" />,
-      description: "Awaiting fulfillment",
+      icon: <PackageOpen className="h-4 w-4" />,
+      badge: "Open",
+      hoverBorder: "hover:border-blue-300 dark:hover:border-blue-500/50",
+      iconStyle:
+        "bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border-blue-200/60 dark:border-blue-900/40",
+      badgeStyle:
+        "border-blue-200 dark:border-blue-900/40 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300",
     },
     {
       key: "PRIORITY" as const,
       label: "Priority Orders",
       count: counts.PRIORITY,
-      icon: <AlertCircle className="h-5 w-5" />,
-      description: "Urgent dispatch",
+      icon: <AlertCircle className="h-4 w-4" />,
+      badge: "Priority",
+      hoverBorder: "hover:border-amber-300 dark:hover:border-amber-500/50",
+      iconStyle:
+        "bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border-amber-200/60 dark:border-amber-900/40",
+      badgeStyle:
+        "border-amber-200 dark:border-amber-900/40 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300",
     },
     {
       key: "PICKING" as const,
       label: "In Picking",
       count: counts.PICKING,
-      icon: <Boxes className="h-5 w-5" />,
-      description: "Being picked & packed",
+      icon: <Boxes className="h-4 w-4" />,
+      badge: "Picking",
+      hoverBorder: "hover:border-purple-300 dark:hover:border-purple-500/50",
+      iconStyle:
+        "bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 border-purple-200/60 dark:border-purple-900/40",
+      badgeStyle:
+        "border-purple-200 dark:border-purple-900/40 bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300",
     },
     {
       key: "TRANSIT" as const,
       label: "In Transit",
       count: counts.TRANSIT,
-      icon: <Truck className="h-5 w-5" />,
-      description: "Dispatched to carrier",
+      icon: <Truck className="h-4 w-4" />,
+      badge: "Transit",
+      hoverBorder: "hover:border-emerald-300 dark:hover:border-emerald-500/50",
+      iconStyle:
+        "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-900/40",
+      badgeStyle:
+        "border-emerald-200 dark:border-emerald-900/40 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300",
     },
   ];
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      {/* Status Stage Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+      {/* Status Stage Cards matching VMS Dashboard */}
+      <div className="grid grid-cols-1 min-[425px]:grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
         {statusCards.map((card) => {
           const isActive = status === card.key;
           return (
@@ -85,43 +105,31 @@ const Toolbar = ({
               key={card.key}
               type="button"
               onClick={() => onStatusChange(card.key)}
-              className={`group relative flex flex-col justify-between rounded-xl sm:rounded-2xl p-3 sm:p-5 text-left transition-all duration-200 cursor-pointer ${
+              className={`rounded-2xl sm:rounded-3xl border bg-white dark:bg-[#0F1626] p-4 md:p-5 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] cursor-pointer ${
                 isActive
-                  ? "bg-[#0A0E1A] dark:bg-[#080B11] border-2 border-[#E8C16D] text-white shadow-md ring-2 ring-[#E8C16D]/30"
-                  : "bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]/60 hover:bg-[#FFF9EC]/30 dark:hover:bg-[#1A160E]/40 shadow-xs"
+                  ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 dark:border-[#E8C16D]"
+                  : `border-[#E7E0D2] dark:border-white/[0.08] ${card.hoverBorder}`
               }`}
             >
-              <div className="flex items-center justify-between w-full mb-2 sm:mb-3 gap-1">
-                <span
-                  className={`text-[10px] sm:text-xs font-bold uppercase tracking-wider truncate ${
-                    isActive ? "text-[#E8C16D]" : "text-slate-500 dark:text-slate-400 group-hover:text-[#B88728] dark:group-hover:text-[#E8C16D]"
-                  }`}
-                >
+              <div className="flex items-center justify-between gap-2 w-full">
+                <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 truncate">
                   {card.label}
-                </span>
+                </p>
                 <div
-                  className={`grid h-7 w-7 sm:h-8 sm:w-8 place-items-center rounded-lg sm:rounded-xl border transition-colors shrink-0 ${
-                    isActive
-                      ? "bg-[#E8C16D]/20 text-[#E8C16D] border-[#E8C16D]/40"
-                      : "bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border-[#E8C16D]/30 dark:border-[#E8C16D]/30 group-hover:bg-[#E8C16D]/20"
-                  }`}
+                  className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border ${card.iconStyle}`}
                 >
-                  {React.cloneElement(card.icon as React.ReactElement<{ className?: string }>, {
-                    className: "h-3.5 w-3.5 sm:h-4 sm:w-4",
-                  })}
+                  {card.icon}
                 </div>
               </div>
 
-              <div className="flex items-baseline justify-between w-full">
-                <div
-                  className={`text-xl sm:text-2xl lg:text-3xl font-black tracking-tight ${
-                    isActive ? "text-white" : "text-[#0A0E1A] dark:text-white"
-                  }`}
-                >
+              <div className="mt-3 md:mt-4 flex items-end justify-between gap-2 w-full">
+                <h3 className="text-2xl md:text-[22px] lg:text-[24px] xl:text-[26px] lg:text-3xl font-black text-[#0A0E1A] dark:text-white">
                   {card.count.toLocaleString()}
-                </div>
-                <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500 hidden sm:inline-block">
-                  {card.description}
+                </h3>
+                <span
+                  className={`rounded-lg border px-2.5 py-0.5 text-[11px] sm:text-xs font-bold shrink-0 ${card.badgeStyle}`}
+                >
+                  {card.badge}
                 </span>
               </div>
             </button>
@@ -137,7 +145,7 @@ const Toolbar = ({
           onChange={onSearch}
           placeholder="Search Order ID..."
           ariaLabel="Search Order ID"
-          className="w-full md:max-w-md flex-initial"
+          className="w-full min-w-0 md:max-w-md flex-initial"
         />
 
         {/* Right side: Action Buttons for selected orders */}

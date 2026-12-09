@@ -84,7 +84,7 @@ export default function WebstoreTableView({
  <button
  type="button"
  onClick={() => onSortToggle(col.key)}
- className="flex items-center gap-1.5 text-[#6A4D1D] hover:text-[#0A0E1A] dark:text-[#E8C16D] dark:hover:text-white transition-colors cursor-pointer py-2.5 sm:py-3"
+ className="flex items-center gap-1.5 text-[#6A4D1D] hover:text-[#0A0E1A] dark:text-[#E8C16D] dark:hover:text-white transition-colors cursor-pointer"
  >
  <span>{col.label}</span>
  <ArrowUpDown

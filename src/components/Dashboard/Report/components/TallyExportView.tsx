@@ -210,13 +210,13 @@ export default function TallyExportView() {
         {/* Unified Full-Width Container with Attached Reports List Drawer */}
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex flex-col min-h-[calc(100vh-140px)]">
           {/* Top Header Bar */}
-          <div className="px-4 sm:px-6 py-4 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#0F1626]">
-            <div className="flex items-center gap-3.5 min-w-0">
+          <div className="px-4 sm:px-6 py-4 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-white dark:bg-[#0F1626]">
+            <div className="flex items-center gap-3.5 min-w-0 flex-1">
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
                 <Calculator className="h-5 w-5" />
               </div>
-              <div className="min-w-0 space-y-1.5">
-                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
                   Tally Export
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -228,7 +228,7 @@ export default function TallyExportView() {
             <button
               type="button"
               onClick={() => setDrawerOpen((p) => !p)}
-              className="inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer transition shrink-0"
+              className="inline-flex w-full md:w-auto items-center justify-center gap-2 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer transition shrink-0 whitespace-nowrap"
             >
               <span>Reports List</span>
               {drawerOpen ? <X className="w-3.5 h-3.5" /> : <Menu className="w-3.5 h-3.5" />}

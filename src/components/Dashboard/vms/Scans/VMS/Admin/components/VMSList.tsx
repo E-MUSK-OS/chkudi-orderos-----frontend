@@ -2,12 +2,15 @@
 
 import { useEffect, useMemo, useState } from "react";
 import * as XLSX from "xlsx";
+import { format } from "date-fns";
+import { Download, Eye, Image as ImageIcon, Trash2, User } from "lucide-react";
 
 import { getColumns } from "./columns";
 import DataTable from "./DataTable";
 import PreviewDialog from "./PreviewDialog";
 import Toolbar from "./Toolbar";
 import Pagination from "@/components/ui/Pagination";
+import CopyButton from "@/components/ui/CopyButton";
 import DeleteModal from "./DeleteModal";
 
 import { useVMS } from "../hooks/useVMS";
@@ -342,6 +345,105 @@ const VMSList: React.FC<VMSListProps> = ({ tableContainerRef }) => {
           data={paginatedData}
           loading={loading}
           tableContainerRef={tableContainerRef}
+          renderMobileCard={(item) => (
+            <div
+              key={item.id}
+              className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 min-[375px]:p-3.5 min-[425px]:p-4 space-y-3 shadow-xs"
+            >
+              <div className="flex items-start gap-3 min-w-0">
+                <div className="h-14 w-14 min-[375px]:h-16 min-[375px]:w-16 min-[425px]:h-20 min-[425px]:w-20 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-white/[0.03] shrink-0 overflow-hidden flex items-center justify-center">
+                  {item.thumbnailUrl ? (
+                    <img
+                      src={getFullUrl(item.thumbnailUrl)}
+                      alt={item.trackingId}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <ImageIcon className="h-5 w-5 text-slate-400" />
+                  )}
+                </div>
+
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 min-w-0">
+                    <div className="flex items-center gap-1 min-w-0">
+                      <span className="font-mono font-bold text-xs min-[375px]:text-[13px] text-[#0A0E1A] dark:text-white truncate">
+                        {item.trackingId}
+                      </span>
+                      <CopyButton text={item.trackingId} />
+                    </div>
+                    <span className="shrink-0 rounded-full border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FEFAEE] dark:bg-white/[0.05] px-2.5 py-0.5 text-[10px] min-[375px]:text-[11px] font-semibold text-[#6A4D1D] dark:text-slate-200">
+                      {item.account?.accountName ?? "-"}
+                    </span>
+                  </div>
+
+                  {/* Mobile S & M */}
+                  <div className="min-[425px]:hidden space-y-1">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      {format(new Date(item.createdAt), "dd MMM yyyy")} •{" "}
+                      {format(new Date(item.createdAt), "hh:mm:ss aa")}
+                    </p>
+                    <p className="flex items-center gap-1 text-[11px] font-semibold text-[#0A0E1A] dark:text-slate-200 truncate">
+                      <User className="h-3 w-3 text-slate-400 shrink-0" />
+                      <span className="truncate">{item.operator?.operatorName ?? "-"}</span>
+                    </p>
+                  </div>
+
+                  {/* Mobile L */}
+                  <div className="hidden min-[425px]:grid grid-cols-2 gap-x-3 gap-y-1.5">
+                    <div className="min-w-0">
+                      <p className="text-[10px] text-slate-400">Date</p>
+                      <p className="text-xs font-semibold text-[#0A0E1A] dark:text-white truncate">
+                        {format(new Date(item.createdAt), "dd MMM yyyy")}
+                      </p>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] text-slate-400">Time</p>
+                      <p className="text-xs font-semibold text-[#0A0E1A] dark:text-white truncate">
+                        {format(new Date(item.createdAt), "hh:mm:ss aa")}
+                      </p>
+                    </div>
+                    <div className="col-span-2 min-w-0">
+                      <p className="text-[10px] text-slate-400">Operator</p>
+                      <p className="text-xs font-semibold text-[#0A0E1A] dark:text-white truncate">
+                        {item.operator?.operatorName ?? "-"}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handlePreview(item)}
+                  className="flex-1 h-9 min-[375px]:h-10 rounded-xl border border-[#E8C16D]/50 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D]/20 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  <span>Preview</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleSingleDownload(item)}
+                  aria-label="Download"
+                  title="Download"
+                  className="h-9 w-9 min-[375px]:h-10 min-[375px]:w-10 rounded-xl border border-[#E8C16D]/50 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D]/20 inline-flex items-center justify-center shrink-0 cursor-pointer transition"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleDelete(item)}
+                  aria-label="Delete"
+                  title="Delete"
+                  className="h-9 w-9 min-[375px]:h-10 min-[375px]:w-10 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 inline-flex items-center justify-center shrink-0 cursor-pointer transition"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
           pagination={
             <Pagination
               page={page}

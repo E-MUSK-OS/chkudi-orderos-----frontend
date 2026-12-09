@@ -123,16 +123,13 @@ export default function MaterialOrderPage() {
       {/* Header Card */}
       <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div className="flex items-center gap-3.5 min-w-0">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 md:flex-1">
             <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
               <ShoppingBag className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
             </div>
-            <div className="min-w-0 space-y-1.5">
-              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
-                Order{" "}
-                <span className="inline-block whitespace-nowrap">
-                  [ Purchase Material &amp; Service ]
-                </span>
+            <div className="min-w-0 flex-1 space-y-1">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
+                Order [ Purchase Material &amp; Service ]
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 Manage purchase materials orders
@@ -140,11 +137,11 @@ export default function MaterialOrderPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0 whitespace-nowrap md:ml-auto">
+          <div className="grid grid-cols-2 md:flex items-center gap-2 w-full md:w-auto shrink-0 whitespace-nowrap md:ml-auto">
             <button
               type="button"
               onClick={handleDownload}
-              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3.5 sm:px-4 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer shrink-0"
+              className="inline-flex w-full md:w-auto items-center justify-center gap-1.5 h-10 sm:h-11 px-3.5 sm:px-4 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer shrink-0"
             >
               <Download className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#B88728] dark:text-[#E8C16D]" />
               <span>Download</span>
@@ -153,7 +150,7 @@ export default function MaterialOrderPage() {
             <button
               type="button"
               onClick={() => router.push("/dashboard/purchase/material/order/new")}
-              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3.5 sm:px-4 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer shrink-0"
+              className="inline-flex w-full md:w-auto items-center justify-center gap-1.5 h-10 sm:h-11 px-3.5 sm:px-4 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer shrink-0"
             >
               <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               <span>Create Order</span>

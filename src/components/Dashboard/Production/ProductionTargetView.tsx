@@ -423,7 +423,7 @@ export default function ProductionTargetView() {
                 <ClipboardList className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
               </div>
               <div className="min-w-0 space-y-1.5">
-                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Production Target
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -1828,7 +1828,7 @@ export default function ProductionTargetView() {
                   setPageSize(sz);
                   setPage(1);
                 }}
-                className="px-2.5 sm:px-6 py-2.5 border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F4]/40 dark:bg-[#080B11]/60"
+                className="border-t border-[#F1E8D0] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] px-4 sm:px-6 py-3 sm:py-3.5"
               />
             </div>
 

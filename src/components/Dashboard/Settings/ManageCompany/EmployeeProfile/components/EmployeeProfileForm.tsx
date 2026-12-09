@@ -802,7 +802,7 @@ export default function EmployeeProfileForm({
                 <div className="grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D] space-y-1.5">
                   <User className="h-6 w-6 sm:h-7 sm:w-7" />
                 </div>
-                <h1 className="text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
                   Employee Profile
                 </h1>
               </div>

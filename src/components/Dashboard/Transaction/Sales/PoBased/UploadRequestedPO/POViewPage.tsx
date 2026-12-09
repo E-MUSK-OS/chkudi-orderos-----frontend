@@ -295,7 +295,7 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
                 <FileSpreadsheet className="h-5 w-5 sm:h-6 sm:w-6 stroke-[2.2]" />
               </div>
               <div className="min-w-0 flex-1 space-y-1.5">
-                <h1 className="text-base sm:text-2xl md:text-[26px] font-bold tracking-tight text-[#0A0E1A] dark:text-white leading-snug sm:leading-tight break-words">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-bold tracking-tight text-[#0A0E1A] dark:text-white leading-snug sm:leading-tight truncate">
                   Purchase Order #{po.poNumber}
                 </h1>
 

@@ -224,13 +224,13 @@ export default function PurchaseReportView() {
         {/* Unified Full-Width Container with Attached Sliding Right Drawer */}
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex flex-col min-h-[calc(100vh-140px)]">
           {/* Top Header Bar */}
-          <div className="px-4 sm:px-6 py-4 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#0F1626]">
-            <div className="flex items-center gap-3.5 min-w-0">
+          <div className="px-4 sm:px-6 py-4 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-white dark:bg-[#0F1626]">
+            <div className="flex items-center gap-3.5 min-w-0 flex-1">
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
                 <ShoppingBag className="h-5 w-5" />
               </div>
-              <div className="min-w-0 space-y-1.5">
-                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
                   Purchase Report
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -242,7 +242,7 @@ export default function PurchaseReportView() {
             <button
               type="button"
               onClick={() => setDrawerOpen((p) => !p)}
-              className="inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer transition shrink-0"
+              className="inline-flex w-full md:w-auto items-center justify-center gap-2 h-10 sm:h-11 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer transition shrink-0 whitespace-nowrap"
             >
               {drawerOpen ? <X className="w-3.5 h-3.5" /> : <Menu className="w-3.5 h-3.5" />}
               <span>Reports List</span>
@@ -250,7 +250,14 @@ export default function PurchaseReportView() {
           </div>
 
           {/* Body Split: Main Panel + Attached Sliding Right Drawer */}
-          <div className="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
+          <div className="relative flex-1 flex flex-col xl:flex-row min-h-0 overflow-hidden">
+            {drawerOpen && (
+              <div
+                className="xl:hidden absolute inset-0 z-20 bg-black/25 backdrop-blur-[1px] transition-opacity"
+                onClick={() => setDrawerOpen(false)}
+                aria-hidden="true"
+              />
+            )}
             {/* Left / Main Panel */}
             <div className="flex-1 min-w-0 flex flex-col bg-[#FEFAEE]/25 dark:bg-[#0B0F1A]">
               {!selectedKey ? (
@@ -816,17 +823,13 @@ export default function PurchaseReportView() {
             {/* Attached Sliding Right-side Report List Drawer */}
             <aside
               aria-hidden={!drawerOpen}
-              className={`shrink-0 bg-white dark:bg-[#0F1626] border-[#E7E0D2] dark:border-white/[0.08] overflow-hidden transition-all duration-300 ease-in-out ${
+              className={`bg-white dark:bg-[#0F1626] border-[#E7E0D2] dark:border-white/[0.08] overflow-y-auto transition-all duration-300 ease-in-out absolute top-0 right-0 bottom-0 z-30 w-72 sm:w-80 border-l shadow-2xl xl:static xl:z-auto xl:shadow-none xl:shrink-0 xl:overflow-hidden ${
                 drawerOpen
-                  ? "w-full lg:w-72 xl:w-80 max-h-[640px] lg:max-h-none opacity-100 border-t lg:border-t-0 lg:border-l"
-                  : "w-full lg:w-0 max-h-0 lg:max-h-none opacity-0 border-0 pointer-events-none"
+                  ? "translate-x-0 opacity-100 xl:w-80"
+                  : "translate-x-full opacity-0 pointer-events-none xl:translate-x-0 xl:w-0 xl:border-0"
               }`}
             >
-              <div
-                className={`w-full lg:w-72 xl:w-80 p-4 sm:p-5 space-y-3.5 transition-transform duration-300 ease-in-out ${
-                  drawerOpen ? "translate-x-0" : "translate-x-4 lg:translate-x-full"
-                }`}
-              >
+              <div className="w-full xl:w-80 p-4 sm:p-5 space-y-3.5">
                 <div>
                   <h2 className="text-sm sm:text-base font-bold text-[#0A0E1A] dark:text-white">
                     Report List

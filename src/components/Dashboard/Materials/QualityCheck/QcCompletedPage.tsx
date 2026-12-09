@@ -192,7 +192,7 @@ export default function QcCompletedPage() {
                   <CheckCircle2 className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
                 </div>
                 <div className="min-w-0 space-y-1.5">
-                  <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
+                  <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
                     Completed [ Quality Check ]
                   </h1>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">

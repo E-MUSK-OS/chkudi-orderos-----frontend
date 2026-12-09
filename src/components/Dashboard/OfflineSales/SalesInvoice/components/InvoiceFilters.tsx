@@ -153,14 +153,14 @@ export default function InvoiceFilters({
       <div className="xl:hidden space-y-2.5">
         <div className="relative flex flex-wrap items-center gap-2">
           {/* Global Search */}
-          <div className="order-1 w-full min-[375px]:flex-1 min-[375px]:w-auto min-[425px]:min-w-[110px] md:order-2">
+          <div className="order-1 w-full min-[375px]:flex-1 min-[375px]:w-auto min-w-0 md:order-2">
             <SearchBar
               value={filters.search || ""}
               onChange={(val) => onChange("search", val)}
               onKeyDown={handleKeyDown}
               placeholder="Global search..."
               ariaLabel="Global search"
-              className="w-full"
+              className="w-full min-w-0"
             />
           </div>
 
@@ -389,8 +389,8 @@ export default function InvoiceFilters({
                 onClear={() => handleDateRange({ from: undefined, to: undefined })}
                 placeholder="Select Date"
                 align="end"
-                className="w-full min-w-0 sm:min-w-0"
-                triggerClassName="w-full min-w-0 sm:min-w-0 h-10 sm:h-11 py-0 px-3 text-xs rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                className="w-full sm:w-full min-w-0 sm:min-w-0"
+                triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-10 sm:h-11 py-0 px-3 text-xs rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
               />
             </div>
 

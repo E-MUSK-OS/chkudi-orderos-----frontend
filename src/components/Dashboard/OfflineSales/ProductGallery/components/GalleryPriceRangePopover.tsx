@@ -57,7 +57,7 @@ export default function GalleryPriceRangePopover({
   return (
     <div
       onClick={(e) => e.stopPropagation()}
-      className="w-[260px] sm:w-[280px] rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#12161E] p-4 shadow-2xl animate-in fade-in zoom-in-95 duration-150"
+      className="w-full sm:w-[280px] rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#12161E] p-4 shadow-2xl animate-in fade-in zoom-in-95 duration-150"
     >
       <div className="flex items-center justify-between mb-3">
         <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">

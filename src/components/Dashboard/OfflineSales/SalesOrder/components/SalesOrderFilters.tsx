@@ -112,14 +112,14 @@ export default function SalesOrderFilters({
       <div className="xl:hidden space-y-2.5">
         <div className="relative flex flex-wrap items-center gap-2">
           {/* Global Search */}
-          <div className="order-1 w-full min-[375px]:flex-1 min-[375px]:w-auto min-[425px]:min-w-[110px] md:order-2">
+          <div className="order-1 w-full min-[375px]:flex-1 min-[375px]:w-auto min-w-0 md:order-2">
             <SearchBar
               value={filters.search}
               onChange={(val) => onChange("search", val)}
               onKeyDown={(e) => e.key === "Enter" && onSearch()}
               placeholder="Global search.."
               ariaLabel="Global search.."
-              className="w-full"
+              className="w-full min-w-0"
             />
           </div>
 
@@ -266,7 +266,7 @@ export default function SalesOrderFilters({
           <div className="pt-2.5 border-t border-[#E7E0D2]/60 dark:border-white/[0.06] grid grid-cols-2 md:grid-cols-3 gap-2">
             {/* Party */}
             <div className="relative min-w-0">
-              <Building2 className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Building2 className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 aria-label="Party"
                 type="text"
@@ -274,7 +274,7 @@ export default function SalesOrderFilters({
                 onChange={(e) => onChange("party", e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && onSearch()}
                 placeholder="Party"
-                className="w-full min-w-0 h-10 sm:h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="w-full min-w-0 h-10 sm:h-11 pl-10 pr-3 text-xs sm:text-sm font-semibold rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-2xs outline-none transition focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30"
               />
             </div>
 
@@ -285,9 +285,9 @@ export default function SalesOrderFilters({
                 onChange={(val) => onChange("status", val)}
                 options={statusOptions}
                 placeholder="Status"
-                icon={<Search className="w-3.5 h-3.5 text-slate-400" />}
+                icon={<Search className="w-4 h-4 text-slate-400 dark:text-slate-500" />}
                 className="w-full"
-                buttonClassName={`w-full justify-between h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] ${
+                buttonClassName={`w-full justify-between h-10 sm:h-11 px-3.5 text-xs sm:text-sm rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] shadow-2xs ${
                   filters.status
                     ? "font-semibold text-[#0A0E1A] dark:text-white"
                     : "font-normal text-slate-400 dark:text-slate-500"
@@ -301,8 +301,8 @@ export default function SalesOrderFilters({
                 from={parseFilterDate(filters.startDate)}
                 to={parseFilterDate(filters.endDate)}
                 align="end"
-                className="w-full min-w-0 sm:min-w-0"
-                triggerClassName="w-full min-w-0 sm:min-w-0 h-10 sm:h-11 py-0 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                className="w-full sm:w-full min-w-0 sm:min-w-0"
+                triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-10 sm:h-11 py-0 px-3.5 text-xs sm:text-sm rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] shadow-2xs"
                 onChange={(range) => {
                   const s = range?.from ? format(range.from, "yyyy-MM-dd") : "";
                   const e = range?.to ? format(range.to, "yyyy-MM-dd") : s;

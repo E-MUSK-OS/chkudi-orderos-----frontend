@@ -401,7 +401,7 @@ export default function AmazonAnalytics() {
                 <BarChart3 className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-5 md:w-5 xl:h-7 xl:w-7" />
               </div>
               <div className="min-w-0 flex-1 space-y-1">
-                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-base lg:text-lg xl:text-[26px] md:truncate font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] truncate font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Amazon Products Analytics
                 </h1>
                 <p className="text-xs xl:text-sm text-slate-500 dark:text-slate-400 max-w-2xl">

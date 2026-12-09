@@ -14,8 +14,8 @@ export default function AwbScanSummary({ total, pending, scanned, missing = 0 }:
 
   return (
     <div
-      className={`grid grid-cols-1 gap-3 sm:gap-4 ${
-        hasMissing ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"
+      className={`grid grid-cols-1 gap-3 md:gap-4 ${
+        hasMissing ? "min-[425px]:grid-cols-2 xl:grid-cols-4" : "min-[425px]:grid-cols-2 md:grid-cols-3"
       }`}
     >
       {/* Total Card */}
@@ -51,7 +51,11 @@ export default function AwbScanSummary({ total, pending, scanned, missing = 0 }:
       </article>
 
       {/* Pending Card */}
-      <article className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#E8C16D]/40 dark:hover:border-amber-500/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] dark:hover:shadow-amber-500/10">
+      <article
+        className={`rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#E8C16D]/40 dark:hover:border-amber-500/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] dark:hover:shadow-amber-500/10 ${
+          !hasMissing ? "min-[425px]:col-span-2 md:col-span-1" : ""
+        }`}
+      >
         <div className="flex items-center justify-between">
           <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400">Pending Orders</p>
           <div className="grid h-8 w-8 place-items-center rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200/60 dark:border-amber-500/20">

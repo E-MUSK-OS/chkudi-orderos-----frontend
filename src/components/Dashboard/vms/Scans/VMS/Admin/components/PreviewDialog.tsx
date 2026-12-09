@@ -92,20 +92,20 @@ export default function PreviewDialog({ open, onOpenChange, item }: Props) {
 
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto min-h-0 p-3.5 sm:p-5 md:p-6 lg:p-7">
-          <div className="grid gap-4 sm:gap-6 lg:grid-cols-3 items-start">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-3 items-start">
             {/* Video Container */}
-            <div className="lg:col-span-2">
+            <div className="md:col-span-2">
               <div className="overflow-hidden border border-[#E7E0D2] dark:border-white/[0.08] bg-black rounded-xl sm:rounded-2xl shadow-sm flex items-center justify-center">
                 {item.videoUrl ? (
                   <video
                     controls
                     playsInline
-                    className="aspect-video w-full max-h-[48vh] sm:max-h-[56vh] object-contain bg-black"
+                    className="aspect-video w-full max-h-[200px] min-[375px]:max-h-[240px] min-[425px]:max-h-[290px] md:max-h-[56vh] object-contain bg-black"
                     src={getFullUrl(item.videoUrl) ?? undefined}
                     poster={getFullUrl(item.thumbnailUrl) ?? undefined}
                   />
                 ) : (
-                  <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 bg-[#0A0E1A] dark:bg-[#080B11] p-6 text-center">
+                  <div className="flex aspect-video w-full min-h-[160px] min-[375px]:min-h-[200px] min-[425px]:min-h-[240px] md:min-h-[280px] flex-col items-center justify-center gap-2 bg-[#0A0E1A] dark:bg-[#080B11] p-6 text-center">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 border border-white/10 text-slate-400">
                       <Clock3 className="h-6 w-6" />
                     </div>
@@ -127,7 +127,7 @@ export default function PreviewDialog({ open, onOpenChange, item }: Props) {
                   Scan Details
                 </p>
 
-                <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-1">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-1">
                   <div className="flex items-start gap-2.5 sm:gap-3">
                     <CalendarDays className="mt-0.5 h-4 w-4 text-[#B88728] shrink-0" />
                     <div className="min-w-0">
@@ -176,7 +176,7 @@ export default function PreviewDialog({ open, onOpenChange, item }: Props) {
                     </div>
                   </div>
 
-                  <div className="col-span-2 lg:col-span-1 min-w-0 pt-2 border-t border-[#E7E0D2]/70 dark:border-white/[0.08]">
+                  <div className="col-span-2 md:col-span-1 min-w-0 pt-2 border-t border-[#E7E0D2]/70 dark:border-white/[0.08]">
                     <p className="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                       Tracking ID
                     </p>
@@ -191,13 +191,17 @@ export default function PreviewDialog({ open, onOpenChange, item }: Props) {
         </div>
 
         {/* Footer */}
-        <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5 sm:gap-3 border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 sm:px-6 py-3 sm:py-4 bg-white dark:bg-[#0F1626] shrink-0">
+        <div
+          className={`grid ${
+            item.videoUrl ? "grid-cols-2" : "grid-cols-1"
+          } md:flex md:items-center md:justify-end gap-2.5 sm:gap-3 border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 sm:px-6 py-3 sm:py-4 bg-white dark:bg-[#0F1626] shrink-0`}
+        >
           <Button
             type="button"
             variant="outline"
             fullWidth={false}
             onClick={() => onOpenChange(false)}
-            className="w-full sm:w-auto border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-50 dark:hover:bg-white/[0.04] rounded-2xl px-5 h-10 sm:h-11 text-xs sm:text-sm"
+            className="w-full md:w-auto border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-50 dark:hover:bg-white/[0.04] rounded-2xl px-5 h-10 sm:h-11 text-xs sm:text-sm"
           >
             Close
           </Button>
@@ -207,7 +211,7 @@ export default function PreviewDialog({ open, onOpenChange, item }: Props) {
               href={getFullUrl(item.videoUrl)}
               target="_blank"
               rel="noreferrer"
-              className="w-full sm:w-auto block"
+              className="w-full md:w-auto block"
             >
               <Button
                 type="button"
@@ -215,7 +219,7 @@ export default function PreviewDialog({ open, onOpenChange, item }: Props) {
                 fullWidth={false}
                 leftIcon={<Download size={16} />}
                 onClick={handleDownload}
-                className="w-full sm:w-auto bg-[#E8C16D] text-[#0A0E1A] font-bold hover:bg-[#d4af5a] shadow-sm rounded-2xl px-5 h-10 sm:h-11 text-xs sm:text-sm"
+                className="w-full md:w-auto bg-[#E8C16D] text-[#0A0E1A] font-bold hover:bg-[#d4af5a] shadow-sm rounded-2xl px-5 h-10 sm:h-11 text-xs sm:text-sm"
               >
                 Download
               </Button>

@@ -230,12 +230,12 @@ export default function MarketplaceReportView({
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
                 <BarChart3 className="h-5 w-5" />
               </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 space-y-1.5">
-                  <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
                     Top performing SKUs
                   </h1>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-[#FFF9EC] text-[#B88728] border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-[#FFF9EC] text-[#B88728] border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] shrink-0">
                     Amazon Report
                   </span>
                 </div>

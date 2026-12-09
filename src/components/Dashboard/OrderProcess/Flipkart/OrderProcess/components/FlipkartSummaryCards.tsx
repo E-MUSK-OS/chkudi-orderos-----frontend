@@ -29,7 +29,7 @@ export const FlipkartSummaryCards: React.FC<FlipkartSummaryCardsProps> = ({
       : 0;
 
   return (
-    <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 border-t border-[#E7E0D2] dark:border-white/[0.08] pt-5 sm:pt-6">
+    <div className="mt-5 sm:mt-6 grid grid-cols-1 min-[425px]:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4 border-t border-[#E7E0D2] dark:border-white/[0.08] pt-5 sm:pt-6">
       {/* Card 1: 4"x6" Thermal Shipping Labels */}
       <article
         onClick={() => {
@@ -85,7 +85,7 @@ export const FlipkartSummaryCards: React.FC<FlipkartSummaryCardsProps> = ({
         onClick={() => {
           onTabChange("table");
         }}
-        className="cursor-pointer rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#E8C16D]/40 dark:hover:border-[#F5C451]/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] flex flex-col justify-between sm:col-span-2 lg:col-span-1"
+        className="cursor-pointer rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#E8C16D]/40 dark:hover:border-[#F5C451]/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] flex flex-col justify-between min-[425px]:col-span-2 xl:col-span-1"
       >
         <div>
           <div className="flex items-center justify-between">
@@ -120,13 +120,13 @@ export const FlipkartSummaryCards: React.FC<FlipkartSummaryCardsProps> = ({
         </div>
 
         {/* Bottom Row: Improvised Sleek Excel Export Actions */}
-        <div className="mt-3.5 pt-2.5 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+        <div className="mt-3.5 pt-2.5 border-t border-slate-100 dark:border-white/[0.06] flex flex-col min-[425px]:flex-row md:flex-col xl:flex-row min-[425px]:items-center md:items-stretch xl:items-center justify-between gap-2">
+          <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider flex items-center gap-1.5 shrink-0">
             <FileSpreadsheet className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
             <span>Excel</span>
           </span>
 
-          <div className="inline-flex items-center gap-1.5 flex-wrap">
+          <div className="grid grid-cols-2 gap-1.5 w-full min-[425px]:w-auto md:w-full xl:w-auto">
             <button
               type="button"
               onClick={(e) => {
@@ -134,12 +134,12 @@ export const FlipkartSummaryCards: React.FC<FlipkartSummaryCardsProps> = ({
                 onDownloadUnprintedExcel();
               }}
               disabled={remainingCount === 0}
-              className="group relative inline-flex items-center gap-1.5 rounded-xl border border-amber-200 dark:border-amber-800/40 bg-[#FFF9EC] dark:bg-[#1A160E] hover:bg-[#FFF3D6] dark:hover:bg-[#251E11] px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold text-amber-900 dark:text-amber-200 shadow-2xs hover:shadow-xs active:scale-95 transition-all duration-150 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+              className="group relative inline-flex w-full min-w-0 items-center justify-center gap-1 rounded-xl border border-amber-200 dark:border-amber-800/40 bg-[#FFF9EC] dark:bg-[#1A160E] hover:bg-[#FFF3D6] dark:hover:bg-[#251E11] px-2 sm:px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold text-amber-900 dark:text-amber-200 shadow-2xs hover:shadow-xs active:scale-95 transition-all duration-150 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
               title={`Download ${remainingCount} unprinted order(s) in Excel`}
             >
-              <Download className="h-3 w-3 text-amber-700 dark:text-amber-400 group-hover:-translate-y-0.5 transition-transform" />
-              <span>Unprinted</span>
-              <span className="inline-flex items-center justify-center rounded-full bg-amber-200/90 dark:bg-amber-900/60 px-1.5 py-0.2 text-[10px] font-extrabold text-amber-950 dark:text-amber-200">
+              <Download className="h-3 w-3 shrink-0 text-amber-700 dark:text-amber-400 group-hover:-translate-y-0.5 transition-transform" />
+              <span className="truncate">Unprinted</span>
+              <span className="inline-flex items-center justify-center rounded-full bg-amber-200/90 dark:bg-amber-900/60 px-1.5 py-0.2 text-[10px] font-extrabold text-amber-950 dark:text-amber-200 shrink-0">
                 {remainingCount}
               </span>
             </button>
@@ -151,12 +151,12 @@ export const FlipkartSummaryCards: React.FC<FlipkartSummaryCardsProps> = ({
                 onDownloadPrintedExcel();
               }}
               disabled={printedCount === 0}
-              className="group relative inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold text-emerald-900 dark:text-emerald-200 shadow-2xs hover:shadow-xs active:scale-95 transition-all duration-150 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+              className="group relative inline-flex w-full min-w-0 items-center justify-center gap-1 rounded-xl border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 px-2 sm:px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold text-emerald-900 dark:text-emerald-200 shadow-2xs hover:shadow-xs active:scale-95 transition-all duration-150 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
               title={`Download ${printedCount} printed order(s) in Excel`}
             >
-              <Download className="h-3 w-3 text-emerald-700 dark:text-emerald-400 group-hover:-translate-y-0.5 transition-transform" />
-              <span>Printed</span>
-              <span className="inline-flex items-center justify-center rounded-full bg-emerald-200/90 dark:bg-emerald-900/60 px-1.5 py-0.2 text-[10px] font-extrabold text-emerald-950 dark:text-emerald-200">
+              <Download className="h-3 w-3 shrink-0 text-emerald-700 dark:text-emerald-400 group-hover:-translate-y-0.5 transition-transform" />
+              <span className="truncate">Printed</span>
+              <span className="inline-flex items-center justify-center rounded-full bg-emerald-200/90 dark:bg-emerald-900/60 px-1.5 py-0.2 text-[10px] font-extrabold text-emerald-950 dark:text-emerald-200 shrink-0">
                 {printedCount}
               </span>
             </button>

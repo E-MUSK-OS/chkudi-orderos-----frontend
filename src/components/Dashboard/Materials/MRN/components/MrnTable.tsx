@@ -155,9 +155,9 @@ export default function MrnTable({
   const visibleColCount = orderedColumns.length + 1;
 
   const thClass =
-    "py-2.5 sm:py-3 px-2.5 border-r border-[#F5E6BE] dark:border-white/[0.08] last:border-r-0 select-none";
+    "whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] select-none";
   const tdClass =
-    "py-2 px-2.5 border-r border-[#F0EAE0] dark:border-white/[0.06] last:border-r-0 align-middle";
+    "px-3 sm:px-4 py-2.5 sm:py-3.5 align-middle";
 
   const getPinHeaderClass = (id: string) => {
     const side = pinnedCols[id];
@@ -334,7 +334,7 @@ export default function MrnTable({
  type="button"
  onClick={() => onToggleSort(col.id)}
  title={`Sort by ${col.label}`}
- className="truncate text-left hover:text-[#B88728] dark:hover:text-[#F5C451] transition-colors cursor-pointer py-2.5 sm:py-3"
+ className="truncate text-left hover:text-[#B88728] dark:hover:text-[#F5C451] transition-colors cursor-pointer"
  >
  {col.label}
  </button>

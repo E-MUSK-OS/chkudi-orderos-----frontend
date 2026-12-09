@@ -2482,7 +2482,7 @@ export default function FlipkartResultView() {
                 <CheckCircle2 className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
               </div>
               <div className="space-y-1.5">
-                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Flipkart Order Process Results
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -2538,16 +2538,16 @@ export default function FlipkartResultView() {
           {/* ===================================================== */}
           {/* TOP CONTROLS & TABLE TOOLBAR: UNIFIED 2-COLUMN ALIGNMENT */}
           {/* ===================================================== */}
-          <div ref={row1Ref} className="shrink-0 grid grid-cols-1 xl:grid-cols-[1fr_auto] gap-x-3 gap-y-3 items-center">
+          <div ref={row1Ref} className="shrink-0 grid grid-cols-1 md:grid-cols-[auto_1fr] xl:grid-cols-[1fr_auto] gap-x-3 gap-y-3 items-center">
             {/* ROW 1 LEFT: Shipping Data Tab & PDF Preview Tab */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 w-full justify-start">
+            <div className="grid grid-cols-1 min-[375px]:grid-cols-2 md:flex md:items-center gap-2 sm:gap-3 w-full justify-start">
               <button
                 type="button"
                 onClick={() => {
                   setActiveTab("table");
                   setPage(1);
                 }}
-                className={`inline-flex h-11 sm:h-12 w-full sm:w-auto sm:min-w-[180px] px-4 sm:px-5 items-center justify-center gap-2 rounded-2xl border text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer ${activeTab === "table"
+                className={`inline-flex h-11 sm:h-12 w-full md:w-auto md:min-w-[160px] xl:min-w-[180px] px-3 sm:px-5 items-center justify-center gap-2 rounded-2xl border text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer whitespace-nowrap ${activeTab === "table"
                   ? "border-transparent bg-[#E8C16D] text-[#0A0E1A] shadow-xs"
                   : "border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A]"
                   }`}
@@ -2557,7 +2557,7 @@ export default function FlipkartResultView() {
 
               {/* Unified PDF Viewer Dropdown Selector (Shipping Labels, Tax Invoices, Original Uploaded PDF) */}
               <div
-                className={`w-full sm:w-60 md:w-64 transition-all outline-none rounded-2xl shrink-0 ${activeTab === "pdf" ? "ring-2 ring-[#E8C16D] shadow-xs" : ""
+                className={`w-full md:w-60 xl:w-64 transition-all outline-none rounded-2xl shrink-0 min-w-0 ${activeTab === "pdf" ? "ring-2 ring-[#E8C16D] shadow-xs" : ""
                   }`}
                 onClick={() => {
                   if (activeTab !== "pdf") {
@@ -2585,7 +2585,7 @@ export default function FlipkartResultView() {
             </div>
 
             {/* ROW 1 RIGHT: Instant Auto-Print Scan Bar (Starts EXACTLY where Single Quantity Dropdown starts) */}
-            <div className="w-full xl:min-w-[480px]">
+            <div className="w-full min-w-0 xl:min-w-[480px]">
               <div className="group relative flex items-center gap-2.5 rounded-2xl border-2 border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 py-2 sm:py-2.5 shadow-xs transition-all w-full h-11 sm:h-12 focus-within:ring-2 focus-within:ring-[#E8C16D]/30">
                 <div className="grid h-6 w-6 place-items-center rounded-md bg-[#FAF0D4] dark:bg-[#251E11] text-[#B88728] dark:text-[#E8C16D] shrink-0 border border-[#E8C16D]/40">
                   <Zap className="h-3.5 w-3.5 animate-pulse" />
@@ -2663,76 +2663,74 @@ export default function FlipkartResultView() {
 
             {/* ROW 2 (Rendered when activeTab === "table") */}
             {activeTab === "table" && (
-              <>
-                {/* ROW 2 LEFT: Search Box + Connected Printer Selection */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 w-full">
-                  {/* Search Box */}
-                  <SearchBar
-                    value={searchQuery}
-                    onChange={(val) => {
-                      setSearchQuery(val);
-                      setPage(1);
-                    }}
-                    placeholder="Search Order ID, Invoice #, ASIN, AWB, Customer..."
-                    ariaLabel="Search Order ID, Invoice #, ASIN, AWB, Customer"
-                    className="min-w-[200px]"
-                  />
+              <div className="col-span-full grid grid-cols-2 md:grid-cols-4 xl:flex xl:items-center xl:justify-between gap-2 sm:gap-2.5 w-full">
+                {/* Search Box */}
+                <SearchBar
+                  value={searchQuery}
+                  onChange={(val) => {
+                    setSearchQuery(val);
+                    setPage(1);
+                  }}
+                  placeholder="Search Order ID, Invoice #, ASIN, AWB, Customer..."
+                  ariaLabel="Search Order ID, Invoice #, ASIN, AWB, Customer"
+                  className="col-span-2 md:col-span-2 xl:flex-1 min-w-0"
+                />
 
-                  {/* Connected Printer Selector */}
-                  <div className="w-full sm:w-48 md:w-52 shrink-0">
-                    <ReactSelect
-                      borderRadius={16}
-                      options={printerOptions}
-                      value={
-                        printerOptions.find((opt) => opt.value === selectedPrinter) ??
-                        (selectedPrinter ? { label: selectedPrinter, value: selectedPrinter } : null)
-                      }
-                      onChange={(opt) => {
-                        if (opt?.value) {
-                          setSelectedPrinter(opt.value);
-                          if (typeof window !== "undefined") {
-                            localStorage.setItem("flipkart_selected_printer", opt.value);
-                            localStorage.setItem("lastUsedPrinter", opt.value);
-                          }
+                {/* Connected Printer Selector */}
+                <div className="col-span-1 md:col-span-1 xl:w-48 shrink-0 min-w-0">
+                  <ReactSelect
+                    borderRadius={16}
+                    options={printerOptions}
+                    value={
+                      printerOptions.find((opt) => opt.value === selectedPrinter) ??
+                      (selectedPrinter ? { label: selectedPrinter, value: selectedPrinter } : null)
+                    }
+                    onChange={(opt) => {
+                      if (opt?.value) {
+                        setSelectedPrinter(opt.value);
+                        if (typeof window !== "undefined") {
+                          localStorage.setItem("flipkart_selected_printer", opt.value);
+                          localStorage.setItem("lastUsedPrinter", opt.value);
                         }
-                      }}
-                      placeholder={
-                        availablePrinters.length === 0 ? "No Printers Found" : "Select Printer"
                       }
-                      height={48}
-                      {...selectThemeStyles}
-                    />
-                  </div>
+                    }}
+                    placeholder={
+                      availablePrinters.length === 0 ? "No Printers Found" : "Select Printer"
+                    }
+                    height={48}
+                    {...selectThemeStyles}
+                  />
                 </div>
 
-                {/* ROW 2 RIGHT: Single Quantity Dropdown + Action Buttons (Starts EXACTLY below Scan Search Bar) */}
-                <div className="flex flex-wrap items-center gap-2 w-full xl:w-auto xl:justify-end">
-                  {/* Order Composition Filter Select Dropdown (Single Quantity) */}
-                  <div className="w-full sm:w-52 md:w-56 shrink-0">
-                    <ReactSelect
-                      borderRadius={16}
-                      options={orderTypeOptions}
-                      value={
-                        orderTypeOptions.find((opt) => opt.value === orderTypeFilter) ??
-                        orderTypeOptions[0]
+                {/* Order Composition Filter Select Dropdown (Single Quantity) */}
+                <div className="col-span-1 md:col-span-1 xl:w-52 shrink-0 min-w-0">
+                  <ReactSelect
+                    borderRadius={16}
+                    options={orderTypeOptions}
+                    value={
+                      orderTypeOptions.find((opt) => opt.value === orderTypeFilter) ??
+                      orderTypeOptions[0]
+                    }
+                    onChange={(opt) => {
+                      if (opt?.value) {
+                        setOrderTypeFilter(opt.value);
+                        setPage(1);
                       }
-                      onChange={(opt) => {
-                        if (opt?.value) {
-                          setOrderTypeFilter(opt.value);
-                          setPage(1);
-                        }
-                      }}
-                      height={48}
-                      {...selectThemeStyles}
-                    />
-                  </div>
+                    }}
+                    height={48}
+                    {...selectThemeStyles}
+                  />
+                </div>
+
+                {/* Action Buttons */}
+                <div className="col-span-2 md:col-span-4 grid grid-cols-2 min-[375px]:flex min-[375px]:items-center gap-2 w-full xl:w-auto xl:justify-end">
 
                   {/* Picklist Button */}
                   <button
                     type="button"
                     disabled={isMappingsLoading || isGeneratingPicklist || (allPicklistOrders.length === 0 && selectedRows.size === 0)}
                     onClick={() => handlePicklistAction("excel")}
-                    className={`inline-flex h-11 sm:h-12 flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-2xl border px-3.5 sm:px-4 text-xs sm:text-sm font-bold transition-all shadow-xs active:scale-[0.98] ${isMappingsLoading || isGeneratingPicklist || (allPicklistOrders.length === 0 && selectedRows.size === 0)
+                    className={`inline-flex h-11 sm:h-12 flex-1 min-w-0 xl:flex-initial items-center justify-center gap-1.5 rounded-2xl border px-2.5 sm:px-4 text-xs sm:text-sm font-bold transition-all shadow-xs active:scale-[0.98] ${isMappingsLoading || isGeneratingPicklist || (allPicklistOrders.length === 0 && selectedRows.size === 0)
                       ? "cursor-not-allowed border-[#E8C16D]/30 bg-[#FEFAEE]/60 text-[#6A4D1D]/60 dark:border-[#0A0E1A]/40 dark:bg-[#0A0E1A]/60 dark:text-[#E8C16D]/60"
                       : "cursor-pointer border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:border-[#E8C16D] hover:bg-[#FDF2D1] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0"
                       }`}
@@ -2750,7 +2748,7 @@ export default function FlipkartResultView() {
                     ) : (
                       <>
                         <FileText className="h-4 w-4 shrink-0" />
-                        <span className="whitespace-nowrap">
+                        <span className="truncate">
                           Picklist{" "}
                           {selectedRows.size > 0
                             ? `(${selectedRows.size})`
@@ -2769,7 +2767,7 @@ export default function FlipkartResultView() {
                         setPage(1);
                         setSelectedRows(new Set());
                       }}
-                      className={`inline-flex h-11 sm:h-12 flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-2xl border px-3.5 sm:px-4 text-xs sm:text-sm font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer ${showPrinted
+                      className={`inline-flex h-11 sm:h-12 flex-1 min-w-0 xl:flex-initial items-center justify-center gap-1.5 rounded-2xl border px-2.5 sm:px-4 text-xs sm:text-sm font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer ${showPrinted
                         ? "border-emerald-300 dark:border-emerald-800/50 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-950/60"
                         : "border-[#E8C16D] dark:border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#251E11] ring-2 ring-[#E8C16D]/30"
                         }`}
@@ -2777,14 +2775,14 @@ export default function FlipkartResultView() {
                       {showPrinted ? (
                         <>
                           <EyeOff className="h-4 w-4 shrink-0" />
-                          <span className="whitespace-nowrap">
+                          <span className="truncate">
                             Back to Unprinted ({remainingCount})
                           </span>
                         </>
                       ) : (
                         <>
                           <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                          <span className="whitespace-nowrap">
+                          <span className="truncate">
                             Show Printed ({printedCountVal})
                           </span>
                         </>
@@ -2796,7 +2794,7 @@ export default function FlipkartResultView() {
                   <button
                     type="button"
                     onClick={handlePrintSelectedOrAll}
-                    className="inline-flex h-11 sm:h-12 flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] px-4 sm:px-5 text-xs sm:text-sm font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer"
+                    className="col-span-2 min-[375px]:col-span-1 inline-flex h-11 sm:h-12 flex-1 xl:flex-initial items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] px-4 sm:px-5 text-xs sm:text-sm font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer"
                   >
                     <Printer className="h-4 w-4 shrink-0" />
                     <span>
@@ -2804,7 +2802,7 @@ export default function FlipkartResultView() {
                     </span>
                   </button>
                 </div>
-              </>
+              </div>
             )}
           </div>
 

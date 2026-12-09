@@ -90,14 +90,14 @@ export default function FulfillmentFilters({
       <div className="xl:hidden space-y-2.5">
         <div className="relative flex flex-wrap items-center gap-2">
           {/* Global Search */}
-          <div className="order-1 w-full min-[375px]:flex-1 min-[375px]:w-auto min-[425px]:min-w-[110px] md:order-2">
+          <div className="order-1 w-full min-[375px]:flex-1 min-[375px]:w-auto min-w-0 md:order-2">
             <SearchBar
               value={filters.search}
               onChange={(val) => onChange("search", val)}
               onKeyDown={(e) => e.key === "Enter" && onSearch()}
               placeholder="Global search.."
               ariaLabel="Global search.."
-              className="w-full"
+              className="w-full min-w-0"
             />
           </div>
 

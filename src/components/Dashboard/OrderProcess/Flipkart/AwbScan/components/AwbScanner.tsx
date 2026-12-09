@@ -180,7 +180,7 @@ export default function AwbScanner({
             </div>
           </div>
 
-          <div className="relative flex items-center">
+          <div className="flex flex-col min-[375px]:relative min-[375px]:flex-row min-[375px]:items-center gap-2">
             <input aria-label="Scan Flipkart AWB Tracking Barcode"
               ref={inputRef}
               type="text"
@@ -209,7 +209,7 @@ export default function AwbScanner({
                 bg-[#FFFDF5] dark:bg-[#131926]
                 focus:bg-white dark:focus:bg-[#131926]
                 px-4
-                pr-28
+                min-[375px]:pr-28
                 text-sm sm:text-base
                 font-mono
                 font-bold
@@ -229,9 +229,11 @@ export default function AwbScanner({
               onClick={handleSubmit}
               disabled={!value.trim()}
               className="
-                absolute
-                right-2
-                h-9 sm:h-9.5
+                w-full
+                min-[375px]:w-auto
+                min-[375px]:absolute
+                min-[375px]:right-2
+                h-10 min-[375px]:h-9 sm:h-9.5
                 rounded-xl
                 bg-[#E8C16D]
                 px-4 sm:px-5

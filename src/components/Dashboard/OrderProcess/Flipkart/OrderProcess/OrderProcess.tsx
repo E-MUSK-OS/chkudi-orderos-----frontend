@@ -297,12 +297,12 @@ export default function FlipkartOrderProcess() {
         {/* Header Information Banner matching Amazon Order Process */}
         <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 max-w-2xl">
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                 <FileCheck className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
               </div>
-              <div className="space-y-1.5 min-w-0">
-                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <div className="space-y-1.5 min-w-0 flex-1">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
                   Flipkart Order Processing
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -312,9 +312,9 @@ export default function FlipkartOrderProcess() {
             </div>
 
             {/* Progress Badge & 7-Day History Dropdown */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0 self-start md:self-center">
-              <FlipkartProcessHistoryDropdown />
-              <div className="inline-flex h-10 sm:h-11 sm:h-11 items-center px-3 sm:px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.02] shadow-xs">
+            <div className="flex flex-col min-[375px]:flex-row min-[375px]:items-center gap-2 sm:gap-3 w-full md:w-auto shrink-0">
+              <FlipkartProcessHistoryDropdown className="w-full min-[375px]:w-auto" />
+              <div className="inline-flex w-full min-[375px]:w-auto h-10 sm:h-11 items-center justify-center min-[375px]:justify-start px-3 sm:px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.02] shadow-xs">
                 <div className="text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                   <span className={pdfFiles.length > 0 ? "text-emerald-700 dark:text-emerald-400" : "text-slate-400 dark:text-slate-500"}>
                     {pdfFiles.length} PDF{pdfFiles.length !== 1 ? "s" : ""}

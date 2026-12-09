@@ -252,7 +252,7 @@ export default function ViewPreStitchingIssueModal({ id }: { id: string }) {
               onClick={handleDownload}
               disabled={!record}
               title="Download PDF"
-              className="h-9 w-9 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] hover:border-[#E8C16D] text-[#0A0E1A] dark:text-white flex items-center justify-center cursor-pointer disabled:opacity-50"
+              className="h-9 w-9 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] text-[#B88728] dark:text-[#E8C16D] ring-2 ring-[#E8C16D]/30 flex items-center justify-center transition-all shadow-xs active:scale-[0.98] cursor-pointer disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5" />
             </button>

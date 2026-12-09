@@ -1664,7 +1664,7 @@ function EditVariantForm({
 
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 space-y-1.5">
-                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Edit Product Variant
                 </h1>
                 {(editSku || variant?.variantSku) && (

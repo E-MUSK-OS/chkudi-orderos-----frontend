@@ -1052,7 +1052,7 @@ export default function ProductGalleryPage() {
               <Package className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
             </div>
             <div className="min-w-0 space-y-1.5">
-              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
                 Product Gallery
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -1116,9 +1116,9 @@ export default function ProductGalleryPage() {
           <div className="space-y-3.5 min-w-0">
             {/* Toolbar Bar matching img-1 & img-2 */}
             <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-2.5 sm:p-3 shadow-xs">
-              <div className="flex flex-wrap xl:flex-nowrap items-center gap-2">
+              <div className="relative flex flex-wrap xl:flex-nowrap items-center gap-2">
                 {/* Search */}
-                <div className="relative w-full sm:w-52 md:w-60 lg:w-56 xl:w-64 2xl:w-72 shrink-0">
+                <div className="relative order-1 w-full min-[375px]:flex-1 min-[375px]:w-auto min-[425px]:w-full min-[425px]:flex-none md:flex-1 md:w-auto xl:flex-none xl:w-64 2xl:w-72 min-w-0 shrink-0">
                   <Search
                     size={14}
                     className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
@@ -1156,8 +1156,8 @@ export default function ProductGalleryPage() {
                   }}
                   options={categoryOptions}
                   placeholder="Category"
-                  className="w-[calc(50%-4px)] sm:w-36"
-                  buttonClassName="w-full h-10 sm:h-11.5 px-3 rounded-2xl text-xs font-bold"
+                  className="order-2 min-[375px]:order-3 min-[425px]:order-2 md:order-4 xl:order-2 w-[calc(50%-4px)] min-[375px]:w-[calc(33.333%-5.5px)] min-[425px]:w-auto min-[425px]:flex-1 md:flex-1 md:w-auto xl:flex-none xl:w-36 min-w-0"
+                  buttonClassName="w-full h-10 sm:h-11.5 px-2.5 sm:px-3 rounded-2xl text-xs font-bold"
                   menuClassName="min-w-[220px]"
                 />
 
@@ -1170,8 +1170,8 @@ export default function ProductGalleryPage() {
                   }}
                   options={availabilityOptions}
                   placeholder="Public"
-                  className="w-[calc(50%-4px)] sm:w-28"
-                  buttonClassName="w-full h-10 sm:h-11.5 px-3 rounded-2xl text-xs font-bold"
+                  className="order-3 min-[375px]:order-4 min-[425px]:order-3 md:order-5 xl:order-3 w-[calc(50%-4px)] min-[375px]:w-[calc(33.333%-5.5px)] min-[425px]:w-auto min-[425px]:flex-1 md:flex-1 md:w-auto xl:flex-none xl:w-28 min-w-0"
+                  buttonClassName="w-full h-10 sm:h-11.5 px-2.5 sm:px-3 rounded-2xl text-xs font-bold"
                 />
 
                 {/* Sort Dropdown */}
@@ -1183,33 +1183,40 @@ export default function ProductGalleryPage() {
                   }}
                   options={sortOptions}
                   placeholder="Sort"
-                  className="w-[calc(50%-4px)] sm:w-32"
-                  buttonClassName="w-full h-10 sm:h-11.5 px-3 rounded-2xl text-xs font-bold"
+                  className="order-4 min-[375px]:order-5 min-[425px]:order-4 md:order-6 xl:order-4 flex-1 min-[375px]:flex-none min-[375px]:w-[calc(33.333%-5.5px)] min-[425px]:w-auto min-[425px]:flex-1 md:flex-1 md:w-auto xl:flex-none xl:w-32 min-w-0"
+                  buttonClassName="w-full h-10 sm:h-11.5 px-2.5 sm:px-3 rounded-2xl text-xs font-bold"
                   menuClassName="min-w-[200px]"
                 />
 
-                {/* Refresh & Count */}
-                <div className="w-[calc(50%-4px)] sm:w-auto flex items-center justify-start gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => refetch()}
-                    disabled={isFetching}
-                    title="Refresh Gallery"
-                    className="h-10 sm:h-11 w-9.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#F5C451] transition-all cursor-pointer disabled:opacity-50"
-                  >
-                    <RotateCw
-                      size={14}
-                      className={isFetching ? "animate-spin" : ""}
-                    />
-                  </button>
+                {/* Refresh */}
+                <button
+                  type="button"
+                  onClick={() => refetch()}
+                  disabled={isFetching}
+                  title="Refresh Gallery"
+                  className="order-5 min-[375px]:order-2 min-[425px]:order-5 md:order-2 xl:order-5 h-10 sm:h-11 w-9.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#F5C451] transition-all cursor-pointer disabled:opacity-50 shrink-0"
+                >
+                  <RotateCw
+                    size={14}
+                    className={isFetching ? "animate-spin" : ""}
+                  />
+                </button>
 
-                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap px-1">
-                    {filteredProductCount} products
-                  </span>
-                </div>
+                {/* Row breaks for Mobile S / M / L */}
+                <div className="basis-full h-0 -my-1 order-5 min-[375px]:hidden" />
+                <div className="hidden min-[375px]:block min-[425px]:hidden basis-full h-0 -my-1 order-2" />
+                <div className="hidden min-[375px]:block md:hidden basis-full h-0 -my-1 order-5" />
+
+                {/* Product Count */}
+                <span className="order-6 md:order-3 xl:order-6 text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap px-1 shrink-0">
+                  {filteredProductCount} products
+                </span>
+
+                {/* Tablet line break between Row 1 (Search + Refresh + Count) and Row 2 */}
+                <div className="hidden md:block xl:hidden basis-full h-0 -my-1 md:order-3" />
 
                 {/* Right Utility Group matching img-1 & img-2: [Select Pointer] [₹ Price Range] [... Menu] */}
-                <div className="w-full sm:w-auto flex items-center justify-start sm:justify-end gap-1.5 sm:ml-auto shrink-0">
+                <div className="order-7 md:order-7 xl:order-7 flex-1 md:flex-none md:w-auto flex items-center justify-end gap-1.5 xl:ml-auto min-w-0 shrink-0">
                   {/* Left button of Price: Selection Mode Toggle (img-2) */}
                   <button
                     type="button"
@@ -1220,7 +1227,7 @@ export default function ProductGalleryPage() {
                     }}
                     title="Select Products for Revised Prices or PDF"
                     aria-label="Select Products"
-                    className={`relative h-10 sm:h-11 w-9.5 rounded-2xl border flex items-center justify-center transition-all cursor-pointer ${selectionMode
+                    className={`relative h-10 sm:h-11 w-9.5 shrink-0 rounded-2xl border flex items-center justify-center transition-all cursor-pointer ${selectionMode
                         ? "border-[#0A0E1A] bg-[#0A0E1A] text-white dark:border-white dark:bg-white dark:text-[#0A0E1A] shadow-xs"
                         : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#F5C451]"
                       }`}
@@ -1234,7 +1241,7 @@ export default function ProductGalleryPage() {
                   </button>
 
                   {/* ₹ Price Button -> Opens PRICE RANGE Popover (img-1) */}
-                  <div className="relative" ref={pricePopoverRef}>
+                  <div className="static sm:relative flex-1 md:flex-none min-w-0" ref={pricePopoverRef}>
                     <button
                       type="button"
                       onClick={() => {
@@ -1242,14 +1249,14 @@ export default function ProductGalleryPage() {
                         setMoreMenuOpen(false);
                       }}
                       title="Filter by Price Range"
-                      className={`h-10 sm:h-11 px-3 rounded-2xl border text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer ${pricePopoverOpen || isPriceRangeActive
+                      className={`w-full md:w-auto justify-center h-10 sm:h-11 px-3 rounded-2xl border text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer ${pricePopoverOpen || isPriceRangeActive
                           ? "border-[#E8C16D] bg-[#FFF9EC] text-[#6A4D1D] dark:border-[#F5C451] dark:bg-[#1A160E] dark:text-[#E8C16D]"
                           : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
                         }`}
                     >
                       <IndianRupee
                         size={13}
-                        className="text-[#B88728] dark:text-[#F5C451]"
+                        className="text-[#B88728] dark:text-[#F5C451] shrink-0"
                       />
                       <span>Price</span>
                       {isPriceRangeActive && (
@@ -1258,7 +1265,7 @@ export default function ProductGalleryPage() {
                     </button>
 
                     {pricePopoverOpen && (
-                      <div className="absolute -left-10 sm:left-auto sm:right-0 top-full mt-2 z-50">
+                      <div className="absolute left-0 right-0 top-full sm:left-auto sm:right-0 sm:top-auto mt-2 z-50">
                         <GalleryPriceRangePopover
                           minBound={minPriceBound}
                           maxBound={maxPriceBound}
@@ -1279,7 +1286,7 @@ export default function ProductGalleryPage() {
                   </div>
 
                   {/* ... Dropdown Menu: Card UI Toggles + Filters + Print Gallery */}
-                  <div className="relative" ref={moreMenuRef}>
+                  <div className="static sm:relative" ref={moreMenuRef}>
                     <button
                       type="button"
                       onClick={() => {
@@ -1299,7 +1306,7 @@ export default function ProductGalleryPage() {
                     </button>
 
                     {moreMenuOpen && (
-                      <div className="absolute -left-32 sm:left-auto sm:right-0 top-full mt-2 z-50 w-60 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] p-2 shadow-2xl space-y-1 text-xs animate-in fade-in zoom-in-95 duration-150">
+                      <div className="absolute left-0 right-0 top-full sm:left-auto sm:right-0 sm:top-auto mt-2 z-50 w-auto sm:w-60 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] p-2 shadow-2xl space-y-1 text-xs animate-in fade-in zoom-in-95 duration-150">
                         <p className="px-2.5 pt-1 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                           Show / Hide on Cards
                         </p>

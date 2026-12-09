@@ -263,13 +263,13 @@ export default function BankVoucherPage() {
         {/* Page Header Card matching OrderOS theme */}
         <div ref={headerCardRef} className="shrink-0">
           <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+          <div className="flex flex-col gap-3.5 md:grid md:grid-cols-[1fr_auto] md:items-center xl:flex xl:flex-row xl:items-center xl:justify-between">
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 md:col-start-1 md:row-start-1 xl:flex-1">
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                 <Landmark className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
               </div>
-              <div className="min-w-0 space-y-1.5">
-                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white">
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black font-heading tracking-tight text-[#0A0E1A] dark:text-white truncate">
                   Bank Voucher
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -278,12 +278,21 @@ export default function BankVoucherPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => router.push(`${BASE_ROUTE}/new`)}
+              className="inline-flex w-full md:col-start-2 md:row-start-1 xl:order-3 xl:w-auto min-h-[40px] sm:h-11 items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0 whitespace-nowrap"
+            >
+              <PlusCircle className="h-4 w-4 shrink-0 stroke-[2.5]" />
+              <span>Create</span>
+            </button>
+
+            <div className="grid grid-cols-2 gap-2 w-full md:col-span-2 md:row-start-2 md:flex md:items-center md:justify-end xl:col-span-1 xl:row-start-1 xl:order-2 xl:w-auto shrink-0">
               <button
                 type="button"
                 onClick={handleDownloadExcel}
                 disabled={downloading}
-                className="inline-flex w-full md:w-auto min-h-[40px] min-[425px]:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs disabled:opacity-60"
+                className="inline-flex w-full md:w-auto min-h-[40px] min-[425px]:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs disabled:opacity-60 whitespace-nowrap"
               >
                 {downloading ? (
                   <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
@@ -296,19 +305,11 @@ export default function BankVoucherPage() {
               <button
                 type="button"
                 onClick={() => setSalaryModalOpen(true)}
-                className="inline-flex min-h-[40px] sm:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs"
+                className="inline-flex w-full md:w-auto min-w-0 min-h-[40px] sm:h-11 items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-2.5 sm:px-5 py-1.5 sm:py-2.5 text-[11px] min-[425px]:text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs whitespace-nowrap"
               >
                 <Upload className="h-4 w-4 shrink-0" />
-                <span>Upload Salary Report</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => router.push(`${BASE_ROUTE}/new`)}
-                className="inline-flex flex-1 sm:flex-none min-h-[40px] sm:h-11 items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0"
-              >
-                <PlusCircle className="h-4 w-4 shrink-0 stroke-[2.5]" />
-                <span>Create</span>
+                <span className="min-[375px]:hidden">Salary</span>
+                <span className="hidden min-[375px]:inline">Upload Salary Report</span>
               </button>
             </div>
           </div>

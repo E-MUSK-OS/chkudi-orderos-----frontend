@@ -293,15 +293,14 @@ export default function ProfitLossAnalysisView() {
     <DashboardLayout title="Profit & Loss Analysis [ Offline Sales ]">
       <div className="w-full p-4 sm:p-6 space-y-4">
         {/* Top Page Header */}
-        <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
-              <TrendingUp className="h-5 w-5" />
+        <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0B0F1A] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shadow-xs">
+          <div className="flex items-center gap-3.5 min-w-0 flex-1">
+            <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+              <TrendingUp className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
             </div>
-            <div className="min-w-0 space-y-1.5">
-              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
-                Profit &amp; Loss Analysis{" "}
-                <span className="inline-block whitespace-nowrap">[ Offline Sales ]</span>
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
+                Profit &amp; Loss Analysis [ Offline Sales ]
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 Product wise profit and loss analysis of offline sales.
@@ -312,7 +311,7 @@ export default function ProfitLossAnalysisView() {
           <button
             type="button"
             onClick={handleDownloadClick}
-            className={`inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl border text-xs sm:text-sm font-bold cursor-pointer transition shrink-0 ${
+            className={`inline-flex w-full md:w-auto items-center justify-center gap-2 h-10 sm:h-11 px-4 rounded-2xl border text-xs sm:text-sm font-bold cursor-pointer transition shrink-0 whitespace-nowrap ${
               downloadBarOpen
                 ? "border-[#E8C16D] bg-[#FEFAEE] dark:bg-[#E8C16D]/10 text-[#6A4D1D] dark:text-[#E8C16D]"
                 : "border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0B0F1A] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D]"
@@ -426,7 +425,7 @@ export default function ProfitLossAnalysisView() {
               </div>
 
               {/* Include All Company + Search + Reset */}
-              <div className="flex flex-wrap xl:flex-nowrap items-center gap-2 xl:shrink-0">
+              <div className="sm:col-span-2 lg:col-span-3 xl:col-span-1 flex flex-wrap xl:flex-nowrap items-center justify-end gap-2 xl:shrink-0">
                 <button
                   type="button"
                   onClick={() => setIncludeAllCompany((p) => !p)}

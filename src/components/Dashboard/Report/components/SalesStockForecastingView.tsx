@@ -203,13 +203,13 @@ export default function SalesStockForecastingView() {
     <DashboardLayout title="Sales & Stock Forecasting Report">
       <div className="flex flex-col gap-3 sm:gap-4 font-sans w-full lg:h-[calc(100dvh-135px)] lg:min-h-[540px] lg:overflow-hidden">
         {/* Page Header Card */}
-        <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+        <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
             <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
               <TrendingUp className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
             </div>
-            <div className="min-w-0 space-y-1.5">
-              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
                 Sales &amp; Stock Forecasting Report
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -220,7 +220,7 @@ export default function SalesStockForecastingView() {
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex items-center justify-center gap-2 px-4 h-10 sm:h-11 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] text-xs font-bold transition-colors cursor-pointer w-full sm:w-auto sm:self-center"
+            className="inline-flex items-center justify-center gap-2 px-4 h-10 sm:h-11 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] text-xs font-bold transition-colors cursor-pointer w-full md:w-auto shrink-0 whitespace-nowrap"
           >
             <Download size={15} />
             Export Excel
@@ -229,10 +229,10 @@ export default function SalesStockForecastingView() {
 
         {/* Filter Bar Card */}
         <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-5 shadow-sm">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-nowrap gap-3 items-end">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:flex xl:flex-nowrap gap-3 items-end">
             {/* Date Range + Days Pill */}
-            <div className="sm:col-span-2 lg:w-[270px] lg:shrink-0 space-y-1.5 min-w-0">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D]">
+            <div className="sm:col-span-2 lg:col-span-1 xl:w-[270px] xl:shrink-0 space-y-1.5 min-w-0">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Date Range <span className="text-red-500">*</span>
               </label>
               <div className="flex items-center gap-1.5">
@@ -255,8 +255,8 @@ export default function SalesStockForecastingView() {
             </div>
 
             {/* Category */}
-            <div className="lg:flex-1 min-w-0 space-y-1.5">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D]">
+            <div className="xl:flex-1 min-w-0 space-y-1.5">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Category
               </label>
               <ThemeSelectDropdown
@@ -272,8 +272,8 @@ export default function SalesStockForecastingView() {
             </div>
 
             {/* Master Product SKU */}
-            <div className="lg:flex-1 min-w-0 space-y-1.5">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D]">
+            <div className="xl:flex-1 min-w-0 space-y-1.5">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Master Product SKU
               </label>
               <ThemeSelectDropdown
@@ -289,8 +289,8 @@ export default function SalesStockForecastingView() {
             </div>
 
             {/* Product SKU */}
-            <div className="lg:flex-1 min-w-0 space-y-1.5">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D]">
+            <div className="xl:flex-1 min-w-0 space-y-1.5">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Product SKU
               </label>
               <ThemeSelectDropdown
@@ -306,7 +306,7 @@ export default function SalesStockForecastingView() {
             </div>
 
             {/* Include All Company + Search / Reset */}
-            <div className="sm:col-span-2 lg:shrink-0 flex flex-wrap items-center gap-2 pt-1 lg:pt-0">
+            <div className="sm:col-span-2 lg:col-span-4 lg:justify-end xl:col-span-1 xl:shrink-0 flex flex-wrap items-center gap-2 pt-1 xl:pt-0">
               <label className="inline-flex items-center gap-2 h-10 sm:h-11 px-3 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#F7F5F0]/60 dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-slate-200 cursor-pointer select-none flex-1 sm:flex-initial justify-center sm:justify-start">
                 <input
                   type="checkbox"

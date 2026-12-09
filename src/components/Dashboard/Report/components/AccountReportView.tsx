@@ -325,12 +325,12 @@ export default function AccountReportView({ type }: { type: AccountReportType })
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
                 {cfg.icon}
               </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 space-y-1.5">
-                  <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
                     {cfg.title}
                   </h1>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-[#FFF9EC] text-[#B88728] border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-[#FFF9EC] text-[#B88728] border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] shrink-0">
                     {cfg.badge}
                   </span>
                 </div>
@@ -340,11 +340,11 @@ export default function AccountReportView({ type }: { type: AccountReportType })
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="grid grid-cols-2 md:flex items-center gap-2 w-full md:w-auto shrink-0">
               <button
                 type="button"
                 onClick={fetchData}
-                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+                className="inline-flex w-full md:w-auto items-center justify-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition whitespace-nowrap"
               >
                 <RefreshCw className={`w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D] ${loading ? "animate-spin" : ""}`} />
                 <span>Refresh</span>
@@ -353,7 +353,7 @@ export default function AccountReportView({ type }: { type: AccountReportType })
               <button
                 type="button"
                 onClick={handleExportCsv}
-                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition"
+                className="inline-flex w-full md:w-auto items-center justify-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition whitespace-nowrap"
               >
                 <Download className="w-4 h-4" />
                 <span>Export CSV</span>

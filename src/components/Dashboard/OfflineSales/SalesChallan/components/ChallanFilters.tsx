@@ -169,7 +169,7 @@ export default function ChallanFilters({
               onKeyDown={handleKeyDown}
               placeholder="Global search..."
               ariaLabel="Global search"
-              className="w-full"
+              className="w-full min-w-0"
             />
           </div>
 
