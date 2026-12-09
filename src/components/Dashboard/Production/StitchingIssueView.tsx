@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import {
   ArrowUpDown,
   Check,
   Columns3,
-  Eye,
+  FileText,
   Filter,
   MoreHorizontal,
   Pencil,
@@ -22,7 +23,6 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import Pagination from "@/components/ui/Pagination";
-import ViewStitchingIssueModal from "./ViewStitchingIssueModal";
 import {
   StitchingIssueRecord,
   stitchingIssueService,
@@ -84,8 +84,6 @@ export default function StitchingIssueView() {
   const [issues, setIssues] = useState<StitchingIssueRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [viewingIssue, setViewingIssue] =
-    useState<StitchingIssueRecord | null>(null);
 
   // Filters
   const [productSkuFilter, setProductSkuFilter] = useState("");
@@ -108,7 +106,10 @@ export default function StitchingIssueView() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsRef = useRef<HTMLDivElement>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const [menuPos, setMenuPos] = useState<{ top: number; left: number }>({
+    top: 0,
+    left: 0,
+  });
 
   // Pagination
   const [page, setPage] = useState(1);
@@ -152,7 +153,10 @@ export default function StitchingIssueView() {
       if (!target.closest("[data-spi-settings]")) {
         setSettingsOpen(false);
       }
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+      if (
+        !(e.target as HTMLElement)?.closest?.("[data-spi-action-menu]") &&
+        !(e.target as HTMLElement)?.closest?.("[data-spi-action-btn]")
+      ) {
         setOpenMenuId(null);
       }
     };
@@ -883,11 +887,15 @@ export default function StitchingIssueView() {
                           {rowNo}
                         </td>
                         {visibleCols.SpiNo && (
-                          <td className="py-2.5 px-3 font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
+                          <td className="py-3 px-3 whitespace-nowrap">
                             <button
                               type="button"
-                              onClick={() => setViewingIssue(item)}
-                              className="hover:text-[#B88728] dark:hover:text-[#E8C16D] cursor-pointer"
+                              onClick={() =>
+                                router.push(
+                                  `/dashboard/production/in-house/stitching/issue/view/${item.id}`
+                                )
+                              }
+                              className="inline-flex items-center px-3 py-1 rounded-full border border-[#E8C16D]/50 bg-[#FFF9EC] dark:bg-[#1A160E] text-[11px] font-mono font-bold text-[#B88728] dark:text-[#E8C16D] hover:border-[#E8C16D] cursor-pointer transition-colors"
                             >
                               {item.spiNo}
                             </button>
@@ -961,60 +969,28 @@ export default function StitchingIssueView() {
                           </td>
                         )}
                         <td className="py-2.5 px-3 text-center">
-                          <div
-                            className="relative inline-block"
-                            ref={openMenuId === item.id ? menuRef : undefined}
-                          >
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setOpenMenuId((cur) =>
-                                  cur === item.id ? null : item.id
-                                )
+                          <button
+                            type="button"
+                            data-spi-action-btn
+                            onClick={(e) => {
+                              if (openMenuId === item.id) {
+                                setOpenMenuId(null);
+                                return;
                               }
-                              className="h-7 w-7 inline-flex items-center justify-center rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] text-slate-500 cursor-pointer"
-                            >
-                              <MoreHorizontal className="w-4 h-4" />
-                            </button>
-
-                            {openMenuId === item.id && (
-                              <div className="absolute right-0 mt-1 w-36 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#121620] shadow-xl p-1.5 z-30 text-left">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setViewingIssue(item);
-                                    setOpenMenuId(null);
-                                  }}
-                                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
-                                >
-                                  <Eye className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                                  <span>View</span>
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setOpenMenuId(null);
-                                    router.push(
-                                      `/dashboard/production/in-house/stitching/issue/create?id=${item.id}`
-                                    );
-                                  }}
-                                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
-                                >
-                                  <Pencil className="w-3.5 h-3.5 text-sky-500" />
-                                  <span>Edit</span>
-                                </button>
-                                <button
-                                  type="button"
-                                  disabled={deletingId === item.id}
-                                  onClick={() => handleDelete(item.id)}
-                                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer"
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                  <span>Delete</span>
-                                </button>
-                              </div>
-                            )}
-                          </div>
+                              const rect = (
+                                e.currentTarget as HTMLButtonElement
+                              ).getBoundingClientRect();
+                              const spaceBelow = window.innerHeight - rect.bottom;
+                              const top =
+                                spaceBelow < 150 ? rect.top - 125 : rect.bottom + 6;
+                              const left = Math.max(8, rect.right - 150);
+                              setMenuPos({ top, left });
+                              setOpenMenuId(item.id);
+                            }}
+                            className="h-7 w-7 inline-flex items-center justify-center rounded-lg hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] text-slate-500 cursor-pointer"
+                          >
+                            <MoreHorizontal className="w-4 h-4" />
+                          </button>
                         </td>
                       </tr>
                     );
@@ -1024,7 +1000,7 @@ export default function StitchingIssueView() {
 
               {!loading && filteredIssues.length > 0 && (
                 <tfoot>
-                  <tr className="border-t border-[#E7E0D2] dark:border-white/[0.1] bg-[#FEFAEE]/70 dark:bg-[#080B11] text-xs font-bold">
+                  <tr className="border-t border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#0B101C] text-xs font-bold">
                     <td className="py-3 px-3.5 text-[#0A0E1A] dark:text-white whitespace-nowrap">
                       Total. {filteredIssues.length}
                     </td>
@@ -1035,7 +1011,7 @@ export default function StitchingIssueView() {
                     {visibleCols.WorksiteType && <td />}
                     {visibleCols.Qty && (
                       <td className="py-3 px-3 text-right font-mono text-[#0A0E1A] dark:text-white whitespace-nowrap">
-                        <span className="text-[10px] font-sans font-semibold text-slate-400 mr-1.5">
+                        <span className="text-[11px] font-sans font-semibold text-slate-400 mr-2">
                           Sum.
                         </span>
                         {totals.qty.toLocaleString(undefined, {
@@ -1046,7 +1022,7 @@ export default function StitchingIssueView() {
                     )}
                     {visibleCols.BundleCount && (
                       <td className="py-3 px-3 text-right font-mono text-[#0A0E1A] dark:text-white whitespace-nowrap">
-                        <span className="text-[10px] font-sans font-semibold text-slate-400 mr-1.5">
+                        <span className="text-[11px] font-sans font-semibold text-slate-400 mr-2">
                           Sum.
                         </span>
                         {totals.bundleCount.toLocaleString(undefined, {
@@ -1077,14 +1053,62 @@ export default function StitchingIssueView() {
               setPageSize(n);
               setPage(1);
             }}
+            className="px-3 sm:px-6 py-3 border-t border-[#E7E0D2]/70 dark:border-white/[0.08] bg-[#FEFAEE]/40 dark:bg-[#080B11]/40"
           />
         </section>
       </div>
 
-      <ViewStitchingIssueModal
-        issue={viewingIssue}
-        onClose={() => setViewingIssue(null)}
-      />
+      {openMenuId &&
+        typeof document !== "undefined" &&
+        (() => {
+          const activeItem = issues.find((x) => x.id === openMenuId);
+          if (!activeItem) return null;
+          return createPortal(
+            <div
+              data-spi-action-menu
+              style={{ top: menuPos.top, left: menuPos.left }}
+              className="fixed z-50 w-40 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#121620] shadow-2xl p-1.5 text-left"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setOpenMenuId(null);
+                  router.push(
+                    `/dashboard/production/in-house/stitching/issue/view/${activeItem.id}`
+                  );
+                }}
+                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+                <span>View</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpenMenuId(null);
+                  router.push(
+                    `/dashboard/production/in-house/stitching/issue/create?id=${activeItem.id}`
+                  );
+                }}
+                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
+              >
+                <Pencil className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+                <span>Edit</span>
+              </button>
+              <div className="my-1 border-t border-[#E7E0D2]/70 dark:border-white/[0.08]" />
+              <button
+                type="button"
+                disabled={deletingId === activeItem.id}
+                onClick={() => handleDelete(activeItem.id)}
+                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Delete</span>
+              </button>
+            </div>,
+            document.body
+          );
+        })()}
     </DashboardLayout>
   );
 }

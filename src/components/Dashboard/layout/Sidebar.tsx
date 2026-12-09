@@ -598,19 +598,27 @@ export default function Sidebar({
             className={`flex items-center gap-3
           ${sidebarCollapsed ? "lg:justify-center" : "justify-between"}`}
           >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="grid h-10 w-10 sm:h-11 sm:w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#F5C451] via-[#E8B83D] to-[#D99A1E] font-black text-xl text-[#080B11] shadow-[0_0_16px_rgba(245,196,81,0.35)]">
-                OS
-              </div>
-
-              <div
-                className={`min-w-0 overflow-hidden transition-all duration-300
-              ${sidebarCollapsed ? "lg:w-0 lg:opacity-0" : "w-auto opacity-100"
-                  }`}
-              >
-                <p className="text-xs uppercase font-bold tracking-wider text-[#F5C451]">Netu</p>
-                <h1 className="text-2xl font-bold tracking-tight text-white">OrderOS</h1>
-              </div>
+            <div className="flex min-w-0 flex-1 items-center justify-center">
+              {sidebarCollapsed ? (
+                <>
+                  <img
+                    src="/images/logos/netuorderos-icon.png"
+                    alt="NetuOrderOS"
+                    className="hidden lg:block h-12 w-12 object-contain scale-125 shrink-0"
+                  />
+                  <img
+                    src="/images/logos/netuorderos-dark.png"
+                    alt="NetuOrderOS"
+                    className="block lg:hidden w-full max-w-[220px] h-auto max-h-16 object-contain"
+                  />
+                </>
+              ) : (
+                <img
+                  src="/images/logos/netuorderos-dark.png"
+                  alt="NetuOrderOS"
+                  className="w-full max-w-[235px] h-auto max-h-[72px] object-contain -my-1"
+                />
+              )}
             </div>
 
             <button

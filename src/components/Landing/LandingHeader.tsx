@@ -36,17 +36,16 @@ export default function LandingHeader() {
 
         {/* Brand Logo (Left) */}
         <Link href="/" className="flex items-center gap-1.5 sm:gap-3 group shrink-0 min-w-0">
-          <div className="h-7 w-7 sm:h-10 sm:w-10 xl:h-11 xl:w-11 rounded-lg sm:rounded-xl border border-[#C89B3C]/40 bg-[#FFF9EC] dark:bg-[#C89B3C]/10 flex items-center justify-center transition-transform group-hover:scale-105 shadow-xs shrink-0">
-            <Package className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#B88728] dark:text-[#E8C170]" />
-          </div>
-          <div className="flex flex-col whitespace-nowrap min-w-0">
-            <span className="text-xs sm:text-lg xl:text-xl font-black tracking-normal sm:tracking-[1.5px] xl:tracking-[2px] uppercase text-[#B88728] dark:text-[#E8C170] leading-tight">
-              Netu<span className="text-slate-900 dark:text-white">OrderOS</span>
-            </span>
-            <span className="text-[9px] sm:text-[10px] font-mono tracking-wider text-slate-500 dark:text-slate-400 uppercase -mt-0.5 hidden xs:block sm:block">
-              Enterprise Commerce
-            </span>
-          </div>
+          <img
+            src="/images/logos/netuorderos-light.png"
+            alt="NetuOrderOS"
+            className="block dark:hidden h-12 sm:h-14 xl:h-16 w-auto object-contain transition-transform group-hover:scale-105"
+          />
+          <img
+            src="/images/logos/netuorderos-dark.png"
+            alt="NetuOrderOS"
+            className="hidden dark:block h-12 sm:h-14 xl:h-16 w-auto object-contain transition-transform group-hover:scale-105"
+          />
         </Link>
 
         {/* Desktop Navigation Links (Always single line, no wrapping) */}
