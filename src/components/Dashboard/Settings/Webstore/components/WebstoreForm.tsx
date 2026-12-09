@@ -23,6 +23,7 @@ import {
 import { toast } from "sonner";
 import {
   Webstore,
+  MarketPlaceAllInfo,
   MARKETPLACE_CHANNELS,
 } from "../types/webstore.types";
 import { MarketplaceLogo } from "../utils/marketplaceLogos";
@@ -33,7 +34,7 @@ import ThemeSelectDropdown, {
 import DatePicker from "@/components/ui/DatePicker";
 import { uploadImageToServer } from "@/components/Dashboard/Labels/Designer/utils/uploadImage";
 
-const marketplaceOptions: ThemeSelectOption[] = MARKETPLACE_CHANNELS.map(
+const defaultMarketplaceOptions: ThemeSelectOption[] = MARKETPLACE_CHANNELS.map(
   (ch) => ({
     value: ch,
     label: ch,
@@ -213,6 +214,82 @@ export default function WebstoreForm({
   const [showSpClientSecret, setShowSpClientSecret] = useState(false);
   const [showSpAwsSecretKey, setShowSpAwsSecretKey] = useState(false);
   const [showLegacySecretKey, setShowLegacySecretKey] = useState(false);
+
+  // MarketPlaceAllInfo list from DB
+  const [marketPlaceInfoList, setMarketPlaceInfoList] = useState<MarketPlaceAllInfo[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    webstoreService.getMarketPlaceAllInfoList().then((list) => {
+      if (!active || list.length === 0) return;
+      setMarketPlaceInfoList(list);
+
+      if (!initialData) {
+        const matched = list.find(
+          (item) => item.marketplacename.toLowerCase() === marketplaceName.toLowerCase()
+        );
+        if (
+          matched &&
+          (matched.logo ||
+            matched.billTo ||
+            matched.address1 ||
+            matched.address2 ||
+            matched.city ||
+            matched.pincode ||
+            matched.state ||
+            matched.gst)
+        ) {
+          setMarketplaceLogo(matched.logo || "");
+          setBillTo(matched.billTo || "");
+          setAddress1(matched.address1 || "");
+          setAddress2(matched.address2 || "");
+          setCity(matched.city || "");
+          setPincode(matched.pincode || "");
+          setState(matched.state || "");
+          setGstNo(matched.gst || "");
+        }
+      }
+    });
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const marketplaceOptions: ThemeSelectOption[] =
+    marketPlaceInfoList.length > 0
+      ? marketPlaceInfoList.map((item) => ({
+          value: item.marketplacename,
+          label: item.marketplacename,
+        }))
+      : defaultMarketplaceOptions;
+
+  const applyMarketPlaceInfo = (info: MarketPlaceAllInfo | null) => {
+    if (!info) return;
+    setMarketplaceLogo(info.logo || "");
+    setBillTo(info.billTo || "");
+    setAddress1(info.address1 || "");
+    setAddress2(info.address2 || "");
+    setCity(info.city || "");
+    setPincode(info.pincode || "");
+    setState(info.state || "");
+    setGstNo(info.gst || "");
+  };
+
+  const handleMarketplaceChange = async (val: string) => {
+    setMarketplaceName(val);
+    const cached = marketPlaceInfoList.find(
+      (item) => item.marketplacename.toLowerCase() === val.toLowerCase()
+    );
+    if (cached) {
+      applyMarketPlaceInfo(cached);
+      return;
+    }
+    const fetched = await webstoreService.getMarketPlaceAllInfoByName(val);
+    if (fetched) {
+      applyMarketPlaceInfo(fetched);
+    }
+  };
 
   // SP-API Test Connection state
   const [isTestingSpapi, setIsTestingSpapi] = useState(false);
@@ -572,7 +649,7 @@ export default function WebstoreForm({
                 <div className="flex-1 w-full">
                   <ThemeSelectDropdown
                     value={marketplaceName}
-                    onChange={(val) => setMarketplaceName(val)}
+                    onChange={handleMarketplaceChange}
                     options={marketplaceOptions}
                     placeholder="Select Channel"
                     className="w-full"

@@ -1,6 +1,6 @@
 import { API_BASE_URL } from "@/lib/config";
 import { fetchWithAuth } from "@/lib/fetchWithAuth";
-import { Webstore, WebstoreFilterState } from "../types/webstore.types";
+import { MarketPlaceAllInfo, Webstore, WebstoreFilterState } from "../types/webstore.types";
 
 function extractErrorMessage(err: unknown, fallback: string): string {
   if (!err) return fallback;
@@ -65,6 +65,23 @@ export const webstoreService = {
     if (!res.ok) return 1;
     const data = await res.json();
     return data?.data?.nextCode || 1;
+  },
+
+  async getMarketPlaceAllInfoList(): Promise<MarketPlaceAllInfo[]> {
+    const res = await fetchWithAuth(`${API_BASE_URL}/webstores/marketplace-info`);
+    if (!res.ok) return [];
+    const json = await res.json().catch(() => ({}));
+    return Array.isArray(json?.data) ? json.data : [];
+  },
+
+  async getMarketPlaceAllInfoByName(name: string): Promise<MarketPlaceAllInfo | null> {
+    if (!name) return null;
+    const res = await fetchWithAuth(
+      `${API_BASE_URL}/webstores/marketplace-info/${encodeURIComponent(name)}`
+    );
+    if (!res.ok) return null;
+    const json = await res.json().catch(() => ({}));
+    return json?.data || null;
   },
 
   async getWebstoreById(id: string): Promise<{ data: Webstore }> {
