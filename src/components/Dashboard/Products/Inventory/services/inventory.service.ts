@@ -144,3 +144,32 @@ export const importInventory = async (
     token,
   );
 };
+
+export interface UploadCurrentStockResponse {
+  success: boolean;
+  message: string;
+  data: {
+    totalRows: number;
+    matchedVariantsCount: number;
+    updatedCount: number;
+    unmatchedAsins: string[];
+  };
+}
+
+export const uploadCurrentStockExcel = async (
+  file: File,
+  warehouseId: string | undefined,
+  token: string,
+): Promise<UploadCurrentStockResponse> => {
+  const formData = new FormData();
+  formData.append("file", file);
+  if (warehouseId) {
+    formData.append("warehouseId", warehouseId);
+  }
+
+  return api.post<UploadCurrentStockResponse>(
+    "/inventories/upload-current-stock",
+    formData,
+    token,
+  );
+};

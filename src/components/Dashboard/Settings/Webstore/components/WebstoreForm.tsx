@@ -17,8 +17,6 @@ import {
   Loader2,
   Zap,
   Camera,
-  Upload,
-  RotateCcw,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -28,11 +26,12 @@ import {
 } from "../types/webstore.types";
 import { MarketplaceLogo } from "../utils/marketplaceLogos";
 import { webstoreService } from "../services/webstore.service";
+import { ledgerService } from "@/components/Dashboard/Settings/ManageCompany/LedgerBook/services/ledger.service";
+import type { Ledger } from "@/components/Dashboard/Settings/ManageCompany/LedgerBook/types/ledger.types";
 import ThemeSelectDropdown, {
   ThemeSelectOption,
 } from "@/components/ui/ThemeSelectDropdown";
 import DatePicker from "@/components/ui/DatePicker";
-import { uploadImageToServer } from "@/components/Dashboard/Labels/Designer/utils/uploadImage";
 
 const defaultMarketplaceOptions: ThemeSelectOption[] = MARKETPLACE_CHANNELS.map(
   (ch) => ({
@@ -76,28 +75,31 @@ export default function WebstoreForm({
   // 1. Basic Fields
   const [code, setCode] = useState<number>(initialData?.code ?? nextCode);
   const [marketplaceName, setMarketplaceName] = useState<string>(
-    initialData?.marketplaceName || "Amazon"
+    initialData?.marketplaceName || ""
   );
   const [marketplaceLogo, setMarketplaceLogo] = useState<string>(
     initialData?.marketplaceLogo || ""
   );
+  const [marketplaceAvtar, setMarketplaceAvtar] = useState<string>(
+    initialData?.marketplaceAvtar || ""
+  );
   const [storeName, setStoreName] = useState<string>(
-    initialData?.storeName ?? "NetuFashion - DROPSHIP"
+    initialData?.storeName || ""
   );
   const [parentOrChild, setParentOrChild] = useState<string>(
     initialData?.parentOrChild || "Parent"
   );
   const [registeredEmail, setRegisteredEmail] = useState<string>(
-    initialData?.registeredEmail ?? "seller@domain.com"
+    initialData?.registeredEmail || ""
   );
   const [contactUsEmail, setContactUsEmail] = useState<string>(
-    initialData?.contactUsEmail ?? "support@domain.com"
+    initialData?.contactUsEmail || ""
   );
   const [registeredPhone, setRegisteredPhone] = useState<string>(
-    initialData?.registeredPhone ?? "+91 9876543210"
+    initialData?.registeredPhone || ""
   );
   const [contactUsPhone, setContactUsPhone] = useState<string>(
-    initialData?.contactUsPhone ?? "+91 9876543210"
+    initialData?.contactUsPhone || ""
   );
   const [registrationDate, setRegistrationDate] = useState<string>(
     initialData?.registrationDate
@@ -107,31 +109,31 @@ export default function WebstoreForm({
 
   // 2. Address Fields
   const [billTo, setBillTo] = useState<string>(
-    initialData?.billTo ?? "NetuFashion Pvt Ltd"
+    initialData?.billTo || ""
   );
   const [address1, setAddress1] = useState<string>(
-    initialData?.address1 ?? "101, Textile Market"
+    initialData?.address1 || ""
   );
   const [address2, setAddress2] = useState<string>(
-    initialData?.address2 ?? "Ring Road"
+    initialData?.address2 || ""
   );
-  const [city, setCity] = useState<string>(initialData?.city ?? "Surat");
+  const [city, setCity] = useState<string>(initialData?.city || "");
   const [pincode, setPincode] = useState<string>(
-    initialData?.pincode ?? "395002"
+    initialData?.pincode || ""
   );
   const [state, setState] = useState<string>(
-    initialData?.state ?? "Gujarat"
+    initialData?.state || ""
   );
   const [gstNo, setGstNo] = useState<string>(
-    initialData?.gstNo ?? "24AAAAA0000A1Z5"
+    initialData?.gstNo || ""
   );
 
   // 3. Account Fields
   const [bankAccount, setBankAccount] = useState<string>(
-    initialData?.bankAccount || "BOI Saving A/C 7199"
+    initialData?.bankAccount || ""
   );
   const [bankIfscCode, setBankIfscCode] = useState<string>(
-    initialData?.bankIfscCode ?? "BKID0002199"
+    initialData?.bankIfscCode || ""
   );
   const [lastPaymentDate, setLastPaymentDate] = useState<string>(
     initialData?.lastPaymentDate
@@ -157,7 +159,7 @@ export default function WebstoreForm({
   const [isManifestBasedSalesInvoice, setIsManifestBasedSalesInvoice] =
     useState<boolean>(initialData?.isManifestBasedSalesInvoice ?? false);
   const [warehouseCode, setWarehouseCode] = useState<string>(
-    initialData?.warehouseCode ?? "WH-001"
+    initialData?.warehouseCode || ""
   );
 
   // 5. Legacy API Configuration
@@ -175,7 +177,7 @@ export default function WebstoreForm({
     initialData?.awsAccessKey || ""
   );
   const [endPoints, setEndPoints] = useState<string>(
-    initialData?.endPoints || "https://mws.amazonservices.in"
+    initialData?.endPoints || (initialData ? "" : "https://mws.amazonservices.in")
   );
 
   // 6. SP-API Configuration
@@ -195,16 +197,16 @@ export default function WebstoreForm({
     initialData?.accessToken || ""
   );
   const [spMarketplaceId, setSpMarketplaceId] = useState<string>(
-    initialData?.spMarketplaceId || "A21TJRUUN4KGV"
+    initialData?.spMarketplaceId || ""
   );
   const [spClientId, setSpClientId] = useState<string>(
-    initialData?.spClientId ?? "amzn1.application-oa2-client.a1b2c3d4e5f6"
+    initialData?.spClientId || ""
   );
   const [spClientSecret, setSpClientSecret] = useState<string>(
     initialData?.spClientSecret || ""
   );
   const [spAwsAccessKey, setSpAwsAccessKey] = useState<string>(
-    initialData?.spAwsAccessKey ?? "AKIA5HMFMRHKSOFGVNET"
+    initialData?.spAwsAccessKey || ""
   );
   const [spAwsSecretKey, setSpAwsSecretKey] = useState<string>(
     initialData?.spAwsSecretKey || ""
@@ -217,6 +219,59 @@ export default function WebstoreForm({
 
   // MarketPlaceAllInfo list from DB
   const [marketPlaceInfoList, setMarketPlaceInfoList] = useState<MarketPlaceAllInfo[]>([]);
+  const [bankLedgers, setBankLedgers] = useState<Ledger[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    ledgerService
+      .getLedgers({ accountHead: "Bank A/c", pageSize: 500 })
+      .then((res) => {
+        if (!active) return;
+        setBankLedgers(res.data || []);
+      })
+      .catch(() => {
+        // Keep empty list if ledger fetch fails
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const bankAccountOptions: ThemeSelectOption[] = React.useMemo(() => {
+    const opts: ThemeSelectOption[] = [];
+    const seen = new Set<string>();
+
+    for (const ledger of bankLedgers) {
+      const name = (ledger.partyName || "").trim();
+      if (!name || seen.has(name.toLowerCase())) continue;
+      seen.add(name.toLowerCase());
+      const labelParts = [name];
+      if (ledger.accountNumber) labelParts.push(`(${ledger.accountNumber})`);
+      opts.push({
+        value: name,
+        label: labelParts.join(" "),
+      });
+    }
+
+    if (bankAccount && !seen.has(bankAccount.trim().toLowerCase())) {
+      opts.unshift({
+        value: bankAccount,
+        label: bankAccount,
+      });
+    }
+
+    return opts;
+  }, [bankLedgers, bankAccount]);
+
+  const handleBankAccountChange = (val: string) => {
+    setBankAccount(val);
+    const matched = bankLedgers.find(
+      (l) => (l.partyName || "").trim().toLowerCase() === val.trim().toLowerCase()
+    );
+    if (matched?.ifsc) {
+      setBankIfscCode(matched.ifsc);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -230,7 +285,10 @@ export default function WebstoreForm({
         );
         if (
           matched &&
-          (matched.logo ||
+          (matched.logoUrl ||
+            matched.logo ||
+            matched.avtarUrl ||
+            matched.avtar ||
             matched.billTo ||
             matched.address1 ||
             matched.address2 ||
@@ -239,7 +297,8 @@ export default function WebstoreForm({
             matched.state ||
             matched.gst)
         ) {
-          setMarketplaceLogo(matched.logo || "");
+          setMarketplaceLogo(matched.logoUrl || matched.logo || "");
+          setMarketplaceAvtar(matched.avtarUrl || matched.avtar || "");
           setBillTo(matched.billTo || "");
           setAddress1(matched.address1 || "");
           setAddress2(matched.address2 || "");
@@ -266,7 +325,8 @@ export default function WebstoreForm({
 
   const applyMarketPlaceInfo = (info: MarketPlaceAllInfo | null) => {
     if (!info) return;
-    setMarketplaceLogo(info.logo || "");
+    setMarketplaceLogo(info.logoUrl || info.logo || "");
+    setMarketplaceAvtar(info.avtarUrl || info.avtar || "");
     setBillTo(info.billTo || "");
     setAddress1(info.address1 || "");
     setAddress2(info.address2 || "");
@@ -278,16 +338,36 @@ export default function WebstoreForm({
 
   const handleMarketplaceChange = async (val: string) => {
     setMarketplaceName(val);
+    if (!val || !val.trim()) {
+      return;
+    }
+    try {
+      const fetched = await webstoreService.getMarketPlaceAllInfoByName(val);
+      if (fetched) {
+        applyMarketPlaceInfo(fetched);
+        setMarketPlaceInfoList((prev) => {
+          const exists = prev.some(
+            (item) => item.marketplacename.toLowerCase() === fetched.marketplacename.toLowerCase()
+          );
+          return exists
+            ? prev.map((item) =>
+                item.marketplacename.toLowerCase() === fetched.marketplacename.toLowerCase()
+                  ? fetched
+                  : item
+              )
+            : [...prev, fetched];
+        });
+        return;
+      }
+    } catch (err) {
+      console.warn("Failed to fetch marketplace info:", err);
+    }
+
     const cached = marketPlaceInfoList.find(
       (item) => item.marketplacename.toLowerCase() === val.toLowerCase()
     );
     if (cached) {
       applyMarketPlaceInfo(cached);
-      return;
-    }
-    const fetched = await webstoreService.getMarketPlaceAllInfoByName(val);
-    if (fetched) {
-      applyMarketPlaceInfo(fetched);
     }
   };
 
@@ -303,8 +383,9 @@ export default function WebstoreForm({
     if (initialData) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCode(initialData.code ?? nextCode);
-      setMarketplaceName(initialData.marketplaceName || "Amazon");
+      setMarketplaceName(initialData.marketplaceName || "");
       setMarketplaceLogo(initialData.marketplaceLogo || "");
+      setMarketplaceAvtar(initialData.marketplaceAvtar || "");
       setStoreName(initialData.storeName || "");
       setParentOrChild(initialData.parentOrChild || "Parent");
       setRegisteredEmail(initialData.registeredEmail || "");
@@ -323,7 +404,7 @@ export default function WebstoreForm({
       setPincode(initialData.pincode || "");
       setState(initialData.state || "");
       setGstNo(initialData.gstNo || "");
-      setBankAccount(initialData.bankAccount || "BOI Saving A/C 7199");
+      setBankAccount(initialData.bankAccount || "");
       setBankIfscCode(initialData.bankIfscCode || "");
       setLastPaymentDate(
         initialData.lastPaymentDate
@@ -346,37 +427,38 @@ export default function WebstoreForm({
       setMarketplaceId(initialData.marketplaceId || "");
       setAuthToken(initialData.authToken || "");
       setAwsAccessKey(initialData.awsAccessKey || "");
-      setEndPoints(initialData.endPoints || "https://mws.amazonservices.in");
+      setEndPoints(initialData.endPoints || "");
       setSpapiOauthCode(initialData.spapiOauthCode || "");
       setSellingPartnerId(initialData.sellingPartnerId || "");
       setMwsAuthToken(initialData.mwsAuthToken || "");
       setRefreshToken(initialData.refreshToken || "");
       setAccessToken(initialData.accessToken || "");
-      setSpMarketplaceId(initialData.spMarketplaceId || "A21TJRUUN4KGV");
+      setSpMarketplaceId(initialData.spMarketplaceId || "");
       setSpClientId(initialData.spClientId || "");
       setSpClientSecret(initialData.spClientSecret || "");
       setSpAwsAccessKey(initialData.spAwsAccessKey || "");
       setSpAwsSecretKey(initialData.spAwsSecretKey || "");
     } else {
       setCode(nextCode);
-      setMarketplaceName("Amazon");
+      setMarketplaceName("");
       setMarketplaceLogo("");
-      setStoreName(nextCode > 1 ? `NetuFashion - DROPSHIP ${nextCode}` : "NetuFashion - DROPSHIP");
+      setMarketplaceAvtar("");
+      setStoreName("");
       setParentOrChild("Parent");
-      setRegisteredEmail("seller@domain.com");
-      setContactUsEmail("support@domain.com");
-      setRegisteredPhone("+91 9876543210");
-      setContactUsPhone("+91 9876543210");
+      setRegisteredEmail("");
+      setContactUsEmail("");
+      setRegisteredPhone("");
+      setContactUsPhone("");
       setRegistrationDate(new Date().toISOString().split("T")[0]);
-      setBillTo("NetuFashion Pvt Ltd");
-      setAddress1("101, Textile Market");
-      setAddress2("Ring Road");
-      setCity("Surat");
-      setPincode("395002");
-      setState("Gujarat");
-      setGstNo("24AAAAA0000A1Z5");
-      setBankAccount("BOI Saving A/C 7199");
-      setBankIfscCode("BKID0002199");
+      setBillTo("");
+      setAddress1("");
+      setAddress2("");
+      setCity("");
+      setPincode("");
+      setState("");
+      setGstNo("");
+      setBankAccount("");
+      setBankIfscCode("");
       setLastPaymentDate("");
       setIsActive(true);
       setReturnActive(true);
@@ -384,7 +466,7 @@ export default function WebstoreForm({
       setIsOnResellerBased(false);
       setValidateStoreBeforeUploading(false);
       setIsManifestBasedSalesInvoice(false);
-      setWarehouseCode("WH-001");
+      setWarehouseCode("");
       setSellerId("");
       setSecretKey("");
       setMarketplaceId("");
@@ -396,67 +478,90 @@ export default function WebstoreForm({
       setMwsAuthToken("");
       setRefreshToken("");
       setAccessToken("");
-      setSpMarketplaceId("A21TJRUUN4KGV");
-      setSpClientId("amzn1.application-oa2-client.a1b2c3d4e5f6");
+      setSpMarketplaceId("");
+      setSpClientId("");
       setSpClientSecret("");
-      setSpAwsAccessKey("AKIA5HMFMRHKSOFGVNET");
+      setSpAwsAccessKey("");
       setSpAwsSecretKey("");
     }
     setSpapiTestResult(null);
   }, [initialData, nextCode]);
 
-  // Logo upload state
+  // Logo & Avtar upload state
   const [isUploadingLogo, setIsUploadingLogo] = useState(false);
+  const [isUploadingAvtar, setIsUploadingAvtar] = useState(false);
   const logoInputRef = useRef<HTMLInputElement>(null);
+  const avtarInputRef = useRef<HTMLInputElement>(null);
 
-  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const openMediaPicker = (type: "logo" | "avtar") => {
+    if (!marketplaceName || !marketplaceName.trim()) {
+      toast.error("Please select marketplace first.");
+      return;
+    }
+    if (type === "avtar") {
+      avtarInputRef.current?.click();
+    } else {
+      logoInputRef.current?.click();
+    }
+  };
+
+  const handleMediaUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    type: "logo" | "avtar"
+  ) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    const resetInput = () => {
+      if (type === "avtar" && avtarInputRef.current) {
+        avtarInputRef.current.value = "";
+      } else if (type === "logo" && logoInputRef.current) {
+        logoInputRef.current.value = "";
+      }
+    };
+
+    if (!marketplaceName || !marketplaceName.trim()) {
+      toast.error("Please select marketplace first.");
+      resetInput();
+      return;
+    }
+
     if (!file.type.startsWith("image/")) {
       toast.error("Please upload a valid image file (PNG, JPG, SVG, WebP).");
+      resetInput();
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
       toast.error("Image file size should not exceed 5MB.");
+      resetInput();
       return;
     }
 
-    // 1. Instant local preview
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      if (typeof event.target?.result === "string") {
-        setMarketplaceLogo(event.target.result);
-      }
-    };
-    reader.readAsDataURL(file);
+    const setMediaUrl = type === "avtar" ? setMarketplaceAvtar : setMarketplaceLogo;
+    const setUploading = type === "avtar" ? setIsUploadingAvtar : setIsUploadingLogo;
+    const label = type === "avtar" ? "Avtar" : "Logo";
 
-    // 2. Upload to server
+    // Upload to NAS company-media/marketplace/(marketplace-logo|marketplace-avtar)/<marketplacename>
     try {
-      setIsUploadingLogo(true);
-      const uploadedUrl = await uploadImageToServer(file);
+      setUploading(true);
+      const uploadedUrl = await webstoreService.uploadMarketplaceLogo(
+        file,
+        marketplaceName,
+        type
+      );
       if (uploadedUrl) {
-        setMarketplaceLogo(uploadedUrl);
-        toast.success("Logo uploaded successfully.");
+        setMediaUrl(uploadedUrl);
+        toast.success(`${label} uploaded successfully.`);
       }
     } catch (err: unknown) {
-      console.warn("Server upload failed, using local base64 preview:", err);
-      toast.info("Custom logo loaded.");
+      const msg =
+        err instanceof Error ? err.message : `Failed to upload ${label.toLowerCase()}.`;
+      toast.error(msg);
     } finally {
-      setIsUploadingLogo(false);
-      if (logoInputRef.current) {
-        logoInputRef.current.value = "";
-      }
+      setUploading(false);
+      resetInput();
     }
-  };
-
-  const handleResetLogo = () => {
-    setMarketplaceLogo("");
-    if (logoInputRef.current) {
-      logoInputRef.current.value = "";
-    }
-    toast.info("Reset to default channel logo.");
   };
 
   const handleTestSpapiConnection = async () => {
@@ -490,38 +595,6 @@ export default function WebstoreForm({
   };
 
 
-  const handleFillDemoData = () => {
-    setMarketplaceName("Amazon");
-    setStoreName("NetuFashion - DROPSHIP");
-    setParentOrChild("Parent");
-    setRegisteredEmail("seller@domain.com");
-    setContactUsEmail("support@domain.com");
-    setRegisteredPhone("+91 9876543210");
-    setContactUsPhone("+91 9876543210");
-    setRegistrationDate(new Date().toISOString().split("T")[0]);
-    setBillTo("NetuFashion Pvt Ltd");
-    setAddress1("101, Textile Market");
-    setAddress2("Ring Road");
-    setCity("Surat");
-    setPincode("395002");
-    setState("Gujarat");
-    setGstNo("24AAAAA0000A1Z5");
-    setBankAccount("BOI Saving A/C 7199");
-    setBankIfscCode("BKID0002199");
-    setIsActive(true);
-    setReturnActive(true);
-    setIsOnTpBased(false);
-    setIsOnResellerBased(false);
-    setValidateStoreBeforeUploading(false);
-    setIsManifestBasedSalesInvoice(false);
-    setWarehouseCode("WH-001");
-    setEndPoints("https://mws.amazonservices.in");
-    setSpMarketplaceId("A21TJRUUN4KGV");
-    setSpClientId("amzn1.application-oa2-client.a1b2c3d4e5f6");
-    setSpAwsAccessKey("AKIA5HMFMRHKSOFGVNET");
-    toast.success("Sample webstore information populated.");
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -538,6 +611,7 @@ export default function WebstoreForm({
       code: Number(code) || 0,
       marketplaceName: marketplaceName.trim(),
       marketplaceLogo: marketplaceLogo.trim() || undefined,
+      marketplaceAvtar: marketplaceAvtar.trim() || undefined,
       storeName: storeName.trim(),
       parentOrChild,
       registeredEmail: registeredEmail.trim() || undefined,
@@ -601,24 +675,7 @@ export default function WebstoreForm({
     "px-2.5 py-0.5 rounded-full text-xs font-bold text-[#B88728] dark:text-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D]/30 inline-flex items-center gap-1.5";
 
   return (
-    <form name="webstore-form" id="webstore-form" onSubmit={handleSubmit} className="space-y-4">
-      {/* Autofill Demo Data Helper Banner */}
-      {!isEdit && (
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC]/80 dark:bg-[#1A160E]/50 text-xs">
-          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-            <span className="font-bold text-[#B88728] dark:text-[#E8C16D]">Quick Setup:</span>
-            <span>Pre-populate starter configuration and credentials matching your marketplace specifications.</span>
-          </div>
-          <button
-            type="button"
-            onClick={handleFillDemoData}
-            className="px-4 py-1.5 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-95 text-[#0A0E1A] font-bold text-xs shadow-sm transition-all cursor-pointer shrink-0"
-          >
-            Auto-fill Sample Info
-          </button>
-        </div>
-      )}
-
+    <form name="webstore-form" id="webstore-form" onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
       {/* 2-Column Top Layout matching Screenshot 3 & 4 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* ===================== LEFT COLUMN ===================== */}
@@ -639,7 +696,8 @@ export default function WebstoreForm({
                   value={code}
                   readOnly
                   disabled
-                  className={`${inputClass} bg-slate-100 text-slate-500 cursor-not-allowed dark:bg-white/[0.04]`}
+                  tabIndex={-1}
+                  className="w-full h-9 px-3 text-xs font-semibold rounded-xl border border-[#E7E0D2] bg-slate-100/80 text-slate-600 opacity-75 cursor-not-allowed select-none dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-slate-300 transition-all"
                 />
               </div>
 
@@ -652,6 +710,8 @@ export default function WebstoreForm({
                     onChange={handleMarketplaceChange}
                     options={marketplaceOptions}
                     placeholder="Select Channel"
+                    searchable
+                    searchPlaceholder="Search marketplace..."
                     className="w-full"
                     buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
                     menuClassName="w-full min-w-[220px]"
@@ -659,75 +719,73 @@ export default function WebstoreForm({
                 </div>
               </div>
 
-              {/* Marketplace Logo Preview & Upload */}
+              {/* Marketplace Logo & Avtar Preview (side-by-side, hover/click to upload) */}
               <div className="flex items-center">
                 <label className={labelClass}>Marketplace Logo</label>
-                <div className="flex items-center gap-3">
-                  <input aria-label="Marketplace Logo"
+                <div className="flex-1 flex items-center gap-3">
+                  <input
+                    aria-label="Marketplace Logo"
                     type="file"
                     ref={logoInputRef}
                     accept="image/*"
-                    onChange={handleLogoUpload}
+                    onChange={(e) => handleMediaUpload(e, "logo")}
                     className="hidden"
                   />
-                  {/* Clickable Logo Box */}
-                  <div
-                    onClick={() => logoInputRef.current?.click()}
-                    title="Click to upload custom logo"
-                    className="group relative cursor-pointer p-1 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-slate-50 dark:bg-black/30 hover:border-[#E8C16D] dark:hover:border-[#E8C16D] transition-all shadow-xs"
-                  >
-                    <MarketplaceLogo
-                      name={marketplaceName}
-                      logoUrl={marketplaceLogo}
-                      className="w-10 h-10 sm:h-11"
-                    />
+                  <input
+                    aria-label="Marketplace Avtar"
+                    type="file"
+                    ref={avtarInputRef}
+                    accept="image/*"
+                    onChange={(e) => handleMediaUpload(e, "avtar")}
+                    className="hidden"
+                  />
 
-                    {/* Hover Overlay with Camera/Upload Icon */}
-                    <div className="absolute inset-0 rounded-xl bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white">
-                      {isUploadingLogo ? (
-                        <Loader2 className="w-4 h-4 animate-spin text-[#E8C16D]" />
-                      ) : (
-                        <Camera className="w-4 h-4 text-[#E8C16D]" />
-                      )}
+                  {/* Clickable Logo Box (takes remaining width + taller height) */}
+                  <div className="relative group flex-1 min-w-0">
+                    <div
+                      onClick={() => openMediaPicker("logo")}
+                      title={marketplaceLogo ? "Click to change Marketplace Logo" : "Click to upload Marketplace Logo"}
+                      className="relative cursor-pointer p-1.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-slate-50 dark:bg-white hover:border-[#E8C16D] dark:hover:border-[#E8C16D] transition-all shadow-xs"
+                    >
+                      <MarketplaceLogo
+                        name={marketplaceName}
+                        logoUrl={marketplaceLogo}
+                        className="w-full h-20 !rounded-xl"
+                      />
+
+                      {/* Hover Overlay */}
+                      <div className="absolute inset-0 rounded-2xl bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white">
+                        {isUploadingLogo ? (
+                          <Loader2 className="w-5 h-5 animate-spin text-[#E8C16D]" />
+                        ) : (
+                          <Camera className="w-5 h-5 text-[#E8C16D]" />
+                        )}
+                      </div>
                     </div>
                   </div>
 
-                  {/* Actions & Badge */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => logoInputRef.current?.click()}
-                      disabled={isUploadingLogo}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-2xl text-xs font-semibold border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-700 dark:text-slate-200 hover:border-[#E8C16D] dark:hover:border-[#E8C16D] hover:text-[#B88728] dark:hover:text-[#E8C16D] transition-all cursor-pointer shadow-xs disabled:opacity-60"
+                  {/* Clickable Avtar Box */}
+                  <div className="relative group shrink-0">
+                    <div
+                      onClick={() => openMediaPicker("avtar")}
+                      title={marketplaceAvtar ? "Click to change Marketplace Avtar" : "Click to upload Marketplace Avtar"}
+                      className="relative cursor-pointer p-1.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-slate-50 dark:bg-white hover:border-[#E8C16D] dark:hover:border-[#E8C16D] transition-all shadow-xs"
                     >
-                      {isUploadingLogo ? (
-                        <>
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-[#E8C16D]" />
-                          <span>Uploading...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Upload className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                          <span>{marketplaceLogo ? "Change Logo" : "Upload Logo"}</span>
-                        </>
-                      )}
-                    </button>
+                      <MarketplaceLogo
+                        name={marketplaceName}
+                        logoUrl={marketplaceAvtar}
+                        className="w-20 h-20"
+                      />
 
-                    {marketplaceLogo && (
-                      <button
-                        type="button"
-                        onClick={handleResetLogo}
-                        title="Revert to default channel logo"
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/20 transition-all cursor-pointer"
-                      >
-                        <RotateCcw className="w-3 h-3" />
-                        <span>Reset</span>
-                      </button>
-                    )}
-
-                    <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase">
-                      {marketplaceLogo ? "CUSTOM LOGO" : "CHANNEL LOGO"}
-                    </span>
+                      {/* Hover Overlay */}
+                      <div className="absolute inset-0 rounded-2xl bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white">
+                        {isUploadingAvtar ? (
+                          <Loader2 className="w-5 h-5 animate-spin text-[#E8C16D]" />
+                        ) : (
+                          <Camera className="w-5 h-5 text-[#E8C16D]" />
+                        )}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -838,13 +896,23 @@ export default function WebstoreForm({
               {/* Bank Account */}
               <div className="flex items-center">
                 <label className={labelClass}>Bank Account</label>
-                <input aria-label="Bank Account"
-                  type="text"
-                  value={bankAccount}
-                  onChange={(e) => setBankAccount(e.target.value)}
-                  placeholder="e.g. BOI Saving A/C 7199"
-                  className={inputClass}
-                />
+                <div className="flex-1 w-full">
+                  <ThemeSelectDropdown
+                    value={bankAccount}
+                    onChange={handleBankAccountChange}
+                    options={bankAccountOptions}
+                    placeholder={
+                      bankAccountOptions.length > 0
+                        ? "Select Bank Account"
+                        : "No Bank A/c found in Ledger Book"
+                    }
+                    disabled={bankAccountOptions.length === 0}
+                    className="w-full"
+                    buttonClassName="w-full h-9 px-3 rounded-xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
+                    menuClassName="w-full min-w-[220px]"
+                    ariaLabel="Bank Account"
+                  />
+                </div>
               </div>
 
               {/* Bank IFSC Code */}
@@ -1104,7 +1172,9 @@ export default function WebstoreForm({
           <div className="flex items-center">
             <label className={labelClass}>Seller ID.</label>
             <input aria-label="Seller ID."
+              name="webstore-seller-id"
               type="text"
+              autoComplete="off"
               value={sellerId}
               onChange={(e) => setSellerId(e.target.value)}
               className={inputClass}
@@ -1116,7 +1186,9 @@ export default function WebstoreForm({
             <label className={labelClass}>Secret Key.</label>
             <div className="relative w-full">
               <input aria-label="Secret Key."
+                name="webstore-secret-key"
                 type={showLegacySecretKey ? "text" : "password"}
+                autoComplete="new-password"
                 value={secretKey}
                 onChange={(e) => setSecretKey(e.target.value)}
                 className={`${inputClass} pr-8`}
@@ -1248,7 +1320,9 @@ export default function WebstoreForm({
             <label className={labelClass}>Client Secret</label>
             <div className="relative w-full">
               <input aria-label="Client Secret"
+                name="webstore-sp-client-secret"
                 type={showSpClientSecret ? "text" : "password"}
+                autoComplete="new-password"
                 value={spClientSecret}
                 onChange={(e) => setSpClientSecret(e.target.value)}
                 className={`${inputClass} pr-8`}
@@ -1302,7 +1376,9 @@ export default function WebstoreForm({
             <label className={labelClass}>AWS Secret Key</label>
             <div className="relative w-full">
               <input aria-label="AWS Secret Key"
+                name="webstore-sp-aws-secret-key"
                 type={showSpAwsSecretKey ? "text" : "password"}
+                autoComplete="new-password"
                 value={spAwsSecretKey}
                 onChange={(e) => setSpAwsSecretKey(e.target.value)}
                 className={`${inputClass} pr-8`}

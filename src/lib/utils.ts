@@ -20,12 +20,21 @@ export function getMediaUrl(url?: string | null): string {
     trimmed.startsWith("data:") ||
     trimmed.startsWith("blob:") ||
     trimmed.startsWith("http://") ||
-    trimmed.startsWith("https://")
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("/image/")
   ) {
     return trimmed;
   }
-  const backend = process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:5000";
-  return `${backend.replace(/\/$/, "")}${trimmed.startsWith("/") ? "" : "/"}${trimmed}`;
+  const normalizedPath = trimmed.startsWith("/mnt/qnap-vms/company-media/")
+    ? `/uploads/company-media/${trimmed.slice("/mnt/qnap-vms/company-media/".length)}`
+    : trimmed;
+  const backend =
+    process.env.NEXT_PUBLIC_SOCKET_URL ||
+    (process.env.NEXT_PUBLIC_API_URL
+      ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/v1\/?$/, "")
+      : "") ||
+    "http://localhost:5000";
+  return `${backend.replace(/\/$/, "")}${normalizedPath.startsWith("/") ? "" : "/"}${normalizedPath}`;
 }
 
 /**

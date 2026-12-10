@@ -124,6 +124,12 @@ export default function UploadRequestedPOPage() {
   }, [carouselVersion]);
 
   const handleSelectStore = (store: Webstore) => {
+    if (store.isActive === false) {
+      toast.error(
+        `"${store.storeName}" webstore is inactive. Please activate it in Settings > Webstore to generate POs.`
+      );
+      return;
+    }
     setPoNumber("");
     if (selectedStore?.id === store.id) {
       // Deselect store
@@ -168,14 +174,20 @@ export default function UploadRequestedPOPage() {
           latestDates={latestDatesMap}
         >
           {selectedStore && (
-            <POUploadPanel
-              selectedStore={selectedStore}
-              onPoUploaded={handlePoUploaded}
-              poNumber={poNumber}
-              setPoNumber={setPoNumber}
-              poDate={poDate}
-              setPoDate={setPoDate}
-            />
+            selectedStore.isActive === false ? (
+              <div className="rounded-2xl border border-rose-200 bg-rose-50/80 dark:border-rose-500/30 dark:bg-rose-500/10 p-4 text-center text-xs font-semibold text-rose-700 dark:text-rose-300">
+                &ldquo;{selectedStore.storeName}&rdquo; webstore is inactive. Please activate it in Settings &gt; Webstore to generate POs.
+              </div>
+            ) : (
+              <POUploadPanel
+                selectedStore={selectedStore}
+                onPoUploaded={handlePoUploaded}
+                poNumber={poNumber}
+                setPoNumber={setPoNumber}
+                poDate={poDate}
+                setPoDate={setPoDate}
+              />
+            )
           )}
         </StoreCarousel>
 

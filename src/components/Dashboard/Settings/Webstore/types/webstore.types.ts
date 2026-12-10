@@ -6,6 +6,7 @@ export interface Webstore {
   code: number;
   marketplaceName: string;
   marketplaceLogo?: string | null;
+  marketplaceAvtar?: string | null;
   storeName: string;
   parentOrChild: "Parent" | "Child" | string;
   registeredEmail?: string | null;
@@ -79,6 +80,9 @@ export interface MarketPlaceAllInfo {
   marketplacename: string;
   displayOrder: number;
   logo?: string | null;
+  logoUrl?: string | null;
+  avtar?: string | null;
+  avtarUrl?: string | null;
   billTo?: string | null;
   address1?: string | null;
   address2?: string | null;

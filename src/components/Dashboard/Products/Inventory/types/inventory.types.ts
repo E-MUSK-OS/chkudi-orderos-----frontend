@@ -1,6 +1,7 @@
 export interface Inventory {
   id: string;
 
+  totalStock?: number;
   availableStock: number;
   reservedStock: number;
   incomingStock: number;

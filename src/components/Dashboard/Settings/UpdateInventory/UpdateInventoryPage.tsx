@@ -13,9 +13,9 @@ import {
   AlertTriangle,
   Copy,
   Palette,
-  Ruler,
   Search,
   Trash2,
+  Upload,
   Warehouse,
   X,
   Minus,
@@ -32,6 +32,7 @@ import { useAllProductVariants } from "@/components/Dashboard/Products/ManagePro
 import {
   useInventories,
   useAdjustInventory,
+  useUploadCurrentStock,
 } from "@/components/Dashboard/Products/Inventory/hooks/useInventories";
 import type { Inventory } from "@/components/Dashboard/Products/Inventory/types/inventory.types";
 import type { Product } from "@/components/Dashboard/Products/ManageProducts/types/product.types";
@@ -57,6 +58,7 @@ interface InventoryRow {
   productName: string;
   color: string;
   size: string;
+  totalStock: number;
   currentStock: number;
 }
 
@@ -121,6 +123,8 @@ export default function UpdateInventoryPage() {
   });
 
   const adjustInventoryMutation = useAdjustInventory();
+  const uploadCurrentStockMutation = useUploadCurrentStock();
+  const uploadFileInputRef = useRef<HTMLInputElement>(null);
 
   const variants: VariantWithProduct[] = useMemo(
     () =>
@@ -137,6 +141,23 @@ export default function UpdateInventoryPage() {
         : [],
     [inventoriesRes]
   );
+
+  // Instant stock overrides applied right after an adjustment, before the
+  // invalidated query refetch lands, so the UI never flashes old stock.
+  const [stockOverrides, setStockOverrides] = useState<Record<string, number>>({});
+
+  // Once a fresh server response arrives, its numbers are authoritative —
+  // drop the local overrides (the refetch happens right after an adjustment,
+  // and it already contains the updated stock).
+  const inventoriesResRef = useRef(inventoriesRes);
+  useEffect(() => {
+    if (inventoriesResRef.current !== inventoriesRes) {
+      inventoriesResRef.current = inventoriesRes;
+      setStockOverrides((prev) =>
+        Object.keys(prev).length > 0 ? {} : prev
+      );
+    }
+  }, [inventoriesRes]);
 
   // Map productVariantId -> inventory record for the active/selected warehouse
   const inventoryByVariantId = useMemo(() => {
@@ -161,6 +182,10 @@ export default function UpdateInventoryPage() {
       const inv = inventoryByVariantId.get(variant.id);
       const colorVal = getColorValue(variant, variant.product) || "--";
       const sizeVal = getSizeValue(variant, variant.product) || "--";
+      const avail = typeof inv?.availableStock === "number" ? inv.availableStock : 0;
+      const total = typeof inv?.totalStock === "number" ? inv.totalStock : avail;
+      const override = stockOverrides[variant.id];
+      const currentStock = override !== undefined ? override : avail;
       map.set(variant.id, {
         variantId: variant.id,
         productId: variant.productId || variant.product?.id || "",
@@ -174,11 +199,12 @@ export default function UpdateInventoryPage() {
         productName: variant.product?.productName || variant.product?.masterSku || "--",
         color: colorVal,
         size: sizeVal,
-        currentStock: typeof inv?.availableStock === "number" ? inv.availableStock : 0,
+        totalStock: total,
+        currentStock,
       });
     }
     return map;
-  }, [variants, inventoryByVariantId]);
+  }, [variants, inventoryByVariantId, stockOverrides]);
 
   // Group all variants by Master SKU / productId
   const variantsByMasterKey = useMemo(() => {
@@ -192,6 +218,82 @@ export default function UpdateInventoryPage() {
     }
     return map;
   }, [rowByVariantId]);
+
+  const handleUploadCurrentStock = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const resetInput = () => {
+      if (uploadFileInputRef.current) {
+        uploadFileInputRef.current.value = "";
+      }
+    };
+
+    const allowedExts = [".xlsx", ".xls", ".csv", ".xlsm", ".xlsb", ".ods"];
+    const lowerName = file.name.toLowerCase();
+    if (!allowedExts.some((ext) => lowerName.endsWith(ext))) {
+      toast.error(
+        "Only Excel (.xlsx, .xls, .xlsm, .xlsb, .ods) and CSV (.csv) files are allowed."
+      );
+      resetInput();
+      return;
+    }
+
+    try {
+      const buffer = await file.arrayBuffer();
+      const workbook = XLSX.read(buffer, { type: "array" });
+      const firstSheetName = workbook.SheetNames?.[0];
+      if (!firstSheetName) {
+        toast.error("Uploaded Excel file has no sheets.");
+        resetInput();
+        return;
+      }
+
+      const sheet = workbook.Sheets[firstSheetName];
+      const matrix = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
+        header: 1,
+        defval: "",
+      });
+      const headerRow = (matrix[0] || []).map((cell) =>
+        String(cell ?? "").trim()
+      );
+      const requiredCols = [
+        "MarketplaceName",
+        "GrandParentProductSKU",
+        "ProductSKU",
+        "MarketplaceASIN",
+        "MarketplaceReservedCurrentStock",
+        "BoxPOScanPendingUnits",
+      ];
+      const missingCols = requiredCols.filter(
+        (col) => !headerRow.includes(col)
+      );
+      if (missingCols.length > 0) {
+        toast.error(
+          `Invalid Excel format. Missing: ${missingCols.join(", ")}`
+        );
+        resetInput();
+        return;
+      }
+
+      const res = await uploadCurrentStockMutation.mutateAsync({
+        file,
+        warehouseId: effectiveWarehouseId,
+      });
+
+      if (res?.data?.unmatchedAsins?.length > 0) {
+        toast.info(
+          `${res.data.unmatchedAsins.length} MarketplaceASIN value(s) did not match any variant.`
+        );
+      }
+    } catch {
+      // Mutation onError handles API errors; invalid workbook parse falls through here
+    } finally {
+      resetInput();
+    }
+  };
 
   const handleDownloadInventoryExcel = useCallback(() => {
     const allRows = Array.from(rowByVariantId.values()).sort((a, b) =>
@@ -215,7 +317,7 @@ export default function UpdateInventoryPage() {
         "Product Master SKU": row.masterSku,
         "Variant SKU": row.sku,
         ASIN: row.asin,
-        "Current Stock": row.currentStock,
+        "Current Stock": row.totalStock,
         Stock: row.currentStock + reservedStock,
         "Warehouse Name": row.warehouseName === "Default" ? activeWarehouseName : row.warehouseName,
       };
@@ -429,8 +531,8 @@ export default function UpdateInventoryPage() {
       setScannedVariantIds(groupIds);
 
       const first = matches[0];
-      const firstGroupKey = `${(first.productId || first.masterSku || "").trim()}::${(first.color || "--").trim().toLowerCase()}`;
-      setSelectedColorKey(firstGroupKey);
+      const firstGroupKey = `${(first.productId || first.masterSku || "").trim()}::${(first.size || "--").trim().toLowerCase()}`;
+      setSelectedSizeKey(firstGroupKey);
 
       setFeedback({
         type: "success",
@@ -518,7 +620,7 @@ export default function UpdateInventoryPage() {
   };
 
   const setDraftNumber = (row: InventoryRow, nextVal: number) => {
-    const clamped = Math.max(0, Math.floor(nextVal));
+    const clamped = Math.min(row.totalStock, Math.max(0, Math.floor(nextVal)));
     setStockDrafts((prev) => ({
       ...prev,
       [row.variantId]: String(clamped),
@@ -531,12 +633,32 @@ export default function UpdateInventoryPage() {
     });
   };
 
+  const handleStockInputChange = (row: InventoryRow, rawValue: string) => {
+    if (rawValue !== "") {
+      const parsed = Number(rawValue);
+      if (Number.isFinite(parsed) && parsed > row.totalStock) {
+        toast.error(`Stock cannot exceed Current Stock (${row.totalStock}).`);
+        setDraftNumber(row, row.totalStock);
+        return;
+      }
+    }
+    setStockDrafts((prev) => ({
+      ...prev,
+      [row.variantId]: rawValue,
+    }));
+  };
+
   const handleDoneRow = async (row: InventoryRow) => {
     const rawDraft = getDraftValue(row).trim();
     const targetStock = Number(rawDraft);
 
     if (!Number.isFinite(targetStock) || targetStock < 0 || !Number.isInteger(targetStock)) {
       toast.error("Please enter a valid whole number for stock.");
+      return;
+    }
+
+    if (targetStock > row.totalStock) {
+      toast.error(`Stock cannot exceed Current Stock (${row.totalStock}).`);
       return;
     }
 
@@ -571,9 +693,32 @@ export default function UpdateInventoryPage() {
         delete copy[row.variantId];
         return copy;
       });
+      // Show the new stock immediately, before the refetch lands
+      setStockOverrides((prev) => ({
+        ...prev,
+        [row.variantId]: targetStock,
+      }));
     } finally {
       setUpdatingVariantId(null);
     }
+  };
+
+  const getActionButtonClass = (
+    isDone: boolean,
+    hasChanged: boolean,
+    isUpdating: boolean,
+    isMobile: boolean
+  ) => {
+    const sizeLayout = isMobile
+      ? "w-full h-10 sm:h-11 rounded-2xl px-4"
+      : "h-8 w-28 rounded-xl px-3";
+    const stateStyle = isUpdating
+      ? "bg-[#E8C16D]/80 text-[#0A0E1A] dark:bg-[#F5C451]/80 dark:text-[#0A0E1A] opacity-85 cursor-wait"
+      : isDone && !hasChanged
+      ? "bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border dark:border-emerald-500/40"
+      : "bg-[#E8C16D] text-[#0A0E1A] hover:bg-[#d4af5a] dark:bg-[#F5C451] dark:text-[#0A0E1A] dark:hover:bg-[#E8C16D] shadow-xs";
+
+    return `${sizeLayout} text-xs font-bold transition active:scale-[0.98] cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap ${stateStyle}`;
   };
 
   // Only show scanned rows in the table, always hydrated with latest stock
@@ -583,12 +728,12 @@ export default function UpdateInventoryPage() {
       .filter((row): row is InventoryRow => !!row);
   }, [scannedVariantIds, rowByVariantId]);
 
-  // Group scanned rows by Master SKU + Color so table shows one row per color
-  const colorGroups = useMemo(() => {
+  // Group scanned rows by Master SKU + Size so tabs group by size
+  const sizeGroups = useMemo(() => {
     const groups: {
       groupKey: string;
       masterSku: string;
-      color: string;
+      size: string;
       items: InventoryRow[];
       totalCurrentStock: number;
       hasScannedMatch: boolean;
@@ -597,8 +742,8 @@ export default function UpdateInventoryPage() {
 
     for (const row of scannedRows) {
       const masterPart = (row.productId || row.masterSku || "").trim();
-      const colorPart = (row.color || "--").trim().toLowerCase();
-      const groupKey = `${masterPart}::${colorPart}`;
+      const sizePart = (row.size || "--").trim().toLowerCase();
+      const groupKey = `${masterPart}::${sizePart}`;
       const isDirectMatch = highlightedVariantIds.includes(row.variantId);
 
       const existingIdx = indexByKey.get(groupKey);
@@ -611,7 +756,7 @@ export default function UpdateInventoryPage() {
         groups.push({
           groupKey,
           masterSku: row.masterSku,
-          color: row.color,
+          size: row.size,
           items: [row],
           totalCurrentStock: row.currentStock,
           hasScannedMatch: isDirectMatch,
@@ -621,7 +766,7 @@ export default function UpdateInventoryPage() {
     return groups;
   }, [scannedRows, highlightedVariantIds]);
 
-  const [selectedColorKey, setSelectedColorKey] = useState<string>("");
+  const [selectedSizeKey, setSelectedSizeKey] = useState<string>("");
   const [catalogPage, setCatalogPage] = useState(1);
   const [catalogPageSize, setCatalogPageSize] = useState(10);
 
@@ -648,12 +793,12 @@ export default function UpdateInventoryPage() {
     return allCatalogRows.slice(start, start + catalogPageSize);
   }, [allCatalogRows, safeCatalogPage, catalogPageSize]);
 
-  const activeColorGroup = useMemo(() => {
-    if (colorGroups.length === 0) return null;
+  const activeSizeGroup = useMemo(() => {
+    if (sizeGroups.length === 0) return null;
     return (
-      colorGroups.find((g) => g.groupKey === selectedColorKey) || colorGroups[0]
+      sizeGroups.find((g) => g.groupKey === selectedSizeKey) || sizeGroups[0]
     );
-  }, [colorGroups, selectedColorKey]);
+  }, [sizeGroups, selectedSizeKey]);
 
   const isLoading = isLoadingVariants || isLoadingInventories;
 
@@ -681,6 +826,31 @@ export default function UpdateInventoryPage() {
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0">
+              <input
+                ref={uploadFileInputRef}
+                type="file"
+                accept=".xlsx,.xls,.csv,.xlsm,.xlsb,.ods,text/csv,application/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+                onChange={handleUploadCurrentStock}
+                className="hidden"
+                aria-label="Upload Current Stock Excel or CSV"
+              />
+              <button
+                type="button"
+                onClick={() => uploadFileInputRef.current?.click()}
+                disabled={
+                  isLoadingVariants ||
+                  isLoadingInventories ||
+                  uploadCurrentStockMutation.isPending
+                }
+                className="inline-flex w-full sm:w-auto h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-4 py-2 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs disabled:opacity-50 whitespace-nowrap"
+                title="Upload Excel to update Current Stock"
+              >
+                <Upload className="h-4 w-4 shrink-0" />
+                <span>
+                  {uploadCurrentStockMutation.isPending ? "Uploading..." : "Upload"}
+                </span>
+              </button>
+
               <button
                 type="button"
                 onClick={handleDownloadInventoryExcel}
@@ -808,7 +978,7 @@ export default function UpdateInventoryPage() {
           )}
         </section>
 
-        {/* Full-Width Inventory Section: Scanned Color Tabs OR Before-Scan Table */}
+        {/* Full-Width Inventory Section: Scanned Size Tabs OR Before-Scan Table */}
         <section className="w-full lg:flex-1 lg:min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-[#E7E0D2] dark:border-white/[0.08]">
             <div className="flex items-center gap-2">
@@ -817,7 +987,7 @@ export default function UpdateInventoryPage() {
               </h2>
               <span className="rounded-full bg-[#FFF9EC] dark:bg-[#F5C451]/15 border border-[#E8C16D]/40 dark:border-[#F5C451]/30 px-2.5 py-0.5 text-xs font-bold text-[#B88728] dark:text-[#F5C451]">
                 {scannedRows.length > 0
-                  ? `${colorGroups.length} ${colorGroups.length === 1 ? "Color" : "Colors"}`
+                  ? `${sizeGroups.length} ${sizeGroups.length === 1 ? "Size" : "Sizes"}`
                   : `${allCatalogRows.length}`}
               </span>
             </div>
@@ -828,7 +998,7 @@ export default function UpdateInventoryPage() {
                 onClick={() => {
                   setScannedVariantIds([]);
                   setHighlightedVariantIds([]);
-                  setSelectedColorKey("");
+                  setSelectedSizeKey("");
                   setStockDrafts({});
                   setDoneVariantIds({});
                   setFeedback(null);
@@ -843,7 +1013,7 @@ export default function UpdateInventoryPage() {
             )}
           </div>
 
-          {colorGroups.length === 0 || !activeColorGroup ? (
+          {sizeGroups.length === 0 || !activeSizeGroup ? (
             isLoading ? (
               <div className="p-8 sm:p-12 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 Loading product catalog...
@@ -927,44 +1097,16 @@ export default function UpdateInventoryPage() {
                             <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                               Current Stock
                             </span>
-                            <div className="flex items-center justify-between rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FFFDF5] dark:bg-[#131926] overflow-hidden">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setDraftNumber(
-                                    row,
-                                    (Number.isFinite(draftNum) ? draftNum : row.currentStock) - 1
-                                  )
-                                }
-                                className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
-                              >
-                                <Minus className="h-3.5 w-3.5" />
-                              </button>
-                              <input aria-label="Enter number"
+                            <div className="flex items-center justify-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] overflow-hidden opacity-80">
+                              <input
+                                aria-label="Current Stock"
                                 type="number"
-                                min={0}
-                                step={1}
-                                value={draftStr}
-                                onChange={(e) =>
-                                  setStockDrafts((prev) => ({
-                                    ...prev,
-                                    [row.variantId]: e.target.value,
-                                  }))
-                                }
-                                className="h-10 sm:h-11 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
+                                value={row.totalStock}
+                                disabled
+                                readOnly
+                                tabIndex={-1}
+                                className="h-10 sm:h-11 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-slate-600 dark:text-slate-300 outline-none cursor-not-allowed select-none"
                               />
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setDraftNumber(
-                                    row,
-                                    (Number.isFinite(draftNum) ? draftNum : row.currentStock) + 1
-                                  )
-                                }
-                                className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
-                              >
-                                <Plus className="h-3.5 w-3.5" />
-                              </button>
                             </div>
                           </div>
 
@@ -988,14 +1130,10 @@ export default function UpdateInventoryPage() {
                               <input aria-label="Enter number"
                                 type="number"
                                 min={0}
+                                max={row.totalStock}
                                 step={1}
                                 value={draftStr}
-                                onChange={(e) =>
-                                  setStockDrafts((prev) => ({
-                                    ...prev,
-                                    [row.variantId]: e.target.value,
-                                  }))
-                                }
+                                onChange={(e) => handleStockInputChange(row, e.target.value)}
                                 className="h-10 sm:h-11 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
                               />
                               <button
@@ -1019,13 +1157,7 @@ export default function UpdateInventoryPage() {
                           type="button"
                           onClick={() => handleDoneRow(row)}
                           disabled={isUpdating}
-                          className={`w-full h-10 sm:h-11 rounded-2xl px-4 text-xs font-bold transition active:scale-[0.98] cursor-pointer inline-flex items-center justify-center gap-1.5 ${
-                            isDone && !hasChanged
-                              ? "bg-emerald-600 text-white"
-                              : hasChanged
-                              ? "bg-[#E8C16D] text-[#0A0E1A] hover:bg-[#d4af5a]"
-                              : "bg-[#0A0E1A] dark:bg-white/[0.1] text-white hover:opacity-90"
-                          }`}
+                          className={getActionButtonClass(isDone, hasChanged, isUpdating, true)}
                         >
                           <Check className="h-4 w-4" />
                           <span>
@@ -1148,44 +1280,16 @@ export default function UpdateInventoryPage() {
                               </div>
                             </td>
                             <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
-                              <div className="inline-flex items-center justify-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FFFDF5] dark:bg-[#131926] overflow-hidden">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setDraftNumber(
-                                      row,
-                                      (Number.isFinite(draftNum) ? draftNum : row.currentStock) - 1
-                                    )
-                                  }
-                                  className="h-8 w-8 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
-                                >
-                                  <Minus className="h-3.5 w-3.5" />
-                                </button>
-                                <input aria-label="Enter number"
+                              <div className="inline-flex items-center justify-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] overflow-hidden opacity-80">
+                                <input
+                                  aria-label="Current Stock"
                                   type="number"
-                                  min={0}
-                                  step={1}
-                                  value={draftStr}
-                                  onChange={(e) =>
-                                    setStockDrafts((prev) => ({
-                                      ...prev,
-                                      [row.variantId]: e.target.value,
-                                    }))
-                                  }
-                                  className="h-8 w-16 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
+                                  value={row.totalStock}
+                                  disabled
+                                  readOnly
+                                  tabIndex={-1}
+                                  className="h-8 w-20 bg-transparent text-center font-sans text-sm font-bold text-slate-600 dark:text-slate-300 outline-none cursor-not-allowed select-none"
                                 />
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setDraftNumber(
-                                      row,
-                                      (Number.isFinite(draftNum) ? draftNum : row.currentStock) + 1
-                                    )
-                                  }
-                                  className="h-8 w-8 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
-                                >
-                                  <Plus className="h-3.5 w-3.5" />
-                                </button>
                               </div>
                             </td>
                             <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
@@ -1206,14 +1310,10 @@ export default function UpdateInventoryPage() {
                                   <input aria-label="Enter number"
                                     type="number"
                                     min={0}
+                                    max={row.totalStock}
                                     step={1}
                                     value={draftStr}
-                                    onChange={(e) =>
-                                      setStockDrafts((prev) => ({
-                                        ...prev,
-                                        [row.variantId]: e.target.value,
-                                      }))
-                                    }
+                                    onChange={(e) => handleStockInputChange(row, e.target.value)}
                                     className="h-8 w-16 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
                                   />
                                   <button
@@ -1241,13 +1341,7 @@ export default function UpdateInventoryPage() {
                                 type="button"
                                 onClick={() => handleDoneRow(row)}
                                 disabled={isUpdating}
-                                className={`h-8 rounded-xl px-3.5 text-xs font-bold transition active:scale-[0.98] cursor-pointer inline-flex items-center justify-center gap-1.5 ${
-                                  isDone && !hasChanged
-                                    ? "bg-emerald-600 text-white"
-                                    : hasChanged
-                                    ? "bg-[#E8C16D] text-[#0A0E1A] hover:bg-[#d4af5a]"
-                                    : "bg-[#0A0E1A] dark:bg-white/[0.1] text-white hover:opacity-90"
-                                }`}
+                                className={getActionButtonClass(isDone, hasChanged, isUpdating, false)}
                               >
                                 <Check className="h-3.5 w-3.5" />
                                 <span>
@@ -1287,28 +1381,22 @@ export default function UpdateInventoryPage() {
             )
           ) : (
             <>
-              {/* Color Tabs Bar */}
+              {/* Size Tabs Bar */}
               <div className="flex flex-wrap items-center gap-2 px-4 sm:px-6 py-3 border-b border-[#E7E0D2] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#0B101B]">
-                {colorGroups.map((group) => {
-                  const isActive = group.groupKey === activeColorGroup.groupKey;
+                {sizeGroups.map((group) => {
+                  const isActive = group.groupKey === activeSizeGroup.groupKey;
                   return (
                     <button
                       key={group.groupKey}
                       type="button"
-                      onClick={() => setSelectedColorKey(group.groupKey)}
+                      onClick={() => setSelectedSizeKey(group.groupKey)}
                       className={`inline-flex items-center gap-2 shrink-0 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold border transition cursor-pointer ${
                         isActive
                           ? "bg-[#E8C16D] border-[#d4af5a] text-[#0A0E1A] shadow-xs"
                           : "bg-white dark:bg-[#131926] border-[#E7E0D2] dark:border-white/[0.08] text-slate-700 dark:text-slate-200 hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06]"
                       }`}
                     >
-                      {group.color !== "--" && (
-                        <span
-                          className="h-3.5 w-3.5 rounded-full border border-black/20 dark:border-white/25 shrink-0"
-                          style={{ backgroundColor: getColorHex(group.color) }}
-                        />
-                      )}
-                      <span>{group.color}</span>
+                      <span>{group.size}</span>
                       <span
                         className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
                           isActive
@@ -1323,19 +1411,19 @@ export default function UpdateInventoryPage() {
                 })}
               </div>
 
-              {/* Active Color Meta Strip */}
+              {/* Active Size Meta Strip */}
               <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-[#FFFDF8] dark:bg-[#0D1320] border-b border-[#EAE4D8]/80 dark:border-white/[0.06] text-xs">
                 <div className="font-mono font-bold text-[#0A0E1A] dark:text-white">
-                  Master SKU: <span className="text-[#B88728] dark:text-[#F5C451]">{activeColorGroup.masterSku}</span>
+                  Master SKU: <span className="text-[#B88728] dark:text-[#F5C451]">{activeSizeGroup.masterSku}</span>
                 </div>
                 <div className="text-slate-500 dark:text-slate-400">
-                  Color Total Stock: <strong className="font-mono text-[#0A0E1A] dark:text-white">{activeColorGroup.totalCurrentStock}</strong>
+                  Size Total Stock: <strong className="font-mono text-[#0A0E1A] dark:text-white">{activeSizeGroup.totalCurrentStock}</strong>
                 </div>
               </div>
 
               {/* Mobile Card List (< md) */}
               <div className="divide-y divide-[#E7E0D2]/70 dark:divide-white/[0.06] md:hidden">
-                {activeColorGroup.items.map((row) => {
+                {activeSizeGroup.items.map((row) => {
                   const isHighlighted = highlightedVariantIds.includes(row.variantId);
                   const draftStr = getDraftValue(row);
                   const draftNum = Number(draftStr);
@@ -1353,9 +1441,16 @@ export default function UpdateInventoryPage() {
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="inline-flex items-center gap-1 rounded-lg border border-[#E8C16D]/40 dark:border-[#F5C451]/30 bg-[#FFF9EC] dark:bg-[#F5C451]/10 px-2.5 py-0.5 text-xs font-bold text-[#B88728] dark:text-[#F5C451]">
-                            <Ruler className="h-3 w-3" />
-                            <span>{row.size}</span>
+                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E8C16D]/40 dark:border-[#F5C451]/30 bg-[#FFF9EC] dark:bg-[#F5C451]/10 px-2.5 py-0.5 text-xs font-bold text-[#B88728] dark:text-[#F5C451]">
+                            {row.color !== "--" ? (
+                              <span
+                                className="h-2.5 w-2.5 rounded-full border border-black/20 dark:border-white/25 shrink-0"
+                                style={{ backgroundColor: getColorHex(row.color) }}
+                              />
+                            ) : (
+                              <Palette className="h-3 w-3" />
+                            )}
+                            <span>{row.color}</span>
                           </span>
                           <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                             Master: <span className="text-xs font-bold text-[#0A0E1A] dark:text-white">{row.masterSku}</span>
@@ -1418,38 +1513,16 @@ export default function UpdateInventoryPage() {
                           <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             Current Stock
                           </span>
-                          <div className="flex items-center justify-between rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#131926] overflow-hidden">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setDraftNumber(row, (Number.isFinite(draftNum) ? draftNum : row.currentStock) - 1)
-                              }
-                              className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
-                            >
-                              <Minus className="h-3.5 w-3.5" />
-                            </button>
-                            <input aria-label="Enter number"
+                          <div className="flex items-center justify-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] overflow-hidden opacity-80">
+                            <input
+                              aria-label="Current Stock"
                               type="number"
-                              min={0}
-                              step={1}
-                              value={draftStr}
-                              onChange={(e) => {
-                                setStockDrafts((prev) => ({
-                                  ...prev,
-                                  [row.variantId]: e.target.value,
-                                }));
-                              }}
-                              className="h-10 sm:h-11 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
+                              value={row.totalStock}
+                              disabled
+                              readOnly
+                              tabIndex={-1}
+                              className="h-10 sm:h-11 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-slate-600 dark:text-slate-300 outline-none cursor-not-allowed select-none"
                             />
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setDraftNumber(row, (Number.isFinite(draftNum) ? draftNum : row.currentStock) + 1)
-                              }
-                              className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer shrink-0"
-                            >
-                              <Plus className="h-3.5 w-3.5" />
-                            </button>
                           </div>
                         </div>
 
@@ -1470,14 +1543,10 @@ export default function UpdateInventoryPage() {
                             <input aria-label="Enter number"
                               type="number"
                               min={0}
+                              max={row.totalStock}
                               step={1}
                               value={draftStr}
-                              onChange={(e) => {
-                                setStockDrafts((prev) => ({
-                                  ...prev,
-                                  [row.variantId]: e.target.value,
-                                }));
-                              }}
+                              onChange={(e) => handleStockInputChange(row, e.target.value)}
                               className="h-10 sm:h-11 w-full min-w-0 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
                             />
                             <button
@@ -1498,13 +1567,7 @@ export default function UpdateInventoryPage() {
                         type="button"
                         onClick={() => handleDoneRow(row)}
                         disabled={isUpdating}
-                        className={`w-full h-10 sm:h-11 rounded-2xl px-4 text-xs font-bold transition active:scale-[0.98] cursor-pointer inline-flex items-center justify-center gap-1.5 ${
-                          isDone && !hasChanged
-                            ? "bg-emerald-600 text-white"
-                            : hasChanged
-                            ? "bg-[#E8C16D] text-[#0A0E1A] hover:bg-[#d4af5a]"
-                            : "bg-[#0A0E1A] dark:bg-white/[0.1] text-white hover:opacity-90"
-                        }`}
+                        className={getActionButtonClass(isDone, hasChanged, isUpdating, true)}
                       >
                         <Check className="h-4 w-4" />
                         <span>
@@ -1525,7 +1588,7 @@ export default function UpdateInventoryPage() {
                   <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
  <tr>
  <th className="px-4 py-2.5 sm:py-3 w-14 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">No.</th>
- <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Size</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Color</th>
  <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">ASIN</th>
  <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Variant SKU</th>
  <th className="px-4 py-2.5 sm:py-3 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">Current Stock</th>
@@ -1534,7 +1597,7 @@ export default function UpdateInventoryPage() {
  </tr>
  </thead>
                   <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
-                    {activeColorGroup.items.map((row, idx) => {
+                    {activeSizeGroup.items.map((row, idx) => {
                       const isHighlighted = highlightedVariantIds.includes(row.variantId);
                       const draftStr = getDraftValue(row);
                       const draftNum = Number(draftStr);
@@ -1557,8 +1620,14 @@ export default function UpdateInventoryPage() {
                           </td>
 
                           <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
-                            <span className="inline-flex items-center justify-center rounded-lg border border-[#E8C16D]/40 dark:border-[#F5C451]/30 bg-[#FFF9EC] dark:bg-[#F5C451]/10 px-2.5 py-0.5 text-xs font-bold text-[#B88728] dark:text-[#F5C451]">
-                              {row.size}
+                            <span className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E8C16D]/40 dark:border-[#F5C451]/30 bg-[#FFF9EC] dark:bg-[#F5C451]/10 px-2.5 py-0.5 text-xs font-bold text-[#B88728] dark:text-[#F5C451]">
+                              {row.color !== "--" && (
+                                <span
+                                  className="h-2.5 w-2.5 rounded-full border border-black/20 dark:border-white/25 shrink-0"
+                                  style={{ backgroundColor: getColorHex(row.color) }}
+                                />
+                              )}
+                              <span>{row.color}</span>
                             </span>
                           </td>
 
@@ -1621,47 +1690,17 @@ export default function UpdateInventoryPage() {
                           </td>
 
                           <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
-                            <div className="inline-flex items-center justify-start gap-2">
-                              <div className="inline-flex items-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#131926] overflow-hidden">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setDraftNumber(
-                                      row,
-                                      (Number.isFinite(draftNum) ? draftNum : row.currentStock) - 1
-                                    )
-                                  }
-                                  className="h-8 w-8 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
-                                  title="Decrease current stock"
-                                >
-                                  <Minus className="h-3.5 w-3.5" />
-                                </button>
-                                <input aria-label="Enter number"
+                            <div className="inline-flex items-center justify-start">
+                              <div className="inline-flex items-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] overflow-hidden opacity-80">
+                                <input
+                                  aria-label="Current Stock"
                                   type="number"
-                                  min={0}
-                                  step={1}
-                                  value={draftStr}
-                                  onChange={(e) =>
-                                    setStockDrafts((prev) => ({
-                                      ...prev,
-                                      [row.variantId]: e.target.value,
-                                    }))
-                                  }
-                                  className="h-8 w-16 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
+                                  value={row.totalStock}
+                                  disabled
+                                  readOnly
+                                  tabIndex={-1}
+                                  className="h-8 w-20 bg-transparent text-center font-sans text-sm font-bold text-slate-600 dark:text-slate-300 outline-none cursor-not-allowed select-none"
                                 />
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setDraftNumber(
-                                      row,
-                                      (Number.isFinite(draftNum) ? draftNum : row.currentStock) + 1
-                                    )
-                                  }
-                                  className="h-8 w-8 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
-                                  title="Increase current stock"
-                                >
-                                  <Plus className="h-3.5 w-3.5" />
-                                </button>
                               </div>
                             </div>
                           </td>
@@ -1685,14 +1724,10 @@ export default function UpdateInventoryPage() {
                                 <input aria-label="Enter number"
                                   type="number"
                                   min={0}
+                                  max={row.totalStock}
                                   step={1}
                                   value={draftStr}
-                                  onChange={(e) =>
-                                    setStockDrafts((prev) => ({
-                                      ...prev,
-                                      [row.variantId]: e.target.value,
-                                    }))
-                                  }
+                                  onChange={(e) => handleStockInputChange(row, e.target.value)}
                                   className="h-8 w-16 bg-transparent text-center font-sans text-sm font-bold text-[#0A0E1A] dark:text-white outline-none"
                                 />
                                 <button
@@ -1723,13 +1758,7 @@ export default function UpdateInventoryPage() {
                                 type="button"
                                 onClick={() => handleDoneRow(row)}
                                 disabled={isUpdating}
-                                className={`h-8 rounded-xl px-3.5 text-xs font-bold transition active:scale-[0.98] cursor-pointer inline-flex items-center gap-1.5 ${
-                                  isDone && !hasChanged
-                                    ? "bg-emerald-600 text-white"
-                                    : hasChanged
-                                    ? "bg-[#E8C16D] text-[#0A0E1A] hover:bg-[#d4af5a]"
-                                    : "bg-[#0A0E1A] dark:bg-white/[0.1] text-white hover:opacity-90"
-                                }`}
+                                className={getActionButtonClass(isDone, hasChanged, isUpdating, false)}
                               >
                                 <Check className="h-3.5 w-3.5" />
                                 <span>

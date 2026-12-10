@@ -85,6 +85,7 @@ export const PROFILE_SECTIONS: Record<ProfileKey, SectionConfig[]> = {
       title: "Update Product SKU, Master SKU, Name, Category, Size, HSN, GST, Brand, etc...",
       fields: [
         "SKU",
+        "Variant SKU",
         "Master SKU",
         "Name",
         "Marketplace",

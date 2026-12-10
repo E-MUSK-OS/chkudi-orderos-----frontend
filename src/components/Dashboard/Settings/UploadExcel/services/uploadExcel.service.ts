@@ -272,6 +272,7 @@ export async function handleDownloadBlankTemplate(profile: ProfileKey) {
           "Main Warehouse";
 
         sheet.columns = [
+          { header: "SKU*", key: "productSku", width: 25 },
           { header: "Variant SKU*", key: "sku", width: 25 },
           { header: "Master SKU*", key: "masterSku", width: 25 },
           { header: "Product Name*", key: "productName", width: 30 },
@@ -307,6 +308,7 @@ export async function handleDownloadBlankTemplate(profile: ProfileKey) {
         styleHeaderRow(sheet.getRow(1));
 
         const r1 = sheet.addRow({
+          productSku: "SHIRT-SLM-BLU",
           sku: "SHIRT-SLM-BLU-M",
           masterSku: "SHIRT-SLM-BLU",
           productName: "Men Slim Fit Cotton Shirt",
@@ -358,21 +360,21 @@ export async function handleDownloadBlankTemplate(profile: ProfileKey) {
           }
           for (let rowIdx = 2; rowIdx <= 200; rowIdx++) {
             if (catValues.length > 0) {
-              sheet.getCell(rowIdx, 5).dataValidation = {
+              sheet.getCell(rowIdx, 6).dataValidation = {
                 type: "list",
                 allowBlank: true,
                 formulae: [`DropdownOptions!$A$1:$A$${catValues.length}`],
               };
             }
             if (subCatValues.length > 0) {
-              sheet.getCell(rowIdx, 6).dataValidation = {
+              sheet.getCell(rowIdx, 7).dataValidation = {
                 type: "list",
                 allowBlank: true,
                 formulae: [`DropdownOptions!$B$1:$B$${subCatValues.length}`],
               };
             }
             if (whValues.length > 0) {
-              sheet.getCell(rowIdx, 20).dataValidation = {
+              sheet.getCell(rowIdx, 21).dataValidation = {
                 type: "list",
                 allowBlank: true,
                 formulae: [`DropdownOptions!$C$1:$C$${whValues.length}`],
@@ -716,9 +718,14 @@ export async function handleDownloadFilteredData({
         { header: "Rack Address", key: "rackAddress", width: 22 },
       ];
     } else {
-      columns = [idCol];
+      const isProductVariantOnly =
+        profile === "product" &&
+        selectedFields.some((f) => f.toLowerCase() === "variant sku") &&
+        !selectedFields.some((f) => f.toLowerCase() === "sku");
+
+      columns = isProductVariantOnly ? [] : [idCol];
       selectedFields.forEach((field) => {
-        if (field.toLowerCase() === idCol.header.toLowerCase().replace("*", "")) return;
+        if (!isProductVariantOnly && field.toLowerCase() === idCol.header.toLowerCase().replace("*", "")) return;
         columns.push({
           header: field,
           key: field.toLowerCase().replace(/[^a-z0-9]/g, "_"),
@@ -831,7 +838,9 @@ export async function handleDownloadFilteredData({
           if (filters.status === "ACTIVE") items = items.filter((p: any) => p.isActive !== false);
           else if (filters.status === "INACTIVE") items = items.filter((p: any) => p.isActive === false);
         }
-        items.slice(0, 50).forEach((p: any) => {
+        const hasVariantSkuCol = columns.some((c) => c.key === "variant_sku");
+
+        const appendProductRow = (p: any, variant?: any) => {
           const whMap = productWarehouseMap.get(p.id);
           let warehouseDisplay = "";
           let openingStockDisplay = p.openingStock || 0;
@@ -849,16 +858,30 @@ export async function handleDownloadFilteredData({
             }
           }
 
+          let variantColor = "";
+          let variantSize = "";
+          if (variant && Array.isArray(variant.attributes)) {
+            for (const attr of variant.attributes) {
+              const attrName = String(attr?.productAttribute?.attributeName || "").toLowerCase().trim();
+              if (attrName === "color" || attrName === "colour") {
+                variantColor = String(attr.attributeValue || "").trim();
+              } else if (attrName === "size") {
+                variantSize = String(attr.attributeValue || "").trim();
+              }
+            }
+          }
+
           const row = sheet.addRow({
             sku: p.sku || p.masterSku || "",
+            variant_sku: variant?.variantSku || p.variants?.[0]?.variantSku || "",
             master_sku: p.masterSku || "",
             name: p.productName || "",
             marketplace: Array.isArray(p.marketplace) ? p.marketplace.join(", ") : p.marketplace || "All",
             category: p.category || "",
             sub_category: p.subCategory || "",
             unit: p.unit || "",
-            color: Array.isArray(p.colors) ? p.colors.join(", ") : "",
-            size_list: p.sizeList || "",
+            color: variantColor || (Array.isArray(p.colors) ? p.colors.join(", ") : ""),
+            size_list: variantSize || p.sizeList || "",
             gender: Array.isArray(p.gender) ? p.gender.join(", ") : p.gender || "",
             hsn_code: p.hsnCode || "",
             gst__: p.gstRate || 0,
@@ -869,9 +892,9 @@ export async function handleDownloadFilteredData({
             product_points: p.productPoints ?? 1,
             is_paired: p.isPaired ? "Yes" : "No",
             availability: p.availability || "Public",
-            asin: p.asin || "",
-            fsn_code: p.fsnCode || "",
-            myntra_sku: p.myntraSku || "",
+            asin: variant?.asin || p.asin || "",
+            fsn_code: variant?.fsnCode || p.fsnCode || "",
+            myntra_sku: variant?.myntraSku || p.myntraSku || "",
             warehouse: warehouseDisplay,
             opening_stock: openingStockDisplay,
             minimum_stock: p.minimumStock ?? 0,
@@ -880,11 +903,19 @@ export async function handleDownloadFilteredData({
             dealer_rate: p.dealerRate || 0,
             retail_rate: p.retailRate || 0,
             mrp: p.mrp || 0,
-            rack_address: p.rackAddress || "",
-            rackAddress: p.rackAddress || "",
+            rack_address: variant?.rackAddress || p.rackAddress || "",
+            rackAddress: variant?.rackAddress || p.rackAddress || "",
           });
           row.height = 20;
           rowCount++;
+        };
+
+        items.slice(0, 50).forEach((p: any) => {
+          if (hasVariantSkuCol && Array.isArray(p.variants) && p.variants.length > 0) {
+            p.variants.forEach((v: any) => appendProductRow(p, v));
+          } else {
+            appendProductRow(p);
+          }
         });
       } else if (profile === "material") {
         const res = await materialService.getAll();

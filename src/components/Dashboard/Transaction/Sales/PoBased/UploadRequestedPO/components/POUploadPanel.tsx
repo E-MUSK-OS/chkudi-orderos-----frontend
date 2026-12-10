@@ -33,11 +33,24 @@ export default function POUploadPanel({
 
   // Trigger file selection dialog
   const handleBrowseClick = () => {
+    if (selectedStore.isActive === false) {
+      toast.error(
+        `"${selectedStore.storeName}" webstore is inactive. Please activate it in Settings > Webstore to generate POs.`
+      );
+      return;
+    }
     fileInputRef.current?.click();
   };
 
   // Handle file chosen -> parse and auto-save immediately
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (selectedStore.isActive === false) {
+      toast.error(
+        `"${selectedStore.storeName}" webstore is inactive. Please activate it in Settings > Webstore to generate POs.`
+      );
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
     const file = e.target.files?.[0];
     if (!file) return;
 

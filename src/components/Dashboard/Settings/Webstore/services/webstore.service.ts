@@ -180,4 +180,53 @@ export const webstoreService = {
     }
     return result;
   },
+
+  async uploadMarketplaceLogo(
+    file: File,
+    marketplaceName: string,
+    type: "logo" | "avtar" = "logo"
+  ): Promise<string> {
+    if (!marketplaceName || !marketplaceName.trim()) {
+      throw new Error("Please select marketplace first.");
+    }
+    const safeName = marketplaceName
+      .trim()
+      .replace(/\s+/g, "-")
+      .replace(/[^a-zA-Z0-9._-]/g, "");
+    const folderType = type === "avtar" ? "marketplace-avtar" : "marketplace-logo";
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("subfolder", `marketplace/${folderType}/${safeName || "general"}`);
+    formData.append("prefix", type);
+
+    const res = await fetchWithAuth(`${API_BASE_URL}/media/upload-company-media`, {
+      method: "POST",
+      body: formData,
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json?.url) {
+      throw new Error(json?.message || `Failed to upload marketplace ${type}.`);
+    }
+    return json.url;
+  },
+
+  async upsertMarketPlaceAllInfo(
+    payload: Partial<MarketPlaceAllInfo> & { marketplacename: string }
+  ): Promise<{ success: boolean; data?: MarketPlaceAllInfo; error?: string }> {
+    const res = await fetchWithAuth(`${API_BASE_URL}/webstores/marketplace-info`, {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    });
+    const result = await res.json().catch(() => ({}));
+    if (!res.ok || result.success === false) {
+      return {
+        success: false,
+        error: extractErrorMessage(result, "Failed to save marketplace info."),
+      };
+    }
+    return {
+      success: true,
+      data: result.data,
+    };
+  },
 };

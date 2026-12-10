@@ -77,7 +77,8 @@ export default function StoreCarousel({
             </div>
           ) : (
             stores.map((store) => {
-              const isSelected = selectedStore?.id === store.id;
+              const isInactive = store.isActive === false;
+              const isSelected = !isInactive && selectedStore?.id === store.id;
               const lastPoDate =
                 latestDates[store.id] ||
                 (store.lastPaymentDate
@@ -89,7 +90,9 @@ export default function StoreCarousel({
                   key={store.id}
                   data-store-id={store.id}
                   onClick={() => onSelectStore(store)}
+                  title={isInactive ? `${store.storeName} (Inactive)` : store.storeName}
                   className={`
+                    relative
                     w-36
                     min-w-[140px]
                     max-w-[144px]
@@ -105,14 +108,21 @@ export default function StoreCarousel({
                     transition-all
                     duration-200
                     active:scale-[0.98]
-                    ${isSelected
+                    ${isInactive
+                      ? "border border-rose-200/80 dark:border-rose-500/20 bg-slate-100/80 dark:bg-white/[0.03] opacity-65 hover:opacity-85 hover:border-rose-300 dark:hover:border-rose-500/40"
+                      : isSelected
                       ? "border-2 border-[#E8C16D] bg-gradient-to-b from-[#FFF9EC] to-white dark:from-[#F5C451]/15 dark:to-[#0F1626] shadow-[0_0_20px_rgba(232,193,109,0.25)] ring-2 ring-[#E8C16D]/30"
                       : "border border-slate-200/80 dark:border-white/[0.08] bg-[#FAF8F5]/80 dark:bg-[#080B11] hover:border-[#E8C16D] hover:bg-[#FFFDF5] dark:hover:bg-white/[0.04] hover:shadow-xs"
                     }
                   `}
                 >
+                  {isInactive && (
+                    <span className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-wide bg-rose-100 text-rose-600 border border-rose-200 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/30">
+                      Inactive
+                    </span>
+                  )}
                   {/* Center Logo */}
-                  <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-white dark:bg-[#0F1626] border border-slate-200/60 dark:border-white/[0.08] p-1 shadow-2xs shrink-0 mt-0.5">
+                  <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-white dark:bg-white border border-slate-200/60 dark:border-white/[0.08] p-1 shadow-2xs shrink-0 mt-0.5">
                     <MarketplaceLogo
                       name={store.marketplaceName}
                       logoUrl={store.marketplaceLogo}

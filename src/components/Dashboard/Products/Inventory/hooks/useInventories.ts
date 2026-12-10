@@ -9,6 +9,8 @@ import {
   deleteInventory,
   exportInventory,
   importInventory,
+  uploadCurrentStockExcel,
+  type UploadCurrentStockResponse,
 } from "../services/inventory.service";
 
 import type {
@@ -203,6 +205,31 @@ export const useImportInventory = () => {
 
     onError: (error) => {
       toast.error(error.message || "Failed to import inventory.");
+    },
+  });
+};
+
+export const useUploadCurrentStock = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation<
+    UploadCurrentStockResponse,
+    Error,
+    { file: File; warehouseId?: string }
+  >({
+    mutationFn: ({ file, warehouseId }) =>
+      uploadCurrentStockExcel(file, warehouseId, getToken()),
+
+    onSuccess: (response) => {
+      toast.success(response.message);
+
+      queryClient.invalidateQueries({
+        queryKey: ["inventories"],
+      });
+    },
+
+    onError: (error) => {
+      toast.error(error.message || "Failed to upload current stock Excel.");
     },
   });
 };

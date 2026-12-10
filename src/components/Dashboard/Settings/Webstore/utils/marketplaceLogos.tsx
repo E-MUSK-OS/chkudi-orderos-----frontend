@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
+import { getMediaUrl } from "@/lib/utils";
 
 export function MarketplaceLogo({
   name,
@@ -11,24 +12,22 @@ export function MarketplaceLogo({
   className?: string;
 }) {
   const [imageError, setImageError] = useState(false);
-  const [customError, setCustomError] = useState(false);
-
-  useEffect(() => {
-    setCustomError(false);
-  }, [logoUrl]);
+  const [failedLogoUrl, setFailedLogoUrl] = useState<string | null>(null);
+  const customError = Boolean(logoUrl && failedLogoUrl === logoUrl);
 
   // If a custom logoUrl is provided and valid, display it
   if (logoUrl && !customError) {
+    const resolvedLogoUrl = getMediaUrl(logoUrl);
     return (
       <div
-        className={`${className} relative rounded-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700/60 flex items-center justify-center p-1.5 shadow-sm overflow-hidden`}
+        className={`${className} relative bg-transparent dark:bg-white dark:p-1 rounded-xl flex items-center justify-center overflow-hidden`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={logoUrl}
+          src={resolvedLogoUrl}
           alt={name || "Store logo"}
-          className="w-full h-full object-contain rounded-full"
-          onError={() => setCustomError(true)}
+          className="w-full h-full object-contain rounded-[inherit]"
+          onError={() => setFailedLogoUrl(logoUrl)}
         />
       </div>
     );
