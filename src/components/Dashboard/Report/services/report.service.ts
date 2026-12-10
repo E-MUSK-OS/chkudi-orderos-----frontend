@@ -37,7 +37,7 @@ export interface AmazonReportAnalytics {
     dates: string[];
     series: {
       sellerSku: string;
-      counts: number[];
+      counts: number[]; 
     }[];
   };
   rankMovers: {

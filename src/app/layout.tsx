@@ -26,6 +26,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: "/images/logos/netuorderos-icon.png",
+    shortcut: "/images/logos/netuorderos-icon.png",
+    apple: "/images/logos/netuorderos-icon.png",
+  },
   openGraph: {
     title: `${SITE_NAME} — Multi-Channel Order, Inventory & Warehouse OS`,
     description: DEFAULT_DESCRIPTION,

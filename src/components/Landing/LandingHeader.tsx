@@ -39,12 +39,12 @@ export default function LandingHeader() {
           <img
             src="/images/logos/netuorderos-light.png"
             alt="NetuOrderOS"
-            className="block dark:hidden h-12 sm:h-14 xl:h-16 w-auto object-contain transition-transform group-hover:scale-105"
+            className="block dark:hidden h-7 sm:h-8 xl:h-9 w-auto xl:w-[140.91px] object-contain transition-transform group-hover:scale-105"
           />
           <img
             src="/images/logos/netuorderos-dark.png"
             alt="NetuOrderOS"
-            className="hidden dark:block h-12 sm:h-14 xl:h-16 w-auto object-contain transition-transform group-hover:scale-105"
+            className="hidden dark:block h-7 sm:h-8 xl:h-9 w-auto xl:w-[140.91px] object-contain transition-transform group-hover:scale-105"
           />
         </Link>
 

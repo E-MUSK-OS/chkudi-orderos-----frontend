@@ -596,27 +596,31 @@ export default function Sidebar({
           {/* Logo */}
           <div
             className={`flex items-center gap-3
-          ${sidebarCollapsed ? "lg:justify-center" : "justify-between"}`}
+          ${sidebarCollapsed ? "lg:justify-center" : "justify-between px-3"}`}
           >
-            <div className="flex min-w-0 flex-1 items-center justify-center">
+            <div
+              className={`flex min-w-0 flex-1 items-center ${
+                sidebarCollapsed ? "lg:justify-center justify-start" : "justify-start"
+              }`}
+            >
               {sidebarCollapsed ? (
                 <>
                   <img
                     src="/images/logos/netuorderos-icon.png"
                     alt="NetuOrderOS"
-                    className="hidden lg:block h-12 w-12 object-contain scale-125 shrink-0"
+                    className="hidden lg:block h-10 w-10 object-contain shrink-0"
                   />
                   <img
                     src="/images/logos/netuorderos-dark.png"
                     alt="NetuOrderOS"
-                    className="block lg:hidden w-full max-w-[220px] h-auto max-h-16 object-contain"
+                    className="block lg:hidden h-10 w-auto max-w-[200px] object-contain object-left"
                   />
                 </>
               ) : (
                 <img
                   src="/images/logos/netuorderos-dark.png"
                   alt="NetuOrderOS"
-                  className="w-full max-w-[235px] h-auto max-h-[72px] object-contain -my-1"
+                  className="h-10 sm:h-11 w-auto max-w-[205px] object-contain object-left"
                 />
               )}
             </div>
