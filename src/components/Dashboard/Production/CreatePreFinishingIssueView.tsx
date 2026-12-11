@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
@@ -46,6 +47,14 @@ function toIsoDate(val?: string | null): string {
   if (Number.isNaN(d.getTime())) return "";
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function displayOrFallback(value?: string | null, fallback = "-"): string {
+  const text = String(value ?? "").trim();
+  if (!text || /^[\u00e2\u20ac\u201c\u201d\u2013-\u2015\u0093-\u0095\u00c3\u00a2\u201a\u00ac\u0082\u009d"']+$/u.test(text)) {
+    return fallback;
+  }
+  return text;
 }
 
 const WORKSITE_OPTIONS = [
@@ -114,6 +123,17 @@ export default function CreatePreFinishingIssueView() {
   const [partyDrawerOpen, setPartyDrawerOpen] = useState(false);
   const [drawerLotSearch, setDrawerLotSearch] = useState("");
   const [ledgerModalOpen, setLedgerModalOpen] = useState(false);
+  const [processModalOpen, setProcessModalOpen] = useState(false);
+
+  // Dedicated portal container appended directly to document.body
+  const portalRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = document.createElement("div");
+    el.id = "pfi-process-modal-portal";
+    document.body.appendChild(el);
+    portalRef.current = el;
+    return () => { document.body.removeChild(el); };
+  }, []);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -438,8 +458,62 @@ export default function CreatePreFinishingIssueView() {
 
   return (
     <DashboardLayout title="Issue [ Pre Finishing ]">
+      {/* Process Select Modal - rendered via dedicated portal container on document.body */}
+      {processModalOpen && portalRef.current && createPortal(
+        <div
+          onClick={() => setProcessModalOpen(false)}
+          style={{
+            position: "fixed",
+            top: 0, left: 0, right: 0, bottom: 0,
+            zIndex: 99999,
+            backgroundColor: "rgba(0,0,0,0.65)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "16px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: "#1a1d2e",
+              borderRadius: "16px",
+              border: "1px solid rgba(255,255,255,0.12)",
+              boxShadow: "0 24px 48px rgba(0,0,0,0.6)",
+              width: "100%",
+              maxWidth: "420px",
+              overflow: "hidden",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+              <span style={{ fontSize: "15px", fontWeight: 800, color: "#fff" }}>Select Process</span>
+              <button type="button" data-action="read" onClick={() => setProcessModalOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "#94a3b8", display: "flex", padding: "4px" }}>
+                <X size={18} />
+              </button>
+            </div>
+            <div style={{ padding: "16px 20px 20px" }}>
+              <div style={{ fontSize: "12px", fontWeight: 700, color: "#cbd5e1", marginBottom: "10px" }}>Select Process</div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px", height: "40px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.15)", background: "#0d1017", marginBottom: "6px" }}>
+                <span style={{ fontSize: "14px", color: processName ? "#fff" : "#64748b", fontWeight: 500 }}>{processName || "Select..."}</span>
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#64748b" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </div>
+              <div style={{ borderRadius: "10px", border: "1px solid rgba(255,255,255,0.1)", overflow: "hidden" }}>
+                {processDropdownOptions.filter((o) => o.value !== "").map((opt, i, arr) => (
+                  <button key={opt.value} type="button" data-action="read"
+                    onClick={() => { setProcessName(opt.value); setProcessModalOpen(false); }}
+                    style={{ display: "block", width: "100%", textAlign: "left", padding: "11px 16px", fontSize: "14px", fontWeight: processName === opt.value ? 600 : 400, background: processName === opt.value ? "rgba(232,193,109,0.15)" : "#0d1017", color: processName === opt.value ? "#E8C16D" : "#e2e8f0", border: "none", borderBottom: i < arr.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none", cursor: "pointer" }}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>,
+        portalRef.current
+      )}
       <div className="space-y-4 font-sans min-w-0 w-full">
-        {/* â”€â”€ Top Header Bar â”€â”€ */}
+        {/* "" Top Header Bar "" */}
         <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
             <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
@@ -472,23 +546,25 @@ export default function CreatePreFinishingIssueView() {
           </div>
         </section>
 
-        {/* â”€â”€ Second Bar: Process + Product info chip â”€â”€ */}
+        {/* "" Second Bar: Process + Product info chip "" */}
         <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-3.5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            {/* Process selector */}
+            {/* Process selector - opens modal */}
             <div className="flex items-center gap-2 shrink-0">
               <span className="text-xs font-bold text-slate-600 dark:text-slate-400 whitespace-nowrap">Process</span>
-              <ThemeSelectDropdown
-                value={processName}
-                onChange={setProcessName}
-                options={processDropdownOptions}
-                placeholder="Select..."
-                searchable
-                searchPlaceholder="Search process..."
-                usePortal
-                className="w-36 sm:w-44"
-                buttonClassName="w-full justify-between h-9 px-3.5 text-xs font-semibold rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
-              />
+              <button
+                type="button"
+                data-action="read"
+                onClick={() => setProcessModalOpen(true)}
+                className="inline-flex items-center justify-between gap-2 h-9 px-3.5 w-36 sm:w-44 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition-colors"
+              >
+                <span className={processName ? "text-[#0A0E1A] dark:text-white" : "text-slate-400"}>
+                  {processName || "Select..."}
+                </span>
+                <svg className="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
             </div>
 
             {/* Product info chip */}
@@ -506,10 +582,10 @@ export default function CreatePreFinishingIssueView() {
                 )}
               </div>
               {[
-                { label: "SKU", value: selectedPrimaryLot?.productSku || "â€”" },
-                { label: "Category", value: selectedPrimaryLot?.category || "â€”" },
-                { label: "Ref Party", value: selectedPrimaryLot?.partyName || "â€”" },
-                { label: "Brand", value: "â€”" },
+                { label: "SKU", value: displayOrFallback(selectedPrimaryLot?.productSku) },
+                { label: "Category", value: displayOrFallback(selectedPrimaryLot?.category) },
+                { label: "Ref Party", value: displayOrFallback(selectedPrimaryLot?.partyName) },
+                { label: "Brand", value: "-" },
                 { label: "Worksite", value: worksiteType },
               ].map(({ label, value }) => (
                 <div key={label} className="text-left leading-tight hidden sm:block">
@@ -520,14 +596,14 @@ export default function CreatePreFinishingIssueView() {
               <div className="text-left leading-tight">
                 <div className="text-[9px] text-slate-500 dark:text-slate-400">Party</div>
                 <div className="text-[11px] font-bold text-[#B88728] dark:text-[#E8C16D] underline underline-offset-2 truncate max-w-[100px] sm:max-w-[140px]">
-                  {partyName || "Select Party"}
+                  {displayOrFallback(partyName, "Select Party")}
                 </div>
               </div>
             </button>
           </div>
         </section>
 
-        {/* â”€â”€ Main Content with Slide-over Drawer â”€â”€ */}
+        {/* "" Main Content with Slide-over Drawer "" */}
         <div className={`relative min-w-0 w-full overflow-x-clip ${partyDrawerOpen ? "min-h-[calc(100vh-235px)] sm:min-h-[580px]" : ""}`}>
           <div className="space-y-4">
 
@@ -589,7 +665,7 @@ export default function CreatePreFinishingIssueView() {
                           </td>
                           <td className="py-2 px-3 font-mono font-semibold text-[#0A0E1A] dark:text-white">
                             <div>{row.bundleNo || "-"}</div>
-                            <div className="text-[10px] text-slate-400">{row.lotNo} {row.size ? `• ${row.size}` : ""}</div>
+                            <div className="text-[10px] text-slate-400">{row.lotNo} {row.size ? `* ${row.size}` : ""}</div>
                           </td>
                           <td className="py-2 px-3 text-right font-mono text-slate-700 dark:text-slate-300">
                             {Number(row.bundleQty ?? row.qty ?? 0).toFixed(2)}
@@ -789,7 +865,7 @@ export default function CreatePreFinishingIssueView() {
             </section>
           </div>
 
-          {/* â”€â”€ Backdrop â”€â”€ */}
+          {/* "" Backdrop "" */}
           <div
             className={`absolute inset-0 z-30 bg-black/10 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-300 rounded-2xl sm:rounded-3xl ${
               partyDrawerOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
@@ -797,7 +873,7 @@ export default function CreatePreFinishingIssueView() {
             onClick={() => setPartyDrawerOpen(false)}
           />
 
-          {/* â”€â”€ Slide-over Party Details Drawer â”€â”€ */}
+          {/* "" Slide-over Party Details Drawer "" */}
           <div
             className={`absolute top-0 right-0 bottom-0 z-40 w-full max-w-lg sm:max-w-xl bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-white/[0.08] rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out overflow-hidden ${
               partyDrawerOpen ? "translate-x-0 pointer-events-auto" : "translate-x-full pointer-events-none"
@@ -868,15 +944,15 @@ export default function CreatePreFinishingIssueView() {
                   <div className="flex-1 grid grid-cols-2 gap-2 text-xs">
                     <div className="rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-2.5 py-1.5">
                       <div className="text-[10px] text-slate-400">Name</div>
-                      <div className="font-bold text-slate-900 dark:text-white truncate">{partyName || "â€”"}</div>
+                      <div className="font-bold text-slate-900 dark:text-white truncate">{displayOrFallback(partyName)}</div>
                     </div>
                     <div className="rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-2.5 py-1.5">
                       <div className="text-[10px] text-slate-400">Mobile</div>
-                      <div className="font-bold text-slate-900 dark:text-white truncate">{partyMobile || "â€”"}</div>
+                      <div className="font-bold text-slate-900 dark:text-white truncate">{displayOrFallback(partyMobile)}</div>
                     </div>
                     <div className="col-span-2 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-2.5 py-1.5">
                       <div className="text-[10px] text-slate-400">Address</div>
-                      <div className="font-semibold text-slate-900 dark:text-white line-clamp-2">{partyAddress || "â€”"}</div>
+                      <div className="font-semibold text-slate-900 dark:text-white line-clamp-2">{displayOrFallback(partyAddress)}</div>
                     </div>
                   </div>
                 </div>
@@ -958,7 +1034,6 @@ export default function CreatePreFinishingIssueView() {
           </div>
         </div>
       </div>
-
       <LedgerBookModal
         isOpen={ledgerModalOpen}
         onClose={() => setLedgerModalOpen(false)}
