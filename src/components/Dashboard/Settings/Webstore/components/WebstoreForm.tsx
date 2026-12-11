@@ -89,6 +89,16 @@ export default function WebstoreForm({
   const [parentOrChild, setParentOrChild] = useState<string>(
     initialData?.parentOrChild || "Parent"
   );
+  const [parentWebstoreId, setParentWebstoreId] = useState<string>(
+    initialData?.parentWebstoreId || ""
+  );
+  const [parentWebstores, setParentWebstores] = useState<Array<{
+    id: string;
+    storeName: string;
+    marketplaceName: string;
+    code: number;
+  }>>([]);
+  const [loadingParents, setLoadingParents] = useState(false);
   const [registeredEmail, setRegisteredEmail] = useState<string>(
     initialData?.registeredEmail || ""
   );
@@ -388,6 +398,7 @@ export default function WebstoreForm({
       setMarketplaceAvtar(initialData.marketplaceAvtar || "");
       setStoreName(initialData.storeName || "");
       setParentOrChild(initialData.parentOrChild || "Parent");
+      setParentWebstoreId(initialData.parentWebstoreId || "");
       setRegisteredEmail(initialData.registeredEmail || "");
       setContactUsEmail(initialData.contactUsEmail || "");
       setRegisteredPhone(initialData.registeredPhone || "");
@@ -445,6 +456,7 @@ export default function WebstoreForm({
       setMarketplaceAvtar("");
       setStoreName("");
       setParentOrChild("Parent");
+      setParentWebstoreId("");
       setRegisteredEmail("");
       setContactUsEmail("");
       setRegisteredPhone("");
@@ -486,6 +498,40 @@ export default function WebstoreForm({
     }
     setSpapiTestResult(null);
   }, [initialData, nextCode]);
+
+  // Fetch parent webstores when Child is selected and marketplace changes
+  useEffect(() => {
+    let active = true;
+    if (parentOrChild === "Child" && marketplaceName && marketplaceName.trim()) {
+      setLoadingParents(true);
+      webstoreService
+        .getParentWebstores(marketplaceName)
+        .then((parents) => {
+          if (!active) return;
+          setParentWebstores(parents);
+          
+          // If no parent stores exist for this marketplace, show error
+          if (parents.length === 0) {
+            toast.error(`No Parent webstore exists for marketplace "${marketplaceName}". Please create a Parent webstore first.`);
+          }
+        })
+        .catch((err) => {
+          if (!active) return;
+          console.error("Failed to fetch parent webstores:", err);
+          toast.error("Failed to load parent webstores.");
+        })
+        .finally(() => {
+          if (!active) return;
+          setLoadingParents(false);
+        });
+    } else {
+      setParentWebstores([]);
+      setParentWebstoreId("");
+    }
+    return () => {
+      active = false;
+    };
+  }, [parentOrChild, marketplaceName]);
 
   // Logo & Avtar upload state
   const [isUploadingLogo, setIsUploadingLogo] = useState(false);
@@ -607,6 +653,18 @@ export default function WebstoreForm({
       return;
     }
 
+    // Validate parent-child relationship
+    if (parentOrChild === "Child") {
+      if (!parentWebstoreId || !parentWebstoreId.trim()) {
+        toast.error("Please select a Parent webstore for this Child webstore.");
+        return;
+      }
+      if (parentWebstores.length === 0) {
+        toast.error(`No Parent webstore exists for marketplace "${marketplaceName}". Please create a Parent webstore first.`);
+        return;
+      }
+    }
+
     const payload = {
       code: Number(code) || 0,
       marketplaceName: marketplaceName.trim(),
@@ -614,6 +672,7 @@ export default function WebstoreForm({
       marketplaceAvtar: marketplaceAvtar.trim() || undefined,
       storeName: storeName.trim(),
       parentOrChild,
+      parentWebstoreId: parentOrChild === "Child" && parentWebstoreId ? parentWebstoreId.trim() : undefined,
       registeredEmail: registeredEmail.trim() || undefined,
       contactUsEmail: contactUsEmail.trim() || undefined,
       registeredPhone: registeredPhone.trim() || undefined,
@@ -809,7 +868,12 @@ export default function WebstoreForm({
                 <div className="flex-1 w-full">
                   <ThemeSelectDropdown
                     value={parentOrChild}
-                    onChange={(val) => setParentOrChild(val)}
+                    onChange={(val) => {
+                      setParentOrChild(val);
+                      if (val === "Parent") {
+                        setParentWebstoreId("");
+                      }
+                    }}
                     options={parentOrChildOptions}
                     placeholder="Select..."
                     className="w-full"
@@ -818,6 +882,46 @@ export default function WebstoreForm({
                   />
                 </div>
               </div>
+
+              {/* Select Parent Webstore — only when Child is selected */}
+              {parentOrChild === "Child" && (
+                <div className="flex items-center">
+                  <label className={labelClass}>Select Parent *</label>
+                  <div className="flex-1 w-full">
+                    {!marketplaceName || !marketplaceName.trim() ? (
+                      <div className="flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 py-2 px-3 rounded-xl border border-amber-200 dark:border-amber-800/40 bg-amber-50 dark:bg-amber-950/20">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        Select Marketplace first to see available parents
+                      </div>
+                    ) : loadingParents ? (
+                      <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 py-2 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-slate-50 dark:bg-white/[0.02]">
+                        <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+                        Loading parent webstores…
+                      </div>
+                    ) : parentWebstores.length === 0 ? (
+                      <div className="flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400 py-2 px-3 rounded-xl border border-red-200 dark:border-red-900/30 bg-red-50 dark:bg-red-950/20">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        No Parent webstore found for &ldquo;{marketplaceName}&rdquo;. Create a Parent first.
+                      </div>
+                    ) : (
+                      <ThemeSelectDropdown
+                        value={parentWebstoreId}
+                        onChange={(val) => setParentWebstoreId(val)}
+                        options={parentWebstores.map((p) => ({
+                          value: p.id,
+                          label: `${p.storeName} (Code: ${p.code})`,
+                        }))}
+                        placeholder="Select Parent Webstore"
+                        searchable
+                        searchPlaceholder="Search parent webstore…"
+                        className="w-full"
+                        buttonClassName="w-full h-10 sm:h-11 px-3 rounded-2xl text-xs font-normal justify-between border-[#E7E0D2] dark:border-white/[0.12] dark:bg-[#080B11] dark:text-slate-100"
+                        menuClassName="w-full min-w-[220px]"
+                      />
+                    )}
+                  </div>
+                </div>
+              )}
 
               {/* Registered Email */}
               <div className="flex items-center">
@@ -843,29 +947,43 @@ export default function WebstoreForm({
                 />
               </div>
 
-              {/* Registered Contact No */}
-              <div className="flex items-center">
-                <label className={labelClass}>Registered Contact No</label>
-                <input aria-label="Registered Contact No"
-                  type="text"
-                  value={registeredPhone}
-                  onChange={(e) => setRegisteredPhone(e.target.value)}
-                  placeholder="+91 9876543210"
-                  className={inputClass}
-                />
-              </div>
+             {/* Registered Contact No */}
+<div className="flex items-center">
+  <label className={labelClass}>Registered Contact No</label>
+  <input
+    aria-label="Registered Contact No"
+    type="tel"
+    inputMode="numeric"
+    pattern="[0-9]{10}"
+    maxLength={10}
+    value={registeredPhone}
+    onChange={(e) =>
+      setRegisteredPhone(e.target.value.replace(/\D/g, "").slice(0, 10))
+    }
+    placeholder="9876543210"
+    className={inputClass}
+    required
+  />
+</div>
 
-              {/* Contact Us Contact No */}
-              <div className="flex items-center">
-                <label className={labelClass}>Contactus Contact No</label>
-                <input aria-label="Contactus Contact No"
-                  type="text"
-                  value={contactUsPhone}
-                  onChange={(e) => setContactUsPhone(e.target.value)}
-                  placeholder="+91 9876543210"
-                  className={inputClass}
-                />
-              </div>
+{/* Contact Us Contact No */}
+<div className="flex items-center">
+  <label className={labelClass}>Contactus Contact No</label>
+  <input
+    aria-label="Contactus Contact No"
+    type="tel"
+    inputMode="numeric"
+    pattern="[0-9]{10}"
+    maxLength={10}
+    value={contactUsPhone}
+    onChange={(e) =>
+      setContactUsPhone(e.target.value.replace(/\D/g, "").slice(0, 10))
+    }
+    placeholder="9876543210"
+    className={inputClass}
+    required
+  />
+</div>
 
               {/* Date of Registration */}
               <div className="flex items-center">

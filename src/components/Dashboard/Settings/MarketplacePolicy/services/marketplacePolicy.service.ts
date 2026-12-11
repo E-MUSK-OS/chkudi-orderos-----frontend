@@ -8,11 +8,22 @@ export interface CommissionStructureRow {
   appliedFrom: string;
 }
 
+export interface MarketplaceAllInfoOption {
+  id: string;
+  marketplacename: string;
+  logoUrl?: string | null;
+  avtarUrl?: string | null;
+}
+
 export interface MarketplacePolicy {
   id: string;
   userId: string;
+  marketPlaceInfoId?: string | null;
   code: string;
   marketplaceName: string;
+  category?: string | null;
+  marketplaceLogo?: string | null;
+  marketplaceAvtar?: string | null;
   zonalShippingCharge: number;
   localShippingCharge: number;
   nationalShippingCharge: number;
@@ -36,12 +47,14 @@ export interface MarketplacePolicy {
 
 export type MarketplacePolicyPayload = Omit<
   MarketplacePolicy,
-  "id" | "userId" | "createdAt" | "updatedAt"
+  "id" | "userId" | "marketPlaceInfoId" | "marketplaceLogo" | "marketplaceAvtar" | "createdAt" | "updatedAt"
 >;
 
 export interface MarketplacePoliciesResponse {
   policies: MarketplacePolicy[];
   marketplaces: string[];
+  marketplaceInfos?: MarketplaceAllInfoOption[];
+  categories?: string[];
 }
 
 export const marketplacePolicyService = {

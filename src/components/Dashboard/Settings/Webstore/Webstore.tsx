@@ -441,31 +441,43 @@ export default function Webstore() {
                 )}
               </div>
             ) : (
-              <WebstoreTableView
-                stores={stores}
-                loading={loading}
-                onModify={handleModify}
-                onToggleStatus={handleToggleStatus}
-                onDelete={(store) => setDeletingStore(store)}
-                togglingId={togglingId}
-                filters={filters}
-                onSortToggle={handleSortToggle}
-                maxHeight={contentMaxHeight}
-                isDesktop={isDesktop}
-                scrollRef={tableScrollRef}
-                pagination={
-                  <WebstorePagination
-                    total={total || stores.length}
-                    page={filters.page || 1}
-                    pageSize={filters.pageSize || 20}
-                    onPageChange={(page) => handleFilterChange("page", page)}
-                    onPageSizeChange={(pageSize) => {
-                      handleFilterChange("pageSize", pageSize);
-                      handleFilterChange("page", 1);
-                    }}
+              <div 
+                className="flex-1 min-h-0 flex flex-col gap-3"
+                style={isDesktop && contentMaxHeight ? { maxHeight: contentMaxHeight } : { maxHeight: "65dvh" }}
+              >
+                <div 
+                  ref={tableScrollRef}
+                  className="flex-1 min-h-0 overflow-y-auto custom-scrollbar"
+                >
+                  <WebstoreTableView
+                    stores={stores}
+                    loading={loading}
+                    onModify={handleModify}
+                    onToggleStatus={handleToggleStatus}
+                    onDelete={(store) => setDeletingStore(store)}
+                    togglingId={togglingId}
+                    filters={filters}
+                    onSortToggle={handleSortToggle}
+                    maxHeight={contentMaxHeight}
+                    isDesktop={isDesktop}
+                    scrollRef={tableScrollRef}
                   />
-                }
-              />
+                </div>
+                {stores.length > 0 && (
+                  <div className="shrink-0 rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E7E0D2] dark:border-white/[0.08]">
+                    <WebstorePagination
+                      total={total || stores.length}
+                      page={filters.page || 1}
+                      pageSize={filters.pageSize || 20}
+                      onPageChange={(page) => handleFilterChange("page", page)}
+                      onPageSizeChange={(pageSize) => {
+                        handleFilterChange("pageSize", pageSize);
+                        handleFilterChange("page", 1);
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
             )}
           </div>
         )}

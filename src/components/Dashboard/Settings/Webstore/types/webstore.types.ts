@@ -9,6 +9,13 @@ export interface Webstore {
   marketplaceAvtar?: string | null;
   storeName: string;
   parentOrChild: "Parent" | "Child" | string;
+  parentWebstoreId?: string | null;
+  parentWebstore?: {
+    id: string;
+    storeName: string;
+    marketplaceName: string;
+    parentOrChild: string;
+  } | null;
   registeredEmail?: string | null;
   contactUsEmail?: string | null;
   registeredPhone?: string | null;

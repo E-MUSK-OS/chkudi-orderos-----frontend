@@ -229,4 +229,20 @@ export const webstoreService = {
       data: result.data,
     };
   },
+
+  async getParentWebstores(marketplaceName?: string): Promise<Array<{
+    id: string;
+    storeName: string;
+    marketplaceName: string;
+    code: number;
+  }>> {
+    const params = new URLSearchParams();
+    if (marketplaceName) params.append("marketplaceName", marketplaceName);
+    const res = await fetchWithAuth(
+      `${API_BASE_URL}/webstores/parent-webstores?${params.toString()}`
+    );
+    if (!res.ok) return [];
+    const json = await res.json().catch(() => ({}));
+    return Array.isArray(json?.data) ? json.data : [];
+  },
 };
