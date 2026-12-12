@@ -230,9 +230,9 @@ function Calendar({
           defaultClassNames.button_next,
           classNames?.button_next
         ),
-        month_grid: cn("!block !w-fit border-collapse", defaultClassNames.month_grid, classNames?.month_grid, captionView !== "days" && "!hidden"),
-        weeks: cn("!block", defaultClassNames.weeks, classNames?.weeks, captionView !== "days" && "!hidden"),
-        weekdays: cn("!grid !grid-cols-7 w-fit gap-0.5", defaultClassNames.weekdays, classNames?.weekdays, captionView !== "days" && "!hidden"),
+        month_grid: cn("w-fit border-collapse", defaultClassNames.month_grid, classNames?.month_grid, captionView !== "days" && "hidden"),
+        weeks: cn(defaultClassNames.weeks, classNames?.weeks, captionView !== "days" && "hidden"),
+        weekdays: cn("flex w-full gap-0.5", defaultClassNames.weekdays, classNames?.weekdays, captionView !== "days" && "hidden"),
       }}
       components={{
         ...components,
