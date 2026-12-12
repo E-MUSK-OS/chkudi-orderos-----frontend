@@ -532,6 +532,18 @@ export const navItems: NavItem[] = [
               },
             ],
           },
+          {
+            label: "Finishing",
+            children: [
+              { label: "Issue (Bundle Wise)", href: "/dashboard/production/in-house/finishing/issue/bundle-wise", defaultTimeAgo: "Just now", keywords: ["finishing", "issue", "bundle", "bundle wise", "production"] },
+              { label: "Issue (Pcs Wise)", href: "/dashboard/production/in-house/finishing/issue/pcs-wise", defaultTimeAgo: "Just now", keywords: ["finishing", "issue", "pcs", "pieces", "pcs wise", "production"] },
+              { label: "Return", href: "/dashboard/production/in-house/finishing/return", defaultTimeAgo: "Just now", keywords: ["finishing", "return", "production"] },
+              { label: "Invoice", href: "/dashboard/production/in-house/finishing/invoice", defaultTimeAgo: "Just now", keywords: ["finishing", "invoice", "production"] },
+              { label: "Return Desk", href: "/dashboard/production/in-house/finishing/return-desk", defaultTimeAgo: "Just now", keywords: ["finishing", "return desk", "scan", "barcode", "production"] },
+              { label: "Status", href: "/dashboard/production/in-house/finishing/status", defaultTimeAgo: "Just now", keywords: ["finishing", "status", "lot wise", "party wise", "production"] },
+              { label: "Set Making", href: "/dashboard/production/in-house/finishing/set-making", defaultTimeAgo: "Just now", keywords: ["finishing", "set making", "sets", "production"] },
+            ],
+          },
         ],
       },
       {
