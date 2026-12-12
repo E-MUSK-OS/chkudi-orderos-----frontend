@@ -171,7 +171,7 @@ export const INITIAL_FIELD_GROUPS: FieldGroup[] = [
   { id: "marketplace", no: 37, field: "marketplace", label: "Marketplace", totalCount: 4, activeCount: 4 },
   { id: "materialcategory", no: 38, field: "materialcategory", label: "Material Category", totalCount: 9, activeCount: 9 },
   { id: "materialsubcategory", no: 39, field: "materialsubcategory", label: "Material Sub-Category", totalCount: 9, activeCount: 9 },
-  { id: "category", no: 40, field: "category", label: "Product Category", totalCount: 15, activeCount: 15 },
+  { id: "category", no: 40, field: "category", label: "Product Category", totalCount: 49, activeCount: 49 },
   { id: "subcategory", no: 41, field: "subcategory", label: "Product Sub Category", totalCount: 31, activeCount: 31 },
   { id: "purchasetype", no: 41, field: "purchasetype", label: "Purchase Type", totalCount: 8, activeCount: 8 },
   { id: "rackaddress", no: 42, field: "rackaddress", label: "Rack Address", totalCount: 0, activeCount: 0 },

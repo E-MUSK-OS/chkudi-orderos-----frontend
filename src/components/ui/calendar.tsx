@@ -4,8 +4,10 @@ import * as React from "react";
 import {
   DayPicker,
   getDefaultClassNames,
+  useDayPicker,
   type DayButton,
   type Locale,
+  type MonthCaptionProps,
 } from "react-day-picker";
 
 import { cn } from "@/lib/utils";
@@ -30,12 +32,107 @@ function Calendar({
   buttonVariant?: React.ComponentProps<typeof Button>["variant"];
 }) {
   const defaultClassNames = getDefaultClassNames();
+  const [captionView, setCaptionView] = React.useState<"days" | "months" | "years">("days");
+  const [yearPage, setYearPage] = React.useState(() => Math.floor(new Date().getFullYear() / 12) * 12);
+
+  const ThemedMonthCaption = ({ calendarMonth, displayIndex, ...captionProps }: MonthCaptionProps) => {
+    const { goToMonth } = useDayPicker();
+    const currentDate = calendarMonth.date;
+    const yearStart = Math.max(props.startMonth?.getFullYear() ?? yearPage, yearPage);
+    const yearEnd = Math.min(props.endMonth?.getFullYear() ?? yearPage + 11, yearPage + 11);
+    const years = Array.from({ length: Math.max(0, yearEnd - yearStart + 1) }, (_, index) => yearStart + index);
+    const changeDate = (year: number, month: number) => {
+      goToMonth(new Date(year, month, 1));
+      setCaptionView("days");
+    };
+
+    if (captionView !== "days") {
+      if (displayIndex > 0) return <div {...captionProps} className="h-8" />;
+      return (
+        <div {...captionProps} className="w-full px-1 pb-2">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              aria-label={captionView === "months" ? "Previous year" : "Previous years"}
+              onClick={() => {
+                if (captionView === "months") {
+                  goToMonth(new Date(currentDate.getFullYear() - 1, currentDate.getMonth(), 1));
+                } else {
+                  setYearPage((page) => page - 12);
+                }
+              }}
+              className="flex h-8 w-8 items-center justify-center border border-[#E7E0D2] bg-[#E8C16D] text-black hover:bg-[#ddb75d] rounded-md transition cursor-pointer dark:border-white/[0.08] dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540]"
+            >
+              <ChevronLeftIcon className="size-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (captionView === "months") {
+                  setYearPage(Math.floor(currentDate.getFullYear() / 12) * 12);
+                  setCaptionView("years");
+                } else {
+                  setCaptionView("days");
+                }
+              }}
+              className="rounded-lg px-2 py-1 text-sm font-bold text-[#0A0E1A] hover:bg-[#E8C16D]/20 dark:text-white dark:hover:bg-[#F5C451]/20 cursor-pointer transition-colors"
+            >
+              {captionView === "months" ? currentDate.getFullYear() : `${yearPage} - ${yearPage + 11}`}
+            </button>
+            <button
+              type="button"
+              aria-label={captionView === "months" ? "Next year" : "Next years"}
+              onClick={() => {
+                if (captionView === "months") {
+                  goToMonth(new Date(currentDate.getFullYear() + 1, currentDate.getMonth(), 1));
+                } else {
+                  setYearPage((page) => page + 12);
+                }
+              }}
+              className="flex h-8 w-8 items-center justify-center border border-[#E7E0D2] bg-[#E8C16D] text-black hover:bg-[#ddb75d] rounded-md transition cursor-pointer dark:border-white/[0.08] dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540]"
+            >
+              <ChevronRightIcon className="size-4" />
+            </button>
+          </div>
+          {captionView === "months" ? (
+            <div className="grid w-full grid-cols-4 gap-1">
+              {Array.from({ length: 12 }, (_, month) => (
+                <button key={month} type="button" onClick={() => changeDate(currentDate.getFullYear(), month)} className={cn("rounded-xl px-2 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C16D]", month === currentDate.getMonth() ? "bg-[#E8C16D]/25 text-[#6A4D1D] dark:bg-[#F5C451]/20 dark:text-[#F5C451]" : "text-slate-700 hover:bg-[#E8C16D]/25 dark:text-slate-200 dark:hover:bg-[#F5C451]/20")}>
+                  {new Date(2020, month, 1).toLocaleString(locale?.code, { month: "long" })}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-4 gap-1">
+              {years.map((year) => (
+                <button key={year} type="button" onClick={() => changeDate(year, currentDate.getMonth())} className={cn("rounded-xl px-2 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C16D]", year === currentDate.getFullYear() ? "bg-[#E8C16D]/25 text-[#6A4D1D] dark:bg-[#F5C451]/20 dark:text-[#F5C451]" : "text-slate-700 hover:bg-[#E8C16D]/25 dark:text-slate-200 dark:hover:bg-[#F5C451]/20")}>
+                  {year}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    return (
+      <div {...captionProps} className="flex h-8 w-full items-center justify-center gap-1 px-8">
+        <button type="button" onClick={() => { setYearPage(Math.floor(currentDate.getFullYear() / 12) * 12); setCaptionView("months"); }} className="rounded-lg px-1.5 py-1 text-sm font-bold text-[#0A0E1A] hover:bg-[#E8C16D]/20 dark:text-white dark:hover:bg-[#F5C451]/20">
+          {currentDate.toLocaleString(locale?.code, { month: "long" })}
+        </button>
+        <button type="button" onClick={() => { setYearPage(Math.floor(currentDate.getFullYear() / 12) * 12); setCaptionView("years"); }} className="rounded-lg px-1.5 py-1 text-sm font-bold text-[#0A0E1A] hover:bg-[#E8C16D]/20 dark:text-white dark:hover:bg-[#F5C451]/20">
+          {currentDate.getFullYear()}
+        </button>
+      </div>
+    );
+  };
 
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn(
         "group/calendar bg-background p-1 [--cell-radius:var(--radius-md)] [--cell-size:32px] sm:[--cell-size:33px] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+        captionView !== "days" && "[&_.rdp-weekdays]:hidden [&_.rdp-weeks]:hidden [&_.rdp-month_grid]:hidden",
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
         className,
@@ -54,18 +151,6 @@ function Calendar({
           defaultClassNames.months,
         ),
         month: cn("flex w-fit flex-col gap-1.5", defaultClassNames.month),
-        nav: cn(
-          "absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1",
-          defaultClassNames.nav,
-        ),
-        button_previous: cn(
-          "flex h-8 w-8 items-center justify-center border border-[#E7E0D2] bg-[#E8C16D] text-black hover:bg-[#ddb75d] rounded-md transition dark:border-white/[0.08] dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540]",
-          defaultClassNames.button_previous,
-        ),
-        button_next: cn(
-          "flex h-8 w-8 items-center justify-center border border-[#E7E0D2] bg-[#E8C16D] text-black hover:bg-[#ddb75d] rounded-md transition dark:border-white/[0.08] dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540]",
-          defaultClassNames.button_next,
-        ),
         month_caption: cn(
           "flex h-8 w-full items-center justify-center px-8",
           defaultClassNames.month_caption,
@@ -89,8 +174,6 @@ function Calendar({
             : "flex items-center gap-1 rounded-(--cell-radius) text-base text-[#0A0E1A] dark:text-white [&>svg]:size-3.5 [&>svg]:text-[#0A0E1A] [&>svg]:dark:text-white",
           defaultClassNames.caption_label,
         ),
-        month_grid: cn("w-fit border-collapse", defaultClassNames.month_grid),
-        weekdays: cn("flex w-full gap-0.5", defaultClassNames.weekdays),
         weekday: cn(
           "w-(--cell-size) text-center rounded-(--cell-radius) text-[0.75rem] font-bold text-slate-700 dark:text-slate-400 select-none pb-0.5",
           defaultClassNames.weekday,
@@ -131,8 +214,65 @@ function Calendar({
         disabled: cn("text-slate-300 opacity-50 dark:text-slate-700", defaultClassNames.disabled),
         hidden: cn("invisible", defaultClassNames.hidden),
         ...classNames,
+        nav: cn(
+          "pointer-events-none absolute inset-x-0 top-0 z-10 flex w-full items-center justify-between gap-1",
+          captionView !== "days" && "hidden",
+          defaultClassNames.nav,
+          classNames?.nav
+        ),
+        button_previous: cn(
+          "pointer-events-auto flex h-8 w-8 items-center justify-center border border-[#E7E0D2] bg-[#E8C16D] text-black hover:bg-[#ddb75d] rounded-md transition cursor-pointer dark:border-white/[0.08] dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540]",
+          defaultClassNames.button_previous,
+          classNames?.button_previous
+        ),
+        button_next: cn(
+          "pointer-events-auto flex h-8 w-8 items-center justify-center border border-[#E7E0D2] bg-[#E8C16D] text-black hover:bg-[#ddb75d] rounded-md transition cursor-pointer dark:border-white/[0.08] dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540]",
+          defaultClassNames.button_next,
+          classNames?.button_next
+        ),
+        month_grid: cn("!block !w-fit border-collapse", defaultClassNames.month_grid, classNames?.month_grid, captionView !== "days" && "!hidden"),
+        weeks: cn("!block", defaultClassNames.weeks, classNames?.weeks, captionView !== "days" && "!hidden"),
+        weekdays: cn("!grid !grid-cols-7 w-fit gap-0.5", defaultClassNames.weekdays, classNames?.weekdays, captionView !== "days" && "!hidden"),
       }}
       components={{
+        ...components,
+        MonthCaption: ThemedMonthCaption,
+        PreviousMonthButton: (buttonProps) => {
+          const { goToMonth, months } = useDayPicker();
+          return (
+            <button
+              {...buttonProps}
+              onClick={(event) => {
+                if (captionView === "days") {
+                  buttonProps.onClick?.(event);
+                } else if (captionView === "months") {
+                  const month = months[0]?.date ?? new Date();
+                  goToMonth(new Date(month.getFullYear() - 1, month.getMonth(), 1));
+                } else {
+                  setYearPage((page) => page - 12);
+                }
+              }}
+            />
+          );
+        },
+        NextMonthButton: (buttonProps) => {
+          const { goToMonth, months } = useDayPicker();
+          return (
+            <button
+              {...buttonProps}
+              onClick={(event) => {
+                if (captionView === "days") {
+                  buttonProps.onClick?.(event);
+                } else if (captionView === "months") {
+                  const month = months[0]?.date ?? new Date();
+                  goToMonth(new Date(month.getFullYear() + 1, month.getMonth(), 1));
+                } else {
+                  setYearPage((page) => page + 12);
+                }
+              }}
+            />
+          );
+        },
         Root: ({ className, rootRef, ...props }) => {
           return (
             <div
@@ -175,7 +315,6 @@ function Calendar({
             </td>
           );
         },
-        ...components,
       }}
       {...props}
     />

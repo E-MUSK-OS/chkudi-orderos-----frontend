@@ -20,6 +20,7 @@ import DatePicker from "@/components/ui/DatePicker";
 import { showDeleteConfirmation } from "@/utils/deleteConfirmation";
 import { MarketplaceLogo } from "@/components/Dashboard/Settings/Webstore/utils/marketplaceLogos";
 import { settingMastersService } from "@/components/Dashboard/Settings/SettingMasters/services/settingMasters.service";
+import { productCategoryOptions } from "@/components/Dashboard/Products/ManageProducts/constants/product.constants";
 import {
   CommissionStructureRow,
   MarketplaceAllInfoOption,
@@ -95,6 +96,9 @@ export default function MarketplacePolicyView() {
       }
 
       const catSet = new Set<string>();
+      for (const category of productCategoryOptions) {
+        if (category.value?.trim()) catSet.add(category.value.trim());
+      }
       for (const c of data.categories || []) {
         if (c?.trim()) catSet.add(c.trim());
       }

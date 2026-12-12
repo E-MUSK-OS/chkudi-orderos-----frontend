@@ -23,6 +23,7 @@ import { userManagementService } from "../services/userManagement.service";
 import { toast } from "sonner";
 import { getAvatarUrl } from "../utils/avatarUrl";
 import { getCurrentUser, type UserPermissions } from "@/utils/pagePermissions";
+import Pagination from "@/components/ui/Pagination";
 
 import {
   getDynamicPermissionDefinitions,
@@ -129,6 +130,8 @@ export default function UserPhotoTab({
   const [cropImageSrc, setCropImageSrc] = useState<string>("");
   const [currentUser, setCurrentUser] = useState<UserPermissions | null>(null);
   const [permSearch, setPermSearch] = useState("");
+  const [permPage, setPermPage] = useState(1);
+  const [permPageSize, setPermPageSize] = useState(10);
 
   // Full name & Initials for profile preview
   const fullName = [firstName, middleName, lastName].filter(Boolean).join(" ").trim() || "User Name";
@@ -206,6 +209,31 @@ export default function UserPhotoTab({
     }
     return dynamicDefs;
   });
+
+  const filteredPermissions = React.useMemo(() => {
+    const query = permSearch.toLowerCase().trim();
+    if (!query) return permissions;
+    return permissions.filter(
+      (permission) =>
+        permission.name?.toLowerCase().includes(query) ||
+        permission.description?.toLowerCase().includes(query) ||
+        permission.id?.toLowerCase().includes(query) ||
+        permission.path?.toLowerCase().includes(query)
+    );
+  }, [permissions, permSearch]);
+  const totalPermPages = Math.ceil(filteredPermissions.length / permPageSize) || 1;
+  const paginatedPermissions = filteredPermissions.slice(
+    (permPage - 1) * permPageSize,
+    permPage * permPageSize
+  );
+
+  useEffect(() => {
+    setPermPage(1);
+  }, [permSearch]);
+
+  useEffect(() => {
+    setPermPage((page) => Math.min(page, totalPermPages));
+  }, [totalPermPages]);
 
   useEffect(() => {
     setCurrentUser(getCurrentUser());
@@ -733,32 +761,17 @@ export default function UserPhotoTab({
  </thead>
 
             <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
-              {(() => {
-                const query = permSearch.toLowerCase().trim();
-                const visiblePermissions = query
-                  ? permissions.filter(
-                      (p) =>
-                        p.name?.toLowerCase().includes(query) ||
-                        p.description?.toLowerCase().includes(query) ||
-                        p.id?.toLowerCase().includes(query) ||
-                        p.path?.toLowerCase().includes(query)
-                    )
-                  : permissions;
-
-                if (visiblePermissions.length === 0) {
-                  return (
-                    <tr>
-                      <td
-                        colSpan={7}
-                        className="py-8 text-center text-xs font-medium text-slate-400 dark:text-slate-500"
-                      >
-                        No pages found matching &ldquo;{permSearch}&rdquo;
-                      </td>
-                    </tr>
-                  );
-                }
-
-                return visiblePermissions.map((row, index) => {
+              {filteredPermissions.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={7}
+                    className="py-8 text-center text-xs font-medium text-slate-400 dark:text-slate-500"
+                  >
+                    No pages found matching &ldquo;{permSearch}&rdquo;
+                  </td>
+                </tr>
+              ) : (
+                paginatedPermissions.map((row, index) => {
                 const isRowAllGranted = row.create && row.read && row.update && row.delete;
                 const slug = PERMISSION_ID_TO_PAGE_SLUG[row.id];
 
@@ -780,7 +793,7 @@ export default function UserPhotoTab({
                   >
                     {/* No */}
                     <td className="py-3.5 px-4 text-left font-bold text-slate-400">
-                      {index + 1}
+                      {(permPage - 1) * permPageSize + index + 1}
                     </td>
 
                     {/* Page Title & Description */}
@@ -914,11 +927,25 @@ export default function UserPhotoTab({
                     </td>
                   </tr>
                 );
-              });
-              })()}
+                })
+              )}
             </tbody>
           </table>
         </div>
+        <Pagination
+          page={permPage}
+          totalPages={totalPermPages}
+          totalRecords={filteredPermissions.length}
+          pageSize={permPageSize}
+          itemName="pages"
+          variant="theme"
+          className="!mt-0 rounded-2xl border border-[#F1E8D0] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#0F1626] px-4 py-3"
+          onPageChange={setPermPage}
+          onPageSizeChange={(size) => {
+            setPermPageSize(size);
+            setPermPage(1);
+          }}
+        />
       </div>
 
       {/* Profile Image Crop & Adjustment Modal */}

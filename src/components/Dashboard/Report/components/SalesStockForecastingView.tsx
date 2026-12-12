@@ -16,6 +16,7 @@ import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import ForecastDateRangePicker from "./ForecastDateRangePicker";
 import ThemeSelectDropdown, { ThemeSelectOption } from "@/components/ui/ThemeSelectDropdown";
 import Pagination from "@/components/ui/Pagination";
+import { productCategoryOptions } from "@/components/Dashboard/Products/ManageProducts/constants/product.constants";
 import {
   ForecastingProductRow,
   reportService,
@@ -122,10 +123,16 @@ export default function SalesStockForecastingView() {
     setExpandedRows((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const categoryOptions: ThemeSelectOption[] = useMemo(
-    () => [{ value: "All", label: "All Categories" }, ...categories.map((c) => ({ value: c, label: c }))],
-    [categories]
-  );
+  const categoryOptions: ThemeSelectOption[] = useMemo(() => {
+    const unique = new Map<string, ThemeSelectOption>();
+    [...productCategoryOptions.map((option) => option.value), ...categories].forEach((value) => {
+      const normalized = value.trim().toLowerCase();
+      if (normalized && !unique.has(normalized)) {
+        unique.set(normalized, { value, label: value });
+      }
+    });
+    return [{ value: "All", label: "All Categories" }, ...unique.values()];
+  }, [categories]);
 
   const masterSkuOptions: ThemeSelectOption[] = useMemo(
     () => [{ value: "All", label: "All Master SKUs" }, ...masterSkus.map((m) => ({ value: m, label: m }))],

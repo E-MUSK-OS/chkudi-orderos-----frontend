@@ -19,6 +19,7 @@ import ThemeSelectDropdown, {
 } from "@/components/ui/ThemeSelectDropdown";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import { ProfitLossResponse, reportService } from "../services/report.service";
+import { productCategoryOptions } from "@/components/Dashboard/Products/ManageProducts/constants/product.constants";
 
 const MISSING_COST_OPTIONS: ThemeSelectOption[] = [
   { value: "All", label: "All" },
@@ -258,13 +259,19 @@ export default function ProfitLossAnalysisView() {
     toast.success(`Copied ${txt}`);
   };
 
-  const categoryOptions: ThemeSelectOption[] = useMemo(
-    () => [
-      { value: "All", label: "All" },
-      ...(data?.filterOptions?.categories || []).map((c) => ({ value: c, label: c })),
-    ],
-    [data?.filterOptions?.categories]
-  );
+  const categoryOptions: ThemeSelectOption[] = useMemo(() => {
+    const unique = new Map<string, ThemeSelectOption>();
+    [
+      ...productCategoryOptions.map((option) => option.value),
+      ...(data?.filterOptions?.categories || []),
+    ].forEach((value) => {
+      const normalized = value.trim().toLowerCase();
+      if (normalized && !unique.has(normalized)) {
+        unique.set(normalized, { value, label: value });
+      }
+    });
+    return [{ value: "All", label: "All" }, ...unique.values()];
+  }, [data?.filterOptions?.categories]);
 
   const masterSkuOptions: ThemeSelectOption[] = useMemo(
     () => [

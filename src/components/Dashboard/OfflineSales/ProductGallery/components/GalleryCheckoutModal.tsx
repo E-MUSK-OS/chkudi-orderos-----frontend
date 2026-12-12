@@ -5,6 +5,7 @@ import { X, CheckCircle2, FileText, Loader2, PackageCheck } from "lucide-react";
 import type { GalleryCart } from "../types/gallery.types";
 import { challanService } from "../../SalesChallan/services/challan.service";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
+import DatePicker from "@/components/ui/DatePicker";
 
 interface GalleryCheckoutModalProps {
   open: boolean;
@@ -136,11 +137,13 @@ export default function GalleryCheckoutModal({
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                 Challan Date
               </label>
-              <input aria-label="Challan Date"
-                type="date"
+              <DatePicker
                 value={challanDate}
-                onChange={(e) => setChallanDate(e.target.value)}
-                className="w-full h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                onChange={(_, dateString) => setChallanDate(dateString || "")}
+                placeholder="Select challan date"
+                dateFormat="yyyy-MM-dd"
+                className="w-full"
+                buttonClassName="h-10 sm:h-11 rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold"
               />
             </div>
 

@@ -167,6 +167,7 @@ export default function DateRangePicker({
         <div className="flex justify-center">
           <Calendar
             mode="range"
+            captionLayout="label"
             numberOfMonths={isMobile ? 1 : 2}
             selected={range}
             onSelect={handleSelect}

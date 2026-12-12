@@ -143,7 +143,7 @@ export default function DatePicker({
   disabled = false,
   align = "start",
   dateFormat = "yyyy-MM-dd",
-  captionLayout = "dropdown",
+  captionLayout = "label",
   allowInput = false,
   error = false,
 }: DatePickerProps) {
@@ -259,10 +259,10 @@ export default function DatePicker({
             "flex h-8 w-8 items-center justify-center border border-[#E7E0D2] bg-[#E8C16D] text-black hover:bg-[#ddb75d] rounded-md transition dark:border-white/[0.08] dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540]",
           button_next:
             "flex h-8 w-8 items-center justify-center border border-[#E7E0D2] bg-[#E8C16D] text-black hover:bg-[#ddb75d] rounded-md transition dark:border-white/[0.08] dark:bg-[#F5C451] dark:text-black dark:hover:bg-[#e6b540]",
-          weekdays: "flex",
+          weekdays: "!grid !grid-cols-7 gap-0.5",
           weekday:
             "w-(--cell-size) text-center rounded-(--cell-radius) text-[0.75rem] font-bold text-slate-700 dark:text-slate-400 select-none pb-0.5",
-          week: "mt-0.5 flex w-full",
+          week: "mt-0.5 !grid !grid-cols-7 gap-0.5",
           day: "group/day relative h-(--cell-size) w-(--cell-size) rounded-(--cell-radius) p-0 text-center text-slate-800 dark:text-slate-200 select-none flex items-center justify-center",
         }}
       />

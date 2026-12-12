@@ -43,6 +43,14 @@ export const sellerDiscountService = {
     return handleJson<SellerDiscountListResponse>(res);
   },
 
+  async getSubSkus(marketplaceName: string): Promise<string[]> {
+    const params = new URLSearchParams({ marketplaceName });
+    const res = await fetchWithAuth(
+      `${API_BASE_URL}/seller-discounts/sub-skus?${params.toString()}`
+    );
+    return handleJson<string[]>(res);
+  },
+
   async create(payload: SellerDiscountPayload): Promise<SellerDiscountRecord> {
     const res = await fetchWithAuth(`${API_BASE_URL}/seller-discounts`, {
       method: "POST",
