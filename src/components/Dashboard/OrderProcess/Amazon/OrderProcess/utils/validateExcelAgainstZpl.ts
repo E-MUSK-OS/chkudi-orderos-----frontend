@@ -105,9 +105,7 @@ export function validateExcelAgainstZpl(
   }
 
   // Combined matched PDF+ZPL sets (strictly MATCHED orders)
-  const matchedResults = comparisonResults.filter(
-    (item) => item.status === "MATCHED"
-  );
+  const matchedResults = comparisonResults.filter((item) => item.isMatch);
   const matchedAwbs = new Set<string>();
   const matchedOrderIds = new Set<string>();
   const matchedRawTokens = new Set<string>();
@@ -161,10 +159,10 @@ export function validateExcelAgainstZpl(
   const invoiceByAwb = new Map<string, string>();
   const invoiceByOrderId = new Map<string, string>();
   for (const r of comparisonResults) {
-    if (r.invoiceNumber) {
-      if (r.awb) invoiceByAwb.set(normalizeId(r.awb), r.invoiceNumber);
-      if (r.orderNumber)
-        invoiceByOrderId.set(normalizeId(r.orderNumber), r.invoiceNumber);
+    const invNo = r.zplInvoice || r.pdfInvoice;
+    if (invNo) {
+      if (r.awb) invoiceByAwb.set(normalizeId(r.awb), invNo);
+      if (r.orderNumber) invoiceByOrderId.set(normalizeId(r.orderNumber), invNo);
     }
   }
   for (const lbl of zplLabels) {
@@ -241,7 +239,7 @@ export function validateExcelAgainstZpl(
       unmatchedOrders.push({
         source: "batch",
         orderId: entry.item.orderNumber || "-",
-        invoiceNo: entry.item.invoiceNumber || "-",
+        invoiceNo: entry.item.zplInvoice || entry.item.pdfInvoice || "-",
         trackingId: entry.item.awb || "-",
         sku: entry.item.sellerSku || entry.item.asin || "-",
         shipToName: entry.item.customer || "-",
