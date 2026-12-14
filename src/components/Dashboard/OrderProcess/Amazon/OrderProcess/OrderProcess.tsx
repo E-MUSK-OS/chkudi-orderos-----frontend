@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import {
   UploadCloud,
@@ -36,8 +36,15 @@ import {
 } from "./utils";
 import { setCachedAmazonDocs, getDocCacheKey, clearCachedAmazonDocs, startBackgroundOrderPdfPrewarming } from "./utils/pdfCache";
 import AmazonProcessHistoryDropdown from "./components/AmazonProcessHistoryDropdown";
+import ExcelUploadCard from "./components/ExcelUploadCard";
+import ExcelMismatchModal from "./components/ExcelMismatchModal";
 import { amazonOrderService } from "./services/amazonOrder.service";
+import { marketingSaasService } from "./services/marketingSaas.service";
 import { parseZplLabels, compareOrdersLocally } from "./utils/clientMatcher";
+import {
+  validateExcelAgainstZpl,
+  type UnmatchedExcelOrder,
+} from "./utils/validateExcelAgainstZpl";
 import { usePagePermissions } from "@/utils/pagePermissions";
 
 export default function OrderProcess() {
@@ -54,6 +61,26 @@ export default function OrderProcess() {
 
   const pdfInputRef = useRef<HTMLInputElement>(null);
   const zplInputRef = useRef<HTMLInputElement>(null);
+
+  const [excelRows, setExcelRows] = useState<Record<string, unknown>[]>([]);
+  const [hasExcelFiles, setHasExcelFiles] = useState(false);
+  const [excelClearSignal, setExcelClearSignal] = useState(0);
+  const [excelMismatchState, setExcelMismatchState] = useState<{
+    open: boolean;
+    matchedCount: number;
+    totalExcelRows: number;
+    unmatchedOrders: UnmatchedExcelOrder[];
+    pendingResponse: AmazonProcessResponse;
+    pendingUrls: any;
+  } | null>(null);
+
+  const handleExcelDataChange = useCallback(
+    (rows: Record<string, unknown>[], hasFiles: boolean) => {
+      setExcelRows(rows);
+      setHasExcelFiles(hasFiles);
+    },
+    []
+  );
 
   const {
     isProcessing,
@@ -255,14 +282,22 @@ export default function OrderProcess() {
   const handleResetAll = () => {
     handleRemoveAllPdfs();
     handleRemoveAllZpls();
+    setExcelClearSignal((prev) => prev + 1);
     clearProcessData();
     clearCachedAmazonDocs();
     toast.info("Upload form cleared.");
   };
 
-  // Check if both file types have at least one file
-  const isReadyToSubmit = pdfFiles.length > 0 && zplFiles.length > 0;
-  const uploadedCount = (pdfFiles.length > 0 ? 1 : 0) + (zplFiles.length > 0 ? 1 : 0);
+  // Check if all three required file types have at least one file
+  const isReadyToSubmit =
+    pdfFiles.length > 0 &&
+    zplFiles.length > 0 &&
+    hasExcelFiles &&
+    excelRows.length > 0;
+  const uploadedCount =
+    (pdfFiles.length > 0 ? 1 : 0) +
+    (zplFiles.length > 0 ? 1 : 0) +
+    (hasExcelFiles ? 1 : 0);
   const totalPdfSize = pdfFiles.reduce((sum, f) => sum + f.size, 0);
   const totalZplSize = zplFiles.reduce((sum, f) => sum + f.size, 0);
 
@@ -275,8 +310,15 @@ export default function OrderProcess() {
       return;
     }
 
-    if (pdfFiles.length === 0 || zplFiles.length === 0) {
-      toast.error("Please upload at least one PDF file and one ZPL file before submitting.");
+    if (
+      pdfFiles.length === 0 ||
+      zplFiles.length === 0 ||
+      !hasExcelFiles ||
+      excelRows.length === 0
+    ) {
+      toast.error(
+        "Please upload at least one PDF file, one ZPL file, and one Excel/CSV file before submitting."
+      );
       return;
     }
 
@@ -916,6 +958,46 @@ export default function OrderProcess() {
       };
 
       clearInterval(progressInterval);
+
+      // Validate combined matched data against uploaded Excel + combined ZPL if Excel was provided
+      if (hasExcelFiles && excelRows.length > 0) {
+        const validation = validateExcelAgainstZpl(
+          excelRows,
+          processResponse.results || [],
+          zplLabels
+        );
+
+        // Store ONLY matched Excel rows in Marketing SaaS Order table (non-blocking to keep processing time identical)
+        if (validation.matchedExcelRows.length > 0) {
+          marketingSaasService
+            .uploadMatchedOrderRows(validation.matchedExcelRows)
+            .then((res) => {
+              toast.success(
+                `Saved ${res.imported} matched Excel order(s) to Marketing SaaS (${res.duplicates} duplicate(s)).`
+              );
+            })
+            .catch((err: any) => {
+              toast.error(
+                err?.message ||
+                  "Failed to store matched Excel orders in Marketing SaaS."
+              );
+            });
+        }
+
+        if (validation.unmatchedOrders.length > 0) {
+          setProcessing(false);
+          setExcelMismatchState({
+            open: true,
+            matchedCount: validation.matchedCount,
+            totalExcelRows: validation.totalExcelRows,
+            unmatchedOrders: validation.unmatchedOrders,
+            pendingResponse: processResponse,
+            pendingUrls: directUrls,
+          });
+          return;
+        }
+      }
+
       setProgress(100, "5. Processing Complete! Opening Results...");
       setProcessData(processResponse, directUrls);
 
@@ -943,6 +1025,26 @@ export default function OrderProcess() {
           currentStage={currentStage}
         />
 
+        {/* Excel vs ZPL Validation Mismatch Modal */}
+        <ExcelMismatchModal
+          open={Boolean(excelMismatchState?.open)}
+          matchedCount={excelMismatchState?.matchedCount ?? 0}
+          totalExcelRows={excelMismatchState?.totalExcelRows ?? 0}
+          unmatchedOrders={excelMismatchState?.unmatchedOrders ?? []}
+          onContinue={() => {
+            if (!excelMismatchState) return;
+            const { pendingResponse, pendingUrls } = excelMismatchState;
+            setExcelMismatchState(null);
+            setProcessData(pendingResponse, pendingUrls);
+            router.push("/dashboard/order-process/amazon/order-process/result");
+          }}
+          onReuploadExcel={() => {
+            setExcelMismatchState(null);
+            setExcelClearSignal((prev) => prev + 1);
+            toast.info("Please upload the latest Excel file(s).");
+          }}
+        />
+
         {/* Upload Form */}
         <>
           {/* Header Information Banner matching Product Analytics Amazon */}
@@ -957,7 +1059,7 @@ export default function OrderProcess() {
                     Amazon Order Processing
                   </h1>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                    Upload PDF and ZPL files to verify and match orders.
+                    Upload PDF, ZPL, and Excel files to verify and match orders.
                   </p>
                 </div>
               </div>
@@ -974,6 +1076,10 @@ export default function OrderProcess() {
                     <span className={zplFiles.length > 0 ? "text-emerald-700 dark:text-emerald-400" : "text-slate-400 dark:text-slate-500"}>
                       {zplFiles.length} ZPL{zplFiles.length !== 1 ? "s" : ""}
                     </span>
+                    <span className="text-slate-300 dark:text-slate-700 mx-1.5">•</span>
+                    <span className={hasExcelFiles ? "text-emerald-700 dark:text-emerald-400" : "text-slate-400 dark:text-slate-500"}>
+                      {hasExcelFiles ? `${excelRows.length} Excel Rows` : "0 Excels"}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -981,7 +1087,7 @@ export default function OrderProcess() {
           </div>
 
           {/* Side-by-Side Upload Sections */}
-          <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:gap-6 lg:grid-cols-3">
             {/* ======================================================== */}
             {/* SECTION 1: PDF FILE UPLOAD */}
             {/* ======================================================== */}
@@ -1327,13 +1433,23 @@ export default function OrderProcess() {
                 )}
               </div>
             </div>
+
+            {/* ======================================================== */}
+            {/* SECTION 3: EXCEL UPLOAD (MARKETING SAAS) */}
+            {/* ======================================================== */}
+            <ExcelUploadCard
+              disabled={isProcessing}
+              canCreate={canCreate}
+              clearSignal={excelClearSignal}
+              onExcelDataChange={handleExcelDataChange}
+            />
           </div>
 
           {/* Action Controls */}
           <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-5 shadow-sm">
             <button
               type="button"
-              disabled={pdfFiles.length === 0 && zplFiles.length === 0}
+              disabled={pdfFiles.length === 0 && zplFiles.length === 0 && !hasExcelFiles}
               onClick={handleResetAll}
               className="inline-flex h-10 sm:h-11 sm:h-12 items-center justify-center gap-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-white/[0.04] px-4 sm:px-5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-900/40 transition shadow-xs active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:hover:bg-slate-100 disabled:hover:text-slate-700"
             >

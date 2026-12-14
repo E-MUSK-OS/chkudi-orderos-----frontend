@@ -614,6 +614,11 @@ export const navItems: NavItem[] = [
             href: "/dashboard/order-process/amazon/awb-scan",
             defaultTimeAgo: "1d ago",
           },
+          {
+            label: "Missing Orders",
+            href: "/dashboard/order-process/amazon/missing-orders",
+            defaultTimeAgo: "1d ago",
+          },
         ],
       },
       {

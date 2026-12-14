@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { socket } from "@/lib/socket";
 import { formatToIST, getNowIsoIST } from "../timeUtils";
 import { amazonOrderService, AmazonOrderItem } from "@/components/Dashboard/OrderProcess/Amazon/OrderProcess/services/amazonOrder.service";
+import {
+  amazonMissingOrderService,
+  type AmazonMissingOrderItem,
+} from "@/components/Dashboard/OrderProcess/Amazon/MissingOrders/services/amazonMissingOrder.service";
 
 export interface ScanFeedbackMessage {
   text: string;
@@ -34,18 +38,50 @@ export const useAwbScanner = (
   const warningSound = useRef<HTMLAudioElement | null>(null);
   const successSound = useRef<HTMLAudioElement | null>(null);
   const alreadyScannedSound = useRef<HTMLAudioElement | null>(null);
+  const missingOrderSound = useRef<HTMLAudioElement | null>(null);
   const scannedAwbsRef = useRef<Set<string>>(new Set());
+  const missingOrderLookupRef = useRef<Map<string, AmazonMissingOrderItem>>(
+    new Map()
+  );
 
   // Initialize sounds
   useEffect(() => {
     warningSound.current = new Audio("/sounds/warning.wav");
     successSound.current = new Audio("/sounds/success.wav");
     alreadyScannedSound.current = new Audio("/sounds/alreadyScanne.wav");
+    missingOrderSound.current = new Audio("/sounds/MissingOrder.wav");
 
     return () => {
       warningSound.current = null;
       successSound.current = null;
       alreadyScannedSound.current = null;
+      missingOrderSound.current = null;
+    };
+  }, []);
+
+  // Load current user's Amazon_MissingOrders for instant alert matching during AWB scan
+  useEffect(() => {
+    let mounted = true;
+    amazonMissingOrderService
+      .getMissingOrders()
+      .then((list) => {
+        if (!mounted) return;
+        const map = new Map<string, AmazonMissingOrderItem>();
+        for (const item of list) {
+          const awbKey = (item.awb || "").trim().toLowerCase();
+          const ordKey = (item.orderId || "").trim().toLowerCase();
+          if (awbKey && awbKey !== "-" && awbKey !== "n/a") {
+            map.set(awbKey, item);
+          }
+          if (ordKey && ordKey !== "-" && ordKey !== "n/a") {
+            map.set(ordKey, item);
+          }
+        }
+        missingOrderLookupRef.current = map;
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
     };
   }, []);
 
@@ -171,6 +207,17 @@ export const useAwbScanner = (
       const errorMsg = `Invalid scan: Empty or blank barcode. Please scan a valid Amazon AWB tracking barcode.`;
       setMessage({ text: errorMsg, type: "error" });
       await playSound(warningSound);
+      setIsScanning(false);
+      return;
+    }
+
+    // 0.5 Missing Orders Alert: Play notification-2.wav if scanned barcode matches Amazon_MissingOrders
+    const matchedMissingOrder = missingOrderLookupRef.current.get(cleanLower);
+    if (matchedMissingOrder) {
+      const alertMsg = `Missing Order Alert: "${clean}" matches an entry in Amazon Missing Orders (${matchedMissingOrder.orderId} • ${matchedMissingOrder.customer}).`;
+      setMessage({ text: alertMsg, type: "warning" });
+      await playSound(missingOrderSound);
+      recordMissing(clean, alertMsg);
       setIsScanning(false);
       return;
     }

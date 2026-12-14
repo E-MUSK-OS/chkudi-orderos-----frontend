@@ -27,9 +27,11 @@ function Calendar({
   locale,
   formatters,
   components,
+  fixedSize = true,
   ...props
 }: React.ComponentProps<typeof DayPicker> & {
   buttonVariant?: React.ComponentProps<typeof Button>["variant"];
+  fixedSize?: boolean;
 }) {
   const defaultClassNames = getDefaultClassNames();
   const [captionView, setCaptionView] = React.useState<"days" | "months" | "years">("days");
@@ -47,10 +49,12 @@ function Calendar({
     };
 
     if (captionView !== "days") {
-      if (displayIndex > 0) return <div {...captionProps} className="h-8" />;
+      if (displayIndex > 0) return <div className="h-8 invisible" aria-hidden="true" />;
       return (
-        <div {...captionProps} className="w-full px-1 pb-2">
-          <div className="mb-3 flex items-center justify-between gap-2">
+        <>
+          <div className="h-8 invisible" aria-hidden="true" />
+          <div className="absolute inset-0 z-20 flex h-full w-full flex-col pb-1">
+            <div className="mb-2 flex h-8 shrink-0 items-center justify-between gap-1">
             <button
               type="button"
               aria-label={captionView === "months" ? "Previous year" : "Previous years"}
@@ -95,23 +99,24 @@ function Calendar({
             </button>
           </div>
           {captionView === "months" ? (
-            <div className="grid w-full grid-cols-4 gap-1">
+            <div className="grid min-h-0 flex-1 w-full grid-cols-2 grid-rows-6 gap-1 px-1">
               {Array.from({ length: 12 }, (_, month) => (
-                <button key={month} type="button" onClick={() => changeDate(currentDate.getFullYear(), month)} className={cn("rounded-xl px-2 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C16D]", month === currentDate.getMonth() ? "bg-[#E8C16D]/25 text-[#6A4D1D] dark:bg-[#F5C451]/20 dark:text-[#F5C451]" : "text-slate-700 hover:bg-[#E8C16D]/25 dark:text-slate-200 dark:hover:bg-[#F5C451]/20")}>
+                <button key={month} type="button" onClick={() => changeDate(currentDate.getFullYear(), month)} className={cn("flex h-full w-full items-center justify-center rounded-xl px-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C16D]", month === currentDate.getMonth() ? "bg-[#E8C16D]/25 text-[#6A4D1D] dark:bg-[#F5C451]/20 dark:text-[#F5C451]" : "text-slate-700 hover:bg-[#E8C16D]/25 dark:text-slate-200 dark:hover:bg-[#F5C451]/20")}>
                   {new Date(2020, month, 1).toLocaleString(locale?.code, { month: "long" })}
                 </button>
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-4 gap-1">
+            <div className="grid min-h-0 flex-1 w-full grid-cols-2 grid-rows-6 gap-1 px-1">
               {years.map((year) => (
-                <button key={year} type="button" onClick={() => changeDate(year, currentDate.getMonth())} className={cn("rounded-xl px-2 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C16D]", year === currentDate.getFullYear() ? "bg-[#E8C16D]/25 text-[#6A4D1D] dark:bg-[#F5C451]/20 dark:text-[#F5C451]" : "text-slate-700 hover:bg-[#E8C16D]/25 dark:text-slate-200 dark:hover:bg-[#F5C451]/20")}>
+                <button key={year} type="button" onClick={() => changeDate(year, currentDate.getMonth())} className={cn("flex h-full w-full items-center justify-center rounded-xl px-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C16D]", year === currentDate.getFullYear() ? "bg-[#E8C16D]/25 text-[#6A4D1D] dark:bg-[#F5C451]/20 dark:text-[#F5C451]" : "text-slate-700 hover:bg-[#E8C16D]/25 dark:text-slate-200 dark:hover:bg-[#F5C451]/20")}>
                   {year}
                 </button>
               ))}
             </div>
           )}
-        </div>
+          </div>
+        </>
       );
     }
 
@@ -131,8 +136,11 @@ function Calendar({
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn(
-        "group/calendar bg-background p-1 [--cell-radius:var(--radius-md)] [--cell-size:32px] sm:[--cell-size:33px] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
-        captionView !== "days" && "[&_.rdp-weekdays]:hidden [&_.rdp-weeks]:hidden [&_.rdp-month_grid]:hidden",
+        cn(
+          "group/calendar box-border bg-background p-1 [--cell-radius:var(--radius-md)] [--cell-size:32px] sm:[--cell-size:33px] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+          fixedSize ? "h-[276px] w-[252px]" : "w-fit",
+        ),
+        captionView !== "days" && "[&_.rdp-weekdays]:invisible [&_.rdp-weekdays]:pointer-events-none [&_.rdp-weeks]:invisible [&_.rdp-weeks]:pointer-events-none [&_.rdp-month_grid]:invisible [&_.rdp-month_grid]:pointer-events-none",
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
         className,
@@ -145,16 +153,6 @@ function Calendar({
         ...formatters,
       }}
       classNames={{
-        root: cn("w-fit", defaultClassNames.root),
-        months: cn(
-          "relative flex flex-col gap-3 md:flex-row md:gap-3.5",
-          defaultClassNames.months,
-        ),
-        month: cn("flex w-fit flex-col gap-1.5", defaultClassNames.month),
-        month_caption: cn(
-          "flex h-8 w-full items-center justify-center px-8",
-          defaultClassNames.month_caption,
-        ),
         dropdowns: cn(
           "flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium",
           defaultClassNames.dropdowns,
@@ -214,6 +212,10 @@ function Calendar({
         disabled: cn("text-slate-300 opacity-50 dark:text-slate-700", defaultClassNames.disabled),
         hidden: cn("invisible", defaultClassNames.hidden),
         ...classNames,
+        root: cn(defaultClassNames.root, classNames?.root, fixedSize ? "h-full w-full" : "w-fit"),
+        months: cn("relative flex flex-col gap-3 md:flex-row md:gap-3.5", defaultClassNames.months, classNames?.months, fixedSize && "h-full w-full"),
+        month: cn("flex w-fit flex-col gap-1.5", defaultClassNames.month, classNames?.month, fixedSize && "h-full w-full"),
+        month_caption: cn("flex h-8 w-full items-center justify-center px-8", defaultClassNames.month_caption, classNames?.month_caption, "h-8"),
         nav: cn(
           "pointer-events-none absolute inset-x-0 top-0 z-10 flex w-full items-center justify-between gap-1",
           captionView !== "days" && "hidden",
@@ -230,9 +232,9 @@ function Calendar({
           defaultClassNames.button_next,
           classNames?.button_next
         ),
-        month_grid: cn("w-fit border-collapse", defaultClassNames.month_grid, classNames?.month_grid, captionView !== "days" && "hidden"),
-        weeks: cn(defaultClassNames.weeks, classNames?.weeks, captionView !== "days" && "hidden"),
-        weekdays: cn("flex w-full gap-0.5", defaultClassNames.weekdays, classNames?.weekdays, captionView !== "days" && "hidden"),
+        month_grid: cn("mx-auto w-fit border-collapse", defaultClassNames.month_grid, classNames?.month_grid, captionView !== "days" && "invisible pointer-events-none"),
+        weeks: cn(defaultClassNames.weeks, classNames?.weeks, captionView !== "days" && "invisible pointer-events-none"),
+        weekdays: cn("flex w-full gap-0.5", defaultClassNames.weekdays, classNames?.weekdays, captionView !== "days" && "invisible pointer-events-none"),
       }}
       components={{
         ...components,

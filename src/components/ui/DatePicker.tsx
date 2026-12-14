@@ -247,6 +247,7 @@ export default function DatePicker({
   const calendarPanel = (
     <>
       <Calendar
+        fixedSize={false}
         mode="single"
         captionLayout={captionLayout}
         selected={dateObj}
