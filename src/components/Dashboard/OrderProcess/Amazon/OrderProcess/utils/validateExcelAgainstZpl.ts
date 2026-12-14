@@ -1,4 +1,5 @@
-import type { AmazonComparisonResult, ZplLabelData } from "../types";
+import type { AmazonComparisonResult } from "../types";
+import type { ZplLabelData } from "./clientMatcher";
 
 export interface UnmatchedExcelOrder {
   source: "excel" | "batch";
