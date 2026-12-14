@@ -544,6 +544,41 @@ export const navItems: NavItem[] = [
               { label: "Set Making", href: "/dashboard/production/in-house/finishing/set-making", defaultTimeAgo: "Just now", keywords: ["finishing", "set making", "sets", "production"] },
             ],
           },
+          {
+            label: "Ready to Dispatch",
+            href: "/dashboard/production/in-house/ready-to-dispatch",
+            defaultTimeAgo: "Just now",
+            keywords: ["ready to dispatch", "dispatch", "finishing", "production", "in house"],
+          },
+          {
+            label: "Quick Transfer",
+            href: "/dashboard/production/in-house/quick-transfer",
+            defaultTimeAgo: "Just now",
+            keywords: ["quick transfer", "transfer", "scan", "return", "issue", "production", "in house"],
+          },
+          {
+            label: "Job Work",
+            children: [
+              {
+                label: "Order",
+                href: "/dashboard/production/in-house/job-work/order",
+                defaultTimeAgo: "Just now",
+                keywords: ["job work", "order", "production", "in house"],
+              },
+              {
+                label: "Layer & Return",
+                href: "/dashboard/production/in-house/job-work/layer-return",
+                defaultTimeAgo: "Just now",
+                keywords: ["job work", "layer", "return", "production", "in house"],
+              },
+              {
+                label: "Return",
+                href: "/dashboard/production/in-house/job-work/return",
+                defaultTimeAgo: "Just now",
+                keywords: ["job work", "return", "production", "in house"],
+              },
+            ],
+          },
         ],
       },
       {

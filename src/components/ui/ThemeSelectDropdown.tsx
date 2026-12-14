@@ -28,6 +28,7 @@ export interface ThemeSelectDropdownProps {
   showAllLabel?: boolean;
   searchable?: boolean;
   searchPlaceholder?: string;
+  selectedOptionTone?: "gold" | "neutral";
 }
 
 export default function ThemeSelectDropdown({
@@ -47,6 +48,7 @@ export default function ThemeSelectDropdown({
   usePortal = false,
   searchable = false,
   searchPlaceholder = "Search select...",
+  selectedOptionTone = "gold",
   showAllLabel = false,
 }: ThemeSelectDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -311,14 +313,22 @@ export default function ThemeSelectDropdown({
                       text-left
                       ${
                         isSelected
-                          ? "bg-[#F5C451] text-slate-900 shadow-xs font-bold"
+                          ? selectedOptionTone === "neutral"
+                            ? "bg-slate-200 text-slate-900 shadow-xs font-bold dark:bg-[#34343A] dark:text-white"
+                            : "bg-[#F5C451] text-slate-900 shadow-xs font-bold"
                           : "text-slate-700 hover:bg-[#FFF9EC] hover:text-[#B88728] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
                       }
                     `}
                   >
                     <span className="whitespace-nowrap">{opt.label}</span>
                     {isSelected && (
-                      <Check className="h-3.5 w-3.5 text-slate-900 shrink-0 stroke-[2.5]" />
+                      <Check
+                        className={`h-3.5 w-3.5 shrink-0 stroke-[2.5] ${
+                          selectedOptionTone === "neutral"
+                            ? "text-slate-900 dark:text-white"
+                            : "text-slate-900"
+                        }`}
+                      />
                     )}
                   </button>
                 );
