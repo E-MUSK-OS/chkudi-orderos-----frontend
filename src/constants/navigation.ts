@@ -593,6 +593,35 @@ export const navItems: NavItem[] = [
         defaultTimeAgo: "Just now",
         keywords: ["material issue", "material issue order", "mio", "production"],
       },
+      {
+        label: "Repairing",
+        children: [
+          {
+            label: "Issue",
+            href: "/dashboard/production/repairing/issue",
+            defaultTimeAgo: "Just now",
+            keywords: ["repairing", "issue", "production"],
+          },
+          {
+            label: "Return",
+            href: "/dashboard/production/repairing/return",
+            defaultTimeAgo: "Just now",
+            keywords: ["repairing", "return", "production"],
+          },
+          {
+            label: "Remuneration",
+            href: "/dashboard/production/repairing/remuneration",
+            defaultTimeAgo: "Just now",
+            keywords: ["repairing", "remuneration", "production"],
+          },
+          {
+            label: "Penalty",
+            href: "/dashboard/production/repairing/penalty",
+            defaultTimeAgo: "Just now",
+            keywords: ["repairing", "penalty", "production"],
+          },
+        ],
+      },
     ],
   },
   {

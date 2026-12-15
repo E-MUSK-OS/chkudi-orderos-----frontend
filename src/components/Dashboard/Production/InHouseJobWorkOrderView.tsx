@@ -21,6 +21,7 @@ import {
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import Pagination from "@/components/ui/Pagination";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import {
@@ -95,6 +96,7 @@ export default function InHouseJobWorkOrderView() {
   const [openActionId, setOpenActionId] = useState<string | null>(null);
   const [actionMenuPos, setActionMenuPos] = useState({ top: 0, left: 0 });
   const [viewRecord, setViewRecord] = useState<InHouseJobWorkOrderRecord | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<InHouseJobWorkOrderRecord | null>(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -192,13 +194,19 @@ export default function InHouseJobWorkOrderView() {
     setOpenActionId(id);
   };
 
-  const handleDelete = async (row: InHouseJobWorkOrderRecord) => {
-    if (!window.confirm(`Delete Job Work Order ${row.orderNo}?`)) return;
+  const handleDelete = (row: InHouseJobWorkOrderRecord) => {
+    setDeleteTarget(row);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    const row = deleteTarget;
     setDeletingId(row.id);
     try {
       await inHouseJobWorkOrderService.remove(row.id);
       setRecords((cur) => cur.filter((r) => r.id !== row.id));
       toast.success(`Deleted ${row.orderNo}`);
+      setDeleteTarget(null);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to delete order.");
     } finally {
@@ -518,8 +526,9 @@ export default function InHouseJobWorkOrderView() {
             <button
               type="button"
               onClick={() => {
+                const id = activeActionRow.id;
                 setOpenActionId(null);
-                setViewRecord(activeActionRow);
+                router.push(`/dashboard/production/in-house/job-work/order/view/${encodeURIComponent(id)}`);
               }}
               className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold text-[#0A0E1A] hover:bg-[#FFF9EC] dark:text-white dark:hover:bg-white/[0.06] cursor-pointer"
             >
@@ -628,6 +637,14 @@ export default function InHouseJobWorkOrderView() {
           </section>
         </div>
       )}
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Job Work Order"
+        itemLabel={deleteTarget?.orderNo}
+        loading={Boolean(deleteTarget && deletingId === deleteTarget.id)}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void confirmDelete()}
+      />
     </DashboardLayout>
   );
 }

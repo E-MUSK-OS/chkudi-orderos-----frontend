@@ -305,7 +305,7 @@ export default function CreateInHouseJobWorkOrderView() {
                 <thead>
                   <tr className="border-b border-[#F5E6BE] bg-[#FEFAEE] text-[11px] font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D] whitespace-nowrap">
                     <th className="w-12 px-3 py-2.5 text-center">No.</th>
-                    <th className="px-3 py-2.5">Design Material SKU.</th>
+                    <th className="w-64 px-3 py-2.5">Design Material SKU.</th>
                     <th className="w-24 px-3 py-2.5">Unit.</th>
                     <th className="w-28 px-3 py-2.5 text-right">Real Stock.</th>
                     <th className="w-32 px-3 py-2.5 text-right">Available Stock.</th>
@@ -338,7 +338,7 @@ export default function CreateInHouseJobWorkOrderView() {
                             value={row.designSku}
                             onChange={(e) => updateItem(row.id, { designSku: e.target.value })}
                             placeholder="e.g. Pocketing-1-White"
-                            className={`${field} h-8`}
+                            className={`${field} h-8 max-w-[240px]`}
                           />
                         </td>
                         <td className="px-3 py-2">
@@ -348,10 +348,10 @@ export default function CreateInHouseJobWorkOrderView() {
                             className={`${field} h-8`}
                           />
                         </td>
-                        <td className="px-3 py-2 text-right font-mono text-slate-500">
+                        <td className="px-3 py-2 text-right font-mono font-bold text-[#0A0E1A] dark:text-slate-100">
                           {fmtQty(row.realStock)}
                         </td>
-                        <td className="px-3 py-2 text-right font-mono text-slate-500">
+                        <td className="px-3 py-2 text-right font-mono font-bold text-[#0A0E1A] dark:text-slate-100">
                           {fmtQty(row.availableStock)}
                         </td>
                         <td className="px-3 py-2">
@@ -649,13 +649,13 @@ export default function CreateInHouseJobWorkOrderView() {
 
         {/* Bottom Footer Bar */}
         <section className={`${panel} px-4 py-3 flex flex-wrap items-center gap-3`}>
-          <label className="flex min-w-[200px] flex-1 items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300">
+          <label className="flex min-w-[200px] items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300">
             <span className="whitespace-nowrap">Remarks.</span>
             <input
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
               placeholder="Write remarks"
-              className={field}
+              className={`${field} w-full sm:w-72 md:w-80`}
             />
           </label>
           <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300">
@@ -663,7 +663,7 @@ export default function CreateInHouseJobWorkOrderView() {
             <input
               value={preparedBy}
               onChange={(e) => setPreparedBy(e.target.value)}
-              className={`${field} w-40`}
+              className={`${field} w-48`}
             />
           </label>
           <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300">
@@ -674,7 +674,7 @@ export default function CreateInHouseJobWorkOrderView() {
               onChange={(_, str) => setExpRequiredDate(str || todayIso())}
               placeholder="YYYY-MM-DD"
               dateFormat="yyyy-MM-dd"
-              className="w-36"
+              className="w-44"
               buttonClassName="h-9 rounded-full border-[#E7E0D2] bg-white px-3 text-xs font-semibold dark:border-white/[0.1] dark:bg-[#080B11] dark:text-white"
             />
           </label>
