@@ -48,23 +48,12 @@ export interface Webstore {
 
   // 5. Legacy API Configuration
   sellerId?: string | null;
-  secretKey?: string | null;
   marketplaceId?: string | null;
-  authToken?: string | null;
-  awsAccessKey?: string | null;
   endPoints?: string | null;
 
   // 6. Selling Partner API Configuration (SP-API)
-  spapiOauthCode?: string | null;
   sellingPartnerId?: string | null;
-  mwsAuthToken?: string | null;
-  refreshToken?: string | null;
-  accessToken?: string | null;
   spMarketplaceId?: string | null;
-  spClientId?: string | null;
-  spClientSecret?: string | null;
-  spAwsAccessKey?: string | null;
-  spAwsSecretKey?: string | null;
 
   createdAt: string;
   updatedAt: string;

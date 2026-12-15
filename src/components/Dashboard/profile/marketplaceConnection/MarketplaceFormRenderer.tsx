@@ -25,7 +25,7 @@ export default function MarketplaceFormRenderer({
 }: MarketplaceFormRendererProps) {
   switch (account.marketplace.marketplaceCode) {
     case "AMAZON":
-      return <AmazonConnectionForm accountId={account.id} />;
+      return <AmazonConnectionForm key={account.id} accountId={account.id} onRefresh={() => onSuccess?.()} />;
 
     case "MYNTRA":
       return (

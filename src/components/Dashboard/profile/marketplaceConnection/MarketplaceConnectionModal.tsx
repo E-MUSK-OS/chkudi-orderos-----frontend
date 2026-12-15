@@ -31,8 +31,9 @@ export default function MarketplaceConnectionModal({
     return null;
   }
 
+  const isAmazon = account.marketplace.marketplaceCode === "AMAZON";
   const isMyntra = account.marketplace.marketplaceCode === "MYNTRA";
-  const isConnected = account.connectionStatus === "CONNECTED" || !!account.connection;
+  const isConnected = account.connectionStatus === "CONNECTED" || (!isAmazon && !!account.connection);
 
   const handleModalDisconnect = async () => {
     if (!account?.id) return;
@@ -40,7 +41,7 @@ export default function MarketplaceConnectionModal({
       setDisconnecting(true);
       await disconnectMarketplace(account.id);
 
-      if (typeof window !== "undefined") {
+      if (isMyntra && typeof window !== "undefined") {
         localStorage.removeItem("myntra_Access_token");
         localStorage.removeItem("myntra_Refresh_token");
         localStorage.removeItem("tenantKey");
@@ -68,7 +69,7 @@ export default function MarketplaceConnectionModal({
       onClose={onClose}
       size="xl"
       title={`Connect ${account.marketplace.marketplaceName}`}
-      description="Configure your marketplace credentials to enable order synchronization."
+      description={isAmazon ? "Private Amazon India seller setup" : "Configure your marketplace credentials to enable order synchronization."}
       footer={
         <div className="flex justify-end gap-3">
           <Button
@@ -101,7 +102,7 @@ export default function MarketplaceConnectionModal({
             >
               {connecting ? "Connecting..." : "Connect"}
             </Button>
-          ) : (
+          ) : isAmazon ? null : (
             <Button fullWidth={false}>Connect</Button>
           )}
         </div>

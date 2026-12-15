@@ -11,22 +11,8 @@ export const amazonService = {
    */
   async getAccounts(): Promise<AmazonSellerAccount[]> {
     const res = await axiosInstance.get("/amazon/auth/status");
-    return res.data?.data || [];
-  },
-
-  /**
-   * Generates the official Amazon OAuth authorization URL.
-   */
-  async getAuthUrl(region: string = "EU", marketplaceAccountId?: string, isBeta: boolean = true): Promise<{ url: string; state: string; region: string }> {
-    const params = new URLSearchParams({ region });
-    if (marketplaceAccountId) {
-      params.append("marketplaceAccountId", marketplaceAccountId);
-    }
-    if (isBeta) {
-      params.append("isBeta", "true");
-    }
-    const res = await axiosInstance.get(`/amazon/auth/login?${params.toString()}`);
-    return res.data?.data;
+    if (!Array.isArray(res.data?.data)) throw new Error("Amazon status unavailable.");
+    return res.data.data;
   },
 
   /**
@@ -35,14 +21,6 @@ export const amazonService = {
   async disconnectAccount(marketplaceAccountId: string): Promise<{ success: boolean; message: string }> {
     const res = await axiosInstance.post("/amazon/auth/disconnect", { marketplaceAccountId });
     return res.data;
-  },
-
-  /**
-   * Reconnects an existing Amazon Seller account.
-   */
-  async reconnectAccount(marketplaceAccountId: string, region: string = "EU"): Promise<{ url: string; state: string }> {
-    const res = await axiosInstance.post("/amazon/auth/reconnect", { marketplaceAccountId, region });
-    return res.data?.data;
   },
 
   /**

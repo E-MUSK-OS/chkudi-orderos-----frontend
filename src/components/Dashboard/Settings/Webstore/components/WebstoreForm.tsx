@@ -4,18 +4,14 @@ import React, { useState, useEffect, useRef } from "react";
 import {
   Save,
   ArrowLeft,
-  Eye,
-  EyeOff,
   Store,
   Building2,
   CreditCard,
   Settings as SettingsIcon,
   Key,
   ShieldCheck,
-  CheckCircle2,
   AlertCircle,
   Loader2,
-  Zap,
   Camera,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -174,58 +170,21 @@ export default function WebstoreForm({
 
   // 5. Legacy API Configuration
   const [sellerId, setSellerId] = useState<string>(initialData?.sellerId || "");
-  const [secretKey, setSecretKey] = useState<string>(
-    initialData?.secretKey || ""
-  );
   const [marketplaceId, setMarketplaceId] = useState<string>(
     initialData?.marketplaceId || ""
-  );
-  const [authToken, setAuthToken] = useState<string>(
-    initialData?.authToken || ""
-  );
-  const [awsAccessKey, setAwsAccessKey] = useState<string>(
-    initialData?.awsAccessKey || ""
   );
   const [endPoints, setEndPoints] = useState<string>(
     initialData?.endPoints || (initialData ? "" : "https://mws.amazonservices.in")
   );
 
   // 6. SP-API Configuration
-  const [spapiOauthCode, setSpapiOauthCode] = useState<string>(
-    initialData?.spapiOauthCode || ""
-  );
   const [sellingPartnerId, setSellingPartnerId] = useState<string>(
     initialData?.sellingPartnerId || ""
-  );
-  const [mwsAuthToken, setMwsAuthToken] = useState<string>(
-    initialData?.mwsAuthToken || ""
-  );
-  const [refreshToken, setRefreshToken] = useState<string>(
-    initialData?.refreshToken || ""
-  );
-  const [accessToken, setAccessToken] = useState<string>(
-    initialData?.accessToken || ""
   );
   const [spMarketplaceId, setSpMarketplaceId] = useState<string>(
     initialData?.spMarketplaceId || ""
   );
-  const [spClientId, setSpClientId] = useState<string>(
-    initialData?.spClientId || ""
-  );
-  const [spClientSecret, setSpClientSecret] = useState<string>(
-    initialData?.spClientSecret || ""
-  );
-  const [spAwsAccessKey, setSpAwsAccessKey] = useState<string>(
-    initialData?.spAwsAccessKey || ""
-  );
-  const [spAwsSecretKey, setSpAwsSecretKey] = useState<string>(
-    initialData?.spAwsSecretKey || ""
-  );
 
-  // Visibility toggles for keys
-  const [showSpClientSecret, setShowSpClientSecret] = useState(false);
-  const [showSpAwsSecretKey, setShowSpAwsSecretKey] = useState(false);
-  const [showLegacySecretKey, setShowLegacySecretKey] = useState(false);
 
   // MarketPlaceAllInfo list from DB
   const [marketPlaceInfoList, setMarketPlaceInfoList] = useState<MarketPlaceAllInfo[]>([]);
@@ -381,12 +340,6 @@ export default function WebstoreForm({
     }
   };
 
-  // SP-API Test Connection state
-  const [isTestingSpapi, setIsTestingSpapi] = useState(false);
-  const [spapiTestResult, setSpapiTestResult] = useState<{
-    success: boolean;
-    message: string;
-  } | null>(null);
 
   // Keep state synchronized with initialData (e.g. when modify fetches fresh data or user switches stores)
   useEffect(() => {
@@ -434,21 +387,10 @@ export default function WebstoreForm({
       );
       setWarehouseCode(initialData.warehouseCode || "");
       setSellerId(initialData.sellerId || "");
-      setSecretKey(initialData.secretKey || "");
       setMarketplaceId(initialData.marketplaceId || "");
-      setAuthToken(initialData.authToken || "");
-      setAwsAccessKey(initialData.awsAccessKey || "");
       setEndPoints(initialData.endPoints || "");
-      setSpapiOauthCode(initialData.spapiOauthCode || "");
       setSellingPartnerId(initialData.sellingPartnerId || "");
-      setMwsAuthToken(initialData.mwsAuthToken || "");
-      setRefreshToken(initialData.refreshToken || "");
-      setAccessToken(initialData.accessToken || "");
       setSpMarketplaceId(initialData.spMarketplaceId || "");
-      setSpClientId(initialData.spClientId || "");
-      setSpClientSecret(initialData.spClientSecret || "");
-      setSpAwsAccessKey(initialData.spAwsAccessKey || "");
-      setSpAwsSecretKey(initialData.spAwsSecretKey || "");
     } else {
       setCode(nextCode);
       setMarketplaceName("");
@@ -480,23 +422,11 @@ export default function WebstoreForm({
       setIsManifestBasedSalesInvoice(false);
       setWarehouseCode("");
       setSellerId("");
-      setSecretKey("");
       setMarketplaceId("");
-      setAuthToken("");
-      setAwsAccessKey("");
       setEndPoints("https://mws.amazonservices.in");
-      setSpapiOauthCode("");
       setSellingPartnerId("");
-      setMwsAuthToken("");
-      setRefreshToken("");
-      setAccessToken("");
       setSpMarketplaceId("");
-      setSpClientId("");
-      setSpClientSecret("");
-      setSpAwsAccessKey("");
-      setSpAwsSecretKey("");
     }
-    setSpapiTestResult(null);
   }, [initialData, nextCode]);
 
   // Fetch parent webstores when Child is selected and marketplace changes
@@ -610,36 +540,6 @@ export default function WebstoreForm({
     }
   };
 
-  const handleTestSpapiConnection = async () => {
-    if (!spClientId.trim() || !spClientSecret.trim() || !refreshToken.trim()) {
-      toast.error(
-        "Please enter Client ID, Client Secret, and Refresh Token to test connection."
-      );
-      return;
-    }
-    try {
-      setIsTestingSpapi(true);
-      setSpapiTestResult(null);
-      const res = await webstoreService.testSpapiConnection({
-        spClientId: spClientId.trim(),
-        spClientSecret: spClientSecret.trim(),
-        refreshToken: refreshToken.trim(),
-      });
-      setSpapiTestResult({ success: true, message: res.message });
-      toast.success(res.message);
-    } catch (err: unknown) {
-      const message =
-        err instanceof Error ? err.message : "Failed to verify SP-API connection.";
-      setSpapiTestResult({
-        success: false,
-        message,
-      });
-      toast.error(message);
-    } finally {
-      setIsTestingSpapi(false);
-    }
-  };
-
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -700,22 +600,11 @@ export default function WebstoreForm({
       warehouseCode: warehouseCode.trim() || undefined,
 
       sellerId: sellerId.trim() || undefined,
-      secretKey: secretKey.trim() || undefined,
       marketplaceId: marketplaceId.trim() || undefined,
-      authToken: authToken.trim() || undefined,
-      awsAccessKey: awsAccessKey.trim() || undefined,
       endPoints: endPoints.trim() || undefined,
 
-      spapiOauthCode: spapiOauthCode.trim() || undefined,
       sellingPartnerId: sellingPartnerId.trim() || undefined,
-      mwsAuthToken: mwsAuthToken.trim() || undefined,
-      refreshToken: refreshToken.trim() || undefined,
-      accessToken: accessToken.trim() || undefined,
       spMarketplaceId: spMarketplaceId.trim() || undefined,
-      spClientId: spClientId.trim() || undefined,
-      spClientSecret: spClientSecret.trim() || undefined,
-      spAwsAccessKey: spAwsAccessKey.trim() || undefined,
-      spAwsSecretKey: spAwsSecretKey.trim() || undefined,
     };
 
     await onSave(payload);
@@ -1299,28 +1188,6 @@ export default function WebstoreForm({
             />
           </div>
 
-          {/* Secret Key */}
-          <div className="flex items-center">
-            <label className={labelClass}>Secret Key.</label>
-            <div className="relative w-full">
-              <input aria-label="Secret Key."
-                name="webstore-secret-key"
-                type={showLegacySecretKey ? "text" : "password"}
-                autoComplete="new-password"
-                value={secretKey}
-                onChange={(e) => setSecretKey(e.target.value)}
-                className={`${inputClass} pr-8`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowLegacySecretKey(!showLegacySecretKey)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-              >
-                {showLegacySecretKey ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-              </button>
-            </div>
-          </div>
-
           {/* Marketplace ID */}
           <div className="flex items-center">
             <label className={labelClass}>Marketplace ID.</label>
@@ -1328,28 +1195,6 @@ export default function WebstoreForm({
               type="text"
               value={marketplaceId}
               onChange={(e) => setMarketplaceId(e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          {/* Auth Token */}
-          <div className="flex items-center">
-            <label className={labelClass}>Auth Token.</label>
-            <input aria-label="Auth Token."
-              type="text"
-              value={authToken}
-              onChange={(e) => setAuthToken(e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          {/* AWS Access Key */}
-          <div className="flex items-center">
-            <label className={labelClass}>AWS Access Key.</label>
-            <input aria-label="AWS Access Key."
-              type="text"
-              value={awsAccessKey}
-              onChange={(e) => setAwsAccessKey(e.target.value)}
               className={inputClass}
             />
           </div>
@@ -1372,21 +1217,10 @@ export default function WebstoreForm({
       <fieldset className={fieldsetClass}>
         <legend className={legendClass}>
           <ShieldCheck className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-          <span>Selling Partner API Configuration:</span>
+          <span>Amazon India seller details</span>
         </legend>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5 mt-1">
-          {/* Spapi Oauth Code */}
-          <div className="flex items-center">
-            <label className={labelClass}>Spapi Oauth Code</label>
-            <input aria-label="Spapi Oauth Code"
-              type="text"
-              value={spapiOauthCode}
-              onChange={(e) => setSpapiOauthCode(e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
           {/* Marketplace ID */}
           <div className="flex items-center">
             <label className={labelClass}>Marketplace ID</label>
@@ -1410,151 +1244,11 @@ export default function WebstoreForm({
             />
           </div>
 
-          {/* Client ID */}
-          <div className="flex items-center">
-            <label className={labelClass}>Client ID</label>
-            <input aria-label="Client ID"
-              type="text"
-              value={spClientId}
-              onChange={(e) => setSpClientId(e.target.value)}
-              placeholder="amzn1.application-oa2-client..."
-              className={inputClass}
-            />
-          </div>
-
-          {/* MWS Auth Token */}
-          <div className="flex items-center">
-            <label className={labelClass}>MWS Auth Token</label>
-            <input aria-label="MWS Auth Token"
-              type="text"
-              value={mwsAuthToken}
-              onChange={(e) => setMwsAuthToken(e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          {/* Client Secret */}
-          <div className="flex items-center">
-            <label className={labelClass}>Client Secret</label>
-            <div className="relative w-full">
-              <input aria-label="Client Secret"
-                name="webstore-sp-client-secret"
-                type={showSpClientSecret ? "text" : "password"}
-                autoComplete="new-password"
-                value={spClientSecret}
-                onChange={(e) => setSpClientSecret(e.target.value)}
-                className={`${inputClass} pr-8`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowSpClientSecret(!showSpClientSecret)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-              >
-                {showSpClientSecret ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-              </button>
-            </div>
-          </div>
-
-          {/* Refresh Token */}
-          <div className="flex items-center">
-            <label className={labelClass}>Refresh Token</label>
-            <input aria-label="Refresh Token"
-              type="text"
-              value={refreshToken}
-              onChange={(e) => setRefreshToken(e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          {/* AWS Access Key */}
-          <div className="flex items-center">
-            <label className={labelClass}>AWS Access Key</label>
-            <input aria-label="AWS Access Key"
-              type="text"
-              value={spAwsAccessKey}
-              onChange={(e) => setSpAwsAccessKey(e.target.value)}
-              placeholder="AKIA5MFMHRH3OFIGYNET"
-              className={inputClass}
-            />
-          </div>
-
-          {/* Access Token */}
-          <div className="flex items-center">
-            <label className={labelClass}>Access Token</label>
-            <input aria-label="Access Token"
-              type="text"
-              value={accessToken}
-              onChange={(e) => setAccessToken(e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          {/* AWS Secret Key */}
-          <div className="flex items-center">
-            <label className={labelClass}>AWS Secret Key</label>
-            <div className="relative w-full">
-              <input aria-label="AWS Secret Key"
-                name="webstore-sp-aws-secret-key"
-                type={showSpAwsSecretKey ? "text" : "password"}
-                autoComplete="new-password"
-                value={spAwsSecretKey}
-                onChange={(e) => setSpAwsSecretKey(e.target.value)}
-                className={`${inputClass} pr-8`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowSpAwsSecretKey(!showSpAwsSecretKey)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-              >
-                {showSpAwsSecretKey ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-              </button>
-            </div>
-          </div>
         </div>
-
-        {/* SP-API Test Connection & Validation Bar */}
-        <div className="mt-4 pt-3 border-t border-slate-200/80 dark:border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleTestSpapiConnection}
-              disabled={isTestingSpapi}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl text-xs font-bold text-[#B88728] bg-[#FFF9EC] hover:bg-[#FDF3DC] border border-[#E8C16D]/40 transition-all cursor-pointer dark:text-[#E8C16D] dark:bg-[#1A160E] dark:border-[#E8C16D]/30 disabled:opacity-60"
-            >
-              {isTestingSpapi ? (
-                <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  <span>Connecting with Amazon Auth...</span>
-                </>
-              ) : (
-                <>
-                  <Zap className="h-3.5 w-3.5" />
-                  <span>Test SP-API Connection</span>
-                </>
-              )}
-            </button>
-            <span className="text-[11px] text-slate-400">
-              Validates LWA Token with Amazon OAuth
-            </span>
-          </div>
-
-          {/* Test Result Message */}
-          {spapiTestResult && (
-            <div
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold ${spapiTestResult.success
-                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800/40"
-                  : "bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/30 dark:text-rose-300 dark:border-rose-800/40"
-                }`}
-            >
-              {spapiTestResult.success ? (
-                <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              ) : (
-                <AlertCircle className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" />
-              )}
-              <span className="truncate max-w-sm">{spapiTestResult.message}</span>
-            </div>
-          )}
-        </div>
+        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          Your administrator manages Amazon credentials on the server.{" "}
+          <a href="/dashboard/settings/amazon" className="font-semibold underline">View Amazon setup</a>
+        </p>
       </fieldset>
 
       {/* Form Bottom Actions */}

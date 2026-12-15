@@ -1,5 +1,7 @@
 "use client";
 
+import { hasSavedIndiaConnection } from "../types/amazon.types";
+
 import React from "react";
 import { Store, CheckCircle2, ShoppingCart, RefreshCw, AlertCircle } from "lucide-react";
 import type { AmazonSellerAccount } from "../types/amazon.types";
@@ -11,7 +13,7 @@ interface AmazonStatsOverviewProps {
 
 export default function AmazonStatsOverview({ accounts, loading }: AmazonStatsOverviewProps) {
   const totalAccounts = accounts.length;
-  const connectedAccounts = accounts.filter((a) => a.connectionStatus === "CONNECTED").length;
+  const connectedAccounts = accounts.filter(hasSavedIndiaConnection).length;
   const errorAccounts = accounts.filter((a) => a.connectionStatus === "FAILED" || a.connection?.lastError).length;
   const totalOrders = accounts.reduce((acc, a) => acc + (a.stats?.totalOrders || 0), 0);
 

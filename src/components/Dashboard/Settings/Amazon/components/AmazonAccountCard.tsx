@@ -1,5 +1,7 @@
 "use client";
 
+import { hasSavedIndiaConnection } from "../types/amazon.types";
+
 import React, { useState } from "react";
 import {
   RefreshCw,
@@ -23,7 +25,7 @@ interface AmazonAccountCardProps {
   onSyncOrders: (account: AmazonSellerAccount) => Promise<void>;
   onSyncInventory: (account: AmazonSellerAccount) => Promise<void>;
   onSyncProducts: (account: AmazonSellerAccount) => Promise<void>;
-  onReconnect: (account: AmazonSellerAccount) => Promise<void>;
+  onReconnect: (account: AmazonSellerAccount) => void;
   onDisconnect: (account: AmazonSellerAccount) => void;
   onViewHistory: (account: AmazonSellerAccount) => void;
 }
@@ -40,9 +42,8 @@ export default function AmazonAccountCard({
   const [syncingOrders, setSyncingOrders] = useState(false);
   const [syncingInventory, setSyncingInventory] = useState(false);
   const [syncingProducts, setSyncingProducts] = useState(false);
-  const [reconnecting, setReconnecting] = useState(false);
 
-  const isConnected = account.connectionStatus === "CONNECTED";
+  const isConnected = hasSavedIndiaConnection(account);
   const hasError = Boolean(account.connection?.lastError) || account.connectionStatus === "FAILED";
 
   const handleSyncOrders = async () => {
@@ -69,15 +70,6 @@ export default function AmazonAccountCard({
       await onSyncProducts(account);
     } finally {
       setSyncingProducts(false);
-    }
-  };
-
-  const handleReconnect = async () => {
-    try {
-      setReconnecting(true);
-      await onReconnect(account);
-    } finally {
-      setReconnecting(false);
     }
   };
 
@@ -232,12 +224,11 @@ export default function AmazonAccountCard({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={handleReconnect}
-              disabled={reconnecting}
+              onClick={() => onReconnect(account)}
               className="text-amber-600 hover:text-amber-700 dark:text-amber-400 font-medium flex items-center gap-1 transition-colors"
             >
-              <RefreshCw size={12} className={reconnecting ? "animate-spin" : ""} />
-              Reconnect
+              <RefreshCw size={12} />
+              Setup
             </button>
 
             <span className="text-slate-300 dark:text-slate-600">|</span>

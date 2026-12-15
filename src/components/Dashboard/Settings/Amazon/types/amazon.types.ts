@@ -70,3 +70,10 @@ export interface SyncResult {
   totalUpdated: number;
   totalFailed: number;
 }
+
+export function hasSavedIndiaConnection(account: AmazonSellerAccount): boolean {
+  return account.isActive && account.connectionStatus === "CONNECTED" &&
+    account.connection?.status === "CONNECTED" && account.connection.hasRefreshToken &&
+    account.connection.marketplaceRegion === "EU" &&
+    account.marketplaces.some(m => m.marketplaceId === "A21TJRUUN4KGV" && m.isParticipating);
+}

@@ -165,22 +165,6 @@ export const webstoreService = {
     return { success: true };
   },
 
-  async testSpapiConnection(payload: {
-    spClientId: string;
-    spClientSecret: string;
-    refreshToken: string;
-  }): Promise<{ success: boolean; message: string; data?: unknown }> {
-    const res = await fetchWithAuth(`${API_BASE_URL}/webstores/test-spapi`, {
-      method: "POST",
-      body: JSON.stringify(payload),
-    });
-    const result = await res.json().catch(() => ({}));
-    if (!res.ok || !result.success) {
-      throw new Error(result.message || "Failed to verify Amazon SP-API connection.");
-    }
-    return result;
-  },
-
   async uploadMarketplaceLogo(
     file: File,
     marketplaceName: string,

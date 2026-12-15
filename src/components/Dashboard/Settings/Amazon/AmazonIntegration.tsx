@@ -31,7 +31,7 @@ export default function AmazonIntegration() {
   const [loadingLogs, setLoadingLogs] = useState(false);
 
   // Modals
-  const [connectModalOpen, setConnectModalOpen] = useState(false);
+  const [setupTarget, setSetupTarget] = useState<AmazonSellerAccount | "all" | null>(null);
   const [disconnectTarget, setDisconnectTarget] = useState<AmazonSellerAccount | null>(null);
   const [selectedErrorLog, setSelectedErrorLog] = useState<AmazonSyncLog | null>(null);
   const [disconnecting, setDisconnecting] = useState(false);
@@ -115,22 +115,6 @@ export default function AmazonIntegration() {
     }
   };
 
-  const handleReconnect = async (account: AmazonSellerAccount) => {
-    try {
-      toast.info("Generating re-authorization link...");
-      const res = await amazonService.reconnectAccount(
-        account.id,
-        account.connection?.marketplaceRegion || "EU"
-      );
-      if (res?.url) {
-        window.location.href = res.url;
-      }
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Failed to initiate reconnection.";
-      toast.error(msg);
-    }
-  };
-
   const handleConfirmDisconnect = async () => {
     if (!disconnectTarget) return;
     try {
@@ -164,14 +148,14 @@ export default function AmazonIntegration() {
                     Official Selling Partner API
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
-                    <ShieldCheck size={12} /> SP-API Ready
+                    <ShieldCheck size={12} /> Private app
                   </span>
                 </div>
                 <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Amazon Marketplace Integration
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Connect multiple Amazon Seller Central accounts with OAuth (LWA), automate order imports, sync FBA/FBM inventory, and print shipping labels seamlessly.
+                  Manage approved Amazon India accounts, sync orders and inventory, and review sync history.
                 </p>
               </div>
             </div>
@@ -193,10 +177,10 @@ export default function AmazonIntegration() {
               <Button
                 fullWidth={false}
                 className="h-11 px-5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2"
-                onClick={() => setConnectModalOpen(true)}
+                onClick={() => setSetupTarget("all")}
               >
                 <Plus size={18} />
-                <span>Connect Amazon Seller</span>
+                <span>Amazon setup</span>
               </Button>
             </div>
           </div>
@@ -217,7 +201,7 @@ export default function AmazonIntegration() {
             }`}
           >
             <Store size={16} />
-            <span>Connected Accounts ({accounts.length})</span>
+            <span>Seller accounts ({accounts.length})</span>
           </button>
 
           <button
@@ -243,7 +227,7 @@ export default function AmazonIntegration() {
             }`}
           >
             <ShieldCheck size={16} />
-            <span>Security & OAuth Specs</span>
+            <span>Security</span>
           </button>
         </div>
 
@@ -268,16 +252,16 @@ export default function AmazonIntegration() {
                   No Amazon Seller Accounts Connected
                 </h3>
                 <p className="mt-1.5 max-w-sm text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Authorize your Amazon Seller Central store to begin automated order fetching, real-time inventory sync, and multi-marketplace tracking.
+                  Ask your administrator to set up your Amazon India account on the server, then refresh its status here.
                 </p>
                 <div className="mt-5">
                   <Button
                     fullWidth={false}
                     className="h-11 px-6 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2"
-                    onClick={() => setConnectModalOpen(true)}
+                    onClick={() => setSetupTarget("all")}
                   >
                     <Plus size={18} />
-                    <span>Connect Your First Store</span>
+                    <span>View setup steps</span>
                   </Button>
                 </div>
               </div>
@@ -290,7 +274,7 @@ export default function AmazonIntegration() {
                     onSyncOrders={handleSyncOrders}
                     onSyncInventory={handleSyncInventory}
                     onSyncProducts={handleSyncProducts}
-                    onReconnect={handleReconnect}
+                    onReconnect={setSetupTarget}
                     onDisconnect={(a) => setDisconnectTarget(a)}
                     onViewHistory={() => setActiveTab("history")}
                   />
@@ -333,7 +317,7 @@ export default function AmazonIntegration() {
             <div>
               <h3 className="text-lg font-bold text-[#0A0E1A] dark:text-white flex items-center gap-2">
                 <ShieldCheck size={20} className="text-emerald-500" />
-                Security, OAuth & Production Compliance
+                Private seller access
               </h3>
               <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 This integration is designed following Amazon Selling Partner API Security Guidelines and Data Protection Policy.
@@ -352,10 +336,10 @@ export default function AmazonIntegration() {
 
               <div className="rounded-2xl border border-slate-200 bg-[#FAF8F5] p-5 dark:border-white/[0.08] dark:bg-white/[0.02]">
                 <h4 className="font-bold text-[#0A0E1A] dark:text-white mb-2">
-                  2. CSRF & Replay Prevention
+                  2. Private authorization
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed">
-                  OAuth state parameters are signed with HMAC-SHA256, strictly validated upon callback, and enforced with a 15-minute expiration window to eliminate cross-site request forgery and replay attacks.
+                  Only approved seller accounts can connect. An administrator imports the authorization directly on the server.
                 </p>
               </div>
 
@@ -364,7 +348,7 @@ export default function AmazonIntegration() {
                   3. Rate Limiting, Backoff & Jitter
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed">
-                  All SP-API requests track Amazon throttling headers (`x-amzn-RateLimit-Limit`) and implement exponential backoff with randomized jitter on HTTP 429 and 503 responses to safeguard API quotas.
+                  Sync requests retry temporary errors and throttling with increasing delays.
                 </p>
               </div>
 
@@ -382,7 +366,13 @@ export default function AmazonIntegration() {
       </div>
 
       {/* Connect Modal */}
-      <ConnectAmazonModal open={connectModalOpen} onClose={() => setConnectModalOpen(false)} />
+      {setupTarget && (
+        <ConnectAmazonModal
+          account={setupTarget === "all" ? undefined : setupTarget}
+          onClose={() => setSetupTarget(null)}
+          onRefresh={setAccounts}
+        />
+      )}
 
       {/* Disconnect Confirmation Modal */}
       <Modal
@@ -416,7 +406,7 @@ export default function AmazonIntegration() {
             (Seller ID: {disconnectTarget?.sellerCode}).
           </p>
           <p className="mt-2 text-xs text-slate-500">
-            Note: Existing synced orders and catalog data in OrderOS will NOT be deleted. You can reconnect this store at any time.
+            Your synced data stays in NetuOrderOS. An administrator must authorize this seller again on the server to resume syncing.
           </p>
         </div>
       </Modal>
