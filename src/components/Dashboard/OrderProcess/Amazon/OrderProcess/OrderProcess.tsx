@@ -39,7 +39,10 @@ import AmazonProcessHistoryDropdown from "./components/AmazonProcessHistoryDropd
 import ExcelUploadCard from "./components/ExcelUploadCard";
 import ExcelMismatchModal from "./components/ExcelMismatchModal";
 import { amazonOrderService } from "./services/amazonOrder.service";
-import { marketingSaasService } from "./services/marketingSaas.service";
+import {
+  marketingSaasService,
+  type MarketingSaasUser,
+} from "./services/marketingSaas.service";
 import { parseZplLabels, compareOrdersLocally } from "./utils/clientMatcher";
 import {
   validateExcelAgainstZpl,
@@ -65,6 +68,12 @@ export default function OrderProcess() {
   const [excelRows, setExcelRows] = useState<Record<string, unknown>[]>([]);
   const [hasExcelFiles, setHasExcelFiles] = useState(false);
   const [excelClearSignal, setExcelClearSignal] = useState(0);
+  const [connectedSaasUser, setConnectedSaasUser] =
+    useState<MarketingSaasUser | null>(null);
+
+  useEffect(() => {
+    return marketingSaasService.subscribeUser(setConnectedSaasUser);
+  }, []);
   const [excelMismatchState, setExcelMismatchState] = useState<{
     open: boolean;
     matchedCount: number;
@@ -1065,7 +1074,16 @@ export default function OrderProcess() {
               </div>
 
               {/* Progress Badge & 7-Day History Dropdown */}
-              <div className="flex flex-col min-[375px]:flex-row min-[375px]:items-center gap-2 sm:gap-3 w-full md:w-auto shrink-0">
+              <div className="flex flex-col min-[375px]:flex-row min-[375px]:flex-wrap min-[375px]:items-center gap-2 sm:gap-3 w-full md:w-auto shrink-0">
+                {connectedSaasUser && (
+                  <div
+                    className="inline-flex h-10 sm:h-11 items-center justify-center min-[375px]:justify-start gap-1.5 rounded-2xl border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/70 dark:bg-emerald-950/30 px-3 text-xs font-bold text-emerald-800 dark:text-emerald-300 shadow-xs max-w-full min-[375px]:max-w-[230px]"
+                    title={`Connected SaaS Account: ${connectedSaasUser.email}`}
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <span className="truncate">{connectedSaasUser.email}</span>
+                  </div>
+                )}
                 <AmazonProcessHistoryDropdown className="w-full min-[375px]:w-auto" />
                 <div className="inline-flex w-full min-[375px]:w-auto h-10 sm:h-11 items-center justify-center min-[375px]:justify-start px-2.5 sm:px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.02] shadow-xs">
                   <div className="text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">

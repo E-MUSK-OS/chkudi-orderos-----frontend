@@ -144,16 +144,8 @@ export default function MissingOrdersView() {
         try {
           const verifiedUser = await marketingSaasService.verifySession();
           if (verifiedUser) {
-            if (
-              !userEmail ||
-              verifiedUser.email.trim().toLowerCase() !== userEmail
-            ) {
-              await marketingSaasService.logoutSession();
-              if (mounted) setMsaUser(null);
-            } else {
-              if (mounted) setMsaUser(verifiedUser);
-              return;
-            }
+            if (mounted) setMsaUser(verifiedUser);
+            return;
           }
         } catch {
           if (mounted) setMsaUser(null);
@@ -415,7 +407,16 @@ export default function MissingOrdersView() {
               </div>
             </div>
 
-            <div className="flex flex-col min-[375px]:flex-row min-[375px]:items-center gap-2 sm:gap-3 w-full md:w-auto shrink-0">
+            <div className="flex flex-col min-[375px]:flex-row min-[375px]:flex-wrap min-[375px]:items-center gap-2 sm:gap-3 w-full md:w-auto shrink-0">
+              {msaUser && (
+                <div
+                  className="inline-flex h-10 sm:h-11 items-center justify-center min-[375px]:justify-start gap-1.5 rounded-2xl border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/70 dark:bg-emerald-950/30 px-3 text-xs font-bold text-emerald-800 dark:text-emerald-300 shadow-xs max-w-full min-[375px]:max-w-[230px]"
+                  title={`Connected SaaS Account: ${msaUser.email}`}
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <span className="truncate">{msaUser.email}</span>
+                </div>
+              )}
               <button
                 type="button"
                 onClick={() =>

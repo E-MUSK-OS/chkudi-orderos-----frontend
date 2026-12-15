@@ -52,6 +52,12 @@ function notifyUserChanged(user: MarketingSaasUser | null) {
   }
 }
 
+function getOrderOsAuthHeaders(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  const token = localStorage.getItem("accessToken") || "";
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 async function parseApiJson<T>(res: Response): Promise<T> {
   const json = await res.json().catch(() => null);
   if (!res.ok) {
@@ -101,6 +107,9 @@ export const marketingSaasService = {
     const res = await fetch(`${MARKETING_SAAS_API_URL}/auth/me`, {
       method: "GET",
       credentials: "include",
+      headers: {
+        ...getOrderOsAuthHeaders(),
+      },
     });
     if (res.status === 401 || res.status === 404) {
       return null;
@@ -109,6 +118,7 @@ export const marketingSaasService = {
       success: boolean;
       data: MarketingSaasUser;
     }>(res);
+    notifyUserChanged(payload.data);
     return payload.data;
   },
 
@@ -116,6 +126,9 @@ export const marketingSaasService = {
     await fetch(`${MARKETING_SAAS_API_URL}/auth/logout`, {
       method: "POST",
       credentials: "include",
+      headers: {
+        ...getOrderOsAuthHeaders(),
+      },
     }).catch(() => {});
     notifyUserChanged(null);
   },
@@ -126,6 +139,7 @@ export const marketingSaasService = {
       credentials: "include",
       headers: {
         "Content-Type": "application/json",
+        ...getOrderOsAuthHeaders(),
       },
       body: JSON.stringify({ email: email.trim().toLowerCase() }),
     });
@@ -182,6 +196,7 @@ export const marketingSaasService = {
         credentials: "include",
         headers: {
           "Content-Type": "application/json",
+          ...getOrderOsAuthHeaders(),
         },
         body: JSON.stringify({ code }),
       });
@@ -211,6 +226,9 @@ export const marketingSaasService = {
     const res = await fetch(`${MARKETING_SAAS_API_URL}/import/orders`, {
       method: "POST",
       credentials: "include",
+      headers: {
+        ...getOrderOsAuthHeaders(),
+      },
       body: formData,
     });
 
@@ -239,6 +257,7 @@ export const marketingSaasService = {
         credentials: "include",
         headers: {
           "Content-Type": "application/json",
+          ...getOrderOsAuthHeaders(),
         },
         body: JSON.stringify({ rows: chunk }),
       });
@@ -276,6 +295,9 @@ export const marketingSaasService = {
         {
           method: "GET",
           credentials: "include",
+          headers: {
+            ...getOrderOsAuthHeaders(),
+          },
         }
       );
 

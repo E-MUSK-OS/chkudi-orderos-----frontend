@@ -159,10 +159,11 @@ export function validateExcelAgainstZpl(
   const invoiceByAwb = new Map<string, string>();
   const invoiceByOrderId = new Map<string, string>();
   for (const r of comparisonResults) {
-    const invNo = r.zplInvoice || r.pdfInvoice;
-    if (invNo) {
-      if (r.awb) invoiceByAwb.set(normalizeId(r.awb), invNo);
-      if (r.orderNumber) invoiceByOrderId.set(normalizeId(r.orderNumber), invNo);
+    const inv = r.zplInvoice || r.pdfInvoice;
+    if (inv) {
+      if (r.awb) invoiceByAwb.set(normalizeId(r.awb), inv);
+      if (r.orderNumber)
+        invoiceByOrderId.set(normalizeId(r.orderNumber), inv);
     }
   }
   for (const lbl of zplLabels) {

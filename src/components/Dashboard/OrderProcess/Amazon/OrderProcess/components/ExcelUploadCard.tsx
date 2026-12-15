@@ -128,16 +128,8 @@ export default function ExcelUploadCard({
         try {
           const verifiedUser = await marketingSaasService.verifySession();
           if (verifiedUser) {
-            if (
-              !userEmail ||
-              verifiedUser.email.trim().toLowerCase() !== userEmail
-            ) {
-              await marketingSaasService.logoutSession();
-              if (mounted) setMsaUser(null);
-            } else {
-              if (mounted) setMsaUser(verifiedUser);
-              return;
-            }
+            if (mounted) setMsaUser(verifiedUser);
+            return;
           }
         } catch {
           if (mounted) setMsaUser(null);
