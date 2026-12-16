@@ -292,6 +292,9 @@ export default function MissingOrdersResultView() {
                     Customer
                   </th>
                   <th className="px-3 py-2.5 sm:px-4 sm:py-3 text-center font-bold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
+                    Missing From
+                  </th>
+                  <th className="px-3 py-2.5 sm:px-4 sm:py-3 text-center font-bold whitespace-nowrap bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] shadow-xs">
                     Status
                   </th>
                   {canDelete && (
@@ -304,14 +307,14 @@ export default function MissingOrdersResultView() {
               <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={9} className="py-12 text-center">
+                    <td colSpan={canDelete ? 10 : 9} className="py-12 text-center">
                       <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#B88728] dark:text-[#E8C16D]" />
                     </td>
                   </tr>
                 ) : paginatedOrders.length === 0 ? (
                   <tr>
                     <td
-                      colSpan={9}
+                      colSpan={canDelete ? 10 : 9}
                       className="py-12 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400"
                     >
                       <AlertCircle className="mx-auto mb-2 h-6 w-6 text-slate-400" />
@@ -348,6 +351,19 @@ export default function MissingOrdersResultView() {
                       </td>
                       <td className="px-3 py-2.5 sm:px-4 sm:py-3.5 align-middle text-slate-700 dark:text-slate-300 max-w-[200px] truncate">
                         {row.customer || "-"}
+                      </td>
+                      <td className="px-3 py-2.5 sm:px-4 sm:py-3.5 align-middle text-center whitespace-nowrap">
+                        {String(row.missingFrom || "Database").toLowerCase() === "excel" ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 dark:border-rose-900/40 bg-rose-50 dark:bg-rose-950/40 px-3 py-1 text-xs font-bold text-rose-700 dark:text-rose-300">
+                            <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+                            Excel
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 dark:border-blue-900/40 bg-blue-50 dark:bg-blue-950/40 px-3 py-1 text-xs font-bold text-blue-700 dark:text-blue-300">
+                            <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+                            Database
+                          </span>
+                        )}
                       </td>
                       <td className="px-3 py-2.5 sm:px-4 sm:py-3.5 align-middle text-center whitespace-nowrap">
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 dark:border-amber-900/40 bg-amber-50 dark:bg-amber-950/40 px-3 py-1 text-xs font-bold text-amber-800 dark:text-amber-300">

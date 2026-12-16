@@ -9,6 +9,7 @@ export interface AmazonMissingOrderItem {
   sellerSku: string;
   customer: string;
   packingScanStatus: string;
+  missingFrom?: string;
   userId?: string;
   createdAt?: string;
   updatedAt?: string;
@@ -24,6 +25,7 @@ export interface SaveMissingOrderInput {
   sellerSku: string;
   customer: string;
   packingScanStatus?: string;
+  missingFrom?: string;
 }
 
 export const amazonMissingOrderService = {

@@ -12,6 +12,7 @@ export interface AmazonPrintedOrderPayload {
   sellerSku: string;
   customer: string;
   packingScanStatus?: "PENDING" | "SCANNED";
+  wrongPack?: boolean;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -34,6 +35,7 @@ export interface AmazonOrderItem {
   sellerSku: string;
   customer: string;
   packingScanStatus: "PENDING" | "SCANNED";
+  wrongPack?: boolean;
   userId: string;
   createdAt: string;
   updatedAt: string;
@@ -162,7 +164,8 @@ export const amazonOrderService = {
   async uploadBatchChunks(
     formData: FormData,
     onProgress?: (progress: number, status: string) => void,
-    token?: string
+    token?: string,
+    onBatchInit?: (batchId: string) => void
   ): Promise<{ success: boolean; data: AmazonBatchDetail; message: string }> {
     const userToken = token || (typeof window !== "undefined" ? localStorage.getItem("accessToken") ?? "" : "");
 
@@ -173,6 +176,7 @@ export const amazonOrderService = {
       onProgress?.(0, "Initializing batch...");
       const initRes = await api.post<{ success: boolean; batchId: string }>(`${BASE_URL}/batch-chunks/init`, {}, userToken);
       const batchId = initRes.batchId;
+      onBatchInit?.(batchId);
 
       // Extract and upload files
       let filesToUpload = [];
@@ -431,6 +435,29 @@ export const amazonOrderService = {
 
     return api.get<GetDashboardAnalyticsResponse>(
       `${BASE_URL}/dashboard-analytics${queryString}`,
+      userToken
+    );
+  },
+
+  /**
+   * Update wrongPack flag for an Amazon order
+   */
+  async updateWrongPackStatus(
+    payload: {
+      id?: string;
+      orderId?: string;
+      awb?: string;
+      wrongPack: boolean;
+      batchId?: string | null;
+    },
+    token?: string
+  ): Promise<{ success: boolean; message: string; data: { id?: string | null; orderId?: string | null; awb?: string | null; wrongPack: boolean; batchId?: string | null } }> {
+    const userToken =
+      token || (typeof window !== "undefined" ? localStorage.getItem("accessToken") ?? "" : "");
+
+    return api.patch(
+      `${BASE_URL}/wrong-pack`,
+      payload,
       userToken
     );
   },

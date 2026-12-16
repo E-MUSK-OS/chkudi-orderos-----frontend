@@ -46,6 +46,7 @@ import {
 } from "@/components/Dashboard/Labels/services/printAgent.service";
 
 import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
 import Button from "@/components/ui/Button";
 import ReactSelect, { SelectOption } from "@/components/ui/ReactSelect";
 import CopyButton from "@/components/ui/CopyButton";
@@ -1284,7 +1285,53 @@ const mappedResults = useMemo(() => {
 
 const router = useRouter();
 
-// Socket listener for real-time printed updates across PCs
+  const [wrongPackMap, setWrongPackMap] = useState<Record<string, boolean>>({});
+
+  const getWrongPackKey = useCallback((item: { awb?: string; orderNumber?: string; index: number }) => {
+    const cleanAwb = (item.awb || "").trim().toUpperCase();
+    if (cleanAwb && cleanAwb !== "N/A" && cleanAwb !== "-") return `AWB:${cleanAwb}`;
+    const cleanOrder = (item.orderNumber || "").trim().toUpperCase();
+    if (cleanOrder && cleanOrder !== "N/A" && cleanOrder !== "-") return `ORD:${cleanOrder}`;
+    return `IDX:${item.index}`;
+  }, []);
+
+  const isOrderWrongPack = useCallback(
+    (item: { awb?: string; orderNumber?: string; index: number; wrongPack?: boolean }) => {
+      const key = getWrongPackKey(item);
+      if (Object.prototype.hasOwnProperty.call(wrongPackMap, key)) {
+        return wrongPackMap[key];
+      }
+      return Boolean(item.wrongPack);
+    },
+    [wrongPackMap, getWrongPackKey]
+  );
+
+  const handleToggleWrongPack = useCallback(
+    async (item: (typeof mappedResults)[number], nextValue: boolean) => {
+      const key = getWrongPackKey(item);
+      const prevValue = isOrderWrongPack(item);
+
+      setWrongPackMap((prev) => ({ ...prev, [key]: nextValue }));
+
+      const targetBatchId =
+        activeHistoryBatchId || (summary as any)?.id || (summary as any)?.batchId || null;
+
+      try {
+        await amazonOrderService.updateWrongPackStatus({
+          orderId: item.orderNumber && item.orderNumber !== "N/A" ? item.orderNumber : undefined,
+          awb: item.awb && item.awb !== "N/A" ? item.awb : undefined,
+          wrongPack: nextValue,
+          batchId: targetBatchId,
+        });
+      } catch (err) {
+        setWrongPackMap((prev) => ({ ...prev, [key]: prevValue }));
+        toast.error("Failed to update Wrong Pack status. Please try again.");
+      }
+    },
+    [getWrongPackKey, isOrderWrongPack, activeHistoryBatchId, summary]
+  );
+
+  // Socket listener for real-time printed updates across PCs
 useEffect(() => {
   if (typeof window === "undefined" || !socket) return;
 
@@ -1333,11 +1380,44 @@ useEffect(() => {
 
   socket.on("amazonOrderPrinted", handlePrinted);
 
+  const handleWrongPackUpdated = (data: {
+    orderId?: string | null;
+    awb?: string | null;
+    wrongPack: boolean;
+  }) => {
+    const incomingOrder = (data.orderId || "").trim().toUpperCase();
+    const incomingAwb = (data.awb || "").trim().toUpperCase();
+    if (!incomingOrder && !incomingAwb) return;
+
+    setWrongPackMap((prev) => {
+      let changed = false;
+      const next = { ...prev };
+      mappedResults.forEach((item) => {
+        const itemOrder = (item.orderNumber || "").trim().toUpperCase();
+        const itemAwb = (item.awb || "").trim().toUpperCase();
+        const matches =
+          (incomingAwb && itemAwb && itemAwb === incomingAwb) ||
+          (incomingOrder && itemOrder && itemOrder === incomingOrder);
+        if (matches) {
+          const key = getWrongPackKey(item);
+          if (next[key] !== Boolean(data.wrongPack)) {
+            next[key] = Boolean(data.wrongPack);
+            changed = true;
+          }
+        }
+      });
+      return changed ? next : prev;
+    });
+  };
+
+  socket.on("amazonWrongPackUpdated", handleWrongPackUpdated);
+
   return () => {
     socket.off("connect", emitJoin);
     socket.off("amazonOrderPrinted", handlePrinted);
+    socket.off("amazonWrongPackUpdated", handleWrongPackUpdated);
   };
-}, [mappedResults, activeHistoryBatchId, summary]);
+}, [mappedResults, activeHistoryBatchId, summary, getWrongPackKey]);
 
 // Helper to reliably persist printed orders directly into backend database for immediate AWB Scan verification
 const persistPrintedOrdersToAwbScan = useCallback(
@@ -1416,6 +1496,7 @@ const persistPrintedOrdersToAwbScan = useCallback(
           sellerSku: item.sellerSku || "N/A",
           customer: cust,
           packingScanStatus: "PENDING" as const,
+          wrongPack: isOrderWrongPack(item),
           isExplicitPrint,
           createdAt: nowIso,
           updatedAt: nowIso,
@@ -4014,12 +4095,15 @@ const executePrintForItems = async (
  <th className="w-32 min-w-[120px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">ASIN</th>
  <th className="w-40 min-w-[140px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Seller SKU</th>
  <th className="w-40 min-w-[130px] px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Customer</th>
+ {showPrinted && (
+ <th className="w-28 min-w-[110px] px-3 sm:px-4 py-2.5 sm:py-3 text-center font-bold whitespace-nowrap">Wrong Pack</th>
+ )}
  </tr>
  </thead>
                   <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
                     {paginatedResults.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="py-12 text-center text-slate-500 dark:text-slate-400">
+                        <td colSpan={showPrinted ? 8 : 7} className="py-12 text-center text-slate-500 dark:text-slate-400">
                           <div className="flex flex-col items-center justify-center gap-2">
                             <CheckCircle2 className="h-8 w-8 text-emerald-500" />
                             <p className="font-bold text-[#0A0E1A] dark:text-white">
@@ -4293,6 +4377,21 @@ const executePrintForItems = async (
                           <td className="w-40 min-w-[130px] px-3 sm:px-4 py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                             {cleanCustomerName(item.customer)}
                           </td>
+                          {showPrinted && (
+                            <td
+                              className="w-28 min-w-[110px] px-3 sm:px-4 py-3.5 text-center whitespace-nowrap"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <div className="inline-flex items-center justify-center">
+                                <Switch
+                                  checked={isOrderWrongPack(item)}
+                                  onCheckedChange={(checked) => handleToggleWrongPack(item, Boolean(checked))}
+                                  className="data-checked:bg-emerald-600 dark:data-checked:bg-emerald-500 data-checked:[&_[data-slot=switch-thumb]]:bg-white dark:data-checked:[&_[data-slot=switch-thumb]]:bg-white"
+                                  aria-label={`Toggle wrong pack for ${item.orderNumber || item.awb}`}
+                                />
+                              </div>
+                            </td>
+                          )}
                         </tr>
                       ))
                     )}

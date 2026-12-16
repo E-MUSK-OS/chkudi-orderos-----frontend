@@ -20,6 +20,7 @@ export interface AmazonComparisonResult {
   asinsCount?: number;
   combinedPages?: number[];
   items?: { asin: string; sku: string; qty: number }[];
+  wrongPack?: boolean;
 }
 
 export interface AmazonOrderSummary {

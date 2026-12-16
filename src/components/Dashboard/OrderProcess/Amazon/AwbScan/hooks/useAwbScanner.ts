@@ -39,6 +39,7 @@ export const useAwbScanner = (
   const successSound = useRef<HTMLAudioElement | null>(null);
   const alreadyScannedSound = useRef<HTMLAudioElement | null>(null);
   const missingOrderSound = useRef<HTMLAudioElement | null>(null);
+  const wrongPackSound = useRef<HTMLAudioElement | null>(null);
   const scannedAwbsRef = useRef<Set<string>>(new Set());
   const missingOrderLookupRef = useRef<Map<string, AmazonMissingOrderItem>>(
     new Map()
@@ -50,12 +51,14 @@ export const useAwbScanner = (
     successSound.current = new Audio("/sounds/success.wav");
     alreadyScannedSound.current = new Audio("/sounds/alreadyScanne.wav");
     missingOrderSound.current = new Audio("/sounds/MissingOrder.wav");
+    wrongPackSound.current = new Audio("/sounds/Sku_Misplaced.wav");
 
     return () => {
       warningSound.current = null;
       successSound.current = null;
       alreadyScannedSound.current = null;
       missingOrderSound.current = null;
+      wrongPackSound.current = null;
     };
   }, []);
 
@@ -103,11 +106,33 @@ export const useAwbScanner = (
         });
       }
     };
+    const handleWrongPackUpdated = (data: {
+      id?: string | null;
+      orderId?: string | null;
+      awb?: string | null;
+      wrongPack: boolean;
+    }) => {
+      const incomingId = data?.id || "";
+      const incomingOrder = (data?.orderId || "").trim().toLowerCase();
+      const incomingAwb = (data?.awb || "").trim().toLowerCase();
+      setOrders((prev) =>
+        prev.map((item) => {
+          const matches =
+            (incomingId && item.id === incomingId) ||
+            (incomingAwb && (item.awb || "").trim().toLowerCase() === incomingAwb) ||
+            (incomingOrder && (item.orderId || "").trim().toLowerCase() === incomingOrder);
+          return matches ? { ...item, wrongPack: Boolean(data.wrongPack) } : item;
+        })
+      );
+    };
+
     socket.on("amazonOrderPrinted", handleReprinted);
+    socket.on("amazonWrongPackUpdated", handleWrongPackUpdated);
     return () => {
       socket.off("amazonOrderPrinted", handleReprinted);
+      socket.off("amazonWrongPackUpdated", handleWrongPackUpdated);
     };
-  }, []);
+  }, [setOrders]);
 
   // Load missing AWB list from localStorage
   useEffect(() => {
@@ -356,7 +381,7 @@ export const useAwbScanner = (
         type: "success",
         order: updatedOrder,
       });
-      await playSound(successSound);
+      await playSound(existing.wrongPack ? wrongPackSound : successSound);
 
       // Async backend update strictly by AWB
       try {
@@ -404,7 +429,7 @@ export const useAwbScanner = (
         type: "success",
         order: updated,
       });
-      await playSound(successSound);
+      await playSound(updated.wrongPack ? wrongPackSound : successSound);
 
       if (onSuccessCallback) {
         onSuccessCallback(updated);

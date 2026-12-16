@@ -236,30 +236,30 @@ export default function ExcelUploadCard({
   const totalExcelSize = items.reduce((sum, item) => sum + item.file.size, 0);
   
   return (
-    <div className="flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 shadow-sm transition-all hover:border-[#E8C16D]/40 hover:shadow-md dark:hover:border-[#F5C451]/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
+    <div className="flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 md:p-4 lg:p-5 xl:p-6 shadow-sm transition-all hover:border-[#E8C16D]/40 hover:shadow-md dark:hover:border-[#F5C451]/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.06] pb-3 sm:pb-3.5 gap-2">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-900/40 shrink-0">
-            <FileSpreadsheet className="h-5 w-5" />
+          <div className="grid h-10 w-10 sm:h-11 sm:w-11 md:h-9 md:w-9 lg:h-10 lg:w-10 xl:h-11 xl:w-11 place-items-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-900/40 shrink-0">
+            <FileSpreadsheet className="h-5 w-5 md:h-4 md:w-4 xl:h-5 xl:w-5" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-bold text-[#0A0E1A] dark:text-white text-sm sm:text-base truncate">
+            <h3 className="font-bold text-[#0A0E1A] dark:text-white text-sm md:text-[13px] lg:text-sm xl:text-base truncate">
               3. Excel Upload {items.length > 0 ? `(${items.length})` : ""}
             </h3>
-            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+            <p className="text-[11px] sm:text-xs md:text-[11px] xl:text-xs text-slate-500 dark:text-slate-400 truncate">
               Upload .xlsx, .xls, or .csv to Marketing SaaS
             </p>
           </div>
         </div>
 
         {items.length > 0 ? (
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-[11px] xl:px-2.5 xl:text-xs font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40 shrink-0">
             <CheckCircle2 className="h-3.5 w-3.5" />
             {items.length} Ready
           </span>
         ) : (
-          <span className="inline-flex items-center rounded-lg bg-amber-50 dark:bg-amber-950/40 px-2.5 py-0.5 text-xs font-bold text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40 shrink-0">
+          <span className="inline-flex items-center rounded-lg bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-[11px] xl:px-2.5 xl:text-xs font-bold text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40 shrink-0">
             Required
           </span>
         )}
@@ -268,14 +268,14 @@ export default function ExcelUploadCard({
       {/* Body */}
       <div className="mt-4 sm:mt-5 flex-1 flex flex-col justify-between gap-3">
         {isCheckingAuth ? (
-          <div className="flex min-h-[160px] sm:min-h-[210px] xl:min-h-[230px] flex-col items-center justify-center rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-white/[0.02] p-4 text-center">
+          <div className="flex min-h-[160px] sm:min-h-[200px] md:min-h-[210px] xl:min-h-[230px] flex-col items-center justify-center rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-white/[0.02] p-4 text-center">
             <Loader2 className="h-6 w-6 animate-spin text-[#B88728] dark:text-[#E8C16D]" />
             <p className="mt-2 text-xs font-medium text-slate-600 dark:text-slate-400">
               Checking Marketing SaaS session...
             </p>
           </div>
         ) : !msaUser ? (
-          <div className="flex min-h-[160px] sm:min-h-[210px] xl:min-h-[230px] flex-col items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-dashed border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-white/[0.02] p-4 sm:p-6 text-center transition-all hover:border-[#E8C16D] hover:bg-[#FFFDF5] dark:hover:bg-white/[0.04]">
+          <div className="flex min-h-[160px] sm:min-h-[200px] md:min-h-[210px] xl:min-h-[230px] flex-col items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-dashed border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-white/[0.02] p-4 sm:p-5 md:p-4 xl:p-6 text-center transition-all hover:border-[#E8C16D] hover:bg-[#FFFDF5] dark:hover:bg-white/[0.04]">
             <div className="mb-2 sm:mb-2.5 grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-white dark:bg-[#0A0E1A] text-[#B88728] dark:text-[#E8C16D] border border-slate-200 dark:border-white/[0.08] shadow-xs">
               <ShieldCheck className="h-5 w-5 sm:h-7 sm:w-7" />
             </div>
@@ -352,7 +352,7 @@ export default function ExcelUploadCard({
                     handleFileSelection(e.dataTransfer.files);
                   }
                 }}
-                className={`group relative flex min-h-[160px] sm:min-h-[210px] xl:min-h-[230px] cursor-pointer flex-col items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-dashed p-4 sm:p-6 text-center transition-all ${
+                className={`group relative flex min-h-[160px] sm:min-h-[200px] md:min-h-[210px] xl:min-h-[230px] cursor-pointer flex-col items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-dashed p-4 sm:p-5 md:p-4 xl:p-6 text-center transition-all ${
                   isDragging
                     ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E]"
                     : "border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-white/[0.02] hover:border-[#E8C16D] hover:bg-[#FFFDF5] dark:hover:bg-white/[0.04]"
@@ -449,7 +449,7 @@ export default function ExcelUploadCard({
 
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="mt-3 pt-2.5 border-t border-emerald-200/70 dark:border-emerald-800/40 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 cursor-default"
+                  className="mt-3 pt-2.5 border-t border-emerald-200/70 dark:border-emerald-800/40 flex flex-wrap sm:flex-nowrap md:flex-wrap xl:flex-nowrap items-center justify-between gap-2 cursor-default"
                 >
                   <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-200 min-w-0 truncate">
                     <span className="whitespace-nowrap">
@@ -461,7 +461,7 @@ export default function ExcelUploadCard({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+                  <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto md:w-full xl:w-auto justify-end">
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}

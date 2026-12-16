@@ -874,10 +874,41 @@ export default function OrderProcess() {
         startBackgroundOrderPdfPrewarming(processResponse.results, combinedDocInstance);
       }
 
+      // Pre-compute Excel validation so summary.saasOrderIds is included when saving the batch to DB
+      const excelValidation =
+        hasExcelFiles && excelRows.length > 0
+          ? validateExcelAgainstZpl(
+              excelRows,
+              processResponse.results || [],
+              zplLabels
+            )
+          : null;
+
+      if (excelValidation && excelValidation.matchedExcelRows.length > 0) {
+        const saasOrderIds = Array.from(
+          new Set(
+            excelValidation.matchedExcelRows
+              .map((r) => {
+                for (const k of ["Order ID", "Order Id", "OrderID", "orderId"]) {
+                  if (r[k] !== undefined && r[k] !== null && String(r[k]).trim()) {
+                    return String(r[k]).trim();
+                  }
+                }
+                return "";
+              })
+              .filter(Boolean)
+          )
+        );
+        if (processResponse.summary && saasOrderIds.length > 0) {
+          (processResponse.summary as any).saasOrderIds = saasOrderIds;
+        }
+      }
+
       // Prepare FormData for saving batch to backend database with 7-day retention
       // MULTI-STEP CLOUDFLARE-SAFE UPLOAD:
       // Step 1: Create batch with summary, results, and combinedPdf (~3-5MB, strictly under Cloudflare Tunnel limit)
       // Step 2 & 3: Attach originalPdf, zplPdf, and unmatched files concurrently in lightweight follow-up background requests
+      let currentBatchIdPromise: Promise<string | undefined> | undefined;
       try {
         const initialFormData = new FormData();
         initialFormData.append("summary", JSON.stringify(processResponse.summary));
@@ -891,6 +922,10 @@ export default function OrderProcess() {
         }
 
         // NON-BLOCKING BACKGROUND SYNC: Save batch to database quietly in background with Chunked Uploads
+        let resolveBatchId!: (id?: string) => void;
+        currentBatchIdPromise = new Promise<string | undefined>((resolve) => {
+          resolveBatchId = resolve;
+        });
         useAmazonOrderStore.setState({ historySyncStatus: "syncing" });
         (async () => {
           try {
@@ -919,6 +954,10 @@ export default function OrderProcess() {
               (prog, status) => {
                 // Optional: We can log background progress here if needed
                 // console.log(`Background Sync: ${prog}% - ${status}`);
+              },
+              undefined,
+              (initializedBatchId) => {
+                resolveBatchId?.(initializedBatchId);
               }
             );
 
@@ -934,10 +973,12 @@ export default function OrderProcess() {
               useAmazonOrderStore.getState().fetchHistoryBatches();
               toast.success("Batch data and files successfully saved to 7-day history.");
             } else {
+              resolveBatchId?.(undefined);
               useAmazonOrderStore.setState({ historySyncStatus: "error" });
               toast.error("Failed to save to 7-day cloud history. Your data is not stored.");
             }
           } catch (err: any) {
+            resolveBatchId?.(undefined);
             console.error("Background batch chunked save error:", err);
             useAmazonOrderStore.setState({ historySyncStatus: "error" });
             toast.error(`Failed to save batch to cloud history: ${err.message || "Network or timeout error"}`);
@@ -968,18 +1009,68 @@ export default function OrderProcess() {
 
       clearInterval(progressInterval);
 
-      // Validate combined matched data against uploaded Excel + combined ZPL if Excel was provided
-      if (hasExcelFiles && excelRows.length > 0) {
-        const validation = validateExcelAgainstZpl(
-          excelRows,
-          processResponse.results || [],
-          zplLabels
-        );
+      // Upload matched Excel rows to Marketing SaaS and handle unmatched popup if needed
+      if (excelValidation) {
+        const validation = excelValidation;
 
         // Store ONLY matched Excel rows in Marketing SaaS Order table (non-blocking to keep processing time identical)
         if (validation.matchedExcelRows.length > 0) {
-          marketingSaasService
-            .uploadMatchedOrderRows(validation.matchedExcelRows)
+          const resultAsinByKey = new Map<string, string>();
+          for (const r of processResponse.results || []) {
+            const asinVal = String(r.asin || r.items?.[0]?.asin || "").trim();
+            if (!asinVal) continue;
+            const ordKey = String(r.orderNumber || "").trim().toUpperCase();
+            const awbKey = String(r.awb || "").trim().toUpperCase();
+            if (ordKey && !resultAsinByKey.has(ordKey)) {
+              resultAsinByKey.set(ordKey, asinVal);
+            }
+            if (awbKey && !resultAsinByKey.has(awbKey)) {
+              resultAsinByKey.set(awbKey, asinVal);
+            }
+          }
+
+          const enrichedMatchedRows = validation.matchedExcelRows.map((row) => {
+            const existingAsin = String(
+              row["ASIN"] ?? row["Asin"] ?? row["asin"] ?? ""
+            ).trim();
+            if (existingAsin) return row;
+
+            let matchedAsin: string | undefined;
+            for (const k of [
+              "Order ID",
+              "Order Id",
+              "OrderID",
+              "orderId",
+              "Tracking ID",
+              "Tracking Id",
+              "TrackingID",
+              "AWB",
+              "AWB#",
+            ]) {
+              if (row[k] !== undefined && row[k] !== null && String(row[k]).trim()) {
+                const candidate = resultAsinByKey.get(
+                  String(row[k]).trim().toUpperCase()
+                );
+                if (candidate) {
+                  matchedAsin = candidate;
+                  break;
+                }
+              }
+            }
+            return matchedAsin ? { ...row, ASIN: matchedAsin } : row;
+          });
+
+          Promise.resolve(
+            typeof currentBatchIdPromise !== "undefined"
+              ? currentBatchIdPromise
+              : undefined
+          )
+            .then((batchId) =>
+              marketingSaasService.uploadMatchedOrderRows(
+                enrichedMatchedRows,
+                batchId
+              )
+            )
             .then((res) => {
               toast.success(
                 `Saved ${res.imported} matched Excel order(s) to Marketing SaaS (${res.duplicates} duplicate(s)).`
@@ -1057,14 +1148,14 @@ export default function OrderProcess() {
         {/* Upload Form */}
         <>
           {/* Header Information Banner matching Product Analytics Amazon */}
-          <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
+          <div className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-6 xl:p-7 shadow-sm">
+            <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+              <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                 <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                   <FileCheck className="h-5 w-5 min-[425px]:h-6 min-[425px]:w-6 md:h-7 md:w-7" />
                 </div>
-                <div className="space-y-1.5 min-w-0 flex-1">
-                  <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
+                <div className="space-y-1 min-w-0 flex-1">
+                  <h1 className="text-[15px] min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
                     Amazon Order Processing
                   </h1>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -1074,18 +1165,18 @@ export default function OrderProcess() {
               </div>
 
               {/* Progress Badge & 7-Day History Dropdown */}
-              <div className="flex flex-col min-[375px]:flex-row min-[375px]:flex-wrap min-[375px]:items-center gap-2 sm:gap-3 w-full md:w-auto shrink-0">
+              <div className="flex flex-col min-[425px]:flex-row min-[425px]:flex-wrap min-[425px]:items-center gap-2 sm:gap-2.5 xl:gap-3 w-full xl:w-auto xl:shrink-0">
                 {connectedSaasUser && (
                   <div
-                    className="inline-flex h-10 sm:h-11 items-center justify-center min-[375px]:justify-start gap-1.5 rounded-2xl border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/70 dark:bg-emerald-950/30 px-3 text-xs font-bold text-emerald-800 dark:text-emerald-300 shadow-xs max-w-full min-[375px]:max-w-[230px]"
+                    className="inline-flex h-10 sm:h-11 items-center justify-center md:justify-start gap-1.5 rounded-xl sm:rounded-2xl border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/70 dark:bg-emerald-950/30 px-3 text-xs font-bold text-emerald-800 dark:text-emerald-300 shadow-xs w-full md:w-auto max-w-full md:max-w-[230px]"
                     title={`Connected SaaS Account: ${connectedSaasUser.email}`}
                   >
                     <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                     <span className="truncate">{connectedSaasUser.email}</span>
                   </div>
                 )}
-                <AmazonProcessHistoryDropdown className="w-full min-[375px]:w-auto" />
-                <div className="inline-flex w-full min-[375px]:w-auto h-10 sm:h-11 items-center justify-center min-[375px]:justify-start px-2.5 sm:px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.02] shadow-xs">
+                <AmazonProcessHistoryDropdown className="w-full min-[425px]:flex-1 md:flex-none md:w-auto" />
+                <div className="inline-flex w-full min-[425px]:flex-1 md:flex-none md:w-auto h-10 sm:h-11 items-center justify-center px-3 sm:px-4 rounded-xl sm:rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.02] shadow-xs">
                   <div className="text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                     <span className={pdfFiles.length > 0 ? "text-emerald-700 dark:text-emerald-400" : "text-slate-400 dark:text-slate-500"}>
                       {pdfFiles.length} PDF{pdfFiles.length !== 1 ? "s" : ""}
@@ -1105,31 +1196,31 @@ export default function OrderProcess() {
           </div>
 
           {/* Side-by-Side Upload Sections */}
-          <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3 md:gap-4 lg:gap-5 xl:gap-6">
             {/* ======================================================== */}
             {/* SECTION 1: PDF FILE UPLOAD */}
             {/* ======================================================== */}
-            <div className="flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 shadow-sm transition-all hover:border-[#E8C16D]/40 hover:shadow-md dark:hover:border-[#F5C451]/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
+            <div className="flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 md:p-4 lg:p-5 xl:p-6 shadow-sm transition-all hover:border-[#E8C16D]/40 hover:shadow-md dark:hover:border-[#F5C451]/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.06] pb-3 sm:pb-3.5 gap-2">
                 <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200/60 dark:border-red-900/40 shrink-0">
-                    <FileText className="h-5 w-5" />
+                  <div className="grid h-10 w-10 sm:h-11 sm:w-11 md:h-9 md:w-9 lg:h-10 lg:w-10 xl:h-11 xl:w-11 place-items-center rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200/60 dark:border-red-900/40 shrink-0">
+                    <FileText className="h-5 w-5 md:h-4 md:w-4 xl:h-5 xl:w-5" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-bold text-[#0A0E1A] dark:text-white text-sm sm:text-base truncate">
+                    <h3 className="font-bold text-[#0A0E1A] dark:text-white text-sm md:text-[13px] lg:text-sm xl:text-base truncate">
                       1. PDF Invoices {pdfFiles.length > 0 ? `(${pdfFiles.length})` : ""}
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Upload one or multiple .pdf files</p>
+                    <p className="text-[11px] sm:text-xs md:text-[11px] xl:text-xs text-slate-500 dark:text-slate-400 truncate">Upload one or multiple .pdf files</p>
                   </div>
                 </div>
 
                 {pdfFiles.length > 0 ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40 shrink-0">
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-[11px] xl:px-2.5 xl:text-xs font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40 shrink-0">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     {pdfFiles.length} Ready
                   </span>
                 ) : (
-                  <span className="inline-flex items-center rounded-lg bg-amber-50 dark:bg-amber-950/40 px-2.5 py-0.5 text-xs font-bold text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40 shrink-0">
+                  <span className="inline-flex items-center rounded-lg bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-[11px] xl:px-2.5 xl:text-xs font-bold text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40 shrink-0">
                     Required
                   </span>
                 )}
@@ -1143,7 +1234,7 @@ export default function OrderProcess() {
                     onDragOver={handlePdfDragOver}
                     onDragLeave={handlePdfDragLeave}
                     onDrop={handlePdfDrop}
-                    className={`group relative flex min-h-[160px] sm:min-h-[210px] xl:min-h-[230px] cursor-pointer flex-col items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-dashed p-4 sm:p-6 text-center transition-all ${
+                    className={`group relative flex min-h-[160px] sm:min-h-[200px] md:min-h-[210px] xl:min-h-[230px] cursor-pointer flex-col items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-dashed p-4 sm:p-5 md:p-4 xl:p-6 text-center transition-all ${
                       isDraggingPdf
                         ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E]"
                         : "border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-white/[0.02] hover:border-[#E8C16D] hover:bg-[#FFFDF5] dark:hover:bg-white/[0.04]"
@@ -1219,14 +1310,14 @@ export default function OrderProcess() {
                     </div>
 
                     {/* Footer summary bar */}
-                    <div className="mt-3 pt-2.5 border-t border-emerald-200/70 dark:border-emerald-800/40 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+                    <div className="mt-3 pt-2.5 border-t border-emerald-200/70 dark:border-emerald-800/40 flex flex-wrap sm:flex-nowrap md:flex-wrap xl:flex-nowrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-200 min-w-0 truncate">
                         <span className="whitespace-nowrap">{pdfFiles.length} file{pdfFiles.length > 1 ? "s" : ""}</span>
                         <span className="text-slate-400 dark:text-slate-500">•</span>
                         <span className="text-emerald-700 dark:text-emerald-400 font-medium truncate">{formatFileSize(totalPdfSize)}</span>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+                      <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto md:w-full xl:w-auto justify-end">
                         <button
                           type="button"
                           onClick={(e) => {
@@ -1282,27 +1373,27 @@ export default function OrderProcess() {
             {/* ======================================================== */}
             {/* SECTION 2: ZPL FILE UPLOAD */}
             {/* ======================================================== */}
-            <div className="flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-6 shadow-sm transition-all hover:border-[#E8C16D]/40 hover:shadow-md dark:hover:border-[#F5C451]/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
+            <div className="flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 md:p-4 lg:p-5 xl:p-6 shadow-sm transition-all hover:border-[#E8C16D]/40 hover:shadow-md dark:hover:border-[#F5C451]/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.06] pb-3 sm:pb-3.5 gap-2">
                 <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-200/60 dark:border-amber-900/40 shrink-0">
-                    <Barcode className="h-5 w-5" />
+                  <div className="grid h-10 w-10 sm:h-11 sm:w-11 md:h-9 md:w-9 lg:h-10 lg:w-10 xl:h-11 xl:w-11 place-items-center rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-200/60 dark:border-amber-900/40 shrink-0">
+                    <Barcode className="h-5 w-5 md:h-4 md:w-4 xl:h-5 xl:w-5" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-bold text-[#0A0E1A] dark:text-white text-sm sm:text-base truncate">
+                    <h3 className="font-bold text-[#0A0E1A] dark:text-white text-sm md:text-[13px] lg:text-sm xl:text-base truncate">
                       2. ZPL Barcodes {zplFiles.length > 0 ? `(${zplFiles.length})` : ""}
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Upload one or multiple .zpl files</p>
+                    <p className="text-[11px] sm:text-xs md:text-[11px] xl:text-xs text-slate-500 dark:text-slate-400 truncate">Upload one or multiple .zpl files</p>
                   </div>
                 </div>
 
                 {zplFiles.length > 0 ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40 shrink-0">
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-[11px] xl:px-2.5 xl:text-xs font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40 shrink-0">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     {zplFiles.length} Ready
                   </span>
                 ) : (
-                  <span className="inline-flex items-center rounded-lg bg-amber-50 dark:bg-amber-950/40 px-2.5 py-0.5 text-xs font-bold text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40 shrink-0">
+                  <span className="inline-flex items-center rounded-lg bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-[11px] xl:px-2.5 xl:text-xs font-bold text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40 shrink-0">
                     Required
                   </span>
                 )}
@@ -1316,7 +1407,7 @@ export default function OrderProcess() {
                     onDragOver={handleZplDragOver}
                     onDragLeave={handleZplDragLeave}
                     onDrop={handleZplDrop}
-                    className={`group relative flex min-h-[160px] sm:min-h-[210px] xl:min-h-[230px] cursor-pointer flex-col items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-dashed p-4 sm:p-6 text-center transition-all ${
+                    className={`group relative flex min-h-[160px] sm:min-h-[200px] md:min-h-[210px] xl:min-h-[230px] cursor-pointer flex-col items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-dashed p-4 sm:p-5 md:p-4 xl:p-6 text-center transition-all ${
                       isDraggingZpl
                         ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E]"
                         : "border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-white/[0.02] hover:border-[#E8C16D] hover:bg-[#FFFDF5] dark:hover:bg-white/[0.04]"
@@ -1392,14 +1483,14 @@ export default function OrderProcess() {
                     </div>
 
                     {/* Footer summary bar */}
-                    <div className="mt-3 pt-2.5 border-t border-emerald-200/70 dark:border-emerald-800/40 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+                    <div className="mt-3 pt-2.5 border-t border-emerald-200/70 dark:border-emerald-800/40 flex flex-wrap sm:flex-nowrap md:flex-wrap xl:flex-nowrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-200 min-w-0 truncate">
                         <span className="whitespace-nowrap">{zplFiles.length} file{zplFiles.length > 1 ? "s" : ""}</span>
                         <span className="text-slate-400 dark:text-slate-500">•</span>
                         <span className="text-emerald-700 dark:text-emerald-400 font-medium truncate">{formatFileSize(totalZplSize)}</span>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+                      <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto md:w-full xl:w-auto justify-end">
                         <button
                           type="button"
                           onClick={(e) => {
@@ -1464,23 +1555,23 @@ export default function OrderProcess() {
           </div>
 
           {/* Action Controls */}
-          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-5 shadow-sm">
+          <div className="flex flex-row items-center justify-between gap-2 min-[375px]:gap-3 sm:gap-4 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 min-[375px]:p-3.5 sm:p-5 shadow-sm">
             <button
               type="button"
               disabled={pdfFiles.length === 0 && zplFiles.length === 0 && !hasExcelFiles}
               onClick={handleResetAll}
-              className="inline-flex h-10 sm:h-11 sm:h-12 items-center justify-center gap-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-white/[0.04] px-4 sm:px-5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-900/40 transition shadow-xs active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:hover:bg-slate-100 disabled:hover:text-slate-700"
+              className="shrink-0 inline-flex h-10 sm:h-11 md:h-12 items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-white/[0.04] px-3 min-[375px]:px-4 sm:px-5 text-[11px] min-[375px]:text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-900/40 transition shadow-xs active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:hover:bg-slate-100 disabled:hover:text-slate-700 whitespace-nowrap"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
               <span>Clear All</span>
             </button>
 
-            <div className="flex w-full items-center gap-3 sm:w-auto">
+            <div className="flex flex-1 sm:flex-none items-center justify-end gap-3 min-w-0">
               <button
                 type="button"
                 disabled={!isReadyToSubmit || isProcessing || !canCreate}
                 onClick={handleSubmit}
-                className="w-full sm:w-auto inline-flex h-10 sm:h-11 sm:h-12 items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-6 sm:px-8 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs hover:bg-[#d4af5a] transition active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full sm:w-auto inline-flex h-10 sm:h-11 md:h-12 items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-transparent bg-[#E8C16D] px-3 min-[375px]:px-4 sm:px-8 text-[11px] min-[375px]:text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs hover:bg-[#d4af5a] transition active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
               >
                 {isProcessing ? (
                   <>

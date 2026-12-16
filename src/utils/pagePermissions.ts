@@ -622,6 +622,7 @@ const PERMISSION_ID_TO_PAGE_SLUG: Record<string, string> = {
   "order-process/amazon/order-process": "order-process/amazon/order-process",
   "order-process/amazon/awb-scan": "order-process/amazon/awb-scan",
   "order-process/amazon/missing-orders": "order-process/amazon/missing-orders",
+  "order-process/amazon/thankyou-message": "order-process/amazon/thankyou-message",
   "order-process/flipkart/order-process": "order-process/flipkart/order-process",
   "order-process/flipkart/awb-scan": "order-process/flipkart/awb-scan",
   "products-analytics/amazon": "products-analytics/amazon",
@@ -836,6 +837,9 @@ export function getSlugFromPathname(pathname: string): string {
   }
   if (clean.startsWith("order-process/amazon/missing-orders")) {
     return "order-process/amazon/missing-orders";
+  }
+  if (clean.startsWith("order-process/amazon/thankyou-message")) {
+    return "order-process/amazon/thankyou-message";
   }
   if (clean.startsWith("order-process/flipkart/order-process")) {
     return "order-process/flipkart/order-process";

@@ -32,6 +32,7 @@ import {
   amazonMissingOrderService,
   type SaveMissingOrderInput,
 } from "./services/amazonMissingOrder.service";
+import { amazonOrderService } from "../OrderProcess/services/amazonOrder.service";
 
 interface UploadedExcelFileItem {
   file: File;
@@ -265,24 +266,76 @@ export default function MissingOrdersView() {
       const allExcelRows = files.flatMap((f) => f.meta.rows || []);
 
       setProgress(35);
-      setCurrentStage("2. Fetching Your Orders from Marketing SaaS...");
+      setCurrentStage("2. Loading Latest Amazon Order Process Batch...");
 
-      // Fetch ONLY the current user's own orders from the SaaS Order table
+      // Load the latest Amazon Order Process batch from DB for the current user
+      let orderProcessRows: Array<{
+        orderId?: string;
+        trackingId?: string;
+        invoice?: string;
+        asin?: string;
+        sku?: string;
+        customer?: string;
+      }> = [];
+
+      const historyRes = await amazonOrderService.getBatchHistory();
+      const latestBatch = historyRes?.data?.[0];
+      if (latestBatch?.id) {
+        const detailRes = await amazonOrderService.getBatchById(latestBatch.id);
+        const batchResults = detailRes?.data?.results || [];
+        orderProcessRows = batchResults.map((r) => ({
+          orderId: r.orderNumber || "",
+          trackingId: r.awb || "",
+          invoice: r.pdfInvoice || r.zplInvoice || "",
+          asin: r.asin || "",
+          sku: r.sellerSku || "",
+          customer: r.customer || "",
+        }));
+      }
+
+      if (orderProcessRows.length === 0) {
+        setIsProcessing(false);
+        toast.error(
+          "No Amazon Order Process batch found for your account. Please process an order batch in Amazon Order Process first."
+        );
+        return;
+      }
+
+      // Fetch ONLY the current user's own orders from the SaaS Order table to verify ownership
       const saasOrders = await marketingSaasService.fetchMyOrders(
         msaUser.role === "ADMIN" ? msaUser.id : undefined
       );
 
       setProgress(65);
       setCurrentStage(
-        "3. Comparing Excel Order ID & Tracking ID Against SaaS Orders..."
+        "3. Comparing Missing Orders Excel Against Amazon Order Process Excel..."
       );
 
       const saasOrderIds = new Set<string>();
+      const saasOrderAsinMap = new Map<string, string>();
       for (const ord of saasOrders) {
         const id = normalizeId(ord.orderId);
-        if (id) saasOrderIds.add(id);
+        if (id) {
+          saasOrderIds.add(id);
+          if (ord.asin && String(ord.asin).trim()) {
+            saasOrderAsinMap.set(id, String(ord.asin).trim());
+          }
+        }
       }
 
+      const orderProcessIdentifiers = new Set<string>();
+      for (const opRow of orderProcessRows) {
+        const opOrderId = normalizeId(opRow.orderId);
+        const opTrackingId = normalizeId(opRow.trackingId);
+        if (opOrderId && opOrderId !== "N/A" && opOrderId !== "-") {
+          orderProcessIdentifiers.add(opOrderId);
+        }
+        if (opTrackingId && opTrackingId !== "N/A" && opTrackingId !== "-") {
+          orderProcessIdentifiers.add(opTrackingId);
+        }
+      }
+
+      const excelIdentifiers = new Set<string>();
       const missingToStore: SaveMissingOrderInput[] = [];
       let matchedCount = 0;
 
@@ -305,7 +358,11 @@ export default function MissingOrdersView() {
           "INVOICE#",
           "Invoice",
         ]);
-        const asin = getRowField(row, ["ASIN", "Asin"]);
+        const asin =
+          getRowField(row, ["ASIN", "Asin"]) ||
+          (normalizeId(orderId)
+            ? saasOrderAsinMap.get(normalizeId(orderId)) || ""
+            : "");
         const sellerSku = getRowField(row, ["SKU", "Seller SKU", "Sku"]);
         const customer = getRowField(row, [
           "Ship To Name",
@@ -315,12 +372,14 @@ export default function MissingOrdersView() {
 
         const normOrderId = normalizeId(orderId);
         const normTrackingId = normalizeId(trackingId);
+        if (normOrderId) excelIdentifiers.add(normOrderId);
+        if (normTrackingId) excelIdentifiers.add(normTrackingId);
 
-        const isMatchedInSaas =
-          (Boolean(normOrderId) && saasOrderIds.has(normOrderId)) ||
-          (Boolean(normTrackingId) && saasOrderIds.has(normTrackingId));
+        const isMatchedInOrderProcess =
+          (Boolean(normOrderId) && orderProcessIdentifiers.has(normOrderId)) ||
+          (Boolean(normTrackingId) && orderProcessIdentifiers.has(normTrackingId));
 
-        if (isMatchedInSaas) {
+        if (isMatchedInOrderProcess) {
           matchedCount += 1;
         } else {
           missingToStore.push({
@@ -331,6 +390,40 @@ export default function MissingOrdersView() {
             sellerSku: sellerSku || "-",
             customer: customer || "-",
             packingScanStatus: "PENDING",
+            missingFrom: "Database",
+          });
+        }
+      }
+
+      // Bidirectional check: orders present in Amazon Order Process uploaded Excel (for this user)
+      // but missing from the Missing Orders uploaded Excel
+      const seenOrderProcessKeys = new Set<string>();
+      for (const opRow of orderProcessRows) {
+        const normOpOrderId = normalizeId(opRow.orderId);
+        const normOpTrackingId = normalizeId(opRow.trackingId);
+        if (!normOpOrderId && !normOpTrackingId) continue;
+        // If SaaS orders exist, ensure this order belongs to the connected user's SaaS orders or Order Process batch
+        const key = `${normOpOrderId}__${normOpTrackingId}`;
+        if (seenOrderProcessKeys.has(key)) continue;
+        seenOrderProcessKeys.add(key);
+
+        const existsInMissingExcel =
+          (Boolean(normOpOrderId) && excelIdentifiers.has(normOpOrderId)) ||
+          (Boolean(normOpTrackingId) && excelIdentifiers.has(normOpTrackingId));
+
+        if (!existsInMissingExcel) {
+          missingToStore.push({
+            invoice: opRow.invoice || "-",
+            orderId: opRow.orderId || "-",
+            awb: opRow.trackingId || "-",
+            asin:
+              opRow.asin ||
+              (normOpOrderId ? saasOrderAsinMap.get(normOpOrderId) : "") ||
+              "-",
+            sellerSku: opRow.sku || "-",
+            customer: opRow.customer || "-",
+            packingScanStatus: "PENDING",
+            missingFrom: "Excel",
           });
         }
       }
@@ -417,19 +510,6 @@ export default function MissingOrdersView() {
                   <span className="truncate">{msaUser.email}</span>
                 </div>
               )}
-              <button
-                type="button"
-                onClick={() =>
-                  router.push(
-                    "/dashboard/order-process/amazon/missing-orders/result"
-                  )
-                }
-                className="inline-flex h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] transition cursor-pointer"
-              >
-                <span>View Missing Orders</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-
               <div className="inline-flex w-full min-[375px]:w-auto h-10 sm:h-11 items-center justify-center min-[375px]:justify-start px-2.5 sm:px-4 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.02] shadow-xs">
                 <div className="text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
                   <span

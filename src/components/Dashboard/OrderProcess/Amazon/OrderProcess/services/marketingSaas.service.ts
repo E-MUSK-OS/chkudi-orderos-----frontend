@@ -20,8 +20,10 @@ export interface MarketingSaasOrderRecord {
   shipToState: string;
   phoneNumber: string;
   sku: string;
+  asin?: string | null;
   orderPlaceDate: string;
   userId?: string | null;
+  batchId?: string | null;
 }
 
 const OAUTH_STATE_KEY = "msa_oauth_state";
@@ -104,6 +106,17 @@ export const marketingSaasService = {
   },
 
   async verifySession(): Promise<MarketingSaasUser | null> {
+    // If a code exchange is already in flight (e.g. React Strict Mode remount after URL params were stripped),
+    // wait for it instead of prematurely returning null and flashing the unauthenticated UI.
+    const pendingExchange = inFlightCodeExchanges.values().next().value;
+    if (pendingExchange) {
+      try {
+        return await pendingExchange;
+      } catch {
+        return null;
+      }
+    }
+
     const res = await fetch(`${MARKETING_SAAS_API_URL}/auth/me`, {
       method: "GET",
       credentials: "include",
@@ -166,6 +179,9 @@ export const marketingSaasService = {
     const target = new URL(`${MARKETING_SAAS_URL}/${mode}`);
     target.searchParams.set("returnUrl", returnUrl.toString());
     target.searchParams.set("state", state);
+    if (mode === "login") {
+      target.searchParams.set("prompt", "login");
+    }
     if (email && email.trim()) {
       target.searchParams.set("email", email.trim().toLowerCase());
     }
@@ -240,7 +256,8 @@ export const marketingSaasService = {
   },
 
   async uploadMatchedOrderRows(
-    rows: Record<string, unknown>[]
+    rows: Record<string, unknown>[],
+    batchId?: string
   ): Promise<MarketingSaasImportResult> {
     const CHUNK_SIZE = 500;
     const summary: MarketingSaasImportResult = {
@@ -259,7 +276,10 @@ export const marketingSaasService = {
           "Content-Type": "application/json",
           ...getOrderOsAuthHeaders(),
         },
-        body: JSON.stringify({ rows: chunk }),
+        body: JSON.stringify({
+          rows: chunk,
+          ...(batchId ? { batchId } : {}),
+        }),
       });
 
       const payload = await parseApiJson<{

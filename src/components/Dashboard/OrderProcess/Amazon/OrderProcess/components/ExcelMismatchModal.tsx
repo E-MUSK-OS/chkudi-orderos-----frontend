@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { createPortal } from "react-dom";
 import { AlertTriangle, ArrowRight, Check, RotateCcw, X } from "lucide-react";
 import type { UnmatchedExcelOrder } from "../utils/validateExcelAgainstZpl";
 
@@ -39,9 +40,9 @@ export default function ExcelMismatchModal({
   onContinue,
   onReuploadExcel,
 }: ExcelMismatchModalProps) {
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-xs">
       <div className="w-full max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] shadow-2xl">
         {/* Header */}
@@ -129,6 +130,7 @@ export default function ExcelMismatchModal({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

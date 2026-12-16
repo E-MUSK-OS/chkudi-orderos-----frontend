@@ -36,6 +36,7 @@ import {
   Factory,
   Target,
   History,
+  Link2,
 } from "lucide-react";
 import { isRouteAllowed, type UserPermissions } from "@/utils/pagePermissions";
 
@@ -683,6 +684,11 @@ export const navItems: NavItem[] = [
             href: "/dashboard/order-process/amazon/missing-orders",
             defaultTimeAgo: "1d ago",
           },
+          {
+            label: "Thankyou Message",
+            href: "/dashboard/order-process/amazon/thankyou-message",
+            defaultTimeAgo: "Just now",
+          },
         ],
       },
       {
@@ -1083,6 +1089,12 @@ export const navItems: NavItem[] = [
             defaultTimeAgo: "Just now",
             isCore: true,
           },
+          {
+            label: "Link Account",
+            href: "/dashboard/settings/configuration/link-account",
+            defaultTimeAgo: "Just now",
+            isCore: true,
+          },
         ],
       },
       {
@@ -1188,6 +1200,15 @@ export const standalonePages: SearchPageItem[] = [
     icon: Store,
     defaultTimeAgo: "Just now",
     keywords: ["amazon", "sp-api", "seller central", "marketplace", "lwa", "oauth", "orders sync", "amazon store"],
+  },
+  {
+    id: "link-account",
+    title: "Link Account",
+    path: "Settings > Configuration > Link Account",
+    href: "/dashboard/settings/configuration/link-account",
+    icon: Link2,
+    defaultTimeAgo: "Just now",
+    keywords: ["link account", "marketing saas", "whatsapp", "messaging", "connect account", "integrations"],
   },
   {
     id: "add-product",
