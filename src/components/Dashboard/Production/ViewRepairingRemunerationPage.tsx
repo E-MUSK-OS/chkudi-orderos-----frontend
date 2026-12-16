@@ -85,13 +85,35 @@ export default function ViewRepairingRemunerationPage({ id }: { id: string }) {
     );
   };
 
-  const handleDownload = async () => {
-    if (!printAreaRef.current || !record) return;
+  const handleDownload = () => {
+    if (!record) return;
     try {
-      await downloadDocumentPdf(
-        printAreaRef.current,
-        `${record.remunerationNo.replace(/\//g, "-")}.pdf`
-      );
+      downloadDocumentPdf({
+        fileName: `${record.remunerationNo.replace(/\//g, "-")}.pdf`,
+        documentTitle: "REMUNERATION [ REPAIRING ]",
+        docNo: record.remunerationNo,
+        docDate: record.remunerationDate,
+        company,
+        partySectionTitle: "Remuneration Period",
+        partyName: `${fmtDate(record.periodFrom)} to ${fmtDate(record.periodTo)}`,
+        metaRows: [
+          { label: "Prepared By", value: record.preparedBy || "-" },
+          { label: "Total Return Qty", value: String(record.totalReturnQty || 0) },
+          { label: "Total Penalty", value: `Rs. ${fmtMoney(record.totalPenalty)}` },
+        ],
+        items: (record.entries || []).map((entry, idx) => ({
+          srNo: idx + 1,
+          name: entry.partyName || "-",
+          subText: `Short: ${entry.shortQty || 0} | Penalty: Rs. ${fmtMoney(entry.penaltyAmount)}`,
+          qty: Number(entry.returnQty || 0),
+          rate: Number(entry.penaltyAmount || 0),
+          total: Number(entry.amount || 0),
+        })),
+        totals: [
+          { label: "Total Penalty", value: Number(record.totalPenalty || 0) },
+          { label: "Total Amount", value: Number(record.totalAmount || 0), bold: true },
+        ],
+      });
     } catch {
       toast.error("Failed to download PDF.");
     }
@@ -139,7 +161,7 @@ export default function ViewRepairingRemunerationPage({ id }: { id: string }) {
               </button>
               <button
                 type="button"
-                onClick={() => void handleDownload()}
+                onClick={handleDownload}
                 title="Download PDF"
                 className="w-9 h-9 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] flex items-center justify-center transition cursor-pointer"
               >
@@ -202,9 +224,9 @@ export default function ViewRepairingRemunerationPage({ id }: { id: string }) {
                           .join(", ")}
                       </div>
                     )}
-                    {company?.gstin && (
+                    {company?.gstNumber && (
                       <div className="font-semibold text-slate-800">
-                        GSTN. {company.gstin}
+                        GSTN. {company.gstNumber}
                       </div>
                     )}
                     {company?.phone && (
