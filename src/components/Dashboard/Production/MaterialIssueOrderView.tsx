@@ -882,10 +882,10 @@ export default function MaterialIssueOrderView() {
                               title="Click to update status"
                               className={`inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold cursor-pointer transition ${
                                 o.status === "Completed"
-                                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
+                                  ? "bg-emerald-500/15 text-emerald-600 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-200 border border-emerald-500/30"
                                   : o.status === "Partial"
-                                  ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30"
-                                  : "bg-slate-100 dark:bg-white/[0.08] text-slate-600 dark:text-slate-300 border border-slate-300/60 dark:border-white/[0.1]"
+                                  ? "bg-amber-500/15 text-amber-600 hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-200 border border-amber-500/30"
+                                  : "bg-slate-100 dark:bg-white/[0.08] text-slate-600 hover:text-slate-800 dark:text-slate-300 dark:hover:text-white border border-slate-300/60 dark:border-white/[0.1]"
                               }`}
                             >
                               {o.status}

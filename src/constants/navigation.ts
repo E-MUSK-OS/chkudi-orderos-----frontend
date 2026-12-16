@@ -237,6 +237,58 @@ export const navItems: NavItem[] = [
         keywords: ["production", "production target", "pt", "target"],
       },
       {
+        label: "Out Side",
+        children: [
+          {
+            label: "Mill Process",
+            children: [
+              {
+                label: "Order",
+                href: "/dashboard/production/out-side/mill-process/order",
+                defaultTimeAgo: "Just now",
+                keywords: ["out side", "mill process", "order", "mpo", "production"],
+              },
+              {
+                label: "Return",
+                href: "/dashboard/production/out-side/mill-process/return",
+                defaultTimeAgo: "Just now",
+                keywords: ["out side", "mill process", "return", "mpr", "production"],
+              },
+              {
+                label: "Invoice",
+                href: "/dashboard/production/out-side/mill-process/invoice",
+                defaultTimeAgo: "Just now",
+                keywords: ["out side", "mill process", "invoice", "mpiv", "production"],
+              },
+              {
+                label: "Debit Note",
+                href: "/dashboard/production/out-side/mill-process/debit-note",
+                defaultTimeAgo: "Just now",
+                keywords: ["out side", "mill process", "debit note", "mpdn", "production"],
+              },
+              {
+                label: "Report",
+                href: "/dashboard/production/out-side/mill-process/report",
+                defaultTimeAgo: "Just now",
+                keywords: ["out side", "mill process", "report", "production"],
+              },
+            ],
+          },
+          {
+            label: "Pre Job Work",
+            href: "/dashboard/production/out-side/pre-job-work",
+            defaultTimeAgo: "Just now",
+            keywords: ["out side", "pre job work", "production"],
+          },
+          {
+            label: "Job Work",
+            href: "/dashboard/production/out-side/job-work",
+            defaultTimeAgo: "Just now",
+            keywords: ["out side", "job work", "production"],
+          },
+        ],
+      },
+      {
         label: "In House",
         children: [
           {
