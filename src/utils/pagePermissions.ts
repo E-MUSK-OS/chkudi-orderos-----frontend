@@ -44,6 +44,21 @@ export function getCurrentUser(): UserPermissions | null {
   return inMemoryPermissionsUser;
 }
 
+function normalizePermissionTarget(value?: string | null): string {
+  if (!value) return "";
+  return value.replace(/^\/dashboard\/?/, "").replace(/\/+$/, "").toLowerCase();
+}
+
+function getPermissionCandidates(p: any): string[] {
+  if (!p || !p.id) return [];
+  const raw = [
+    normalizePermissionTarget(p.id),
+    normalizePermissionTarget(p.path),
+    normalizePermissionTarget(PERMISSION_ID_TO_PAGE_SLUG[p.id]),
+  ];
+  return Array.from(new Set(raw.filter(Boolean)));
+}
+
 /**
  * Checks whether a particular path or page module ID is permitted for the given user.
  */
@@ -146,26 +161,37 @@ export function isRouteAllowed(
       if (Array.isArray(rightsList) && rightsList.length > 0) {
         const cleanQuery = subPath.toLowerCase();
 
-        let match = rightsList.find((p: any) => {
-          if (!p || !p.id) return false;
-          const cleanId = p.id.replace(/^\/dashboard\/?/, "").replace(/\/+$/, "").toLowerCase();
-          const cleanPath = (p.path || "").replace(/^\/dashboard\/?/, "").replace(/\/+$/, "").toLowerCase();
-          const mapped = (PERMISSION_ID_TO_PAGE_SLUG[p.id] || "").toLowerCase();
-          return cleanId === cleanQuery || cleanPath === cleanQuery || mapped === cleanQuery;
-        });
-
-        if (!match) {
-          match = rightsList.find((p: any) => {
-            if (!p || !p.id) return false;
-            const cleanId = p.id.replace(/^\/dashboard\/?/, "").replace(/\/+$/, "").toLowerCase();
-            const cleanPath = (p.path || "").replace(/^\/dashboard\/?/, "").replace(/\/+$/, "").toLowerCase();
-            return cleanId.startsWith(cleanQuery) || cleanQuery.startsWith(cleanId) ||
-              cleanPath.startsWith(cleanQuery) || cleanQuery.startsWith(cleanPath);
-          });
+        // Exact match first
+        const exactMatch = rightsList.find((p: any) =>
+          getPermissionCandidates(p).includes(cleanQuery)
+        );
+        if (exactMatch) {
+          return Boolean(exactMatch.read);
         }
 
-        if (match) {
-          return Boolean(match.read);
+        // Longest ancestor match (e.g. "order-process/amazon/order-process" for ".../result")
+        let bestAncestor: { perm: any; len: number } | null = null;
+        for (const p of rightsList) {
+          for (const candidate of getPermissionCandidates(p)) {
+            if (cleanQuery.startsWith(candidate + "/")) {
+              if (!bestAncestor || candidate.length > bestAncestor.len) {
+                bestAncestor = { perm: p, len: candidate.length };
+              }
+            }
+          }
+        }
+        if (bestAncestor) {
+          return Boolean(bestAncestor.perm.read);
+        }
+
+        // Descendant match (e.g. parent route when a child route is granted)
+        const descendantMatches = rightsList.filter((p: any) =>
+          getPermissionCandidates(p).some((candidate) =>
+            candidate.startsWith(cleanQuery + "/")
+          )
+        );
+        if (descendantMatches.length > 0) {
+          return descendantMatches.some((p: any) => Boolean(p.read));
         }
       }
     } catch (e) {
@@ -700,26 +726,39 @@ export function getPagePermission(
     try {
       const rightsList = typeof user.rights === "string" ? JSON.parse(user.rights) : user.rights;
       if (Array.isArray(rightsList) && rightsList.length > 0) {
-        const cleanQuery = pageSlug.replace(/^\/dashboard\/?/, "").replace(/\/+$/, "").toLowerCase();
+        const cleanQuery = normalizePermissionTarget(pageSlug) || "dashboard";
 
-        // Match all relevant permission rows (e.g. parent and sub-action rows)
-        const matchingPerms = rightsList.filter((p: any) => {
-          if (!p || !p.id) return false;
-          const cleanId = p.id.replace(/^\/dashboard\/?/, "").replace(/\/+$/, "").toLowerCase();
-          const cleanPath = (p.path || "").replace(/^\/dashboard\/?/, "").replace(/\/+$/, "").toLowerCase();
-          const mapped = (PERMISSION_ID_TO_PAGE_SLUG[p.id] || "").toLowerCase();
-          return (
-            cleanId === cleanQuery ||
-            cleanPath === cleanQuery ||
-            mapped === cleanQuery ||
-            cleanId.startsWith(cleanQuery) ||
-            cleanQuery.startsWith(cleanId) ||
-            cleanPath.startsWith(cleanQuery) ||
-            cleanQuery.startsWith(cleanPath) ||
-            cleanId.includes(cleanQuery) ||
-            cleanQuery.includes(cleanId)
+        const exactMatches = rightsList.filter((p: any) =>
+          getPermissionCandidates(p).includes(cleanQuery)
+        );
+        let matchingPerms = exactMatches;
+
+        if (matchingPerms.length === 0) {
+          // Prefer the most specific ancestor resource (e.g. ".../order-process" for ".../order-process/result")
+          let bestLen = 0;
+          let bestAncestors: any[] = [];
+          for (const p of rightsList) {
+            for (const candidate of getPermissionCandidates(p)) {
+              if (cleanQuery.startsWith(candidate + "/")) {
+                if (candidate.length > bestLen) {
+                  bestLen = candidate.length;
+                  bestAncestors = [p];
+                } else if (candidate.length === bestLen) {
+                  bestAncestors.push(p);
+                }
+              }
+            }
+          }
+          matchingPerms = bestAncestors;
+        }
+
+        if (matchingPerms.length === 0) {
+          matchingPerms = rightsList.filter((p: any) =>
+            getPermissionCandidates(p).some((candidate) =>
+              candidate.startsWith(cleanQuery + "/")
+            )
           );
-        });
+        }
 
         if (matchingPerms.length > 0) {
           return {
