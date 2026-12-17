@@ -213,13 +213,17 @@ export default function UserPhotoTab({
   const filteredPermissions = React.useMemo(() => {
     const query = permSearch.toLowerCase().trim();
     if (!query) return permissions;
-    return permissions.filter(
-      (permission) =>
+    return permissions.filter((permission) => {
+      const subPath = (permission.path || "")
+        .replace(/^\/dashboard\/?/, "")
+        .toLowerCase();
+      return (
         permission.name?.toLowerCase().includes(query) ||
         permission.description?.toLowerCase().includes(query) ||
         permission.id?.toLowerCase().includes(query) ||
-        permission.path?.toLowerCase().includes(query)
-    );
+        subPath.includes(query)
+      );
+    });
   }, [permissions, permSearch]);
   const totalPermPages = Math.ceil(filteredPermissions.length / permPageSize) || 1;
   const paginatedPermissions = filteredPermissions.slice(
@@ -656,15 +660,7 @@ export default function UserPhotoTab({
               <span>
                 Dashboard Pages (
                 {permSearch.trim()
-                  ? `${permissions.filter((p) => {
-                      const q = permSearch.toLowerCase().trim();
-                      return (
-                        p.name?.toLowerCase().includes(q) ||
-                        p.description?.toLowerCase().includes(q) ||
-                        p.id?.toLowerCase().includes(q) ||
-                        p.path?.toLowerCase().includes(q)
-                      );
-                    }).length} / ${permissions.length}`
+                  ? `${filteredPermissions.length} / ${permissions.length}`
                   : permissions.length}
                 )
               </span>

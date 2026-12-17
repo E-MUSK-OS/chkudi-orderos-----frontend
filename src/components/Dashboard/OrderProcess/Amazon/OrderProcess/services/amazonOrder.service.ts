@@ -103,6 +103,7 @@ export interface AmazonBatchHistoryItem {
   originalPdfUrl?: string | null;
   unmatchedPdfUrl?: string | null;
   unmatchedZplPdfUrl?: string | null;
+  results?: AmazonBatchDetail["results"];
   createdAt: string;
   expiresAt: string;
 }
@@ -282,13 +283,15 @@ export const amazonOrderService = {
    */
   async getBatchHistory(
     days = 7,
-    token?: string
+    token?: string,
+    options?: { includeResults?: boolean }
   ): Promise<GetBatchHistoryResponse> {
     const userToken =
       token || (typeof window !== "undefined" ? localStorage.getItem("accessToken") ?? "" : "");
+    const includeResultsParam = options?.includeResults ? "&includeResults=true" : "";
 
     return api.get<GetBatchHistoryResponse>(
-      `${BASE_URL}/batches/history?days=${days}`,
+      `${BASE_URL}/batches/history?days=${days}${includeResultsParam}`,
       userToken
     );
   },

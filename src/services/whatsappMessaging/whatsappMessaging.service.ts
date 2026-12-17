@@ -10,6 +10,12 @@ export interface SendThankyouCampaignResult {
   autoDispatchedRecipients: number;
 }
 
+export interface QueueThankyouCampaignResult {
+  jobId: string;
+  sheetName: string;
+  totalContacts: number;
+}
+
 export interface WhatsAppMessagingUser {
   id: string;
   phone?: string | null;
@@ -242,6 +248,37 @@ export const whatsappMessagingService = {
     return parseApiJson(res);
   },
 
+  async queueThankyouCampaign(params: {
+    username: string;
+    batchLabel: string;
+    contacts: Array<{ name?: string; phone: string; asin?: string | null }>;
+  }): Promise<QueueThankyouCampaignResult> {
+    if (!params.contacts.length) {
+      throw new Error("No valid customer contacts with phone numbers found.");
+    }
+
+    const res = await fetch(`${WHATSAPP_API_URL}/thankyou-campaign`, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        ...getOrderOsAuthHeaders(),
+      },
+      body: JSON.stringify({
+        username: params.username,
+        batchLabel: params.batchLabel,
+        contacts: params.contacts,
+      }),
+    });
+
+    const payload = await parseApiJson<{
+      success: boolean;
+      queued: boolean;
+      data: QueueThankyouCampaignResult;
+    }>(res);
+    return payload.data;
+  },
+
   async sendThankyouCampaign(params: {
     username: string;
     batchLabel: string;
@@ -251,41 +288,29 @@ export const whatsappMessagingService = {
       throw new Error("No valid customer contacts with phone numbers found.");
     }
 
-    // 1. Build sheet name: OrderOS logged-in full name + current date
+    // 1. Build sheet name: OrderOS logged-in full name + current date + timestamp
     const now = new Date();
     const dateLabel = now.toLocaleDateString("en-IN", {
       day: "2-digit",
       month: "short",
       year: "numeric",
     });
+    const timeSuffix = now.toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
     const baseName = `${params.username.trim() || "OrderOS"}_${dateLabel}`.slice(
       0,
-      90
+      86
     );
+    const sheetName = `${baseName} (${timeSuffix})`.slice(0, 100);
 
-    let sheet: { id: string; name: string };
-    try {
-      sheet = await this.createContactSheet(
-        baseName,
-        `Thankyou Message (${params.batchLabel})`
-      );
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "";
-      if (msg.toLowerCase().includes("already exists")) {
-        const timeSuffix = now.toLocaleTimeString("en-IN", {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false,
-        });
-        sheet = await this.createContactSheet(
-          `${baseName} (${timeSuffix})`.slice(0, 100),
-          `Thankyou Message (${params.batchLabel})`
-        );
-      } else {
-        throw err;
-      }
-    }
+    const sheet = await this.createContactSheet(
+      sheetName,
+      `Thankyou Message (${params.batchLabel})`
+    );
 
     // 2. Build Excel file with Name, Phone, ASIN and upload to WhatsApp Clone's native /contacts/upload
     // so WhatsApp Clone's built-in ASIN template & campaign auto-dispatch automation runs unchanged.

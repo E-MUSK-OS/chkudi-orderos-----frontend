@@ -297,13 +297,9 @@ export const marketingSaasService = {
   },
 
   async fetchMyOrders(userId?: string): Promise<MarketingSaasOrderRecord[]> {
-    const allOrders: MarketingSaasOrderRecord[] = [];
-    let page = 1;
-    let totalPages = 1;
-
-    do {
+    const fetchPage = async (pageNum: number) => {
       const params = new URLSearchParams({
-        page: String(page),
+        page: String(pageNum),
         limit: "100",
       });
       if (userId) {
@@ -321,19 +317,35 @@ export const marketingSaasService = {
         }
       );
 
-      const payload = await parseApiJson<{
+      return parseApiJson<{
         success: boolean;
         data: {
           orders: MarketingSaasOrderRecord[];
           pagination: { totalPages: number };
         };
       }>(res);
+    };
 
-      const batch = payload.data?.orders || [];
-      allOrders.push(...batch);
-      totalPages = payload.data?.pagination?.totalPages || 1;
-      page += 1;
-    } while (page <= totalPages);
+    const firstPayload = await fetchPage(1);
+    const allOrders: MarketingSaasOrderRecord[] = [
+      ...(firstPayload.data?.orders || []),
+    ];
+    const totalPages = firstPayload.data?.pagination?.totalPages || 1;
+
+    if (totalPages > 1) {
+      const remainingPages = Array.from(
+        { length: totalPages - 1 },
+        (_, idx) => idx + 2
+      );
+      const CONCURRENCY = 6;
+      for (let i = 0; i < remainingPages.length; i += CONCURRENCY) {
+        const chunk = remainingPages.slice(i, i + CONCURRENCY);
+        const payloads = await Promise.all(chunk.map((p) => fetchPage(p)));
+        for (const payload of payloads) {
+          allOrders.push(...(payload.data?.orders || []));
+        }
+      }
+    }
 
     return allOrders;
   },

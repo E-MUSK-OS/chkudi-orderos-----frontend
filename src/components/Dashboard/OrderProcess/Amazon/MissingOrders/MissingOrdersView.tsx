@@ -32,7 +32,6 @@ import {
   amazonMissingOrderService,
   type SaveMissingOrderInput,
 } from "./services/amazonMissingOrder.service";
-import { amazonOrderService } from "../OrderProcess/services/amazonOrder.service";
 
 interface UploadedExcelFileItem {
   file: File;
@@ -66,6 +65,28 @@ function normalizeId(val: unknown): string {
   return String(val ?? "")
     .trim()
     .toUpperCase();
+}
+
+function getSaasIstDateKey(dateStr?: string | null): string {
+  if (!dateStr) return "";
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(d);
+}
+
+function getSaasUploadDate(ord: unknown): string | undefined {
+  if (!ord || typeof ord !== "object") return undefined;
+  const record = ord as {
+    uploadDate?: string;
+    uploadedAt?: string;
+    createdAt?: string;
+  };
+  return record.uploadDate || record.uploadedAt || record.createdAt;
 }
 
 export default function MissingOrdersView() {
@@ -266,72 +287,67 @@ export default function MissingOrdersView() {
       const allExcelRows = files.flatMap((f) => f.meta.rows || []);
 
       setProgress(35);
-      setCurrentStage("2. Loading Latest Amazon Order Process Batch...");
+      setCurrentStage("2. Loading Connected Marketing SaaS Orders by Date...");
 
-      // Load the latest Amazon Order Process batch from DB for the current user
-      let orderProcessRows: Array<{
-        orderId?: string;
-        trackingId?: string;
-        invoice?: string;
-        asin?: string;
-        sku?: string;
-        customer?: string;
-      }> = [];
+      // Fetch ONLY the connected Marketing SaaS account's orders (not OrderOS login account batches)
+      const rawSaasOrders = await marketingSaasService.fetchMyOrders(
+        msaUser.id || undefined
+      );
 
-      const historyRes = await amazonOrderService.getBatchHistory();
-      const latestBatch = historyRes?.data?.[0];
-      if (latestBatch?.id) {
-        const detailRes = await amazonOrderService.getBatchById(latestBatch.id);
-        const batchResults = detailRes?.data?.results || [];
-        orderProcessRows = batchResults.map((r) => ({
-          orderId: r.orderNumber || "",
-          trackingId: r.awb || "",
-          invoice: r.pdfInvoice || r.zplInvoice || "",
-          asin: r.asin || "",
-          sku: r.sellerSku || "",
-          customer: r.customer || "",
-        }));
-      }
+      // Strictly scope to the connected Marketing SaaS userId
+      const saasOrders = msaUser.id
+        ? rawSaasOrders.filter((ord) => !ord.userId || ord.userId === msaUser.id)
+        : rawSaasOrders;
 
-      if (orderProcessRows.length === 0) {
-        setIsProcessing(false);
+      if (!saasOrders || saasOrders.length === 0) {
         toast.error(
-          "No Amazon Order Process batch found for your account. Please process an order batch in Amazon Order Process first."
+          "No orders found in your connected Marketing SaaS account."
         );
         return;
       }
 
-      // Fetch ONLY the current user's own orders from the SaaS Order table to verify ownership
-      const saasOrders = await marketingSaasService.fetchMyOrders(
-        msaUser.role === "ADMIN" ? msaUser.id : undefined
+      // Filter SaaS orders to the latest upload date (date-wise); fall back to orderPlaceDate only if no upload timestamp is present
+      const hasAnyUploadDate = saasOrders.some((ord) =>
+        Boolean(getSaasUploadDate(ord))
       );
+      const getEffectiveDateKey = (ord: (typeof saasOrders)[number]) =>
+        getSaasIstDateKey(
+          hasAnyUploadDate ? getSaasUploadDate(ord) : ord.orderPlaceDate
+        );
+
+      let latestDateKey = "";
+      for (const ord of saasOrders) {
+        const key = getEffectiveDateKey(ord);
+        if (key && key > latestDateKey) {
+          latestDateKey = key;
+        }
+      }
+
+      const dateWiseSaasOrders = latestDateKey
+        ? saasOrders.filter((ord) => getEffectiveDateKey(ord) === latestDateKey)
+        : saasOrders;
+
+      if (dateWiseSaasOrders.length === 0) {
+        toast.error(
+          "No date-wise orders found in your connected Marketing SaaS account."
+        );
+        return;
+      }
 
       setProgress(65);
       setCurrentStage(
-        "3. Comparing Missing Orders Excel Against Amazon Order Process Excel..."
+        "3. Comparing Missing Orders Excel Against Connected Marketing SaaS Orders..."
       );
 
       const saasOrderIds = new Set<string>();
       const saasOrderAsinMap = new Map<string, string>();
-      for (const ord of saasOrders) {
+      for (const ord of dateWiseSaasOrders) {
         const id = normalizeId(ord.orderId);
-        if (id) {
+        if (id && id !== "N/A" && id !== "-") {
           saasOrderIds.add(id);
           if (ord.asin && String(ord.asin).trim()) {
             saasOrderAsinMap.set(id, String(ord.asin).trim());
           }
-        }
-      }
-
-      const orderProcessIdentifiers = new Set<string>();
-      for (const opRow of orderProcessRows) {
-        const opOrderId = normalizeId(opRow.orderId);
-        const opTrackingId = normalizeId(opRow.trackingId);
-        if (opOrderId && opOrderId !== "N/A" && opOrderId !== "-") {
-          orderProcessIdentifiers.add(opOrderId);
-        }
-        if (opTrackingId && opTrackingId !== "N/A" && opTrackingId !== "-") {
-          orderProcessIdentifiers.add(opTrackingId);
         }
       }
 
@@ -375,11 +391,11 @@ export default function MissingOrdersView() {
         if (normOrderId) excelIdentifiers.add(normOrderId);
         if (normTrackingId) excelIdentifiers.add(normTrackingId);
 
-        const isMatchedInOrderProcess =
-          (Boolean(normOrderId) && orderProcessIdentifiers.has(normOrderId)) ||
-          (Boolean(normTrackingId) && orderProcessIdentifiers.has(normTrackingId));
+        const isMatchedInSaas =
+          (Boolean(normOrderId) && saasOrderIds.has(normOrderId)) ||
+          (Boolean(normTrackingId) && saasOrderIds.has(normTrackingId));
 
-        if (isMatchedInOrderProcess) {
+        if (isMatchedInSaas) {
           matchedCount += 1;
         } else {
           missingToStore.push({
@@ -395,33 +411,25 @@ export default function MissingOrdersView() {
         }
       }
 
-      // Bidirectional check: orders present in Amazon Order Process uploaded Excel (for this user)
-      // but missing from the Missing Orders uploaded Excel
-      const seenOrderProcessKeys = new Set<string>();
-      for (const opRow of orderProcessRows) {
-        const normOpOrderId = normalizeId(opRow.orderId);
-        const normOpTrackingId = normalizeId(opRow.trackingId);
-        if (!normOpOrderId && !normOpTrackingId) continue;
-        // If SaaS orders exist, ensure this order belongs to the connected user's SaaS orders or Order Process batch
-        const key = `${normOpOrderId}__${normOpTrackingId}`;
-        if (seenOrderProcessKeys.has(key)) continue;
-        seenOrderProcessKeys.add(key);
+      // Bidirectional check: orders present in connected Marketing SaaS (date-wise)
+      // but missing from the uploaded Excel
+      const seenSaasOrderIds = new Set<string>();
+      for (const ord of dateWiseSaasOrders) {
+        const normSaasOrderId = normalizeId(ord.orderId);
+        if (!normSaasOrderId || normSaasOrderId === "N/A" || normSaasOrderId === "-") {
+          continue;
+        }
+        if (seenSaasOrderIds.has(normSaasOrderId)) continue;
+        seenSaasOrderIds.add(normSaasOrderId);
 
-        const existsInMissingExcel =
-          (Boolean(normOpOrderId) && excelIdentifiers.has(normOpOrderId)) ||
-          (Boolean(normOpTrackingId) && excelIdentifiers.has(normOpTrackingId));
-
-        if (!existsInMissingExcel) {
+        if (!excelIdentifiers.has(normSaasOrderId)) {
           missingToStore.push({
-            invoice: opRow.invoice || "-",
-            orderId: opRow.orderId || "-",
-            awb: opRow.trackingId || "-",
-            asin:
-              opRow.asin ||
-              (normOpOrderId ? saasOrderAsinMap.get(normOpOrderId) : "") ||
-              "-",
-            sellerSku: opRow.sku || "-",
-            customer: opRow.customer || "-",
+            invoice: "-",
+            orderId: ord.orderId || "-",
+            awb: "-",
+            asin: ord.asin || "-",
+            sellerSku: ord.sku || "-",
+            customer: ord.shipToName || "-",
             packingScanStatus: "PENDING",
             missingFrom: "Excel",
           });
@@ -463,10 +471,11 @@ export default function MissingOrdersView() {
 
       router.push("/dashboard/order-process/amazon/missing-orders/result");
     } catch (err: any) {
-      setIsProcessing(false);
       toast.error(
         err?.message || "Failed to compare Excel orders with SaaS Order table."
       );
+    } finally {
+      setIsProcessing(false);
     }
   };
 
@@ -535,6 +544,16 @@ export default function MissingOrdersView() {
                   </span>
                 </div>
               </div>
+              <button
+                type="button"
+                onClick={() =>
+                  router.push("/dashboard/order-process/amazon/missing-orders/result")
+                }
+                className="inline-flex w-full min-[375px]:w-auto h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
+              >
+                <span>View Result</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </div>

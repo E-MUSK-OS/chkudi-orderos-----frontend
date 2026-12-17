@@ -1545,11 +1545,29 @@ export interface PagePermission {
 }
 
 export function getDynamicPermissionDefinitions(): PagePermission[] {
-  const pages = getDynamicSearchablePages();
+  // Keep sidebar pages in exact navItems order first, then append non-sidebar standalone pages at the end
+  const navPages = extractPagesFromNav(navItems);
+  const seenHrefs = new Set<string>();
+  const orderedPages: SearchPageItem[] = [];
+
+  for (const page of navPages) {
+    if (!seenHrefs.has(page.href)) {
+      seenHrefs.add(page.href);
+      orderedPages.push(page);
+    }
+  }
+
+  for (const page of standalonePages) {
+    if (!seenHrefs.has(page.href)) {
+      seenHrefs.add(page.href);
+      orderedPages.push(page);
+    }
+  }
+
   const seenIds = new Set<string>();
   const result: PagePermission[] = [];
 
-  for (const page of pages) {
+  for (const page of orderedPages) {
     const cleanId =
       page.href.replace(/^\/dashboard\/?/, "").replace(/\/+$/, "") || "dashboard";
 

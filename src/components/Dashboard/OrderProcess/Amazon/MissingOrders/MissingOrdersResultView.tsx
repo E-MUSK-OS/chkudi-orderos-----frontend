@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import Pagination from "@/components/ui/Pagination";
 import { usePagePermissions } from "@/utils/pagePermissions";
+import { showDeleteConfirmation } from "@/utils/deleteConfirmation";
 import {
   amazonMissingOrderService,
   type AmazonMissingOrderItem,
@@ -135,6 +136,13 @@ export default function MissingOrdersResultView() {
                 <button
                   type="button"
                   onClick={async () => {
+                    const confirmRes = await showDeleteConfirmation({
+                      title: "Clear All Missing Orders",
+                      text: `Are you sure you want to permanently clear all ${orders.length} missing order record${orders.length === 1 ? "" : "s"}?`,
+                      confirmText: "Yes, Clear All",
+                      cancelText: "Cancel",
+                    });
+                    if (!confirmRes.isConfirmed) return;
                     await amazonMissingOrderService.clearMissingOrders();
                     setOrders([]);
                     toast.success("Cleared missing orders.");
@@ -230,39 +238,6 @@ export default function MissingOrdersResultView() {
 
         {/* Table Card (allui.md Section 4, UI.md Section 9 & responsiveUi.md Section 6) */}
         <section className="flex flex-col lg:flex-1 lg:min-h-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
-          <div className="shrink-0 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between border-b border-[#E7E0D2] dark:border-white/[0.08] px-4 sm:px-5 py-3.5 sm:py-4 bg-white dark:bg-[#0F1626] gap-2.5 sm:gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="grid h-7 w-7 place-items-center rounded-lg bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D]/30 text-[#B88728] dark:text-[#E8C16D] shrink-0">
-                <FileSpreadsheet className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-base sm:text-lg font-black text-[#0A0E1A] dark:text-white tracking-tight truncate">
-                  Missing Orders Ledger
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                  AWB scanning plays MissingOrder.wav if any listed order is scanned
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
-              <div className="relative flex-1 sm:w-64 lg:max-w-xs">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search Order ID, AWB, Invoice..."
-                  className="h-10 sm:h-11 w-full rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] pl-10 pr-3.5 text-xs sm:text-sm text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D] focus:ring-2 focus:ring-[#E8C16D]/30 transition-all"
-                />
-              </div>
-
-              <span className="inline-flex h-10 sm:h-11 items-center justify-center rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 text-xs sm:text-sm font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap shrink-0">
-                {filteredOrders.length} Orders
-              </span>
-            </div>
-          </div>
-
           <div
             className="w-full overflow-x-auto custom-scrollbar lg:flex-1 lg:overflow-y-auto min-h-0"
             style={{ WebkitOverflowScrolling: "touch" }}
@@ -356,12 +331,12 @@ export default function MissingOrdersResultView() {
                         {String(row.missingFrom || "Database").toLowerCase() === "excel" ? (
                           <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 dark:border-rose-900/40 bg-rose-50 dark:bg-rose-950/40 px-3 py-1 text-xs font-bold text-rose-700 dark:text-rose-300">
                             <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
-                            Excel
+                            Missing
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 dark:border-blue-900/40 bg-blue-50 dark:bg-blue-950/40 px-3 py-1 text-xs font-bold text-blue-700 dark:text-blue-300">
                             <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
-                            Database
+                            Sheet
                           </span>
                         )}
                       </td>
