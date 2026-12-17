@@ -38,6 +38,7 @@ async function finishConsent() {
   await api.post(root + "/complete", {
     kind: pending.kind, verifier: pending.verifier, state: pending.state,
     code: query.get("spapi_oauth_code"), partnerId: query.get("selling_partner_id"),
+    viaApi: query.get("via_api") === "1",
   });
   toast.success("Amazon account connected.");
 }
