@@ -10,6 +10,7 @@ export interface AmazonSellerMarketplace {
 }
 
 export interface AmazonAccountConnection {
+  publicOAuth?: boolean;
   status: AmazonConnectionStatus;
   marketplaceRegion: string;
   defaultMarketplaceId?: string;

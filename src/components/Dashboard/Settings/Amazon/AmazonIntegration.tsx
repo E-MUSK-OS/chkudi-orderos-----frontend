@@ -9,14 +9,12 @@ import {
   Store,
   History,
   ShieldCheck,
-  CheckCircle2,
-  AlertTriangle,
-  Unlink,
 } from "lucide-react";
 import { toast } from "sonner";
 import { amazonService } from "./services/amazon.service";
 import type { AmazonSellerAccount, AmazonSyncLog } from "./types/amazon.types";
 import AmazonStatsOverview from "./components/AmazonStatsOverview";
+import AmazonConnections from "./components/AmazonConnections";
 import AmazonAccountCard from "./components/AmazonAccountCard";
 import ConnectAmazonModal from "./components/ConnectAmazonModal";
 import SyncHistoryTable from "./components/SyncHistoryTable";
@@ -28,7 +26,7 @@ export default function AmazonIntegration() {
   const [accounts, setAccounts] = useState<AmazonSellerAccount[]>([]);
   const [logs, setLogs] = useState<AmazonSyncLog[]>([]);
   const [loadingAccounts, setLoadingAccounts] = useState(true);
-  const [loadingLogs, setLoadingLogs] = useState(false);
+  const [loadingLogs, setLoadingLogs] = useState(true);
 
   // Modals
   const [setupTarget, setSetupTarget] = useState<AmazonSellerAccount | "all" | null>(null);
@@ -65,8 +63,11 @@ export default function AmazonIntegration() {
   }, []);
 
   useEffect(() => {
-    fetchAccounts();
-    fetchLogs();
+    const timer = window.setTimeout(() => {
+      fetchAccounts();
+      fetchLogs();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [fetchAccounts, fetchLogs]);
 
   // Actions
@@ -148,14 +149,14 @@ export default function AmazonIntegration() {
                     Official Selling Partner API
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
-                    <ShieldCheck size={12} /> Private app
+                    <ShieldCheck size={12} /> India
                   </span>
                 </div>
                 <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[22px] lg:text-[24px] xl:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Amazon Marketplace Integration
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Manage approved Amazon India accounts, sync orders and inventory, and review sync history.
+                  Connect Seller Central, Vendor Central or both. Authorize each account separately on Amazon.
                 </p>
               </div>
             </div>
@@ -180,13 +181,14 @@ export default function AmazonIntegration() {
                 onClick={() => setSetupTarget("all")}
               >
                 <Plus size={18} />
-                <span>Amazon setup</span>
+                <span>Private seller setup</span>
               </Button>
             </div>
           </div>
         </div>
 
-        {/* Stats Overview Banner */}
+        <AmazonConnections refresh={fetchAccounts} />
+        <h2 className="text-sm font-bold dark:text-white">Seller Central overview</h2>
         <AmazonStatsOverview accounts={accounts} loading={loadingAccounts} />
 
         {/* Tab Controls */}
@@ -252,7 +254,7 @@ export default function AmazonIntegration() {
                   No Amazon Seller Accounts Connected
                 </h3>
                 <p className="mt-1.5 max-w-sm text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Ask your administrator to set up your Amazon India account on the server, then refresh its status here.
+                  Choose Connect Seller above to sync customer orders. Vendor accounts work independently.
                 </p>
                 <div className="mt-5">
                   <Button
@@ -261,7 +263,7 @@ export default function AmazonIntegration() {
                     onClick={() => setSetupTarget("all")}
                   >
                     <Plus size={18} />
-                    <span>View setup steps</span>
+                    <span>Private seller setup</span>
                   </Button>
                 </div>
               </div>
@@ -317,7 +319,7 @@ export default function AmazonIntegration() {
             <div>
               <h3 className="text-lg font-bold text-[#0A0E1A] dark:text-white flex items-center gap-2">
                 <ShieldCheck size={20} className="text-emerald-500" />
-                Private seller access
+                Amazon account access
               </h3>
               <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 This integration is designed following Amazon Selling Partner API Security Guidelines and Data Protection Policy.
@@ -336,10 +338,10 @@ export default function AmazonIntegration() {
 
               <div className="rounded-2xl border border-slate-200 bg-[#FAF8F5] p-5 dark:border-white/[0.08] dark:bg-white/[0.02]">
                 <h4 className="font-bold text-[#0A0E1A] dark:text-white mb-2">
-                  2. Private authorization
+                  2. Account authorization
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed">
-                  Only approved seller accounts can connect. An administrator imports the authorization directly on the server.
+                  Workspace owners authorize each account through Amazon. Private seller accounts use a separate administrator setup.
                 </p>
               </div>
 
@@ -406,7 +408,7 @@ export default function AmazonIntegration() {
             (Seller ID: {disconnectTarget?.sellerCode}).
           </p>
           <p className="mt-2 text-xs text-slate-500">
-            Your synced data stays in NetuOrderOS. An administrator must authorize this seller again on the server to resume syncing.
+            Your synced data stays in NetuOrderOS. Reconnect through Amazon or contact your administrator for private seller setup.
           </p>
         </div>
       </Modal>

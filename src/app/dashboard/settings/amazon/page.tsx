@@ -4,7 +4,8 @@ import AmazonIntegration from "@/components/Dashboard/Settings/Amazon/AmazonInte
 
 export const metadata: Metadata = {
   title: "Amazon SP-API Integration | NetuOrderOS",
-  description: "Manage private Amazon India connections, order sync, inventory, and listings.",
+  description: "Connect Amazon India Seller Central and Vendor Central accounts.",
+  referrer: "no-referrer",
 };
 
 export default function AmazonSettingsPage() {

@@ -3,6 +3,7 @@
 import { hasSavedIndiaConnection } from "../types/amazon.types";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   RefreshCw,
   ShoppingBag,
@@ -12,9 +13,7 @@ import {
   Clock,
   AlertTriangle,
   Unlink,
-  ExternalLink,
   ChevronRight,
-  ShieldCheck,
   Building2,
 } from "lucide-react";
 import Button from "@/components/ui/Button";
@@ -80,7 +79,7 @@ export default function AmazonAccountCard({
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-200/60 bg-amber-50 p-2 dark:border-amber-500/20 dark:bg-amber-500/10">
-              <img
+              <Image unoptimized width={40} height={24}
                 src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"
                 alt="Amazon"
                 className="h-6 w-auto object-contain"
@@ -224,11 +223,13 @@ export default function AmazonAccountCard({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => onReconnect(account)}
+              onClick={() => account.connection?.publicOAuth
+                ? document.getElementById("amazon-seller-connect")?.scrollIntoView({ block: "center" })
+                : onReconnect(account)}
               className="text-amber-600 hover:text-amber-700 dark:text-amber-400 font-medium flex items-center gap-1 transition-colors"
             >
               <RefreshCw size={12} />
-              Setup
+              {account.connection?.publicOAuth ? "Connect Seller" : "Seller setup"}
             </button>
 
             <span className="text-slate-300 dark:text-slate-600">|</span>
