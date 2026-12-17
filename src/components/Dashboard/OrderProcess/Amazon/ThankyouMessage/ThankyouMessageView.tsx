@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import * as XLSX from "xlsx";
+import Swal from "sweetalert2";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
@@ -10,7 +11,6 @@ import Pagination from "@/components/ui/Pagination";
 import {
   MessageSquareHeart,
   Search,
-  RefreshCw,
   Send,
   Layers,
   Users,
@@ -33,6 +33,7 @@ import { toast } from "sonner";
 import {
   amazonOrderService,
   type AmazonBatchHistoryItem,
+  type GetBatchHistoryResponse,
 } from "../OrderProcess/services/amazonOrder.service";
 import {
   marketingSaasService,
@@ -44,6 +45,7 @@ import {
   type WhatsAppMessagingUser,
 } from "@/services/whatsappMessaging/whatsappMessaging.service";
 import { authService } from "@/services/auth/auth.service";
+import { socket } from "@/lib/socket";
 
 interface BatchEnrichedSaasRow extends MarketingSaasOrderRecord {
   batchId: string;
@@ -56,6 +58,13 @@ interface BatchGroup {
   batchId: string;
   batchLabel: string;
   batchDate: string;
+  rows: BatchEnrichedSaasRow[];
+}
+
+interface DateGroup {
+  dateKey: string;
+  dateLabel: string;
+  batches: BatchGroup[];
   rows: BatchEnrichedSaasRow[];
 }
 
@@ -76,6 +85,31 @@ function formatDisplayDate(dateStr?: string | null): string {
   });
 }
 
+function formatDisplayTime(dateStr?: string | null): string {
+  if (!dateStr) return "—";
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return "—";
+  // Backend stores batch createdAt/batchDate already shifted to IST in UTC fields
+  return d.toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "UTC",
+  });
+}
+
+function formatBatchIstDate(dateStr?: string | null): string {
+  if (!dateStr) return "—";
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return String(dateStr);
+  return d.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 function startOfDayMs(d: Date): number {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0, 0).getTime();
 }
@@ -84,22 +118,99 @@ function endOfDayMs(d: Date): number {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999).getTime();
 }
 
+function getDateGroupKey(dateStr?: string | null, isAmazonBatch = true): string {
+  if (!dateStr) return "__undated__";
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return "__undated__";
+  const year = isAmazonBatch ? d.getUTCFullYear() : d.getFullYear();
+  const month = String((isAmazonBatch ? d.getUTCMonth() : d.getMonth()) + 1).padStart(2, "0");
+  const day = String(isAmazonBatch ? d.getUTCDate() : d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function formatDateKeyLabel(dateKey: string): string {
+  if (dateKey === "__undated__") return "Other / Undated";
+  const [y, m, d] = dateKey.split("-").map(Number);
+  if (!y || !m || !d) return dateKey;
+  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function dateKeyToMs(dateKey: string): number | null {
+  if (dateKey === "__undated__") return null;
+  const [y, m, d] = dateKey.split("-").map(Number);
+  if (!y || !m || !d) return null;
+  return new Date(y, m - 1, d, 12, 0, 0, 0).getTime();
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+interface ThankyouPageCache {
+  authToken: string;
+  msaUser: MarketingSaasUser;
+  waUser: WhatsAppMessagingUser;
+  orderOsUsername: string;
+  batches: AmazonBatchHistoryItem[];
+  rows: BatchEnrichedSaasRow[];
+}
+
+let thankyouPageCache: ThankyouPageCache | null = null;
+
+function getActiveThankyouCache(): ThankyouPageCache | null {
+  if (typeof window === "undefined" || !thankyouPageCache) return null;
+  const token = localStorage.getItem("accessToken") || "";
+  return thankyouPageCache.authToken === token ? thankyouPageCache : null;
+}
+
 export default function ThankyouMessageView() {
   const router = useRouter();
-  const [msaUser, setMsaUser] = useState<MarketingSaasUser | null>(null);
-  const [waUser, setWaUser] = useState<WhatsAppMessagingUser | null>(null);
-  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  const initialCache = useMemo(() => getActiveThankyouCache(), []);
+  const [msaUser, setMsaUser] = useState<MarketingSaasUser | null>(
+    initialCache?.msaUser ?? null
+  );
+  const [waUser, setWaUser] = useState<WhatsAppMessagingUser | null>(
+    initialCache?.waUser ?? null
+  );
+  const [isCheckingAuth, setIsCheckingAuth] = useState(!initialCache);
   const [isLoadingData, setIsLoadingData] = useState(false);
   const [isSendingMessage, setIsSendingMessage] = useState(false);
-  const [orderOsUsername, setOrderOsUsername] = useState("OrderOS");
+  const [orderOsUsername, setOrderOsUsername] = useState(
+    initialCache?.orderOsUsername ?? "OrderOS"
+  );
 
-  const [batches, setBatches] = useState<AmazonBatchHistoryItem[]>([]);
-  const [rows, setRows] = useState<BatchEnrichedSaasRow[]>([]);
+  const [batches, setBatches] = useState<AmazonBatchHistoryItem[]>(
+    initialCache?.batches ?? []
+  );
+  const [rows, setRows] = useState<BatchEnrichedSaasRow[]>(
+    initialCache?.rows ?? []
+  );
+  const prefetchedHistoryRef = useRef<Promise<GetBatchHistoryResponse> | null>(null);
+  const latestAuthRef = useRef<{
+    msaUser: MarketingSaasUser | null;
+    waUser: WhatsAppMessagingUser | null;
+    orderOsUsername: string;
+  }>({
+    msaUser: initialCache?.msaUser ?? null,
+    waUser: initialCache?.waUser ?? null,
+    orderOsUsername: initialCache?.orderOsUsername ?? "OrderOS",
+  });
 
-  // Active batch card selection (null = show batch-wise cards; string = show table for that batch)
-  const [selectedBatchId, setSelectedBatchId] = useState<string | null>(null);
+  // Active date & batch selection (null = show date-wise sections; string = show table for that date)
+  const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
+  const [selectedBatchId, setSelectedBatchId] = useState<string>("ALL");
 
   // Filters
+  const [overviewDateRange, setOverviewDateRange] = useState<{ from?: Date; to?: Date }>({});
   const [searchQuery, setSearchQuery] = useState("");
   const [dateRange, setDateRange] = useState<{ from?: Date; to?: Date }>({});
 
@@ -124,6 +235,50 @@ export default function ThankyouMessageView() {
     };
   }, []);
 
+  // Listen for background WhatsApp thankyou campaign completion/failure events
+  useEffect(() => {
+    const handleCompleted = (data: {
+      jobId?: string;
+      sheetName?: string;
+      totalProcessed?: number;
+      asinProcessedCount?: number;
+      autoDispatchedCampaigns?: number;
+    }) => {
+      const parts = [
+        `Sheet "${data?.sheetName || "Contacts"}" created (${data?.totalProcessed ?? 0} contacts)`,
+      ];
+      if ((data?.asinProcessedCount ?? 0) > 0) {
+        parts.push(`${data.asinProcessedCount} ASINs`);
+      }
+      if ((data?.autoDispatchedCampaigns ?? 0) > 0) {
+        parts.push(`${data.autoDispatchedCampaigns} campaign(s) launched`);
+      }
+      toast.success(parts.join(" • "), {
+        id: data?.jobId ? `thankyou-job-${data.jobId}` : undefined,
+      });
+    };
+
+    const handleFailed = (data: {
+      jobId?: string;
+      message?: string;
+    }) => {
+      toast.error(
+        data?.message ||
+          "Failed to create contact sheet and send WhatsApp campaign.",
+        {
+          id: data?.jobId ? `thankyou-job-${data.jobId}` : undefined,
+        }
+      );
+    };
+
+    socket.on("whatsapp:thankyouCampaignCompleted", handleCompleted);
+    socket.on("whatsapp:thankyouCampaignFailed", handleFailed);
+    return () => {
+      socket.off("whatsapp:thankyouCampaignCompleted", handleCompleted);
+      socket.off("whatsapp:thankyouCampaignFailed", handleFailed);
+    };
+  }, []);
+
   // Verify both Marketing SaaS & WhatsApp Messaging sessions on mount + OrderOS username
   useEffect(() => {
     let mounted = true;
@@ -134,21 +289,41 @@ export default function ThankyouMessageView() {
             ? localStorage.getItem("accessToken") || ""
             : "";
 
+        // Start fetching batch history immediately in parallel with session verification
+        if (orderOsToken) {
+          prefetchedHistoryRef.current = amazonOrderService
+            .getBatchHistory(30, orderOsToken, { includeResults: true })
+            .catch(() => ({
+              success: false,
+              data: [] as AmazonBatchHistoryItem[],
+              count: 0,
+            }));
+        }
+
         const [verifiedSaas, verifiedWa, meRes] = await Promise.all([
           marketingSaasService.verifySession().catch(() => null),
           whatsappMessagingService.verifySession().catch(() => null),
           authService.getMe(orderOsToken).catch(() => null),
         ]);
         if (mounted) {
-          setMsaUser(verifiedSaas);
-          setWaUser(verifiedWa);
           const u = meRes?.data;
           const resolvedName =
-            u?.fullName ||
-            u?.username ||
-            (typeof u?.email === "string" ? u.email.split("@")[0] : "") ||
-            "OrderOS";
-          setOrderOsUsername(String(resolvedName).trim() || "OrderOS");
+            String(
+              u?.fullName ||
+                u?.username ||
+                (typeof u?.email === "string" ? u.email.split("@")[0] : "") ||
+                "OrderOS"
+            ).trim() || "OrderOS";
+
+          latestAuthRef.current = {
+            msaUser: verifiedSaas,
+            waUser: verifiedWa,
+            orderOsUsername: resolvedName,
+          };
+
+          setMsaUser(verifiedSaas);
+          setWaUser(verifiedWa);
+          setOrderOsUsername(resolvedName);
         }
       } finally {
         if (mounted) setIsCheckingAuth(false);
@@ -160,74 +335,79 @@ export default function ThankyouMessageView() {
     };
   }, []);
 
-  const loadBatchAndSaasData = useCallback(async (user: MarketingSaasUser) => {
-    try {
-      setIsLoadingData(true);
+  const loadBatchAndSaasData = useCallback(
+    async (
+      user: MarketingSaasUser,
+      options?: {
+        silent?: boolean;
+        prefetchedHistoryPromise?: Promise<GetBatchHistoryResponse> | null;
+      }
+    ) => {
+      const silent = Boolean(options?.silent);
+      try {
+        if (!silent) {
+          setIsLoadingData(true);
+        }
 
-      const [historyRes, saasOrders] = await Promise.all([
-        amazonOrderService.getBatchHistory(30).catch(() => ({
-          success: false,
-          data: [] as AmazonBatchHistoryItem[],
-          count: 0,
-        })),
-        marketingSaasService.fetchMyOrders(
-          user.role === "ADMIN" ? user.id : undefined
-        ),
-      ]);
-
-      const batchList = Array.isArray(historyRes?.data) ? historyRes.data : [];
-      setBatches(batchList);
-
-      // Fetch details for each uploaded batch to map orderId -> batch
-      const batchDetails = await Promise.all(
-        batchList.map((b) =>
+        const historyPromise =
+          options?.prefetchedHistoryPromise ||
           amazonOrderService
-            .getBatchById(b.id)
-            .then((res) => res?.data || null)
-            .catch(() => null)
-        )
-      );
+            .getBatchHistory(30, undefined, { includeResults: true })
+            .catch(() => ({
+              success: false,
+              data: [] as AmazonBatchHistoryItem[],
+              count: 0,
+            }));
 
-      const batchMetaMap = new Map<
-        string,
-        {
-          batchId: string;
-          batchLabel: string;
-          batchDate: string;
-          batchSortOrder: number;
-        }
-      >();
+        const [historyRes, saasOrders] = await Promise.all([
+          historyPromise,
+          marketingSaasService.fetchMyOrders(
+            user.role === "ADMIN" ? user.id : undefined
+          ),
+        ]);
 
-      const orderToBatchMap = new Map<
-        string,
-        {
-          batchId: string;
-          batchLabel: string;
-          batchDate: string;
-          batchSortOrder: number;
-        }
-      >();
+        const batchList = Array.isArray(historyRes?.data) ? historyRes.data : [];
+        setBatches(batchList);
 
-      const orderToAsinMap = new Map<string, string>();
-      const skuToAsinMap = new Map<string, string>();
+        const batchMetaMap = new Map<
+          string,
+          {
+            batchId: string;
+            batchLabel: string;
+            batchDate: string;
+            batchSortOrder: number;
+          }
+        >();
 
-      batchList.forEach((b, idx) => {
-        const detail = batchDetails[idx];
-        const batchLabel =
-          b.batchNumber ||
-          b.pdfFileName?.replace(/\.pdf$/i, "") ||
-          `Batch ${idx + 1}`;
-        const batchDate = b.batchDate || b.createdAt;
-        const meta = {
-          batchId: b.id,
-          batchLabel,
-          batchDate,
-          batchSortOrder: idx,
-        };
-        batchMetaMap.set(b.id, meta);
+        const orderToBatchMap = new Map<
+          string,
+          {
+            batchId: string;
+            batchLabel: string;
+            batchDate: string;
+            batchSortOrder: number;
+          }
+        >();
 
-        if (detail?.results && Array.isArray(detail.results)) {
-          detail.results.forEach((item) => {
+        const orderToAsinMap = new Map<string, string>();
+        const skuToAsinMap = new Map<string, string>();
+
+        batchList.forEach((b, idx) => {
+          const batchLabel =
+            b.batchNumber ||
+            b.pdfFileName?.replace(/\.pdf$/i, "") ||
+            `Batch ${idx + 1}`;
+          const batchDate = b.batchDate || b.createdAt;
+          const meta = {
+            batchId: b.id,
+            batchLabel,
+            batchDate,
+            batchSortOrder: idx,
+          };
+          batchMetaMap.set(b.id, meta);
+
+          if (b.results && Array.isArray(b.results)) {
+            b.results.forEach((item) => {
             const ordKey = normalizeOrderId(item.orderNumber);
             const awbKey = normalizeOrderId(item.awb);
             if (ordKey && !orderToBatchMap.has(ordKey)) {
@@ -299,31 +479,63 @@ export default function ThankyouMessageView() {
 
       enriched.sort((a, b) => a.batchSortOrder - b.batchSortOrder);
       setRows(enriched);
-      setSelectedRowIds(new Set());
-      setPage(1);
+      if (!silent) {
+        setSelectedRowIds(new Set());
+        setPage(1);
+      }
+
+      if (typeof window !== "undefined" && latestAuthRef.current.waUser) {
+        const token = localStorage.getItem("accessToken") || "";
+        thankyouPageCache = {
+          authToken: token,
+          msaUser: user,
+          waUser: latestAuthRef.current.waUser,
+          orderOsUsername: latestAuthRef.current.orderOsUsername,
+          batches: batchList,
+          rows: enriched,
+        };
+      }
     } catch (err: unknown) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : "Failed to load Marketing SaaS batch details.";
-      toast.error(msg);
+      if (!silent) {
+        const msg =
+          err instanceof Error
+            ? err.message
+            : "Failed to load Marketing SaaS batch details.";
+        toast.error(msg);
+      }
     } finally {
-      setIsLoadingData(false);
+      if (!silent) {
+        setIsLoadingData(false);
+      }
     }
   }, []);
 
   const bothAccountsLinked = Boolean(msaUser && waUser);
 
   useEffect(() => {
+    latestAuthRef.current.orderOsUsername = orderOsUsername;
+  }, [orderOsUsername]);
+
+  useEffect(() => {
+    latestAuthRef.current.msaUser = msaUser;
+    latestAuthRef.current.waUser = waUser;
+
     if (msaUser && waUser) {
-      loadBatchAndSaasData(msaUser);
+      const prefetched = prefetchedHistoryRef.current;
+      prefetchedHistoryRef.current = null;
+      const hasCachedRows = Boolean(getActiveThankyouCache());
+      loadBatchAndSaasData(msaUser, {
+        silent: hasCachedRows,
+        prefetchedHistoryPromise: prefetched,
+      });
     } else {
+      thankyouPageCache = null;
       setRows([]);
       setBatches([]);
     }
   }, [msaUser, waUser, loadBatchAndSaasData]);
 
-  // Group ALL rows batch-wise for the Batch Cards grid
+  // Group ALL rows batch-wise
   const allBatchGroups = useMemo<BatchGroup[]>(() => {
     const groupsMap = new Map<string, BatchGroup>();
     rows.forEach((row) => {
@@ -342,17 +554,81 @@ export default function ThankyouMessageView() {
     return Array.from(groupsMap.values());
   }, [rows]);
 
-  // Batch dropdown options (for switching batches while inside table view)
-  const batchOptions = useMemo(() => {
-    return allBatchGroups.map((g) => ({
-      value: g.batchId,
-      label: g.batchLabel,
-    }));
+  // Group ALL batches date-wise (multiple batches on the same date stay grouped under one date section)
+  const allDateGroups = useMemo<DateGroup[]>(() => {
+    const dateMap = new Map<string, DateGroup>();
+    allBatchGroups.forEach((batch) => {
+      const isAmazonBatch = batch.batchId !== "__unassigned__";
+      const dateKey = getDateGroupKey(batch.batchDate, isAmazonBatch);
+      const existing = dateMap.get(dateKey);
+      if (existing) {
+        existing.batches.push(batch);
+        existing.rows.push(...batch.rows);
+      } else {
+        dateMap.set(dateKey, {
+          dateKey,
+          dateLabel: formatDateKeyLabel(dateKey),
+          batches: [batch],
+          rows: [...batch.rows],
+        });
+      }
+    });
+
+    return Array.from(dateMap.values()).sort((a, b) => {
+      if (a.dateKey === "__undated__") return 1;
+      if (b.dateKey === "__undated__") return -1;
+      return b.dateKey.localeCompare(a.dateKey);
+    });
   }, [allBatchGroups]);
 
-  // Filtered rows for the currently selected batch card (Date Range + Search)
+  // Filtered date-wise sections on the overview screen
+  const filteredDateGroups = useMemo<DateGroup[]>(() => {
+    const fromMs = overviewDateRange.from ? startOfDayMs(overviewDateRange.from) : null;
+    const toMs = overviewDateRange.to
+      ? endOfDayMs(overviewDateRange.to)
+      : overviewDateRange.from
+        ? endOfDayMs(overviewDateRange.from)
+        : null;
+
+    if (fromMs === null || toMs === null) {
+      return allDateGroups;
+    }
+
+    return allDateGroups.filter((group) => {
+      const groupMs = dateKeyToMs(group.dateKey);
+      if (groupMs === null) return false;
+      return groupMs >= fromMs && groupMs <= toMs;
+    });
+  }, [allDateGroups, overviewDateRange]);
+
+  const activeDateGroup = useMemo(() => {
+    if (!selectedDateKey) return null;
+    return allDateGroups.find((g) => g.dateKey === selectedDateKey) ?? null;
+  }, [allDateGroups, selectedDateKey]);
+
+  // Batch dropdown options (for switching between All Batches or a specific batch inside the selected date)
+  const batchOptions = useMemo(() => {
+    if (!activeDateGroup) return [];
+    return [
+      {
+        value: "ALL",
+        label: `All Batches (${activeDateGroup.batches.length})`,
+      },
+      ...activeDateGroup.batches.map((g) => ({
+        value: g.batchId,
+        label: g.batchLabel,
+      })),
+    ];
+  }, [activeDateGroup]);
+
+  // Filtered rows for the currently selected date (and optional specific batch + Date Range + Search)
   const filteredRows = useMemo(() => {
-    if (!selectedBatchId) return [];
+    if (!selectedDateKey || !activeDateGroup) return [];
+    const allowedBatchIds =
+      selectedBatchId === "ALL"
+        ? new Set(activeDateGroup.batches.map((b) => b.batchId))
+        : new Set([selectedBatchId]);
+
     const q = searchQuery.trim().toLowerCase();
     const fromMs = dateRange.from ? startOfDayMs(dateRange.from) : null;
     const toMs = dateRange.to
@@ -362,7 +638,7 @@ export default function ThankyouMessageView() {
         : null;
 
     return rows.filter((row) => {
-      if (row.batchId !== selectedBatchId) {
+      if (!allowedBatchIds.has(row.batchId)) {
         return false;
       }
 
@@ -394,12 +670,12 @@ export default function ThankyouMessageView() {
 
       return true;
     });
-  }, [rows, selectedBatchId, dateRange, searchQuery]);
+  }, [rows, selectedDateKey, activeDateGroup, selectedBatchId, dateRange, searchQuery]);
 
   // Reset page when filters change
   useEffect(() => {
     setPage(1);
-  }, [searchQuery, selectedBatchId, dateRange]);
+  }, [searchQuery, selectedDateKey, selectedBatchId, dateRange]);
 
   const totalPages = Math.max(1, Math.ceil(filteredRows.length / limit));
   const paginatedRows = useMemo(() => {
@@ -407,27 +683,12 @@ export default function ThankyouMessageView() {
     return filteredRows.slice(startIdx, startIdx + limit);
   }, [filteredRows, page, limit]);
 
-  // Group current page rows batch-wise
-  const groupedPageBatches = useMemo<BatchGroup[]>(() => {
-    const groupsMap = new Map<string, BatchGroup>();
-    paginatedRows.forEach((row) => {
-      const existing = groupsMap.get(row.batchId);
-      if (existing) {
-        existing.rows.push(row);
-      } else {
-        groupsMap.set(row.batchId, {
-          batchId: row.batchId,
-          batchLabel: row.batchLabel,
-          batchDate: row.batchDate,
-          rows: [row],
-        });
-      }
-    });
-    return Array.from(groupsMap.values());
-  }, [paginatedRows]);
-
-  // Stats (reflects selected batch when viewing a batch, or all rows on cards view)
-  const statsSourceRows = selectedBatchId ? filteredRows : rows;
+  // Stats (reflects selected date/batch when inside detail view, or filtered date groups on overview)
+  const overviewFilteredRows = useMemo(
+    () => filteredDateGroups.flatMap((g) => g.rows),
+    [filteredDateGroups]
+  );
+  const statsSourceRows = selectedDateKey ? filteredRows : overviewFilteredRows;
 
   const uniqueCustomersWithPhone = useMemo(() => {
     const set = new Set<string>();
@@ -439,11 +700,11 @@ export default function ThankyouMessageView() {
     return set.size;
   }, [statsSourceRows]);
 
-  const uniqueSkuCount = useMemo(() => {
+  const uniqueAsinCount = useMemo(() => {
     const set = new Set<string>();
     statsSourceRows.forEach((r) => {
-      if (r.sku && r.sku.trim()) {
-        set.add(r.sku.trim().toUpperCase());
+      if (r.asin && r.asin.trim()) {
+        set.add(r.asin.trim().toUpperCase());
       }
     });
     return set.size;
@@ -457,7 +718,18 @@ export default function ThankyouMessageView() {
     return Math.max(batches.length, set.size);
   }, [batches.length, rows]);
 
-  const handleOpenBatchCard = (batchId: string) => {
+  const selectedBatchUploadedAt = useMemo(() => {
+    if (!selectedDateKey || selectedBatchId === "ALL") return null;
+    const batchObj = batches.find((b) => b.id === selectedBatchId);
+    if (batchObj?.createdAt || batchObj?.batchDate) {
+      return batchObj.createdAt || batchObj.batchDate;
+    }
+    const groupObj = allBatchGroups.find((g) => g.batchId === selectedBatchId);
+    return groupObj?.batchDate || null;
+  }, [selectedDateKey, selectedBatchId, batches, allBatchGroups]);
+
+  const handleOpenDateGroup = (dateKey: string, batchId = "ALL") => {
+    setSelectedDateKey(dateKey);
     setSelectedBatchId(batchId);
     setSelectedRowIds(new Set());
     setSearchQuery("");
@@ -465,8 +737,9 @@ export default function ThankyouMessageView() {
     setPage(1);
   };
 
-  const handleBackToBatches = () => {
-    setSelectedBatchId(null);
+  const handleBackToDates = () => {
+    setSelectedDateKey(null);
+    setSelectedBatchId("ALL");
     setSelectedRowIds(new Set());
     setSearchQuery("");
     setDateRange({});
@@ -560,32 +833,70 @@ export default function ThankyouMessageView() {
       return;
     }
 
-    const activeBatch = allBatchGroups.find((g) => g.batchId === selectedBatchId);
-    const batchLabel = activeBatch?.batchLabel || "Selected Batch";
+    const activeBatch =
+      selectedBatchId !== "ALL"
+        ? allBatchGroups.find((g) => g.batchId === selectedBatchId)
+        : null;
+    const batchLabel =
+      activeBatch?.batchLabel ||
+      (activeDateGroup ? `${activeDateGroup.dateLabel} (All Batches)` : "Selected Batch");
+
+    const isDark =
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("dark");
+
+    const confirmRes = await Swal.fire({
+      html: `
+        <div class="flex flex-col items-center text-center">
+          <div class="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/40 shadow-xs dark:bg-[#1A160E] dark:text-[#E8C16D] dark:border-[#E8C16D]/30">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/>
+              <path d="m21.854 2.147-10.94 10.939"/>
+            </svg>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#0A0E1A] dark:text-white">
+            Send Thankyou Message?
+          </h2>
+          <p class="mt-2.5 text-xs sm:text-sm leading-6 text-slate-500 dark:text-slate-400 max-w-sm">
+            You are about to send <span class="font-bold text-[#0A0E1A] dark:text-white">${contacts.length}</span> customer contact${contacts.length === 1 ? "" : "s"} from <span class="font-bold text-[#B88728] dark:text-[#E8C16D]">${escapeHtml(batchLabel)}</span> to WhatsApp.
+          </p>
+        </div>
+      `,
+      showCancelButton: true,
+      confirmButtonText: "Yes, Send Now",
+      cancelButtonText: "Cancel",
+      reverseButtons: true,
+      buttonsStyling: false,
+      background: isDark ? "#0F1626" : "#ffffff",
+      color: isDark ? "#ffffff" : "#0A0E1A",
+      customClass: {
+        popup: "swal2-orderos-responsive",
+        htmlContainer: "!m-0 !p-0 !overflow-visible",
+        actions: "swal2-orderos-actions",
+        cancelButton:
+          "h-10 sm:h-11 px-5 rounded-2xl border border-[#E2E5EA] bg-white text-[#0A0E1A] font-semibold text-xs sm:text-sm hover:bg-[#F8F8F8] active:scale-[0.98] transition-all dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08] cursor-pointer",
+        confirmButton:
+          "swal2-orderos-gold-confirm h-10 sm:h-11 px-6 rounded-2xl font-bold text-xs sm:text-sm active:scale-[0.98] transition-all cursor-pointer",
+      },
+    });
+
+    if (!confirmRes.isConfirmed) {
+      return;
+    }
 
     try {
       setIsSendingMessage(true);
-      toast.loading("Uploading batch contacts to WhatsApp Clone...", {
-        id: "send-thankyou-campaign",
-      });
 
-      const res = await whatsappMessagingService.sendThankyouCampaign({
+      const res = await whatsappMessagingService.queueThankyouCampaign({
         username: orderOsUsername,
         batchLabel,
         contacts,
       });
 
-      const parts = [
-        `Sheet "${res.sheetName}" created (${res.totalProcessed} contacts)`,
-      ];
-      if (res.asinProcessedCount > 0) {
-        parts.push(`${res.asinProcessedCount} ASINs`);
-      }
-      if (res.autoDispatchedCampaigns > 0) {
-        parts.push(`${res.autoDispatchedCampaigns} campaign(s) launched`);
-      }
-
-      toast.success(parts.join(" • "), { id: "send-thankyou-campaign" });
+      toast.success(
+        `Sent ${res.totalContacts} contacts to WhatsApp ("${res.sheetName}") — dispatching in background`,
+        { id: "send-thankyou-campaign" }
+      );
       setSelectedRowIds(new Set());
     } catch (err: unknown) {
       const msg =
@@ -603,31 +914,31 @@ export default function ThankyouMessageView() {
       <div className="flex flex-col gap-4 sm:gap-6 font-sans max-w-[1600px] mx-auto min-h-0">
         {/* Page Header Card */}
         <div className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-7 shadow-sm">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-3.5 min-[425px]:gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
               <div className="grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 shrink-0 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                 <MessageSquareHeart className="h-6 w-6 sm:h-7 sm:w-7" />
               </div>
               <div className="space-y-1.5 min-w-0">
-                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white truncate">
+                <h1 className="text-base min-[375px]:text-lg min-[425px]:text-xl md:text-[26px] font-black tracking-tight text-[#0A0E1A] dark:text-white">
                   Thankyou Message
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-                  Batch-wise Marketing SaaS customer &amp; order details for thank-you messaging.
+                  Date-wise Marketing SaaS customer &amp; order details for thank-you messaging.
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0 md:ml-auto">
+            <div className="flex flex-wrap items-center gap-2 min-[425px]:gap-2.5 w-full xl:w-auto xl:ml-auto xl:justify-end">
               {/* Marketing SaaS Link Status */}
               {isCheckingAuth ? (
-                <div className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] px-3 text-xs font-bold text-slate-500 dark:text-slate-400">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <div className="inline-flex h-10 sm:h-11 w-full min-[425px]:w-auto items-center justify-center min-[425px]:justify-start gap-1.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] px-3 text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" />
                   <span>SaaS: Checking...</span>
                 </div>
               ) : msaUser ? (
                 <div
-                  className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/70 dark:bg-emerald-950/30 px-3 text-xs font-bold text-emerald-800 dark:text-emerald-300 shadow-xs max-w-full sm:max-w-[220px]"
+                  className="inline-flex h-10 sm:h-11 w-full min-[425px]:w-auto sm:max-w-[220px] items-center gap-1.5 rounded-2xl border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/70 dark:bg-emerald-950/30 px-3 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 shadow-xs min-w-0"
                   title={`Marketing SaaS Linked: ${msaUser.email}`}
                 >
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -639,7 +950,7 @@ export default function ThankyouMessageView() {
                   onClick={() =>
                     router.push("/dashboard/settings/configuration/link-account")
                   }
-                  className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl border border-amber-200 dark:border-amber-800/40 bg-amber-50/80 dark:bg-amber-950/30 px-3 text-xs font-bold text-amber-800 dark:text-amber-300 hover:border-[#E8C16D] transition cursor-pointer"
+                  className="inline-flex h-10 sm:h-11 w-full min-[425px]:w-auto items-center justify-center min-[425px]:justify-start gap-1.5 rounded-2xl border border-amber-200 dark:border-amber-800/40 bg-amber-50/80 dark:bg-amber-950/30 px-3 text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-300 hover:border-[#E8C16D] transition cursor-pointer"
                 >
                   <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
                   <span>SaaS: Not Linked</span>
@@ -648,13 +959,13 @@ export default function ThankyouMessageView() {
 
               {/* WhatsApp Messaging Link Status */}
               {isCheckingAuth ? (
-                <div className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] px-3 text-xs font-bold text-slate-500 dark:text-slate-400">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <div className="inline-flex h-10 sm:h-11 w-full min-[425px]:w-auto items-center justify-center min-[425px]:justify-start gap-1.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] px-3 text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" />
                   <span>WhatsApp: Checking...</span>
                 </div>
               ) : waUser ? (
                 <div
-                  className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/70 dark:bg-emerald-950/30 px-3 text-xs font-bold text-emerald-800 dark:text-emerald-300 shadow-xs max-w-full sm:max-w-[220px]"
+                  className="inline-flex h-10 sm:h-11 w-full min-[425px]:w-auto sm:max-w-[220px] items-center gap-1.5 rounded-2xl border border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/70 dark:bg-emerald-950/30 px-3 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 shadow-xs min-w-0"
                   title={`WhatsApp Linked: ${waUser.fullName || waUser.email || waUser.phone}`}
                 >
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -668,26 +979,23 @@ export default function ThankyouMessageView() {
                   onClick={() =>
                     router.push("/dashboard/settings/configuration/link-account")
                   }
-                  className="inline-flex h-10 sm:h-11 items-center gap-1.5 rounded-2xl border border-amber-200 dark:border-amber-800/40 bg-amber-50/80 dark:bg-amber-950/30 px-3 text-xs font-bold text-amber-800 dark:text-amber-300 hover:border-[#E8C16D] transition cursor-pointer"
+                  className="inline-flex h-10 sm:h-11 w-full min-[425px]:w-auto items-center justify-center min-[425px]:justify-start gap-1.5 rounded-2xl border border-amber-200 dark:border-amber-800/40 bg-amber-50/80 dark:bg-amber-950/30 px-3 text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-300 hover:border-[#E8C16D] transition cursor-pointer"
                 >
                   <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
                   <span>WhatsApp: Not Linked</span>
                 </button>
               )}
 
-              {bothAccountsLinked && msaUser && (
-                <button
-                  type="button"
-                  disabled={isLoadingData}
-                  onClick={() => loadBatchAndSaasData(msaUser)}
-                  className="inline-flex h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] transition cursor-pointer disabled:opacity-50"
-                  title="Refresh batch & Marketing SaaS data"
-                >
-                  <RefreshCw
-                    className={`h-4 w-4 ${isLoadingData ? "animate-spin text-[#B88728]" : ""}`}
-                  />
-                  <span>Refresh</span>
-                </button>
+              {bothAccountsLinked && !selectedDateKey && (
+                <DateRangePicker
+                  from={overviewDateRange.from}
+                  to={overviewDateRange.to}
+                  onChange={setOverviewDateRange}
+                  onClear={() => setOverviewDateRange({})}
+                  placeholder="Filter by Date or Range"
+                  className="w-full sm:w-auto sm:min-w-[200px] xl:min-w-[210px]"
+                  triggerClassName="w-full sm:w-auto h-10 sm:h-11 rounded-2xl text-xs sm:text-sm"
+                />
               )}
             </div>
           </div>
@@ -698,18 +1006,38 @@ export default function ThankyouMessageView() {
           <article className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-amber-300 dark:hover:border-amber-500/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
             <div className="flex items-center justify-between">
               <span className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400">
-                {selectedBatchId ? "Filtered Records" : "Batch Groups"}
+                {selectedDateKey
+                  ? selectedBatchId === "ALL"
+                    ? "Selected Date"
+                    : "Batch Uploaded"
+                  : "Date Groups"}
               </span>
               <span className="grid h-8 w-8 place-items-center rounded-xl border bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border-amber-200/60 dark:border-amber-900/40">
-                <Layers className="h-4 w-4" />
+                {selectedDateKey ? (
+                  <Calendar className="h-4 w-4" />
+                ) : (
+                  <Layers className="h-4 w-4" />
+                )}
               </span>
             </div>
             <div className="mt-3 sm:mt-4 flex items-end justify-between gap-3">
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#0A0E1A] dark:text-white">
-                {selectedBatchId ? filteredRows.length : allBatchGroups.length}
-              </h3>
-              <span className="rounded-lg border px-2 sm:px-2.5 py-0.5 text-[11px] sm:text-xs font-bold border-amber-200 dark:border-amber-900/40 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300">
-                {selectedBatchId ? "Showing" : "Cards"}
+              {selectedDateKey ? (
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-black text-[#0A0E1A] dark:text-white truncate">
+                  {selectedBatchId === "ALL"
+                    ? activeDateGroup?.dateLabel || "—"
+                    : formatBatchIstDate(selectedBatchUploadedAt)}
+                </h3>
+              ) : (
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#0A0E1A] dark:text-white">
+                  {filteredDateGroups.length}
+                </h3>
+              )}
+              <span className="rounded-lg border px-2 sm:px-2.5 py-0.5 text-[11px] sm:text-xs font-bold border-amber-200 dark:border-amber-900/40 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 shrink-0">
+                {selectedDateKey
+                  ? selectedBatchId === "ALL"
+                    ? `${activeDateGroup?.batches.length ?? 0} Batches`
+                    : formatDisplayTime(selectedBatchUploadedAt)
+                  : "Dates"}
               </span>
             </div>
           </article>
@@ -717,7 +1045,7 @@ export default function ThankyouMessageView() {
           <article className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-emerald-300 dark:hover:border-emerald-500/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
             <div className="flex items-center justify-between">
               <span className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400">
-                Total SaaS Orders
+                {selectedDateKey ? "Filtered Records" : "Total SaaS Orders"}
               </span>
               <span className="grid h-8 w-8 place-items-center rounded-xl border bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-900/40">
                 <Package className="h-4 w-4" />
@@ -725,10 +1053,10 @@ export default function ThankyouMessageView() {
             </div>
             <div className="mt-3 sm:mt-4 flex items-end justify-between gap-3">
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#0A0E1A] dark:text-white">
-                {rows.length}
+                {selectedDateKey ? filteredRows.length : overviewFilteredRows.length}
               </h3>
               <span className="rounded-lg border px-2 sm:px-2.5 py-0.5 text-[11px] sm:text-xs font-bold border-emerald-200 dark:border-emerald-900/40 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300">
-                Synced
+                {selectedDateKey ? "Showing" : "Synced"}
               </span>
             </div>
           </article>
@@ -755,7 +1083,7 @@ export default function ThankyouMessageView() {
           <article className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-500/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
             <div className="flex items-center justify-between">
               <span className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400">
-                Unique SKUs
+                Unique ASINs
               </span>
               <span className="grid h-8 w-8 place-items-center rounded-xl border bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border-blue-200/60 dark:border-blue-900/40">
                 <Users className="h-4 w-4" />
@@ -763,7 +1091,7 @@ export default function ThankyouMessageView() {
             </div>
             <div className="mt-3 sm:mt-4 flex items-end justify-between gap-3">
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#0A0E1A] dark:text-white">
-                {uniqueSkuCount}
+                {uniqueAsinCount}
               </h3>
               <span className="rounded-lg border px-2 sm:px-2.5 py-0.5 text-[11px] sm:text-xs font-bold border-blue-200 dark:border-blue-900/40 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300">
                 Catalog
@@ -857,89 +1185,98 @@ export default function ThankyouMessageView() {
               <ExternalLink className="h-4 w-4" />
             </button>
           </div>
-        ) : !selectedBatchId ? (
-          /* Batch-Wise Cards View */
+        ) : !selectedDateKey ? (
+          /* Date-Wise Sections View (groups all batches of the same date together) */
           isLoadingData ? (
-            <div className="grid grid-cols-1 min-[425px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 xl:gap-5">
-              {[1, 2, 3, 4].map((i) => (
-                <div
-                  key={i}
-                  className="h-40 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm animate-pulse"
-                />
-              ))}
-            </div>
-          ) : allBatchGroups.length === 0 ? (
-            <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-dashed border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-8 text-center shadow-sm">
-              <Package className="h-9 w-9 text-slate-300 dark:text-slate-600" />
-              <p className="mt-3 text-sm font-bold text-[#0A0E1A] dark:text-white">
-                No uploaded batches or Marketing SaaS orders found
-              </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Upload batches in Amazon Order Process to view batch-wise cards here.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 min-[425px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 xl:gap-5">
-              {allBatchGroups.map((group) => {
-                const phoneSet = new Set<string>();
-                group.rows.forEach((r) => {
-                  if (r.phoneNumber && r.phoneNumber.trim()) {
-                    phoneSet.add(r.phoneNumber.trim());
-                  }
-                });
+              <div className="grid grid-cols-1 min-[425px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 xl:gap-5">
+                {[1, 2, 3, 4].map((i) => (
+                  <div
+                    key={i}
+                    className="h-40 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm animate-pulse"
+                  />
+                ))}
+              </div>
+            ) : filteredDateGroups.length === 0 ? (
+              <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-dashed border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-8 text-center shadow-sm">
+                <Package className="h-9 w-9 text-slate-300 dark:text-slate-600" />
+                <p className="mt-3 text-sm font-bold text-[#0A0E1A] dark:text-white">
+                  {overviewDateRange.from || overviewDateRange.to
+                    ? "No batches or records found for the selected date"
+                    : "No uploaded batches or Marketing SaaS orders found"}
+                </p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  {overviewDateRange.from || overviewDateRange.to
+                    ? "Try clearing or choosing another date range."
+                    : "Upload batches in Amazon Order Process to view date-wise records here."}
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 min-[425px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 xl:gap-5">
+                {filteredDateGroups.map((dateGroup) => {
+                  const datePhoneSet = new Set<string>();
+                  dateGroup.rows.forEach((r) => {
+                    if (r.phoneNumber && r.phoneNumber.trim()) {
+                      datePhoneSet.add(r.phoneNumber.trim());
+                    }
+                  });
+                  const batchNamesSummary = dateGroup.batches
+                    .map((b) => b.batchLabel)
+                    .join(", ");
 
-                return (
-                  <button
-                    key={group.batchId}
-                    type="button"
-                    onClick={() => handleOpenBatchCard(group.batchId)}
-                    className="group text-left flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E8C16D] hover:shadow-md dark:hover:border-[#F5C451]/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] cursor-pointer"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
-                          <Layers className="h-5 w-5" />
-                        </span>
-                        {group.batchDate && (
-                          <span className="inline-flex items-center gap-1 rounded-lg border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-[#080B11] px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                            <Calendar className="h-3 w-3 text-[#B88728] dark:text-[#E8C16D]" />
-                            <span>{formatDisplayDate(group.batchDate)}</span>
+                  return (
+                    <button
+                      key={dateGroup.dateKey}
+                      type="button"
+                      onClick={() => handleOpenDateGroup(dateGroup.dateKey, "ALL")}
+                      className="group text-left flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E8C16D] hover:shadow-md dark:hover:border-[#F5C451]/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] cursor-pointer"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+                            <Calendar className="h-5 w-5" />
                           </span>
-                        )}
+                          <span className="inline-flex items-center gap-1 rounded-lg border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-[#080B11] px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                            <Layers className="h-3 w-3 text-[#B88728] dark:text-[#E8C16D]" />
+                            <span>
+                              {dateGroup.batches.length} Batch
+                              {dateGroup.batches.length === 1 ? "" : "es"}
+                            </span>
+                          </span>
+                        </div>
+
+                        <div className="min-w-0">
+                          <h3 className="text-sm sm:text-base font-black text-[#0A0E1A] dark:text-white truncate group-hover:text-[#B88728] dark:group-hover:text-[#E8C16D] transition-colors">
+                            {dateGroup.dateLabel}
+                          </h3>
+                          <p
+                            className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate"
+                            title={batchNamesSummary}
+                          >
+                            {batchNamesSummary}
+                          </p>
+                        </div>
                       </div>
 
-                      <div className="min-w-0">
-                        <h3 className="text-sm sm:text-base font-black text-[#0A0E1A] dark:text-white truncate group-hover:text-[#B88728] dark:group-hover:text-[#E8C16D] transition-colors">
-                          {group.batchLabel}
-                        </h3>
-                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                          {group.batchId === "__unassigned__"
-                            ? "Direct Marketing SaaS uploads"
-                            : "Uploaded Amazon batch"}
-                        </p>
-                      </div>
-                    </div>
+                      <div className="mt-4 pt-3 border-t border-[#E7E0D2] dark:border-white/[0.08] flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 text-xs font-bold">
+                          <span className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/40 px-2 py-0.5 text-emerald-700 dark:text-emerald-300">
+                            {dateGroup.rows.length} Orders
+                          </span>
+                          <span className="text-slate-500 dark:text-slate-400 font-medium">
+                            {datePhoneSet.size} Phones
+                          </span>
+                        </div>
 
-                    <div className="mt-4 pt-3 border-t border-[#E7E0D2] dark:border-white/[0.08] flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-xs font-bold">
-                        <span className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/40 px-2 py-0.5 text-emerald-700 dark:text-emerald-300">
-                          {group.rows.length} Orders
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#B88728] dark:text-[#E8C16D] group-hover:translate-x-0.5 transition-transform">
+                          <span>View</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
                         </span>
-                        <span className="text-slate-500 dark:text-slate-400 font-medium">
-                          {phoneSet.size} Phones
-                        </span>
                       </div>
-
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#B88728] dark:text-[#E8C16D] group-hover:translate-x-0.5 transition-transform">
-                        <span>View</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          )
+                    </button>
+                  );
+                })}
+              </div>
+            )
         ) : (
           <>
             {/* Filter & Action Toolbar Card */}
@@ -949,11 +1286,11 @@ export default function ThankyouMessageView() {
                 <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
                   <button
                     type="button"
-                    onClick={handleBackToBatches}
+                    onClick={handleBackToDates}
                     className="inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] transition cursor-pointer shrink-0"
                   >
                     <ArrowLeft className="h-4 w-4" />
-                    <span>Batches</span>
+                    <span>Dates</span>
                   </button>
 
                   {/* Search Bar */}
@@ -982,17 +1319,6 @@ export default function ThankyouMessageView() {
                     className="w-full sm:w-56 shrink-0"
                     buttonClassName="w-full min-w-0 overflow-hidden h-10 sm:h-11 rounded-2xl text-xs sm:text-sm"
                     usePortal
-                  />
-
-                  {/* Date Range Filter */}
-                  <DateRangePicker
-                    from={dateRange.from}
-                    to={dateRange.to}
-                    onChange={setDateRange}
-                    onClear={() => setDateRange({})}
-                    placeholder="Filter by Date"
-                    className="w-full sm:w-auto sm:min-w-[200px] shrink-0"
-                    triggerClassName="w-full sm:w-auto h-10 sm:h-11 rounded-2xl text-xs sm:text-sm"
                   />
 
                   {hasActiveFilters && (

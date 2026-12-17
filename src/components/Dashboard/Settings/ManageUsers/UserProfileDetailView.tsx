@@ -144,13 +144,17 @@ export default function UserProfileDetailView({ userId }: Props) {
   const filteredPermissions = React.useMemo(() => {
     const q = permSearch.toLowerCase().trim();
     if (!q) return permissions;
-    return permissions.filter(
-      (p) =>
+    return permissions.filter((p) => {
+      const subPath = (p.path || "")
+        .replace(/^\/dashboard\/?/, "")
+        .toLowerCase();
+      return (
         p.name?.toLowerCase().includes(q) ||
         p.description?.toLowerCase().includes(q) ||
         p.id?.toLowerCase().includes(q) ||
-        p.path?.toLowerCase().includes(q)
-    );
+        subPath.includes(q)
+      );
+    });
   }, [permissions, permSearch]);
 
   useEffect(() => {
