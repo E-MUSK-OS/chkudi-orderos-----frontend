@@ -1,0 +1,933 @@
+"use client";
+
+import React, { Fragment, useEffect, useMemo, useState } from "react";
+import {
+  BarChart3,
+  ChevronDown,
+  ChevronRight,
+  Download,
+  Filter,
+  Search,
+  X,
+} from "lucide-react";
+import { toast } from "sonner";
+import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import DateRangePicker from "@/components/ui/DateRangePicker";
+import Pagination from "@/components/ui/Pagination";
+import { printHtmlInIframe } from "@/components/Dashboard/OfflineSales/SalesInvoice/components/InvoiceViewModal";
+import {
+  preJobWorkReportService,
+  type PreJobWorkReportRow,
+} from "./services/preJobWorkReport.service";
+
+const panel =
+  "rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm";
+
+function fmtDate(val?: string | null): string {
+  if (!val) return "-";
+  const trimmed = String(val).trim();
+  if (/^\d{2}-\d{2}-\d{4}$/.test(trimmed)) return trimmed;
+  const ymd = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (ymd) return `${ymd[3]}-${ymd[2]}-${ymd[1]}`;
+  const d = new Date(trimmed);
+  if (Number.isNaN(d.getTime())) return trimmed;
+  return `${String(d.getDate()).padStart(2, "0")}-${String(
+    d.getMonth() + 1
+  ).padStart(2, "0")}-${d.getFullYear()}`;
+}
+
+function parseDateMs(val?: string | null): number | null {
+  if (!val) return null;
+  const s = String(val).trim();
+  const dmy = s.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+  if (dmy) {
+    return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1])).getTime();
+  }
+  const ymd = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (ymd) {
+    return new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3])).getTime();
+  }
+  const t = new Date(s).getTime();
+  return Number.isNaN(t) ? null : t;
+}
+
+function fmtNum(n: number | undefined | null): string {
+  const num = Number(n || 0);
+  return num.toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+export default function PreJobWorkReportView() {
+  const [rows, setRows] = useState<PreJobWorkReportRow[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const [partyInput, setPartyInput] = useState("");
+  const [skuInput, setSkuInput] = useState("");
+  const [dateFromInput, setDateFromInput] = useState<Date | undefined>(
+    undefined
+  );
+  const [dateToInput, setDateToInput] = useState<Date | undefined>(undefined);
+  const [expFromInput, setExpFromInput] = useState<Date | undefined>(undefined);
+  const [expToInput, setExpToInput] = useState<Date | undefined>(undefined);
+
+  const [appliedFilters, setAppliedFilters] = useState({
+    party: "",
+    sku: "",
+    dateFrom: undefined as Date | undefined,
+    dateTo: undefined as Date | undefined,
+    expFrom: undefined as Date | undefined,
+    expTo: undefined as Date | undefined,
+  });
+
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const [downloadBarOpen, setDownloadBarOpen] = useState(false);
+
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const data = await preJobWorkReportService.getAll();
+        if (!active) return;
+        setRows(Array.isArray(data.rows) ? data.rows : []);
+      } catch (err) {
+        if (active) {
+          toast.error(
+            err instanceof Error
+              ? err.message
+              : "Failed to load Pre Job Work Report"
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleSearch = () => {
+    setAppliedFilters({
+      party: partyInput,
+      sku: skuInput,
+      dateFrom: dateFromInput,
+      dateTo: dateToInput,
+      expFrom: expFromInput,
+      expTo: expToInput,
+    });
+    setPage(1);
+  };
+
+  const filtered = useMemo(() => {
+    const pQ = appliedFilters.party.trim().toLowerCase();
+    const sQ = appliedFilters.sku.trim().toLowerCase();
+    const dFrom = appliedFilters.dateFrom
+      ? new Date(
+          appliedFilters.dateFrom.getFullYear(),
+          appliedFilters.dateFrom.getMonth(),
+          appliedFilters.dateFrom.getDate()
+        ).getTime()
+      : null;
+    const dTo = appliedFilters.dateTo
+      ? new Date(
+          appliedFilters.dateTo.getFullYear(),
+          appliedFilters.dateTo.getMonth(),
+          appliedFilters.dateTo.getDate(),
+          23,
+          59,
+          59,
+          999
+        ).getTime()
+      : null;
+    const eFrom = appliedFilters.expFrom
+      ? new Date(
+          appliedFilters.expFrom.getFullYear(),
+          appliedFilters.expFrom.getMonth(),
+          appliedFilters.expFrom.getDate()
+        ).getTime()
+      : null;
+    const eTo = appliedFilters.expTo
+      ? new Date(
+          appliedFilters.expTo.getFullYear(),
+          appliedFilters.expTo.getMonth(),
+          appliedFilters.expTo.getDate(),
+          23,
+          59,
+          59,
+          999
+        ).getTime()
+      : null;
+
+    return rows.filter((r) => {
+      if (pQ && !r.partyName.toLowerCase().includes(pQ)) return false;
+      if (sQ && !r.designSku.toLowerCase().includes(sQ)) return false;
+      if (dFrom !== null || dTo !== null) {
+        const ms = parseDateMs(r.date);
+        if (ms === null) return false;
+        if (dFrom !== null && ms < dFrom) return false;
+        if (dTo !== null && ms > dTo) return false;
+      }
+      if (eFrom !== null || eTo !== null) {
+        const ms = parseDateMs(r.expRequiredDate);
+        if (ms === null) return false;
+        if (eFrom !== null && ms < eFrom) return false;
+        if (eTo !== null && ms > eTo) return false;
+      }
+      return true;
+    });
+  }, [rows, appliedFilters]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const paged = useMemo(() => {
+    const start = (safePage - 1) * pageSize;
+    return filtered.slice(start, start + pageSize);
+  }, [filtered, safePage, pageSize]);
+
+  const summary = useMemo(() => {
+    const acc = filtered.reduce(
+      (s, r) => {
+        s.orderQty += Number(r.orderQty || 0);
+        s.consumedQty += Number(r.consumedQty || 0);
+        s.returnQty += Number(r.returnQty || 0);
+        s.returnWeight += Number(r.returnWeight || 0);
+        s.shortSum += Number(r.shortPercent || 0);
+        s.pendingQty += Number(r.pendingQty || 0);
+        return s;
+      },
+      {
+        orderQty: 0,
+        consumedQty: 0,
+        returnQty: 0,
+        returnWeight: 0,
+        shortSum: 0,
+        pendingQty: 0,
+      }
+    );
+    const avgShort =
+      filtered.length > 0 ? acc.shortSum / filtered.length : 0;
+    return { ...acc, avgShort };
+  }, [filtered]);
+
+  const handleDownloadExcel = async () => {
+    if (!filtered.length) {
+      toast.info("No data to download.");
+      return;
+    }
+    try {
+      const ExcelJS = (await import("exceljs")).default;
+      const workbook = new ExcelJS.Workbook();
+
+      const styleHeaderRow = (sheet: import("exceljs").Worksheet) => {
+        const headerRow = sheet.getRow(1);
+        headerRow.font = { bold: true, size: 10, color: { argb: "FF0F172A" } };
+        headerRow.fill = {
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: "FFB4C6E7" },
+        };
+        headerRow.alignment = { vertical: "middle" };
+        headerRow.height = 22;
+        headerRow.eachCell((cell) => {
+          cell.border = {
+            top: { style: "thin", color: { argb: "FFCBD5E1" } },
+            bottom: { style: "thin", color: { argb: "FF94A3B8" } },
+            left: { style: "thin", color: { argb: "FFCBD5E1" } },
+            right: { style: "thin", color: { argb: "FFCBD5E1" } },
+          };
+        });
+      };
+
+      const styleDataRows = (
+        sheet: import("exceljs").Worksheet,
+        rightAlignedCols: number[]
+      ) => {
+        sheet.eachRow((row, rowNumber) => {
+          if (rowNumber === 1) return;
+          row.font = { size: 10, color: { argb: "FF0F172A" } };
+          row.eachCell((cell, colNumber) => {
+            cell.alignment = {
+              horizontal: rightAlignedCols.includes(colNumber) ? "right" : "left",
+              vertical: "middle",
+            };
+            cell.border = {
+              top: { style: "thin", color: { argb: "FFE2E8F0" } },
+              bottom: { style: "thin", color: { argb: "FFE2E8F0" } },
+              left: { style: "thin", color: { argb: "FFE2E8F0" } },
+              right: { style: "thin", color: { argb: "FFE2E8F0" } },
+            };
+          });
+        });
+      };
+
+      // Sheet 1: Summary
+      const summarySheet = workbook.addWorksheet("Summary");
+      summarySheet.columns = [
+        { header: "Party Name", key: "partyName", width: 32 },
+        { header: "Design SKU", key: "designSku", width: 30 },
+        { header: "Order Qty", key: "orderQty", width: 14 },
+        { header: "Process Name", key: "processName", width: 16 },
+        { header: "Material SKU", key: "materialSku", width: 28 },
+        { header: "Consumed Qty", key: "consumedQty", width: 15 },
+        { header: "Return Qty", key: "returnQty", width: 14 },
+        { header: "Return Weight", key: "returnWeight", width: 15 },
+        { header: "Short %", key: "shortPercent", width: 12 },
+        { header: "Pending Qty", key: "pendingQty", width: 14 },
+        { header: "Date (dd/mm/yyyy)", key: "date", width: 18 },
+      ];
+      filtered.forEach((r) => {
+        summarySheet.addRow({
+          partyName: r.partyName || "-",
+          designSku: r.unit ? `${r.designSku} (${r.unit})` : r.designSku,
+          orderQty: Number(r.orderQty || 0),
+          processName: r.processName,
+          materialSku: r.unit ? `${r.materialSku} (${r.unit})` : r.materialSku,
+          consumedQty: Number(r.consumedQty || 0),
+          returnQty: Number(r.returnQty || 0),
+          returnWeight: Number(r.returnWeight || 0),
+          shortPercent: `${Number(r.shortPercent || 0).toFixed(2)}%`,
+          pendingQty: Number(r.pendingQty || 0),
+          date: fmtDate(r.date),
+        });
+      });
+      styleHeaderRow(summarySheet);
+      styleDataRows(summarySheet, [3, 6, 7, 8, 9, 10]);
+
+      // Sheet 2: Order Details
+      const orderSheet = workbook.addWorksheet("Order Details");
+      orderSheet.columns = [
+        { header: "Order No", key: "orderNo", width: 20 },
+        { header: "Date (dd/mm/yyyy)", key: "orderDate", width: 18 },
+        { header: "Exp. Req. Date", key: "expReqDate", width: 18 },
+        { header: "Party Name", key: "partyName", width: 30 },
+        { header: "Design SKU", key: "designSku", width: 28 },
+        { header: "Process Name", key: "processName", width: 16 },
+        { header: "Order Qty", key: "orderQty", width: 14 },
+        { header: "Unit", key: "unit", width: 10 },
+      ];
+      filtered.forEach((r) => {
+        (r.orderDetails || []).forEach((od) => {
+          orderSheet.addRow({
+            orderNo: od.no,
+            orderDate: fmtDate(od.date),
+            expReqDate: fmtDate(od.expReqDate),
+            partyName: r.partyName || "-",
+            designSku: r.designSku || "-",
+            processName: od.processName,
+            orderQty: Number(od.orderQty || 0),
+            unit: od.unit,
+          });
+        });
+      });
+      styleHeaderRow(orderSheet);
+      styleDataRows(orderSheet, [7]);
+
+      // Sheet 3: Return Details
+      const returnSheet = workbook.addWorksheet("Return Details");
+      returnSheet.columns = [
+        { header: "Return No", key: "returnNo", width: 20 },
+        { header: "Date (dd/mm/yyyy)", key: "returnDate", width: 18 },
+        { header: "Party Name", key: "partyName", width: 30 },
+        { header: "Design SKU", key: "designSku", width: 28 },
+        { header: "Consumed Qty", key: "consumedQty", width: 15 },
+        { header: "Return Qty", key: "returnQty", width: 14 },
+        { header: "Return Weight", key: "returnWeight", width: 15 },
+        { header: "Short %", key: "shortPercent", width: 12 },
+        { header: "Rate", key: "rate", width: 12 },
+        { header: "Unit", key: "unit", width: 10 },
+      ];
+      filtered.forEach((r) => {
+        (r.returnDetails || []).forEach((rd) => {
+          returnSheet.addRow({
+            returnNo: rd.no,
+            returnDate: fmtDate(rd.date),
+            partyName: r.partyName || "-",
+            designSku: r.designSku || "-",
+            consumedQty: Number(rd.consumedQty || 0),
+            returnQty: Number(rd.returnQty || 0),
+            returnWeight: Number(rd.returnWeight || 0),
+            shortPercent: `${Number(rd.shortPercent || 0).toFixed(2)}%`,
+            rate: Number(rd.rate || 0),
+            unit: rd.unit,
+          });
+        });
+      });
+      styleHeaderRow(returnSheet);
+      styleDataRows(returnSheet, [5, 6, 7, 8, 9]);
+
+      const buffer = await workbook.xlsx.writeBuffer();
+      const blob = new Blob([buffer], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "All-Pre-Job-Work-Report.xlsx";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success("Downloaded All-Pre-Job-Work-Report.xlsx");
+    } catch {
+      toast.error("Failed to generate Excel report.");
+    }
+  };
+
+  const handleDownloadPdf = () => {
+    if (!filtered.length) {
+      toast.info("No data to download.");
+      return;
+    }
+    const esc = (s: unknown) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+    const bodyRows = filtered
+      .map(
+        (r) => `
+        <tr>
+          <td>${esc(r.partyName)}</td>
+          <td>${esc(r.designSku)}</td>
+          <td class="num"><strong>${fmtNum(r.orderQty)}</strong><div class="unit">${esc(r.unit)}</div></td>
+          <td>${esc(r.processName)}</td>
+          <td>${esc(r.materialSku)}</td>
+          <td class="num"><strong>${fmtNum(r.consumedQty)}</strong><div class="unit">${esc(r.unit)}</div></td>
+          <td class="num green"><strong>${fmtNum(r.returnQty)}</strong><div class="unit">${esc(r.unit)}</div></td>
+          <td class="num green"><strong>${fmtNum(r.returnWeight)}</strong><div class="unit">KG</div></td>
+          <td class="num red"><strong>${r.shortPercent}%</strong><div class="unit">${esc(r.unit)}</div></td>
+          <td>${esc(fmtDate(r.date))}</td>
+          <td class="num"><strong>${fmtNum(r.pendingQty)}</strong><div class="unit">${esc(r.unit)}</div></td>
+        </tr>`
+      )
+      .join("");
+
+    const html = `
+      <div style="font-family: Arial, sans-serif; color: #111827; padding: 12mm;">
+        <style>
+          @page { size: landscape; margin: 0; }
+          html, body { margin: 0; padding: 0; }
+          h2 { text-align: center; font-size: 13px; margin: 0 0 10px 0; font-weight: 700; }
+          table { width: 100%; border-collapse: collapse; font-size: 10px; }
+          th, td { border-bottom: 1px solid #e5e7eb; padding: 5px 6px; vertical-align: middle; text-align: left; }
+          th { border-top: 1px solid #d1d5db; border-bottom: 1px solid #9ca3af; font-weight: 700; background: #f9fafb; }
+          .num { text-align: right; white-space: nowrap; }
+          .unit { font-size: 8px; color: #6b7280; font-weight: 400; }
+          .green { color: #059669; }
+          .green .unit { color: #059669; }
+          .red { color: #dc2626; }
+          .red .unit { color: #dc2626; }
+          tfoot td { border-top: 1px solid #9ca3af; border-bottom: 1px solid #9ca3af; font-weight: 700; background: #f9fafb; }
+        </style>
+        <h2>Pre Job Work Process Report</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Party Name.</th>
+              <th>Design SKU.</th>
+              <th class="num">Order Qty.</th>
+              <th>Process Name.</th>
+              <th>Material SKU.</th>
+              <th class="num">Consumed Qty.</th>
+              <th class="num">Return Qty.</th>
+              <th class="num">Return Weight.</th>
+              <th class="num">Short(%).</th>
+              <th>Date.</th>
+              <th class="num">Pending Qty.</th>
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">Total: ${filtered.length}</td>
+              <td class="num">SUM : ${fmtNum(summary.orderQty)}</td>
+              <td></td>
+              <td></td>
+              <td class="num">SUM : ${fmtNum(summary.consumedQty)}</td>
+              <td class="num green">SUM : ${fmtNum(summary.returnQty)}</td>
+              <td class="num green">SUM : ${fmtNum(summary.returnWeight)}</td>
+              <td class="num red">AVG : ${summary.avgShort.toFixed(2)}%</td>
+              <td></td>
+              <td class="num">SUM : ${fmtNum(summary.pendingQty)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    `;
+
+    printHtmlInIframe(html, "Pre Job Work Process Report");
+  };
+
+  return (
+    <DashboardLayout title="Report [ Pre Job Work ]">
+      <div className="space-y-4">
+        {/* Header */}
+        <div
+          className={`${panel} px-5 py-4 flex flex-wrap items-center justify-between gap-3`}
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
+              <BarChart3 className="w-5 h-5" />
+            </div>
+            <div>
+              <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[#111827] dark:text-white">
+                Report [ Pre Job Work ]
+              </h1>
+              <p className="text-xs sm:text-sm text-[#6B7280] dark:text-[#9CA3AF]">
+                Pre Job Work Report
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setDownloadBarOpen((o) => !o)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F3] dark:bg-[#0B0F1A] hover:border-[#E8C16D] text-[#111827] dark:text-white px-4 py-2 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <Download className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
+            <span>Download</span>
+          </button>
+        </div>
+
+        {/* Filter Bar */}
+        <div
+          className={`${panel} px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}
+        >
+          <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-[260px]">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Filter className="w-4 h-4" />
+            </span>
+
+            <div className="relative w-40">
+              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={partyInput}
+                onChange={(e) => setPartyInput(e.target.value)}
+                placeholder="Party"
+                className="w-full h-9 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+              />
+            </div>
+
+            <div className="relative w-44">
+              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={skuInput}
+                onChange={(e) => setSkuInput(e.target.value)}
+                placeholder="Design SKU"
+                className="w-full h-9 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+              />
+            </div>
+
+            <div className="w-40">
+              <DateRangePicker
+                from={dateFromInput}
+                to={dateToInput}
+                placeholder="Date"
+                onChange={({ from, to }) => {
+                  setDateFromInput(from);
+                  setDateToInput(to);
+                }}
+                onClear={() => {
+                  setDateFromInput(undefined);
+                  setDateToInput(undefined);
+                }}
+                triggerClassName="h-9 sm:h-9 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
+              />
+            </div>
+
+            <div className="w-44">
+              <DateRangePicker
+                from={expFromInput}
+                to={expToInput}
+                placeholder="Exp. Req. Date"
+                onChange={({ from, to }) => {
+                  setExpFromInput(from);
+                  setExpToInput(to);
+                }}
+                onClear={() => {
+                  setExpFromInput(undefined);
+                  setExpToInput(undefined);
+                }}
+                triggerClassName="h-9 sm:h-9 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleSearch}
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-bold shadow-sm cursor-pointer"
+            >
+              <Search className="w-3.5 h-3.5" />
+              <span>Search</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Table Card */}
+        <div className={panel}>
+          <div className="overflow-x-auto rounded-t-2xl sm:rounded-t-3xl">
+            <table className="w-full min-w-[1160px] text-xs border-collapse">
+              <thead>
+                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-[11px] uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                  <th className="px-3 py-3 text-center w-10" />
+                  <th className="px-3 py-3 text-left font-bold">Party Name.</th>
+                  <th className="px-3 py-3 text-left font-bold">Design SKU.</th>
+                  <th className="px-3 py-3 text-right font-bold">Order Qty.</th>
+                  <th className="px-3 py-3 text-left font-bold">
+                    Process Name.
+                  </th>
+                  <th className="px-3 py-3 text-left font-bold">
+                    Material SKU.
+                  </th>
+                  <th className="px-3 py-3 text-right font-bold">
+                    Consumed Qty.
+                  </th>
+                  <th className="px-3 py-3 text-right font-bold">
+                    Return Qty.
+                  </th>
+                  <th className="px-3 py-3 text-right font-bold">
+                    Return Weight.
+                  </th>
+                  <th className="px-3 py-3 text-right font-bold">Short(%).</th>
+                  <th className="px-3 py-3 text-left font-bold">Date.</th>
+                  <th className="px-3 py-3 text-right font-bold">
+                    Pending Qty.
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06]">
+                {loading ? (
+                  <tr>
+                    <td
+                      colSpan={12}
+                      className="px-4 py-16 text-center text-[#6B7280] dark:text-[#9CA3AF]"
+                    >
+                      Loading Pre Job Work Report...
+                    </td>
+                  </tr>
+                ) : paged.length === 0 ? (
+                  <tr>
+                    <td colSpan={12} className="px-4 py-16 text-center">
+                      <div className="flex flex-col items-center justify-center gap-2.5">
+                        <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/35 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center">
+                          <BarChart3 className="w-5 h-5" />
+                        </div>
+                        <span className="text-xs font-medium text-[#6B7280] dark:text-[#9CA3AF]">
+                          No report records found
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+                ) : (
+                  paged.map((row) => {
+                    const isOpen = Boolean(expandedIds[row.id]);
+                    return (
+                      <Fragment key={row.id}>
+                        <tr
+                          onClick={() =>
+                            setExpandedIds((prev) => ({
+                              ...prev,
+                              [row.id]: !prev[row.id],
+                            }))
+                          }
+                          className="hover:bg-[#FAF7F0]/60 dark:hover:bg-white/[0.02] cursor-pointer transition-colors"
+                        >
+                          <td className="px-3 py-2.5 text-center text-[#6B7280] dark:text-[#9CA3AF]">
+                            {isOpen ? (
+                              <ChevronDown className="w-4 h-4 mx-auto" />
+                            ) : (
+                              <ChevronRight className="w-4 h-4 mx-auto" />
+                            )}
+                          </td>
+                          <td className="px-3 py-2.5 font-semibold text-[#111827] dark:text-white">
+                            {row.partyName}
+                          </td>
+                          <td className="px-3 py-2.5 font-medium text-[#111827] dark:text-white">
+                            {row.designSku}
+                          </td>
+                          <td className="px-3 py-2.5 text-right">
+                            <div className="font-bold text-[#111827] dark:text-white">
+                              {fmtNum(row.orderQty)}
+                            </div>
+                            <div className="text-[10px] text-[#6B7280] dark:text-[#9CA3AF]">
+                              {row.unit}
+                            </div>
+                          </td>
+                          <td className="px-3 py-2.5 text-[#374151] dark:text-[#D1D5DB]">
+                            {row.processName}
+                          </td>
+                          <td className="px-3 py-2.5 text-[#374151] dark:text-[#D1D5DB]">
+                            {row.materialSku}
+                          </td>
+                          <td className="px-3 py-2.5 text-right">
+                            <div className="font-semibold text-[#111827] dark:text-white">
+                              {fmtNum(row.consumedQty)}
+                            </div>
+                            <div className="text-[10px] text-[#6B7280] dark:text-[#9CA3AF]">
+                              {row.unit}
+                            </div>
+                          </td>
+                          <td className="px-3 py-2.5 text-right">
+                            <div className="font-bold text-emerald-600 dark:text-emerald-400">
+                              {fmtNum(row.returnQty)}
+                            </div>
+                            <div className="text-[10px] text-emerald-600/80 dark:text-emerald-400/80">
+                              {row.unit}
+                            </div>
+                          </td>
+                          <td className="px-3 py-2.5 text-right">
+                            <div className="font-bold text-emerald-600 dark:text-emerald-400">
+                              {fmtNum(row.returnWeight)}
+                            </div>
+                            <div className="text-[10px] text-[#6B7280] dark:text-[#9CA3AF]">
+                              KG
+                            </div>
+                          </td>
+                          <td className="px-3 py-2.5 text-right font-bold text-rose-500">
+                            <div>{row.shortPercent}%</div>
+                            <div className="text-[10px] font-normal">
+                              {row.unit}
+                            </div>
+                          </td>
+                          <td className="px-3 py-2.5 text-[#374151] dark:text-[#D1D5DB] whitespace-nowrap">
+                            {fmtDate(row.date)}
+                          </td>
+                          <td className="px-3 py-2.5 text-right">
+                            <div className="font-bold text-[#111827] dark:text-white">
+                              {fmtNum(row.pendingQty)}
+                            </div>
+                            <div className="text-[10px] text-[#6B7280] dark:text-[#9CA3AF]">
+                              {row.unit}
+                            </div>
+                          </td>
+                        </tr>
+
+                        {isOpen && (
+                          <tr className="bg-[#FAF8F3]/70 dark:bg-[#0B0F1A]/80">
+                            <td colSpan={12} className="p-3 sm:p-4">
+                              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                                {/* Order Details */}
+                                <div className="rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-hidden">
+                                  <div className="px-3 py-2 border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold text-[#111827] dark:text-white">
+                                    Order Details
+                                  </div>
+                                  <table className="w-full text-[11px] border-collapse">
+                                    <thead>
+                                      <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-[10px] uppercase text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                                        <th className="px-2.5 py-2 text-left">
+                                          No.
+                                        </th>
+                                        <th className="px-2.5 py-2 text-left">
+                                          Date.
+                                        </th>
+                                        <th className="px-2.5 py-2 text-left">
+                                          Exp. Req. Date.
+                                        </th>
+                                        <th className="px-2.5 py-2 text-left">
+                                          Process Name.
+                                        </th>
+                                        <th className="px-2.5 py-2 text-right">
+                                          Order Qty.
+                                        </th>
+                                      </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-[#EFEAE0] dark:divide-white/[0.05]">
+                                      {row.orderDetails.length === 0 ? (
+                                        <tr>
+                                          <td
+                                            colSpan={5}
+                                            className="px-3 py-4 text-center text-slate-400"
+                                          >
+                                            No order records
+                                          </td>
+                                        </tr>
+                                      ) : (
+                                        row.orderDetails.map((od, i) => (
+                                          <tr key={`${od.no}-${i}`}>
+                                            <td className="px-2.5 py-2 font-semibold text-[#111827] dark:text-white">
+                                              {od.no}
+                                            </td>
+                                            <td className="px-2.5 py-2 text-[#374151] dark:text-[#D1D5DB]">
+                                              {fmtDate(od.date)}
+                                            </td>
+                                            <td className="px-2.5 py-2 text-[#374151] dark:text-[#D1D5DB]">
+                                              {fmtDate(od.expReqDate)}
+                                            </td>
+                                            <td className="px-2.5 py-2 text-[#374151] dark:text-[#D1D5DB]">
+                                              {od.processName}
+                                            </td>
+                                            <td className="px-2.5 py-2 text-right font-bold text-emerald-600 dark:text-emerald-400">
+                                              {fmtNum(od.orderQty)} {od.unit}
+                                            </td>
+                                          </tr>
+                                        ))
+                                      )}
+                                    </tbody>
+                                  </table>
+                                </div>
+
+                                {/* Return Details */}
+                                <div className="rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-hidden">
+                                  <div className="px-3 py-2 border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold text-[#111827] dark:text-white">
+                                    Return Details
+                                  </div>
+                                  <table className="w-full text-[11px] border-collapse">
+                                    <thead>
+                                      <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-[10px] uppercase text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                                        <th className="px-2.5 py-2 text-left">
+                                          No.
+                                        </th>
+                                        <th className="px-2.5 py-2 text-left">
+                                          Date.
+                                        </th>
+                                        <th className="px-2.5 py-2 text-right">
+                                          Consumed Qty.
+                                        </th>
+                                        <th className="px-2.5 py-2 text-right">
+                                          Return Qty.
+                                        </th>
+                                        <th className="px-2.5 py-2 text-right">
+                                          Return Weight.
+                                        </th>
+                                        <th className="px-2.5 py-2 text-right">
+                                          Short(%).
+                                        </th>
+                                        <th className="px-2.5 py-2 text-right">
+                                          Rate.
+                                        </th>
+                                      </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-[#EFEAE0] dark:divide-white/[0.05]">
+                                      {row.returnDetails.length === 0 ? (
+                                        <tr>
+                                          <td
+                                            colSpan={7}
+                                            className="px-3 py-4 text-center text-slate-400"
+                                          >
+                                            No return records
+                                          </td>
+                                        </tr>
+                                      ) : (
+                                        row.returnDetails.map((rd, i) => (
+                                          <tr key={`${rd.no}-${i}`}>
+                                            <td className="px-2.5 py-2 font-semibold text-[#111827] dark:text-white">
+                                              {rd.no}
+                                            </td>
+                                            <td className="px-2.5 py-2 text-[#374151] dark:text-[#D1D5DB]">
+                                              {fmtDate(rd.date)}
+                                            </td>
+                                            <td className="px-2.5 py-2 text-right font-semibold text-[#111827] dark:text-white">
+                                              {fmtNum(rd.consumedQty)} {rd.unit}
+                                            </td>
+                                            <td className="px-2.5 py-2 text-right font-bold text-emerald-600 dark:text-emerald-400">
+                                              {fmtNum(rd.returnQty)} {rd.unit}
+                                            </td>
+                                            <td className="px-2.5 py-2 text-right font-bold text-emerald-600 dark:text-emerald-400">
+                                              {fmtNum(rd.returnWeight)} KG
+                                            </td>
+                                            <td className="px-2.5 py-2 text-right font-bold text-rose-500">
+                                              {rd.shortPercent}%
+                                            </td>
+                                            <td className="px-2.5 py-2 text-right font-semibold text-[#111827] dark:text-white">
+                                              ₹ {fmtNum(rd.rate)}
+                                            </td>
+                                          </tr>
+                                        ))
+                                      )}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </Fragment>
+                    );
+                  })
+                )}
+              </tbody>
+              <tfoot>
+                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] font-bold text-[#111827] dark:text-white">
+                  <td colSpan={3} className="px-3 py-2.5 text-left text-emerald-600 dark:text-emerald-400">
+                    total: {filtered.length}
+                  </td>
+                  <td className="px-3 py-2.5 text-right whitespace-nowrap">
+                    SUM : {fmtNum(summary.orderQty)}
+                  </td>
+                  <td />
+                  <td />
+                  <td className="px-3 py-2.5 text-right whitespace-nowrap">
+                    SUM : {fmtNum(summary.consumedQty)}
+                  </td>
+                  <td className="px-3 py-2.5 text-right text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                    SUM : {fmtNum(summary.returnQty)}
+                  </td>
+                  <td className="px-3 py-2.5 text-right text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                    SUM : {fmtNum(summary.returnWeight)}
+                  </td>
+                  <td className="px-3 py-2.5 text-right text-rose-500 whitespace-nowrap">
+                    AVG : {summary.avgShort.toFixed(2)}%
+                  </td>
+                  <td />
+                  <td className="px-3 py-2.5 text-right whitespace-nowrap">
+                    SUM : {fmtNum(summary.pendingQty)}
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <Pagination
+            page={safePage}
+            totalPages={totalPages}
+            totalRecords={filtered.length}
+            pageSize={pageSize}
+            itemName="entries"
+            onPageChange={(p) => setPage(p)}
+            onPageSizeChange={(n: number) => {
+              setPageSize(n);
+              setPage(1);
+            }}
+            variant="theme"
+            className="border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3"
+          />
+        </div>
+      </div>
+
+      {/* Floating Download Options Bar */}
+      {downloadBarOpen && (
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white/95 dark:bg-[#131B2E]/95 backdrop-blur-md shadow-2xl px-3.5 py-2 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void handleDownloadExcel()}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] hover:border-[#E8C16D] px-3.5 py-1.5 text-xs font-semibold text-[#111827] dark:text-white cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+            <span>Download</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleDownloadPdf}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] hover:border-[#E8C16D] px-3.5 py-1.5 text-xs font-semibold text-[#111827] dark:text-white cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+            <span>Download PDF</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setDownloadBarOpen(false)}
+            className="text-slate-400 hover:text-slate-900 dark:hover:text-white p-1 cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+    </DashboardLayout>
+  );
+}

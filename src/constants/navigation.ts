@@ -276,9 +276,38 @@ export const navItems: NavItem[] = [
           },
           {
             label: "Pre Job Work",
-            href: "/dashboard/production/out-side/pre-job-work",
-            defaultTimeAgo: "Just now",
-            keywords: ["out side", "pre job work", "production"],
+            children: [
+              {
+                label: "Order",
+                href: "/dashboard/production/out-side/pre-job-work/order",
+                defaultTimeAgo: "Just now",
+                keywords: ["out side", "pre job work", "order", "pjwo", "production"],
+              },
+              {
+                label: "Return",
+                href: "/dashboard/production/out-side/pre-job-work/return",
+                defaultTimeAgo: "Just now",
+                keywords: ["out side", "pre job work", "return", "pjwr", "production"],
+              },
+              {
+                label: "Invoice",
+                href: "/dashboard/production/out-side/pre-job-work/invoice",
+                defaultTimeAgo: "Just now",
+                keywords: ["out side", "pre job work", "invoice", "pjwi", "production"],
+              },
+              {
+                label: "Debit Note",
+                href: "/dashboard/production/out-side/pre-job-work/debit-note",
+                defaultTimeAgo: "Just now",
+                keywords: ["out side", "pre job work", "debit note", "pjwdn", "production"],
+              },
+              {
+                label: "Report",
+                href: "/dashboard/production/out-side/pre-job-work/report",
+                defaultTimeAgo: "Just now",
+                keywords: ["out side", "pre job work", "report", "production"],
+              },
+            ],
           },
           {
             label: "Job Work",
