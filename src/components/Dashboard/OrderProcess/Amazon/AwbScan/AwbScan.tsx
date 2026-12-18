@@ -319,18 +319,46 @@ export default function AwbScan() {
           return;
         }
 
-        const exportData = res.data.map((order) => ({
-          Invoices: order.invoice,
-          "Amazon Order ID": order.orderId,
-          "AWB Tracking": order.awb,
-          ASIN: order.asin,
-          "Seller SKU": order.sellerSku,
-          Customer: order.customer,
-          "Packing Scan Status": order.packingScanStatus,
-          Time: new Date(order.createdAt).toLocaleString("en-IN"),
-        }));
+        const exportData = res.data.map((order) => {
+          const rawAwb = String(order.awb ?? "").trim();
+          const isNumericAwb = /^\d+$/.test(rawAwb) && rawAwb.length <= 15;
+          return {
+            Invoices: order.invoice,
+            "Amazon Order ID": order.orderId,
+            "AWB Tracking": isNumericAwb ? Number(rawAwb) : rawAwb,
+            ASIN: order.asin,
+            "Seller SKU": order.sellerSku,
+            Customer: order.customer,
+            "Packing Scan Status": order.packingScanStatus,
+            Time: new Date(order.createdAt).toLocaleString("en-IN"),
+          };
+        });
 
         const worksheet = XLSX.utils.json_to_sheet(exportData);
+
+        // Format "AWB Tracking" column (Column C / index 2) as Number ("0") instead of General
+        const range = XLSX.utils.decode_range(worksheet["!ref"] || "A1");
+        for (let rowIdx = 1; rowIdx <= range.e.r; rowIdx++) {
+          const cellRef = XLSX.utils.encode_cell({ r: rowIdx, c: 2 });
+          const cell = worksheet[cellRef];
+          if (cell && typeof cell.v === "number") {
+            cell.t = "n";
+            cell.z = "0";
+          }
+        }
+
+        // Ensure column widths are wide enough so numbers don't show ### or scientific notation
+        worksheet["!cols"] = [
+          { wch: 18 }, // Invoices
+          { wch: 22 }, // Amazon Order ID
+          { wch: 18 }, // AWB Tracking
+          { wch: 14 }, // ASIN
+          { wch: 22 }, // Seller SKU
+          { wch: 22 }, // Customer
+          { wch: 20 }, // Packing Scan Status
+          { wch: 22 }, // Time
+        ];
+
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, "AWB_Scans");
         XLSX.writeFile(workbook, `Amazon_AWB_Scans_${selectedDate || "All"}.xlsx`);

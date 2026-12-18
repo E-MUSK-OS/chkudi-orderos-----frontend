@@ -11,6 +11,7 @@ import { useDeleteProduct } from "../hooks/useProducts";
 interface Props {
   open: boolean;
   product: Product | null;
+  selectedCount?: number;
   loading: boolean;
   onClose: () => void;
   onConfirm: () => void;
@@ -19,10 +20,13 @@ interface Props {
 export default function DeleteProductModal({
   open,
   product,
+  selectedCount = 0,
   loading,
   onClose,
   onConfirm,
 }: Props) {
+  const isBulk = !product && selectedCount > 0;
+
   const footer = (
     <div className="flex items-center justify-end gap-3">
       <Button
@@ -40,7 +44,11 @@ export default function DeleteProductModal({
         onClick={onConfirm}
         disabled={loading}
       >
-        {loading ? "Deleting..." : "Delete Product"}
+        {loading
+          ? "Deleting..."
+          : isBulk
+            ? `Delete ${selectedCount} Product${selectedCount > 1 ? "s" : ""}`
+            : "Delete Product"}
       </Button>
     </div>
   );
@@ -62,25 +70,32 @@ export default function DeleteProductModal({
           </div>
 
           {/* Title */}
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Delete Product</h2>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+            {isBulk ? `Delete ${selectedCount} Selected Product${selectedCount > 1 ? "s" : ""}` : "Delete Product"}
+          </h2>
 
           {/* Description */}
           <p className="mt-3 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
-            Are you sure you want to permanently delete
+            {isBulk
+              ? `Are you sure you want to permanently delete ${selectedCount} selected product(s)?`
+              : "Are you sure you want to permanently delete"}
           </p>
 
-          {/* Product Name */}
-          <p className="mt-2 rounded-lg bg-slate-100 dark:bg-[#131926] border border-transparent dark:border-white/[0.08] px-4 py-2 text-base font-semibold text-slate-900 dark:text-white">
-            {product?.productName}
-          </p>
+          {/* Product Name / SKU */}
+          {!isBulk && (
+            <>
+              <p className="mt-2 rounded-lg bg-slate-100 dark:bg-[#131926] border border-transparent dark:border-white/[0.08] px-4 py-2 text-base font-semibold text-slate-900 dark:text-white">
+                {product?.productName}
+              </p>
 
-          {/* SKU */}
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-            SKU :{" "}
-            <span className="font-medium text-slate-700 dark:text-slate-300">
-              {product?.masterSku}
-            </span>
-          </p>
+              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                SKU :{" "}
+                <span className="font-medium text-slate-700 dark:text-slate-300">
+                  {product?.masterSku}
+                </span>
+              </p>
+            </>
+          )}
 
           {/* Warning */}
           <div className="mt-6 flex w-full items-start gap-3 rounded-xl border border-amber-200 dark:border-amber-500/20 bg-amber-50 dark:bg-amber-500/10 p-4 text-left">

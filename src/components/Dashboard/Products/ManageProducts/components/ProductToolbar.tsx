@@ -13,6 +13,7 @@ import {
   Boxes,
   FileSpreadsheet,
   Store,
+  Trash2,
 } from "lucide-react";
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
@@ -67,6 +68,7 @@ interface Props {
 
   selectedCount?: number;
   onExportProducts?: () => void;
+  onBulkDeleteProducts?: () => void;
 }
 
 const statusOptions = [
@@ -136,9 +138,10 @@ export default function ProductToolbar({
   flipkartData = [],
   selectedCount = 0,
   onExportProducts,
+  onBulkDeleteProducts,
 }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { canCreate } = usePagePermissions("settings/manage-product");
+  const { canCreate, canDelete } = usePagePermissions("settings/manage-product");
   const selectedTypeRef = useRef<ImportType>(importType);
   selectedTypeRef.current = importType;
 
@@ -424,6 +427,21 @@ export default function ProductToolbar({
                 <span className="whitespace-nowrap">{isImporting ? "Importing..." : "Import"}</span>
               </button>
             )
+          )}
+
+          {/* Bulk Delete Button (when products are selected) */}
+          {importType === "product" && selectedCount > 0 && canDelete && onBulkDeleteProducts && (
+            <button
+              type="button"
+              onClick={onBulkDeleteProducts}
+              className="order-2 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-red-300 bg-red-50 px-3.5 sm:px-4 h-10 sm:h-11 text-xs sm:text-sm font-bold text-red-700 transition-all shadow-xs hover:bg-red-100 active:scale-[0.98] cursor-pointer dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-400 dark:hover:bg-red-500/25"
+              title={`Delete ${selectedCount} selected product(s)`}
+            >
+              <div className="grid h-5 w-5 place-items-center rounded-md bg-red-100 text-red-600 shrink-0 dark:bg-red-500/20 dark:text-red-400">
+                <Trash2 className="h-3.5 w-3.5" />
+              </div>
+              <span className="whitespace-nowrap">Delete ({selectedCount})</span>
+            </button>
           )}
 
           {/* Export / Demo Button */}

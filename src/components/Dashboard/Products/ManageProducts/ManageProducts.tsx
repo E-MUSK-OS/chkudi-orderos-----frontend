@@ -25,6 +25,7 @@ import {
   useProducts,
   useProductStats,
   useDeleteProduct,
+  useBulkDeleteProducts,
   useUpdateProductStatus,
   useImportProductsExcel,
 } from "./hooks/useProducts";
@@ -96,6 +97,7 @@ const ManageProducts = () => {
   const [selectedFlipkart, setSelectedFlipkart] = useState<FlipkartImportItem | null>(null);
 
   const updateProductStatusMutation = useUpdateProductStatus();
+  const bulkDeleteProductsMutation = useBulkDeleteProducts();
   const importProductExcelMutation = useImportProductsExcel();
   const importAsinExcelMutation = useImportAsinExcel();
   const deleteAsinMutation = useDeleteAsinImport();
@@ -503,18 +505,39 @@ const ManageProducts = () => {
   };
 
   const confirmDelete = async () => {
-    if (!selectedProduct) return;
+    if (selectedProduct) {
+      try {
+        setDeleteLoading(true);
+        await deleteProductMutation.mutateAsync(selectedProduct.id);
+        setSelectedProductIds((prev) => prev.filter((id) => id !== selectedProduct.id));
+        setDeleteModalOpen(false);
+        setSelectedProduct(null);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setDeleteLoading(false);
+      }
+      return;
+    }
+
+    if (selectedProductIds.length === 0) return;
 
     try {
       setDeleteLoading(true);
-      await deleteProductMutation.mutateAsync(selectedProduct.id);
+      await bulkDeleteProductsMutation.mutateAsync(selectedProductIds);
+      setSelectedProductIds([]);
       setDeleteModalOpen(false);
-      setSelectedProduct(null);
     } catch (error) {
       console.error(error);
     } finally {
       setDeleteLoading(false);
     }
+  };
+
+  const handleBulkDelete = () => {
+    if (selectedProductIds.length === 0) return;
+    setSelectedProduct(null);
+    setDeleteModalOpen(true);
   };
 
   const handleDelete = (product: Product) => {
@@ -636,6 +659,7 @@ const ManageProducts = () => {
               flipkartData={flipkartItems}
               selectedCount={selectedProductIds.length}
               onExportProducts={handleExportProducts}
+              onBulkDeleteProducts={handleBulkDelete}
             />
           </div>
 
@@ -776,6 +800,7 @@ const ManageProducts = () => {
         <DeleteProductModal
           open={deleteModalOpen}
           product={selectedProduct}
+          selectedCount={selectedProductIds.length}
           loading={deleteLoading}
           onClose={() => {
             setDeleteModalOpen(false);

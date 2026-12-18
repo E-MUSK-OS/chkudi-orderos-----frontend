@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Loader2, Package } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Download, Loader2, Package, Upload } from "lucide-react";
+import { toast } from "sonner";
 import DashboardLayout from "../../layout/DashboardLayout";
 import ProductForm from "./components/ProductForm";
 import { usePagePermissions } from "@/utils/pagePermissions";
+import { useImportProductsExcel } from "./hooks/useProducts";
+import { downloadDemoSheet } from "./utils/downloadDemoSheet";
+import { validateImportSheetFormat } from "./utils/validateImportSheet";
 
 interface Props {
   returnPath?: string;
@@ -16,10 +20,32 @@ export default function AddProduct({
 }: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const importProductExcelMutation = useImportProductsExcel();
+  const isBusy = loading || importProductExcelMutation.isPending;
 
   const handleSuccess = () => {
     setLoading(false);
     router.push(returnPath);
+  };
+
+  const handleExcelFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    const validation = await validateImportSheetFormat(file, "product");
+    if (!validation.valid) {
+      toast.error(validation.message || "Invalid Excel sheet format.");
+      return;
+    }
+
+    try {
+      await importProductExcelMutation.mutateAsync(file);
+      router.push(returnPath);
+    } catch {
+      // Error toast is handled by useImportProductsExcel
+    }
   };
 
   const { canCreate } = usePagePermissions("settings/manage-product");
@@ -72,11 +98,50 @@ export default function AddProduct({
           </div>
 
           {/* Top Actions */}
-          <div className="flex items-center gap-2 sm:gap-2.5 w-full md:w-auto justify-end">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full md:w-auto justify-end">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".xlsx,.xls"
+              onChange={handleExcelFileChange}
+              className="hidden"
+            />
+
+            <button
+              type="button"
+              onClick={() => downloadDemoSheet("product")}
+              disabled={isBusy}
+              className="inline-flex flex-1 md:flex-initial min-h-[40px] sm:h-11 items-center justify-center gap-1.5 px-3.5 sm:px-4 rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-[#FAF8F4] text-slate-800 hover:bg-[#F3EFE6] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+              title="Download Bulk Product Excel Template"
+            >
+              <Download size={15} />
+              <span>Demo Excel</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={isBusy}
+              className="inline-flex flex-1 md:flex-initial min-h-[40px] sm:h-11 items-center justify-center gap-1.5 px-3.5 sm:px-4 rounded-2xl text-xs sm:text-sm font-bold border border-[#E8C16D]/60 bg-[#FFF9EC] text-[#8E6518] hover:bg-[#FDF2D6] dark:border-[#E8C16D]/30 dark:bg-[#1A160E] dark:text-[#E8C16D] transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+              title="Bulk Import Products from Excel"
+            >
+              {importProductExcelMutation.isPending ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Importing...</span>
+                </>
+              ) : (
+                <>
+                  <Upload size={15} />
+                  <span>Bulk Excel</span>
+                </>
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() => router.push(returnPath)}
-              disabled={loading}
+              disabled={isBusy}
               className="inline-flex flex-1 md:flex-initial min-h-[40px] sm:h-11 items-center justify-center px-4 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold border border-[#E7E0D2] bg-white text-slate-800 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-200 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
             >
               Cancel
@@ -85,7 +150,7 @@ export default function AddProduct({
             <button
               type="submit"
               form="product-form"
-              disabled={loading}
+              disabled={isBusy}
               className="inline-flex flex-1 md:flex-initial min-h-[40px] sm:h-11 items-center justify-center gap-2 px-4 sm:px-6 rounded-2xl text-xs sm:text-sm font-bold bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] transition-all cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {loading ? (

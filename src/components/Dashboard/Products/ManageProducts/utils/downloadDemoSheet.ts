@@ -207,17 +207,33 @@ export const downloadDemoSheet = async (type: ImportType) => {
       );
       toast.success("Flipkart Import demo sheet downloaded successfully!");
     } else {
-      const worksheet = workbook.addWorksheet("Product Variants");
+      const worksheet = workbook.addWorksheet("Product Import");
 
       worksheet.columns = [
-        { header: "Variant SKU", key: "variantSku", width: 28 },
-        { header: "ASIN", key: "asin", width: 22 },
+        { header: "Master SKU", key: "masterSku", width: 20 },
+        { header: "Product Name", key: "productName", width: 28 },
+        { header: "Variant SKU", key: "variantSku", width: 26 },
+        { header: "Category", key: "category", width: 16 },
+        { header: "Sub Category", key: "subCategory", width: 16 },
+        { header: "Brand", key: "brand", width: 16 },
+        { header: "Unit", key: "unit", width: 12 },
+        { header: "Color", key: "color", width: 14 },
+        { header: "Size", key: "size", width: 12 },
+        { header: "Gender", key: "gender", width: 12 },
+        { header: "HSN Code", key: "hsnCode", width: 14 },
+        { header: "GST Rate", key: "gstRate", width: 12 },
+        { header: "Cost", key: "cost", width: 12 },
+        { header: "Dealer Rate", key: "dealerRate", width: 14 },
+        { header: "Retail Rate", key: "retailRate", width: 14 },
+        { header: "MRP", key: "mrp", width: 12 },
+        { header: "Opening Stock", key: "openingStock", width: 15 },
+        { header: "Minimum Stock", key: "minimumStock", width: 15 },
+        { header: "Reorder Stock", key: "reorderStock", width: 15 },
+        { header: "Rack Address", key: "rackAddress", width: 16 },
+        { header: "ASIN", key: "asin", width: 18 },
         { header: "Myntra SKU", key: "myntraSku", width: 22 },
-        { header: "FSN Code", key: "fsnCode", width: 22 },
-        { header: "Rack Address", key: "rackAddress", width: 20 },
-        { header: "Color", key: "color", width: 18 },
-        { header: "Size", key: "size", width: 16 },
-        { header: "Gender", key: "gender", width: 18 },
+        { header: "FSN Code", key: "fsnCode", width: 20 },
+        { header: "Active", key: "active", width: 12 },
       ];
 
       const headerRow = worksheet.getRow(1);
@@ -237,44 +253,82 @@ export const downloadDemoSheet = async (type: ImportType) => {
 
       const sampleRows = [
         {
+          masterSku: "Cargo-5292",
+          productName: "Men Cotton Cargo Pant",
           variantSku: "Cargo-5292-Blue-28",
-          asin: "B08F9V7XYZ",
-          myntraSku: "MYN-CARGO-BLU-28",
-          fsnCode: "FSN-CRG-BLU-28",
-          rackAddress: "a9",
+          category: "Bottomwear",
+          subCategory: "Cargo",
+          brand: "OrderOS",
+          unit: "PCS",
           color: "Blue",
           size: "28",
           gender: "Men",
+          hsnCode: "62034200",
+          gstRate: 12,
+          cost: 450,
+          dealerRate: 650,
+          retailRate: 899,
+          mrp: 1499,
+          openingStock: 50,
+          minimumStock: 10,
+          reorderStock: 20,
+          rackAddress: "A-01-01",
+          asin: "B08F9V7XYZ",
+          myntraSku: "MYN-CARGO-BLU-28",
+          fsnCode: "FSN-CRG-BLU-28",
+          active: "Yes",
         },
         {
+          masterSku: "Cargo-5292",
+          productName: "Men Cotton Cargo Pant",
           variantSku: "Cargo-5292-Blue-30",
-          asin: "B08F9V7XYL",
-          myntraSku: "MYN-CARGO-BLU-30",
-          fsnCode: "FSN-CRG-BLU-30",
-          rackAddress: "a9",
+          category: "Bottomwear",
+          subCategory: "Cargo",
+          brand: "OrderOS",
+          unit: "PCS",
           color: "Blue",
           size: "30",
           gender: "Men",
+          hsnCode: "62034200",
+          gstRate: 12,
+          cost: 450,
+          dealerRate: 650,
+          retailRate: 899,
+          mrp: 1499,
+          openingStock: 40,
+          minimumStock: 10,
+          reorderStock: 20,
+          rackAddress: "A-01-02",
+          asin: "B08F9V7XYL",
+          myntraSku: "MYN-CARGO-BLU-30",
+          fsnCode: "FSN-CRG-BLU-30",
+          active: "Yes",
         },
         {
+          masterSku: "Cargo-5292",
+          productName: "Men Cotton Cargo Pant",
           variantSku: "Cargo-5292-Black-30",
-          asin: "B09G1H2JKL",
-          myntraSku: "MYN-CARGO-BLK-30",
-          fsnCode: "FSN-CRG-BLK-30",
-          rackAddress: "a6",
+          category: "Bottomwear",
+          subCategory: "Cargo",
+          brand: "OrderOS",
+          unit: "PCS",
           color: "Black",
           size: "30",
           gender: "Men",
-        },
-        {
-          variantSku: "Cargo-5292-Black-32",
-          asin: "B07X1V9ABC",
-          myntraSku: "MYN-CARGO-BLK-32",
-          fsnCode: "FSN-CRG-BLK-32",
-          rackAddress: "a7",
-          color: "Black",
-          size: "32",
-          gender: "Men",
+          hsnCode: "62034200",
+          gstRate: 12,
+          cost: 450,
+          dealerRate: 650,
+          retailRate: 899,
+          mrp: 1499,
+          openingStock: 35,
+          minimumStock: 10,
+          reorderStock: 20,
+          rackAddress: "A-01-03",
+          asin: "B09G1H2JKL",
+          myntraSku: "MYN-CARGO-BLK-30",
+          fsnCode: "FSN-CRG-BLK-30",
+          active: "Yes",
         },
       ];
 
@@ -282,44 +336,7 @@ export const downloadDemoSheet = async (type: ImportType) => {
         const r = worksheet.addRow(item);
         r.height = 22;
         r.alignment = { vertical: "middle" };
-      });
-
-      // Lock non-editable columns (Variant SKU, attributes), unlock editable columns (ASIN, Myntra SKU, FSN Code, Rack Address)
-      const editableKeys = new Set(["asin", "myntraSku", "fsnCode", "rackAddress"]);
-
-      worksheet.columns.forEach((col) => {
-        const isEditable = Boolean(col.key && editableKeys.has(String(col.key)));
-        col.protection = { locked: !isEditable };
-      });
-
-      for (let c = 1; c <= worksheet.columnCount; c++) {
-        const col = worksheet.getColumn(c);
-        const isEditable = Boolean(col.key && editableKeys.has(String(col.key)));
-
-        for (let r = 1; r <= worksheet.rowCount; r++) {
-          const cell = worksheet.getCell(r, c);
-
-          if (r === 1) {
-            cell.protection = { locked: true };
-            continue;
-          }
-
-          cell.protection = { locked: !isEditable };
-
-          if (isEditable) {
-            cell.fill = {
-              type: "pattern",
-              pattern: "solid",
-              fgColor: { argb: "FFFFFFFF" },
-            };
-          } else {
-            cell.fill = {
-              type: "pattern",
-              pattern: "solid",
-              fgColor: { argb: "FFF8FAFC" },
-            };
-          }
-
+        r.eachCell((cell) => {
           cell.border = {
             top: { style: "thin", color: { argb: "FFE2E8F0" } },
             left: { style: "thin", color: { argb: "FFE2E8F0" } },
@@ -327,22 +344,7 @@ export const downloadDemoSheet = async (type: ImportType) => {
             right: { style: "thin", color: { argb: "FFE2E8F0" } },
           };
           cell.font = { name: "Calibri", size: 10 };
-        }
-      }
-
-      await worksheet.protect("", {
-        selectLockedCells: true,
-        selectUnlockedCells: true,
-        formatCells: false,
-        formatColumns: false,
-        formatRows: false,
-        insertColumns: false,
-        insertRows: false,
-        insertHyperlinks: false,
-        deleteColumns: false,
-        deleteRows: false,
-        sort: true,
-        autoFilter: true,
+        });
       });
 
       const buffer = await workbook.xlsx.writeBuffer();

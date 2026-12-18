@@ -1630,24 +1630,37 @@ export async function handleUploadFile({
 
   switch (profile) {
     case "product": {
-      // If it's the Create section, directly use the row parser & creator
+      // Use the fast single-request backend bulk importer for Create New Product
       if (sectionId === "product-create") {
-        const rows = await parseFileToRows(file);
-        const { importedCount, updatedCount, errors } = await handleCreateOrUpdateProductsFromRows(rows);
-        if (importedCount === 0 && updatedCount === 0 && errors.length > 0) {
-          throw new Error(`Failed to create products: ${errors[0]}`);
+        try {
+          const res = await productService.importExcel(file);
+          return {
+            success: res.success !== false,
+            message: res.message || "Products created/imported successfully!",
+          };
+        } catch (err: any) {
+          const errMsg = err.response?.data?.message || err.message || "";
+          // Fallback to row-by-row creator only if the sheet format lacks SKU/Variant SKU headers
+          if (errMsg.includes("Could not detect a SKU or Variant SKU column")) {
+            const rows = await parseFileToRows(file);
+            const { importedCount, updatedCount, errors } = await handleCreateOrUpdateProductsFromRows(rows);
+            if (importedCount === 0 && updatedCount === 0 && errors.length > 0) {
+              throw new Error(`Failed to create products: ${errors[0]}`);
+            }
+            let message = "";
+            if (importedCount > 0 && updatedCount > 0) {
+              message = `Successfully created ${importedCount} new product(s) and updated ${updatedCount} existing product(s).`;
+            } else if (importedCount > 0) {
+              message = `Successfully created ${importedCount} new product(s).`;
+            } else if (updatedCount > 0) {
+              message = `Successfully updated ${updatedCount} existing product(s).`;
+            } else {
+              message = "No product rows were processed.";
+            }
+            return { success: true, message };
+          }
+          throw new Error(errMsg || "Failed to process product Excel file.");
         }
-        let message = "";
-        if (importedCount > 0 && updatedCount > 0) {
-          message = `Successfully created ${importedCount} new product(s) and updated ${updatedCount} existing product(s).`;
-        } else if (importedCount > 0) {
-          message = `Successfully created ${importedCount} new product(s).`;
-        } else if (updatedCount > 0) {
-          message = `Successfully updated ${updatedCount} existing product(s).`;
-        } else {
-          message = "No product rows were processed.";
-        }
-        return { success: true, message };
       }
 
       // For update sections: first try importExcel

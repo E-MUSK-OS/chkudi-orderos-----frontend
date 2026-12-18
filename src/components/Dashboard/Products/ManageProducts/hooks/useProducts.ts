@@ -172,6 +172,34 @@ export function useDeleteProduct() {
 }
 
 /**
+ * Bulk Delete Products
+ */
+export function useBulkDeleteProducts() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (ids: string[]) =>
+      productService.bulkDelete(ids, getToken()),
+
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: ["product-gallery"] });
+      queryClient.invalidateQueries({ queryKey: ["product-images"] });
+      queryClient.invalidateQueries({ queryKey: STATS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: ["asin-imports"] });
+
+      toast.success(response?.message || "Selected products deleted successfully");
+    },
+
+    onError: (error: any) => {
+      toast.error(
+        error?.message || error?.response?.data?.message || "Failed to delete selected products",
+      );
+    },
+  });
+}
+
+/**
  * Update Product Status
  */
 export function useUpdateProductStatus() {

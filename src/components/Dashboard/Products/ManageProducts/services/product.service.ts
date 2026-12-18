@@ -99,6 +99,21 @@ export const productService = {
   },
 
   /**
+   * Bulk Delete Products
+   */
+  bulkDelete(ids: string[], token?: string) {
+    return api.post<{
+      success: boolean;
+      message: string;
+      data?: { deletedCount: number };
+    }>(
+      `${BASE_URL}/bulk-delete`,
+      { ids },
+      token,
+    );
+  },
+
+  /**
    * Update Product Status
    */
   updateStatus(
