@@ -6,6 +6,7 @@ import {
   productCategoryOptions as formProductCategoryOptions,
   getSubCategoryOptionsForCategory,
   SUBCATEGORY_BY_CATEGORY,
+  defaultColorPresets,
 } from "@/components/Dashboard/Products/ManageProducts/constants/product.constants";
 import { buildMergedOptions } from "@/utils/dropdownOptions.utils";
 import { materialService } from "@/components/Dashboard/Materials/ManageMaterials/services/material.service";
@@ -319,7 +320,7 @@ export async function handleDownloadBlankTemplate(profile: ProfileKey) {
           referenceParty: "",
           unit: "Pcs",
           color: "Blue",
-          size: "M",
+          size: "S, M, L",
           gender: "Men",
           hsnCode: "620520",
           gstRate: 5,
@@ -343,19 +344,27 @@ export async function handleDownloadBlankTemplate(profile: ProfileKey) {
         });
         r1.height = 22;
 
-        // Add hidden DropdownOptions sheet for Category, Sub Category & Warehouse Excel dropdowns
+        // Add hidden DropdownOptions sheet for Category, Sub Category, Warehouse & Color Excel dropdowns
         const catValues = categoryOpts.map((c) => c.value).filter(Boolean);
         const subCatValues = subCategoryOpts.map((sc) => sc.value).filter(Boolean);
         const whValues = whItems.map((w: any) => w.warehouseName).filter(Boolean);
+        const colorOpts = buildMergedOptions(
+          ["color", "colour"],
+          defaultColorPresets.map((c) => ({ label: c.name, value: c.name })),
+          dd?.savedOptions,
+          dd?.distinctFromProducts?.colors
+        );
+        const colorValues = colorOpts.map((c) => c.value).filter(Boolean);
 
-        if (catValues.length > 0 || subCatValues.length > 0 || whValues.length > 0) {
+        if (catValues.length > 0 || subCatValues.length > 0 || whValues.length > 0 || colorValues.length > 0) {
           const refSheet = workbook.addWorksheet("DropdownOptions", { state: "hidden" });
-          const maxLen = Math.max(catValues.length, subCatValues.length, whValues.length);
+          const maxLen = Math.max(catValues.length, subCatValues.length, whValues.length, colorValues.length);
           for (let i = 0; i < maxLen; i++) {
             refSheet.getRow(i + 1).values = [
               catValues[i] ?? null,
               subCatValues[i] ?? null,
               whValues[i] ?? null,
+              colorValues[i] ?? null,
             ];
           }
           for (let rowIdx = 2; rowIdx <= 200; rowIdx++) {
@@ -371,6 +380,13 @@ export async function handleDownloadBlankTemplate(profile: ProfileKey) {
                 type: "list",
                 allowBlank: true,
                 formulae: [`DropdownOptions!$B$1:$B$${subCatValues.length}`],
+              };
+            }
+            if (colorValues.length > 0) {
+              sheet.getCell(rowIdx, 11).dataValidation = {
+                type: "list",
+                allowBlank: true,
+                formulae: [`DropdownOptions!$D$1:$D$${colorValues.length}`],
               };
             }
             if (whValues.length > 0) {

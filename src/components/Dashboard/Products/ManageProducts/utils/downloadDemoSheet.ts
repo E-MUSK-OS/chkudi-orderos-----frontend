@@ -2,6 +2,9 @@ import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
 import { toast } from "sonner";
 import { ImportType } from "../components/ProductToolbar";
+import { productService } from "../services/product.service";
+import { defaultColorPresets } from "../constants/product.constants";
+import { buildMergedOptions } from "@/utils/dropdownOptions.utils";
 
 export const downloadDemoSheet = async (type: ImportType) => {
   try {
@@ -64,6 +67,46 @@ export const downloadDemoSheet = async (type: ImportType) => {
         r.height = 22;
         r.alignment = { vertical: "middle" };
       });
+
+      // Fetch SaaS master Color dropdown options and attach Excel Data Validation on Color column (col 8)
+      let dd: any = null;
+      try {
+        const ddRes = await productService.getDropdownOptions();
+        dd = ddRes?.data || null;
+      } catch (_) {}
+
+      const colorOpts = buildMergedOptions(
+        ["color", "colour"],
+        defaultColorPresets.map((c) => ({ label: c.name, value: c.name })),
+        dd?.savedOptions,
+        dd?.distinctFromProducts?.colors
+      );
+      const colorValues = colorOpts.map((c) => c.value).filter(Boolean);
+
+      if (colorValues.length > 0) {
+        const refSheet = workbook.addWorksheet("DropdownOptions", { state: "hidden" });
+        for (let i = 0; i < colorValues.length; i++) {
+          refSheet.getRow(i + 1).values = [colorValues[i]];
+        }
+        for (let rowIdx = 2; rowIdx <= 200; rowIdx++) {
+          worksheet.getCell(rowIdx, 8).dataValidation = {
+            type: "list",
+            allowBlank: true,
+            formulae: [`DropdownOptions!$A$1:$A$${colorValues.length}`],
+          };
+        }
+      }
+
+      // Attach Yes/No dropdowns on Amazon (col 21), Myntra (col 22), Flipkart (col 23)
+      for (let rowIdx = 2; rowIdx <= 200; rowIdx++) {
+        for (const colIdx of [21, 22, 23]) {
+          worksheet.getCell(rowIdx, colIdx).dataValidation = {
+            type: "list",
+            allowBlank: true,
+            formulae: ['"Yes,No"'],
+          };
+        }
+      }
 
       const buffer = await workbook.xlsx.writeBuffer();
       saveAs(
@@ -137,6 +180,46 @@ export const downloadDemoSheet = async (type: ImportType) => {
         r.alignment = { vertical: "middle" };
       });
 
+      // Fetch SaaS master Color dropdown options and attach Excel Data Validation on Color column (col 8)
+      let dd: any = null;
+      try {
+        const ddRes = await productService.getDropdownOptions();
+        dd = ddRes?.data || null;
+      } catch (_) {}
+
+      const colorOpts = buildMergedOptions(
+        ["color", "colour"],
+        defaultColorPresets.map((c) => ({ label: c.name, value: c.name })),
+        dd?.savedOptions,
+        dd?.distinctFromProducts?.colors
+      );
+      const colorValues = colorOpts.map((c) => c.value).filter(Boolean);
+
+      if (colorValues.length > 0) {
+        const refSheet = workbook.addWorksheet("DropdownOptions", { state: "hidden" });
+        for (let i = 0; i < colorValues.length; i++) {
+          refSheet.getRow(i + 1).values = [colorValues[i]];
+        }
+        for (let rowIdx = 2; rowIdx <= 200; rowIdx++) {
+          worksheet.getCell(rowIdx, 8).dataValidation = {
+            type: "list",
+            allowBlank: true,
+            formulae: [`DropdownOptions!$A$1:$A$${colorValues.length}`],
+          };
+        }
+      }
+
+      // Attach Yes/No dropdowns on Amazon (col 21), Myntra (col 22), Flipkart (col 23)
+      for (let rowIdx = 2; rowIdx <= 200; rowIdx++) {
+        for (const colIdx of [21, 22, 23]) {
+          worksheet.getCell(rowIdx, colIdx).dataValidation = {
+            type: "list",
+            allowBlank: true,
+            formulae: ['"Yes,No"'],
+          };
+        }
+      }
+
       const buffer = await workbook.xlsx.writeBuffer();
       saveAs(
         new Blob([buffer], {
@@ -198,6 +281,46 @@ export const downloadDemoSheet = async (type: ImportType) => {
         r.alignment = { vertical: "middle" };
       });
 
+      // Fetch SaaS master Color dropdown options and attach Excel Data Validation on Color column (col 8)
+      let dd: any = null;
+      try {
+        const ddRes = await productService.getDropdownOptions();
+        dd = ddRes?.data || null;
+      } catch (_) {}
+
+      const colorOpts = buildMergedOptions(
+        ["color", "colour"],
+        defaultColorPresets.map((c) => ({ label: c.name, value: c.name })),
+        dd?.savedOptions,
+        dd?.distinctFromProducts?.colors
+      );
+      const colorValues = colorOpts.map((c) => c.value).filter(Boolean);
+
+      if (colorValues.length > 0) {
+        const refSheet = workbook.addWorksheet("DropdownOptions", { state: "hidden" });
+        for (let i = 0; i < colorValues.length; i++) {
+          refSheet.getRow(i + 1).values = [colorValues[i]];
+        }
+        for (let rowIdx = 2; rowIdx <= 200; rowIdx++) {
+          worksheet.getCell(rowIdx, 8).dataValidation = {
+            type: "list",
+            allowBlank: true,
+            formulae: [`DropdownOptions!$A$1:$A$${colorValues.length}`],
+          };
+        }
+      }
+
+      // Attach Yes/No dropdowns on Amazon (col 21), Myntra (col 22), Flipkart (col 23)
+      for (let rowIdx = 2; rowIdx <= 200; rowIdx++) {
+        for (const colIdx of [21, 22, 23]) {
+          worksheet.getCell(rowIdx, colIdx).dataValidation = {
+            type: "list",
+            allowBlank: true,
+            formulae: ['"Yes,No"'],
+          };
+        }
+      }
+
       const buffer = await workbook.xlsx.writeBuffer();
       saveAs(
         new Blob([buffer], {
@@ -230,9 +353,9 @@ export const downloadDemoSheet = async (type: ImportType) => {
         { header: "Minimum Stock", key: "minimumStock", width: 15 },
         { header: "Reorder Stock", key: "reorderStock", width: 15 },
         { header: "Rack Address", key: "rackAddress", width: 16 },
-        { header: "ASIN", key: "asin", width: 18 },
-        { header: "Myntra SKU", key: "myntraSku", width: 22 },
-        { header: "FSN Code", key: "fsnCode", width: 20 },
+        { header: "Amazon", key: "amazon", width: 14 },
+        { header: "Myntra", key: "myntra", width: 14 },
+        { header: "Flipkart", key: "flipkart", width: 14 },
         { header: "Active", key: "active", width: 12 },
       ];
 
@@ -255,13 +378,13 @@ export const downloadDemoSheet = async (type: ImportType) => {
         {
           masterSku: "Cargo-5292",
           productName: "Men Cotton Cargo Pant",
-          variantSku: "Cargo-5292-Blue-28",
+          variantSku: "",
           category: "Bottomwear",
           subCategory: "Cargo",
           brand: "OrderOS",
           unit: "PCS",
           color: "Blue",
-          size: "28",
+          size: "28, 30, 32",
           gender: "Men",
           hsnCode: "62034200",
           gstRate: 12,
@@ -273,9 +396,9 @@ export const downloadDemoSheet = async (type: ImportType) => {
           minimumStock: 10,
           reorderStock: 20,
           rackAddress: "A-01-01",
-          asin: "B08F9V7XYZ",
-          myntraSku: "MYN-CARGO-BLU-28",
-          fsnCode: "FSN-CRG-BLU-28",
+          amazon: "Yes",
+          myntra: "No",
+          flipkart: "No",
           active: "Yes",
         },
         {
@@ -299,9 +422,9 @@ export const downloadDemoSheet = async (type: ImportType) => {
           minimumStock: 10,
           reorderStock: 20,
           rackAddress: "A-01-02",
-          asin: "B08F9V7XYL",
-          myntraSku: "MYN-CARGO-BLU-30",
-          fsnCode: "FSN-CRG-BLU-30",
+          amazon: "Yes",
+          myntra: "No",
+          flipkart: "No",
           active: "Yes",
         },
         {
@@ -325,9 +448,9 @@ export const downloadDemoSheet = async (type: ImportType) => {
           minimumStock: 10,
           reorderStock: 20,
           rackAddress: "A-01-03",
-          asin: "B09G1H2JKL",
-          myntraSku: "MYN-CARGO-BLK-30",
-          fsnCode: "FSN-CRG-BLK-30",
+          amazon: "Yes",
+          myntra: "Yes",
+          flipkart: "No",
           active: "Yes",
         },
       ];
@@ -346,6 +469,46 @@ export const downloadDemoSheet = async (type: ImportType) => {
           cell.font = { name: "Calibri", size: 10 };
         });
       });
+
+      // Fetch SaaS master Color dropdown options and attach Excel Data Validation on Color column (col 8)
+      let dd: any = null;
+      try {
+        const ddRes = await productService.getDropdownOptions();
+        dd = ddRes?.data || null;
+      } catch (_) {}
+
+      const colorOpts = buildMergedOptions(
+        ["color", "colour"],
+        defaultColorPresets.map((c) => ({ label: c.name, value: c.name })),
+        dd?.savedOptions,
+        dd?.distinctFromProducts?.colors
+      );
+      const colorValues = colorOpts.map((c) => c.value).filter(Boolean);
+
+      if (colorValues.length > 0) {
+        const refSheet = workbook.addWorksheet("DropdownOptions", { state: "hidden" });
+        for (let i = 0; i < colorValues.length; i++) {
+          refSheet.getRow(i + 1).values = [colorValues[i]];
+        }
+        for (let rowIdx = 2; rowIdx <= 200; rowIdx++) {
+          worksheet.getCell(rowIdx, 8).dataValidation = {
+            type: "list",
+            allowBlank: true,
+            formulae: [`DropdownOptions!$A$1:$A$${colorValues.length}`],
+          };
+        }
+      }
+
+      // Attach Yes/No dropdowns on Amazon (col 21), Myntra (col 22), Flipkart (col 23)
+      for (let rowIdx = 2; rowIdx <= 200; rowIdx++) {
+        for (const colIdx of [21, 22, 23]) {
+          worksheet.getCell(rowIdx, colIdx).dataValidation = {
+            type: "list",
+            allowBlank: true,
+            formulae: ['"Yes,No"'],
+          };
+        }
+      }
 
       const buffer = await workbook.xlsx.writeBuffer();
       saveAs(

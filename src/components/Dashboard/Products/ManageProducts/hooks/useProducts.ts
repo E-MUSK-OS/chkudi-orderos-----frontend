@@ -59,6 +59,8 @@ export function useCreateProduct() {
       queryClient.invalidateQueries({ queryKey: ["product-variants"] });
       queryClient.invalidateQueries({ queryKey: STATS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: ["asin-imports"] });
+      queryClient.invalidateQueries({ queryKey: ["myntra-imports"] });
+      queryClient.invalidateQueries({ queryKey: ["flipkart-imports"] });
 
       toast.success(response?.message || "Product created successfully");
     },
@@ -131,6 +133,8 @@ export function useUpdateProduct() {
       queryClient.invalidateQueries({ queryKey: ["product-variants"] });
       queryClient.invalidateQueries({ queryKey: STATS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: ["asin-imports"] });
+      queryClient.invalidateQueries({ queryKey: ["myntra-imports"] });
+      queryClient.invalidateQueries({ queryKey: ["flipkart-imports"] });
 
       toast.success(response?.message || "Product updated successfully");
     },
@@ -159,6 +163,8 @@ export function useDeleteProduct() {
       queryClient.invalidateQueries({ queryKey: ["product-images"] });
       queryClient.invalidateQueries({ queryKey: STATS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: ["asin-imports"] });
+      queryClient.invalidateQueries({ queryKey: ["myntra-imports"] });
+      queryClient.invalidateQueries({ queryKey: ["flipkart-imports"] });
 
       toast.success(response?.message || "Product deleted successfully");
     },
@@ -187,6 +193,8 @@ export function useBulkDeleteProducts() {
       queryClient.invalidateQueries({ queryKey: ["product-images"] });
       queryClient.invalidateQueries({ queryKey: STATS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: ["asin-imports"] });
+      queryClient.invalidateQueries({ queryKey: ["myntra-imports"] });
+      queryClient.invalidateQueries({ queryKey: ["flipkart-imports"] });
 
       toast.success(response?.message || "Selected products deleted successfully");
     },
@@ -260,6 +268,8 @@ export function useImportProductsExcel() {
       queryClient.invalidateQueries({ queryKey: ["product-images"] });
       queryClient.invalidateQueries({ queryKey: STATS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: ["asin-imports"] });
+      queryClient.invalidateQueries({ queryKey: ["myntra-imports"] });
+      queryClient.invalidateQueries({ queryKey: ["flipkart-imports"] });
 
       const resData = (response as any)?.data || response;
       const notFoundCount =

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import Link from "next/link";
 import {
   Download,
@@ -144,6 +144,21 @@ export default function ProductToolbar({
   const { canCreate, canDelete } = usePagePermissions("settings/manage-product");
   const selectedTypeRef = useRef<ImportType>(importType);
   selectedTypeRef.current = importType;
+
+  const visibleImportTypeOptions = useMemo(() => {
+    const hasAnyMarketplaceData =
+      asinData.length > 0 || myntraData.length > 0 || flipkartData.length > 0;
+    if (!hasAnyMarketplaceData) return importTypeOptions;
+
+    return importTypeOptions.filter((opt) => {
+      if (opt.value === "product") return true;
+      if (opt.value === importType) return true;
+      if (opt.value === "asin") return asinData.length > 0;
+      if (opt.value === "myntra") return myntraData.length > 0;
+      if (opt.value === "flipkart") return flipkartData.length > 0;
+      return true;
+    });
+  }, [asinData.length, myntraData.length, flipkartData.length, importType]);
 
   const handleDownloadDemoSheet = () => {
     downloadDemoSheet(selectedTypeRef.current);
@@ -386,7 +401,7 @@ export default function ProductToolbar({
             ariaLabel="Select View / Import Type"
             value={importType}
             onChange={(val) => handleSelectImportType(val as ImportType)}
-            options={importTypeOptions}
+            options={visibleImportTypeOptions}
             className={
               importType === "product"
                 ? "w-[calc(100%-44px)] sm:w-auto min-w-[calc(100%-44px)] sm:min-w-[140px] flex-1 sm:flex-initial"
