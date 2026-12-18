@@ -450,10 +450,10 @@ export default function CreatePreStitchingInvoiceView() {
   }, [pendingReturnsForParty, drawerSearch]);
 
   return (
-    <DashboardLayout title="Invoice [ Pre Stitching ]">
-      <div className="space-y-3.5 font-sans min-w-0 w-full">
+    <DashboardLayout fitViewport title="Invoice [ Pre Stitching ]">
+      <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden font-sans min-w-0 w-full">
         {/* 1. Top Header Bar */}
-        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
+        <section className="shrink-0 min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
             <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
@@ -507,7 +507,7 @@ export default function CreatePreStitchingInvoiceView() {
         </section>
 
         {/* 2. Sub-header Bar */}
-        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
+        <section className="shrink-0 min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
               <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -579,35 +579,40 @@ export default function CreatePreStitchingInvoiceView() {
 
         {/* 3. Main Content Area (Scoped for Slide-over Drawer) */}
         <div
-          className={`relative min-w-0 w-full overflow-x-clip ${
-            partyDrawerOpen ? "min-h-[calc(100vh-235px)] sm:min-h-[580px]" : ""
-          }`}
+          className="relative min-w-0 w-full flex-1 min-h-0 overflow-hidden"
         >
-          <div className="space-y-3.5">
+          <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden">
             {/* Items Table Card */}
-            <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
-              <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
+            <section className="min-h-0 flex-1 flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm">
+              <div className="min-h-0 flex-1 flex flex-col overflow-hidden rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
+                <div
+                  className={`min-h-0 flex-1 ${
+                    items.length === 0 && !loading
+                      ? "overflow-x-auto overflow-y-hidden"
+                      : "overflow-auto"
+                  } custom-scrollbar`}
+                >
                 <table className="w-full text-left border-collapse min-w-[1160px]">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
-                      <th className="py-2.5 px-3 text-center w-12">No.</th>
-                      <th className="py-2.5 px-3">Product SKU &amp; Lot.</th>
-                      <th className="py-2.5 px-3">Return No.</th>
-                      <th className="py-2.5 px-3">Process Name.</th>
-                      <th className="py-2.5 px-3">HSN Code.</th>
-                      <th className="py-2.5 px-3">Party Challan No.</th>
-                      <th className="py-2.5 px-3 text-right">Received Qty.</th>
-                      <th className="py-2.5 px-3 text-right">Process Rate.</th>
-                      <th className="py-2.5 px-3 text-right">Gross Amount</th>
-                      <th className="py-2.5 px-3 text-right">Short Qty.</th>
-                      <th className="py-2.5 px-3 text-right">
+                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3 text-center w-12">No.</th>
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3">Product SKU &amp; Lot.</th>
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3">Return No.</th>
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3">Process Name.</th>
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3">HSN Code.</th>
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3">Party Challan No.</th>
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3 text-right">Received Qty.</th>
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3 text-right">Process Rate.</th>
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3 text-right">Gross Amount</th>
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3 text-right">Short Qty.</th>
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3 text-right">
                         <span className="inline-flex items-center justify-end gap-1">
                           <span>Short Qty Rate.</span>
                           <Info className="w-3 h-3 text-slate-400" />
                         </span>
                       </th>
-                      <th className="py-2.5 px-3 text-right">Deduct Amount</th>
-                      <th className="py-2.5 px-3 text-right">Amount.</th>
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3 text-right">Deduct Amount</th>
+                      <th className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] py-2.5 px-3 text-right">Amount.</th>
                     </tr>
                   </thead>
 
@@ -620,7 +625,7 @@ export default function CreatePreStitchingInvoiceView() {
                       </tr>
                     ) : items.length === 0 ? (
                       <tr>
-                        <td colSpan={13} className="py-24 text-center">
+                        <td colSpan={13} className="py-12 text-center">
                           <div className="flex flex-col items-center justify-center gap-2 text-slate-400">
                             <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
                               <ClipboardList className="w-5 h-5" />
@@ -750,9 +755,10 @@ export default function CreatePreStitchingInvoiceView() {
                     )}
                   </tbody>
                 </table>
+                </div>
 
                 {/* Bottom-right Amount Summary inside Table Card */}
-                <div className="bg-[#FEFAEE]/60 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3 flex justify-end">
+                <div className="shrink-0 bg-[#FEFAEE]/60 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3 flex justify-end">
                   <div className="w-full max-w-xs space-y-1.5 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-[#0A0E1A] dark:text-white">
@@ -812,8 +818,8 @@ export default function CreatePreStitchingInvoiceView() {
               </div>
             </section>
 
-            {/* 4. Broker Name & Remarks Bar */}
-            <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center gap-4">
+            {/* 4. Invoice Details & Footer Bar */}
+            <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Broker Name
@@ -843,10 +849,7 @@ export default function CreatePreStitchingInvoiceView() {
                   className="h-9 flex-1 px-3.5 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
                 />
               </div>
-            </section>
 
-            {/* 5. Bottom Footer Bar */}
-            <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Prepared By
@@ -989,7 +992,7 @@ export default function CreatePreStitchingInvoiceView() {
                   <div className="max-h-60 overflow-y-auto custom-scrollbar">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
+                        <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
                           <th className="py-2 px-2.5 text-center w-10">No.</th>
                           <th className="py-2 px-2 w-10 text-center">
                             <input

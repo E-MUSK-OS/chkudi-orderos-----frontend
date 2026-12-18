@@ -686,7 +686,7 @@ export default function CreatePreStitchingReturnView() {
               <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
                 <table className="w-full text-left border-collapse min-w-[860px]">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-center w-12">No.</th>
                       <th className="py-2.5 px-2.5 w-10 text-center">
                         <input
@@ -1078,7 +1078,7 @@ export default function CreatePreStitchingReturnView() {
                     <div className="max-h-60 overflow-y-auto custom-scrollbar">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                          <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
+                          <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
                             <th className="py-2 px-2.5 text-center w-10">No.</th>
                             <th className="py-2 px-2 text-center w-12">Select.</th>
                             <th className="py-2 px-2.5">Lot No.</th>

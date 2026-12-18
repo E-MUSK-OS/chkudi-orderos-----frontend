@@ -25,6 +25,7 @@ import {
 interface DashboardLayoutProps {
   title: string;
   children: ReactNode;
+  fitViewport?: boolean;
 }
 
 let lastGlobalTrackedRoute: { path: string; at: number } | null = null;
@@ -32,6 +33,7 @@ let lastGlobalTrackedRoute: { path: string; at: number } | null = null;
 export default function DashboardLayout({
   title,
   children,
+  fitViewport = false,
 }: DashboardLayoutProps) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -280,8 +282,8 @@ export default function DashboardLayout({
             setLogoutOpen={setLogoutModalOpen}
           />
 
-          <div className="flex-1 overflow-y-auto overflow-x-hidden px-3 sm:px-5 md:px-8 pt-4 sm:pt-6 lg:pt-8 [webkit-overflow-scrolling:touch] custom-scrollbar">
-            <div className="w-full max-w-full min-w-0 pb-4 sm:pb-6 lg:pb-8">
+          <div className={`flex-1 min-h-0 overflow-x-hidden px-3 sm:px-5 md:px-8 pt-4 sm:pt-6 lg:pt-8 [webkit-overflow-scrolling:touch] ${fitViewport ? "overflow-y-hidden" : "overflow-y-auto custom-scrollbar"}`}>
+            <div className={`w-full max-w-full min-w-0 pb-4 sm:pb-6 lg:pb-8 ${fitViewport ? "h-full min-h-0 overflow-hidden" : ""}`}>
               {!allowed ? (
                 <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-6">
                   <div className="w-16 h-16 rounded-3xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center mb-4 shadow-sm">

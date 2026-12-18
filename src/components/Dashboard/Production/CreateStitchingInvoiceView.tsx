@@ -362,10 +362,10 @@ export default function CreateStitchingInvoiceView() {
   };
 
   return (
-    <DashboardLayout title="Invoice [ Stitching ]">
-      <div className="space-y-3.5">
+    <DashboardLayout fitViewport title="Invoice [ Stitching ]">
+      <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden">
         {/* Header */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
               <FileText className="w-4 h-4" />
@@ -402,7 +402,7 @@ export default function CreateStitchingInvoiceView() {
         </section>
 
         {/* Sub-header Bar */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-300 whitespace-nowrap">
@@ -472,15 +472,13 @@ export default function CreateStitchingInvoiceView() {
 
         {/* Main Workspace + Slide-out Drawer */}
         <div
-          className={`relative min-w-0 w-full overflow-x-clip ${
-            drawerOpen ? "min-h-[calc(100vh-235px)] sm:min-h-[580px]" : ""
-          }`}
+          className="relative flex-1 min-h-0 min-w-0 w-full overflow-hidden"
         >
-          <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
+          <section className="h-full min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
+            <div className="flex-1 min-h-0 overflow-auto">
               <table className="w-full text-left border-collapse min-w-[1050px]">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                  <tr className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                     <th className="py-2.5 px-3 w-10">No.</th>
                     <th className="py-2.5 px-3">Product SKU &amp; Lot.</th>
                     <th className="py-2.5 px-3">Return No.</th>
@@ -750,7 +748,7 @@ export default function CreateStitchingInvoiceView() {
                   <div className="max-h-60 overflow-y-auto custom-scrollbar">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
+                        <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
                           <th className="py-2 px-2.5 w-10">No.</th>
                           <th className="py-2 px-2 w-8" />
                           <th className="py-2 px-2.5">Product &amp; Lot.</th>
@@ -834,9 +832,9 @@ export default function CreateStitchingInvoiceView() {
           </div>
         </div>
 
-        {/* Broker Name & Remarks Bar */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2">
+        {/* Bottom Footer */}
+        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2 shrink-0">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-300 whitespace-nowrap">
               Broker Name
             </span>
@@ -853,7 +851,7 @@ export default function CreateStitchingInvoiceView() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 flex-1 min-w-[220px]">
+          <div className="flex min-w-[220px] flex-1 items-center gap-2">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-300 whitespace-nowrap">
               Remarks
             </span>
@@ -862,13 +860,10 @@ export default function CreateStitchingInvoiceView() {
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
               placeholder="Enter any remarks or notes here."
-              className="h-9 flex-1 px-3 rounded-xl text-xs border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF7F2] dark:bg-[#080B11] outline-none focus:border-[#E8C16D]"
+              className="h-9 min-w-0 flex-1 px-3 rounded-xl text-xs border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF7F2] dark:bg-[#080B11] outline-none focus:border-[#E8C16D]"
             />
           </div>
-        </section>
 
-        {/* Bottom Footer */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs">
             <span className="font-semibold text-slate-500">Prepared By</span>
             <span className="h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF7F2] dark:bg-[#080B11] inline-flex items-center font-semibold min-w-[120px]">

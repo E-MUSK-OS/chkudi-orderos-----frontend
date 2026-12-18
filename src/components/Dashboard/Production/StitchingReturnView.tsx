@@ -250,8 +250,8 @@ export default function StitchingReturnView() {
   const activeItem = records.find((r) => r.id === openMenuId) || null;
 
   return (
-    <DashboardLayout title="Return [ Stitching ]">
-      <div className="space-y-4">
+    <DashboardLayout fitViewport title="Return [ Stitching ]">
+      <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden">
         {/* Header */}
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -277,7 +277,7 @@ export default function StitchingReturnView() {
                     "/dashboard/production/in-house/stitching/return/create?mode=scan"
                   )
                 }
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF7F2] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF7F2] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition-colors"
               >
                 <span>Create By</span>
                 <ScanLine className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
@@ -290,7 +290,7 @@ export default function StitchingReturnView() {
                     "/dashboard/production/in-house/stitching/return/create"
                   )
                 }
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#dfb558] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#dfb558] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Create By Manual</span>
@@ -303,7 +303,7 @@ export default function StitchingReturnView() {
                     "/dashboard/production/in-house/stitching/sub-stitching/ready-to-return"
                   )
                 }
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF7F2] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF7F2] dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition-colors"
               >
                 <Plus className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                 <span>Create from upcoming return</span>
@@ -315,7 +315,7 @@ export default function StitchingReturnView() {
         {/* Filter Bar */}
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-3.5 shadow-sm">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
+            <div className="grid h-10 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
               <Filter className="w-4 h-4" />
             </div>
 
@@ -329,7 +329,7 @@ export default function StitchingReturnView() {
                   setPage(1);
                 }}
                 placeholder="Product SKU"
-                className="h-9 w-full xl:w-32 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full xl:w-32 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -343,7 +343,7 @@ export default function StitchingReturnView() {
                   setPage(1);
                 }}
                 placeholder="Lot No"
-                className="h-9 w-full xl:w-32 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full xl:w-32 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -357,7 +357,7 @@ export default function StitchingReturnView() {
                   setPage(1);
                 }}
                 placeholder="Party"
-                className="h-9 w-full xl:w-32 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full xl:w-32 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -372,7 +372,7 @@ export default function StitchingReturnView() {
                 placeholder="Source Type"
                 usePortal
                 className="w-full"
-                buttonClassName="w-full justify-between !h-9 !min-h-0 !py-0 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                buttonClassName="w-full justify-between !h-10 !min-h-0 !py-0 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
               />
             </div>
 
@@ -387,7 +387,7 @@ export default function StitchingReturnView() {
                 placeholder="Select Date"
                 dateFormat="yyyy-MM-dd"
                 className="w-full"
-                buttonClassName="!h-9 !min-h-0 !py-0 px-3 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                buttonClassName="!h-10 !min-h-0 !py-0 px-3 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
 
@@ -402,7 +402,7 @@ export default function StitchingReturnView() {
                     setPage(1);
                   }}
                   placeholder="Global search..."
-                  className="h-9 w-full xl:w-44 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="h-10 w-full xl:w-44 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
 
@@ -410,7 +410,7 @@ export default function StitchingReturnView() {
                 <button
                   type="button"
                   onClick={() => setColsOpen((o) => !o)}
-                  className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 h-10 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer whitespace-nowrap"
                 >
                   <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                   <span>Columns</span>
@@ -445,7 +445,7 @@ export default function StitchingReturnView() {
                   type="button"
                   onClick={() => setSettingsOpen((o) => !o)}
                   title="Table Settings"
-                  className="grid h-9 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
+                  className="grid h-10 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                 </button>
@@ -503,7 +503,7 @@ export default function StitchingReturnView() {
                 type="button"
                 onClick={loadRecords}
                 title="Refresh"
-                className="grid h-9 w-9 place-items-center rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-500/20 cursor-pointer shrink-0"
+                className="grid h-10 w-9 place-items-center rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-500/20 cursor-pointer shrink-0"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
               </button>
@@ -512,11 +512,11 @@ export default function StitchingReturnView() {
         </section>
 
         {/* Table */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[1050px]">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 overflow-auto">
+            <table className="w-full text-left border-collapse min-w-[1050px] text-sm">
               <thead>
-                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider whitespace-nowrap">
+                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider whitespace-nowrap">
                   <th className="py-3 px-3.5 w-12">No.</th>
                   {visibleCols.SprNo && (
                     <th
@@ -557,7 +557,7 @@ export default function StitchingReturnView() {
                   <th className="py-3 px-3.5 text-right w-14">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-sm">
                 {loading ? (
                   <tr>
                     <td colSpan={12} className="py-16 text-center text-slate-400">

@@ -404,10 +404,10 @@ export default function CreateMillProcessOrderView() {
 
   return (
     <DashboardLayout title="Order [ Mill Process ]">
-      <div className="min-h-[calc(100vh-116px)] flex flex-col gap-3 pb-2">
+      <div className="h-[calc(100dvh-140px)] min-h-[520px] flex flex-col gap-3">
         {/* Header Card */}
         <div
-          className={`${panel} px-4 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3`}
+          className={`${panel} shrink-0 px-4 sm:px-5 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3`}
         >
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
@@ -452,7 +452,7 @@ export default function CreateMillProcessOrderView() {
 
         {/* Sub-header Bar: Mill Process dropdown + Select Party */}
         <div
-          className={`${panel} px-4 py-2.5 flex flex-wrap items-center justify-between gap-3`}
+          className={`${panel} shrink-0 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3`}
         >
           <div className="flex items-center gap-2.5 text-xs font-bold text-slate-700 dark:text-slate-200">
             <span className="whitespace-nowrap">Mill Process</span>
@@ -483,19 +483,19 @@ export default function CreateMillProcessOrderView() {
             Loading form data...
           </div>
         ) : (
-          <div className="relative overflow-x-clip flex-1 flex flex-col gap-3">
+          <div className="relative overflow-x-clip flex-1 min-h-0 flex flex-col gap-3">
             {/* Design Material order Card */}
-            <div className={`${panel} overflow-hidden flex-1 flex flex-col`}>
-              <div className="px-4 py-3 border-b border-[#E7E0D2] dark:border-white/[0.08]">
+            <div className={`${panel} overflow-hidden flex-1 min-h-0 flex flex-col`}>
+              <div className="shrink-0 px-4 py-2.5 border-b border-[#E7E0D2] dark:border-white/[0.08]">
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   Design Material order.
                 </h2>
               </div>
 
-              <div className="overflow-x-auto flex-1">
-                <table className="w-full min-w-[1140px] text-xs border-collapse">
-                  <thead>
-                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+              <div className="overflow-auto flex-1 min-h-0">
+                <table className="w-full min-w-[1140px] text-sm border-collapse">
+                  <thead className="sticky top-0 z-10">
+                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
                       <th className="py-2.5 px-2.5 text-left w-10">No.</th>
                       <th className="py-2.5 px-2.5 text-left w-48">Design Material.</th>
                       <th className="py-2.5 px-2.5 text-left w-28">Color.</th>
@@ -682,18 +682,18 @@ export default function CreateMillProcessOrderView() {
             </div>
 
             {/* Bottom 2-Column Grid */}
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 h-[200px] sm:h-[220px] shrink-0">
               {/* Material Consumption Detail */}
-              <div className={`${panel} overflow-hidden`}>
-                <div className="px-4 py-3 border-b border-[#E7E0D2] dark:border-white/[0.08]">
+              <div className={`${panel} overflow-hidden flex flex-col min-h-0`}>
+                <div className="shrink-0 px-4 py-2.5 border-b border-[#E7E0D2] dark:border-white/[0.08]">
                   <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                     Material Consumption Detail.
                   </h2>
                 </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[540px] text-xs border-collapse">
-                    <thead>
-                      <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                <div className="overflow-auto flex-1 min-h-0">
+                  <table className="w-full min-w-[540px] text-sm border-collapse">
+                    <thead className="sticky top-0 z-10">
+                      <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
                         <th className="py-2.5 px-2.5 text-left w-10">No.</th>
                         <th className="py-2.5 px-2.5 text-left">Design Material.</th>
                         <th className="py-2.5 px-2.5 text-left">Material Name.</th>
@@ -743,16 +743,16 @@ export default function CreateMillProcessOrderView() {
               </div>
 
               {/* Required Material Estimate */}
-              <div className={`${panel} overflow-hidden`}>
-                <div className="px-4 py-3 border-b border-[#E7E0D2] dark:border-white/[0.08]">
+              <div className={`${panel} overflow-hidden flex flex-col min-h-0`}>
+                <div className="shrink-0 px-4 py-2.5 border-b border-[#E7E0D2] dark:border-white/[0.08]">
                   <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                     Required Material Estimate.
                   </h2>
                 </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[520px] text-xs border-collapse">
-                    <thead>
-                      <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                <div className="overflow-auto flex-1 min-h-0">
+                  <table className="w-full min-w-[520px] text-sm border-collapse">
+                    <thead className="sticky top-0 z-10">
+                      <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
                         <th className="py-2.5 px-2.5 text-left w-10">No.</th>
                         <th className="py-2.5 px-2.5 text-left">Material Name.</th>
                         <th className="py-2.5 px-2.5 text-right">Required Qty.</th>
@@ -797,7 +797,7 @@ export default function CreateMillProcessOrderView() {
 
             {/* Footer Bar */}
             <div
-              className={`${panel} px-4 py-3 flex flex-wrap items-center justify-between gap-3`}
+              className={`${panel} shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-3`}
             >
               <div className="flex flex-wrap items-center gap-3 flex-1 min-w-0">
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">

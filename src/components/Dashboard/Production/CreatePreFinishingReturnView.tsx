@@ -396,10 +396,10 @@ export default function CreatePreFinishingReturnView() {
   }, [drawerLotRows, drawerLotSearch]);
 
   return (
-    <DashboardLayout title="Return [ Pre Finishing ]">
-      <div className="space-y-4 font-sans min-w-0 w-full">
+    <DashboardLayout fitViewport title="Return [ Pre Finishing ]">
+      <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden font-sans min-w-0 w-full">
         {/* 1. Top Header */}
-        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[425px]:p-5 md:p-7 shadow-sm">
+        <section className="shrink-0 min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
             <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
               <div className="grid h-10 w-10 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
@@ -433,7 +433,7 @@ export default function CreatePreFinishingReturnView() {
         </section>
 
         {/* 2. Sub-header: Process Name + Process Rate + Party Chip */}
-        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
+        <section className="shrink-0 min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
               <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -492,16 +492,16 @@ export default function CreatePreFinishingReturnView() {
         </section>
 
         {/* 3. Main Content with Drawer */}
-        <div className={`relative min-w-0 w-full overflow-x-clip ${partyDrawerOpen ? "min-h-[calc(100vh-235px)] sm:min-h-[580px]" : ""}`}>
-          <div className="space-y-4">
+        <div className="relative flex-1 min-h-0 min-w-0 w-full overflow-hidden">
+          <div className="h-full min-h-0 flex flex-col gap-3">
             {/* Size Details */}
-            <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm space-y-3">
-              <h2 className="text-xs font-bold text-[#0A0E1A] dark:text-white">Size Details.</h2>
+            <section className="flex min-h-0 flex-1 flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
+              <h2 className="mb-3 shrink-0 text-xs font-bold text-[#0A0E1A] dark:text-white">Size Details.</h2>
 
-              <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
+              <div className="min-h-0 flex-1 w-full overflow-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
                 <table className="w-full text-left border-collapse min-w-[860px]">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                    <tr className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-center w-12">No.</th>
                       <th className="py-2.5 px-3">Bundle No</th>
                       <th className="py-2.5 px-3 text-right"><span className="inline-flex items-center justify-end gap-1"><Calculator className="w-3 h-3" /><span>Issue Qty.</span></span></th>
@@ -586,7 +586,7 @@ export default function CreatePreFinishingReturnView() {
             </section>
 
             {/* Footer Bar */}
-            <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
+            <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="flex items-center gap-2">
@@ -687,7 +687,7 @@ export default function CreatePreFinishingReturnView() {
                     <div className="max-h-64 overflow-y-auto custom-scrollbar">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                          <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
+                          <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
                             <th className="py-2 px-2.5 text-center w-10">No.</th>
                             <th className="py-2 px-2 text-center w-12">Select.</th>
                             <th className="py-2 px-2.5">Lot No.</th>

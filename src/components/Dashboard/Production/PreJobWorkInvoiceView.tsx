@@ -349,10 +349,10 @@ export default function PreJobWorkInvoiceView() {
 
   return (
     <DashboardLayout title="Invoice [ Pre Job Work ]">
-      <div className="space-y-4">
+      <div className="flex h-[calc(100dvh-140px)] min-h-0 flex-col gap-3 overflow-hidden">
         {/* Header */}
         <div
-          className={`${panel} px-5 py-4 flex flex-wrap items-center justify-between gap-3`}
+          className={`${panel} shrink-0 px-5 py-4 flex flex-wrap items-center justify-between gap-3`}
         >
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
@@ -384,10 +384,10 @@ export default function PreJobWorkInvoiceView() {
 
         {/* Filter Bar */}
         <div
-          className={`${panel} px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}
+          className={`${panel} shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}
         >
           <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
+            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
               <Filter className="w-4 h-4" />
             </span>
 
@@ -401,7 +401,7 @@ export default function PreJobWorkInvoiceView() {
                   setPage(1);
                 }}
                 placeholder="Party Bill No"
-                className="w-full h-9 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -415,7 +415,7 @@ export default function PreJobWorkInvoiceView() {
                   setPage(1);
                 }}
                 placeholder="Party Challan No"
-                className="w-full h-9 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -429,7 +429,7 @@ export default function PreJobWorkInvoiceView() {
                   setPage(1);
                 }}
                 placeholder="Party"
-                className="w-full h-9 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -448,7 +448,7 @@ export default function PreJobWorkInvoiceView() {
                 ]}
                 usePortal
                 className="w-full"
-                buttonClassName="h-9 sm:h-9 w-full justify-between rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs px-3.5"
+                buttonClassName="h-10 sm:h-10 w-full justify-between rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs px-3.5"
               />
             </div>
 
@@ -466,7 +466,7 @@ export default function PreJobWorkInvoiceView() {
                 ]}
                 usePortal
                 className="w-full"
-                buttonClassName="h-9 sm:h-9 w-full justify-between rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs px-3.5"
+                buttonClassName="h-10 sm:h-10 w-full justify-between rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs px-3.5"
               />
             </div>
 
@@ -485,7 +485,7 @@ export default function PreJobWorkInvoiceView() {
                   setDateTo(undefined);
                   setPage(1);
                 }}
-                triggerClassName="h-9 sm:h-9 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
+                triggerClassName="h-10 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
               />
             </div>
           </div>
@@ -501,7 +501,7 @@ export default function PreJobWorkInvoiceView() {
                   setPage(1);
                 }}
                 placeholder="Global search..."
-                className="w-full h-9 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -509,7 +509,7 @@ export default function PreJobWorkInvoiceView() {
               <button
                 type="button"
                 onClick={() => setColumnsOpen((o) => !o)}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-[#111827] dark:text-white hover:border-[#E8C16D] cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-[#111827] dark:text-white hover:border-[#E8C16D] cursor-pointer"
               >
                 <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                 <span>Columns</span>
@@ -542,7 +542,7 @@ export default function PreJobWorkInvoiceView() {
               type="button"
               onClick={handleReset}
               title="Reset filters"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -550,11 +550,11 @@ export default function PreJobWorkInvoiceView() {
         </div>
 
         {/* Table Card */}
-        <div className={panel}>
-          <div className="overflow-x-auto rounded-t-2xl sm:rounded-t-3xl">
-            <table className="w-full min-w-[1220px] text-xs border-collapse">
-              <thead>
-                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-[11px] uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+        <div className={`${panel} flex min-h-0 flex-1 flex-col overflow-hidden`}>
+          <div className="min-h-0 flex-1 overflow-auto rounded-t-2xl sm:rounded-t-3xl">
+            <table className="w-full min-w-[1220px] text-sm border-collapse">
+              <thead className="sticky top-0 z-10">
+                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
                   <th className="px-3 py-3 text-center font-bold w-12">
                     No.
                   </th>
@@ -772,7 +772,7 @@ export default function PreJobWorkInvoiceView() {
                   })
                 )}
               </tbody>
-              <tfoot>
+              <tfoot className="sticky bottom-0 z-10">
                 <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] font-bold text-[#111827] dark:text-white">
                   <td className="px-3 py-2.5 text-left" colSpan={2}>
                     Total. {filtered.length}
@@ -814,7 +814,7 @@ export default function PreJobWorkInvoiceView() {
               setPage(1);
             }}
             variant="theme"
-            className="border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3"
+            className="shrink-0 border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3"
           />
         </div>
       </div>

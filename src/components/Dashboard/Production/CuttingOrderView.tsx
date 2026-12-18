@@ -279,8 +279,8 @@ export default function CuttingOrderView() {
   };
 
   return (
-    <DashboardLayout title="Order [ Cutting ]">
-      <div className="space-y-4 font-sans min-w-0 w-full">
+    <DashboardLayout fitViewport title="Order [ Cutting ]">
+      <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden font-sans min-w-0 w-full">
         {/* Card 1: Top Header */}
         <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -820,11 +820,11 @@ export default function CuttingOrderView() {
         </section>
 
         {/* Card 3: Table + Sum + Pagination */}
-        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
-          <div className="w-full overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse min-w-[980px] text-xs font-sans">
+        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 w-full overflow-auto custom-scrollbar">
+            <table className="w-full text-left border-collapse min-w-[980px] font-sans text-sm">
               <thead>
- <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
  <th className="py-2.5 sm:py-3 px-4 text-left w-12">NO.</th>
  {visibleCols.OrderNo && <th className="py-2.5 sm:py-3 px-4 text-left">ORDER NO.</th>}
  {visibleCols.LotProduct && <th className="py-2.5 sm:py-3 px-4 text-left">LOT NO. &amp; PRODUCT SKU.</th>}
@@ -844,7 +844,7 @@ export default function CuttingOrderView() {
  <th className="py-2.5 sm:py-3 px-3 text-left w-14">ACTIONS</th>
  </tr>
  </thead>
-              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-sm">
                 {loading ? (
                   <tr>
                     <td colSpan={10} className="py-12 text-center text-slate-400">

@@ -464,10 +464,10 @@ export default function PreJobWorkReportView() {
 
   return (
     <DashboardLayout title="Report [ Pre Job Work ]">
-      <div className="space-y-4">
+      <div className="flex h-[calc(100dvh-140px)] min-h-0 flex-col gap-3 overflow-hidden">
         {/* Header */}
         <div
-          className={`${panel} px-5 py-4 flex flex-wrap items-center justify-between gap-3`}
+          className={`${panel} shrink-0 px-5 py-4 flex flex-wrap items-center justify-between gap-3`}
         >
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
@@ -495,10 +495,10 @@ export default function PreJobWorkReportView() {
 
         {/* Filter Bar */}
         <div
-          className={`${panel} px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}
+          className={`${panel} shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}
         >
           <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-[260px]">
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
+            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
               <Filter className="w-4 h-4" />
             </span>
 
@@ -509,7 +509,7 @@ export default function PreJobWorkReportView() {
                 value={partyInput}
                 onChange={(e) => setPartyInput(e.target.value)}
                 placeholder="Party"
-                className="w-full h-9 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -520,7 +520,7 @@ export default function PreJobWorkReportView() {
                 value={skuInput}
                 onChange={(e) => setSkuInput(e.target.value)}
                 placeholder="Design SKU"
-                className="w-full h-9 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -537,7 +537,7 @@ export default function PreJobWorkReportView() {
                   setDateFromInput(undefined);
                   setDateToInput(undefined);
                 }}
-                triggerClassName="h-9 sm:h-9 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
+                triggerClassName="h-10 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
               />
             </div>
 
@@ -554,14 +554,14 @@ export default function PreJobWorkReportView() {
                   setExpFromInput(undefined);
                   setExpToInput(undefined);
                 }}
-                triggerClassName="h-9 sm:h-9 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
+                triggerClassName="h-10 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
               />
             </div>
 
             <button
               type="button"
               onClick={handleSearch}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-bold shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-bold shadow-sm cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
               <span>Search</span>
@@ -570,11 +570,11 @@ export default function PreJobWorkReportView() {
         </div>
 
         {/* Table Card */}
-        <div className={panel}>
-          <div className="overflow-x-auto rounded-t-2xl sm:rounded-t-3xl">
-            <table className="w-full min-w-[1160px] text-xs border-collapse">
-              <thead>
-                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-[11px] uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+        <div className={`${panel} flex min-h-0 flex-1 flex-col overflow-hidden`}>
+          <div className="min-h-0 flex-1 overflow-auto rounded-t-2xl sm:rounded-t-3xl">
+            <table className="w-full min-w-[1160px] text-sm border-collapse">
+              <thead className="sticky top-0 z-10">
+                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
                   <th className="px-3 py-3 text-center w-10" />
                   <th className="px-3 py-3 text-left font-bold">Party Name.</th>
                   <th className="px-3 py-3 text-left font-bold">Design SKU.</th>
@@ -852,7 +852,7 @@ export default function PreJobWorkReportView() {
                   })
                 )}
               </tbody>
-              <tfoot>
+              <tfoot className="sticky bottom-0 z-10">
                 <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] font-bold text-[#111827] dark:text-white">
                   <td colSpan={3} className="px-3 py-2.5 text-left text-emerald-600 dark:text-emerald-400">
                     total: {filtered.length}
@@ -895,7 +895,7 @@ export default function PreJobWorkReportView() {
               setPage(1);
             }}
             variant="theme"
-            className="border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3"
+            className="shrink-0 border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3"
           />
         </div>
       </div>

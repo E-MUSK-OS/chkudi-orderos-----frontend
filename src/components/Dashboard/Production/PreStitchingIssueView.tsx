@@ -293,8 +293,8 @@ export default function PreStitchingIssueView() {
   );
 
   return (
-    <DashboardLayout title="Issue [ Pre Stitching ]">
-      <div className="space-y-4 font-sans min-w-0 w-full">
+    <DashboardLayout fitViewport title="Issue [ Pre Stitching ]">
+      <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden font-sans min-w-0 w-full">
         {/* Header Card */}
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -500,7 +500,7 @@ export default function PreStitchingIssueView() {
 
           {/* Desktop (>= 1280px) */}
           <div className="hidden xl:flex flex-wrap items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
+            <div className="grid h-10 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
               <Filter className="w-4 h-4" />
             </div>
 
@@ -511,7 +511,7 @@ export default function PreStitchingIssueView() {
                 value={productSkuFilter}
                 onChange={(e) => setProductSkuFilter(e.target.value)}
                 placeholder="Product SKU"
-                className="h-9 w-full xl:w-28 2xl:w-36 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full xl:w-28 2xl:w-36 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -522,7 +522,7 @@ export default function PreStitchingIssueView() {
                 value={lotNoFilter}
                 onChange={(e) => setLotNoFilter(e.target.value)}
                 placeholder="Lot No"
-                className="h-9 w-full xl:w-24 2xl:w-32 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full xl:w-24 2xl:w-32 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -533,7 +533,7 @@ export default function PreStitchingIssueView() {
                 value={partyFilter}
                 onChange={(e) => setPartyFilter(e.target.value)}
                 placeholder="Party"
-                className="h-9 w-full xl:w-24 2xl:w-32 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full xl:w-24 2xl:w-32 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -544,7 +544,7 @@ export default function PreStitchingIssueView() {
                 value={processFilter}
                 onChange={(e) => setProcessFilter(e.target.value)}
                 placeholder="Process"
-                className="h-9 w-full xl:w-24 2xl:w-32 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full xl:w-24 2xl:w-32 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -557,7 +557,7 @@ export default function PreStitchingIssueView() {
                 }
                 onClear={() => setDateRange({ start: null, end: null })}
                 placeholder="Select Date"
-                triggerClassName="h-9 sm:h-9 py-0 w-full xl:w-auto sm:min-w-0 xl:min-w-[130px] 2xl:min-w-[180px] px-3.5 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                triggerClassName="h-10 sm:h-10 py-0 w-full xl:w-auto sm:min-w-0 xl:min-w-[130px] 2xl:min-w-[180px] px-3.5 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
 
@@ -569,7 +569,7 @@ export default function PreStitchingIssueView() {
                   value={globalSearch}
                   onChange={(e) => setGlobalSearch(e.target.value)}
                   placeholder="Global search.."
-                  className="h-9 w-full xl:w-32 2xl:w-44 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                  className="h-10 w-full xl:w-32 2xl:w-44 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
                 />
               </div>
 
@@ -578,7 +578,7 @@ export default function PreStitchingIssueView() {
                   ref={colsBtnRef}
                   type="button"
                   onClick={() => setColsOpen((v) => !v)}
-                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
                 >
                   <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                   <span>Columns</span>
@@ -618,7 +618,7 @@ export default function PreStitchingIssueView() {
                   loadData();
                 }}
                 title="Reset & Refresh"
-                className="w-9 h-9 rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer shrink-0"
+                className="w-9 h-10 rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer shrink-0"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -627,11 +627,11 @@ export default function PreStitchingIssueView() {
         </section>
 
         {/* Table Card */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
-          <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse min-w-[1050px]">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 overflow-auto custom-scrollbar">
+            <table className="w-full text-left border-collapse min-w-[1050px] text-sm">
               <thead>
-                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider whitespace-nowrap">
+                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider whitespace-nowrap">
                   <th className="py-3 px-3.5 w-14">No.</th>
                   {visibleCols.PsiNo && <th className="py-3 px-3.5">CPR No.</th>}
                   {visibleCols.LotProduct && (
@@ -669,7 +669,7 @@ export default function PreStitchingIssueView() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-sm">
                 {loading ? (
                   <tr>
                     <td

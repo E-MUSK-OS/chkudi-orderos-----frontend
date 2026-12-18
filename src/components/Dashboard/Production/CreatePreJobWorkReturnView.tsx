@@ -482,10 +482,10 @@ export default function CreatePreJobWorkReturnView() {
 
   return (
     <DashboardLayout title="Return [ Pre Job Work ]">
-      <div className="flex flex-col gap-3 min-h-[calc(100vh-110px)]">
+      <div className="flex h-[calc(100dvh-140px)] min-h-0 flex-col gap-3 overflow-hidden">
         {/* Top Header */}
         <div
-          className={`${panel} px-4 py-3 flex flex-wrap items-center justify-between gap-3`}
+          className={`${panel} shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-3`}
         >
           <h1 className="text-base sm:text-lg font-bold text-[#111827] dark:text-white">
             Return [ Pre Job Work ]
@@ -517,7 +517,7 @@ export default function CreatePreJobWorkReturnView() {
 
         {/* Sub-header */}
         <div
-          className={`${panel} px-4 py-2.5 flex flex-wrap items-center justify-between gap-3`}
+          className={`${panel} shrink-0 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3`}
         >
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700 dark:text-slate-200">
             <div className="flex items-center gap-2">
@@ -569,17 +569,17 @@ export default function CreatePreJobWorkReturnView() {
         </div>
 
         {/* Main Workspace + Footer wrapped together */}
-        <div className="relative overflow-x-clip flex-1 flex flex-col gap-3">
+        <div className="relative min-h-0 overflow-x-clip flex-1 flex flex-col gap-3">
           {/* Return Material Detail. */}
-          <div className={`${panel} p-3 sm:p-4 flex flex-col gap-3 flex-1`}>
+          <div className={`${panel} min-h-0 p-3 sm:p-4 flex flex-col gap-3 flex-1`}>
             <h2 className="text-xs sm:text-sm font-bold text-[#111827] dark:text-white">
               Return Material Detail.
             </h2>
 
-            <div className="rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto flex-1">
-              <table className="w-full min-w-[1160px] text-xs border-collapse">
-                <thead>
-                  <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+            <div className="rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-auto flex-1 min-h-0">
+              <table className="w-full min-w-[1160px] text-sm border-collapse">
+                <thead className="sticky top-0 z-10">
+                  <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                     <th className="px-2.5 py-2.5 text-center w-10">No.</th>
                     <th className="px-2.5 py-2.5 text-left w-56">
                       Design &amp; Material Name.
@@ -841,7 +841,7 @@ export default function CreatePreJobWorkReturnView() {
 
           {/* Footer Bar */}
           <div
-            className={`${panel} p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3`}
+            className={`${panel} shrink-0 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3`}
           >
             <div className="flex flex-wrap items-center gap-3 flex-1">
               <div className="flex items-center gap-2">

@@ -416,10 +416,10 @@ export default function CreateMillProcessDebitNoteView() {
 
   return (
     <DashboardLayout title="Debit Note [ Mill Process ]">
-      <div className="min-h-[calc(100vh-116px)] flex flex-col gap-3 pb-2">
+      <div className="h-[calc(100dvh-140px)] min-h-0 flex flex-col gap-3 overflow-hidden">
         {/* Header Card */}
         <div
-          className={`${panel} px-4 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3`}
+          className={`${panel} shrink-0 px-4 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3`}
         >
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
@@ -464,7 +464,7 @@ export default function CreateMillProcessDebitNoteView() {
 
         {/* Sub-header Bar */}
         <div
-          className={`${panel} px-4 py-2.5 flex flex-wrap items-center justify-between gap-3`}
+          className={`${panel} shrink-0 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3`}
         >
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700 dark:text-slate-200">
             <div className="flex items-center gap-2">
@@ -535,13 +535,13 @@ export default function CreateMillProcessDebitNoteView() {
             Loading form data...
           </div>
         ) : (
-          <div className="relative overflow-x-clip flex-1 flex flex-col gap-3">
+          <div className="relative overflow-x-clip flex-1 min-h-0 flex flex-col gap-3">
             {/* Main Table Card */}
-            <div className={`${panel} overflow-hidden flex-1 flex flex-col`}>
-              <div className="overflow-x-auto flex-1">
-                <table className="w-full min-w-[1060px] text-xs border-collapse">
+            <div className={`${panel} overflow-hidden flex-1 min-h-0 flex flex-col`}>
+              <div className="overflow-auto flex-1 min-h-0">
+                <table className="w-full min-w-[1180px] text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                    <tr className="sticky top-0 z-10 bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-left w-10">No.</th>
                       <th className="py-2.5 px-2.5 text-left w-52">Materials.</th>
                       <th className="py-2.5 px-2.5 text-left w-40">Process Name.</th>
@@ -659,7 +659,7 @@ export default function CreateMillProcessDebitNoteView() {
               </div>
 
               {/* Totals Summary inside Card */}
-              <div className="border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3 flex flex-wrap items-end justify-between gap-4 bg-[#FAF8F3]/60 dark:bg-[#0B0F1A]/60">
+              <div className="shrink-0 border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3 flex flex-wrap items-end justify-between gap-4 bg-[#FAF8F3]/60 dark:bg-[#0B0F1A]/60">
                 <button
                   type="button"
                   onClick={() => setItems((prev) => [...prev, makeEmptyItem()])}
@@ -731,7 +731,7 @@ export default function CreateMillProcessDebitNoteView() {
 
             {/* Footer Bar */}
             <div
-              className={`${panel} px-4 py-3 flex flex-wrap items-center justify-between gap-3`}
+              className={`${panel} shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-3`}
             >
               <div className="flex flex-wrap items-center gap-3 flex-1 min-w-0">
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 flex-1 min-w-[240px]">

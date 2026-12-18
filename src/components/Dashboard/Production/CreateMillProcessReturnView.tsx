@@ -628,10 +628,10 @@ export default function CreateMillProcessReturnView() {
 
   return (
     <DashboardLayout title="Return [ Mill Process ]">
-      <div className="min-h-[calc(100vh-116px)] flex flex-col gap-3 pb-2">
+      <div className="h-[calc(100dvh-140px)] min-h-0 flex flex-col gap-3 overflow-hidden">
         {/* Header Card */}
         <div
-          className={`${panel} px-4 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3`}
+          className={`${panel} shrink-0 px-4 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3`}
         >
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
@@ -676,7 +676,7 @@ export default function CreateMillProcessReturnView() {
 
         {/* Sub-header Bar */}
         <div
-          className={`${panel} px-4 py-2.5 flex flex-wrap items-center justify-between gap-3`}
+          className={`${panel} shrink-0 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3`}
         >
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700 dark:text-slate-200">
             <label className="flex items-center gap-2">
@@ -716,19 +716,19 @@ export default function CreateMillProcessReturnView() {
             Loading form data...
           </div>
         ) : (
-          <div className="relative overflow-x-clip flex-1 flex flex-col gap-3">
+          <div className="relative overflow-x-clip flex-1 min-h-0 flex flex-col gap-3">
             {/* Return Material Detail Card */}
-            <div className={`${panel} overflow-hidden flex-1 flex flex-col`}>
-              <div className="px-4 py-3 border-b border-[#E7E0D2] dark:border-white/[0.08]">
+            <div className={`${panel} overflow-hidden flex-1 min-h-0 flex flex-col`}>
+              <div className="shrink-0 px-4 py-3 border-b border-[#E7E0D2] dark:border-white/[0.08]">
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   Return Material Detail.
                 </h2>
               </div>
 
-              <div className="overflow-x-auto flex-1">
-                <table className="w-full min-w-[1220px] text-xs border-collapse">
+              <div className="overflow-auto flex-1 min-h-0">
+                <table className="w-full min-w-[1320px] text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
                       <th className="py-2.5 px-2.5 text-left w-10">No.</th>
                       <th className="py-2.5 px-2.5 text-left w-48">
                         Design &amp; Material Name.

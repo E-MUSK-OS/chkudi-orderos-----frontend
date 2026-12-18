@@ -265,10 +265,10 @@ export default function MillProcessReturnView() {
 
   return (
     <DashboardLayout title="Return [ Mill Process ]">
-      <div className="space-y-4 pb-8">
+      <div className="flex flex-col gap-4 h-[calc(100dvh-140px)] min-h-[480px]">
         {/* Header */}
         <div
-          className={`${panel} px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3`}
+          className={`${panel} shrink-0 px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3`}
         >
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
@@ -296,17 +296,15 @@ export default function MillProcessReturnView() {
           </button>
         </div>
 
-        {/* Main Panel (no overflow-hidden so dropdowns never clip) */}
-        <div className={panel}>
-          {/* Filter Bar */}
-          <div className="px-4 py-3 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="w-9 h-9 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center">
+        {/* Filter Bar */}
+        <div className={`${panel} shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="w-11 h-11 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center">
                 <Filter className="w-4 h-4" />
               </span>
 
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <div className="relative flex-1 min-w-[130px]">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={skuFilter}
@@ -315,12 +313,12 @@ export default function MillProcessReturnView() {
                     setPage(1);
                   }}
                   placeholder="Design SKU"
-                  className="h-9 pl-8 pr-3 w-44 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-11 pl-9 pr-3.5 w-full rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
               </div>
 
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <div className="relative flex-1 min-w-[120px]">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={partyFilter}
@@ -329,12 +327,12 @@ export default function MillProcessReturnView() {
                     setPage(1);
                   }}
                   placeholder="Party"
-                  className="h-9 pl-8 pr-3 w-40 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-11 pl-9 pr-3.5 w-full rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
               </div>
 
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <div className="relative flex-1 min-w-[150px]">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={challanFilter}
@@ -343,11 +341,11 @@ export default function MillProcessReturnView() {
                     setPage(1);
                   }}
                   placeholder="Party Challan No"
-                  className="h-9 pl-8 pr-3 w-48 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-11 pl-9 pr-3.5 w-full rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
               </div>
 
-              <div className="w-52">
+              <div className="flex-1 min-w-[150px]">
                 <DateRangePicker
                   from={dateRange.start ?? undefined}
                   to={dateRange.end ?? undefined}
@@ -360,14 +358,14 @@ export default function MillProcessReturnView() {
                     setPage(1);
                   }}
                   placeholder="Date"
-                  triggerClassName="h-9 sm:h-9 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full px-3 py-0 text-xs border-[#E7E0D2] bg-[#FAF8F3] dark:border-white/[0.1] dark:bg-[#0B0F1A]"
+                  triggerClassName="h-11 sm:h-11 w-full min-w-0 rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-[#FAF8F3] dark:border-white/[0.1] dark:bg-[#0B0F1A]"
                 />
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={search}
@@ -376,7 +374,7 @@ export default function MillProcessReturnView() {
                     setPage(1);
                   }}
                   placeholder="Global search.."
-                  className="h-9 pl-8 pr-3 w-40 sm:w-44 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-11 pl-9 pr-3.5 w-44 sm:w-52 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
               </div>
 
@@ -384,7 +382,7 @@ export default function MillProcessReturnView() {
                 <button
                   type="button"
                   onClick={() => setColumnsOpen((o) => !o)}
-                  className="h-9 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition cursor-pointer"
+                  className="h-11 px-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition cursor-pointer"
                 >
                   <Columns3 className="w-3.5 h-3.5 text-[#E8C16D]" />
                   Columns
@@ -414,18 +412,19 @@ export default function MillProcessReturnView() {
                 type="button"
                 onClick={handleReset}
                 title="Reset filters & refresh"
-                className="w-9 h-9 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer"
+                className="w-11 h-11 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
             </div>
-          </div>
+        </div>
 
-          {/* Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[1260px] text-xs border-collapse">
+        {/* Table Card */}
+        <div className={`${panel} flex-1 min-h-0 flex flex-col overflow-hidden`}>
+          <div className="flex-1 min-h-0 overflow-auto">
+            <table className="w-full min-w-[1440px] text-sm border-collapse">
               <thead>
-                <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                   <th className="py-3 px-3 text-left w-10">No.</th>
                   <th className="py-3 px-2 text-center w-9">
                     <input
@@ -497,7 +496,7 @@ export default function MillProcessReturnView() {
                           <div className="font-bold text-slate-900 dark:text-white">
                             {row.mprNo}
                           </div>
-                          <div className="text-[10px] text-slate-500">
+                          <div className="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">
                             {fmtDate(row.returnDate)}
                           </div>
                         </td>
@@ -507,7 +506,7 @@ export default function MillProcessReturnView() {
                           {renderBullets(
                             (row.items || []).map((i) => i.designMaterial).filter(Boolean)
                           )}
-                          <div className="text-[10px] text-slate-500 mt-0.5">
+                          <div className="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">
                             Party. {row.partyName || "-"}
                           </div>
                         </td>
@@ -580,8 +579,8 @@ export default function MillProcessReturnView() {
                   ))
                 )}
               </tbody>
-              <tfoot>
-                <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-t border-[#E7E0D2] dark:border-white/[0.08] font-bold text-slate-900 dark:text-white">
+              <tfoot className="sticky bottom-0 z-10">
+                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] font-bold text-slate-900 dark:text-white">
                   <td
                     colSpan={2 + (visible.mprNo ? 1 : 0) + (visible.designSku ? 1 : 0)}
                     className="py-2.5 px-3"
@@ -627,7 +626,7 @@ export default function MillProcessReturnView() {
               setPageSize(n);
               setPage(1);
             }}
-            className="border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3"
+            className="shrink-0 border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3"
           />
         </div>
       </div>

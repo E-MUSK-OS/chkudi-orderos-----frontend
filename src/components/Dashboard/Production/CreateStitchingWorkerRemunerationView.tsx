@@ -547,10 +547,10 @@ export default function CreateStitchingWorkerRemunerationView({
               <thead>
                 <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08]">
                   <th className="sticky left-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] border-r border-[#E7E0D2] dark:border-white/[0.08] p-3 text-left min-w-[165px] align-top">
-                    <div className="text-[11px] font-extrabold text-[#6A4D1D] dark:text-[#E8C16D] uppercase">
+                    <div className="text-sm font-extrabold text-[#6A4D1D] dark:text-[#E8C16D] uppercase">
                       BUNDLE DETAILS
                     </div>
-                    <div className="flex items-center justify-between text-[10px] text-slate-400 mt-3">
+                    <div className="flex items-center justify-between text-sm text-slate-400 mt-3">
                       <span>BUNDLE NO.</span>
                       <span>QTY</span>
                     </div>
@@ -562,7 +562,7 @@ export default function CreateStitchingWorkerRemunerationView({
                       className="border-r border-[#E7E0D2] dark:border-white/[0.08] p-3 min-w-[340px] align-top font-normal"
                     >
                       <div className="flex items-center justify-center gap-2 mb-2.5">
-                        <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#0A0E1A] dark:text-white">
+                        <span className="inline-flex items-center gap-1 text-sm font-extrabold text-[#0A0E1A] dark:text-white">
                           <TrendingUp className="w-3.5 h-3.5 text-sky-400" />
                           <span>{proc.processName}</span>
                         </span>
@@ -576,18 +576,18 @@ export default function CreateStitchingWorkerRemunerationView({
                             onChange={(e) =>
                               updateProcessRate(pIdx, Number(e.target.value || 0))
                             }
-                            className="w-12 bg-transparent text-center text-xs font-bold outline-none"
+                            className="w-12 bg-transparent text-center text-sm font-bold outline-none"
                           />
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-12 gap-2 text-[10px] font-bold text-slate-400 uppercase px-1">
+                      <div className="grid grid-cols-12 gap-2 text-sm font-bold text-slate-400 uppercase px-1">
                         <div className="col-span-2">PAST QTY</div>
                         <div className="col-span-7 text-center">WORKER</div>
                         <div className="col-span-3 text-right pr-8">QTY</div>
                       </div>
 
-                      <label className="mt-2 flex items-center justify-center gap-1.5 text-[10px] font-bold text-slate-500 dark:text-slate-300 cursor-pointer">
+                      <label className="mt-2 flex items-center justify-center gap-1.5 text-sm font-bold text-slate-500 dark:text-slate-300 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={Boolean(applyAllBundles[proc.processName])}

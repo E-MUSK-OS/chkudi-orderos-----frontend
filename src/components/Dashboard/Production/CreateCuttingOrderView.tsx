@@ -577,7 +577,7 @@ export default function CreateCuttingOrderView() {
                 <div className="w-full overflow-x-auto custom-scrollbar rounded-xl border border-[#E7E0D2] dark:border-white/[0.08]">
                   <table className="w-full text-left border-collapse text-xs font-sans">
                     <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
  <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
  <th className="py-2.5 sm:py-3 px-2.5 text-left">Size.</th>
  <th className="py-2.5 sm:py-3 px-2.5 text-left">Target.</th>
@@ -683,7 +683,7 @@ export default function CreateCuttingOrderView() {
                   <div className="overflow-x-auto flex-1">
                     <table className="w-full text-xs text-left font-sans">
                       <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.06] text-[#8E6518] dark:text-[#E8C16D] text-xs sm:text-sm font-bold font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.06] text-[#8E6518] dark:text-[#E8C16D] text-sm font-bold font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
  <th className="py-2.5 sm:py-3 px-3 text-left">Size</th>
  <th className="py-2.5 sm:py-3 px-3 text-left">Target</th>
  <th className="py-2.5 sm:py-3 px-3 text-left">Past</th>
@@ -852,7 +852,7 @@ export default function CreateCuttingOrderView() {
             <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
               <table className="w-full text-left border-collapse min-w-[960px] font-sans">
                 <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
  <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
  <th className="py-2.5 sm:py-3 px-3 min-w-[220px] text-left">Material SKU.</th>
  <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Order Qty.</th>
@@ -1267,7 +1267,7 @@ export default function CreateCuttingOrderView() {
                     <div className="max-h-60 overflow-y-auto custom-scrollbar">
                       <table className="w-full text-left border-collapse text-xs font-sans">
                         <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
  <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
  <th className="py-2.5 sm:py-3 px-2 w-8 text-left">
  <input

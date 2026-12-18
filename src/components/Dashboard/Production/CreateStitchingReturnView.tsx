@@ -660,10 +660,10 @@ export default function CreateStitchingReturnView() {
   };
 
   return (
-    <DashboardLayout title="Return [ Stitching ]">
-      <div className="space-y-4">
+    <DashboardLayout fitViewport title="Return [ Stitching ]">
+      <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden">
         {/* Top Header */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
               <Undo2 className="w-4 h-4" />
@@ -700,7 +700,7 @@ export default function CreateStitchingReturnView() {
         </section>
 
         {/* Sub-header Bar with Product & Party Summary Chip */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-end gap-2.5">
+        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-end gap-2.5">
 
           {/* Summary Chip — toggles Party Details drawer */}
           <button
@@ -771,20 +771,18 @@ export default function CreateStitchingReturnView() {
 
         {/* Main Workspace + Slide-out Drawer */}
         <div
-          className={`relative min-w-0 w-full overflow-x-clip ${
-            drawerOpen ? "min-h-[calc(100vh-235px)] sm:min-h-[580px]" : ""
-          }`}
+          className="relative flex-1 min-h-0 min-w-0 w-full overflow-hidden"
         >
           {/* Main Size Details Table */}
-          <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 shadow-sm">
-            <div className="text-xs font-bold text-[#0A0E1A] dark:text-white mb-2.5">
+          <section className="h-full min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 shadow-sm">
+            <div className="shrink-0 text-xs font-bold text-[#0A0E1A] dark:text-white mb-2.5">
               Size Details.
             </div>
 
-            <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto">
+            <div className="flex-1 min-h-0 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-auto">
               <table className="w-full text-left border-collapse min-w-[920px]">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                  <tr className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                     <th className="py-2.5 px-3 w-12">No.</th>
                     <th className="py-2.5 px-3">Bundle No.</th>
                     <th className="py-2.5 px-3 text-right">Issue Qty.</th>
@@ -1066,7 +1064,7 @@ export default function CreateStitchingReturnView() {
                     <div className="max-h-60 overflow-y-auto custom-scrollbar">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                          <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
+                          <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
                             <th className="py-2 px-2.5 w-10">No.</th>
                             <th className="py-2 px-2 w-10">Select.</th>
                             <th className="py-2 px-2.5">Lot No.</th>
@@ -1141,7 +1139,7 @@ export default function CreateStitchingReturnView() {
         </div>
 
         {/* Bottom Footer Bar */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <div className="flex items-center gap-2">
               <span className="font-semibold text-slate-500 dark:text-slate-400">
@@ -1297,7 +1295,7 @@ export default function CreateStitchingReturnView() {
                 <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto">
                   <table className="w-full text-left border-collapse min-w-[740px]">
                     <thead>
-                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                         <th className="py-2.5 px-3 w-10">No.</th>
                         <th className="py-2.5 px-3">Bundle No.</th>
                         <th className="py-2.5 px-3 text-right">Issue Qty.</th>

@@ -493,8 +493,8 @@ export default function PreStitchingStatusView() {
   };
 
   return (
-    <DashboardLayout title="Status [ Pre Stitching - In House ]">
-      <div className="space-y-4 font-sans min-w-0 w-full">
+    <DashboardLayout fitViewport title="Status [ Pre Stitching - In House ]">
+      <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden font-sans min-w-0 w-full">
         {/* Header */}
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
@@ -750,7 +750,7 @@ export default function PreStitchingStatusView() {
 
           {/* Desktop (>= 1280px) */}
           <div className="hidden xl:flex flex-wrap items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
+            <div className="grid h-10 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
               <Filter className="w-4 h-4" />
             </div>
 
@@ -761,7 +761,7 @@ export default function PreStitchingStatusView() {
                 value={skuSearch}
                 onChange={(e) => setSkuSearch(e.target.value)}
                 placeholder="SKU."
-                className="h-9 w-full xl:w-40 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full xl:w-40 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -772,7 +772,7 @@ export default function PreStitchingStatusView() {
                 value={lotSearch}
                 onChange={(e) => setLotSearch(e.target.value)}
                 placeholder="Lot No."
-                className="h-9 w-full xl:w-36 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full xl:w-36 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -788,7 +788,7 @@ export default function PreStitchingStatusView() {
                   value={globalSearch}
                   onChange={(e) => setGlobalSearch(e.target.value)}
                   placeholder="Global search.."
-                  className="h-9 w-full xl:w-52 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="h-10 w-full xl:w-52 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
 
@@ -797,7 +797,7 @@ export default function PreStitchingStatusView() {
                   <button
                     type="button"
                     onClick={() => setColsMenuOpen((o) => !o)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-9 px-3 sm:px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer whitespace-nowrap"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-10 px-3 sm:px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer whitespace-nowrap"
                   >
                     <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
                     <span>Columns</span>
@@ -833,7 +833,7 @@ export default function PreStitchingStatusView() {
                   type="button"
                   onClick={() => setSettingsMenuOpen((o) => !o)}
                   title="Table Settings"
-                  className="grid h-9 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer shrink-0"
+                  className="grid h-10 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer shrink-0"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                 </button>
@@ -908,7 +908,7 @@ export default function PreStitchingStatusView() {
                 type="button"
                 onClick={handleResetFilters}
                 title="Refresh / Reset"
-                className="grid h-9 w-9 place-items-center rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-500/20 cursor-pointer shrink-0"
+                className="grid h-10 w-9 place-items-center rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-500/20 cursor-pointer shrink-0"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
@@ -919,8 +919,8 @@ export default function PreStitchingStatusView() {
         </section>
 
         {/* Table / Grid */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
-          <div className="overflow-x-auto">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 overflow-auto">
             {displayMode === "grid" ? (
               <div className="p-4">
                 {loading ? (
@@ -1212,9 +1212,9 @@ export default function PreStitchingStatusView() {
                 )}
               </div>
             ) : viewMode === "lot" ? (
-              <table className="w-full text-left border-collapse min-w-[1050px]">
+              <table className="w-full text-left border-collapse min-w-[1050px] text-sm">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider whitespace-nowrap">
+                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider whitespace-nowrap">
                     <th className="py-3 px-3.5 w-12">No.</th>
                     {visibleCols.image && <th className="py-3 px-2 w-12" />}
                     {visibleCols.sku && (
@@ -1530,9 +1530,9 @@ export default function PreStitchingStatusView() {
                 )}
               </table>
             ) : (
-              <table className="w-full text-left border-collapse min-w-[900px]">
+              <table className="w-full text-left border-collapse min-w-[900px] text-sm">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider whitespace-nowrap">
+                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider whitespace-nowrap">
                     <th className="py-3 px-3.5 w-12">No.</th>
                     <th className="py-3 px-3">Party Name</th>
                     <th className="py-3 px-3 text-right">Lots</th>

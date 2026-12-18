@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   ClipboardList,
   Eye,
-  Plus,
   Receipt,
   Save,
   Trash2,
@@ -83,23 +82,6 @@ function fmtMoney(n: number | undefined | null): string {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-}
-
-function makeEmptyItem(): MPIItemRow {
-  return {
-    id: `mpi-item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    returnId: null,
-    mprNo: "",
-    designMaterial: "",
-    materialName: "",
-    processName: "Mill Process",
-    hsnCode: "",
-    partyChallanNo: "",
-    qty: 0,
-    processRate: 0,
-    amt: 0,
-    unit: "Mtr",
-  };
 }
 
 export default function CreateMillProcessInvoiceView() {
@@ -440,10 +422,10 @@ export default function CreateMillProcessInvoiceView() {
 
   return (
     <DashboardLayout title="Invoice [ Mill Process ]">
-      <div className="min-h-[calc(100vh-116px)] flex flex-col gap-3 pb-2">
+      <div className="h-[calc(100dvh-140px)] min-h-0 flex flex-col gap-3 overflow-hidden">
         {/* Header Card */}
         <div
-          className={`${panel} px-4 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3`}
+          className={`${panel} shrink-0 px-4 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3`}
         >
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
@@ -488,7 +470,7 @@ export default function CreateMillProcessInvoiceView() {
 
         {/* Sub-header Bar */}
         <div
-          className={`${panel} px-4 py-2.5 flex flex-wrap items-center justify-between gap-3`}
+          className={`${panel} shrink-0 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3`}
         >
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700 dark:text-slate-200">
             <div className="flex items-center gap-2">
@@ -545,13 +527,13 @@ export default function CreateMillProcessInvoiceView() {
             Loading form data...
           </div>
         ) : (
-          <div className="relative overflow-x-clip flex-1 flex flex-col gap-3">
+          <div className="relative overflow-x-clip flex-1 min-h-0 flex flex-col gap-3">
             {/* Main Items Card */}
-            <div className={`${panel} overflow-hidden flex-1 flex flex-col`}>
-              <div className="overflow-x-auto flex-1">
-                <table className="w-full min-w-[1040px] text-xs border-collapse">
+            <div className={`${panel} overflow-hidden flex-1 min-h-0 flex flex-col`}>
+              <div className="overflow-auto flex-1 min-h-0">
+                <table className="w-full min-w-[1180px] text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                    <tr className="sticky top-0 z-10 bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-left w-10">No.</th>
                       <th className="py-2.5 px-2.5 text-left w-48">Design Material.</th>
                       <th className="py-2.5 px-2.5 text-left w-44">Material Name.</th>
@@ -690,16 +672,7 @@ export default function CreateMillProcessInvoiceView() {
               </div>
 
               {/* Totals Summary inside Card */}
-              <div className="border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3 flex flex-wrap items-end justify-between gap-4 bg-[#FAF8F3]/60 dark:bg-[#0B0F1A]/60">
-                <button
-                  type="button"
-                  onClick={() => setItems((prev) => [...prev, makeEmptyItem()])}
-                  className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border border-[#F4D37C]/50 bg-[#F4D37C]/15 text-[#8C6D1F] dark:text-[#F4D37C] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] text-xs font-semibold transition cursor-pointer"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  Add
-                </button>
-
+              <div className="shrink-0 border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3 flex flex-wrap items-end justify-end gap-4 bg-[#FAF8F3]/60 dark:bg-[#0B0F1A]/60">
                 <div className="w-full sm:w-80 space-y-1.5 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-700 dark:text-slate-300">
@@ -762,7 +735,7 @@ export default function CreateMillProcessInvoiceView() {
 
             {/* Footer Bar */}
             <div
-              className={`${panel} px-4 py-3 flex flex-wrap items-center justify-between gap-3`}
+              className={`${panel} shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-3`}
             >
               <div className="flex flex-wrap items-center gap-3 flex-1 min-w-0">
                 <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">

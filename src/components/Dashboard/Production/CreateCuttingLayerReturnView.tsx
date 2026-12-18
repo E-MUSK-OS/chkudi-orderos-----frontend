@@ -848,7 +848,7 @@ export default function CreateCuttingLayerReturnView() {
               {isEditing ? (
                 <table className="w-full text-left border-collapse min-w-[1220px] font-sans">
                   <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
  <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
  <th className="py-2.5 sm:py-3 px-2.5 w-20 text-left">Batch</th>
  <th className="py-2.5 sm:py-3 px-2.5 w-40 text-left">Received Date</th>
@@ -1125,7 +1125,7 @@ export default function CreateCuttingLayerReturnView() {
               ) : (
               <table className="w-full text-left border-collapse min-w-[1140px] font-sans">
                 <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
  <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
  <th className="py-2.5 sm:py-3 px-2.5 min-w-[190px] text-left">Material Name.</th>
  <th className="py-2.5 sm:py-3 px-2.5 w-20 text-left">Unit.</th>
@@ -1364,7 +1364,7 @@ export default function CreateCuttingLayerReturnView() {
             <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
               <table className="w-full text-left border-collapse min-w-[900px] font-sans">
                 <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
  <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
  <th className="py-2.5 sm:py-3 px-3 min-w-[200px] text-left">Material Name.</th>
  <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Issued Qty.</th>
@@ -2029,7 +2029,7 @@ export default function CreateCuttingLayerReturnView() {
                       <div className="overflow-x-auto rounded-xl border border-[#E7E0D2] dark:border-white/[0.08]">
                         <table className="w-full text-left border-collapse font-sans">
                           <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
  <th className="py-2.5 sm:py-3 px-3 text-left text-[#6A4D1D] dark:text-white">
  Production Target
  </th>

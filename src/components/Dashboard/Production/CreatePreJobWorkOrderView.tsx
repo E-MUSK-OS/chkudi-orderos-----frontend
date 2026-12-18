@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ClipboardList,
   Eye,
+  Layers,
   Plus,
   Save,
   Trash2,
@@ -378,13 +379,21 @@ export default function CreatePreJobWorkOrderView() {
 
   return (
     <DashboardLayout title="Order [ Pre Job Work ]">
-      <div className="flex flex-col gap-3 min-h-[calc(100vh-110px)]">
+      <div className="flex h-[calc(100dvh-140px)] min-h-0 flex-col gap-3 overflow-hidden">
         {/* Top Header */}
-        <div className={`${panel} px-4 py-3 flex flex-wrap items-center justify-between gap-3`}>
+        <div className={`${panel} shrink-0 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3`}>
           <div className="flex items-center gap-3">
-            <h1 className="text-base sm:text-lg font-bold text-[#111827] dark:text-white">
-              Order [ Pre Job Work ]
-            </h1>
+            <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
+              <Layers className="w-5 h-5" />
+            </div>
+            <div>
+              <h1 className="text-base sm:text-lg font-bold text-[#111827] dark:text-white leading-tight">
+                {isEdit ? "Edit " : ""}Order [ Pre Job Work ]
+              </h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Manage Pre Job Work
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -412,7 +421,7 @@ export default function CreatePreJobWorkOrderView() {
         </div>
 
         {/* Sub-header */}
-        <div className={`${panel} px-4 py-2.5 flex flex-wrap items-center justify-between gap-3`}>
+        <div className={`${panel} shrink-0 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3`}>
           <div className="flex items-center gap-2.5 text-xs font-bold text-slate-700 dark:text-slate-200">
             <span className="whitespace-nowrap">Job Work Process</span>
             <div className="w-44">
@@ -439,19 +448,21 @@ export default function CreatePreJobWorkOrderView() {
         </div>
 
         {/* Main Workspace + Footer wrapped together so inline Party Details drawer spans full height */}
-        <div className="relative overflow-x-clip flex-1 flex flex-col gap-3">
+        <div className="relative min-h-0 overflow-x-clip flex-1 flex flex-col gap-3">
           {/* Design Material order. */}
-          <div className={`${panel} p-3 sm:p-4 flex flex-col gap-3 flex-1`}>
+          <div className={`${panel} min-h-0 p-3 sm:p-4 flex flex-col gap-3 flex-1`}>
             <div className="flex items-center justify-between">
               <h2 className="text-xs sm:text-sm font-bold text-[#111827] dark:text-white">
                 Design Material order.
               </h2>
             </div>
 
-            <div className="rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto flex-1">
-              <table className="w-full min-w-[1050px] text-xs border-collapse">
-                <thead>
-                  <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+            <div
+              className={`rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto ${loading || items.length === 0 ? "overflow-y-hidden" : "overflow-y-auto"} flex-1 min-h-0`}
+            >
+              <table className="w-full min-w-[1050px] text-sm border-collapse">
+                <thead className="sticky top-0 z-10">
+                  <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                     <th className="px-2.5 py-2.5 text-center w-12">
                       No.
                     </th>
@@ -497,7 +508,7 @@ export default function CreatePreJobWorkOrderView() {
                     </tr>
                   ) : items.length === 0 ? (
                     <tr>
-                      <td colSpan={11} className="px-4 py-12 text-center">
+                      <td colSpan={11} className="px-4 py-6 text-center">
                         <div className="flex flex-col items-center justify-center gap-2 text-[#6B7280] dark:text-[#9CA3AF]">
                           <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center">
                             <ClipboardList className="w-5 h-5" />
@@ -678,16 +689,16 @@ export default function CreatePreJobWorkOrderView() {
           </div>
 
           {/* Bottom 2-column grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div className="grid h-[min(28vh,240px)] min-h-0 shrink-0 grid-cols-1 gap-3 lg:grid-cols-2">
             {/* Material Consumption Detail. */}
-            <div className={`${panel} p-3 sm:p-4 space-y-2.5`}>
+            <div className={`${panel} flex min-h-0 min-w-0 flex-col p-3 sm:p-4 space-y-2.5`}>
               <h2 className="text-xs sm:text-sm font-bold text-[#111827] dark:text-white">
                 Material Consumption Detail.
               </h2>
-              <div className="rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto">
-                <table className="w-full text-xs border-collapse">
+              <div className="min-h-0 flex-1 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-auto">
+                <table className="w-full text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-[11px] uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                    <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
                       <th className="px-2.5 py-2 text-center font-semibold w-10">
                         No.
                       </th>
@@ -759,14 +770,14 @@ export default function CreatePreJobWorkOrderView() {
             </div>
 
             {/* Required Material Estimate. */}
-            <div className={`${panel} p-3 sm:p-4 space-y-2.5`}>
+            <div className={`${panel} flex min-h-0 min-w-0 flex-col p-3 sm:p-4 space-y-2.5`}>
               <h2 className="text-xs sm:text-sm font-bold text-[#111827] dark:text-white">
                 Required Material Estimate.
               </h2>
-              <div className="rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto">
-                <table className="w-full text-xs border-collapse">
+              <div className="min-h-0 flex-1 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-auto">
+                <table className="w-full text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-[11px] uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                    <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
                       <th className="px-2.5 py-2 text-center font-semibold w-10">
                         No.
                       </th>
@@ -828,7 +839,7 @@ export default function CreatePreJobWorkOrderView() {
           </div>
 
           {/* Footer Bar */}
-          <div className={`${panel} p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3`}>
+          <div className={`${panel} shrink-0 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3`}>
             <div className="flex flex-wrap items-center gap-3 flex-1">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-[#111827] dark:text-[#D1D5DB]">

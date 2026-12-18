@@ -234,10 +234,10 @@ export default function PreFinishingIssueView() {
   );
 
   return (
-    <DashboardLayout title="Issue [ Pre Finishing ]">
-      <div className="space-y-4 font-sans min-w-0 w-full">
+    <DashboardLayout fitViewport title="Issue [ Pre Finishing ]">
+      <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden font-sans min-w-0 w-full">
         {/* Header Card */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
+        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
@@ -276,7 +276,7 @@ export default function PreFinishingIssueView() {
         </section>
 
         {/* Filter Card */}
-        <section className="relative rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-3.5 shadow-sm">
+        <section className="relative shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-3.5 shadow-sm">
           {/* Mobile / Tablet (< 1280px) */}
           <div className="xl:hidden space-y-2.5">
             <div className="relative flex flex-wrap items-center gap-2">
@@ -388,11 +388,11 @@ export default function PreFinishingIssueView() {
         </section>
 
         {/* Table Card */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
-          <div className="overflow-x-auto custom-scrollbar">
+        <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm">
+          <div className="min-h-0 flex-1 overflow-auto custom-scrollbar">
             <table className="w-full text-left border-collapse min-w-[1100px]">
               <thead>
-                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider whitespace-nowrap">
+                <tr className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider whitespace-nowrap">
                   <th className="py-3 px-3.5 w-14">No.</th>
                   {visibleCols.PfiNo && <th className="py-3 px-3.5">PFI No.</th>}
                   {visibleCols.LotProduct && <th className="py-3 px-3.5">Lot No. & Product SKU.</th>}
@@ -530,7 +530,7 @@ export default function PreFinishingIssueView() {
             variant="theme"
             onPageChange={setCurrentPage}
             onPageSizeChange={(n: number) => { setRowsPerPage(n); setCurrentPage(1); }}
-            className="px-3 sm:px-6 py-3 border-t border-[#E7E0D2]/70 dark:border-white/[0.08] bg-[#FEFAEE]/40 dark:bg-[#080B11]/40"
+            className="shrink-0 px-3 sm:px-6 py-3 border-t border-[#E7E0D2]/70 dark:border-white/[0.08] bg-[#FEFAEE]/40 dark:bg-[#080B11]/40"
           />
         </section>
       </div>

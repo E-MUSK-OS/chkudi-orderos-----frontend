@@ -308,8 +308,8 @@ export default function StitchingReturnDeskView() {
   };
 
   return (
-    <DashboardLayout title="Return Desk [ Stitching ]">
-      <div className="min-h-[calc(100vh-5.5rem)] flex flex-col gap-3.5">
+    <DashboardLayout fitViewport title="Return Desk [ Stitching ]">
+      <div className="h-full min-h-0 flex flex-col gap-3.5 overflow-hidden">
         {/* Top Bar */}
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-[#0A0E1A] dark:text-white">
@@ -441,10 +441,10 @@ export default function StitchingReturnDeskView() {
                 </div>
 
                 {/* Viewing Table */}
-                <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto flex-1">
-                  <table className="w-full text-left border-collapse min-w-[820px]">
+                <div className="min-h-0 flex-1 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-auto">
+                  <table className="w-full text-left border-collapse min-w-[820px] text-sm">
                     <thead>
-                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                         <th className="py-2.5 px-3">Lot No.</th>
                         <th className="py-2.5 px-3">SKU</th>
                         <th className="py-2.5 px-3">Bundle</th>
@@ -456,7 +456,7 @@ export default function StitchingReturnDeskView() {
                         <th className="py-2.5 px-3">Remark</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-sm">
                       {viewingRecord.bundles.length === 0 ? (
                         <tr>
                           <td colSpan={9} className="py-12 text-center text-slate-400">
@@ -538,11 +538,11 @@ export default function StitchingReturnDeskView() {
                 </div>
               </div>
             ) : (
-              <div className="p-4 overflow-x-auto flex-1">
-                <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto">
-                  <table className="w-full text-left border-collapse min-w-[900px]">
+              <div className="min-h-0 flex-1 p-4 overflow-auto">
+                <div className="min-h-0 flex-1 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-auto">
+                  <table className="w-full text-left border-collapse min-w-[900px] text-sm">
                     <thead>
-                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase">
+                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase">
                         <th className="py-2.5 px-3 w-10">No.</th>
                         <th className="py-2.5 px-3">Lot No. &amp; Product SKU</th>
                         <th className="py-2.5 px-3">Party / Master</th>
@@ -555,7 +555,7 @@ export default function StitchingReturnDeskView() {
                         <th className="py-2.5 px-3 w-10" />
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-sm">
                       {scannedRows.map((row, idx) => (
                         <tr key={`${row.lotNo}-${row.bundleNo}`}>
                           <td className="py-2 px-3 text-slate-500">{idx + 1}</td>
@@ -710,7 +710,7 @@ export default function StitchingReturnDeskView() {
               <div className="flex-1 overflow-y-auto custom-scrollbar">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
+                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
                       <th className="py-2 px-3">Lot No.</th>
                       <th className="py-2 px-3">SPR No.</th>
                       <th className="py-2 px-3 text-right">Received</th>

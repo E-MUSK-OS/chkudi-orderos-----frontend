@@ -337,8 +337,8 @@ export default function CuttingReturnView() {
     : null;
 
   return (
-    <DashboardLayout title="Return [ Cutting ]">
-      <div className="space-y-4 font-sans min-w-0 w-full">
+    <DashboardLayout fitViewport title="Return [ Cutting ]">
+      <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden font-sans min-w-0 w-full">
         {/* Header */}
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -934,11 +934,11 @@ export default function CuttingReturnView() {
         </section>
 
         {/* Table */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
-          <div className="w-full overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse min-w-[1040px] font-sans">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 w-full overflow-auto custom-scrollbar">
+            <table className="w-full text-left border-collapse min-w-[1040px] font-sans text-sm">
               <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] tracking-wider whitespace-nowrap">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] tracking-wider whitespace-nowrap">
  <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
  {visibleCols.CprNo && <th className="py-2.5 sm:py-3 px-3 text-left">CPR No.</th>}
  {visibleCols.LotProduct && (
@@ -980,7 +980,7 @@ export default function CuttingReturnView() {
  </tr>
  </thead>
 
-              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-sm bg-white dark:bg-[#0F1626]">
                 {loading ? (
                   <tr>
                     <td

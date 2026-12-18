@@ -614,7 +614,7 @@ export default function CreatePreFinishingIssueView() {
               <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
                 <table className="w-full text-left border-collapse min-w-[820px]">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-center w-12">No.</th>
                       <th className="py-2.5 px-2.5 w-10 text-center">
                         <input
@@ -704,7 +704,7 @@ export default function CreatePreFinishingIssueView() {
                   </tbody>
 
                   <tfoot>
-                    <tr className="bg-[#FEFAEE]/70 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold text-[#0A0E1A] dark:text-white">
+                    <tr className="bg-[#FEFAEE]/70 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-sm font-bold text-[#0A0E1A] dark:text-white">
                       <td colSpan={5} className="py-2 px-3 text-right text-slate-500">Sum.</td>
                       <td className="py-2 px-3 text-right font-mono text-[#B88728] dark:text-[#E8C16D]">
                         {totalQty.toFixed(2)}
@@ -723,7 +723,7 @@ export default function CreatePreFinishingIssueView() {
               <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
                 <table className="w-full text-left border-collapse min-w-[1000px]">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-center w-12">No.</th>
                       <th className="py-2.5 px-3">Material SKU.</th>
                       <th className="py-2.5 px-3 text-right">Width.</th>

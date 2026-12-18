@@ -446,8 +446,8 @@ export default function CuttingStatusView() {
   };
 
   return (
-    <DashboardLayout title="Status [ Cutting - In House ]">
-      <div className="space-y-4 font-sans min-w-0 w-full">
+    <DashboardLayout fitViewport title="Status [ Cutting - In House ]">
+      <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden font-sans min-w-0 w-full">
         {/* Header */}
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -470,7 +470,7 @@ export default function CuttingStatusView() {
               <button
                 type="button"
                 onClick={handleDownloadExcel}
-                className="col-span-2 md:col-span-1 inline-flex items-center justify-center gap-1.5 h-10 md:h-9 lg:h-10 xl:h-11 px-2.5 lg:px-3 xl:px-4 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-xs xl:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer whitespace-nowrap w-full md:w-auto shrink-0"
+                className="col-span-2 md:col-span-1 inline-flex items-center justify-center gap-1.5 h-10 md:h-10 lg:h-10 xl:h-11 px-2.5 lg:px-3 xl:px-4 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-xs xl:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer whitespace-nowrap w-full md:w-auto shrink-0"
               >
                 <Download className="h-3.5 w-3.5 xl:h-4 xl:w-4 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
                 <span>Download</span>
@@ -479,7 +479,7 @@ export default function CuttingStatusView() {
               <button
                 type="button"
                 onClick={() => setViewMode("lot")}
-                className={`inline-flex items-center justify-center gap-1.5 h-10 md:h-9 lg:h-10 xl:h-11 px-2.5 lg:px-3 xl:px-3.5 rounded-2xl border text-xs font-bold cursor-pointer transition-all whitespace-nowrap w-full md:w-auto shrink-0 ${
+                className={`inline-flex items-center justify-center gap-1.5 h-10 md:h-10 lg:h-10 xl:h-11 px-2.5 lg:px-3 xl:px-3.5 rounded-2xl border text-xs font-bold cursor-pointer transition-all whitespace-nowrap w-full md:w-auto shrink-0 ${
                   viewMode === "lot"
                     ? "bg-[#E8C16D] border-[#E8C16D] text-[#0A0E1A] shadow-xs"
                     : "border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:border-[#E8C16D]"
@@ -492,7 +492,7 @@ export default function CuttingStatusView() {
               <button
                 type="button"
                 onClick={() => setViewMode("master")}
-                className={`inline-flex items-center justify-center gap-1.5 h-10 md:h-9 lg:h-10 xl:h-11 px-2.5 lg:px-3 xl:px-3.5 rounded-2xl border text-xs font-bold cursor-pointer transition-all whitespace-nowrap w-full md:w-auto shrink-0 ${
+                className={`inline-flex items-center justify-center gap-1.5 h-10 md:h-10 lg:h-10 xl:h-11 px-2.5 lg:px-3 xl:px-3.5 rounded-2xl border text-xs font-bold cursor-pointer transition-all whitespace-nowrap w-full md:w-auto shrink-0 ${
                   viewMode === "master"
                     ? "bg-[#E8C16D] border-[#E8C16D] text-[#0A0E1A] shadow-xs"
                     : "border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-600 dark:text-slate-300 hover:border-[#E8C16D]"
@@ -732,8 +732,8 @@ export default function CuttingStatusView() {
         </section>
 
         {/* Table */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
-          <div className="overflow-x-auto">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 overflow-auto">
             {displayMode === "grid" ? (
               <div className="p-4">
                 {loading ? (
@@ -989,9 +989,9 @@ export default function CuttingStatusView() {
                 )}
               </div>
             ) : viewMode === "lot" ? (
-              <table className="w-full text-left border-collapse text-xs font-sans">
+              <table className="w-full text-left border-collapse font-sans text-sm">
                 <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[10.5px] font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] leading-tight text-xs sm:text-sm">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] leading-tight text-sm">
  <th className="py-2.5 sm:py-3 px-2 text-left w-10">No.</th>
  {visibleCols.sku && (
  <th className="py-2.5 sm:py-3 px-2 text-left">Product SKU</th>
@@ -1067,7 +1067,7 @@ export default function CuttingStatusView() {
  )}
  </tr>
  </thead>
-                <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
+                <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-sm">
                   {loading ? (
                     <tr>
                       <td
@@ -1344,9 +1344,9 @@ export default function CuttingStatusView() {
               </table>
             ) : (
               /* Master Wise Table */
-              <table className="w-full text-left border-collapse text-xs font-sans">
+              <table className="w-full text-left border-collapse font-sans text-sm">
                 <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] whitespace-nowrap">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] whitespace-nowrap">
  <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
  <th className="py-2.5 sm:py-3 px-3 text-left">Master / Party Name</th>
  <th className="py-2.5 sm:py-3 px-3 text-left">Total Lots</th>
@@ -1365,7 +1365,7 @@ export default function CuttingStatusView() {
  </th>
  </tr>
  </thead>
-                <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
+                <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-sm">
                   {loading ? (
                     <tr>
                       <td

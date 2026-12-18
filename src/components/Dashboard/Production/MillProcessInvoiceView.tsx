@@ -294,10 +294,10 @@ export default function MillProcessInvoiceView() {
 
   return (
     <DashboardLayout title="Invoice [ Mill Process ]">
-      <div className="space-y-4 pb-8">
+      <div className="flex flex-col gap-4 h-[calc(100dvh-140px)] min-h-0">
         {/* Header */}
         <div
-          className={`${panel} px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3`}
+          className={`${panel} shrink-0 px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3`}
         >
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
@@ -325,17 +325,15 @@ export default function MillProcessInvoiceView() {
           </button>
         </div>
 
-        {/* Main Panel (no overflow-hidden so dropdowns never clip) */}
-        <div className={panel}>
-          {/* Filter Bar */}
-          <div className="px-4 py-3 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="w-9 h-9 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center">
+        {/* Filter Bar */}
+        <div className={`${panel} shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="w-11 h-11 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center">
                 <Filter className="w-4 h-4" />
               </span>
 
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <div className="relative w-36 shrink-0">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={billNoFilter}
@@ -344,12 +342,12 @@ export default function MillProcessInvoiceView() {
                     setPage(1);
                   }}
                   placeholder="Party Bill No"
-                  className="h-9 pl-8 pr-3 w-36 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-11 pl-9 pr-3.5 w-full rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
               </div>
 
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <div className="relative w-40 shrink-0">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={challanFilter}
@@ -358,12 +356,12 @@ export default function MillProcessInvoiceView() {
                     setPage(1);
                   }}
                   placeholder="Party Challan No"
-                  className="h-9 pl-8 pr-3 w-40 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-11 pl-9 pr-3.5 w-full rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
               </div>
 
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <div className="relative w-32 shrink-0">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={partyFilter}
@@ -372,7 +370,7 @@ export default function MillProcessInvoiceView() {
                     setPage(1);
                   }}
                   placeholder="Party"
-                  className="h-9 pl-8 pr-3 w-32 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-11 pl-9 pr-3.5 w-full rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
               </div>
 
@@ -390,7 +388,7 @@ export default function MillProcessInvoiceView() {
                 ]}
                 usePortal
                 className="w-36 shrink-0"
-                buttonClassName="h-9 sm:h-9 w-full justify-between rounded-full border-[#E7E0D2] bg-[#FAF8F3] px-3 text-xs font-semibold whitespace-nowrap dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white"
+                buttonClassName="h-11 sm:h-11 w-full justify-between rounded-full border-[#E7E0D2] bg-[#FAF8F3] px-3.5 text-xs font-semibold whitespace-nowrap dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white"
               />
 
               <ThemeSelectDropdown
@@ -407,10 +405,10 @@ export default function MillProcessInvoiceView() {
                 ]}
                 usePortal
                 className="w-32 shrink-0"
-                buttonClassName="h-9 sm:h-9 w-full justify-between rounded-full border-[#E7E0D2] bg-[#FAF8F3] px-3 text-xs font-semibold whitespace-nowrap dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white"
+                buttonClassName="h-11 sm:h-11 w-full justify-between rounded-full border-[#E7E0D2] bg-[#FAF8F3] px-3.5 text-xs font-semibold whitespace-nowrap dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white"
               />
 
-              <div className="w-40">
+              <div className="w-40 shrink-0">
                 <DateRangePicker
                   from={dateRange.start ?? undefined}
                   to={dateRange.end ?? undefined}
@@ -423,14 +421,14 @@ export default function MillProcessInvoiceView() {
                     setPage(1);
                   }}
                   placeholder="Select Date"
-                  triggerClassName="h-9 sm:h-9 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full px-3 py-0 text-xs border-[#E7E0D2] bg-[#FAF8F3] dark:border-white/[0.1] dark:bg-[#0B0F1A]"
+                  triggerClassName="h-11 sm:h-11 w-full min-w-0 rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-[#FAF8F3] dark:border-white/[0.1] dark:bg-[#0B0F1A]"
                 />
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={search}
@@ -439,7 +437,7 @@ export default function MillProcessInvoiceView() {
                     setPage(1);
                   }}
                   placeholder="Global search.."
-                  className="h-9 pl-8 pr-3 w-40 sm:w-44 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-11 pl-9 pr-3.5 w-44 sm:w-52 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
               </div>
 
@@ -447,7 +445,7 @@ export default function MillProcessInvoiceView() {
                 <button
                   type="button"
                   onClick={() => setColumnsOpen((o) => !o)}
-                  className="h-9 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition cursor-pointer"
+                  className="h-11 px-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition cursor-pointer"
                 >
                   <Columns3 className="w-3.5 h-3.5 text-[#E8C16D]" />
                   Columns
@@ -477,18 +475,19 @@ export default function MillProcessInvoiceView() {
                 type="button"
                 onClick={handleReset}
                 title="Reset filters & refresh"
-                className="w-9 h-9 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer"
+                className="w-11 h-11 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
             </div>
-          </div>
+        </div>
 
-          {/* Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[1440px] text-xs border-collapse">
-              <thead>
-                <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+        {/* Table Card */}
+        <div className={`${panel} flex-1 min-h-0 flex flex-col overflow-hidden`}>
+          <div className="flex-1 min-h-0 overflow-auto">
+            <table className="w-full min-w-[1440px] text-sm border-collapse">
+              <thead className="sticky top-0 z-10">
+                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                   <th className="py-3 px-3 text-left w-10">No.</th>
                   {visible.invoiceNo && <th className="py-3 px-3 text-left">Invoice No.</th>}
                   {visible.date && <th className="py-3 px-3 text-left">Date.</th>}
@@ -638,8 +637,8 @@ export default function MillProcessInvoiceView() {
                   ))
                 )}
               </tbody>
-              <tfoot>
-                <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-t border-[#E7E0D2] dark:border-white/[0.08] font-bold text-slate-900 dark:text-white">
+              <tfoot className="sticky bottom-0 z-10">
+                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] font-bold text-slate-900 dark:text-white">
                   <td
                     colSpan={
                       1 +
@@ -700,7 +699,7 @@ export default function MillProcessInvoiceView() {
               setPageSize(n);
               setPage(1);
             }}
-            className="border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3"
+            className="shrink-0 border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3"
           />
         </div>
       </div>

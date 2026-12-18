@@ -768,7 +768,7 @@ export default function CreateCuttingReturnView() {
               <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
                 <table className="w-full text-left border-collapse table-auto font-sans">
                   <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
  <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
  <th className="py-2.5 sm:py-3 px-2.5 w-10 text-left">
  <input
@@ -894,7 +894,7 @@ export default function CreateCuttingReturnView() {
                 <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
                   <table className="w-full text-left border-collapse min-w-[920px] font-sans">
                     <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
  <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
  <th className="py-2.5 sm:py-3 px-3 w-20 text-left">Size</th>
  <th className="py-2.5 sm:py-3 px-3 text-left">
@@ -1633,7 +1633,7 @@ export default function CreateCuttingReturnView() {
                       <div className="overflow-x-auto rounded-xl border border-[#E7E0D2] dark:border-white/[0.08]">
                         <table className="w-full text-left border-collapse font-sans">
                           <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
  <th className="py-2.5 sm:py-3 px-3 text-left text-[#6A4D1D] dark:text-white">
  Production Target
  </th>
