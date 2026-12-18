@@ -20,6 +20,8 @@ import {
 } from "../services/uploadExcel.service";
 import type { ProfileKey, SectionConfig } from "../constants/uploadExcel.constants";
 import { useUploadExcelFilters } from "../hooks/useUploadExcelFilters";
+import ExcelUploadProgressModal from "@/components/Dashboard/Products/ManageProducts/components/ExcelUploadProgressModal";
+import { useExcelUploadProgress } from "@/components/Dashboard/Products/ManageProducts/hooks/useExcelUploadProgress";
 
 interface ExcelAccordionSectionProps {
   profile: ProfileKey;
@@ -38,6 +40,7 @@ export default function ExcelAccordionSection({
   const [isDownloading, setIsDownloading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { getOptionsForFilterKey } = useUploadExcelFilters(profile);
+  const { progressState, runWithProgress } = useExcelUploadProgress();
 
   const availableFields = section.fields || [];
   const fixedFields = section.fixedFields || [];
@@ -127,11 +130,13 @@ export default function ExcelAccordionSection({
 
     try {
       setIsUploading(true);
-      const res = await handleUploadFile({
-        profile,
-        sectionId: section.id,
-        file,
-      });
+      const res = await runWithProgress(file.name, () =>
+        handleUploadFile({
+          profile,
+          sectionId: section.id,
+          file,
+        })
+      );
       if (res.success) {
         toast.success(res.message);
       } else {
@@ -147,7 +152,16 @@ export default function ExcelAccordionSection({
   };
 
   return (
-    <div className={cn(
+    <>
+      <ExcelUploadProgressModal
+        isOpen={progressState.isOpen}
+        progress={progressState.progress}
+        currentStage={progressState.currentStage}
+        fileName={progressState.fileName}
+        title={`Uploading ${section.title}`}
+        subtitle="Processing your Excel spreadsheet & syncing records in real-time."
+      />
+      <div className={cn(
         "rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm mb-3 sm:mb-3.5 transition-all hover:border-[#E8C16D]/40 dark:hover:border-white/[0.14]",
         activeDropdownKey
           ? "relative z-50 overflow-visible"
@@ -395,5 +409,6 @@ export default function ExcelAccordionSection({
         </div>
       )}
     </div>
+    </>
   );
 }

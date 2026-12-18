@@ -19,6 +19,7 @@ import type { AsinImportItem } from "./types/asinImport.types";
 import type { MyntraImportItem } from "./types/myntraImport.types";
 import type { FlipkartImportItem } from "./types/flipkartImport.types";
 import DeleteProductModal from "./components/DeleteProductModal";
+import ExcelUploadProgressModal from "./components/ExcelUploadProgressModal";
 import ProductPagination from "./components/ProductPagination";
 import ProductModal from "./components/ProductModal";
 import {
@@ -29,6 +30,7 @@ import {
   useUpdateProductStatus,
   useImportProductsExcel,
 } from "./hooks/useProducts";
+import { useExcelUploadProgress } from "./hooks/useExcelUploadProgress";
 import {
   useAsinImports,
   useImportAsinExcel,
@@ -99,6 +101,7 @@ const ManageProducts = () => {
   const updateProductStatusMutation = useUpdateProductStatus();
   const bulkDeleteProductsMutation = useBulkDeleteProducts();
   const importProductExcelMutation = useImportProductsExcel();
+  const { progressState: excelProgressState, runWithProgress: runExcelWithProgress } = useExcelUploadProgress();
   const importAsinExcelMutation = useImportAsinExcel();
   const deleteAsinMutation = useDeleteAsinImport();
   const importMyntraExcelMutation = useImportMyntraExcel();
@@ -121,19 +124,21 @@ const ManageProducts = () => {
   const handleImportExcel = async (file: File, type: ImportType) => {
     try {
       const activeType = type || importType;
-      if (activeType === "myntra") {
-        await importMyntraExcelMutation.mutateAsync(file);
-        await refetchMyntra();
-      } else if (activeType === "asin") {
-        await importAsinExcelMutation.mutateAsync(file);
-        await refetchAsin();
-      } else if (activeType === "flipkart") {
-        await importFlipkartExcelMutation.mutateAsync(file);
-        await refetchFlipkart();
-      } else {
-        await importProductExcelMutation.mutateAsync(file);
-        await refetchProducts();
-      }
+      await runExcelWithProgress(file.name, async () => {
+        if (activeType === "myntra") {
+          await importMyntraExcelMutation.mutateAsync(file);
+          await refetchMyntra();
+        } else if (activeType === "asin") {
+          await importAsinExcelMutation.mutateAsync(file);
+          await refetchAsin();
+        } else if (activeType === "flipkart") {
+          await importFlipkartExcelMutation.mutateAsync(file);
+          await refetchFlipkart();
+        } else {
+          await importProductExcelMutation.mutateAsync(file);
+          await refetchProducts();
+        }
+      });
     } catch (error) {
       console.error(error);
     }
@@ -807,6 +812,13 @@ const ManageProducts = () => {
             setSelectedProduct(null);
           }}
           onConfirm={confirmDelete}
+        />
+
+        <ExcelUploadProgressModal
+          isOpen={excelProgressState.isOpen}
+          progress={excelProgressState.progress}
+          currentStage={excelProgressState.currentStage}
+          fileName={excelProgressState.fileName}
         />
       </div>
     </DashboardLayout>

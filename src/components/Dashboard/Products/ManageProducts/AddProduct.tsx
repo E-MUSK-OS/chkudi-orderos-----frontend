@@ -8,6 +8,8 @@ import DashboardLayout from "../../layout/DashboardLayout";
 import ProductForm from "./components/ProductForm";
 import { usePagePermissions } from "@/utils/pagePermissions";
 import { useImportProductsExcel } from "./hooks/useProducts";
+import { useExcelUploadProgress } from "./hooks/useExcelUploadProgress";
+import ExcelUploadProgressModal from "./components/ExcelUploadProgressModal";
 import { downloadDemoSheet } from "./utils/downloadDemoSheet";
 import { validateImportSheetFormat } from "./utils/validateImportSheet";
 
@@ -22,6 +24,7 @@ export default function AddProduct({
   const [loading, setLoading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const importProductExcelMutation = useImportProductsExcel();
+  const { progressState: excelProgressState, runWithProgress: runExcelWithProgress } = useExcelUploadProgress();
   const isBusy = loading || importProductExcelMutation.isPending;
 
   const handleSuccess = () => {
@@ -41,7 +44,7 @@ export default function AddProduct({
     }
 
     try {
-      await importProductExcelMutation.mutateAsync(file);
+      await runExcelWithProgress(file.name, () => importProductExcelMutation.mutateAsync(file));
       router.push(returnPath);
     } catch {
       // Error toast is handled by useImportProductsExcel
@@ -72,6 +75,12 @@ export default function AddProduct({
 
   return (
     <DashboardLayout title="Add Product">
+      <ExcelUploadProgressModal
+        isOpen={excelProgressState.isOpen}
+        progress={excelProgressState.progress}
+        currentStage={excelProgressState.currentStage}
+        fileName={excelProgressState.fileName}
+      />
       <div className="space-y-4 font-sans text-slate-900 dark:text-slate-100 pb-28 sm:pb-36 w-full">
         {/* Top Header Card matching Create / Edit Material */}
         <div className="w-full rounded-2xl sm:rounded-3xl border border-[#EAE4D8] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 sm:px-7 py-3.5 sm:py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-sm">
