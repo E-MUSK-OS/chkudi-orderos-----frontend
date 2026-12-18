@@ -224,6 +224,17 @@ export const navItems: NavItem[] = [
           },
         ],
       },
+      {
+        label: "Amazon Inventory",
+        children: [
+          {
+            label: "Vendor Inventory",
+            href: "/dashboard/inventory/amazon/vendor-inventory",
+            defaultTimeAgo: "Just now",
+            keywords: ["amazon", "vendor", "inventory", "stock", "asin", "report"],
+          },
+        ],
+      },
     ],
   },
   {

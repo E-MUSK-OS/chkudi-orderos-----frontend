@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { Store, Warehouse } from "lucide-react";
 import { toast } from "sonner";
 import api from "@/services/axios";
@@ -138,6 +139,10 @@ export default function AmazonConnections({ refresh }: { refresh: () => void }) 
         {(Object.keys(programs) as (keyof typeof programs)[]).map(p =>
           <button key={p} disabled={!!busy || !status.VENDOR} onClick={() => view(v.id, p)} className="rounded-xl border px-3 py-2 disabled:opacity-50">
             {busy === v.id + p ? "Checking…" : programs[p]}</button>)}
+        <Link href={`/dashboard/inventory/amazon/vendor-inventory?accountId=${encodeURIComponent(v.id)}`}
+          className="rounded-xl border px-3 py-2 hover:bg-slate-50 dark:hover:bg-white/5">
+          Vendor Inventory
+        </Link>
         <button disabled={!!busy} onClick={() => disconnect(v.id)} className="text-red-600">Disconnect</button>
       </div>
       {orders?.id === v.id && <div aria-live="polite"><strong>{orders.label} · {orders.numbers.length}{orders.truncated && "+"}</strong>
