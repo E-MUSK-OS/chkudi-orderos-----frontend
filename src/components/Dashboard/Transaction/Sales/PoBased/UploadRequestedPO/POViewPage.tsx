@@ -101,27 +101,6 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
     setDeleteModalOpen(true);
   };
 
-  const handleConfirmDelete = async () => {
-    if (!po) return;
-    const targetStoreId = po.storeId;
-    const poLabel = po.poNumber || po.fileName;
-    try {
-      await requestedPoService.delete(po.id);
-      toast.success(`PO #${poLabel} deleted.`);
-      setDeleteModalOpen(false);
-      if (targetStoreId) {
-        router.push(
-          `/dashboard/transaction/sales/po-based/upload-requested-po?storeId=${encodeURIComponent(targetStoreId)}`
-        );
-      } else {
-        router.push("/dashboard/transaction/sales/po-based/upload-requested-po");
-      }
-    } catch (err: unknown) {
-      console.error("Failed to delete purchase order:", err);
-      toast.error("Failed to delete purchase order.");
-    }
-  };
-
   const totalScanned = useMemo(() => {
     if (!po?.items) return 0;
     return po.items.reduce((acc, it) => acc + (it.scannedQuantity || 0), 0);
@@ -130,7 +109,7 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
   const totalInitialUnits = useMemo(() => {
     if (!po?.items) return po?.totalQuantity || 0;
     return po.items.reduce(
-      (acc, it) => acc + (it.initialQuantity ?? it.quantity ?? 0),
+      (acc, it) => acc + (po.vendorAccountId ? it.packableQuantity ?? 0 : it.initialQuantity ?? it.quantity ?? 0),
       0
     );
   }, [po]);
@@ -176,7 +155,7 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
   }, [loading, po]);
 
   useEffect(() => {
-    calculateHeight();
+    const frame = requestAnimationFrame(calculateHeight);
 
     const timer = setTimeout(calculateHeight, 100);
     const timer2 = setTimeout(calculateHeight, 300);
@@ -193,6 +172,7 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
     }
 
     return () => {
+      cancelAnimationFrame(frame);
       clearTimeout(timer);
       clearTimeout(timer2);
       window.removeEventListener("resize", calculateHeight);
@@ -202,7 +182,7 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
 
   // Reset scroll to top on initial load
   useEffect(() => {
-    if (!loading && po) {
+    if (!loading && po?.id) {
       const scrollContainer = containerRef.current?.closest(".overflow-y-auto") as HTMLElement | null;
       if (scrollContainer) {
         scrollContainer.scrollTop = 0;
@@ -410,7 +390,7 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
 
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                 <Boxes className="h-3.5 w-3.5" />
-                <span>{totalInitialUnits} Units</span>
+                <span>{totalInitialUnits} {po.vendorAccountId ? "Packable units" : "Units"}</span>
               </div>
 
               {totalScanned > 0 && (
@@ -435,8 +415,12 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
         </div>
 
         {/* Line Items Table with Barcode ASIN Scanner */}
+        {po.vendorAccountId && <p className="mb-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+          Amazon · {po.amazonState} · Ordered {po.totalQuantity} · Packable {totalInitialUnits}
+          {!totalInitialUnits && " · Scanning and picking are unavailable until Amazon confirms packable units."}
+        </p>}
         <POItemsTable
-          items={po.items || []}
+          items={po.vendorAccountId ? po.items.map(i=>i.packableQuantity==null?{...i,packableQuantity:0}:i) : po.items || []}
           poNumber={po.poNumber}
           columns={po.columns}
           onClose={handleBack}
@@ -450,14 +434,9 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
       </div>
 
       {/* Delete Confirmation Modal */}
-      <DeletePOModal
-        open={deleteModalOpen}
-        poNumber={po.poNumber}
-        itemsCount={po.itemsCount}
-        totalQuantity={totalInitialUnits}
-        onClose={() => setDeleteModalOpen(false)}
-        onConfirm={handleConfirmDelete}
-      />
+      {deleteModalOpen && (
+        <DeletePOModal po={po} onClose={() => setDeleteModalOpen(false)} onDeleted={handleBack} />
+      )}
     </DashboardLayout>
   );
 }

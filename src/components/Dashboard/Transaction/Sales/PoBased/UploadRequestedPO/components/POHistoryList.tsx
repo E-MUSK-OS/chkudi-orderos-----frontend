@@ -10,9 +10,8 @@ import {
   ChevronUp,
 } from "lucide-react";
 import { RequestedPO } from "../types/requestedPo.types";
-import { requestedPoService } from "../services/requestedPo.service";
+import DeletePOModal from "./DeletePOModal";
 import Pagination from "@/components/ui/Pagination";
-import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 interface POHistoryListProps {
@@ -34,32 +33,23 @@ export default function POHistoryList({
   const [isExpanded, setIsExpanded] = useState(true);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+  const [filter, setFilter] = useState("All PO");
+  const [deleteTarget, setDeleteTarget] = useState<RequestedPO | null>(null);
 
   if (poList.length === 0) {
     return null;
   }
 
-  const handleDelete = async (e: React.MouseEvent, poId: string, poNum: string) => {
-    e.stopPropagation();
-    e.preventDefault();
-    if (confirm(`Are you sure you want to delete PO #${poNum}?`)) {
-      try {
-        await requestedPoService.delete(poId);
-        toast.success(`PO #${poNum} deleted.`);
-        onRefresh();
-      } catch (err: unknown) {
-        console.error("Delete PO failed:", err);
-        toast.error("Failed to delete purchase order.");
-      }
-    }
-  };
-
-  const totalPages = Math.max(1, Math.ceil(poList.length / pageSize));
+  const filtered = filter === "All PO" ? poList : poList.filter(po => po.amazonState === filter);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, totalPages);
-  const paginatedList = poList.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const paginatedList = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   return (
     <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm">
+      {deleteTarget && (
+        <DeletePOModal po={deleteTarget} onClose={() => setDeleteTarget(null)} onDeleted={onRefresh} />
+      )}
       {/* Card Header matching OrderOS style */}
       <div
         onClick={() => setIsExpanded(!isExpanded)}
@@ -89,6 +79,14 @@ export default function POHistoryList({
 
       {isExpanded && (
         <>
+          {poList.some(po => po.vendorAccountId) && <div className="flex flex-wrap gap-2 p-3">
+            {["All PO","Pending acceptance","Accepted","Partially accepted","Rejected","Closed","Cancelled","Review required","Status unavailable"].map(label =>
+              <button type="button" key={label} aria-pressed={filter===label}
+                className={cn("rounded-lg px-3 py-2 text-xs font-medium",filter===label?"bg-amber-300 text-slate-950":"bg-slate-100 dark:bg-slate-800 dark:text-white")}
+                onClick={()=>{setFilter(label);setPage(1);}}>
+                {label} ({label==="All PO"?poList.length:poList.filter(po=>po.amazonState===label).length})
+              </button>)}
+          </div>}
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse font-sans">
               <thead className="bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] font-bold tracking-wider text-xs sm:text-sm border-b border-[#F5E6BE] dark:border-white/[0.08]">
@@ -120,6 +118,9 @@ export default function POHistoryList({
                         <span className="inline-flex items-center px-2.5 py-1 rounded-xl bg-slate-100 text-slate-900 font-bold border border-slate-200 dark:bg-white/[0.06] dark:text-[#E8C16D] dark:border-white/[0.1]">
                           {po.poNumber}
                         </span>
+                        <div className="mt-1 text-xs font-normal font-sans text-slate-500 dark:text-slate-400">
+                          {po.vendorAccountId ? ["Amazon API", po.vendorCode, po.amazonState].filter(Boolean).join(" · ") : "Excel"}
+                        </div>
                       </td>
 
                       {/* Date */}
@@ -137,6 +138,10 @@ export default function POHistoryList({
                         <span className="inline-flex items-center justify-center min-w-[28px] px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF9EC] text-[#B88728] border border-[#E8C16D]/30 dark:bg-[#1A160E] dark:text-[#E8C16D]">
                           {po.totalQuantity}
                         </span>
+                        {po.vendorAccountId && <div className="mt-1 whitespace-nowrap text-xs">
+                          {po.items.some(i=>i.acceptedQuantity==null) ? "Awaiting status" :
+                            <>Accepted {po.items.reduce((n,i)=>n+(i.acceptedQuantity??0),0)} · Rejected {po.items.reduce((n,i)=>n+(i.rejectedQuantity??0),0)}</>}
+                        </div>}
                       </td>
 
                       {/* Total Amount */}
@@ -157,6 +162,15 @@ export default function POHistoryList({
                       {/* Actions */}
                       <td className="px-4 py-3.5 text-left">
                         <div className="flex items-center justify-start gap-1.5">
+                          {po.vendorAccountId && (
+                            <Link
+                              href={`/transaction/sales/po-based/upload-requested-po/review/${encodeURIComponent(po.id)}?storeId=${encodeURIComponent(po.storeId)}`}
+                              prefetch={false}
+                              className="whitespace-nowrap rounded-lg bg-amber-100 px-3 py-2 text-xs font-semibold text-amber-950 hover:bg-amber-200 dark:bg-amber-400/15 dark:text-amber-300"
+                            >
+                              {po.amazonState === "Pending acceptance" ? "Review PO" : "Amazon status"}
+                            </Link>
+                          )}
                           <Link
                             href={`/dashboard/transaction/sales/po-based/upload-requested-po/view/${encodeURIComponent(po.id)}`}
                             title="View PO Line Items in New Page"
@@ -177,7 +191,8 @@ export default function POHistoryList({
                           </Link>
                           <button
                             type="button"
-                            onClick={(e) => handleDelete(e, po.id, po.poNumber)}
+                            onClick={() => setDeleteTarget(po)}
+                            aria-label={`Delete PO ${po.poNumber}`}
                             title="Delete PO"
                             className="inline-flex items-center justify-center p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-all dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-950/30 cursor-pointer"
                           >
@@ -196,8 +211,8 @@ export default function POHistoryList({
           <Pagination
             page={currentPage}
             totalPages={totalPages}
-            totalRecords={poList.length}
-            total={poList.length}
+            totalRecords={filtered.length}
+            total={filtered.length}
             pageSize={pageSize}
             limit={pageSize}
             itemName="records"

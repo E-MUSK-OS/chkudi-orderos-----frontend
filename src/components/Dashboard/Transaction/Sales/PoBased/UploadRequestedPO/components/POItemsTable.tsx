@@ -3,7 +3,6 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import {
   FileSpreadsheet,
-  Search,
   DollarSign,
   Boxes,
   X,
@@ -68,6 +67,7 @@ function isMatch(item: RequestedPOItem, searchCode: string): boolean {
       if (
         (normKey === "asin" ||
           normKey === "externalid" ||
+          normKey === "vendorsku" ||
           normKey === "sku" ||
           normKey === "modelnumber") &&
         checkVal(val)
@@ -213,6 +213,7 @@ function renderCellValue(
 
 // Extract the "Accepted Quantity" value for an item from rawData or top-level fields
 function getAcceptedQty(item: RequestedPOItem): number | null {
+  if (item.packableQuantity != null) return item.packableQuantity;
   // Check rawData keys for an "accepted" quantity column
   if (item.rawData) {
     for (const [k, v] of Object.entries(item.rawData)) {
@@ -229,6 +230,7 @@ function getAcceptedQty(item: RequestedPOItem): number | null {
 }
 
 function getPicklistAcceptedQty(item: RequestedPOItem): number | null {
+  if (item.packableQuantity != null) return item.packableQuantity;
   if (!item.rawData) return null;
 
   for (const [key, value] of Object.entries(item.rawData)) {
@@ -475,13 +477,6 @@ export default function POItemsTable({
   const highlightTimerRef = useRef<NodeJS.Timeout | null>(null);
   const flashTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Real-time check: is the typed text currently a valid ASIN or SKU in this PO?
-  const isInputCorrect = useMemo(() => {
-    const trimmed = scanInput.replace(/[\r\n\t]/g, "").trim();
-    if (trimmed.length < 3) return false;
-    return currentItems.some((it) => isMatch(it, trimmed));
-  }, [scanInput, currentItems]);
-
   // Highlight only the ASIN number inside the input when it matches an item in this PO or was just scanned
   const shouldHighlightInput = useMemo(() => {
     if (inputFlash === "success") return true;
@@ -656,7 +651,7 @@ export default function POItemsTable({
 
   const totalScanned = currentItems.reduce((acc, it) => acc + (it.scannedQuantity || 0), 0);
   const totalInitialUnits = currentItems.reduce(
-    (acc, it) => acc + (it.initialQuantity ?? it.quantity ?? 0),
+    (acc, it) => acc + (it.packableQuantity ?? it.initialQuantity ?? it.quantity ?? 0),
     0
   );
 
@@ -986,6 +981,7 @@ export default function POItemsTable({
           {/* Picklist Download Button */}
           <button
             type="button"
+            disabled={currentItems.some(i => i.packableQuantity != null) && !totalInitialUnits}
             onClick={() => void downloadPicklist(currentItems, poNumber)}
             title="Download Picklist (SKU + Accepted Qty)"
             className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] px-3 text-xs font-bold text-[#0A0E1A] shadow-xs transition-all hover:bg-[#FFF3D6] active:scale-[0.98] dark:border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] dark:hover:bg-[#251F14] sm:px-3.5 sm:text-sm"
@@ -1016,6 +1012,7 @@ export default function POItemsTable({
             {/* Input field */}
             <input aria-label="Scan ASIN Barcode (e.g. B0FTG237SS)"
               ref={scanInputRef}
+              disabled={currentItems.some(i => i.packableQuantity != null) && !totalInitialUnits}
               type="text"
               value={scanInput}
               onChange={(e) => handleScanInputChange(e.target.value)}

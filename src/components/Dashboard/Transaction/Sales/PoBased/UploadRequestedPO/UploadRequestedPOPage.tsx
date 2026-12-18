@@ -7,6 +7,7 @@ import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import RequestedPOHeader from "./components/RequestedPOHeader";
 import StoreCarousel from "./components/StoreCarousel";
 import POUploadPanel from "./components/POUploadPanel";
+import AmazonPoPanel from "./components/AmazonPoPanel";
 import POHistoryList from "./components/POHistoryList";
 import { Webstore } from "@/components/Dashboard/Settings/Webstore/types/webstore.types";
 import { webstoreService } from "@/components/Dashboard/Settings/Webstore/services/webstore.service";
@@ -143,7 +144,7 @@ export default function UploadRequestedPOPage() {
   };
 
   // Called automatically when an Excel file is uploaded and saved to DB
-  const handlePoUploaded = (_savedPo: RequestedPO) => {
+  const handlePoUploaded = () => {
     setPoNumber("");
     setCarouselVersion((v) => v + 1); // Triggers reload from DB to show new PO in the history table below
   };
@@ -191,9 +192,15 @@ export default function UploadRequestedPOPage() {
           )}
         </StoreCarousel>
 
+        {selectedStore && selectedStore.isActive !== false && (
+          <AmazonPoPanel key={`amazon-po-${selectedStore.id}`} storeId={selectedStore.id}
+            storeName={selectedStore.storeName} onImport={handleRefreshHistory} />
+        )}
+
         {/* History of Uploaded POs for this store (ONLY displayed when a store is selected) */}
         {selectedStore && (
           <POHistoryList
+            key={`po-history-${selectedStore.id}`}
             storeId={selectedStore.id}
             storeName={selectedStore.storeName}
             poList={historyList}

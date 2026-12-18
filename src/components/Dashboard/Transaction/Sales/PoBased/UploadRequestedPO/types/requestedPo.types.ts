@@ -1,6 +1,10 @@
 export interface RequestedPOItem {
   id: string;
   lineNo: number;
+  sequence?: string;
+  acceptedQuantity?: number | null;
+  rejectedQuantity?: number | null;
+  packableQuantity?: number;
   sku: string;
   productTitle?: string;
   asin?: string;
@@ -23,6 +27,10 @@ export interface RequestedPO {
   poNumber: string;
   poDate: string;
   fileName: string;
+  vendorAccountId?: string | null;
+  vendorCode?: string | null;
+  amazonState?: string | null;
+  amazonRevision?: string | null;
   itemsCount: number;
   totalQuantity: number;
   totalAmount: number;
