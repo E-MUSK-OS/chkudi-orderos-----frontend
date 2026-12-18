@@ -4,21 +4,26 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import * as XLSX from "xlsx";
+import { format, parseISO } from "date-fns";
 import {
   AlertCircle,
   AlertTriangle,
   Boxes,
-  Calendar,
+  Calendar as CalendarIcon,
   Clock,
   Download,
   IndianRupee,
   Package,
   RefreshCw,
-  Search,
   Warehouse,
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "../../layout/DashboardLayout";
+import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
+import SearchBar from "@/components/ui/SearchBar";
+import Pagination from "@/components/ui/Pagination";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
 import api from "@/services/axios";
 
 interface VendorAccount {
@@ -62,8 +67,6 @@ interface VendorInventoryResponse {
 }
 
 type StockStatus = "IN_STOCK" | "LOW_STOCK" | "OUT_OF_STOCK" | "AGEING";
-
-const PAGE_SIZE = 25;
 
 function getRowStatus(row: VendorInventoryRow): StockStatus {
   const sellable = row.sellable ?? 0;
@@ -125,6 +128,7 @@ export default function VendorInventoryPage() {
   const [loadingVendors, setLoadingVendors] = useState(true);
   const [accountId, setAccountId] = useState<string>(initialAccountId);
   const [selectedDay, setSelectedDay] = useState<string>("");
+  const [isDateOpen, setIsDateOpen] = useState(false);
 
   const [data, setData] = useState<VendorInventoryResponse | null>(null);
   const [loadingInventory, setLoadingInventory] = useState(false);
@@ -133,6 +137,7 @@ export default function VendorInventoryPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"ALL" | StockStatus>("ALL");
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
 
   const loadVendors = useCallback(async () => {
     try {
@@ -191,7 +196,6 @@ export default function VendorInventoryPage() {
     callInventory({ accountId, day: selectedDay || undefined });
   }, [accountId, selectedDay, callInventory]);
 
-  // Poll while Amazon is generating or downloading the report
   useEffect(() => {
     if (!data?.pending || !accountId) return;
     const timer = window.setInterval(() => {
@@ -227,6 +231,14 @@ export default function VendorInventoryPage() {
     }
   };
 
+  const vendorOptions = useMemo(
+    () =>
+      vendors.length === 0
+        ? [{ value: "", label: "No Vendor Connected" }]
+        : vendors.map((v) => ({ value: v.id, label: `Vendor · ${v.sellerCode}` })),
+    [vendors]
+  );
+
   const filteredRows = useMemo(() => {
     const rows = data?.rows ?? [];
     const q = searchQuery.trim().toLowerCase();
@@ -244,13 +256,13 @@ export default function VendorInventoryPage() {
 
   useEffect(() => {
     setPage(1);
-  }, [searchQuery, statusFilter, accountId, selectedDay]);
+  }, [searchQuery, statusFilter, accountId, selectedDay, pageSize]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
   const paginatedRows = useMemo(() => {
-    const start = (page - 1) * PAGE_SIZE;
-    return filteredRows.slice(start, start + PAGE_SIZE);
-  }, [filteredRows, page]);
+    const start = (page - 1) * pageSize;
+    return filteredRows.slice(start, start + pageSize);
+  }, [filteredRows, page, pageSize]);
 
   const summary = useMemo(() => {
     const rows = data?.rows ?? [];
@@ -268,6 +280,8 @@ export default function VendorInventoryPage() {
       { totalProducts: 0, sellable: 0, unsellable: 0, openPo: 0, aged: 0, outOfStock: 0, value: 0 }
     );
   }, [data?.rows]);
+
+  const activeDay = selectedDay || data?.day || "";
 
   const handleExportExcel = () => {
     if (!filteredRows.length) {
@@ -295,8 +309,7 @@ export default function VendorInventoryPage() {
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "Vendor Inventory");
     const vendorLabel = vendors.find((v) => v.id === accountId)?.sellerCode || "vendor";
-    const fileDate = data?.day || selectedDay || "snapshot";
-    XLSX.writeFile(workbook, `amazon-vendor-inventory-${vendorLabel}-${fileDate}.xlsx`);
+    XLSX.writeFile(workbook, `amazon-vendor-inventory-${vendorLabel}-${activeDay || "snapshot"}.xlsx`);
     toast.success("Excel exported.");
   };
 
@@ -304,89 +317,106 @@ export default function VendorInventoryPage() {
     <DashboardLayout title="Amazon Vendor Inventory">
       <div className="space-y-5 p-4 md:p-6">
         {/* Header */}
-        <div className="flex flex-col gap-4 rounded-2xl border border-[#E7E0D2] bg-white p-5 dark:border-white/10 dark:bg-[#0F1626] lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4 rounded-2xl border border-[#E7E0D2] bg-white p-5 shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626] lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <div className="flex items-center gap-2">
-              <Warehouse className="h-5 w-5 text-amber-600" />
-              <h1 className="text-xl font-bold text-[#0A0E1A] dark:text-white">
-                Amazon Vendor Inventory
-              </h1>
+            <div className="flex items-center gap-2.5">
+              <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <Warehouse className="h-5 w-5" />
+              </div>
+              <div>
+                <h1 className="text-lg sm:text-xl font-bold text-[#0A0E1A] dark:text-white">
+                  Amazon Vendor Inventory
+                </h1>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Amazon Warehouse stock (SOURCING · RETAIL) via GET_VENDOR_INVENTORY_REPORT
+                </p>
+              </div>
             </div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Amazon Warehouse stock (SOURCING · RETAIL) via GET_VENDOR_INVENTORY_REPORT
-            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            {/* Vendor Account Selector */}
-            <select
-              aria-label="Select Vendor Account"
+          <div className="flex flex-wrap items-center gap-2.5">
+            <ThemeSelectDropdown
+              ariaLabel="Select Vendor Account"
               value={accountId}
-              onChange={(e) => {
-                setAccountId(e.target.value);
+              onChange={(val) => {
+                setAccountId(val);
                 setSelectedDay("");
               }}
+              options={vendorOptions}
+              icon={<Warehouse className="h-3.5 w-3.5" />}
               disabled={loadingVendors || vendors.length === 0}
-              className="rounded-xl border border-[#E7E0D2] bg-white px-3 py-2 text-sm font-medium text-slate-800 dark:border-white/10 dark:bg-[#151E32] dark:text-white"
-            >
-              {vendors.length === 0 ? (
-                <option value="">No Vendor Connected</option>
-              ) : (
-                vendors.map((v) => (
-                  <option key={v.id} value={v.id}>
-                    Vendor · {v.sellerCode}
-                  </option>
-                ))
-              )}
-            </select>
+              usePortal
+            />
 
-            {/* Report Date */}
-            <div className="flex items-center gap-1.5 rounded-xl border border-[#E7E0D2] bg-white px-3 py-1.5 dark:border-white/10 dark:bg-[#151E32]">
-              <Calendar className="h-4 w-4 text-slate-400" />
-              <input
-                type="date"
-                aria-label="Report Date"
-                value={selectedDay || data?.day || ""}
-                min={data?.min}
-                max={data?.max}
+            <Popover open={isDateOpen} onOpenChange={setIsDateOpen}>
+              <PopoverTrigger
                 disabled={!accountId || !data}
-                onChange={(e) => setSelectedDay(e.target.value)}
-                className="bg-transparent text-sm text-slate-800 outline-none dark:text-white"
-              />
-            </div>
+                className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] px-3 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white transition-all shadow-xs cursor-pointer hover:border-[#E8C16D] hover:bg-slate-50 dark:hover:bg-white/[0.04] disabled:opacity-50"
+              >
+                <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
+                  <CalendarIcon className="h-3.5 w-3.5" />
+                </div>
+                <span className="truncate">
+                  {activeDay ? format(parseISO(activeDay), "dd MMM yyyy") : "Select Date"}
+                </span>
+              </PopoverTrigger>
+              <PopoverContent
+                align="end"
+                className="w-auto max-w-[calc(100vw-24px)] p-2.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-xl"
+              >
+                <Calendar
+                  mode="single"
+                  selected={activeDay ? parseISO(activeDay) : undefined}
+                  onSelect={(date) => {
+                    if (date) {
+                      setSelectedDay(format(date, "yyyy-MM-dd"));
+                      setIsDateOpen(false);
+                    }
+                  }}
+                  className="p-0.5 [--cell-size:32px] sm:[--cell-size:34px]"
+                  disabled={(date) => {
+                    if (!data?.min || !data?.max) return false;
+                    const check = new Date(date);
+                    check.setHours(0, 0, 0, 0);
+                    const min = parseISO(data.min);
+                    min.setHours(0, 0, 0, 0);
+                    const max = parseISO(data.max);
+                    max.setHours(0, 0, 0, 0);
+                    return check < min || check > max;
+                  }}
+                />
+              </PopoverContent>
+            </Popover>
 
-            {/* Daily Auto-Sync Toggle */}
             <button
               type="button"
               onClick={handleToggleSchedule}
               disabled={!accountId || !data || !data.scheduler || actionBusy}
-              className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+              className={`inline-flex h-10 sm:h-11 items-center rounded-2xl border px-3.5 text-xs font-bold transition-all shadow-xs cursor-pointer ${
                 data?.daily
                   ? "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
-                  : "border-[#E7E0D2] bg-white text-slate-700 dark:border-white/10 dark:bg-[#151E32] dark:text-slate-300"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-slate-300"
               } disabled:opacity-50`}
               title={data?.scheduler ? "Toggle daily automatic inventory sync" : "Scheduler disabled on server"}
             >
               Auto Sync: {data?.daily ? "ON" : "OFF"}
             </button>
 
-            {/* Manual Sync */}
             <button
               type="button"
               onClick={handleSync}
               disabled={!accountId || actionBusy || data?.pending || loadingInventory}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#F5C451] px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-[#eab538] disabled:opacity-50"
+              className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-2xl bg-[#F5C451] px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs transition-all hover:bg-[#eab538] active:scale-[0.98] disabled:opacity-50 cursor-pointer"
             >
               <RefreshCw className={`h-4 w-4 ${data?.pending ? "animate-spin" : ""}`} />
               {data?.pending ? "Syncing Amazon…" : "Sync Amazon Stock"}
             </button>
 
-            {/* Export Excel */}
             <button
               type="button"
               onClick={handleExportExcel}
               disabled={!filteredRows.length}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#E7E0D2] bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 disabled:opacity-50 dark:border-white/10 dark:bg-[#151E32] dark:text-white dark:hover:bg-white/5"
+              className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs transition-all hover:border-[#E8C16D] hover:bg-slate-50 disabled:opacity-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white dark:hover:bg-white/[0.04] cursor-pointer"
             >
               <Download className="h-4 w-4" />
               Export Excel
@@ -410,10 +440,10 @@ export default function VendorInventoryPage() {
 
         {/* Sync Status & History Bar */}
         {accountId && data && (
-          <div className="flex flex-col gap-3 rounded-2xl border border-[#E7E0D2] bg-white p-4 text-xs dark:border-white/10 dark:bg-[#0F1626] md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-3 rounded-2xl border border-[#E7E0D2] bg-white p-4 text-xs shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626] md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap items-center gap-4 text-slate-600 dark:text-slate-300">
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-amber-600" />
+                <CalendarIcon className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                 <strong>Report Date (PST):</strong> {data.day}
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -434,9 +464,9 @@ export default function VendorInventoryPage() {
                     key={h.day}
                     type="button"
                     onClick={() => setSelectedDay(h.day)}
-                    className={`rounded-lg border px-2 py-0.5 text-[11px] font-medium transition ${
+                    className={`rounded-xl border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
                       h.day === data.day
-                        ? "border-amber-500 bg-amber-50 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200"
+                        ? "border-[#E8C16D] bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"
                         : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5"
                     }`}
                   >
@@ -474,163 +504,145 @@ export default function VendorInventoryPage() {
 
         {/* Filters & Table */}
         {accountId && (
-          <div className="rounded-2xl border border-[#E7E0D2] bg-white dark:border-white/10 dark:bg-[#0F1626]">
-            <div className="flex flex-col gap-3 border-b border-[#E7E0D2] p-4 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
-              <div className="relative w-full sm:max-w-xs">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  placeholder="Search Product, SKU, or ASIN..."
+          <>
+            <div className="overflow-hidden rounded-2xl border border-[#E7E0D2] bg-white shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626]">
+              <div className="flex flex-col gap-3 border-b border-[#E7E0D2] p-4 dark:border-white/[0.08] sm:flex-row sm:items-center sm:justify-between">
+                <SearchBar
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E0D2] bg-white py-2 pl-9 pr-3 text-sm text-slate-800 outline-none focus:border-amber-500 dark:border-white/10 dark:bg-[#151E32] dark:text-white"
+                  onChange={setSearchQuery}
+                  placeholder="Search Product, SKU, or ASIN..."
+                  ariaLabel="Search Product, SKU, or ASIN"
+                  className="w-full sm:max-w-xs"
                 />
-              </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                {(
-                  [
-                    ["ALL", "All"],
-                    ["IN_STOCK", "In Stock"],
-                    ["LOW_STOCK", "Low Stock"],
-                    ["OUT_OF_STOCK", "Out of Stock"],
-                    ["AGEING", "Ageing"],
-                  ] as const
-                ).map(([val, label]) => (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() => setStatusFilter(val)}
-                    className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                      statusFilter === val
-                        ? "bg-[#0A0E1A] text-white dark:bg-[#F5C451] dark:text-slate-950"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#E7E0D2] bg-[#FAF8F5] text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:border-white/10 dark:bg-white/[0.02] dark:text-slate-400">
-                  <tr>
-                    <th className="px-4 py-3">Product / SKU</th>
-                    <th className="px-4 py-3">ASIN</th>
-                    <th className="px-4 py-3 text-right">Sellable</th>
-                    <th className="px-4 py-3 text-right">Unsellable</th>
-                    <th className="px-4 py-3 text-right">Open PO</th>
-                    <th className="px-4 py-3 text-right">Net Received</th>
-                    <th className="px-4 py-3 text-right">90+ Days</th>
-                    <th className="px-4 py-3 text-right">Unhealthy</th>
-                    <th className="px-4 py-3 text-right">Value (INR)</th>
-                    <th className="px-4 py-3 text-right">Sell-Through</th>
-                    <th className="px-4 py-3 text-right">Lead / OOS</th>
-                    <th className="px-4 py-3">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/10">
-                  {loadingInventory && !data ? (
-                    <tr>
-                      <td colSpan={12} className="px-4 py-10 text-center text-slate-500">
-                        Loading Vendor inventory…
-                      </td>
-                    </tr>
-                  ) : paginatedRows.length === 0 ? (
-                    <tr>
-                      <td colSpan={12} className="px-4 py-10 text-center text-slate-500">
-                        {data?.rows?.length
-                          ? "No products match your search or filter."
-                          : "No inventory snapshot for this date yet. Click \"Sync Amazon Stock\" to fetch from Amazon."}
-                      </td>
-                    </tr>
-                  ) : (
-                    paginatedRows.map((row) => {
-                      const status = getRowStatus(row);
-                      return (
-                        <tr key={row.asin} className="hover:bg-slate-50/70 dark:hover:bg-white/[0.02]">
-                          <td className="px-4 py-3">
-                            <div className="font-semibold text-slate-900 dark:text-white">
-                              {row.product || "Unmapped ASIN"}
-                            </div>
-                            {row.sku && (
-                              <div className="font-mono text-[11px] text-slate-500">{row.sku}</div>
-                            )}
-                          </td>
-                          <td className="px-4 py-3 font-mono text-slate-700 dark:text-slate-300">
-                            {row.asin}
-                          </td>
-                          <td className="px-4 py-3 text-right font-semibold text-slate-900 dark:text-white">
-                            {formatNumber(row.sellable)}
-                          </td>
-                          <td className="px-4 py-3 text-right text-slate-600 dark:text-slate-300">
-                            {formatNumber(row.unsellable)}
-                          </td>
-                          <td className="px-4 py-3 text-right text-slate-600 dark:text-slate-300">
-                            {formatNumber(row.open)}
-                          </td>
-                          <td className="px-4 py-3 text-right text-slate-600 dark:text-slate-300">
-                            {formatNumber(row.received)}
-                          </td>
-                          <td className="px-4 py-3 text-right text-slate-600 dark:text-slate-300">
-                            {formatNumber(row.aged)}
-                          </td>
-                          <td className="px-4 py-3 text-right text-slate-600 dark:text-slate-300">
-                            {formatNumber(row.unhealthy)}
-                          </td>
-                          <td className="px-4 py-3 text-right font-medium text-slate-900 dark:text-white">
-                            {formatCurrency(row.value)}
-                          </td>
-                          <td className="px-4 py-3 text-right text-slate-600 dark:text-slate-300">
-                            {formatPercent(row.sellThrough)}
-                          </td>
-                          <td className="px-4 py-3 text-right text-slate-600 dark:text-slate-300">
-                            {row.lead !== null && row.lead !== undefined ? `${row.lead}d` : "—"} /{" "}
-                            {formatPercent(row.outRate)}
-                          </td>
-                          <td className="px-4 py-3">
-                            <StatusBadge status={status} />
-                          </td>
-                        </tr>
-                      );
-                    })
-                  )}
-                </tbody>
-              </table>
-            </div>
-
-            {filteredRows.length > PAGE_SIZE && (
-              <div className="flex items-center justify-between border-t border-[#E7E0D2] px-4 py-3 text-xs text-slate-600 dark:border-white/10 dark:text-slate-400">
-                <span>
-                  Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filteredRows.length)} of{" "}
-                  {filteredRows.length}
-                </span>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={page <= 1}
-                    onClick={() => setPage((p) => p - 1)}
-                    className="rounded-lg border px-2.5 py-1 disabled:opacity-40"
-                  >
-                    Previous
-                  </button>
-                  <span>
-                    Page {page} / {totalPages}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={page >= totalPages}
-                    onClick={() => setPage((p) => p + 1)}
-                    className="rounded-lg border px-2.5 py-1 disabled:opacity-40"
-                  >
-                    Next
-                  </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {(
+                    [
+                      ["ALL", "All"],
+                      ["IN_STOCK", "In Stock"],
+                      ["LOW_STOCK", "Low Stock"],
+                      ["OUT_OF_STOCK", "Out of Stock"],
+                      ["AGEING", "Ageing"],
+                    ] as const
+                  ).map(([val, label]) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setStatusFilter(val)}
+                      className={`rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+                        statusFilter === val
+                          ? "bg-[#0A0E1A] text-white dark:bg-[#F5C451] dark:text-slate-950"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
                 </div>
               </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead className="border-b border-[#E7E0D2] bg-[#FAF8F5] text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-white/[0.08] dark:bg-[#0B101D] dark:text-slate-400">
+                    <tr>
+                      <th className="px-4 py-3.5">Product / SKU</th>
+                      <th className="px-4 py-3.5">ASIN</th>
+                      <th className="px-4 py-3.5 text-right">Sellable</th>
+                      <th className="px-4 py-3.5 text-right">Unsellable</th>
+                      <th className="px-4 py-3.5 text-right">Open PO</th>
+                      <th className="px-4 py-3.5 text-right">Net Received</th>
+                      <th className="px-4 py-3.5 text-right">90+ Days</th>
+                      <th className="px-4 py-3.5 text-right">Unhealthy</th>
+                      <th className="px-4 py-3.5 text-right">Value (INR)</th>
+                      <th className="px-4 py-3.5 text-right">Sell-Through</th>
+                      <th className="px-4 py-3.5 text-right">Lead / OOS</th>
+                      <th className="px-4 py-3.5">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
+                    {loadingInventory && !data ? (
+                      <tr>
+                        <td colSpan={12} className="px-4 py-12 text-center text-slate-500">
+                          Loading Vendor inventory…
+                        </td>
+                      </tr>
+                    ) : paginatedRows.length === 0 ? (
+                      <tr>
+                        <td colSpan={12} className="px-4 py-12 text-center text-slate-500">
+                          {data?.rows?.length
+                            ? "No products match your search or filter."
+                            : "No inventory snapshot for this date yet. Click \"Sync Amazon Stock\" to fetch from Amazon."}
+                        </td>
+                      </tr>
+                    ) : (
+                      paginatedRows.map((row) => {
+                        const status = getRowStatus(row);
+                        return (
+                          <tr key={row.asin} className="transition-colors hover:bg-[#FFF9EC]/50 dark:hover:bg-white/[0.03]">
+                            <td className="px-4 py-3.5">
+                              <div className="font-bold text-[#0A0E1A] dark:text-white">
+                                {row.product || "Unmapped ASIN"}
+                              </div>
+                              {row.sku && (
+                                <div className="font-mono text-[11px] text-slate-500">{row.sku}</div>
+                              )}
+                            </td>
+                            <td className="px-4 py-3.5 font-mono text-slate-700 dark:text-slate-300">
+                              {row.asin}
+                            </td>
+                            <td className="px-4 py-3.5 text-right font-bold text-[#0A0E1A] dark:text-white">
+                              {formatNumber(row.sellable)}
+                            </td>
+                            <td className="px-4 py-3.5 text-right text-slate-600 dark:text-slate-300">
+                              {formatNumber(row.unsellable)}
+                            </td>
+                            <td className="px-4 py-3.5 text-right text-slate-600 dark:text-slate-300">
+                              {formatNumber(row.open)}
+                            </td>
+                            <td className="px-4 py-3.5 text-right text-slate-600 dark:text-slate-300">
+                              {formatNumber(row.received)}
+                            </td>
+                            <td className="px-4 py-3.5 text-right text-slate-600 dark:text-slate-300">
+                              {formatNumber(row.aged)}
+                            </td>
+                            <td className="px-4 py-3.5 text-right text-slate-600 dark:text-slate-300">
+                              {formatNumber(row.unhealthy)}
+                            </td>
+                            <td className="px-4 py-3.5 text-right font-semibold text-[#0A0E1A] dark:text-white">
+                              {formatCurrency(row.value)}
+                            </td>
+                            <td className="px-4 py-3.5 text-right text-slate-600 dark:text-slate-300">
+                              {formatPercent(row.sellThrough)}
+                            </td>
+                            <td className="px-4 py-3.5 text-right text-slate-600 dark:text-slate-300">
+                              {row.lead !== null && row.lead !== undefined ? `${row.lead}d` : "—"} /{" "}
+                              {formatPercent(row.outRate)}
+                            </td>
+                            <td className="px-4 py-3.5">
+                              <StatusBadge status={status} />
+                            </td>
+                          </tr>
+                        );
+                      })
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {filteredRows.length > 0 && (
+              <Pagination
+                page={page}
+                totalPages={totalPages}
+                totalRecords={filteredRows.length}
+                pageSize={pageSize}
+                itemName="ASINs"
+                variant="theme"
+                onPageChange={setPage}
+                onPageSizeChange={setPageSize}
+              />
             )}
-          </div>
+          </>
         )}
       </div>
     </DashboardLayout>
@@ -657,7 +669,7 @@ function SummaryCard({
     rose: "text-rose-600 dark:text-rose-400",
   };
   return (
-    <div className="rounded-2xl border border-[#E7E0D2] bg-white p-4 dark:border-white/10 dark:bg-[#0F1626]">
+    <div className="rounded-2xl border border-[#E7E0D2] bg-white p-4 shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626]">
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{label}</span>
         <Icon className={`h-4 w-4 ${colors[accent]}`} />

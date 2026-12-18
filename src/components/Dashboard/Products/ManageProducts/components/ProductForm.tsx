@@ -169,9 +169,9 @@ export default function ProductForm({
   const [isSubmittingVariants, setIsSubmittingVariants] = useState(false);
   const queryClient = useQueryClient();
 
-  // Cost & MRP state for each variant
+  // Cost, MRP & ASIN state for each variant
   const [variantPricing, setVariantPricing] = useState<
-    Record<string, { cost: number | string; mrp: number | string; id?: string }>
+    Record<string, { cost: number | string; mrp: number | string; asin?: string; id?: string }>
   >({});
 
   const form = useForm<ProductFormValues>({
@@ -568,11 +568,13 @@ export default function ProductForm({
                 ? v.mrp
                 : "";
 
+            const asinVal = v.asin ? String(v.asin).trim() : "";
+
             if (v.variantSku && next[v.variantSku] === undefined) {
-              next[v.variantSku] = { cost: costVal, mrp: mrpVal, id: v.id };
+              next[v.variantSku] = { cost: costVal, mrp: mrpVal, asin: asinVal, id: v.id };
             }
             if (v.id && next[v.id] === undefined) {
-              next[v.id] = { cost: costVal, mrp: mrpVal, id: v.id };
+              next[v.id] = { cost: costVal, mrp: mrpVal, asin: asinVal, id: v.id };
             }
           });
           return next;
@@ -636,9 +638,15 @@ export default function ProductForm({
     return 0;
   };
 
+  const getVariantAsin = (sku: string, fallbackAsin?: string | null) => {
+    const custom = variantPricing[sku]?.asin;
+    if (custom !== undefined) return String(custom).trim();
+    return fallbackAsin ? String(fallbackAsin).trim() : "";
+  };
+
   const handleVariantPriceChange = (
     sku: string,
-    field: "cost" | "mrp",
+    field: "cost" | "mrp" | "asin",
     value: string
   ) => {
     setVariantPricing((prev) => {
@@ -659,6 +667,12 @@ export default function ProductForm({
               : current?.mrp !== undefined
               ? current.mrp
               : defaultMrp,
+          asin:
+            field === "asin"
+              ? value
+              : current?.asin !== undefined
+              ? current.asin
+              : "",
         },
       };
     });
@@ -1561,14 +1575,23 @@ export default function ProductForm({
         if (createdProduct?.id && (values.colors?.length > 0 || values.sizeList?.trim())) {
           const freshVariants = createdProduct.variants || [];
           if (freshVariants.length > 0) {
-            // Update cost and mrp for each created variant if set in variantPricing or default
+            // Update cost, mrp, and asin for each created variant if set in variantPricing or default
             const updateCostPromises = freshVariants.map((v: any) => {
               const newCost = getVariantCost(v.variantSku);
               const newMrp = getVariantMrp(v.variantSku);
-              if (newCost > 0 || newMrp > 0) {
+              const newAsin = getVariantAsin(v.variantSku);
+              if (newCost > 0 || newMrp > 0 || newAsin) {
                 return productVariantService
-                  .update(v.id, { cost: newCost, mrp: newMrp }, token)
-                  .catch((e) => console.warn("Update created variant cost/mrp error:", e));
+                  .update(
+                    v.id,
+                    {
+                      cost: newCost,
+                      mrp: newMrp,
+                      ...(newAsin ? { asin: newAsin } : {}),
+                    },
+                    token
+                  )
+                  .catch((e) => console.warn("Update created variant cost/mrp/asin error:", e));
               }
               return Promise.resolve();
             });
@@ -1654,6 +1677,7 @@ export default function ProductForm({
 
               const itemCost = getVariantCost(targetVariantSku);
               const itemMrp = getVariantMrp(targetVariantSku);
+              const itemAsin = getVariantAsin(targetVariantSku);
 
               return productVariantService
                 .create(
@@ -1662,7 +1686,7 @@ export default function ProductForm({
                     variantSku: targetVariantSku,
                     cost: itemCost,
                     mrp: itemMrp,
-                    asin: sanitizedPayload.asin || undefined,
+                    asin: itemAsin || sanitizedPayload.asin || undefined,
                     myntraSku: (sanitizedPayload as any).myntraSku || undefined,
                     fsnCode: (sanitizedPayload as any).fsnCode || undefined,
                     rackAddress: sanitizedPayload.rackAddress || undefined,
@@ -1696,15 +1720,24 @@ export default function ProductForm({
           ? activeUpdatedProduct.variants
           : (Array.isArray(product?.variants) ? product.variants : []);
 
-        // Update cost and mrp for variants where custom pricing or master pricing changed
+        // Update cost, mrp, and asin for variants where custom values or master pricing changed
         const updateCostPromises = freshVariants
           .map((v: any) => {
             const newCost = getVariantCost(v.variantSku, v.cost);
             const newMrp = getVariantMrp(v.variantSku, v.mrp);
-            if (newCost !== (v.cost ?? 0) || newMrp !== (v.mrp ?? 0)) {
+            const newAsin = getVariantAsin(v.variantSku, v.asin);
+            if (
+              newCost !== (v.cost ?? 0) ||
+              newMrp !== (v.mrp ?? 0) ||
+              newAsin !== (v.asin || "")
+            ) {
               return productVariantService
-                .update(v.id, { cost: newCost, mrp: newMrp }, token)
-                .catch((e) => console.warn("Update variant cost/mrp error:", e));
+                .update(
+                  v.id,
+                  { cost: newCost, mrp: newMrp, asin: newAsin },
+                  token
+                )
+                .catch((e) => console.warn("Update variant cost/mrp/asin error:", e));
             }
             return null;
           })
@@ -3036,6 +3069,7 @@ export default function ProductForm({
  {(categoryConfig.hasGender || selectedGenders.length > 0) && (
  <th className="px-4 py-2.5 sm:py-3 text-left min-w-[100px]">Gender</th>
  )}
+ <th className="px-4 py-2.5 sm:py-3 text-left min-w-[170px]">ASIN</th>
  <th className="px-4 py-2.5 sm:py-3 text-left min-w-[150px]">Cost (₹)</th>
  <th className="px-4 py-2.5 sm:py-3 text-left min-w-[150px]">MRP (₹)</th>
  </tr>
@@ -3051,6 +3085,7 @@ export default function ProductForm({
                         pricing.mrp !== undefined && pricing.mrp !== ""
                           ? pricing.mrp
                           : defaultMrp;
+                      const currentAsin = pricing.asin !== undefined ? pricing.asin : "";
 
                       return (
                         <tr
@@ -3093,6 +3128,18 @@ export default function ProductForm({
                               </div>
                             </td>
                           )}
+                          <td className="px-4 py-3 text-left">
+                            <input
+                              aria-label="ASIN"
+                              type="text"
+                              placeholder="e.g. B08F9V7XYZ"
+                              value={currentAsin ?? ""}
+                              onChange={(e) =>
+                                handleVariantPriceChange(item.sku, "asin", e.target.value.toUpperCase())
+                              }
+                              className="w-full min-w-[150px] max-w-[190px] h-10 sm:h-11 px-3 text-xs sm:text-sm font-mono font-semibold rounded-xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17] text-slate-900 dark:text-white outline-none hover:border-[#E8C16D] focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 transition shadow-2xs"
+                            />
+                          </td>
                           <td className="px-4 py-3 text-left">
                             <div className="relative flex items-center max-w-[160px]">
                               <span className="absolute left-3 text-xs font-semibold text-slate-400">₹</span>

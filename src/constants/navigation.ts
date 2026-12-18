@@ -762,6 +762,12 @@ export const navItems: NavItem[] = [
         label: "Amazon",
         children: [
           {
+            label: "Dashboard",
+            href: "/dashboard/order-process/amazon/dashboard",
+            defaultTimeAgo: "Just now",
+            keywords: ["amazon", "vendor", "dashboard", "sales", "po", "direct fulfillment"],
+          },
+          {
             label: "Order Process",
             href: "/dashboard/order-process/amazon/order-process",
             defaultTimeAgo: "1d ago",
