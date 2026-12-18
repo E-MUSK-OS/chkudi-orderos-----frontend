@@ -747,8 +747,8 @@ export default function ThankyouMessageView() {
   };
 
   // Export Helpers
-  const buildExportRows = () =>
-    filteredRows.map((r, index) => ({
+  const buildExportRows = (targetRows: BatchEnrichedSaasRow[]) =>
+    targetRows.map((r, index) => ({
       "Sr. No": index + 1,
       "Order ID": r.orderId,
       "Customer Name": r.shipToName || "—",
@@ -761,16 +761,21 @@ export default function ThankyouMessageView() {
     }));
 
   const handleExportExcel = () => {
-    if (filteredRows.length === 0) {
+    const targetRows =
+      selectedRowIds.size > 0
+        ? filteredRows.filter((r) => selectedRowIds.has(r.id))
+        : filteredRows;
+
+    if (targetRows.length === 0) {
       toast.info("No records available to download.");
       return;
     }
-    const ws = XLSX.utils.json_to_sheet(buildExportRows());
+    const ws = XLSX.utils.json_to_sheet(buildExportRows(targetRows));
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Thankyou_Message");
     const stamp = new Date().toISOString().slice(0, 10);
     XLSX.writeFile(wb, `thankyou-message-batches-${stamp}.xlsx`);
-    toast.success(`Downloaded ${filteredRows.length} record(s) as Excel.`);
+    toast.success(`Downloaded ${targetRows.length} record(s) as Excel.`);
   };
 
   // Selection toggles (UI-only for Send Message)
@@ -1341,7 +1346,10 @@ export default function ThankyouMessageView() {
                     className="inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] transition-all shadow-xs active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <FileSpreadsheet className="h-4 w-4" />
-                    <span>Download</span>
+                    <span>
+                      Download
+                      {selectedRowIds.size > 0 ? ` (${selectedRowIds.size})` : ""}
+                    </span>
                   </button>
 
                   <button

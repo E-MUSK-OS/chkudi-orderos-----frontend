@@ -10,4 +10,5 @@ export interface Order {
   store: string;
 
   status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT";
+  tagLoopRequired?: boolean;
 }

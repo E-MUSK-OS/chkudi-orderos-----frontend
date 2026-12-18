@@ -2,11 +2,11 @@
 
 import React from "react";
 import SearchBar from "@/components/ui/SearchBar";
+import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import {
   ArrowRight,
+  Layers,
   Printer,
-  Search,
-  X,
   PackageOpen,
   AlertCircle,
   Boxes,
@@ -27,6 +27,8 @@ interface Props {
     TRANSIT: number;
   };
   selectedRows: number[];
+  pickingOrderType?: "ALL" | "SINGLE" | "COMBO";
+  onPickingOrderTypeChange?: (value: "ALL" | "SINGLE" | "COMBO") => void;
   onMoveToPicking: () => void;
   onGeneratePicklist: () => void;
   onProcess?: () => void;
@@ -39,6 +41,8 @@ const Toolbar = ({
   onStatusChange,
   counts,
   selectedRows,
+  pickingOrderType = "ALL",
+  onPickingOrderTypeChange,
   onMoveToPicking,
   onGeneratePicklist,
   onProcess,
@@ -139,14 +143,37 @@ const Toolbar = ({
 
       {/* Searchbar & Stage Actions */}
       <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4">
-        {/* Left side: Search input */}
-        <SearchBar
-          value={search}
-          onChange={onSearch}
-          placeholder="Search Order ID..."
-          ariaLabel="Search Order ID"
-          className="w-full min-w-0 md:max-w-md flex-initial"
-        />
+        {/* Left side: Search input + Picking Qty Type filter */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1 min-w-0">
+          <SearchBar
+            value={search}
+            onChange={onSearch}
+            placeholder="Search Order ID..."
+            ariaLabel="Search Order ID"
+            className="w-full min-w-0 md:max-w-md flex-initial"
+          />
+
+          {status === "PICKING" && onPickingOrderTypeChange && (
+            <ThemeSelectDropdown
+              value={pickingOrderType}
+              onChange={(val) =>
+                onPickingOrderTypeChange(val as "ALL" | "SINGLE" | "COMBO")
+              }
+              options={[
+                { value: "ALL", label: "All Orders" },
+                { value: "SINGLE", label: "Single Quantity" },
+                { value: "COMBO", label: "Combo Orders" },
+              ]}
+              icon={
+                <Layers className="h-4 w-4 shrink-0 text-[#B88728] dark:text-[#E8C16D]" />
+              }
+              placeholder="Order Type"
+              className="w-full sm:w-48 shrink-0"
+              buttonClassName="w-full h-10 sm:h-11 rounded-2xl text-xs sm:text-sm"
+              usePortal
+            />
+          )}
+        </div>
 
         {/* Right side: Action Buttons for selected orders */}
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0 w-full md:w-auto">
@@ -166,12 +193,15 @@ const Toolbar = ({
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto">
               <button
                 type="button"
-                disabled={selectedRows.length === 0}
+                disabled={counts.PICKING === 0}
                 onClick={onGeneratePicklist}
                 className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] ring-2 ring-[#E8C16D]/30 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
               >
                 <Printer className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                <span>Generate Picklist ({selectedRows.length})</span>
+                <span>
+                  Generate Picklist (
+                  {selectedRows.length > 0 ? selectedRows.length : counts.PICKING})
+                </span>
               </button>
 
               <button
@@ -181,7 +211,7 @@ const Toolbar = ({
                 className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
               >
                 <ArrowRight className="h-4 w-4" />
-                <span>Process ({selectedRows.length})</span>
+                <span>Move to Transit ({selectedRows.length})</span>
               </button>
             </div>
           )}

@@ -4,17 +4,35 @@ import React, { useMemo, useState, useRef, useEffect, useCallback } from "react"
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import { coordinateTableWheelScroll } from "@/utils/tableScrollCoordinator";
 import { toast } from "sonner";
-import { ArrowRight, PackageCheck, Printer } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  Download,
+  FileText,
+  Layers,
+  Loader2,
+  PackageCheck,
+} from "lucide-react";
 import Pagination from "@/components/ui/Pagination";
 
 import Toolbar from "./components/Toolbar";
 import OrderTable from "./components/OrderTable";
-import { orders as initialOrders } from "./data";
-import { generatePicklist } from "./utils/generatePicklist";
-import { downloadPicklistPDF } from "./pdf/PicklistPDF";
+import ProcessPickingModal from "./components/ProcessPickingModal";
+import type { Order as OrderType } from "./types";
+import { downloadMyntraOrderPicklistExcel } from "./utils/myntraPicklistExcel";
+import { socket } from "@/lib/socket";
+import {
+  mapMyntraApiOrderToUi,
+  myntraOrderService,
+} from "./services/myntraOrder.service";
+import {
+  downloadCombinedDocsPdf,
+  downloadMergedInvoicesPdf,
+  downloadMergedLabelsPdf,
+} from "./utils/myntraDocumentPdf";
 
 const Order = () => {
-  const [orders, setOrders] = useState(initialOrders);
+  const [orders, setOrders] = useState<OrderType[]>([]);
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
 
@@ -23,18 +41,136 @@ const Order = () => {
     "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT"
   >("OPEN");
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  const [pickingOrderType, setPickingOrderType] = useState<"ALL" | "SINGLE" | "COMBO">("ALL");
+  const [isProcessModalOpen, setIsProcessModalOpen] = useState(false);
+  const [isPickingDownloadOpen, setIsPickingDownloadOpen] = useState(false);
+  const [isDownloadingPicking, setIsDownloadingPicking] = useState(false);
+  const pickingDownloadRef = useRef<HTMLDivElement>(null);
 
-  // Filtered orders matching original logic: Search by Order ID and match Status
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        pickingDownloadRef.current &&
+        !pickingDownloadRef.current.contains(e.target as Node)
+      ) {
+        setIsPickingDownloadOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handlePickingDownload = async (
+    kind:
+      | "invoices"
+      | "labels"
+      | "combined"
+      | "combo-invoices"
+      | "combo-labels"
+      | "combo-combined"
+  ) => {
+    setIsPickingDownloadOpen(false);
+    const pickingOrders = orders.filter((o) => o.status === "PICKING");
+    const selectedOrAll =
+      selectedRows.length > 0
+        ? pickingOrders.filter((o) => selectedRows.includes(o.id))
+        : pickingOrders;
+
+    const isCombo = kind.startsWith("combo-");
+    const targetOrders = selectedOrAll.filter((o) =>
+      isCombo ? (Number(o.quantity) || 1) > 1 : (Number(o.quantity) || 1) <= 1
+    );
+
+    if (targetOrders.length === 0) {
+      toast.info(
+        isCombo
+          ? "No combo In Picking orders available to download."
+          : "No single-qty In Picking orders available to download."
+      );
+      return;
+    }
+
+    try {
+      setIsDownloadingPicking(true);
+      const res = await myntraOrderService.fetchDocuments(
+        targetOrders.map((o) => o.orderId)
+      );
+      const docs = res?.orders || [];
+      if (kind === "invoices") {
+        await downloadMergedInvoicesPdf(docs);
+      } else if (kind === "labels") {
+        await downloadMergedLabelsPdf(docs);
+      } else if (kind === "combined") {
+        await downloadCombinedDocsPdf(docs);
+      } else if (kind === "combo-invoices") {
+        await downloadMergedInvoicesPdf(docs, {
+          filenamePrefix: "Myntra_Combo_Invoices",
+          label: "combo invoices",
+        });
+      } else if (kind === "combo-labels") {
+        await downloadMergedLabelsPdf(docs, {
+          filenamePrefix: "Myntra_Combo_Labels",
+          label: "combo labels",
+        });
+      } else {
+        await downloadCombinedDocsPdf(docs, {
+          filenamePrefix: "Myntra_Combo_Invoice_Label",
+          label: "4x6 combo Invoice + Label PDF",
+        });
+      }
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Failed to fetch Myntra documents."
+      );
+    } finally {
+      setIsDownloadingPicking(false);
+    }
+  };
+
+  const loadLiveMyntraOrders = useCallback(async () => {
+    try {
+      const res = await myntraOrderService.getOrders({ limit: 100 });
+      if (Array.isArray(res?.orders)) {
+        setOrders(res.orders.map((item, idx) => mapMyntraApiOrderToUi(item, idx)));
+      }
+    } catch {
+      // Keep current orders if request fails
+    }
+  }, []);
+
+  useEffect(() => {
+    loadLiveMyntraOrders();
+
+    const handleMyntraOrderEvent = () => {
+      loadLiveMyntraOrders();
+    };
+    socket.on("myntra:orderReceived", handleMyntraOrderEvent);
+    socket.on("myntra:orderUpdated", handleMyntraOrderEvent);
+    return () => {
+      socket.off("myntra:orderReceived", handleMyntraOrderEvent);
+      socket.off("myntra:orderUpdated", handleMyntraOrderEvent);
+    };
+  }, [loadLiveMyntraOrders]);
+
+  // Filtered orders matching original logic: Search by Order ID, Status, and Picking Qty Type
   const filteredOrders = useMemo(() => {
     return orders.filter((order) => {
       const matchSearch = order.orderId
         .toLowerCase()
         .includes(search.toLowerCase());
       const matchStatus = order.status === status;
+      if (!matchSearch || !matchStatus) return false;
 
-      return matchSearch && matchStatus;
+      if (status === "PICKING" && pickingOrderType !== "ALL") {
+        const qty = Number(order.quantity) || 1;
+        return pickingOrderType === "COMBO" ? qty > 1 : qty <= 1;
+      }
+
+      return true;
     });
-  }, [orders, search, status]);
+  }, [orders, search, status, pickingOrderType]);
 
   const totalRecords = filteredOrders.length;
   const totalPages = Math.max(1, Math.ceil(totalRecords / limit));
@@ -57,52 +193,81 @@ const Order = () => {
     [orders]
   );
 
-  const moveToPicking = () => {
-    if (!selectedRows.length) return;
-
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (
+  const selectedMoveToPickingOrders = useMemo(
+    () =>
+      orders.filter(
+        (order) =>
           selectedRows.includes(order.id) &&
           (order.status === "OPEN" || order.status === "PRIORITY")
-        ) {
-          return {
-            ...order,
-            status: "PICKING",
-          };
-        }
-        return order;
-      })
-    );
+      ),
+    [orders, selectedRows]
+  );
 
-    toast.success(`Successfully moved ${selectedRows.length} order(s) to In Picking`);
-    setSelectedRows([]);
+  const moveToPicking = () => {
+    if (selectedMoveToPickingOrders.length === 0) return;
+    setIsProcessModalOpen(true);
   };
 
-  const handleGeneratePicklist = () => {
-    if (!selectedRows.length) return;
+  const handleGeneratePicklist = async () => {
+    const pickingOrders = orders.filter((order) => order.status === "PICKING");
+    const targetOrders =
+      selectedRows.length > 0
+        ? pickingOrders.filter((order) => selectedRows.includes(order.id))
+        : pickingOrders;
 
-    const picklist = generatePicklist(orders, selectedRows);
-    downloadPicklistPDF(picklist);
-    toast.success(`Generated picklist for ${selectedRows.length} order(s)`);
+    if (targetOrders.length === 0) {
+      toast.info("No In Picking orders available for picklist.");
+      return;
+    }
+
+    try {
+      const { fileName } = await downloadMyntraOrderPicklistExcel(targetOrders);
+      toast.success(
+        `Generated Myntra Picklist (${targetOrders.length} order(s)) → ${fileName}`
+      );
+    } catch {
+      toast.error("Failed to generate Myntra Picklist.");
+    }
   };
 
-  const handleProcessPicking = () => {
+  const moveToTransit = async () => {
     if (!selectedRows.length) return;
 
+    const targetOrderIds = orders
+      .filter(
+        (order) => selectedRows.includes(order.id) && order.status === "PICKING"
+      )
+      .map((order) => order.orderId);
+
+    if (targetOrderIds.length === 0) return;
+
+    try {
+      await myntraOrderService.updateOrdersStatus(targetOrderIds, "TRANSIT");
+      setOrders((prev) =>
+        prev.map((order) =>
+          selectedRows.includes(order.id) && order.status === "PICKING"
+            ? { ...order, status: "TRANSIT" }
+            : order
+        )
+      );
+      toast.success(`Moved ${targetOrderIds.length} order(s) to In Transit`);
+      setSelectedRows([]);
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Myntra API rejected Move to Transit."
+      );
+    }
+  };
+
+  const handlePickingProcessed = (processedOrderIds: string[]) => {
+    const idSet = new Set(processedOrderIds);
     setOrders((prev) =>
-      prev.map((order) => {
-        if (selectedRows.includes(order.id) && order.status === "PICKING") {
-          return {
-            ...order,
-            status: "TRANSIT",
-          };
-        }
-        return order;
-      })
+      prev.map((order) =>
+        idSet.has(order.orderId) ? { ...order, status: "PICKING" } : order
+      )
     );
-
-    toast.success(`Processed ${selectedRows.length} order(s) to In Transit`);
     setSelectedRows([]);
   };
 
@@ -229,10 +394,10 @@ const Order = () => {
               </div>
             </div>
 
-            {/* Quick Action Buttons in Header when rows are selected */}
-            {selectedRows.length > 0 && (
+            {/* Quick Action Buttons in Header when rows are selected (or Download dropdown on PICKING) */}
+            {(selectedRows.length > 0 || (status === "PICKING" && counts.PICKING > 0)) && (
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 self-stretch md:self-center">
-                {(status === "OPEN" || status === "PRIORITY") && (
+                {(status === "OPEN" || status === "PRIORITY") && selectedRows.length > 0 && (
                   <button
                     type="button"
                     onClick={moveToPicking}
@@ -243,27 +408,95 @@ const Order = () => {
                   </button>
                 )}
 
-                {status === "PICKING" && (
-                  <>
+                {status === "PICKING" && selectedRows.length > 0 && (
+                  <button
+                        type="button"
+                        onClick={moveToTransit}
+                        className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer"
+                      >
+                        <ArrowRight className="h-4 w-4" />
+                        <span>Move to Transit ({selectedRows.length})</span>
+                      </button>
+                )}
+
+                {status === "PICKING" && counts.PICKING > 0 && (
+                  <div ref={pickingDownloadRef} className="relative w-full sm:w-auto">
                     <button
                       type="button"
-                      onClick={handleGeneratePicklist}
-                      className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer"
-                      title="Download formatted Picklist PDF"
+                      disabled={isDownloadingPicking}
+                      onClick={() => setIsPickingDownloadOpen((prev) => !prev)}
+                      className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer disabled:opacity-50"
                     >
-                      <Printer className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                      <span>Picklist ({selectedRows.length})</span>
+                      {isDownloadingPicking ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Download className="h-4 w-4" />
+                      )}
+                      <span>
+                        Download
+                        {selectedRows.length > 0 ? ` (${selectedRows.length})` : ""}
+                      </span>
+                      <ChevronDown className="h-4 w-4" />
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={handleProcessPicking}
-                      className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer"
-                    >
-                      <ArrowRight className="h-4 w-4" />
-                      <span>Process ({selectedRows.length})</span>
-                    </button>
-                  </>
+                    {isPickingDownloadOpen && (
+                      <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] p-1.5 shadow-xl z-50">
+                        <button
+                          type="button"
+                          onClick={() => handlePickingDownload("invoices")}
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                        >
+                          <FileText className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                          <span>Invoice</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handlePickingDownload("labels")}
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                        >
+                          <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                          <span>Labels</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handlePickingDownload("combined")}
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                        >
+                          <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                          <span>Combined Invoice and Label</span>
+                        </button>
+
+                        <div className="my-1.5 border-t border-[#E7E0D2] dark:border-white/[0.08]" />
+                        <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                          Combo Orders
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => handlePickingDownload("combo-invoices")}
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                        >
+                          <FileText className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                          <span>Combo Invoice</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handlePickingDownload("combo-labels")}
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                        >
+                          <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                          <span>Combo Labels</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handlePickingDownload("combo-combined")}
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                        >
+                          <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                          <span>Combo Invoice + Label</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
             )}
@@ -290,13 +523,20 @@ const Order = () => {
               onStatusChange={(value) => {
                 setStatus(value);
                 setSelectedRows([]);
+                setPickingOrderType("ALL");
+                setPage(1);
+              }}
+              pickingOrderType={pickingOrderType}
+              onPickingOrderTypeChange={(value) => {
+                setPickingOrderType(value);
+                setSelectedRows([]);
                 setPage(1);
               }}
               counts={counts}
               selectedRows={selectedRows}
               onMoveToPicking={moveToPicking}
               onGeneratePicklist={handleGeneratePicklist}
-              onProcess={handleProcessPicking}
+              onProcess={moveToTransit}
             />
           </div>
 
@@ -327,6 +567,13 @@ const Order = () => {
           />
         </div>
       </div>
+
+      <ProcessPickingModal
+        open={isProcessModalOpen}
+        selectedOrders={selectedMoveToPickingOrders}
+        onClose={() => setIsProcessModalOpen(false)}
+        onProcessed={handlePickingProcessed}
+      />
     </DashboardLayout>
   );
 };

@@ -673,6 +673,7 @@ const PERMISSION_ID_TO_PAGE_SLUG: Record<string, string> = {
   "purchase/material/debit-note/discount": "purchase/material/debit-note/discount",
   "purchase/material/order-desk": "purchase/material/order-desk",
   "settings/webstore": "settings/webstore",
+  "settings/myntra": "settings/myntra",
   "settings/labels/label-config": "settings/labels/label-config",
   "settings/labels/label-print": "settings/labels/label-print",
   "settings/manage-users": "settings/manage-users",

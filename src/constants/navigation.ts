@@ -1255,6 +1255,13 @@ export const navItems: NavItem[] = [
         defaultTimeAgo: "Just now",
         isCore: true,
       },
+      {
+        label: "Myntra SP-API",
+        icon: Store,
+        href: "/dashboard/settings/myntra",
+        defaultTimeAgo: "Just now",
+        isCore: true,
+      },
     ],
   },
   {
@@ -1298,6 +1305,15 @@ export const standalonePages: SearchPageItem[] = [
     icon: Store,
     defaultTimeAgo: "Just now",
     keywords: ["amazon", "sp-api", "seller central", "marketplace", "lwa", "oauth", "orders sync", "amazon store"],
+  },
+  {
+    id: "myntra-integration",
+    title: "Myntra SP-API Integration",
+    path: "Settings > Myntra SP-API",
+    href: "/dashboard/settings/myntra",
+    icon: Store,
+    defaultTimeAgo: "Just now",
+    keywords: ["myntra", "sp-api", "ppmp", "partner api", "marketplace", "orders sync", "myntra store"],
   },
   {
     id: "link-account",
