@@ -234,10 +234,10 @@ export default function InHouseJobWorkOrderView() {
   };
 
   return (
-    <DashboardLayout title="Order [ Job Work - In House ]">
-      <div className="w-full min-w-0 space-y-4 font-sans">
+    <DashboardLayout title="Order [ Job Work - In House ]" fitViewport>
+      <div className="h-full min-h-0 w-full min-w-0 flex flex-col gap-3 overflow-hidden font-sans">
         {/* Header Card */}
-        <section className={`${panel} p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7`}>
+        <section className={`${panel} shrink-0 p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7`}>
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="flex min-w-0 items-center gap-3">
               <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
@@ -264,30 +264,30 @@ export default function InHouseJobWorkOrderView() {
         </section>
 
         {/* Filter Bar */}
-        <section className={`${panel} min-w-0 p-3 sm:p-3.5`}>
+        <section className={`${panel} min-w-0 shrink-0 p-3 sm:p-3.5`}>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="hidden h-9 w-9 shrink-0 place-items-center rounded-full border border-[#E7E0D2] bg-[#FFF9EC] text-[#B88728] dark:border-white/[0.08] dark:bg-[#1A160E] dark:text-[#E8C16D] xl:grid">
+            <div className="hidden h-10 w-10 shrink-0 place-items-center rounded-full border border-[#E7E0D2] bg-[#FFF9EC] text-[#B88728] dark:border-white/[0.08] dark:bg-[#1A160E] dark:text-[#E8C16D] xl:grid">
               <Filter className="h-4 w-4" />
             </div>
 
             <div className="flex w-full flex-wrap items-center gap-2 xl:w-auto">
-              <label className="relative min-w-[125px] flex-1 sm:flex-none sm:w-36">
+              <label className="relative min-w-[140px] flex-1 sm:flex-none sm:w-40">
                 <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                 <input
                   value={skuFilter}
                   onChange={(e) => setSkuFilter(e.target.value)}
                   placeholder="Design SKU"
-                  className="h-9 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
+                  className="h-10 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
                 />
               </label>
 
-              <label className="relative min-w-[120px] flex-1 sm:flex-none sm:w-32">
+              <label className="relative min-w-[140px] flex-1 sm:flex-none sm:w-40">
                 <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                 <input
                   value={partyFilter}
                   onChange={(e) => setPartyFilter(e.target.value)}
                   placeholder="Party"
-                  className="h-9 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
+                  className="h-10 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
                 />
               </label>
 
@@ -299,7 +299,7 @@ export default function InHouseJobWorkOrderView() {
                 }
                 onClear={() => setDateRange({ start: null, end: null })}
                 placeholder="Order Date"
-                triggerClassName="h-9 sm:h-9 w-full min-w-[140px] sm:min-w-[155px] rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-white dark:border-white/[0.08] dark:bg-[#080B11] xl:w-auto"
+                triggerClassName="h-10 sm:h-10 w-full min-w-[160px] sm:min-w-[175px] rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-white dark:border-white/[0.08] dark:bg-[#080B11] xl:w-auto"
               />
 
               <ThemeSelectDropdown
@@ -312,8 +312,8 @@ export default function InHouseJobWorkOrderView() {
                   { value: "Completed", label: "Completed" },
                 ]}
                 usePortal
-                className="w-36 shrink-0"
-                buttonClassName="h-9 sm:h-9 w-full justify-between rounded-full border-[#E7E0D2] bg-white px-3 text-xs font-semibold text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
+                className="w-40 shrink-0"
+                buttonClassName="h-10 sm:h-10 w-full justify-between rounded-full border-[#E7E0D2] bg-white px-3 text-xs font-semibold text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
               />
             </div>
 
@@ -324,7 +324,7 @@ export default function InHouseJobWorkOrderView() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Global search.."
-                  className="h-9 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white xl:w-44"
+                  className="h-10 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white xl:w-44"
                 />
               </label>
 
@@ -332,7 +332,7 @@ export default function InHouseJobWorkOrderView() {
                 <button
                   type="button"
                   onClick={() => setColumnsOpen((o) => !o)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E7E0D2] bg-white px-3 text-xs font-semibold text-[#0A0E1A] hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white cursor-pointer"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#E7E0D2] bg-white px-3 text-xs font-semibold text-[#0A0E1A] hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white cursor-pointer"
                 >
                   <Columns3 className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                   <span className="hidden min-[420px]:inline">Columns</span>
@@ -360,7 +360,7 @@ export default function InHouseJobWorkOrderView() {
                 type="button"
                 onClick={reset}
                 title="Reset & Refresh"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-rose-200 bg-rose-50 text-rose-500 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 cursor-pointer"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-rose-200 bg-rose-50 text-rose-500 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 cursor-pointer"
               >
                 <RotateCcw className="h-4 w-4" />
               </button>
@@ -369,11 +369,11 @@ export default function InHouseJobWorkOrderView() {
         </section>
 
         {/* Table + Footer + Pagination */}
-        <section className={`${panel} min-w-0 overflow-hidden`}>
-          <div className="custom-scrollbar overflow-x-auto">
+        <section className={`${panel} flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden`}>
+          <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
             <table className="w-full min-w-[980px] border-collapse text-left">
               <thead>
-                <tr className="whitespace-nowrap border-b border-[#F5E6BE] bg-[#FEFAEE] text-[11px] font-bold uppercase tracking-wider text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
+                <tr className="whitespace-nowrap border-b border-[#F5E6BE] bg-[#FEFAEE] text-sm font-bold uppercase tracking-wider text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
                   <th className="w-12 px-3 py-3 text-center">No.</th>
                   {visible.orderNo && <th className="px-3.5 py-3">Order No.</th>}
                   {visible.designSku && <th className="px-3.5 py-3">Design SKU.</th>}
@@ -508,7 +508,7 @@ export default function InHouseJobWorkOrderView() {
               setPageSize(size);
               setPage(1);
             }}
-            className="border-t border-[#E7E0D2]/70 bg-[#FEFAEE]/40 px-3 py-3 dark:border-white/[0.08] dark:bg-[#080B11]/40 sm:px-6"
+            className="shrink-0 border-t border-[#E7E0D2]/70 bg-[#FEFAEE]/40 px-3 py-3 dark:border-white/[0.08] dark:bg-[#080B11]/40 sm:px-6"
           />
         </section>
       </div>

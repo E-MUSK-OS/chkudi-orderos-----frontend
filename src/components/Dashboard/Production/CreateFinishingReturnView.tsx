@@ -374,7 +374,7 @@ export default function CreateFinishingReturnView() {
             <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
               <table className="w-full min-w-[1260px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                     <th className="w-16 px-3 py-2.5 text-center">No.</th>
                     <th className="w-24 px-3 py-2.5">Size.</th>
                     <th className="w-28 px-3 py-2.5 text-right">Issue Qty.</th>
@@ -408,7 +408,7 @@ export default function CreateFinishingReturnView() {
                   })}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t border-[#E7E0D2] bg-[#FEFAEE]/70 text-[11px] font-bold dark:border-white/[0.08] dark:bg-[#080B11] whitespace-nowrap">
+                  <tr className="border-t border-[#E7E0D2] bg-[#FEFAEE]/70 text-sm font-bold dark:border-white/[0.08] dark:bg-[#080B11] whitespace-nowrap">
                     <td className="px-3 py-3 text-center text-slate-700 dark:text-slate-300">Total. {rows.length}</td>
                     <td className="px-3 py-3" />
                     <td className="px-3 py-3 text-right font-mono"><span className="mr-1 font-sans text-slate-400 font-semibold">Sum.</span>{moneyQty(totalIssue)}</td>

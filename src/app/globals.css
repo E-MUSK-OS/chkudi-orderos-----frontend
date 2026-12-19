@@ -78,6 +78,13 @@ body {
   color: #0A0E1A;
 }
 
+@media (max-width: 639px) {
+  body.production-mobile-tables table,
+  body.production-mobile-tables table * {
+    font-size: 12px !important;
+  }
+}
+
 .dark ::selection {
   background-color: rgba(245, 196, 81, 0.25);
   color: #FCD34D;

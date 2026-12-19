@@ -169,7 +169,7 @@ return <DashboardLayout title="Pcs Issue [ Finishing ]">
 <h2 className="text-sm font-bold text-[#0A0E1A] dark:text-white">Size Detail.</h2>
 <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
 <table className="w-full min-w-[420px] text-sm">
-<thead className="sticky top-0 z-10 border-b border-[#F5E6BE] bg-[#FEFAEE] text-[11px] font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
+<thead className="sticky top-0 z-10 border-b border-[#F5E6BE] bg-[#FEFAEE] text-sm font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
 <tr><th className="w-12 px-3 py-2.5 text-center">No.</th><th className="w-10 px-2.5 text-center"><input type="checkbox" aria-label="Select all sizes" checked={details.length>0&&details.every(row=>row.selected)} onChange={e=>setDetails(rows=>rows.map(row=>({...row,selected:e.target.checked})))}/></th><th className="px-2.5 py-2.5">Size.</th><th className="px-3 py-2.5 text-right">Pending Qty.</th></tr>
 </thead>
 <tbody>{details.length===0?<tr>
@@ -193,7 +193,7 @@ return <DashboardLayout title="Pcs Issue [ Finishing ]">
 <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-bold text-[#0A0E1A] dark:text-white">Pcs Detail.</h2></div>
 <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
 <table className="w-full min-w-[500px] text-sm">
-<thead className="sticky top-0 z-10 border-b border-[#F5E6BE] bg-[#FEFAEE] text-[11px] font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
+<thead className="sticky top-0 z-10 border-b border-[#F5E6BE] bg-[#FEFAEE] text-sm font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
 <tr>{["No.","Size.","Past Qty.","Req. Qty.","Issue Qty.","Remark",""].map(x=>
 <th className={`px-2 py-3 ${x===""?"w-12 text-center":"text-left"}`} key={x||"print"}>{x||<button type="button" title="Print Pcs details" aria-label="Print Pcs details" onClick={()=>window.print()} className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#E7E0D2] bg-white text-slate-600 hover:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#171A22] dark:text-slate-300"><Printer className="h-3.5 w-3.5"/></button>}</th>)}</tr>
 </thead>
@@ -239,7 +239,7 @@ return <DashboardLayout title="Pcs Issue [ Finishing ]">
 </div>
 <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
 <table className="w-full min-w-[1250px] text-sm">
-<thead className="sticky top-0 z-10 border-b border-[#F5E6BE] bg-[#FEFAEE] text-[11px] font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
+<thead className="sticky top-0 z-10 border-b border-[#F5E6BE] bg-[#FEFAEE] text-sm font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
 <tr>{["No.","Material SKU.","Width.","GSM.","Avg Consumption Qty.","Total Issue Qty.","Required Qty.","Party Available Stock.","Real Stock.","Available Stock.",""].map(x=>
 <th className="px-3 py-3 text-left" key={x}>{x}</th>)}</tr>
 </thead>

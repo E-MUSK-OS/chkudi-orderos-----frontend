@@ -233,10 +233,10 @@ export default function FinishingBundleIssueView() {
   );
 
   return (
-    <DashboardLayout title="Bundle Issue [ Finishing ]">
-      <div className="space-y-4 font-sans min-w-0 w-full">
+    <DashboardLayout title="Bundle Issue [ Finishing ]" fitViewport>
+      <div className="h-full min-h-0 flex flex-col gap-3 font-sans min-w-0 w-full overflow-hidden">
         {/* Header Card */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
+        <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
@@ -275,23 +275,23 @@ export default function FinishingBundleIssueView() {
         </section>
 
         {/* Filter Card */}
-        <section className="relative rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-3.5 shadow-sm">
+        <section className="relative shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-3.5 shadow-sm">
           {/* Mobile / Tablet (< 1280px) */}
           <div className="xl:hidden space-y-2.5">
             <div className="relative flex flex-wrap items-center gap-2">
               <div className="relative order-1 w-full min-[375px]:flex-1 min-[375px]:w-auto">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input type="text" value={globalSearch} onChange={(e) => setGlobalSearch(e.target.value)} placeholder="Global search.." className="h-10 sm:h-11 w-full pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]" />
+                <input type="text" value={globalSearch} onChange={(e) => setGlobalSearch(e.target.value)} placeholder="Global search.." className="h-10 sm:h-11 w-full pl-8 pr-3 text-sm rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]" />
               </div>
 
-              <button type="button" onClick={() => setFiltersOpen((o) => !o)} className={`order-2 flex-1 min-[375px]:flex-none min-[375px]:w-10 inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 px-3 min-[375px]:px-0 rounded-2xl border text-xs font-bold transition-all cursor-pointer shrink-0 ${filtersOpen || Boolean(productSkuFilter || lotNoFilter || partyFilter || processFilter || sourceTypeFilter || dateRange.start || dateRange.end) ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D]" : "border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC]/60 dark:bg-[#1A160E]/60 text-[#B88728] dark:text-[#E8C16D]"}`}>
+              <button type="button" onClick={() => setFiltersOpen((o) => !o)} className={`order-2 flex-1 min-[375px]:flex-none min-[375px]:w-10 inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 px-3 min-[375px]:px-0 rounded-2xl border text-sm font-bold transition-all cursor-pointer shrink-0 ${filtersOpen || Boolean(productSkuFilter || lotNoFilter || partyFilter || processFilter || sourceTypeFilter || dateRange.start || dateRange.end) ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D]" : "border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC]/60 dark:bg-[#1A160E]/60 text-[#B88728] dark:text-[#E8C16D]"}`}>
                 <Filter className="w-4 h-4 shrink-0" />
                 <span className="inline min-[375px]:hidden">Filters</span>
               </button>
 
               <div className="order-3 shrink-0 min-[375px]:w-full min-[425px]:order-2 min-[425px]:w-auto flex items-center gap-2">
                 <div className="static sm:relative flex-1 min-[425px]:flex-none" data-pfi-cols>
-                  <button type="button" onClick={() => setColsOpen((v) => !v)} className="w-full min-[425px]:w-auto inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-2.5 min-[375px]:px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer">
+                  <button type="button" onClick={() => setColsOpen((v) => !v)} className="w-full min-[425px]:w-auto inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-2.5 min-[375px]:px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-sm font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer">
                     <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
                     <span className="hidden min-[375px]:inline">Columns</span>
                   </button>
@@ -323,11 +323,11 @@ export default function FinishingBundleIssueView() {
                 ].map(({ val, set, ph }) => (
                   <div key={ph} className="relative min-w-0">
                     <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input type="text" value={val} onChange={(e) => set(e.target.value)} placeholder={ph} className="h-10 sm:h-11 w-full pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]" />
+                    <input type="text" value={val} onChange={(e) => set(e.target.value)} placeholder={ph} className="h-10 sm:h-11 w-full pl-8 pr-3 text-sm rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]" />
                   </div>
                 ))}
                 <div className="col-span-2 md:col-span-1 min-w-0">
-                  <DateRangePicker align="end" from={dateRange.start ?? undefined} to={dateRange.end ?? undefined} onChange={({ from, to }) => setDateRange({ start: from ?? null, end: to ?? null })} onClear={() => setDateRange({ start: null, end: null })} placeholder="Order Date" className="w-full min-w-0" triggerClassName="h-10 sm:h-11 py-0 w-full px-3 rounded-2xl text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white" />
+                  <DateRangePicker align="end" from={dateRange.start ?? undefined} to={dateRange.end ?? undefined} onChange={({ from, to }) => setDateRange({ start: from ?? null, end: to ?? null })} onClear={() => setDateRange({ start: null, end: null })} placeholder="Order Date" className="w-full min-w-0" triggerClassName="h-10 sm:h-11 py-0 w-full px-3 rounded-2xl text-sm border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white" />
                 </div>
               </div>
             )}
@@ -335,7 +335,7 @@ export default function FinishingBundleIssueView() {
 
           {/* Desktop (>= 1280px) */}
           <div className="hidden xl:flex flex-wrap items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
+            <div className="grid h-10 w-10 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
               <Filter className="w-4 h-4" />
             </div>
 
@@ -348,22 +348,22 @@ export default function FinishingBundleIssueView() {
             ].map(({ val, set, ph, w }) => (
               <div key={ph} className={`relative flex-1 min-w-[100px] xl:flex-none`}>
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input type="text" value={val} onChange={(e) => set(e.target.value)} placeholder={ph} className={`h-9 w-full ${w} pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]`} />
+                <input type="text" value={val} onChange={(e) => set(e.target.value)} placeholder={ph} className={`h-10 w-full ${w} pl-8 pr-3 text-sm rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]`} />
               </div>
             ))}
 
             <div className="flex-1 min-w-[140px] xl:flex-none">
-              <DateRangePicker from={dateRange.start ?? undefined} to={dateRange.end ?? undefined} onChange={({ from, to }) => setDateRange({ start: from ?? null, end: to ?? null })} onClear={() => setDateRange({ start: null, end: null })} placeholder="Order Date" triggerClassName="h-9 py-0 w-full xl:w-auto xl:min-w-[130px] 2xl:min-w-[180px] px-3.5 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white" />
+              <DateRangePicker from={dateRange.start ?? undefined} to={dateRange.end ?? undefined} onChange={({ from, to }) => setDateRange({ start: from ?? null, end: to ?? null })} onClear={() => setDateRange({ start: null, end: null })} placeholder="Order Date" triggerClassName="h-10 py-0 w-full xl:w-auto xl:min-w-[130px] 2xl:min-w-[180px] px-3.5 rounded-full text-sm border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white" />
             </div>
 
             <div className="flex items-center gap-2 w-full xl:w-auto xl:ml-auto">
               <div className="relative flex-1 min-w-[140px] xl:flex-none">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input type="text" value={globalSearch} onChange={(e) => setGlobalSearch(e.target.value)} placeholder="Global search.." className="h-9 w-full xl:w-32 2xl:w-44 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]" />
+                <input type="text" value={globalSearch} onChange={(e) => setGlobalSearch(e.target.value)} placeholder="Global search.." className="h-10 w-full xl:w-32 2xl:w-44 pl-8 pr-3 text-sm rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]" />
               </div>
 
               <div className="relative" data-pfi-cols>
-                <button ref={colsBtnRef} type="button" onClick={() => setColsOpen((v) => !v)} className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer">
+                <button ref={colsBtnRef} type="button" onClick={() => setColsOpen((v) => !v)} className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-sm font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer">
                   <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                   <span>Columns</span>
                 </button>
@@ -379,7 +379,7 @@ export default function FinishingBundleIssueView() {
                 )}
               </div>
 
-              <button type="button" onClick={() => { handleResetFilters(); loadData(); }} title="Reset & Refresh" className="w-9 h-9 rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer shrink-0">
+              <button type="button" onClick={() => { handleResetFilters(); loadData(); }} title="Reset & Refresh" className="w-10 h-10 rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer shrink-0">
                 <RotateCcw className="w-4 h-4" />
               </button>
             </div>
@@ -387,11 +387,11 @@ export default function FinishingBundleIssueView() {
         </section>
 
         {/* Table Card */}
-        <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
-          <div className="overflow-x-auto custom-scrollbar">
+        <section className="flex-1 min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
+          <div className="flex-1 min-h-0 overflow-auto custom-scrollbar">
             <table className="w-full text-left border-collapse min-w-[1100px]">
               <thead>
-                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider whitespace-nowrap">
+                <tr className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] uppercase tracking-wider whitespace-nowrap">
                   <th className="py-3 px-3.5 w-14">No.</th>
                   {visibleCols.FpiNo && <th className="py-3 px-3.5">Issue No.</th>}
                   {visibleCols.LotProduct && <th className="py-3 px-3.5">Lot No. & Product SKU.</th>}
@@ -526,7 +526,7 @@ export default function FinishingBundleIssueView() {
             variant="theme"
             onPageChange={setCurrentPage}
             onPageSizeChange={(n: number) => { setRowsPerPage(n); setCurrentPage(1); }}
-            className="px-3 sm:px-6 py-3 border-t border-[#E7E0D2]/70 dark:border-white/[0.08] bg-[#FEFAEE]/40 dark:bg-[#080B11]/40"
+            className="shrink-0 px-3 sm:px-6 py-3 border-t border-[#E7E0D2]/70 dark:border-white/[0.08] bg-[#FEFAEE]/40 dark:bg-[#080B11]/40"
           />
         </section>
       </div>

@@ -804,7 +804,7 @@ export default function CreateInHouseJobWorkLayerReturnView() {
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[1220px] table-fixed text-xs border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-sm font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
                       <th className="py-2.5 px-2.5 text-left w-11">No.</th>
                       <th className="py-2.5 px-2.5 text-left w-[150px]">
                         Material Name.
@@ -1045,7 +1045,7 @@ export default function CreateInHouseJobWorkLayerReturnView() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[960px] text-xs border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-sm font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-left w-12">No.</th>
                       <th className="py-2.5 px-3 text-left w-[240px]">Material Name.</th>
                       <th className="py-2.5 px-3 text-right w-28">Issued Qty.</th>

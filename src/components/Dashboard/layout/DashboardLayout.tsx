@@ -47,6 +47,15 @@ export default function DashboardLayout({
   );
 
   useEffect(() => {
+    const isProductionRoute =
+      pathname === "/dashboard/production" ||
+      Boolean(pathname?.startsWith("/dashboard/production/"));
+    document.body.classList.toggle("production-mobile-tables", isProductionRoute);
+
+    return () => document.body.classList.remove("production-mobile-tables");
+  }, [pathname]);
+
+  useEffect(() => {
     const existingMemUser = getCurrentUser();
     if (existingMemUser) {
       setIsAuthenticated(true);

@@ -439,9 +439,9 @@ export default function CreateRepairingReturnView() {
             {/* Return Table */}
             <div className={`${panel} overflow-hidden min-h-[540px] flex flex-col`}>
               <div className="overflow-x-auto flex-1 flex flex-col">
-                <table className="w-full min-w-[1080px] table-fixed text-xs border-collapse flex-1 h-full">
+                <table className="w-full min-w-[1080px] table-fixed text-sm border-collapse flex-1 h-full">
                   <thead>
-                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-sm font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-left w-[5%]">No.</th>
                       <th className="py-2.5 px-3 text-left w-[11%]">Bundle No.</th>
                       <th className="py-2.5 px-3 text-right w-[10%]">Issue Qty.</th>
@@ -461,7 +461,7 @@ export default function CreateRepairingReturnView() {
                             <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center">
                               <ClipboardList className="w-5 h-5" />
                             </div>
-                            <span className="text-xs font-medium">No data found</span>
+                            <span className="text-sm font-medium">No data found</span>
                           </div>
                         </td>
                       </tr>
@@ -494,7 +494,7 @@ export default function CreateRepairingReturnView() {
                                 onChange={(e) =>
                                   updateRow(row.id, "receivedQty", toNum(e.target.value))
                                 }
-                                className={`${cellInput} text-right`}
+                                className={`${cellInput} text-sm text-right`}
                               />
                               <span className="text-[10px] text-slate-500 shrink-0">PCS</span>
                             </div>
@@ -508,7 +508,7 @@ export default function CreateRepairingReturnView() {
                                 onChange={(e) =>
                                   updateRow(row.id, "shortQty", toNum(e.target.value))
                                 }
-                                className={`${cellInput} text-right text-rose-500`}
+                                className={`${cellInput} text-sm text-right text-rose-500`}
                               />
                               <span className="text-[10px] text-slate-500 shrink-0">PCS</span>
                             </div>
@@ -522,7 +522,7 @@ export default function CreateRepairingReturnView() {
                                   updateRow(row.id, "returnRemark", e.target.value)
                                 }
                                 placeholder="Return remark"
-                                className={cellInput}
+                                className={`${cellInput} text-sm`}
                               />
                               <button
                                 type="button"

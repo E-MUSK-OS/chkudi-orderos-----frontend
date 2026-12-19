@@ -270,11 +270,11 @@ export default function RepairingRemunerationView() {
   );
 
   return (
-    <DashboardLayout title="Remuneration [ Repairing ]">
-      <div className="space-y-4 pb-8">
+    <DashboardLayout title="Remuneration [ Repairing ]" fitViewport>
+      <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden">
         {/* Header */}
         <div
-          className={`${panel} px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3`}
+          className={`${panel} shrink-0 px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3`}
         >
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
@@ -301,11 +301,11 @@ export default function RepairingRemunerationView() {
         </div>
 
         {/* Main Panel */}
-        <div className={panel}>
+        <div className="flex flex-1 min-h-0 min-w-0 flex-col gap-3">
           {/* Filter Bar */}
-          <div className="px-4 py-3 border-b border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2.5">
+          <div className={`${panel} relative shrink-0 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5`}>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="w-9 h-9 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center">
+              <span className="w-10 h-10 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center">
                 <Filter className="w-4 h-4" />
               </span>
 
@@ -322,14 +322,14 @@ export default function RepairingRemunerationView() {
                     setPage(1);
                   }}
                   placeholder="Select Date Range"
-                  triggerClassName="h-9 sm:h-9 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-[#FAF8F3] dark:border-white/[0.1] dark:bg-[#0B0F1A]"
+                  triggerClassName="h-10 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full px-3.5 py-0 text-sm border-[#E7E0D2] bg-[#FAF8F3] dark:border-white/[0.1] dark:bg-[#0B0F1A]"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-10 px-3 rounded-full text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition cursor-pointer"
               >
                 <FilterX className="w-3.5 h-3.5" />
                 Clear Filters
@@ -347,7 +347,7 @@ export default function RepairingRemunerationView() {
                     setPage(1);
                   }}
                   placeholder="Global search.."
-                  className="h-9 pl-8 pr-3 w-44 sm:w-52 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-10 pl-8 pr-3 w-44 sm:w-52 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
               </div>
 
@@ -355,7 +355,7 @@ export default function RepairingRemunerationView() {
                 <button
                   type="button"
                   onClick={() => setColumnsOpen((o) => !o)}
-                  className="h-9 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition cursor-pointer"
+                  className="h-10 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-sm font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition cursor-pointer"
                 >
                   <Columns3 className="w-3.5 h-3.5 text-[#E8C16D]" />
                   Columns
@@ -369,7 +369,7 @@ export default function RepairingRemunerationView() {
                         onClick={() =>
                           setVisible((prev) => ({ ...prev, [col]: !prev[col] }))
                         }
-                        className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
+                        className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
                       >
                         <span>{COLUMN_LABELS[col]}</span>
                         {visible[col] && (
@@ -385,7 +385,7 @@ export default function RepairingRemunerationView() {
                 type="button"
                 onClick={() => void loadData()}
                 title="Refresh"
-                className="w-9 h-9 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer"
+                className="w-10 h-10 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
@@ -393,10 +393,11 @@ export default function RepairingRemunerationView() {
           </div>
 
           {/* Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[880px] text-xs border-collapse">
+          <section className={`${panel} flex flex-1 min-h-0 min-w-0 flex-col overflow-hidden`}>
+          <div className="flex-1 min-h-0 min-w-0 overflow-auto custom-scrollbar">
+            <table className="w-full min-w-[880px] text-sm border-collapse">
               <thead>
-                <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-sm font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
                   <th className="py-3 px-3 text-left w-12">No.</th>
                   <th className="py-3 px-2 text-center w-10">
                     <input
@@ -525,8 +526,9 @@ export default function RepairingRemunerationView() {
               setPageSize(n);
               setPage(1);
             }}
-            className="border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3"
+            className="shrink-0 border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3"
           />
+          </section>
         </div>
       </div>
 

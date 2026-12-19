@@ -303,7 +303,7 @@ export default function CreateInHouseJobWorkOrderView() {
             <div className="overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
               <table className="w-full min-w-[940px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#F5E6BE] bg-[#FEFAEE] text-[11px] font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D] whitespace-nowrap">
+                  <tr className="border-b border-[#F5E6BE] bg-[#FEFAEE] text-sm font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D] whitespace-nowrap">
                     <th className="w-12 px-3 py-2.5 text-center">No.</th>
                     <th className="w-64 px-3 py-2.5">Design Material SKU.</th>
                     <th className="w-24 px-3 py-2.5">Unit.</th>
@@ -423,7 +423,7 @@ export default function CreateInHouseJobWorkOrderView() {
               <div className="overflow-x-auto rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
                 <table className="w-full min-w-[540px] border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#F5E6BE] bg-[#FEFAEE] text-[10px] font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
+                    <tr className="border-b border-[#F5E6BE] bg-[#FEFAEE] text-sm font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
                       <th className="w-10 px-2 py-2 text-center">No.</th>
                       <th className="px-2 py-2">Design Material.</th>
                       <th className="px-2 py-2">Material Name.</th>
@@ -514,7 +514,7 @@ export default function CreateInHouseJobWorkOrderView() {
               <div className="overflow-x-auto rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
                 <table className="w-full min-w-[480px] border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#F5E6BE] bg-[#FEFAEE] text-[10px] font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
+                    <tr className="border-b border-[#F5E6BE] bg-[#FEFAEE] text-sm font-bold text-[#6A4D1D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#E8C16D]">
                       <th className="w-10 px-2 py-2 text-center">No.</th>
                       <th className="px-2 py-2">Material Name.</th>
                       <th className="px-2 py-2 text-right">Required Qty.</th>

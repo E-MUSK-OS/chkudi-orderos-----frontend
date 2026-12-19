@@ -587,7 +587,7 @@ export default function CreateInHouseJobWorkReturnView() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[920px] text-xs border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-sm font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-left w-11">No.</th>
                       {!isEdit && (
                         <th className="py-2.5 px-2 text-center w-10">
@@ -701,7 +701,7 @@ export default function CreateInHouseJobWorkReturnView() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[980px] text-xs border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-sm font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-left w-11">No.</th>
                       <th className="py-2.5 px-3 text-left w-36">Size</th>
                       <th className="py-2.5 px-3 text-right w-24">Order Qty.</th>

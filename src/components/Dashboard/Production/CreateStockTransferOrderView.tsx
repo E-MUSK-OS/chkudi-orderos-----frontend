@@ -297,10 +297,10 @@ export default function CreateStockTransferOrderView() {
   };
 
   return (
-    <DashboardLayout title="Create Stock Transfer Order">
-      <div className="space-y-4 font-sans min-w-0 w-full">
+    <DashboardLayout title="Create Stock Transfer Order" fitViewport>
+      <div className="h-full min-h-0 flex flex-col gap-3 font-sans min-w-0 w-full overflow-hidden">
         {/* 1. Top Header Bar */}
-        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
+        <section className="shrink-0 min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
@@ -379,7 +379,7 @@ export default function CreateStockTransferOrderView() {
         </section>
 
         {/* 2. Meta Bar */}
-        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
+        <section className="shrink-0 min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 xl:gap-4 min-w-0 w-full sm:w-auto">
               <div className="flex items-center gap-2 min-w-0 w-full sm:w-auto">
@@ -451,13 +451,11 @@ export default function CreateStockTransferOrderView() {
 
         {/* 3. Main Content Area (Scoped for Slide-over Party Details Drawer) */}
         <div
-          className={`relative min-w-0 w-full overflow-x-clip space-y-4 ${
-            partyDrawerOpen ? "min-h-[calc(100vh-235px)] sm:min-h-[580px]" : ""
-          }`}
+          className="relative flex-1 min-h-0 min-w-0 w-full overflow-hidden flex flex-col gap-3"
         >
           {/* Items Table Card */}
-          <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-5 shadow-sm space-y-4">
-            <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
+          <section className="flex-1 min-h-0 min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-5 shadow-sm space-y-4 flex flex-col overflow-hidden">
+            <div className="flex-1 min-h-0 w-full overflow-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
               <table className="w-full text-left border-collapse min-w-[780px] font-sans">
                 <thead>
  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
@@ -616,10 +614,9 @@ export default function CreateStockTransferOrderView() {
           </section>
 
           {/* 4. Bottom Footer Bar */}
-          <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 shadow-sm space-y-3 text-xs">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto sm:flex-1 sm:min-w-[240px]">
-                <div className="flex items-center gap-2 w-full sm:flex-1 sm:min-w-[200px] sm:max-w-md">
+          <section className="shrink-0 min-w-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm text-xs">
+            <div className="flex flex-wrap items-center gap-3">
+                <div className="flex items-center gap-2 flex-1 min-w-[200px] sm:max-w-md">
                   <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                     Remarks.
                   </label>
@@ -631,10 +628,7 @@ export default function CreateStockTransferOrderView() {
                     className="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                   />
                 </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto sm:ml-auto">
-                <div className="flex items-center gap-2 w-full sm:w-auto">
+                <div className="flex items-center gap-2 flex-1 min-w-[220px] sm:flex-none">
                   <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                     Exp. Req. Date
                   </label>
@@ -650,11 +644,7 @@ export default function CreateStockTransferOrderView() {
                     />
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E7E0D2]/60 dark:border-white/[0.06]">
-              <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="flex items-center gap-2 flex-1 min-w-[200px] sm:flex-none">
                 <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Prepared By.
                 </label>
@@ -671,7 +661,7 @@ export default function CreateStockTransferOrderView() {
                   type="button"
                   onClick={handleCreate}
                   disabled={saving}
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto sm:ml-auto h-10 sm:h-11 px-6 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-[#0A0E1A] font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
                 >
                   <Plus className="w-4 h-4 stroke-[3]" />
                   <span>

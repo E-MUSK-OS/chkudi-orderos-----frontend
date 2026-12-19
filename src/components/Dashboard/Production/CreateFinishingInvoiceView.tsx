@@ -528,10 +528,10 @@ export default function CreateFinishingInvoiceView() {
   }, [pendingReturnsForParty, drawerSearch]);
 
   return (
-    <DashboardLayout title="Invoice [ Finishing ]">
-      <div className="space-y-3.5 font-sans min-w-0 w-full">
+    <DashboardLayout title="Invoice [ Finishing ]" fitViewport>
+      <div className="h-full min-h-0 flex flex-col gap-3.5 overflow-hidden font-sans min-w-0 w-full">
         {/* 1. Top Header Bar */}
-        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
+        <section className="min-w-0 w-full shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
             <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
@@ -585,7 +585,7 @@ export default function CreateFinishingInvoiceView() {
         </section>
 
         {/* 2. Sub-header Bar */}
-        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
+        <section className="min-w-0 w-full shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
               <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -657,18 +657,14 @@ export default function CreateFinishingInvoiceView() {
         </section>
 
         {/* 3. Main Content Area (Scoped for Slide-over Drawer) */}
-        <div
-          className={`relative min-w-0 w-full overflow-x-clip ${
-            partyDrawerOpen ? "min-h-[calc(100vh-235px)] sm:min-h-[580px]" : ""
-          }`}
-        >
-          <div className="space-y-3.5">
+        <div className="relative min-h-0 min-w-0 w-full flex-1 overflow-hidden">
+          <div className="h-full min-h-0 flex flex-col gap-3.5">
             {/* Items Table Card */}
-            <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
-              <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
+            <section className="min-h-0 min-w-0 flex-1 flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
+              <div className="w-full min-h-0 flex-1 flex flex-col overflow-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
                 <table className="w-full text-left border-collapse min-w-[1160px]">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-center w-12">No.</th>
                       <th className="py-2.5 px-3">Product SKU &amp; Lot.</th>
                       <th className="py-2.5 px-3">Return No.</th>
@@ -851,7 +847,7 @@ export default function CreateFinishingInvoiceView() {
                 </table>
 
                 {/* Bottom-right Amount Summary inside Table Card */}
-                <div className="bg-[#FEFAEE]/60 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3 flex justify-end">
+                <div className="mt-auto shrink-0 bg-[#FEFAEE]/60 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] px-4 py-3 flex justify-end">
                   <div className="w-full min-w-0 max-w-xs space-y-1.5 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-[#0A0E1A] dark:text-white">
@@ -927,7 +923,7 @@ export default function CreateFinishingInvoiceView() {
             </section>
 
             {/* 4. Invoice Footer Fields */}
-            <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center gap-x-4 gap-y-3 min-w-0">
+            <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center gap-x-4 gap-y-3 min-w-0">
               <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto sm:shrink-0">
                 <span className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Prepared By

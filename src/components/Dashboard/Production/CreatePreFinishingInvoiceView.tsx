@@ -527,10 +527,10 @@ export default function CreatePreFinishingInvoiceView() {
   }, [pendingReturnsForParty, drawerSearch]);
 
   return (
-    <DashboardLayout title="Invoice [ Pre Finishing ]">
-      <div className="space-y-3.5 font-sans min-w-0 w-full">
+    <DashboardLayout title="Invoice [ Pre Finishing ]" fitViewport>
+      <div className="h-full min-h-0 flex flex-col gap-3 font-sans min-w-0 w-full overflow-hidden">
         {/* 1. Top Header Bar */}
-        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
+        <section className="shrink-0 min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
             <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
               <div className="grid h-10 w-10 min-[375px]:h-11 min-[375px]:w-11 min-[425px]:h-12 min-[425px]:w-12 md:h-14 md:w-14 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/40 shrink-0">
@@ -584,7 +584,7 @@ export default function CreatePreFinishingInvoiceView() {
         </section>
 
         {/* 2. Sub-header Bar */}
-        <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
+        <section className="shrink-0 min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
               <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -656,17 +656,19 @@ export default function CreatePreFinishingInvoiceView() {
 
         {/* 3. Main Content Area (Scoped for Slide-over Drawer) */}
         <div
-          className={`relative min-w-0 w-full overflow-x-clip ${
-            partyDrawerOpen ? "min-h-[calc(100vh-235px)] sm:min-h-[580px]" : ""
-          }`}
+          className="relative flex-1 min-h-0 min-w-0 w-full overflow-hidden"
         >
-          <div className="space-y-3.5">
+          <div className="h-full min-h-0 flex flex-col gap-3.5">
             {/* Items Table Card */}
-            <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
-              <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
+            <section className="flex-1 min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm">
+              <div
+                className={`flex-1 min-h-0 w-full overflow-x-auto ${
+                  items.length > 0 ? "overflow-y-auto" : "overflow-y-hidden"
+                } custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]`}
+              >
                 <table className="w-full text-left border-collapse min-w-[1160px]">
                   <thead>
-                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                    <tr className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-center w-12">No.</th>
                       <th className="py-2.5 px-3">Product SKU &amp; Lot.</th>
                       <th className="py-2.5 px-3">Return No.</th>
@@ -933,9 +935,9 @@ export default function CreatePreFinishingInvoiceView() {
               </div>
             </section>
 
-            {/* 4. Broker Name & Remarks Bar */}
-            <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 min-w-0">
-              <div className="flex w-full min-w-0 flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center">
+            {/* 4. Invoice Footer Fields */}
+            <section className="shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center gap-x-4 gap-y-3 min-w-0">
+              <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto sm:shrink-0">
                 <span className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Broker Name
                 </span>
@@ -948,27 +950,24 @@ export default function CreatePreFinishingInvoiceView() {
                   searchPlaceholder="Search broker..."
                   usePortal
                   className="w-full min-w-0 sm:w-56"
-                  buttonClassName="w-full justify-between h-9 px-3.5 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                  buttonClassName="w-full justify-between h-10 px-3.5 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                 />
               </div>
 
-              <div className="flex w-full min-w-0 flex-col items-stretch gap-2 sm:flex-1 sm:flex-row sm:items-center">
+              <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto sm:flex-1">
                 <span className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Remarks
                 </span>
                 <textarea
-                  rows={2}
+                  rows={1}
                   value={remarks}
                   onChange={(e) => setRemarks(e.target.value)}
                   placeholder="Enter any remarks or notes here."
-                  className="h-16 min-h-16 w-full min-w-0 flex-1 resize-none px-3.5 py-2 text-xs leading-4 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D] sm:h-9 sm:min-h-0 sm:rounded-full sm:py-2"
+                  className="h-10 min-h-10 w-full min-w-0 flex-1 resize-none px-3.5 py-2 text-xs leading-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
                 />
               </div>
-            </section>
 
-            {/* 5. Bottom Footer Bar */}
-            <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
+              <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto sm:shrink-0">
                 <span className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Prepared By
                 </span>
@@ -976,11 +975,11 @@ export default function CreatePreFinishingInvoiceView() {
                   type="text"
                   value={preparedBy}
                   onChange={(e) => setPreparedBy(e.target.value)}
-                  className="h-9 w-44 sm:w-52 px-3.5 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="h-10 w-full sm:w-52 px-3.5 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
 
-              <div className="flex items-center gap-2 ml-auto">
+              <div className="flex w-full items-center justify-end gap-2 sm:ml-auto sm:w-auto sm:shrink-0">
                 {editId && (
                   <button
                     type="button"

@@ -628,9 +628,9 @@ export default function CreateRepairingIssueView() {
 
               {/* Items Table */}
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[700px] text-xs border-collapse">
+                <table className="w-full min-w-[700px] text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
+                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-sm font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] divide-x divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
                       <th className="py-2.5 px-3 text-left w-12">No.</th>
                       <th className="py-2.5 px-3 text-left w-48">Size.</th>
                       <th className="py-2.5 px-3 text-right w-36">Qty.</th>
@@ -644,7 +644,7 @@ export default function CreateRepairingIssueView() {
                         <td colSpan={5} className="py-14 text-center">
                           <div className="flex flex-col items-center gap-2 text-slate-500">
                             <ClipboardList className="w-8 h-8 text-[#B8860B]/70 dark:text-[#F4D37C]/70" />
-                            <span className="text-xs font-medium">No data available</span>
+                            <span className="text-sm font-medium">No data available</span>
                           </div>
                         </td>
                       </tr>
@@ -660,7 +660,7 @@ export default function CreateRepairingIssueView() {
                                 updateRow(row.id, "size", e.target.value)
                               }
                               placeholder="e.g. L, XL, 32"
-                              className={cellInput}
+                              className={`${cellInput} text-sm`}
                             />
                           </td>
                           <td className="py-2 px-2">
@@ -671,7 +671,7 @@ export default function CreateRepairingIssueView() {
                               onChange={(e) =>
                                 updateRow(row.id, "qty", toNum(e.target.value))
                               }
-                              className={`${cellInput} text-right`}
+                              className={`${cellInput} text-sm text-right`}
                             />
                           </td>
                           <td className="py-2 px-2">
@@ -682,7 +682,7 @@ export default function CreateRepairingIssueView() {
                                 updateRow(row.id, "remark", e.target.value)
                               }
                               placeholder="Remark"
-                              className={cellInput}
+                              className={`${cellInput} text-sm`}
                             />
                           </td>
                           <td className="py-2 px-2 text-center">
