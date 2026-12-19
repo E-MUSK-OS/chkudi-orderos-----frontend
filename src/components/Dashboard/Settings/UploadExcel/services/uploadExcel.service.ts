@@ -354,7 +354,20 @@ export async function handleDownloadBlankTemplate(profile: ProfileKey) {
           dd?.savedOptions,
           dd?.distinctFromProducts?.colors
         );
-        const colorValues = colorOpts.map((c) => c.value).filter(Boolean);
+        const isHexColor = (val: string) => /^#[0-9A-Fa-f]{3,8}$/.test(val.trim());
+        const colorValues = Array.from(
+          new Set(
+            colorOpts
+              .map((c) => {
+                const v = String(c.value || "").trim();
+                const l = String(c.label || "").trim();
+                if (v && !isHexColor(v)) return v;
+                if (l && !isHexColor(l)) return l;
+                return "";
+              })
+              .filter(Boolean)
+          )
+        ).sort((a, b) => a.localeCompare(b));
 
         if (catValues.length > 0 || subCatValues.length > 0 || whValues.length > 0 || colorValues.length > 0) {
           const refSheet = workbook.addWorksheet("DropdownOptions", { state: "hidden" });
@@ -386,6 +399,8 @@ export async function handleDownloadBlankTemplate(profile: ProfileKey) {
               sheet.getCell(rowIdx, 11).dataValidation = {
                 type: "list",
                 allowBlank: true,
+                showErrorMessage: false,
+                errorStyle: "information",
                 formulae: [`DropdownOptions!$D$1:$D$${colorValues.length}`],
               };
             }
