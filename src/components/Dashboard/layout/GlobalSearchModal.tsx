@@ -115,7 +115,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: Props) {
     return getDynamicSearchablePages(user);
   }, [isOpen]);
 
-  // Filtered pages based on user query — favorites prioritized first, strictly capped at 7 items
+  // Keep favorites first without hiding less frequently used pages.
   const displayedPages = useMemo(() => {
     const q = query.trim().toLowerCase();
 
@@ -136,8 +136,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: Props) {
     };
 
     if (!q) {
-      // Default view: favorites first, then other core pages, capped at 7
-      return prioritizeFavorites(allPages).slice(0, 7);
+      return prioritizeFavorites(allPages);
     }
 
     const matched = allPages.filter((p) => {
@@ -147,7 +146,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: Props) {
       return matchTitle || matchPath || matchKeywords;
     });
 
-    return prioritizeFavorites(matched).slice(0, 7);
+    return prioritizeFavorites(matched);
   }, [query, favorites, allPages]);
 
   // Keep selected index in bounds when list changes
@@ -244,7 +243,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: Props) {
     if (activeEl) {
       activeEl.scrollIntoView({ block: "nearest" });
     }
-  }, [selectedIndex]);
+  }, [selectedIndex, query]);
 
   if (!isOpen) return null;
 
@@ -284,10 +283,10 @@ export default function GlobalSearchModal({ isOpen, onClose }: Props) {
 
         {/* Section Header */}
         <div className="px-4 pt-3 pb-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 select-none">
-          {query.trim() ? "Search results" : "Frequently used"}
+          {query.trim() ? "Search results" : "All pages"} ({displayedPages.length})
         </div>
 
-        {/* Results List (strictly top 7 items) */}
+        {/* Scrollable results */}
         <div
           ref={listRef}
           className="px-2 py-1 max-h-[380px] sm:max-h-[440px] overflow-y-auto space-y-1 custom-scrollbar"
@@ -307,7 +306,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: Props) {
                 <div
                   key={item.id}
                   onClick={() => handleSelectPage(item)}
-                  onMouseEnter={() => setSelectedIndex(index)}
+                  onMouseMove={() => setSelectedIndex(index)}
                   className={`group flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition select-none ${
                     isSelected
                       ? "bg-[#FFF9EC] text-[#0A0E1A] dark:bg-white/[0.08] dark:text-white"

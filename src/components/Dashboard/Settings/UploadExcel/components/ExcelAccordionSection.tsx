@@ -20,6 +20,7 @@ import {
 } from "../services/uploadExcel.service";
 import type { ProfileKey, SectionConfig } from "../constants/uploadExcel.constants";
 import { useUploadExcelFilters } from "../hooks/useUploadExcelFilters";
+import { availableVariants, selectedSkus } from "../skuFilters";
 import ExcelUploadProgressModal from "@/components/Dashboard/Products/ManageProducts/components/ExcelUploadProgressModal";
 import { useExcelUploadProgress } from "@/components/Dashboard/Products/ManageProducts/hooks/useExcelUploadProgress";
 
@@ -39,42 +40,33 @@ export default function ExcelAccordionSection({
   const [isUploading, setIsUploading] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { getOptionsForFilterKey } = useUploadExcelFilters(profile);
+  const { getOptionsForFilterKey, variantIndex } = useUploadExcelFilters(profile);
   const { progressState, runWithProgress } = useExcelUploadProgress();
 
   const availableFields = section.fields || [];
   const fixedFields = section.fixedFields || [];
-  const [selectedFields, setSelectedFields] = useState<string[]>(() => {
-    if (fixedFields.length > 0) {
-      const firstNonFixed = availableFields.find((f) => !fixedFields.includes(f));
-      return firstNonFixed ? [...fixedFields, firstNonFixed] : [...fixedFields];
-    }
-    return availableFields.length > 0 ? [availableFields[0]] : [];
-  });
+  const [selectedFields, setSelectedFields] = useState<string[]>([]);
 
-  const [filters, setFilters] = useState<Record<string, string | string[]>>({
-    product: "All",
-    material: "All",
-    company: "All",
-    category: "All",
-    masterSku: "All",
-    status: "All",
-    state: "All",
-    accountHead: "All",
-    department: "All",
-    employee: "All",
-    month: "All",
-  });
+  const [filters, setFilters] = useState<Record<string, string | string[]>>({});
+
+  const variantOptions = React.useMemo(
+    () => Array.from(availableVariants(variantIndex, filters.masterSku), (sku) => ({ label: sku, value: sku })),
+    [variantIndex, filters.masterSku]
+  );
 
   const handleFilterChange = (key: string, value: string | string[]) => {
-    setFilters((prev) => ({ ...prev, [key]: value }));
+    setFilters((prev) => {
+      const next = { ...prev, [key]: value };
+      if (profile === "product" && key === "masterSku") {
+        const allowed = availableVariants(variantIndex, value);
+        const kept = [...selectedSkus(prev.variantSku)].filter((sku) => allowed.has(sku));
+        next.variantSku = kept;
+      }
+      return next;
+    });
   };
 
   const handleToggleField = (field: string) => {
-    if (fixedFields.includes(field)) {
-      toast.info(`${field} is required for updating records.`);
-      return;
-    }
     setSelectedFields((prev) =>
       prev.includes(field) ? prev.filter((f) => f !== field) : [...prev, field]
     );
@@ -84,11 +76,7 @@ export default function ExcelAccordionSection({
     availableFields.length > 0 && selectedFields.length === availableFields.length;
 
   const handleSelectAll = () => {
-    if (isAllSelected) {
-      setSelectedFields([...fixedFields]);
-    } else {
-      setSelectedFields([...availableFields]);
-    }
+    setSelectedFields(isAllSelected ? [] : [...availableFields]);
   };
 
   const handleBlankTemplateClick = async () => {
@@ -116,7 +104,7 @@ export default function ExcelAccordionSection({
       await handleDownloadFilteredData({
         profile,
         sectionId: section.id,
-        selectedFields,
+        selectedFields: [...fixedFields, ...nonFixedSelected],
         filters,
       });
     } finally {
@@ -254,27 +242,26 @@ export default function ExcelAccordionSection({
                   <div className="flex flex-wrap items-center gap-2 pt-0.5">
                     {availableFields.map((field) => {
                       const isFixed = fixedFields.includes(field);
-                      const isSelected = selectedFields.includes(field) || isFixed;
+                      const isSelected = selectedFields.includes(field);
                       return (
                         <button
                           key={field}
                           type="button"
+                          aria-pressed={isSelected}
                           onClick={() => handleToggleField(field)}
                           className={cn(
                             "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs transition-all select-none border",
                             isSelected
                               ? "bg-[#FFF9EC] dark:bg-transparent border-[#B88728] dark:border-white text-[#B88728] dark:text-white font-semibold shadow-2xs"
                               : "bg-white dark:bg-[#1A1D27] border-slate-300 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500",
-                            isFixed
-                              ? "cursor-default ring-1 ring-[#B88728]/40 dark:ring-white/20"
-                              : "cursor-pointer"
+                            "cursor-pointer"
                           )}
                         >
                           {isSelected && <Check className="h-3 w-3 stroke-[2.5]" />}
                           <span>{field}</span>
                           {isFixed && (
                             <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-[#B88728]/15 dark:bg-white/10 text-[#8B651B] dark:text-[#E8C16D] uppercase tracking-wider ml-0.5">
-                              Fixed
+                              Included in Excel
                             </span>
                           )}
                         </button>
@@ -299,25 +286,28 @@ export default function ExcelAccordionSection({
                       const label =
                         filterKey === "masterSku"
                           ? "Master SKU"
+                          : filterKey === "variantSku"
+                          ? "Variant SKU"
                           : filterKey === "subCategory"
                           ? "Sub Category"
                           : filterKey === "warehouse"
                           ? "Warehouse"
                           : filterKey.charAt(0).toUpperCase() + filterKey.slice(1);
-                      const options = getOptionsForFilterKey(filterKey);
-                      const currentVal = filters[filterKey] || "All";
+                      const options = filterKey === "variantSku" ? variantOptions : getOptionsForFilterKey(filterKey);
+                      const currentVal = filters[filterKey] ?? "";
 
                       const isMulti =
                         filterKey === "category" ||
                         filterKey === "subCategory" ||
                         filterKey === "masterSku" ||
+                        filterKey === "variantSku" ||
                         filterKey === "warehouse";
 
                       if (isMulti) {
                         const selectedArray = Array.isArray(currentVal)
                           ? currentVal
-                          : currentVal === "All" || !currentVal
-                          ? ["All"]
+                          : !currentVal
+                          ? []
                           : [currentVal];
 
                         return (
@@ -329,17 +319,7 @@ export default function ExcelAccordionSection({
                               value={selectedArray}
                               onChange={(val) => handleFilterChange(filterKey, val)}
                               options={options}
-                              placeholder={`All ${
-                                label === "Category"
-                                  ? "categories"
-                                  : label === "Sub Category"
-                                  ? "sub categories"
-                                  : label === "Master SKU"
-                                  ? "Master SKUs"
-                                  : label === "Warehouse"
-                                  ? "warehouses"
-                                  : label
-                              }`}
+                              placeholder={`Select ${label}`}
                               buttonClassName="h-10 sm:h-11 px-3.5 text-xs sm:text-sm rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
                               onOpenChange={(open) => setActiveDropdownKey((prev) => (open ? filterKey : prev === filterKey ? null : prev))}
                             />
@@ -353,7 +333,9 @@ export default function ExcelAccordionSection({
                             {label}
                           </span>
                           <ThemeSelectDropdown
-                            value={typeof currentVal === "string" ? currentVal : "All"}
+                            value={typeof currentVal === "string" ? currentVal : ""}
+                            placeholder={`Select ${label}`}
+                            showAllLabel
                             onChange={(val) => handleFilterChange(filterKey, val)}
                             options={options as ThemeSelectOption[]}
                               buttonClassName="h-10 sm:h-11 px-3.5 text-xs sm:text-sm rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"

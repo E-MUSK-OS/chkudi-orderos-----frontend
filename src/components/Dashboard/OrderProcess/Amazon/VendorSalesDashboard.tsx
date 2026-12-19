@@ -7,6 +7,8 @@ import * as XLSX from "xlsx";
 import { format, parseISO } from "date-fns";
 import {
   AlertCircle,
+  ChartColumn,
+  FileText,
   Calendar as CalendarIcon,
   Clock,
   Download,
@@ -21,9 +23,11 @@ import { toast } from "sonner";
 import DashboardLayout from "../../layout/DashboardLayout";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import SearchBar from "@/components/ui/SearchBar";
-import Pagination from "@/components/ui/Pagination";
+import VendorReportTable, { type VendorColumn } from "./VendorReportTable";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
+import VendorOperations from "./VendorOperations";
+import VendorAnalytics from "./VendorAnalytics";
 import api from "@/services/axios";
 
 interface VendorAccount {
@@ -99,6 +103,54 @@ function fmtInr(v: number | null | undefined): string {
   return `₹${v.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 }
 
+function productCell(row: PoSalesRow | DirectItemRow) {
+  return (
+    <div className="min-w-0 @2xl:w-48 @5xl:w-60">
+      <div className="leading-5 [overflow-wrap:anywhere]">{row.product || "Unmapped ASIN"}</div>
+      {row.sku && <div className="mt-0.5 font-mono text-xs font-normal text-slate-500 [overflow-wrap:anywhere] dark:text-slate-400">{row.sku}</div>}
+    </div>
+  );
+}
+
+function asinCell(row: PoSalesRow | DirectItemRow) {
+  return <span className="font-mono whitespace-nowrap">{row.asin || "—"}</span>;
+}
+
+const poColumns: VendorColumn<PoSalesRow>[] = [
+  { field: "product", label: "Product / SKU", render: productCell },
+  { field: "asin", label: "ASIN", text: true, render: asinCell },
+  { field: "orderedUnits", label: "Ordered units", render: r => fmtNum(r.orderedUnits) },
+  { field: "orderedRevenue", label: "Ordered revenue", render: r => <strong>{fmtInr(r.orderedRevenue)}</strong> },
+  { field: "shippedUnits", label: "Shipped units", render: r => fmtNum(r.shippedUnits) },
+  { field: "shippedRevenue", label: "Shipped revenue", render: r => fmtInr(r.shippedRevenue) },
+  { field: "shippedCogs", label: "Shipped COGS", render: r => fmtInr(r.shippedCogs) },
+  { field: "customerReturns", label: "Returns", render: r => (
+    <span className={r.customerReturns ? "text-rose-600 dark:text-rose-300" : ""}>{fmtNum(r.customerReturns)}</span>
+  ) },
+];
+
+const itemColumns: VendorColumn<DirectItemRow>[] = [
+  { field: "product", label: "Product / SKU", render: productCell },
+  { field: "vendorSku", label: "Vendor SKU", text: true, render: r => (
+    <div className="max-w-48 font-mono text-xs [overflow-wrap:anywhere]">{r.vendorSku || "—"}</div>
+  ) },
+  { field: "asin", label: "ASIN", text: true, render: asinCell },
+  { field: "ordersCount", label: "Orders", render: r => fmtNum(r.ordersCount) },
+  { field: "units", label: "Units", render: r => fmtNum(r.units) },
+  { field: "revenue", label: "Revenue (INR)", render: r => <strong>{fmtInr(r.revenue)}</strong> },
+];
+
+const orderColumns: VendorColumn<DirectOrderRow>[] = [
+  { field: "poNumber", label: "DF PO number", render: r => <span className="font-mono">{r.poNumber}</span> },
+  { field: "orderDate", label: "Order date", text: true, render: r => r.orderDate ? new Date(r.orderDate).toLocaleString("en-IN") : "—" },
+  { field: "orderStatus", label: "Status", text: true, render: r => (
+    <span className="inline-block rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold [overflow-wrap:anywhere] dark:bg-white/10">{r.orderStatus}</span>
+  ) },
+  { field: "itemsCount", label: "Items", render: r => fmtNum(r.itemsCount) },
+  { field: "totalUnits", label: "Units", render: r => fmtNum(r.totalUnits) },
+  { field: "totalAmount", label: "Amount (INR)", render: r => <strong>{fmtInr(r.totalAmount)}</strong> },
+];
+
 export default function VendorSalesDashboard() {
   const searchParams = useSearchParams();
   const initialAccountId = searchParams.get("accountId") || "";
@@ -114,11 +166,9 @@ export default function VendorSalesDashboard() {
   const [loading, setLoading] = useState(false);
   const [loadingDf, setLoadingDf] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<"po" | "direct">("po");
+  const [activeTab, setActiveTab] = useState<"po" | "direct" | "analytics" | "asn" | "invoice">("po");
   const [dfView, setDfView] = useState<"items" | "orders">("items");
   const [searchQuery, setSearchQuery] = useState("");
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
 
   const loadVendors = useCallback(async () => {
     try {
@@ -204,9 +254,6 @@ export default function VendorSalesDashboard() {
     return () => window.clearInterval(timer);
   }, [data?.pending, data?.day, accountId, callDashboard]);
 
-  useEffect(() => {
-    setPage(1);
-  }, [activeTab, dfView, searchQuery, accountId, selectedDay, pageSize]);
 
   const vendorOptions = useMemo(
     () =>
@@ -272,8 +319,6 @@ export default function VendorSalesDashboard() {
         ? filteredDfItems.length
         : filteredDfOrders.length;
 
-  const totalPages = Math.max(1, Math.ceil(currentListLength / pageSize));
-  const sliceStart = (page - 1) * pageSize;
   const activeDay = selectedDay || data?.day || "";
 
   const handleExport = () => {
@@ -331,25 +376,21 @@ export default function VendorSalesDashboard() {
 
   return (
     <DashboardLayout title="Amazon Vendor Dashboard">
-      <div className="space-y-5 p-4 md:p-6">
-        {/* Header */}
-        <div className="flex flex-col gap-4 rounded-2xl border border-[#E7E0D2] bg-white p-5 shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626] lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
-              <ShoppingBag className="h-5 w-5" />
+      <div className="@container min-w-0 space-y-4 p-3 sm:p-5 lg:p-6">
+        <header className="rounded-2xl border border-[#E7E0D2] bg-white shadow-xs dark:border-white/10 dark:bg-[#0F1626]">
+          <div className="flex flex-col gap-4 p-4 @2xl:flex-row @2xl:items-center @2xl:justify-between sm:p-5">
+            <div className="flex items-center gap-3">
+              <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#FFF5DA] text-[#906009] dark:bg-amber-400/10 dark:text-amber-300">
+                <ShoppingBag className="size-5" />
+              </div>
+              <div>
+                <h1 className="text-lg font-bold tracking-tight text-slate-950 sm:text-xl dark:text-white">Amazon Vendor Dashboard</h1>
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Vendor Central · Amazon India</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-lg sm:text-xl font-bold text-[#0A0E1A] dark:text-white">
-                Amazon Vendor Sales Dashboard
-              </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                PO Retail Sales (GET_VENDOR_SALES_REPORT) &amp; Direct Fulfillment Sales
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
             <ThemeSelectDropdown
+              className="w-full @2xl:max-w-64"
+              buttonClassName="w-full rounded-xl"
               ariaLabel="Select Vendor Account"
               value={accountId}
               onChange={(val) => {
@@ -357,11 +398,33 @@ export default function VendorSalesDashboard() {
                 setSelectedDay("");
               }}
               options={vendorOptions}
-              icon={<Warehouse className="h-3.5 w-3.5" />}
+              icon={<Warehouse className="size-4" />}
               disabled={loadingVendors || vendors.length === 0}
               usePortal
             />
+          </div>
+          {accountId && (
+            <nav aria-label="Vendor dashboard" className="flex flex-wrap border-t border-slate-100 px-2 @lg:gap-x-4 @lg:px-5 dark:border-white/10">
+              {([
+                ["po", "PO / Retail Sales", ShoppingBag],
+                ["direct", "Direct Fulfillment", Truck],
+                ["analytics", "Brand Analytics", ChartColumn],
+                ["asn", "Shipments / ASN", Package],
+                ["invoice", "Invoices", FileText],
+              ] as const).map(([id, label, Icon]) => (
+                <button key={id} type="button" aria-pressed={activeTab === id} onClick={() => setActiveTab(id)}
+                  className={`-mb-px flex min-w-24 flex-1 cursor-pointer items-center justify-center gap-2 border-b-[3px] px-1 py-3 text-xs font-semibold transition @lg:flex-none @lg:text-sm ${activeTab === id
+                    ? "border-[#F5C451] text-slate-950 dark:text-amber-300"
+                    : "border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"}`}>
+                  <Icon className="hidden size-4 @xl:block" />{label}
+                </button>
+              ))}
+            </nav>
+          )}
+        </header>
 
+        {accountId && (activeTab === "po" || activeTab === "direct") && (
+          <div className="flex flex-wrap items-center gap-2 [&>button]:justify-center [&>button]:rounded-xl">
             {activeTab === "po" ? (
               <>
                 <Popover open={isDateOpen} onOpenChange={setIsDateOpen}>
@@ -442,13 +505,13 @@ export default function VendorSalesDashboard() {
               type="button"
               onClick={handleExport}
               disabled={!currentListLength}
-              className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs transition-all hover:border-[#E8C16D] hover:bg-slate-50 disabled:opacity-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white dark:hover:bg-white/[0.04] cursor-pointer"
+              className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 @2xl:ml-auto text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs transition-all hover:border-[#E8C16D] hover:bg-slate-50 disabled:opacity-50 dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white dark:hover:bg-white/[0.04] cursor-pointer"
             >
               <Download className="h-4 w-4" />
               Export Excel
             </button>
           </div>
-        </div>
+        )}
 
         {!loadingVendors && vendors.length === 0 && (
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-200">
@@ -463,65 +526,44 @@ export default function VendorSalesDashboard() {
           </div>
         )}
 
-        {/* Combined Summary Cards */}
-        {accountId && (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-            <StatCard icon={Package} label="PO Ordered Units" value={fmtNum(poSummary.orderedUnits)} />
-            <StatCard icon={IndianRupee} label="PO Ordered Rev" value={fmtInr(poSummary.orderedRevenue)} accent="emerald" />
-            <StatCard icon={Truck} label="PO Shipped Units" value={fmtNum(poSummary.shippedUnits)} accent="blue" />
-            <StatCard icon={IndianRupee} label="PO Shipped Rev" value={fmtInr(poSummary.shippedRevenue)} accent="emerald" />
-            <StatCard icon={AlertCircle} label="PO Returns" value={fmtNum(poSummary.returns)} accent="rose" />
+        {activeTab === "po" && data && (
+          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarIcon className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+              <strong>Report Date (PST):</strong> {data.day}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5 text-emerald-600" />
+              <strong>Last Synced:</strong>{" "}
+              {data.syncedAt ? new Date(data.syncedAt).toLocaleString("en-IN") : "Not synced yet"}
+            </span>
+          </div>
+        )}
+
+        {accountId && (activeTab === "po" || activeTab === "direct") && (
+          <div className={activeTab === "po" ? "grid grid-cols-2 gap-3 @3xl:grid-cols-5" : "grid gap-3 @md:grid-cols-3"}>
+            {activeTab === "po" ? (<>
+            <StatCard icon={Package} label="Ordered units" value={fmtNum(poSummary.orderedUnits)} />
+            <StatCard icon={IndianRupee} label="Ordered revenue" value={fmtInr(poSummary.orderedRevenue)} accent="emerald" />
+            <StatCard icon={Truck} label="Shipped units" value={fmtNum(poSummary.shippedUnits)} accent="blue" />
+            <StatCard icon={IndianRupee} label="Shipped revenue" value={fmtInr(poSummary.shippedRevenue)} accent="emerald" />
+            <StatCard icon={AlertCircle} label="Returns" value={fmtNum(poSummary.returns)} accent="rose" />
+            </>) : (<>
             <StatCard icon={ShoppingBag} label={`DF Orders (${dfDays}d)`} value={fmtNum(data?.direct?.summary.totalOrders)} accent="amber" />
             <StatCard icon={Package} label={`DF Units (${dfDays}d)`} value={fmtNum(data?.direct?.summary.totalUnits)} accent="blue" />
             <StatCard icon={IndianRupee} label={`DF Revenue (${dfDays}d)`} value={fmtInr(data?.direct?.summary.totalRevenue)} accent="emerald" />
+            </>)}
           </div>
         )}
 
-        {/* Tabs */}
-        {accountId && (
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveTab("po")}
-                className={`rounded-2xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
-                  activeTab === "po"
-                    ? "bg-[#0A0E1A] text-white dark:bg-[#F5C451] dark:text-slate-950"
-                    : "border border-[#E7E0D2] bg-white text-slate-700 hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-300"
-                }`}
-              >
-                PO / Retail Sales ({data?.rows?.length ?? 0})
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("direct")}
-                className={`rounded-2xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
-                  activeTab === "direct"
-                    ? "bg-[#0A0E1A] text-white dark:bg-[#F5C451] dark:text-slate-950"
-                    : "border border-[#E7E0D2] bg-white text-slate-700 hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#0F1626] dark:text-slate-300"
-                }`}
-              >
-                Direct Fulfillment Sales ({data?.direct?.summary.totalOrders ?? 0} Orders)
-              </button>
-            </div>
-
-            {activeTab === "po" && data && (
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                <span className="inline-flex items-center gap-1.5">
-                  <CalendarIcon className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                  <strong>Report Date (PST):</strong> {data.day}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-emerald-600" />
-                  <strong>Last Synced:</strong>{" "}
-                  {data.syncedAt ? new Date(data.syncedAt).toLocaleString("en-IN") : "Not synced yet"}
-                </span>
-              </div>
-            )}
-          </div>
+        {accountId && (activeTab === "asn" || activeTab === "invoice") && (
+          <VendorOperations key={accountId + activeTab} accountId={accountId} kind={activeTab} />
         )}
 
-        {/* Error Alerts */}
+        {accountId && activeTab === "analytics" && (
+          <VendorAnalytics key={accountId} accountId={accountId} />
+        )}
+
         {activeTab === "po" && data?.message && (
           <div role="alert" className="flex items-start gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-200">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -536,10 +578,10 @@ export default function VendorSalesDashboard() {
         )}
 
         {/* Table Card */}
-        {accountId && (
+        {accountId && (activeTab === "po" || activeTab === "direct") && (
           <>
             <div className="overflow-hidden rounded-2xl border border-[#E7E0D2] bg-white shadow-xs dark:border-white/[0.08] dark:bg-[#0F1626]">
-              <div className="flex flex-col gap-3 border-b border-[#E7E0D2] p-4 dark:border-white/[0.08] sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 border-b border-[#E7E0D2] p-4 dark:border-white/[0.08] @3xl:flex-row @3xl:items-center @3xl:justify-between">
                 <SearchBar
                   value={searchQuery}
                   onChange={setSearchQuery}
@@ -549,7 +591,7 @@ export default function VendorSalesDashboard() {
                       : "Search Product, SKU, or ASIN..."
                   }
                   ariaLabel="Search sales data"
-                  className="w-full sm:max-w-xs"
+                  className="w-full @3xl:max-w-xs @3xl:shrink-0"
                 />
 
                 {activeTab === "po" && data?.history?.length ? (
@@ -598,136 +640,36 @@ export default function VendorSalesDashboard() {
                 ) : null}
               </div>
 
-              <div className="overflow-x-auto">
-                {activeTab === "po" ? (
-                  <table className="w-full border-collapse text-left text-xs">
-                    <thead className="border-b border-[#E7E0D2] bg-[#FAF8F5] text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-white/[0.08] dark:bg-[#0B101D] dark:text-slate-400">
-                      <tr>
-                        <th className="px-4 py-3.5">Product / SKU</th>
-                        <th className="px-4 py-3.5">ASIN</th>
-                        <th className="px-4 py-3.5 text-right">Ordered Units</th>
-                        <th className="px-4 py-3.5 text-right">Ordered Revenue</th>
-                        <th className="px-4 py-3.5 text-right">Shipped Units</th>
-                        <th className="px-4 py-3.5 text-right">Shipped Revenue</th>
-                        <th className="px-4 py-3.5 text-right">Shipped COGS</th>
-                        <th className="px-4 py-3.5 text-right">Returns</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
-                      {loading && !data ? (
-                        <tr><td colSpan={8} className="px-4 py-12 text-center text-slate-500">Loading PO sales…</td></tr>
-                      ) : filteredPoRows.length === 0 ? (
-                        <tr>
-                          <td colSpan={8} className="px-4 py-12 text-center text-slate-500">
-                            {data?.rows?.length ? "No matching products." : "No PO sales snapshot for this date yet. Click \"Sync PO Sales\"."}
-                          </td>
-                        </tr>
-                      ) : (
-                        filteredPoRows.slice(sliceStart, sliceStart + pageSize).map((r) => (
-                          <tr key={r.asin} className="transition-colors hover:bg-[#FFF9EC]/50 dark:hover:bg-white/[0.03]">
-                            <td className="px-4 py-3.5">
-                              <div className="font-bold text-[#0A0E1A] dark:text-white">{r.product || "Unmapped ASIN"}</div>
-                              {r.sku && <div className="font-mono text-[11px] text-slate-500">{r.sku}</div>}
-                            </td>
-                            <td className="px-4 py-3.5 font-mono text-slate-700 dark:text-slate-300">{r.asin}</td>
-                            <td className="px-4 py-3.5 text-right font-bold text-[#0A0E1A] dark:text-white">{fmtNum(r.orderedUnits)}</td>
-                            <td className="px-4 py-3.5 text-right font-semibold text-[#0A0E1A] dark:text-white">{fmtInr(r.orderedRevenue)}</td>
-                            <td className="px-4 py-3.5 text-right">{fmtNum(r.shippedUnits)}</td>
-                            <td className="px-4 py-3.5 text-right">{fmtInr(r.shippedRevenue)}</td>
-                            <td className="px-4 py-3.5 text-right text-slate-500">{fmtInr(r.shippedCogs)}</td>
-                            <td className="px-4 py-3.5 text-right font-semibold text-rose-600">{fmtNum(r.customerReturns)}</td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                ) : dfView === "items" ? (
-                  <table className="w-full border-collapse text-left text-xs">
-                    <thead className="border-b border-[#E7E0D2] bg-[#FAF8F5] text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-white/[0.08] dark:bg-[#0B101D] dark:text-slate-400">
-                      <tr>
-                        <th className="px-4 py-3.5">Product / SKU</th>
-                        <th className="px-4 py-3.5">Vendor SKU</th>
-                        <th className="px-4 py-3.5">ASIN</th>
-                        <th className="px-4 py-3.5 text-right">DF Orders</th>
-                        <th className="px-4 py-3.5 text-right">Units Sold</th>
-                        <th className="px-4 py-3.5 text-right">Revenue (INR)</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
-                      {loadingDf ? (
-                        <tr><td colSpan={6} className="px-4 py-12 text-center text-slate-500">Loading Direct Fulfillment sales…</td></tr>
-                      ) : filteredDfItems.length === 0 ? (
-                        <tr><td colSpan={6} className="px-4 py-12 text-center text-slate-500">No Direct Fulfillment item sales in the last {dfDays} days.</td></tr>
-                      ) : (
-                        filteredDfItems.slice(sliceStart, sliceStart + pageSize).map((r) => (
-                          <tr key={`${r.asin}-${r.vendorSku}`} className="transition-colors hover:bg-[#FFF9EC]/50 dark:hover:bg-white/[0.03]">
-                            <td className="px-4 py-3.5">
-                              <div className="font-bold text-[#0A0E1A] dark:text-white">{r.product || "Unmapped ASIN"}</div>
-                              {r.sku && <div className="font-mono text-[11px] text-slate-500">{r.sku}</div>}
-                            </td>
-                            <td className="px-4 py-3.5 font-mono text-slate-600 dark:text-slate-300">{r.vendorSku || "—"}</td>
-                            <td className="px-4 py-3.5 font-mono text-slate-700 dark:text-slate-300">{r.asin || "—"}</td>
-                            <td className="px-4 py-3.5 text-right">{fmtNum(r.ordersCount)}</td>
-                            <td className="px-4 py-3.5 text-right font-bold text-[#0A0E1A] dark:text-white">{fmtNum(r.units)}</td>
-                            <td className="px-4 py-3.5 text-right font-semibold text-[#0A0E1A] dark:text-white">{fmtInr(r.revenue)}</td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                ) : (
-                  <table className="w-full border-collapse text-left text-xs">
-                    <thead className="border-b border-[#E7E0D2] bg-[#FAF8F5] text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-white/[0.08] dark:bg-[#0B101D] dark:text-slate-400">
-                      <tr>
-                        <th className="px-4 py-3.5">DF PO Number</th>
-                        <th className="px-4 py-3.5">Order Date</th>
-                        <th className="px-4 py-3.5">Status</th>
-                        <th className="px-4 py-3.5 text-right">Items</th>
-                        <th className="px-4 py-3.5 text-right">Units</th>
-                        <th className="px-4 py-3.5 text-right">Amount (INR)</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#E7E0D2]/70 dark:divide-white/[0.06]">
-                      {loadingDf ? (
-                        <tr><td colSpan={6} className="px-4 py-12 text-center text-slate-500">Loading Direct Fulfillment orders…</td></tr>
-                      ) : filteredDfOrders.length === 0 ? (
-                        <tr><td colSpan={6} className="px-4 py-12 text-center text-slate-500">No Direct Fulfillment orders in the last {dfDays} days.</td></tr>
-                      ) : (
-                        filteredDfOrders.slice(sliceStart, sliceStart + pageSize).map((r) => (
-                          <tr key={r.poNumber} className="transition-colors hover:bg-[#FFF9EC]/50 dark:hover:bg-white/[0.03]">
-                            <td className="px-4 py-3.5 font-mono font-bold text-[#0A0E1A] dark:text-white">{r.poNumber}</td>
-                            <td className="px-4 py-3.5 text-slate-600 dark:text-slate-300">
-                              {r.orderDate ? new Date(r.orderDate).toLocaleString("en-IN") : "—"}
-                            </td>
-                            <td className="px-4 py-3.5">
-                              <span className="rounded-full border border-[#E7E0D2] bg-[#FAF8F5] px-2.5 py-0.5 text-[11px] font-bold text-[#0A0E1A] dark:border-white/10 dark:bg-white/5 dark:text-white">
-                                {r.orderStatus}
-                              </span>
-                            </td>
-                            <td className="px-4 py-3.5 text-right">{fmtNum(r.itemsCount)}</td>
-                            <td className="px-4 py-3.5 text-right font-bold text-[#0A0E1A] dark:text-white">{fmtNum(r.totalUnits)}</td>
-                            <td className="px-4 py-3.5 text-right font-semibold text-[#0A0E1A] dark:text-white">{fmtInr(r.totalAmount)}</td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                )}
-              </div>
+              {activeTab === "po" ? (
+                <VendorReportTable
+                  key={JSON.stringify([accountId, activeDay, searchQuery])}
+                  title="Retail sales"
+                  rows={filteredPoRows}
+                  columns={poColumns}
+                  empty={loading && !data ? "Loading retail sales…" : !data?.rows.length
+                    ? data?.pending ? "Syncing retail sales…" : "Use Sync PO Sales to load this date."
+                    : undefined}
+                />
+              ) : dfView === "items" ? (
+                <VendorReportTable
+                  key={JSON.stringify([accountId, dfDays, dfView, searchQuery])}
+                  title="Direct Fulfillment products"
+                  rows={filteredDfItems}
+                  columns={itemColumns}
+                  empty={loadingDf ? "Loading products…" : !data?.direct?.items.length
+                    ? `No Direct Fulfillment products in the last ${dfDays} days.` : undefined}
+                />
+              ) : (
+                <VendorReportTable
+                  key={JSON.stringify([accountId, dfDays, dfView, searchQuery])}
+                  title="Direct Fulfillment orders"
+                  rows={filteredDfOrders}
+                  columns={orderColumns}
+                  empty={loadingDf ? "Loading orders…" : !data?.direct?.orders.length
+                    ? `No Direct Fulfillment orders in the last ${dfDays} days.` : undefined}
+                />
+              )}
             </div>
-
-            {currentListLength > 0 && (
-              <Pagination
-                page={page}
-                totalPages={totalPages}
-                totalRecords={currentListLength}
-                pageSize={pageSize}
-                itemName={activeTab === "direct" && dfView === "orders" ? "orders" : "records"}
-                variant="theme"
-                onPageChange={setPage}
-                onPageSizeChange={setPageSize}
-              />
-            )}
           </>
         )}
       </div>
@@ -759,7 +701,7 @@ function StatCard({
         <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{label}</span>
         <Icon className={`h-4 w-4 ${colors[accent]}`} />
       </div>
-      <div className="mt-1.5 text-base font-bold text-[#0A0E1A] dark:text-white">{value}</div>
+      <div className="mt-1.5 break-words text-lg font-bold tabular-nums text-[#0A0E1A] dark:text-white">{value}</div>
     </div>
   );
 }

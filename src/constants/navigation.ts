@@ -38,7 +38,7 @@ import {
   History,
   Link2,
 } from "lucide-react";
-import { isRouteAllowed, type UserPermissions } from "@/utils/pagePermissions";
+import { canUserCreate, isRouteAllowed, type UserPermissions } from "@/utils/pagePermissions";
 
 export interface NavItem {
   label: string;
@@ -1533,6 +1533,48 @@ export function getDynamicSearchablePages(user?: UserPermissions | null): Search
     if (!map.has(page.href)) {
       map.set(page.href, page);
     }
+  }
+
+  // These VMS headings expand menus but have no page of their own.
+  for (const group of ["scans", "operator", "admin"]) {
+    map.delete("/dashboard/vms/" + group);
+  }
+
+  // Search-only destinations should not create additional permission rows.
+  for (const [slug, title, section] of [
+    ["products", "Products", "Products"],
+    ["settings/manage-product", "Manage Product", "Settings"],
+    ["settings/manage-material", "Manage Material", "Settings"],
+  ]) {
+    const href = "/dashboard/" + slug;
+    if (!map.has(href)) {
+      map.set(href, {
+        id: href.slice(1).replaceAll("/", "-"), href, title,
+        path: section === title ? title : section + " > " + title,
+        icon: Package, defaultTimeAgo: "",
+      });
+    }
+  }
+
+  const forms: string[] = JSON.parse(process.env.DASHBOARD_FORM_ROUTES || "[]");
+  const actions: [string, string, string?][] = [
+    ...forms.map((href): [string, string] => [href, href.endsWith("/new") ? "New" : "Create"]),
+    ["/dashboard/settings/manage-material/material-profile/add-material", "Add", "Add Material"],
+    ["/dashboard/production/repairing/return/scan", "Scan", "Repairing Return Scan"],
+    ["/dashboard/production/in-house/finishing/set-making/stock-in", "Stock In", "Set Making Stock In"],
+  ];
+  for (const [href, action, title] of actions) {
+    const parent = map.get(href.slice(0, href.lastIndexOf("/")));
+    if (!parent || map.has(href)) continue;
+    if (user && (!isRouteAllowed(parent.href, user) || !canUserCreate(parent.href, user))) continue;
+    map.set(href, {
+      id: href.slice(1).replaceAll("/", "-"),
+      href,
+      title: title || action + " " + parent.title,
+      path: parent.path + " > " + action,
+      icon: parent.icon, defaultTimeAgo: "",
+      keywords: [...(parent.keywords || []), "new", "create", "add"],
+    });
   }
 
   let list = Array.from(map.values());

@@ -99,49 +99,24 @@ export default function ThemeMultiSelectFilter({
     );
   }, [realOptions, searchQuery]);
 
-  const isAllSelected =
-    value.length === 0 ||
-    value.includes("All") ||
-    (realOptions.length > 0 && value.length === realOptions.length);
+  const selectedValues = useMemo(() => new Set(value), [value]);
+  const isAllSelected = realOptions.length > 0 &&
+    (selectedValues.has("All") || realOptions.every((option) => selectedValues.has(option.value)));
 
   const handleSelectAllToggle = () => {
-    if (isAllSelected) {
-      onChange([]);
-    } else {
-      onChange(["All"]);
-    }
+    if (realOptions.length) onChange(isAllSelected ? [] : ["All"]);
   };
 
   const handleOptionToggle = (optVal: string) => {
-    if (optVal === "All") {
-      onChange(["All"]);
-      return;
-    }
-
-    // If currently "All", clicking a specific option selects only that option
-    if (value.includes("All") || value.length === 0) {
-      onChange([optVal]);
-      return;
-    }
-
-    if (value.includes(optVal)) {
-      const next = value.filter((v) => v !== optVal);
-      onChange(next.length === 0 ? ["All"] : next);
-    } else {
-      const next = [...value, optVal];
-      if (next.length === realOptions.length) {
-        onChange(["All"]);
-      } else {
-        onChange(next);
-      }
-    }
+    const selected = value.includes("All") ? realOptions.map((option) => option.value) : value;
+    onChange(selected.includes(optVal)
+      ? selected.filter((v) => v !== optVal)
+      : [...selected, optVal]);
   };
 
-  // Display text in button
   const displayText = useMemo(() => {
-    if (isAllSelected || value.length === 0 || value.includes("All")) {
-      return placeholder;
-    }
+    if (!value.length) return placeholder;
+    if (isAllSelected) return "All selected";
     if (value.length === 1) {
       const found = realOptions.find((o) => o.value === value[0]);
       return found ? found.label : value[0];
@@ -250,7 +225,7 @@ export default function ThemeMultiSelectFilter({
               </div>
             ) : (
               filteredOptions.map((opt, idx) => {
-                const isSelected = isAllSelected || value.includes(opt.value);
+                const isSelected = isAllSelected || selectedValues.has(opt.value);
 
                 return (
                   <div

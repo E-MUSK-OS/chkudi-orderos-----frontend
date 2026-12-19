@@ -1,4 +1,5 @@
 import ExcelJS from "exceljs";
+import { selectedSkus } from "../skuFilters";
 import { saveAs } from "file-saver";
 import { toast } from "sonner";
 import { productService } from "@/components/Dashboard/Products/ManageProducts/services/product.service";
@@ -22,6 +23,7 @@ import { downloadAmazonAnalyticsDemoSheet } from "@/components/Dashboard/Product
 import { purchaseChallanService } from "@/components/Dashboard/Purchase/PurchaseChallan/services/purchaseChallan.service";
 import { challanService } from "@/components/Dashboard/OfflineSales/SalesChallan/services/challan.service";
 import type { ProfileKey } from "../constants/uploadExcel.constants";
+import { getUpdateIdColumn, validateUpdateFile } from "./validateUpdateFile";
 
 /** Helper to format Excel Header Row matching OrderOS dark/gold theme */
 function styleHeaderRow(row: ExcelJS.Row) {
@@ -691,19 +693,10 @@ export async function handleDownloadFilteredData({
     const sheetName = `${profile.charAt(0).toUpperCase() + profile.slice(1)}_Update`;
     const sheet = workbook.addWorksheet(sheetName);
 
-    const idColumnMap: Record<ProfileKey, { header: string; key: string; width: number }> = {
-      product: { header: "SKU*", key: "sku", width: 25 },
-      material: { header: "Material SKU*", key: "sku", width: 25 },
-      company: { header: "Company Code*", key: "companyCode", width: 20 },
-      ledger: { header: "Ledger Name*", key: "ledgerName", width: 25 },
-      employee: { header: "Employee ID*", key: "employeeId", width: 20 },
-      salaried: { header: "Employee ID*", key: "employeeId", width: 20 },
-      productAnalytics: { header: "Seller SKU*", key: "sku", width: 25 },
-      purchaseChallan: { header: "Challan No*", key: "challanNo", width: 20 },
-      salesChallan: { header: "Particulars [SKU]*", key: "sku", width: 22 },
-    };
-
-    const idCol = idColumnMap[profile];
+    const isProductDetails = sectionId === "product-sku-details";
+    const idCol = getUpdateIdColumn(profile, sectionId);
+    const variantFilter = profile === "product" ? filters.variantSku : undefined;
+    const variantSkus = selectedSkus(variantFilter);
     let columns: Partial<ExcelJS.Column>[] = [];
 
     if (profile === "purchaseChallan") {
@@ -749,14 +742,10 @@ export async function handleDownloadFilteredData({
         { header: "Rack Address", key: "rackAddress", width: 22 },
       ];
     } else {
-      const isProductVariantOnly =
-        profile === "product" &&
-        selectedFields.some((f) => f.toLowerCase() === "variant sku") &&
-        !selectedFields.some((f) => f.toLowerCase() === "sku");
-
-      columns = isProductVariantOnly ? [] : [idCol];
+      columns = [idCol];
       selectedFields.forEach((field) => {
-        if (!isProductVariantOnly && field.toLowerCase() === idCol.header.toLowerCase().replace("*", "")) return;
+        if (isProductDetails && field.toLowerCase() === "sku") return;
+        if (field.toLowerCase() === idCol.header.toLowerCase().replace("*", "")) return;
         columns.push({
           header: field,
           key: field.toLowerCase().replace(/[^a-z0-9]/g, "_"),
@@ -765,6 +754,11 @@ export async function handleDownloadFilteredData({
       });
     }
 
+    // Select All has no SKU whitelist, but still requests one row per variant.
+    const exportVariants = profile === "product" && (
+      Boolean(variantFilter?.length) ||
+      columns.some((col) => col.key === "variant_sku")
+    );
     sheet.columns = columns as ExcelJS.Column[];
     styleHeaderRow(sheet.getRow(1));
 
@@ -796,15 +790,18 @@ export async function handleDownloadFilteredData({
           items = items.filter((p: any) => subCatSet.has(String(p.subCategory || "").toLowerCase()));
         }
 
-        // Master SKU multi-select or single
-        const selectedMasterSkus = Array.isArray(filters.masterSku)
-          ? filters.masterSku
-          : typeof filters.masterSku === "string" && filters.masterSku !== "All"
-          ? filters.masterSku.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
-        if (selectedMasterSkus.length > 0 && !selectedMasterSkus.includes("All")) {
-          const masterSet = new Set(selectedMasterSkus.map((m) => m.toLowerCase()));
-          items = items.filter((p: any) => masterSet.has(String(p.masterSku || "").toLowerCase()));
+        const masters = selectedSkus(filters.masterSku);
+        if (masters.size) {
+          items = items.filter((p) => masters.has(String(p.masterSku ?? "").trim()));
+        }
+        if (exportVariants) {
+          items = items.flatMap((p) => {
+            const variants = (p.variants ?? []).filter((v: { variantSku: string }) => {
+              const sku = String(v.variantSku ?? "").trim();
+              return sku && (!variantSkus.size || variantSkus.has(sku));
+            });
+            return variants.length ? [{ ...p, variants }] : [];
+          });
         }
 
         // Warehouse multi-select or single + inventory mapping
@@ -818,7 +815,7 @@ export async function handleDownloadFilteredData({
         const needsWarehouseData =
           hasWarehouseFilter || columns.some((c) => c.key === "warehouse");
 
-        // Map: productId -> Map<warehouseName, availableStock>
+        // Keep inventory separate per variant when exporting specific SKUs.
         const productWarehouseMap = new Map<string, Map<string, number>>();
         if (needsWarehouseData) {
           try {
@@ -827,7 +824,7 @@ export async function handleDownloadFilteredData({
             const invRes = await getInventories({}, token);
             const invItems = Array.isArray(invRes?.data) ? invRes.data : [];
             invItems.forEach((inv: any) => {
-              const prodId = inv?.productVariant?.product?.id;
+              const prodId = exportVariants ? inv?.productVariant?.id : inv?.productVariant?.product?.id;
               const whName = String(inv?.warehouse?.warehouseName || "").trim();
               if (!prodId || !whName) return;
               if (!productWarehouseMap.has(prodId)) {
@@ -839,7 +836,7 @@ export async function handleDownloadFilteredData({
           } catch (_) {}
         }
 
-        if (hasWarehouseFilter) {
+        if (hasWarehouseFilter && !exportVariants) {
           const whSet = new Set(selectedWarehouses.map((w) => w.toLowerCase()));
           items = items.filter((p: any) => {
             const whMap = productWarehouseMap.get(p.id);
@@ -869,10 +866,9 @@ export async function handleDownloadFilteredData({
           if (filters.status === "ACTIVE") items = items.filter((p: any) => p.isActive !== false);
           else if (filters.status === "INACTIVE") items = items.filter((p: any) => p.isActive === false);
         }
-        const hasVariantSkuCol = columns.some((c) => c.key === "variant_sku");
-
         const appendProductRow = (p: any, variant?: any) => {
-          const whMap = productWarehouseMap.get(p.id);
+          const whMap = productWarehouseMap.get(exportVariants ? variant.id : p.id);
+          if (hasWarehouseFilter && !whMap?.size) return;
           let warehouseDisplay = "";
           let openingStockDisplay = p.openingStock || 0;
 
@@ -882,6 +878,7 @@ export async function handleDownloadFilteredData({
               const matchedEntries = Array.from(whMap.entries()).filter(([whName]) =>
                 whSet.has(whName.toLowerCase())
               );
+              if (!matchedEntries.length) return;
               warehouseDisplay = matchedEntries.map(([whName]) => whName).join(", ");
               openingStockDisplay = matchedEntries.reduce((sum, [, qty]) => sum + qty, 0);
             } else {
@@ -903,9 +900,10 @@ export async function handleDownloadFilteredData({
           }
 
           const row = sheet.addRow({
-            sku: p.sku || p.masterSku || "",
-            variant_sku: variant?.variantSku || p.variants?.[0]?.variantSku || "",
+            sku: variant?.variantSku || p.sku || p.masterSku || "",
+            variant_sku: variant?.variantSku || "",
             master_sku: p.masterSku || "",
+            masterSku: p.masterSku || "",
             name: p.productName || "",
             marketplace: Array.isArray(p.marketplace) ? p.marketplace.join(", ") : p.marketplace || "All",
             category: p.category || "",
@@ -923,7 +921,7 @@ export async function handleDownloadFilteredData({
             product_points: p.productPoints ?? 1,
             is_paired: p.isPaired ? "Yes" : "No",
             availability: p.availability || "Public",
-            asin: variant?.asin || p.asin || "",
+            asin: variant ? variant.asin ?? "" : p.asin ?? "",
             fsn_code: variant?.fsnCode || p.fsnCode || "",
             myntra_sku: variant?.myntraSku || p.myntraSku || "",
             warehouse: warehouseDisplay,
@@ -941,8 +939,8 @@ export async function handleDownloadFilteredData({
           rowCount++;
         };
 
-        items.slice(0, 50).forEach((p: any) => {
-          if (hasVariantSkuCol && Array.isArray(p.variants) && p.variants.length > 0) {
+        (exportVariants ? items : items.slice(0, 50)).forEach((p: any) => {
+          if (exportVariants) {
             p.variants.forEach((v: any) => appendProductRow(p, v));
           } else {
             appendProductRow(p);
@@ -1227,6 +1225,10 @@ export async function handleDownloadFilteredData({
       // Fallback if network or offline
     }
 
+    if (rowCount === 0 && exportVariants) {
+      toast.warning("No matching variants found. Check the filters and try again.");
+      return;
+    }
     if (rowCount === 0) {
       const sampleRow: Record<string, any> = {};
       columns.forEach((col) => {
@@ -1658,6 +1660,8 @@ export async function handleUploadFile({
   if (!isExcel && !isCsv) {
     throw new Error("Invalid file format. Please upload an Excel (.xlsx, .xls) or CSV (.csv) file.");
   }
+
+  await validateUpdateFile(profile, sectionId, file);
 
   switch (profile) {
     case "product": {

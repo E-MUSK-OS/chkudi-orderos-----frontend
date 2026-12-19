@@ -53,7 +53,6 @@ import { buildMergedOptions } from "@/utils/dropdownOptions.utils";
 import { productCategoryOptions } from "./constants/product.constants";
 import { useQueryClient } from "@tanstack/react-query";
 import { downloadDemoSheet } from "./utils/downloadDemoSheet";
-import { exportProductsExcel } from "./utils/exportProductsExcel";
 import { toast } from "sonner";
 
 const ManageProducts = () => {
@@ -424,22 +423,6 @@ const ManageProducts = () => {
     }
   };
 
-  const handleExportProducts = () => {
-    const isSelectedOnly = selectedProductIds.length > 0;
-    const targetProducts = isSelectedOnly
-      ? products.filter((p) => selectedProductIds.includes(p.id))
-      : filteredProducts.length > 0
-        ? filteredProducts
-        : products;
-
-    if (targetProducts.length === 0) {
-      toast.error("No products to export.");
-      return;
-    }
-
-    exportProductsExcel(targetProducts, isSelectedOnly, marketplace);
-  };
-
   const handleVariantToggle = (product: Product) => {
     if (expandedProductId === product.id) {
       setExpandedProductId(null);
@@ -663,7 +646,6 @@ const ManageProducts = () => {
               myntraData={myntraItems}
               flipkartData={flipkartItems}
               selectedCount={selectedProductIds.length}
-              onExportProducts={handleExportProducts}
               onBulkDeleteProducts={handleBulkDelete}
             />
           </div>

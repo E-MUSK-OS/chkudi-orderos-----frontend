@@ -36,6 +36,9 @@ axiosInstance.interceptors.response.use(
     return response;
   },
   async (error) => {
+    // Switching reports or unmounting a view can cancel a healthy request.
+    if (axios.isCancel(error)) return Promise.reject(error);
+
     const originalRequest = error.config as (typeof error.config & { _retry?: boolean }) | undefined;
     const url = originalRequest?.url || "";
     const isAuthAttempt =

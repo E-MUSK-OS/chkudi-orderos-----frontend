@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
+import { indexVariants, type VariantIndex } from "../skuFilters";
 import { productService } from "@/components/Dashboard/Products/ManageProducts/services/product.service";
 import {
   productCategoryOptions as formCategoryOptions,
@@ -117,6 +118,7 @@ export function useUploadExcelFilters(profile: ProfileKey) {
   const [productSubCategoryOptions, setProductSubCategoryOptions] = useState<ThemeSelectOption[]>([]);
   const [materialCategoryOptions, setMaterialCategoryOptions] = useState<ThemeSelectOption[]>([]);
   const [productMasterSkuOptions, setProductMasterSkuOptions] = useState<ThemeSelectOption[]>([]);
+  const [variantIndex, setVariantIndex] = useState<VariantIndex>(() => new Map());
   const [warehouseOptions, setWarehouseOptions] = useState<ThemeSelectOption[]>([]);
   const [materialMasterSkuOptions, setMaterialMasterSkuOptions] = useState<ThemeSelectOption[]>([]);
   const [companyOptions, setCompanyOptions] = useState<ThemeSelectOption[]>([]);
@@ -202,6 +204,7 @@ export function useUploadExcelFilters(profile: ProfileKey) {
                 }
               });
               setProductOptions(dedupedProducts);
+              setVariantIndex(indexVariants(items));
               const distinctMaster = Array.from(
                 new Set(items.map((p) => String(p.masterSku || "").trim()).filter(Boolean))
               );
@@ -473,6 +476,6 @@ export function useUploadExcelFilters(profile: ProfileKey) {
     accountHeadOptions,
   ]);
 
-  return { getOptionsForFilterKey };
+  return { getOptionsForFilterKey, variantIndex };
 }
 

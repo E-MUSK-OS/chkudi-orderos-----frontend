@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { readdirSync } from "node:fs";
+import { join, sep } from "node:path";
 import os from "os";
 
 const nets = os.networkInterfaces();
@@ -11,7 +13,14 @@ for (const name of Object.keys(nets)) {
   }
 }
 
+// Only expose static form routes. Record-specific pages need an ID first.
+const formRoutes = readdirSync(join(process.cwd(), "src/app/dashboard"), { recursive: true })
+  .map((file) => file.toString().split(sep).join("/"))
+  .filter((file) => /^[a-z0-9/-]+\/(new|create)\/page\.tsx$/i.test(file))
+  .map((file) => "/dashboard/" + file.slice(0, -"/page.tsx".length));
+
 const nextConfig: NextConfig = {
+  env: { DASHBOARD_FORM_ROUTES: JSON.stringify(formRoutes) },
   allowedDevOrigins: allowedIPs,
   experimental: {
     optimizePackageImports: [

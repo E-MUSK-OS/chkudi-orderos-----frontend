@@ -24,7 +24,6 @@ import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import { usePagePermissions } from "@/utils/pagePermissions";
 import { validateImportSheetFormat } from "../utils/validateImportSheet";
 import { downloadDemoSheet } from "../utils/downloadDemoSheet";
-import { exportProductsExcel } from "../utils/exportProductsExcel";
 
 interface Option {
   label: string;
@@ -67,7 +66,6 @@ interface Props {
   flipkartData?: any[];
 
   selectedCount?: number;
-  onExportProducts?: () => void;
   onBulkDeleteProducts?: () => void;
 }
 
@@ -137,7 +135,6 @@ export default function ProductToolbar({
   myntraData = [],
   flipkartData = [],
   selectedCount = 0,
-  onExportProducts,
   onBulkDeleteProducts,
 }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -302,28 +299,12 @@ export default function ProductToolbar({
           "flipkart-data.xlsx"
         );
         toast.success("Flipkart data downloaded successfully!");
-      } else {
-        if (onExportProducts) {
-          onExportProducts();
-          return;
-        }
-
-        await exportProductsExcel(
-          productsData || [],
-          Boolean(selectedCount && selectedCount > 0)
-        );
       }
     } catch (err) {
       console.error(err);
       toast.error("Failed to download data");
     }
   };
-
-  const hasData =
-    (importType === "asin" && (asinData?.length ?? 0) > 0) ||
-    (importType === "product" && (productsData?.length ?? 0) > 0) ||
-    (importType === "myntra" && (myntraData?.length ?? 0) > 0) ||
-    (importType === "flipkart" && (flipkartData?.length ?? 0) > 0);
 
   return (
     <>
@@ -402,46 +383,24 @@ export default function ProductToolbar({
             value={importType}
             onChange={(val) => handleSelectImportType(val as ImportType)}
             options={visibleImportTypeOptions}
-            className={
-              importType === "product"
-                ? "w-[calc(100%-44px)] sm:w-auto min-w-[calc(100%-44px)] sm:min-w-[140px] flex-1 sm:flex-initial"
-                : "flex-1 sm:flex-initial min-w-[140px]"
-            }
+            className="flex-1 sm:flex-initial min-w-[140px]"
             buttonClassName="w-full sm:w-auto justify-between sm:justify-start rounded-2xl h-10 sm:h-11 px-3.5 sm:px-4 text-xs font-semibold bg-white dark:bg-[#0B0F17] border border-slate-200 dark:border-white/[0.08] hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50"
             icon={<FileSpreadsheet className="h-3.5 w-3.5 text-[#B88728] dark:text-[#F5C451]" />}
           />
 
-          {/* Upload / Import Excel Button */}
-          {canCreate && (
-            importType === "product" ? (
-              <button
-                type="button"
-                onClick={() => {
-                  window.location.href = "/dashboard/settings/upload-excel?tab=product";
-                }}
-                disabled={isImporting}
-                className="order-1 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-4 h-10 sm:h-11 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all shadow-xs cursor-pointer hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] disabled:opacity-50"
-                title="Upload Excel"
-              >
-                <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF3D6] text-[#B88728] shrink-0 dark:bg-[#E8C16D]/20 dark:text-[#E8C16D]">
-                  <FileSpreadsheet className="h-3.5 w-3.5" />
-                </div>
-                <span className="whitespace-nowrap">Upload Excel</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={isImporting}
-                className="order-1 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-4 h-10 sm:h-11 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all shadow-xs cursor-pointer hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] disabled:opacity-50"
-                title={`Import ${importType === "asin" ? "ASIN" : importType === "myntra" ? "Myntra" : importType === "flipkart" ? "Flipkart" : "Product"} Excel`}
-              >
-                <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF3D6] text-[#B88728] shrink-0 dark:bg-[#E8C16D]/20 dark:text-[#E8C16D]">
-                  <Upload className="h-3.5 w-3.5" />
-                </div>
-                <span className="whitespace-nowrap">{isImporting ? "Importing..." : "Import"}</span>
-              </button>
-            )
+          {canCreate && importType !== "product" && (
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={isImporting}
+              className="order-1 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-3.5 sm:px-4 h-10 sm:h-11 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all shadow-xs cursor-pointer hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] disabled:opacity-50"
+              title={`Import ${importType === "asin" ? "ASIN" : importType === "myntra" ? "Myntra" : importType === "flipkart" ? "Flipkart" : "Product"} Excel`}
+            >
+              <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF3D6] text-[#B88728] shrink-0 dark:bg-[#E8C16D]/20 dark:text-[#E8C16D]">
+                <Upload className="h-3.5 w-3.5" />
+              </div>
+              <span className="whitespace-nowrap">{isImporting ? "Importing..." : "Import"}</span>
+            </button>
           )}
 
           {/* Bulk Delete Button (when products are selected) */}
@@ -459,28 +418,21 @@ export default function ProductToolbar({
             </button>
           )}
 
-          {/* Export / Demo Button */}
-          {(hasData || importType === "asin" || importType === "myntra" || importType === "flipkart") ? (
+          {importType !== "product" && (
             <button
               type="button"
               onClick={handleDownloadData}
               className="order-2 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] px-3.5 sm:px-4 h-10 sm:h-11 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#FFF3D6] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer dark:border-[#F5C451]/50 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:ring-[#F5C451]/20 dark:hover:bg-[#F5C451]/25"
-              title={
-                importType === "product" && selectedCount > 0
-                  ? `Export ${selectedCount} selected product(s)`
-                  : `Export ${importType === "asin" ? "ASIN" : importType === "myntra" ? "Myntra" : importType === "flipkart" ? "Flipkart" : "Product"} data`
-              }
+              title={`Export ${importType === "asin" ? "ASIN" : importType === "myntra" ? "Myntra" : "Flipkart"} data`}
             >
               <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF3D6] text-[#B88728] shrink-0 dark:bg-[#E8C16D]/20 dark:text-[#E8C16D]">
                 <Download className="h-3.5 w-3.5" />
               </div>
-              <span className="whitespace-nowrap">
-                {importType === "product" && selectedCount > 0
-                  ? `Export (${selectedCount})`
-                  : "Export"}
-              </span>
+              <span className="whitespace-nowrap">Export</span>
             </button>
-          ) : (
+          )}
+
+          {importType === "product" && !productsData.length && (
             <button
               type="button"
               onClick={handleDownloadDemoSheet}
@@ -494,15 +446,16 @@ export default function ProductToolbar({
             </button>
           )}
 
-          {/* Refresh Button */}
-          <button
-            type="button"
-            onClick={onRefresh}
-            className="inline-flex items-center justify-center h-10 sm:h-11 w-9 sm:w-10 rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-100 text-slate-700 transition-all shadow-xs active:scale-[0.98] cursor-pointer shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
-            title="Refresh"
-          >
-            <RotateCw className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-          </button>
+          {importType !== "product" && (
+            <button
+              type="button"
+              onClick={onRefresh}
+              className="inline-flex items-center justify-center h-10 sm:h-11 w-9 sm:w-10 rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-slate-100 text-slate-700 transition-all shadow-xs active:scale-[0.98] cursor-pointer shrink-0 dark:border-white/[0.08] dark:bg-[#0B0F17] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
+              title="Refresh"
+            >
+              <RotateCw className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            </button>
+          )}
         </div>
       </div>
 

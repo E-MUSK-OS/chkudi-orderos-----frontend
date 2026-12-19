@@ -69,7 +69,7 @@ export interface SectionConfig {
   isCreate?: boolean;
   fields?: string[];
   fixedFields?: string[];
-  filterKeys: ("product" | "category" | "subCategory" | "masterSku" | "warehouse" | "material" | "company" | "status" | "state" | "accountHead" | "department" | "employee" | "month" | "operator" | "day" | "party")[];
+  filterKeys: ("product" | "category" | "subCategory" | "masterSku" | "variantSku" | "warehouse" | "material" | "company" | "status" | "state" | "accountHead" | "department" | "employee" | "month" | "operator" | "day" | "party")[];
 }
 
 export const PROFILE_SECTIONS: Record<ProfileKey, SectionConfig[]> = {
@@ -82,9 +82,8 @@ export const PROFILE_SECTIONS: Record<ProfileKey, SectionConfig[]> = {
     },
     {
       id: "product-sku-details",
-      title: "Update Product SKU, Master SKU, Name, Category, Size, HSN, GST, Brand, etc...",
+      title: "Update Variant SKU, Master SKU, Name, Category, Size, HSN, GST, Brand, etc...",
       fields: [
-        "SKU",
         "Variant SKU",
         "Master SKU",
         "Name",
@@ -109,7 +108,7 @@ export const PROFILE_SECTIONS: Record<ProfileKey, SectionConfig[]> = {
         "Myntra SKU",
         "Warehouse",
       ],
-      filterKeys: ["product", "category", "subCategory", "masterSku", "warehouse"],
+      filterKeys: ["product", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
     },
     {
       id: "product-cost-pricing",
@@ -122,19 +121,19 @@ export const PROFILE_SECTIONS: Record<ProfileKey, SectionConfig[]> = {
         "Re-Order Level Stock",
         "Minimum Stock",
       ],
-      filterKeys: ["product", "category", "subCategory", "masterSku", "warehouse"],
+      filterKeys: ["product", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
     },
     {
       id: "product-opening-stock",
       title: "Update Product Opening Stock",
       fields: ["Warehouse", "Opening Stock"],
-      filterKeys: ["product", "category", "subCategory", "masterSku", "warehouse"],
+      filterKeys: ["product", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
     },
     {
       id: "product-rack-address",
       title: "Update Product Rack Address",
       fields: [],
-      filterKeys: ["product", "category", "subCategory", "masterSku", "warehouse"],
+      filterKeys: ["product", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
     },
   ],
 
