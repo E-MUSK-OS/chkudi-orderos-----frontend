@@ -31,6 +31,7 @@ export interface VMSItem {
 
   status: "PENDING" | "UPLOADING" | "COMPLETED" | "FAILED";
   packingScanStatus: "PENDING" | "SCANNED";
+  packingScannedAt?: string | null;
 
   duration?: number | null;
 

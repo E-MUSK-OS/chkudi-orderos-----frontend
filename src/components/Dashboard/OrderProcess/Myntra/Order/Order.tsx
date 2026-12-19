@@ -38,7 +38,7 @@ const Order = () => {
 
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<
-    "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT"
+    "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT"
   >("OPEN");
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [pickingOrderType, setPickingOrderType] = useState<"ALL" | "SINGLE" | "COMBO">("ALL");
@@ -70,11 +70,11 @@ const Order = () => {
       | "combo-combined"
   ) => {
     setIsPickingDownloadOpen(false);
-    const pickingOrders = orders.filter((o) => o.status === "PICKING");
+    const dispatchOrders = orders.filter((o) => o.status === "DISPATCH");
     const selectedOrAll =
       selectedRows.length > 0
-        ? pickingOrders.filter((o) => selectedRows.includes(o.id))
-        : pickingOrders;
+        ? dispatchOrders.filter((o) => selectedRows.includes(o.id))
+        : dispatchOrders;
 
     const isCombo = kind.startsWith("combo-");
     const targetOrders = selectedOrAll.filter((o) =>
@@ -84,8 +84,8 @@ const Order = () => {
     if (targetOrders.length === 0) {
       toast.info(
         isCombo
-          ? "No combo In Picking orders available to download."
-          : "No single-qty In Picking orders available to download."
+          ? "No combo Dispatch orders available to download."
+          : "No single-qty Dispatch orders available to download."
       );
       return;
     }
@@ -163,7 +163,7 @@ const Order = () => {
       const matchStatus = order.status === status;
       if (!matchSearch || !matchStatus) return false;
 
-      if (status === "PICKING" && pickingOrderType !== "ALL") {
+      if ((status === "PICKING" || status === "DISPATCH") && pickingOrderType !== "ALL") {
         const qty = Number(order.quantity) || 1;
         return pickingOrderType === "COMBO" ? qty > 1 : qty <= 1;
       }
@@ -188,23 +188,55 @@ const Order = () => {
       OPEN: orders.filter((o) => o.status === "OPEN").length,
       PRIORITY: orders.filter((o) => o.status === "PRIORITY").length,
       PICKING: orders.filter((o) => o.status === "PICKING").length,
+      DISPATCH: orders.filter((o) => o.status === "DISPATCH").length,
       TRANSIT: orders.filter((o) => o.status === "TRANSIT").length,
     }),
     [orders]
   );
 
-  const selectedMoveToPickingOrders = useMemo(
+  const selectedPickingOrders = useMemo(
     () =>
       orders.filter(
-        (order) =>
-          selectedRows.includes(order.id) &&
-          (order.status === "OPEN" || order.status === "PRIORITY")
+        (order) => selectedRows.includes(order.id) && order.status === "PICKING"
       ),
     [orders, selectedRows]
   );
 
-  const moveToPicking = () => {
-    if (selectedMoveToPickingOrders.length === 0) return;
+  const moveToPicking = async () => {
+    if (!selectedRows.length) return;
+    const targetOrderIds = orders
+      .filter(
+        (order) =>
+          selectedRows.includes(order.id) &&
+          (order.status === "OPEN" || order.status === "PRIORITY")
+      )
+      .map((order) => order.orderId);
+
+    if (targetOrderIds.length === 0) return;
+
+    try {
+      await myntraOrderService.updateOrdersStatus(targetOrderIds, "PICKING");
+      setOrders((prev) =>
+        prev.map((order) =>
+          selectedRows.includes(order.id) &&
+          (order.status === "OPEN" || order.status === "PRIORITY")
+            ? { ...order, status: "PICKING", onHold: false }
+            : order
+        )
+      );
+      toast.success(`Accepted & moved ${targetOrderIds.length} order(s) to In Picking`);
+      setSelectedRows([]);
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Myntra API rejected Move to Picking."
+      );
+    }
+  };
+
+  const moveToDispatch = () => {
+    if (selectedPickingOrders.length === 0) return;
     setIsProcessModalOpen(true);
   };
 
@@ -235,7 +267,7 @@ const Order = () => {
 
     const targetOrderIds = orders
       .filter(
-        (order) => selectedRows.includes(order.id) && order.status === "PICKING"
+        (order) => selectedRows.includes(order.id) && order.status === "DISPATCH"
       )
       .map((order) => order.orderId);
 
@@ -245,7 +277,7 @@ const Order = () => {
       await myntraOrderService.updateOrdersStatus(targetOrderIds, "TRANSIT");
       setOrders((prev) =>
         prev.map((order) =>
-          selectedRows.includes(order.id) && order.status === "PICKING"
+          selectedRows.includes(order.id) && order.status === "DISPATCH"
             ? { ...order, status: "TRANSIT" }
             : order
         )
@@ -261,12 +293,31 @@ const Order = () => {
     }
   };
 
-  const handlePickingProcessed = (processedOrderIds: string[]) => {
+  const handleDispatchProcessed = (
+    processedOrderIds: string[],
+    processedResults?: Array<{
+      sellerOrderId: string;
+      packetId?: string | null;
+      trackingNumber?: string | null;
+      assignedTag?: string | null;
+    }>
+  ) => {
     const idSet = new Set(processedOrderIds);
+    const resultMap = new Map(
+      (processedResults || []).map((r) => [r.sellerOrderId, r])
+    );
     setOrders((prev) =>
-      prev.map((order) =>
-        idSet.has(order.orderId) ? { ...order, status: "PICKING" } : order
-      )
+      prev.map((order) => {
+        if (!idSet.has(order.orderId)) return order;
+        const details = resultMap.get(order.orderId);
+        return {
+          ...order,
+          status: "DISPATCH",
+          packetId: details?.packetId || order.packetId || null,
+          trackingNumber: details?.trackingNumber || order.trackingNumber || null,
+          assignedTag: details?.assignedTag || order.assignedTag || null,
+        };
+      })
     );
     setSelectedRows([]);
   };
@@ -394,8 +445,8 @@ const Order = () => {
               </div>
             </div>
 
-            {/* Quick Action Buttons in Header when rows are selected (or Download dropdown on PICKING) */}
-            {(selectedRows.length > 0 || (status === "PICKING" && counts.PICKING > 0)) && (
+            {/* Quick Action Buttons in Header when rows are selected (or Download dropdown on DISPATCH) */}
+            {(selectedRows.length > 0 || (status === "DISPATCH" && counts.DISPATCH > 0)) && (
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 self-stretch md:self-center">
                 {(status === "OPEN" || status === "PRIORITY") && selectedRows.length > 0 && (
                   <button
@@ -410,16 +461,27 @@ const Order = () => {
 
                 {status === "PICKING" && selectedRows.length > 0 && (
                   <button
-                        type="button"
-                        onClick={moveToTransit}
-                        className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer"
-                      >
-                        <ArrowRight className="h-4 w-4" />
-                        <span>Move to Transit ({selectedRows.length})</span>
-                      </button>
+                    type="button"
+                    onClick={moveToDispatch}
+                    className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                    <span>Move to Dispatch ({selectedRows.length})</span>
+                  </button>
                 )}
 
-                {status === "PICKING" && counts.PICKING > 0 && (
+                {status === "DISPATCH" && selectedRows.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={moveToTransit}
+                    className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                    <span>Move to Transit ({selectedRows.length})</span>
+                  </button>
+                )}
+
+                {status === "DISPATCH" && counts.DISPATCH > 0 && (
                   <div ref={pickingDownloadRef} className="relative w-full sm:w-auto">
                     <button
                       type="button"
@@ -536,6 +598,7 @@ const Order = () => {
               selectedRows={selectedRows}
               onMoveToPicking={moveToPicking}
               onGeneratePicklist={handleGeneratePicklist}
+              onMoveToDispatch={moveToDispatch}
               onProcess={moveToTransit}
             />
           </div>
@@ -544,6 +607,7 @@ const Order = () => {
           <OrderTable
             tableScrollRef={tableScrollRef}
             orders={currentOrders}
+            status={status}
             selectedRows={selectedRows}
             onSelectionChange={setSelectedRows}
             pagination={
@@ -570,9 +634,9 @@ const Order = () => {
 
       <ProcessPickingModal
         open={isProcessModalOpen}
-        selectedOrders={selectedMoveToPickingOrders}
+        selectedOrders={selectedPickingOrders}
         onClose={() => setIsProcessModalOpen(false)}
-        onProcessed={handlePickingProcessed}
+        onProcessed={handleDispatchProcessed}
       />
     </DashboardLayout>
   );

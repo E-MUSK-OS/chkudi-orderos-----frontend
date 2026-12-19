@@ -1,10 +1,13 @@
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import { format } from "date-fns";
 
 // import { TrackingScanItem } from "../types";
 import { VMSItem } from "../../VMS/Admin/types";
+import {
+  formatVmsCreatedDateTime,
+  formatVmsScannedTime,
+} from "../utils/istDateTime";
 import ScanStatusBadge from "./ScanStatusBadge";
 import CopyButton from "@/components/ui/CopyButton";
 
@@ -26,7 +29,7 @@ export const trackingColumns: ColumnDef<VMSItem>[] = [
     header: "Date",
     cell: ({ row }) => (
       <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs sm:text-sm">
-        {format(new Date(row.original.createdAt), "dd MMM yyyy")}
+        {formatVmsCreatedDateTime(row.original.createdAt).date}
       </span>
     ),
   },
@@ -35,7 +38,7 @@ export const trackingColumns: ColumnDef<VMSItem>[] = [
     header: "Time",
     cell: ({ row }) => (
       <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
-        {format(new Date(row.original.createdAt), "hh:mm:ss aa")}
+        {formatVmsCreatedDateTime(row.original.createdAt).time}
       </span>
     ),
   },
@@ -62,6 +65,15 @@ export const trackingColumns: ColumnDef<VMSItem>[] = [
     header: "Scan Status",
     cell: ({ row }) => (
       <ScanStatusBadge status={row.original.packingScanStatus} />
+    ),
+  },
+  {
+    accessorKey: "packingScannedAt",
+    header: "Scan Time",
+    cell: ({ row }) => (
+      <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+        {formatVmsScannedTime(row.original)}
+      </span>
     ),
   },
 ];

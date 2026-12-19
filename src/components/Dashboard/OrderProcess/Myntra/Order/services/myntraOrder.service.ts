@@ -12,9 +12,10 @@ export interface MyntraOrderApiRecord {
   sku?: string | null;
   itemsCount: number;
   quantity: number;
-  status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT" | string;
+  status: "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT" | string;
   onHold: boolean;
   tagLoopRequired?: boolean;
+  assignedTag?: string | null;
   rawPayload?: Record<string, unknown>;
   orderedOn: string;
   createdAt: string;
@@ -41,7 +42,7 @@ export function mapMyntraApiOrderToUi(
         hour12: true,
       });
 
-  const allowedStatuses = ["OPEN", "PRIORITY", "PICKING", "TRANSIT"] as const;
+  const allowedStatuses = ["OPEN", "PRIORITY", "PICKING", "DISPATCH", "TRANSIT"] as const;
   const normalizedStatus = allowedStatuses.includes(
     item.status as (typeof allowedStatuses)[number]
   )
@@ -62,6 +63,13 @@ export function mapMyntraApiOrderToUi(
     tagLoopRequired: Boolean(
       item.tagLoopRequired ?? item.rawPayload?.tagLoopRequired
     ),
+    packetId: item.packetId || null,
+    trackingNumber: item.trackingNumber || null,
+    assignedTag:
+      item.assignedTag ??
+      (typeof item.rawPayload?.assignedTag === "string"
+        ? item.rawPayload.assignedTag
+        : null),
   };
 }
 
@@ -137,7 +145,7 @@ export const myntraOrderService = {
 
   async updateOrdersStatus(
     sellerOrderIds: string[],
-    targetStatus: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT"
+    targetStatus: "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT"
   ): Promise<{ updatedCount: number; status: string }> {
     const res = await api.patch<{
       success: boolean;

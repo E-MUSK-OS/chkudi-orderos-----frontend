@@ -23,6 +23,8 @@ export interface TrackingScanItem {
 
   packingScanStatus: "PENDING" | "SCANNED";
 
+  packingScannedAt?: string | null;
+
   createdAt: string;
 
   updatedAt: string;

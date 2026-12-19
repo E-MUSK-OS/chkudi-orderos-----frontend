@@ -9,6 +9,9 @@ export interface Order {
   processStartTime: string;
   store: string;
 
-  status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT";
+  status: "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT";
   tagLoopRequired?: boolean;
+  packetId?: string | null;
+  trackingNumber?: string | null;
+  assignedTag?: string | null;
 }

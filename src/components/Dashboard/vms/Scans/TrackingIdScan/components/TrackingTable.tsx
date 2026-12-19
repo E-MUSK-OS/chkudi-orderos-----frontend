@@ -2,8 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { CheckCircle2, Clock, PackageCheck } from "lucide-react";
-import { format } from "date-fns";
 import type { VMSItem } from "../../VMS/Admin/types";
+import {
+  formatVmsCreatedDateTime,
+  formatVmsScannedTime,
+} from "../utils/istDateTime";
 import Pagination from "@/components/ui/Pagination";
 import CopyButton from "@/components/ui/CopyButton";
 
@@ -54,13 +57,14 @@ export default function TrackingTable({
  <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Operator</th>
  <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Account</th>
  <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Scan Status</th>
+ <th className="px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">Scan Time</th>
  </tr>
  </thead>
 
           <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
             {isLoading && data.length === 0 ? (
               <tr>
-                <td colSpan={7} className="py-16 text-center text-slate-400">
+                <td colSpan={8} className="py-16 text-center text-slate-400">
                   <div className="flex flex-col items-center justify-center gap-2">
                     <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#E8C16D] border-t-transparent" />
                     <span className="text-sm font-bold text-[#0A0E1A] dark:text-white">
@@ -71,7 +75,7 @@ export default function TrackingTable({
               </tr>
             ) : data.length === 0 ? (
               <tr>
-                <td colSpan={7} className="py-16 text-center text-slate-500 dark:text-slate-400">
+                <td colSpan={8} className="py-16 text-center text-slate-500 dark:text-slate-400">
                   <div className="flex flex-col items-center justify-center gap-2">
                     <div className="mb-1 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF9EC] dark:bg-[#E8C16D]/10 border border-[#E8C16D]/30 dark:border-[#E8C16D]/20">
                       <PackageCheck className="h-8 w-8 text-[#B88728] dark:text-[#F5C451]" />
@@ -88,13 +92,9 @@ export default function TrackingTable({
             ) : (
               data.map((item, index) => {
                 const isScanned = item.packingScanStatus === "SCANNED";
-                let formattedDate = "-";
-                let formattedTime = "-";
-                try {
-                  const d = new Date(item.createdAt);
-                  formattedDate = format(d, "dd MMM yyyy");
-                  formattedTime = format(d, "hh:mm:ss aa");
-                } catch (e) {}
+                const { date: formattedDate, time: formattedTime } =
+                  formatVmsCreatedDateTime(item.createdAt);
+                const formattedScanTime = formatVmsScannedTime(item);
                 const rowNumber = (page - 1) * limit + index + 1;
 
                 return (
@@ -150,6 +150,11 @@ export default function TrackingTable({
                           <span>PENDING</span>
                         </span>
                       )}
+                    </td>
+
+                    {/* Scan Time */}
+                    <td className="px-4 py-3.5 text-left font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                      {formattedScanTime}
                     </td>
                   </tr>
                 );

@@ -28,6 +28,13 @@ interface MyntraConnectionFormProps {
   onClose?: () => void;
 }
 
+function maskMerchantId(val: string): string {
+  const s = val.trim();
+  if (!s) return "";
+  if (s.length <= 4) return s;
+  return `${s.slice(0, 2)}${".".repeat(s.length - 4)}${s.slice(-2)}`;
+}
+
 export default function MyntraConnectionForm({
   account,
   connecting = false,
@@ -36,6 +43,7 @@ export default function MyntraConnectionForm({
   onClose,
 }: MyntraConnectionFormProps) {
   const [merchantId, setMerchantId] = useState("");
+  const [isMerchantFocused, setIsMerchantFocused] = useState(false);
   const [secretKey, setSecretKey] = useState("");
   const [showSecret, setShowSecret] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -248,7 +256,14 @@ export default function MyntraConnectionForm({
         <Input
           label="Merchant ID"
           placeholder="Enter Merchant ID (e.g. ASAAESFA)"
-          value={merchantId}
+          autoComplete="off"
+          value={
+            isConnected && !isMerchantFocused
+              ? maskMerchantId(merchantId)
+              : merchantId
+          }
+          onFocus={() => setIsMerchantFocused(true)}
+          onBlur={() => setIsMerchantFocused(false)}
           onChange={(e) => setMerchantId(e.target.value)}
           leftIcon={<Building2 size={18} className="text-slate-400" />}
           required
@@ -260,6 +275,7 @@ export default function MyntraConnectionForm({
             label="Secret Key"
             type={showSecret ? "text" : "password"}
             placeholder="Enter Secret Key"
+            autoComplete="new-password"
             value={secretKey}
             onChange={(e) => setSecretKey(e.target.value)}
             leftIcon={<LockKeyhole size={18} className="text-slate-400" />}

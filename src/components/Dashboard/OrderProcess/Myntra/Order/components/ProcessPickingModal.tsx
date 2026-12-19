@@ -31,7 +31,10 @@ interface ProcessPickingModalProps {
   open: boolean;
   selectedOrders: Order[];
   onClose: () => void;
-  onProcessed: (processedOrderIds: string[]) => void;
+  onProcessed: (
+    processedOrderIds: string[],
+    processedOrders?: ProcessedPickingOrderResult[]
+  ) => void;
 }
 
 export default function ProcessPickingModal({
@@ -157,9 +160,9 @@ export default function ProcessPickingModal({
       const effectiveLoopId = tagRequiredCount > 0 ? selectedLoopId || null : null;
       const res = await myntraOrderService.processPicking(ids, effectiveLoopId);
       setProcessedResults(res.processedOrders || []);
-      onProcessed(ids);
+      onProcessed(ids, res.processedOrders || []);
       toast.success(
-        `Moved ${res.processedCount} order(s) to In Picking${
+        `Moved ${res.processedCount} order(s) to Dispatch${
           effectiveLoopId ? " with TagLoop assigned" : ""
         }.`
       );
@@ -227,13 +230,13 @@ export default function ProcessPickingModal({
       onClose={onClose}
       title={
         processedResults
-          ? "Download Myntra Invoices & Labels"
-          : "Move to In Picking & Assign TagLoop"
+          ? "Dispatch Complete — Download Docs & TagLoop"
+          : "Move to Dispatch & Assign TagLoop"
       }
       description={
         processedResults
-          ? `Moved ${processedResults.length} order(s) to In Picking. Download all invoices, TagLoop-stamped labels, or a combined PDF in one click.`
-          : `Assign an available TagLoop to ${selectedOrders.length} selected order(s), move to In Picking, and fetch Myntra invoice & shipping label.`
+          ? `Dispatched ${processedResults.length} order(s). Packet ID, Tracking Number & TagLoop saved — download invoices, TagLoop-stamped labels, or combined PDFs.`
+          : `Call Myntra Ready to Dispatch (RTD) for ${selectedOrders.length} selected order(s), assign TagLoop, and fetch Invoice & Shipping Label.`
       }
       footer={
         processedResults ? (
@@ -370,12 +373,17 @@ export default function ProcessPickingModal({
                 key={item.sellerOrderId}
                 className="flex flex-wrap items-center justify-between gap-2 text-xs"
               >
-                <div className="flex items-center gap-2 min-w-0">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span className="font-mono font-bold text-[#0A0E1A] dark:text-white truncate">
-                    {item.sellerOrderId}
-                  </span>
-                </div>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <div className="min-w-0">
+                      <span className="font-mono font-bold text-[#0A0E1A] dark:text-white truncate block">
+                        {item.sellerOrderId}
+                      </span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                        Packet: {item.packetId || "—"} • Tracking: {item.trackingNumber || "—"}
+                      </span>
+                    </div>
+                  </div>
                 {item.assignedTag && (
                   <span className="inline-flex items-center gap-1 rounded-full border border-[#E8C16D]/50 bg-[#FFF9EC] dark:bg-[#1A160E] px-2.5 py-0.5 text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
                     <Tag className="h-3 w-3" />

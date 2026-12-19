@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { updatePackingScan } from "../services/vms.service";
 import { useQueryClient } from "@tanstack/react-query";
 import type { VMSItem, GetVMSResponse } from "../../VMS/Admin/types";
+import { getClientIstIsoString } from "../utils/istDateTime";
 
 export const useTrackingScanner = (
   userId: string,
@@ -83,6 +84,8 @@ export const useTrackingScanner = (
 
     // If item is found locally and status is PENDING:
     if (existing) {
+      const optimisticScannedAt = getClientIstIsoString();
+
       // 1. INSTANT OPTIMISTIC UPDATE in React Query cache
       queryClient.setQueryData<GetVMSResponse>(["user-vms", userId], (old) => {
         if (!old || !old.data) return old;
@@ -92,7 +95,11 @@ export const useTrackingScanner = (
           data: old.data.map((item) =>
             item.id === existing.id ||
               item.trackingId.trim().toLowerCase() === value.toLowerCase()
-              ? { ...item, packingScanStatus: "SCANNED" }
+              ? {
+                  ...item,
+                  packingScanStatus: "SCANNED",
+                  packingScannedAt: optimisticScannedAt,
+                }
               : item,
           ),
         };
@@ -104,10 +111,28 @@ export const useTrackingScanner = (
 
       // 3. Send update to server asynchronously
       try {
-        await updatePackingScan({
+        const result = await updatePackingScan({
           trackingId: existing.trackingId,
           userId,
         });
+        if (result?.data) {
+          queryClient.setQueryData<GetVMSResponse>(["user-vms", userId], (old) => {
+            if (!old || !old.data) return old;
+
+            return {
+              ...old,
+              data: old.data.map((item) =>
+                item.id === existing.id || item.id === result.data.id
+                  ? {
+                      ...item,
+                      ...result.data,
+                      packingScanStatus: "SCANNED",
+                    }
+                  : item,
+              ),
+            };
+          });
+        }
       } catch (error) {
         // Revert optimistic update only on error
         queryClient.setQueryData<GetVMSResponse>(["user-vms", userId], (old) => {
@@ -117,7 +142,11 @@ export const useTrackingScanner = (
             ...old,
             data: old.data.map((item) =>
               item.id === existing.id
-                ? { ...item, packingScanStatus: existing.packingScanStatus }
+                ? {
+                    ...item,
+                    packingScanStatus: existing.packingScanStatus,
+                    packingScannedAt: existing.packingScannedAt ?? null,
+                  }
                 : item,
             ),
           };
@@ -153,12 +182,18 @@ export const useTrackingScanner = (
           if (!old || !old.data) return old;
 
           const exists = old.data.some((item) => item.id === result.data.id);
+          const scannedAt = result.data.packingScannedAt ?? getClientIstIsoString();
           if (exists) {
             return {
               ...old,
               data: old.data.map((item) =>
                 item.id === result.data.id
-                  ? { ...item, packingScanStatus: "SCANNED" }
+                  ? {
+                      ...item,
+                      ...result.data,
+                      packingScanStatus: "SCANNED",
+                      packingScannedAt: scannedAt,
+                    }
                   : item,
               ),
             };
@@ -167,7 +202,11 @@ export const useTrackingScanner = (
           return {
             ...old,
             data: [
-              { ...result.data, packingScanStatus: "SCANNED" },
+              {
+                ...result.data,
+                packingScanStatus: "SCANNED",
+                packingScannedAt: scannedAt,
+              },
               ...old.data,
             ],
             total: (old.total || 0) + 1,

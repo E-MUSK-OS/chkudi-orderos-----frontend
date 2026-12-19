@@ -12,6 +12,7 @@ import { useOperators } from "../../../Admin/User/operator/hooks/useOperators";
 import { useAccounts } from "../../../Admin/Account/hooks/useAccounts";
 import TrackingToolbar from "./TrackingToolbar";
 import ScanSummary from "./ScanSummary";
+import { getLocalDateKey, getVmsScanIstDateKey } from "../utils/istDateTime";
 
 export default function TrackingList() {
   const { data, loading, userId, refetch } = useVMS();
@@ -134,12 +135,8 @@ export default function TrackingList() {
       let matchDate = true;
 
       if (selectedDate) {
-        const itemDate = new Date(item.createdAt);
-
         matchDate =
-          itemDate.getFullYear() === selectedDate.getFullYear() &&
-          itemDate.getMonth() === selectedDate.getMonth() &&
-          itemDate.getDate() === selectedDate.getDate();
+          getVmsScanIstDateKey(item) === getLocalDateKey(selectedDate);
       }
 
       return matchSearch && matchOperator && matchAccount && matchDate;

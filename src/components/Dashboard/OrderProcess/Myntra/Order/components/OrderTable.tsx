@@ -6,6 +6,7 @@ import { Order } from "../types";
 
 interface Props {
   orders: Order[];
+  status?: Order["status"];
   selectedRows: number[];
   onSelectionChange: (rows: number[]) => void;
   tableScrollRef?: React.RefObject<HTMLDivElement | null>;
@@ -14,11 +15,13 @@ interface Props {
 
 const OrderTable = ({
   orders,
+  status,
   selectedRows,
   onSelectionChange,
   tableScrollRef,
   pagination,
 }: Props) => {
+  const showDispatchCols = status === "DISPATCH" || status === "TRANSIT";
   const allSelected =
     orders.length > 0 && orders.every((order) => selectedRows.includes(order.id));
 
@@ -84,13 +87,27 @@ const OrderTable = ({
  <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
  Store
  </th>
+
+ {showDispatchCols && (
+   <>
+     <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+       Packet ID
+     </th>
+     <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+       Tracking No.
+     </th>
+     <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+       TagLoop
+     </th>
+   </>
+ )}
  </tr>
  </thead>
 
           <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
             {orders.length === 0 ? (
               <tr>
-                <td colSpan={7} className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">
+                <td colSpan={showDispatchCols ? 10 : 7} className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">
                   No orders match your current search or filter.
                 </td>
               </tr>
@@ -155,6 +172,26 @@ const OrderTable = ({
                         {order.store}
                       </span>
                     </td>
+
+                    {showDispatchCols && (
+                      <>
+                        <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                          {order.packetId || "—"}
+                        </td>
+                        <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                          {order.trackingNumber || "—"}
+                        </td>
+                        <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left whitespace-nowrap">
+                          {order.assignedTag ? (
+                            <span className="inline-flex items-center rounded-full border border-[#E8C16D]/50 bg-[#FFF9EC] dark:bg-[#1A160E] px-2.5 py-0.5 text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+                              {order.assignedTag}
+                            </span>
+                          ) : (
+                            <span className="text-slate-400">—</span>
+                          )}
+                        </td>
+                      </>
+                    )}
                   </tr>
                 );
               })
