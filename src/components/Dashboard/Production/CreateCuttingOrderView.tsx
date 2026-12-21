@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown, {
   ThemeSelectOption,
@@ -61,6 +62,7 @@ export default function CreateCuttingOrderView() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [existingPartyName, setExistingPartyName] = useState("");
   const [selectedSendUser, setSelectedSendUser] = useState("");
   const [editingMaterialIdx, setEditingMaterialIdx] = useState<number | null>(null);
@@ -375,11 +377,11 @@ export default function CreateCuttingOrderView() {
 
   const handleDelete = async () => {
     if (!isEditing || !orderId) return;
-    if (!window.confirm(`Delete cutting order ${orderNo}?`)) return;
     try {
       setDeleting(true);
       await cuttingOrderService.remove(orderId);
       toast.success(`Cutting Order ${orderNo} deleted.`);
+      setConfirmDeleteOpen(false);
       router.push("/dashboard/production/in-house/cutting/order");
     } catch (err: any) {
       toast.error(err?.message || "Failed to delete cutting order");
@@ -1058,7 +1060,7 @@ export default function CreateCuttingOrderView() {
                 {isEditing && (
                   <button
                     type="button"
-                    onClick={handleDelete}
+                    onClick={() => setConfirmDeleteOpen(true)}
                     disabled={deleting || saving}
                     className="inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-50"
                   >
@@ -1436,6 +1438,15 @@ export default function CreateCuttingOrderView() {
           setPartyId(newParty.id);
           setLedgerModalOpen(false);
         }}
+      />
+
+      <DeleteConfirmModal
+        open={confirmDeleteOpen}
+        title="Delete Cutting Order"
+        itemLabel={orderNo}
+        loading={deleting}
+        onCancel={() => setConfirmDeleteOpen(false)}
+        onConfirm={() => void handleDelete()}
       />
     </DashboardLayout>
   );

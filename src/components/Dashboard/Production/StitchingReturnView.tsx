@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DatePicker from "@/components/ui/DatePicker";
 import Pagination from "@/components/ui/Pagination";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import ViewStitchingReturnModal from "./ViewStitchingReturnModal";
 import {
@@ -120,6 +121,8 @@ export default function StitchingReturnView() {
   } | null>(null);
 
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<(typeof records)[number] | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number }>({
     top: 0,
     left: 0,
@@ -236,14 +239,18 @@ export default function StitchingReturnView() {
     [filteredRecords]
   );
 
-  const handleDelete = async (id: string) => {
-    setOpenMenuId(null);
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeletingId(deleteTarget.id);
     try {
-      await stitchingReturnService.remove(id);
+      await stitchingReturnService.remove(deleteTarget.id);
       toast.success("Stitching Return deleted");
+      setDeleteTarget(null);
       loadRecords();
     } catch (err: any) {
       toast.error(err?.message || "Failed to delete Stitching Return");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -752,7 +759,11 @@ export default function StitchingReturnView() {
             </button>
             <button
               type="button"
-              onClick={() => handleDelete(activeItem.id)}
+              onClick={() => {
+                const target = activeItem;
+                setOpenMenuId(null);
+                setDeleteTarget(target);
+              }}
               className="w-full flex items-center gap-2 px-3 py-2 rounded-xl font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -765,6 +776,15 @@ export default function StitchingReturnView() {
       <ViewStitchingReturnModal
         record={viewRecord}
         onClose={() => setViewRecord(null)}
+      />
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Stitching Return"
+        itemLabel={deleteTarget?.sprNo}
+        loading={Boolean(deleteTarget && deletingId === deleteTarget.id)}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void confirmDelete()}
       />
     </DashboardLayout>
   );

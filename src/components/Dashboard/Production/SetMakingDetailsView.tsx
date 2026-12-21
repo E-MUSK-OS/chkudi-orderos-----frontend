@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import { companyService } from "@/components/Dashboard/Settings/ManageCompany/CompanyProfile/services/company.service";
 import type { Company } from "@/components/Dashboard/Settings/ManageCompany/CompanyProfile/types/company.types";
@@ -68,6 +69,7 @@ export default function SetMakingDetailsView({ id }: { id: string }) {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [record, setRecord] = useState<SetMakingRecord | null>(null);
   const [productMeta, setProductMeta] = useState<SetMakingProductOption | null>(null);
   const [company, setCompany] = useState<Company | null>(null);
@@ -402,11 +404,11 @@ export default function SetMakingDetailsView({ id }: { id: string }) {
 
   const handleDelete = async () => {
     if (!record) return;
-    if (!window.confirm(`Delete Set Making batch ${record.batchId}?`)) return;
     setDeleting(true);
     try {
       await setMakingService.remove(record.id);
       toast.success(`Deleted batch ${record.batchId}`);
+      setConfirmDeleteOpen(false);
       router.push("/dashboard/production/in-house/finishing/set-making");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to delete batch.");
@@ -763,7 +765,7 @@ export default function SetMakingDetailsView({ id }: { id: string }) {
               <button
                 type="button"
                 disabled={deleting}
-                onClick={() => void handleDelete()}
+                onClick={() => setConfirmDeleteOpen(true)}
                 className="inline-flex h-10 items-center gap-2 rounded-xl bg-rose-600 px-5 text-xs font-bold text-white shadow-sm hover:bg-rose-700 disabled:opacity-60 cursor-pointer"
               >
                 <Trash2 className="h-4 w-4" />
@@ -861,6 +863,14 @@ export default function SetMakingDetailsView({ id }: { id: string }) {
           </div>
         </div>
       )}
+      <DeleteConfirmModal
+        open={confirmDeleteOpen}
+        title="Delete Set Making Batch"
+        itemLabel={record?.batchId}
+        loading={deleting}
+        onCancel={() => setConfirmDeleteOpen(false)}
+        onConfirm={() => void handleDelete()}
+      />
     </DashboardLayout>
   );
 }

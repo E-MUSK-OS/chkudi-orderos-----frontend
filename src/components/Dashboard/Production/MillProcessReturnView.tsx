@@ -103,6 +103,7 @@ export default function MillProcessReturnView() {
     end: Date | null;
   }>({ start: null, end: null });
   const [search, setSearch] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [columnsOpen, setColumnsOpen] = useState(false);
   const [visible, setVisible] = useState<Record<ColumnKey, boolean>>({
     mprNo: true,
@@ -297,13 +298,56 @@ export default function MillProcessReturnView() {
         </div>
 
         {/* Filter Bar */}
-        <div className={`${panel} shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="w-11 h-11 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center">
+        <div className={`${panel} shrink-0 px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 sm:flex-col sm:items-stretch xl:flex-row xl:items-center`}>
+            <div className="flex sm:hidden w-full flex-wrap items-center gap-2">
+              <div className="relative order-1 basis-full w-full min-w-0">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+                  placeholder="Global search.."
+                  className="h-10 pl-9 pr-3.5 w-full rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => setFiltersOpen((open) => !open)}
+                aria-expanded={filtersOpen}
+                aria-label="Toggle filters"
+                className={`order-2 h-10 shrink-0 rounded-full border flex items-center justify-center gap-1.5 px-3 min-[375px]:w-10 min-[375px]:px-0 transition cursor-pointer ${filtersOpen ? "border-[#E8C16D] bg-[#1A160E] text-[#E8C16D]" : "border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-[#E8C16D]"}`}
+              >
+                <Filter className="w-4 h-4" />
+                <span className="text-xs font-semibold min-[375px]:hidden">Filters</span>
+              </button>
+              <div className="relative order-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setColumnsOpen((open) => !open)}
+                  aria-label="Toggle columns"
+                  className="h-10 w-10 min-[375px]:w-auto min-[375px]:px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-1.5 hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition cursor-pointer"
+                ><Columns3 className="w-3.5 h-3.5 text-[#E8C16D]" /><span className="hidden min-[375px]:inline">Columns</span></button>
+                {columnsOpen && (
+                  <div className="absolute left-0 mt-2 w-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#111827] shadow-xl p-2 z-30">
+                    {ALL_COLUMNS.map((col) => (
+                      <button key={col} type="button" onClick={() => setVisible((prev) => ({ ...prev, [col]: !prev[col] }))} className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer">
+                        <span>{COLUMN_LABELS[col]}</span>{visible[col] && <Check className="w-3.5 h-3.5 text-[#E8C16D]" />}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <button type="button" onClick={handleReset} title="Reset filters & refresh" aria-label="Reset filters and refresh" className="order-4 w-10 h-10 shrink-0 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer">
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-2 sm:grid sm:grid-cols-[40px_repeat(2,minmax(0,1fr))] xl:flex xl:flex-wrap items-center gap-2.5 w-full sm:min-w-0 xl:w-auto xl:flex-1`}>
+              <span className="w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center col-start-1 row-start-1">
                 <Filter className="w-4 h-4" />
               </span>
 
-              <div className="relative flex-1 min-w-[130px]">
+              <div className="relative w-full min-w-0 col-start-2 row-start-1 sm:col-start-2 sm:row-start-1 xl:w-auto xl:flex-1 xl:min-w-[120px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -317,7 +361,7 @@ export default function MillProcessReturnView() {
                 />
               </div>
 
-              <div className="relative flex-1 min-w-[120px]">
+              <div className="relative w-full min-w-0 col-start-1 row-start-2 sm:col-start-3 sm:row-start-1 xl:w-auto xl:flex-1 xl:min-w-[110px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -331,7 +375,7 @@ export default function MillProcessReturnView() {
                 />
               </div>
 
-              <div className="relative flex-1 min-w-[150px]">
+              <div className="relative w-full min-w-0 col-start-2 row-start-2 sm:col-start-1 sm:col-span-2 sm:row-start-2 xl:w-auto xl:flex-1 xl:min-w-[135px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -345,7 +389,7 @@ export default function MillProcessReturnView() {
                 />
               </div>
 
-              <div className="flex-1 min-w-[150px]">
+              <div className="w-full min-w-0 col-start-1 col-span-2 row-start-3 sm:col-start-3 sm:col-span-1 sm:row-start-2 sm:min-w-0 xl:w-auto xl:flex-1 xl:min-w-[160px]">
                 <DateRangePicker
                   from={dateRange.start ?? undefined}
                   to={dateRange.end ?? undefined}
@@ -358,12 +402,12 @@ export default function MillProcessReturnView() {
                     setPage(1);
                   }}
                   placeholder="Date"
-                  triggerClassName="h-11 sm:h-11 w-full min-w-0 rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-[#FAF8F3] dark:border-white/[0.1] dark:bg-[#0B0F1A]"
+                  triggerClassName="h-11 sm:h-11 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-[#FAF8F3] dark:border-white/[0.1] dark:bg-[#0B0F1A]"
                 />
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="hidden sm:flex sm:w-full xl:w-auto flex-wrap items-center justify-end gap-2.5 shrink-0">
               <div className="relative">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
@@ -374,7 +418,7 @@ export default function MillProcessReturnView() {
                     setPage(1);
                   }}
                   placeholder="Global search.."
-                  className="h-11 pl-9 pr-3.5 w-44 sm:w-52 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-11 pl-9 pr-3.5 w-44 sm:w-52 xl:w-40 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
               </div>
 

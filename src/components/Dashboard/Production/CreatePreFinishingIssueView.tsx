@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import LedgerBookModal from "@/components/Dashboard/OfflineSales/SalesChallan/components/LedgerBookModal";
@@ -70,6 +71,7 @@ export default function CreatePreFinishingIssueView() {
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   // Reference data from DB
   const [allIssues, setAllIssues] = useState<PreFinishingIssueRecord[]>([]);
@@ -416,11 +418,11 @@ export default function CreatePreFinishingIssueView() {
 
   const handleDelete = async () => {
     if (!editId) return;
-    if (!window.confirm(`Delete Pre Finishing Issue ${pfiNo}?`)) return;
     setSaving(true);
     try {
       await preFinishingIssueService.remove(editId);
       toast.success("Deleted Pre Finishing Issue");
+      setConfirmDeleteOpen(false);
       router.push("/dashboard/production/in-house/pre-finishing/issue");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to delete");
@@ -844,7 +846,7 @@ export default function CreatePreFinishingIssueView() {
                     <button
                       type="button"
                       disabled={saving}
-                      onClick={handleDelete}
+                      onClick={() => setConfirmDeleteOpen(true)}
                       className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl sm:rounded-2xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100 cursor-pointer disabled:opacity-50"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -1053,6 +1055,15 @@ export default function CreatePreFinishingIssueView() {
           setPartyGstin(formatted.gstin);
           setLedgerModalOpen(false);
         }}
+      />
+
+      <DeleteConfirmModal
+        open={confirmDeleteOpen}
+        title="Delete Pre Finishing Issue"
+        itemLabel={pfiNo}
+        loading={saving}
+        onCancel={() => setConfirmDeleteOpen(false)}
+        onConfirm={() => void handleDelete()}
       />
     </DashboardLayout>
   );

@@ -85,6 +85,7 @@ export default function InHouseJobWorkLayerReturnView() {
     end: null,
   });
   const [search, setSearch] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [columnsOpen, setColumnsOpen] = useState(false);
   const [visible, setVisible] = useState<Record<ColumnKey, boolean>>({
     returnNo: true,
@@ -293,48 +294,10 @@ export default function InHouseJobWorkLayerReturnView() {
         </div>
 
         {/* Filter Bar */}
-        <section className={`${panel} min-w-0 shrink-0`}>
-          {/* Filter Bar */}
-          <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="w-10 h-10 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center">
-                <Filter className="w-4 h-4" />
-              </span>
-
-              <div className="relative w-full sm:w-[400px]">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={partyFilter}
-                  onChange={(e) => {
-                    setPartyFilter(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Party"
-                  className="h-10 w-full pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
-                />
-              </div>
-
-              <div className="w-full sm:w-[400px]">
-                <DateRangePicker
-                  from={dateRange.start ?? undefined}
-                  to={dateRange.end ?? undefined}
-                  onChange={({ from, to }) => {
-                    setDateRange({ start: from ?? null, end: to ?? null });
-                    setPage(1);
-                  }}
-                  onClear={() => {
-                    setDateRange({ start: null, end: null });
-                    setPage(1);
-                  }}
-                  placeholder="Select Date"
-                  triggerClassName="h-10 sm:h-10 w-full sm:w-full sm:min-w-0 rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-[#FAF8F3] dark:border-white/[0.1] dark:bg-[#0B0F1A]"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative">
+        <section className={`${panel} min-w-0 shrink-0 p-3 sm:p-3.5`}>
+          <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:gap-2">
+            <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-2 xl:flex-1 xl:min-w-0">
+              <label className="relative w-full lg:flex-1 xl:flex-none xl:order-2 xl:ml-auto xl:w-44">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -344,18 +307,71 @@ export default function InHouseJobWorkLayerReturnView() {
                     setPage(1);
                   }}
                   placeholder="Global search.."
-                  className="h-10 pl-8 pr-3 w-44 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-9 sm:h-10 pl-8 pr-3 w-full rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
-              </div>
+              </label>
 
-              <div className="relative">
+              <div
+                className={`${
+                  filtersOpen ? "grid" : "hidden"
+                } grid-cols-1 gap-2 sm:grid sm:grid-cols-2 lg:contents xl:flex xl:flex-1 xl:min-w-0 xl:items-center xl:gap-2 xl:order-1`}
+              >
+                <span className="hidden w-9 h-9 shrink-0 rounded-full border border-[#E8C16D]/60 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] xl:flex items-center justify-center">
+                  <Filter className="w-4 h-4" />
+                </span>
+
+                <label className="relative min-w-0 w-full lg:flex-1 xl:flex-none xl:w-[320px] 2xl:w-[400px]">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={partyFilter}
+                    onChange={(e) => {
+                      setPartyFilter(e.target.value);
+                      setPage(1);
+                    }}
+                    placeholder="Party"
+                    className="h-9 sm:h-10 w-full pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  />
+                </label>
+
+                <div className="min-w-0 w-full lg:flex-1 xl:flex-none xl:w-[320px] 2xl:w-[400px]">
+                  <DateRangePicker
+                    from={dateRange.start ?? undefined}
+                    to={dateRange.end ?? undefined}
+                    onChange={({ from, to }) => {
+                      setDateRange({ start: from ?? null, end: to ?? null });
+                      setPage(1);
+                    }}
+                    onClear={() => {
+                      setDateRange({ start: null, end: null });
+                      setPage(1);
+                    }}
+                    placeholder="Select Date"
+                    triggerClassName="h-9 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-[#FAF8F3] dark:border-white/[0.1] dark:bg-[#0B0F1A]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex w-full items-center justify-end gap-2 xl:w-auto xl:shrink-0">
+              <button
+                type="button"
+                onClick={() => setFiltersOpen((o) => !o)}
+                title="Filters"
+                className="inline-flex xl:hidden h-9 flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-full border border-[#E8C16D] bg-[#E8C16D] px-4 text-xs font-bold text-[#0A0E1A] shadow-sm transition hover:bg-[#d4af5a] sm:border-[#E8C16D]/60 sm:bg-[#FFF9EC] sm:text-[#B88728] sm:dark:bg-[#1A160E] sm:dark:text-[#E8C16D] cursor-pointer"
+              >
+                <Filter className="w-3.5 h-3.5" />
+                <span>Filters</span>
+              </button>
+
+              <div className="relative shrink-0">
                 <button
                   type="button"
                   onClick={() => setColumnsOpen((o) => !o)}
-                  className="h-10 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition cursor-pointer"
+                  className="h-9 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition cursor-pointer"
                 >
                   <Columns3 className="w-3.5 h-3.5 text-[#B8860B] dark:text-[#F4D37C]" />
-                  Columns
+                  <span className="hidden sm:inline">Columns</span>
                 </button>
                 {columnsOpen && (
                   <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#111827] shadow-xl p-2 z-30">
@@ -382,13 +398,12 @@ export default function InHouseJobWorkLayerReturnView() {
                 type="button"
                 onClick={handleReset}
                 title="Reset filters & refresh"
-                className="w-10 h-10 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer"
+                className="w-9 h-9 shrink-0 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
-
         </section>
 
         {/* Table + Pagination */}

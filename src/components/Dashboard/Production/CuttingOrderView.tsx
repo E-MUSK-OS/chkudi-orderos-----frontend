@@ -28,6 +28,7 @@ import ThemeSelectDropdown, {
   ThemeSelectOption,
 } from "@/components/ui/ThemeSelectDropdown";
 import Pagination from "@/components/ui/Pagination";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import {
   CuttingOrderRecord,
   cuttingOrderService,
@@ -91,6 +92,8 @@ export default function CuttingOrderView() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [orders, setOrders] = useState<CuttingOrderRecord[]>([]);
+  const [deleteTarget, setDeleteTarget] = useState<CuttingOrderRecord | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   // Filters matching screenshot: Product SKU, LotNo, Status, Party, Order Date, Exp.Required Date
   const [productSkuFilter, setProductSkuFilter] = useState("");
@@ -268,13 +271,18 @@ export default function CuttingOrderView() {
     [filteredOrders]
   );
 
-  const handleDelete = async (order: CuttingOrderRecord) => {
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeletingId(deleteTarget.id);
     try {
-      await cuttingOrderService.remove(order.id);
-      setOrders((prev) => prev.filter((o) => o.id !== order.id));
-      toast.success(`Deleted ${order.orderNo}.`);
+      await cuttingOrderService.remove(deleteTarget.id);
+      setOrders((prev) => prev.filter((o) => o.id !== deleteTarget.id));
+      toast.success(`Deleted ${deleteTarget.orderNo}.`);
+      setDeleteTarget(null);
     } catch (err: any) {
       toast.error(err?.message || "Failed to delete order");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -1109,7 +1117,7 @@ export default function CuttingOrderView() {
               onClick={() => {
                 const target = actionMenu.order;
                 setActionMenu(null);
-                handleDelete(target);
+                setDeleteTarget(target);
               }}
               className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 font-semibold cursor-pointer transition-colors"
             >
@@ -1119,6 +1127,15 @@ export default function CuttingOrderView() {
           </div>,
           document.body
         )}
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Cutting Order"
+        itemLabel={deleteTarget?.orderNo}
+        loading={Boolean(deleteTarget && deletingId === deleteTarget.id)}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void confirmDelete()}
+      />
     </DashboardLayout>
   );
 }

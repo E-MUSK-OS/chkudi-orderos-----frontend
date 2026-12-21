@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import LedgerBookModal from "@/components/Dashboard/OfflineSales/SalesChallan/components/LedgerBookModal";
@@ -70,6 +71,7 @@ export default function CreateFinishingInvoiceView() {
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   // Reference data
   const [allInvoices, setAllInvoices] = useState<FinishingInvoiceRecord[]>([]);
@@ -489,11 +491,11 @@ export default function CreateFinishingInvoiceView() {
 
   const handleDelete = async () => {
     if (!editId) return;
-    if (!window.confirm(`Delete Finishing Invoice ${fpivNo}?`)) return;
     setSaving(true);
     try {
       await finishingInvoiceService.remove(editId);
       toast.success("Deleted Finishing Invoice");
+      setConfirmDeleteOpen(false);
       router.push("/dashboard/production/in-house/finishing/invoice");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to delete");
@@ -967,7 +969,7 @@ export default function CreateFinishingInvoiceView() {
                   <button
                     type="button"
                     disabled={saving}
-                    onClick={handleDelete}
+                    onClick={() => setConfirmDeleteOpen(true)}
                     className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl sm:rounded-2xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100 cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -1332,6 +1334,15 @@ export default function CreateFinishingInvoiceView() {
           setPartyGstin(formatted.gstin);
           setLedgerModalOpen(false);
         }}
+      />
+
+      <DeleteConfirmModal
+        open={confirmDeleteOpen}
+        title="Delete Finishing Invoice"
+        itemLabel={fpivNo}
+        loading={saving}
+        onCancel={() => setConfirmDeleteOpen(false)}
+        onConfirm={() => void handleDelete()}
       />
     </DashboardLayout>
   );

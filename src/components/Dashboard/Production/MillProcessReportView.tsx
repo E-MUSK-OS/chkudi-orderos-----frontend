@@ -57,6 +57,8 @@ export default function MillProcessReportView() {
     start: Date | null;
     end: Date | null;
   }>({ start: null, end: null });
+  const [mobileSearch, setMobileSearch] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
@@ -84,6 +86,7 @@ export default function MillProcessReportView() {
   const filtered = useMemo(() => {
     const pf = partyFilter.trim().toLowerCase();
     const sf = skuFilter.trim().toLowerCase();
+    const q = mobileSearch.trim().toLowerCase();
     const dStart = dateRange.start
       ? new Date(dateRange.start).setHours(0, 0, 0, 0)
       : null;
@@ -98,6 +101,10 @@ export default function MillProcessReportView() {
       : null;
 
     return rows.filter((r) => {
+      if (q) {
+        const searchable = `${r.orderNo} ${r.stnNo} ${r.partyName} ${r.designSku} ${r.processName} ${r.materialSku} ${r.unit}`.toLowerCase();
+        if (!searchable.includes(q)) return false;
+      }
       if (pf && !String(r.partyName || "").toLowerCase().includes(pf)) return false;
       if (sf && !String(r.designSku || "").toLowerCase().includes(sf)) return false;
       if (dStart !== null || dEnd !== null) {
@@ -115,7 +122,7 @@ export default function MillProcessReportView() {
       }
       return true;
     });
-  }, [rows, partyFilter, skuFilter, dateRange, expDateRange]);
+  }, [rows, partyFilter, skuFilter, dateRange, expDateRange, mobileSearch]);
 
   const totals = useMemo(() => {
     const sum = filtered.reduce(
@@ -154,6 +161,7 @@ export default function MillProcessReportView() {
     setSkuFilter("");
     setDateRange({ start: null, end: null });
     setExpDateRange({ start: null, end: null });
+    setMobileSearch("");
     setPage(1);
     void loadData();
   };
@@ -453,13 +461,38 @@ export default function MillProcessReportView() {
         </div>
 
         {/* Filter Bar */}
-        <div className={`${panel} w-full min-w-0 shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}>
-            <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-              <span className="w-11 h-11 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center">
+        <div className={`${panel} w-full min-w-0 shrink-0 px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 sm:flex-col sm:items-stretch lg:flex-row lg:flex-nowrap lg:items-center lg:gap-1.5`}>
+            <div className="flex sm:hidden w-full flex-col gap-2">
+              <div className="relative w-full min-w-0">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={mobileSearch}
+                  onChange={(e) => { setMobileSearch(e.target.value); setPage(1); }}
+                  placeholder="Global search.."
+                  aria-label="Global search report"
+                  className="h-10 pl-9 pr-3.5 w-full rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                />
+              </div>
+              <div className="flex w-full items-center gap-2">
+                <button type="button" onClick={() => setFiltersOpen((open) => !open)} aria-expanded={filtersOpen} aria-label="Toggle filters" className="h-10 w-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#1A160E] text-[#E8C16D] flex items-center justify-center transition cursor-pointer">
+                  <Filter className="w-4 h-4" />
+                </button>
+                <button type="button" onClick={() => void loadData()} className="inline-flex flex-1 items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-bold shadow-sm transition cursor-pointer">
+                  <Search className="w-3.5 h-3.5" /> Search
+                </button>
+                <button type="button" onClick={handleReset} title="Reset filters & refresh" aria-label="Reset filters and refresh" className="w-10 h-10 shrink-0 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer">
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-2 lg:flex lg:flex-nowrap items-center gap-2.5 lg:gap-1.5 w-full sm:min-w-0 lg:w-auto lg:flex-1 lg:min-w-0 sm:order-1 lg:order-1`}>
+              <span className="hidden lg:flex w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
                 <Filter className="w-4 h-4" />
               </span>
 
-              <div className="relative w-40 shrink-0">
+              <div className="relative w-full min-w-0 sm:w-full lg:w-[90px] xl:w-[150px] lg:shrink-0">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -473,7 +506,7 @@ export default function MillProcessReportView() {
                 />
               </div>
 
-              <div className="relative w-44 shrink-0">
+              <div className="relative w-full min-w-0 sm:w-full lg:w-[110px] xl:w-[170px] lg:shrink-0">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -487,7 +520,7 @@ export default function MillProcessReportView() {
                 />
               </div>
 
-              <div className="w-40 shrink-0">
+              <div className="w-full min-w-0 sm:w-full lg:w-[100px] xl:w-[150px] lg:shrink-0">
                 <DateRangePicker
                   from={dateRange.start ?? undefined}
                   to={dateRange.end ?? undefined}
@@ -504,7 +537,7 @@ export default function MillProcessReportView() {
                 />
               </div>
 
-              <div className="w-44 shrink-0">
+              <div className="w-full min-w-0 sm:w-full lg:w-[120px] xl:w-[170px] lg:shrink-0">
                 <DateRangePicker
                   from={expDateRange.start ?? undefined}
                   to={expDateRange.end ?? undefined}
@@ -521,24 +554,19 @@ export default function MillProcessReportView() {
                 />
               </div>
 
-              <button
-                type="button"
-                onClick={() => void loadData()}
-                className="inline-flex items-center gap-1.5 h-11 px-4 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-bold shadow-sm transition cursor-pointer"
-              >
-                <Search className="w-3.5 h-3.5" />
-                Search
-              </button>
             </div>
 
-            <button
-              type="button"
-              onClick={handleReset}
-              title="Reset filters & refresh"
-              className="w-11 h-11 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-            </button>
+            <div className="hidden sm:flex sm:w-full lg:w-auto flex-wrap items-center justify-end gap-2.5 lg:gap-1.5 shrink-0 sm:order-2 lg:order-2">
+              <span className="hidden sm:flex lg:hidden w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
+                <Filter className="w-4 h-4" />
+              </span>
+              <button type="button" onClick={() => void loadData()} className="inline-flex items-center justify-center gap-1.5 h-11 px-3 lg:px-2 xl:px-4 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-bold shadow-sm transition cursor-pointer">
+                <Search className="w-3.5 h-3.5" /> Search
+              </button>
+              <button type="button" onClick={handleReset} title="Reset filters & refresh" aria-label="Reset filters and refresh" className="w-10 h-10 shrink-0 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer">
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            </div>
         </div>
 
         {/* Table Card */}

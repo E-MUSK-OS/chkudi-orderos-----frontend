@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import Pagination from "@/components/ui/Pagination";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import {
   PreFinishingReturnRecord,
   preFinishingReturnService,
@@ -76,6 +77,7 @@ export default function PreFinishingReturnView() {
   const colsMenuRef = useRef<HTMLDivElement | null>(null);
 
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<PreFinishingReturnRecord | null>(null);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number }>({ top: 0, left: 0 });
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(20);
@@ -152,15 +154,15 @@ export default function PreFinishingReturnView() {
     setSourceTypeFilter(""); setDateRange({ start: null, end: null }); setGlobalSearch("");
   };
 
-  const handleDelete = async (row: PreFinishingReturnRecord) => {
-    setOpenMenuId(null);
-    if (!window.confirm(`Delete Pre Finishing Return ${row.pfrNo}?`)) return;
-    setDeletingId(row.id);
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeletingId(deleteTarget.id);
     try {
-      await preFinishingReturnService.remove(row.id);
-      toast.success(`Deleted ${row.pfrNo}`);
-      setRecords((prev) => prev.filter((r) => r.id !== row.id));
-      setSelectedIds((prev) => prev.filter((id) => id !== row.id));
+      await preFinishingReturnService.remove(deleteTarget.id);
+      toast.success(`Deleted ${deleteTarget.pfrNo}`);
+      setRecords((prev) => prev.filter((r) => r.id !== deleteTarget.id));
+      setSelectedIds((prev) => prev.filter((id) => id !== deleteTarget.id));
+      setDeleteTarget(null);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to delete");
     } finally {
@@ -485,12 +487,21 @@ export default function PreFinishingReturnView() {
             <button type="button" onClick={() => { const id = activeMenuRow.id; setOpenMenuId(null); router.push(`/dashboard/production/in-house/pre-finishing/return/create?id=${id}`); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer">
               <Pencil className="w-3.5 h-3.5" /><span>Edit</span>
             </button>
-            <button type="button" onClick={() => handleDelete(activeMenuRow)} className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer">
+            <button type="button" onClick={() => { const target = activeMenuRow; setOpenMenuId(null); setDeleteTarget(target); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer">
               <Trash2 className="w-3.5 h-3.5" /><span>Delete</span>
             </button>
           </div>,
           document.body
         )}
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Pre Finishing Return"
+        itemLabel={deleteTarget?.pfrNo}
+        loading={Boolean(deleteTarget && deletingId === deleteTarget.id)}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void confirmDelete()}
+      />
     </DashboardLayout>
   );
 }

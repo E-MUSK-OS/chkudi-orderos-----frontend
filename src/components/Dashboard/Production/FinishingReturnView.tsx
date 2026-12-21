@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import Pagination from "@/components/ui/Pagination";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import { finishingReturnService, type FinishingReturnRecord } from "./services/finishingReturn.service";
 
 const panel = "rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm";
@@ -35,6 +36,7 @@ export default function FinishingReturnView() {
   const [search, setSearch] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [columnsOpen, setColumnsOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<FinishingReturnRecord | null>(null);
   const [visible, setVisible] = useState<Record<Column, boolean>>({ fprNo:true, lotNo:true, productSkuParty:true, date:true, party:true, worksite:true, process:true, returnQty:true, shortQty:true, stockInQty:true, preparedBy:true, sourceType:true });
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
@@ -100,15 +102,25 @@ export default function FinishingReturnView() {
   const shortTotal = filtered.reduce((sum, row) => sum + Number(row.shortQty || 0), 0);
   const stockTotal = filtered.reduce((sum, row) => sum + Number(row.stockInQty || 0), 0);
   const reset = () => { setSku(""); setLot(""); setParty(""); setProcess(""); setType(""); setDateRange({ start:null,end:null }); setSearch(""); void load(); };
-  const remove = async (row: FinishingReturnRecord) => {
-    if (!window.confirm(`Delete Finishing Return ${row.fprNo}?`)) return;
-    setDeletingId(row.id);
-    try { await finishingReturnService.remove(row.id); setRecords((current) => current.filter((item) => item.id !== row.id)); toast.success(`Deleted ${row.fprNo}`); }
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeletingId(deleteTarget.id);
+    try { await finishingReturnService.remove(deleteTarget.id); setRecords((current) => current.filter((item) => item.id !== deleteTarget.id)); toast.success(`Deleted ${deleteTarget.fprNo}`); setDeleteTarget(null); }
     catch (error) { toast.error(error instanceof Error ? error.message : "Could not delete finishing return."); }
     finally { setDeletingId(null); }
   };
   const filters = [{ value:sku, set:setSku, placeholder:"Product SKU" },{ value:lot, set:setLot, placeholder:"Lot No." },{ value:party, set:setParty, placeholder:"Party" },{ value:process, set:setProcess, placeholder:"Process" },{ value:type, set:setType, placeholder:"Source Type" }];
-  const filterInput = (item: typeof filters[number]) => <label key={item.placeholder} className="relative min-w-[110px] flex-1 xl:flex-none"><Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"/><input value={item.value} onChange={(event)=>item.set(event.target.value)} placeholder={item.placeholder} className="h-10 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white xl:w-28 2xl:w-32"/></label>;
+  const filterInput = (item: typeof filters[number]) => (
+    <label key={item.placeholder} className="relative min-w-0 w-full lg:flex-1 lg:min-w-[135px] xl:min-w-[90px] 2xl:flex-none 2xl:w-32 2xl:shrink-0">
+      <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 pointer-events-none" />
+      <input
+        value={item.value}
+        onChange={(event) => item.set(event.target.value)}
+        placeholder={item.placeholder}
+        className="h-9 sm:h-10 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-2.5 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
+      />
+    </label>
+  );
 
   return <DashboardLayout title="Return [ Finishing ]" fitViewport><div className="h-full min-h-0 w-full min-w-0 flex flex-col gap-3 overflow-hidden font-sans">
     <section className={`${panel} shrink-0 p-3.5 min-[375px]:p-4 min-[425px]:p-5 md:p-7`}>
@@ -119,15 +131,86 @@ export default function FinishingReturnView() {
     </section>
 
     <section className={`${panel} min-w-0 shrink-0 p-3 sm:p-3.5`}>
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="hidden h-9 w-9 shrink-0 place-items-center rounded-full border border-[#E7E0D2] bg-[#FFF9EC] text-[#B88728] dark:border-white/[0.08] dark:bg-[#1A160E] dark:text-[#E8C16D] xl:grid"><Filter className="h-4 w-4"/></div>
-        <div className="flex w-full flex-wrap items-center gap-2 xl:w-auto">{filters.map(filterInput)}<DateRangePicker from={dateRange.start??undefined} to={dateRange.end??undefined} onChange={({from,to})=>setDateRange({start:from??null,end:to??null})} onClear={()=>setDateRange({start:null,end:null})} placeholder="Select Date" triggerClassName="h-10 w-full min-w-[145px] rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-white dark:border-white/[0.08] dark:bg-[#080B11] xl:w-auto"/></div>
-        <div className="flex w-full items-center gap-2 xl:ml-auto xl:w-auto"><label className="relative min-w-[130px] flex-1 xl:flex-none"><Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"/><input value={search} onChange={(event)=>setSearch(event.target.value)} placeholder="Global search..." className="h-9 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white xl:w-36 2xl:w-44"/></label>
-          <div className="relative shrink-0"><button type="button" onClick={()=>setColumnsOpen((open)=>!open)} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E7E0D2] bg-white px-3 text-xs font-semibold text-[#0A0E1A] hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"><Columns3 className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]"/><span className="hidden min-[420px]:inline">Columns</span></button>{columnsOpen&&<div className="absolute right-0 z-40 mt-1.5 w-56 rounded-2xl border border-[#E7E0D2] bg-white p-1.5 shadow-2xl dark:border-white/[0.1] dark:bg-[#121620]">{columns.map((key)=><button key={key} type="button" onClick={()=>setVisible((old)=>({...old,[key]:!old[key]}))} className="flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs font-semibold text-[#0A0E1A] hover:bg-[#FFF9EC] dark:text-white dark:hover:bg-white/[0.06]"><span>{labels[key]}</span>{visible[key]&&<Check className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]"/>}</button>)}</div>}</div>
-          <button type="button" onClick={()=>setFiltersOpen((value)=>!value)} title="More filters" className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border xl:hidden ${filtersOpen?"border-[#E8C16D] bg-[#FFF9EC] text-[#B88728]":"border-[#E7E0D2] bg-white text-slate-500"}`}><Filter className="h-4 w-4"/></button>
-          <button type="button" onClick={reset} title="Reset & Refresh" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-rose-200 bg-rose-50 text-rose-500 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:hover:bg-rose-500/20"><RotateCcw className="h-4 w-4"/></button>
+      <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:gap-2">
+        <div className="flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-2 xl:flex-nowrap xl:flex-1 xl:min-w-0">
+          <label className="relative w-full lg:w-44 lg:shrink-0 xl:order-2 xl:ml-auto xl:w-32 2xl:w-44">
+            <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <input
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Global search..."
+              className="h-9 sm:h-10 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
+            />
+          </label>
+
+          <div
+            className={`${
+              filtersOpen ? "grid" : "hidden"
+            } grid-cols-1 gap-2 sm:grid sm:grid-cols-2 lg:contents xl:flex xl:flex-1 xl:min-w-0 xl:items-center xl:gap-2 xl:order-1`}
+          >
+            <div className="hidden h-9 w-9 shrink-0 place-items-center rounded-full border border-[#E8C16D]/60 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] xl:grid">
+              <Filter className="h-4 w-4" />
+            </div>
+            {filters.map(filterInput)}
+            <div className="min-w-0 w-full lg:flex-1 lg:min-w-[155px] xl:flex-[1.35] xl:min-w-[125px] 2xl:flex-none 2xl:w-52 2xl:shrink-0">
+              <DateRangePicker
+                from={dateRange.start ?? undefined}
+                to={dateRange.end ?? undefined}
+                onChange={({ from, to }) => setDateRange({ start: from ?? null, end: to ?? null })}
+                onClear={() => setDateRange({ start: null, end: null })}
+                placeholder="Select Date"
+                triggerClassName="h-9 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-white dark:border-white/[0.08] dark:bg-[#080B11]"
+              />
+            </div>
+          </div>
         </div>
-        {filtersOpen&&<div className="grid w-full grid-cols-2 gap-2 border-t border-[#E7E0D2]/60 pt-3 dark:border-white/[0.06] xl:hidden">{filters.map(filterInput)}</div>}
+
+        <div className="flex w-full items-center justify-end gap-2 xl:w-auto xl:shrink-0">
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((value) => !value)}
+            title="Filters"
+            className="inline-flex xl:hidden h-9 flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-full border border-[#E8C16D] bg-[#E8C16D] px-4 text-xs font-bold text-[#0A0E1A] shadow-sm transition hover:bg-[#d4af5a] sm:border-[#E8C16D]/60 sm:bg-[#FFF9EC] sm:text-[#B88728] sm:dark:bg-[#1A160E] sm:dark:text-[#E8C16D] cursor-pointer"
+          >
+            <Filter className="h-3.5 w-3.5" />
+            <span>Filters</span>
+          </button>
+
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={() => setColumnsOpen((open) => !open)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E7E0D2] bg-white px-3 text-xs font-semibold text-[#0A0E1A] hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white cursor-pointer"
+            >
+              <Columns3 className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+              <span className="hidden sm:inline">Columns</span>
+            </button>
+            {columnsOpen && (
+              <div className="absolute right-0 z-40 mt-1.5 w-56 rounded-2xl border border-[#E7E0D2] bg-white p-1.5 shadow-2xl dark:border-white/[0.1] dark:bg-[#121620]">
+                {columns.map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setVisible((old) => ({ ...old, [key]: !old[key] }))}
+                    className="flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs font-semibold text-[#0A0E1A] hover:bg-[#FFF9EC] dark:text-white dark:hover:bg-white/[0.06]"
+                  >
+                    <span>{labels[key]}</span>
+                    {visible[key] && <Check className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={reset}
+            title="Reset & Refresh"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-rose-200 bg-rose-50 text-rose-500 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 cursor-pointer"
+          >
+            <RotateCcw className="h-4 w-4" />
+          </button>
+        </div>
       </div>
     </section>
 
@@ -142,9 +225,17 @@ export default function FinishingReturnView() {
         <div data-finishing-return-actions style={{ top: actionMenuPosition.top, left: actionMenuPosition.left }} className="fixed z-50 w-40 rounded-2xl border border-[#E7E0D2] bg-white p-1.5 shadow-2xl dark:border-white/[0.1] dark:bg-[#121620]">
           <button type="button" onClick={() => { const id = activeActionRow.id; setOpenActionId(null); router.push(`/dashboard/production/in-house/finishing/return/view/${encodeURIComponent(id)}`); }} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold text-[#0A0E1A] hover:bg-[#FFF9EC] dark:text-white dark:hover:bg-white/[0.06]"><Eye className="h-3.5 w-3.5 text-slate-500"/><span>View</span></button>
           <button type="button" onClick={() => { const id = activeActionRow.id; setOpenActionId(null); router.push(`/dashboard/production/in-house/finishing/return/create?id=${encodeURIComponent(id)}`); }} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold text-[#0A0E1A] hover:bg-[#FFF9EC] dark:text-white dark:hover:bg-white/[0.06]"><Pencil className="h-3.5 w-3.5 text-slate-500"/><span>Edit</span></button>
-          <button type="button" disabled={deletingId === activeActionRow.id} onClick={() => { setOpenActionId(null); void remove(activeActionRow); }} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 disabled:opacity-50 dark:text-rose-300 dark:hover:bg-rose-500/10"><Trash2 className="h-3.5 w-3.5"/><span>Delete</span></button>
+          <button type="button" disabled={deletingId === activeActionRow.id} onClick={() => { const target = activeActionRow; setOpenActionId(null); setDeleteTarget(target); }} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 disabled:opacity-50 dark:text-rose-300 dark:hover:bg-rose-500/10"><Trash2 className="h-3.5 w-3.5"/><span>Delete</span></button>
         </div>,
         document.body
       )}
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Finishing Return"
+        itemLabel={deleteTarget?.fprNo}
+        loading={Boolean(deleteTarget && deletingId === deleteTarget.id)}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void confirmDelete()}
+      />
     </DashboardLayout>;
 }

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import DatePicker from "@/components/ui/DatePicker";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import ThemeSelectDropdown, {
   ThemeSelectOption,
 } from "@/components/ui/ThemeSelectDropdown";
@@ -95,6 +96,7 @@ export default function ViewProductionTargetDrawer({
   const [partyId, setPartyId] = useState("");
   const [soRefNo, setSoRefNo] = useState("");
   const [refPartySku, setRefPartySku] = useState("");
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   useEffect(() => {
     if (target) {
@@ -187,6 +189,7 @@ export default function ViewProductionTargetDrawer({
       setSaving(true);
       await productionTargetService.remove(target.id);
       toast.success(`Deleted ${target.lotNo}.`);
+      setConfirmOpen(false);
       onDeleted(target.id);
       onClose();
     } catch (err: any) {
@@ -633,7 +636,7 @@ export default function ViewProductionTargetDrawer({
                   <button
                     type="button"
                     disabled={saving}
-                    onClick={handleDelete}
+                    onClick={() => setConfirmOpen(true)}
                     className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl bg-rose-500/80 hover:bg-rose-500 text-xs font-bold text-white cursor-pointer transition"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -653,6 +656,15 @@ export default function ViewProductionTargetDrawer({
           </div>
         </div>
       )}
+
+      <DeleteConfirmModal
+        open={confirmOpen}
+        title="Delete Production Target"
+        itemLabel={target?.lotNo}
+        loading={saving}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={() => void handleDelete()}
+      />
     </div>
   );
 }

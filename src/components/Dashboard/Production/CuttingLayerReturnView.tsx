@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import Pagination from "@/components/ui/Pagination";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import {
   CuttingLayerReturnRecord,
   cuttingLayerReturnService,
@@ -93,6 +94,8 @@ export default function CuttingLayerReturnView() {
   const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(
     null
   );
+  const [deleteTarget, setDeleteTarget] = useState<CuttingLayerReturnRecord | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(20);
@@ -225,14 +228,18 @@ export default function CuttingLayerReturnView() {
     );
   }, [filtered]);
 
-  const handleDelete = async (rec: CuttingLayerReturnRecord) => {
-    if (!window.confirm(`Delete ${rec.cplrNo}?`)) return;
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeletingId(deleteTarget.id);
     try {
-      await cuttingLayerReturnService.remove(rec.id);
-      toast.success(`${rec.cplrNo} deleted.`);
+      await cuttingLayerReturnService.remove(deleteTarget.id);
+      toast.success(`${deleteTarget.cplrNo} deleted.`);
+      setDeleteTarget(null);
       loadData();
     } catch (err: any) {
       toast.error(err?.message || "Failed to delete record");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -830,6 +837,15 @@ export default function CuttingLayerReturnView() {
             document.body
           )}
       </div>
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Cutting Layer Return"
+        itemLabel={deleteTarget?.cplrNo}
+        loading={Boolean(deleteTarget && deletingId === deleteTarget.id)}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void confirmDelete()}
+      />
     </DashboardLayout>
   );
 }

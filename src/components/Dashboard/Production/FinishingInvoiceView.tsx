@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import Pagination from "@/components/ui/Pagination";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import {
   FinishingInvoiceRecord,
@@ -147,6 +148,7 @@ export default function FinishingInvoiceView() {
 
   // Row Actions menu
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<FinishingInvoiceRecord | null>(null);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number }>({
     top: 0,
     left: 0,
@@ -317,14 +319,14 @@ export default function FinishingInvoiceView() {
     setGlobalSearch("");
   };
 
-  const handleDelete = async (row: FinishingInvoiceRecord) => {
-    setOpenMenuId(null);
-    if (!window.confirm(`Delete Finishing Invoice ${row.fpivNo}?`)) return;
-    setDeletingId(row.id);
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeletingId(deleteTarget.id);
     try {
-      await finishingInvoiceService.remove(row.id);
-      toast.success(`Deleted ${row.fpivNo}`);
-      setInvoices((prev) => prev.filter((item) => item.id !== row.id));
+      await finishingInvoiceService.remove(deleteTarget.id);
+      toast.success(`Deleted ${deleteTarget.fpivNo}`);
+      setInvoices((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      setDeleteTarget(null);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to delete invoice");
     } finally {
@@ -1245,7 +1247,11 @@ export default function FinishingInvoiceView() {
             </button>
             <button
               type="button"
-              onClick={() => handleDelete(activeMenuRow)}
+              onClick={() => {
+                const target = activeMenuRow;
+                setOpenMenuId(null);
+                setDeleteTarget(target);
+              }}
               className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -1254,6 +1260,15 @@ export default function FinishingInvoiceView() {
           </div>,
           document.body
         )}
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Finishing Invoice"
+        itemLabel={deleteTarget?.fpivNo}
+        loading={Boolean(deleteTarget && deletingId === deleteTarget.id)}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void confirmDelete()}
+      />
     </DashboardLayout>
   );
 }

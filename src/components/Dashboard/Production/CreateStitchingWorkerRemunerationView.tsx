@@ -17,6 +17,7 @@ import {
 import { toast } from "sonner";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import { API_BASE_URL } from "@/lib/config";
 import {
   CreateMetaResponse,
@@ -66,6 +67,7 @@ export default function CreateStitchingWorkerRemunerationView({
   const [bundleLoading, setBundleLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   const [meta, setMeta] = useState<CreateMetaResponse>({
     nextRemunerationNo: "",
@@ -377,11 +379,11 @@ export default function CreateStitchingWorkerRemunerationView({
 
   const handleDelete = async () => {
     if (!editingRecord?.id) return;
-    if (!window.confirm(`Delete worker remuneration ${editingRecord.remunerationNo}?`)) return;
     setDeleting(true);
     try {
       await stitchingWorkerRemunerationService.remove(editingRecord.id);
       toast.success(`Deleted ${editingRecord.remunerationNo}.`);
+      setConfirmDeleteOpen(false);
       onSaved();
     } catch (err: any) {
       toast.error(err?.message || "Failed to delete remuneration");
@@ -850,7 +852,7 @@ export default function CreateStitchingWorkerRemunerationView({
             <button
               type="button"
               disabled={deleting || saving}
-              onClick={handleDelete}
+              onClick={() => setConfirmDeleteOpen(true)}
               className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold disabled:opacity-50 cursor-pointer shadow-sm"
             >
               {deleting ? (
@@ -876,6 +878,15 @@ export default function CreateStitchingWorkerRemunerationView({
           </button>
         </div>
       </section>
+
+      <DeleteConfirmModal
+        open={confirmDeleteOpen}
+        title="Delete Worker Remuneration"
+        itemLabel={editingRecord?.remunerationNo}
+        loading={deleting}
+        onCancel={() => setConfirmDeleteOpen(false)}
+        onConfirm={() => void handleDelete()}
+      />
     </div>
   );
 }

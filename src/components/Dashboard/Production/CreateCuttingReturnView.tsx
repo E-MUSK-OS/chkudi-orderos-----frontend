@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown, {
   ThemeSelectOption,
@@ -95,6 +96,7 @@ export default function CreateCuttingReturnView() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   const [cprNo, setCprNo] = useState("CPR/2026-2027/1");
   const [returnDate, setReturnDate] = useState(todayIso);
@@ -548,11 +550,11 @@ export default function CreateCuttingReturnView() {
 
   const handleDelete = async () => {
     if (!isEditing || !recordId) return;
-    if (!window.confirm(`Delete ${cprNo}?`)) return;
     try {
       setDeleting(true);
       await cuttingReturnService.remove(recordId);
       toast.success(`${cprNo} deleted.`);
+      setConfirmDeleteOpen(false);
       router.push("/dashboard/production/in-house/cutting/return");
     } catch (err: any) {
       toast.error(err?.message || "Failed to delete Cutting Return");
@@ -1181,7 +1183,7 @@ export default function CreateCuttingReturnView() {
                   {isEditing && (
                     <button
                       type="button"
-                      onClick={handleDelete}
+                      onClick={() => setConfirmDeleteOpen(true)}
                       disabled={deleting || saving}
                       className="inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm cursor-pointer disabled:opacity-50"
                     >
@@ -2467,6 +2469,15 @@ export default function CreateCuttingReturnView() {
           )}
         </div>
       </div>
+
+      <DeleteConfirmModal
+        open={confirmDeleteOpen}
+        title="Delete Cutting Return"
+        itemLabel={cprNo}
+        loading={deleting}
+        onCancel={() => setConfirmDeleteOpen(false)}
+        onConfirm={() => void handleDelete()}
+      />
     </DashboardLayout>
   );
 }

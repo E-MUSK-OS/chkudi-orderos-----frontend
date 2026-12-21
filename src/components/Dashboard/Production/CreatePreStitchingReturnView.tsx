@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import LedgerBookModal from "@/components/Dashboard/OfflineSales/SalesChallan/components/LedgerBookModal";
@@ -64,6 +65,7 @@ export default function CreatePreStitchingReturnView() {
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   // Reference data from DB
   const [allReturns, setAllReturns] = useState<PreStitchingReturnRecord[]>([]);
@@ -456,11 +458,11 @@ export default function CreatePreStitchingReturnView() {
 
   const handleDelete = async () => {
     if (!editId) return;
-    if (!window.confirm(`Delete Pre Stitching Return ${psrNo}?`)) return;
     setSaving(true);
     try {
       await preStitchingReturnService.remove(editId);
       toast.success("Deleted Pre Stitching Return");
+      setConfirmDeleteOpen(false);
       router.push("/dashboard/production/in-house/pre-stitching/return");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to delete");
@@ -934,7 +936,7 @@ export default function CreatePreStitchingReturnView() {
                     <button
                       type="button"
                       disabled={saving}
-                      onClick={handleDelete}
+                      onClick={() => setConfirmDeleteOpen(true)}
                       className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl sm:rounded-2xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -1179,6 +1181,15 @@ export default function CreatePreStitchingReturnView() {
           setPartyGstin(formatted.gstin);
           setLedgerModalOpen(false);
         }}
+      />
+
+      <DeleteConfirmModal
+        open={confirmDeleteOpen}
+        title="Delete Pre Stitching Return"
+        itemLabel={psrNo}
+        loading={saving}
+        onCancel={() => setConfirmDeleteOpen(false)}
+        onConfirm={() => void handleDelete()}
       />
     </DashboardLayout>
   );

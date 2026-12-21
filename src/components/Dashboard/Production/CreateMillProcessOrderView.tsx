@@ -404,10 +404,10 @@ export default function CreateMillProcessOrderView() {
 
   return (
     <DashboardLayout title="Order [ Mill Process ]">
-      <div className="h-[calc(100dvh-140px)] min-h-[520px] flex flex-col gap-3">
+      <div className="h-auto min-h-[calc(100dvh-140px)] flex flex-col gap-3 xl:h-[calc(100dvh-140px)] xl:min-h-[520px]">
         {/* Header Card */}
         <div
-          className={`${panel} shrink-0 px-4 sm:px-5 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3`}
+          className={`${panel} shrink-0 px-4 sm:px-5 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3`}
         >
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center shrink-0">
@@ -483,9 +483,9 @@ export default function CreateMillProcessOrderView() {
             Loading form data...
           </div>
         ) : (
-          <div className="relative overflow-x-clip flex-1 min-h-0 flex flex-col gap-3">
+          <div className="relative overflow-x-clip flex-1 min-h-0 flex flex-col gap-3 sm:flex-none xl:flex-1 xl:min-h-0">
             {/* Design Material order Card */}
-            <div className={`${panel} overflow-hidden flex-1 min-h-0 flex flex-col`}>
+            <div className={`${panel} overflow-hidden flex-1 min-h-[300px] flex flex-col sm:flex-none sm:min-h-[300px] xl:flex-1 xl:min-h-0`}>
               <div className="shrink-0 px-4 py-2.5 border-b border-[#E7E0D2] dark:border-white/[0.08]">
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   Design Material order.
@@ -682,9 +682,9 @@ export default function CreateMillProcessOrderView() {
             </div>
 
             {/* Bottom 2-Column Grid */}
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 h-[200px] sm:h-[220px] shrink-0">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 h-auto shrink-0 xl:h-[220px]">
               {/* Material Consumption Detail */}
-              <div className={`${panel} overflow-hidden flex flex-col min-h-0`}>
+              <div className={`${panel} overflow-hidden flex flex-col min-h-[220px]`}>
                 <div className="shrink-0 px-4 py-2.5 border-b border-[#E7E0D2] dark:border-white/[0.08]">
                   <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                     Material Consumption Detail.
@@ -743,7 +743,7 @@ export default function CreateMillProcessOrderView() {
               </div>
 
               {/* Required Material Estimate */}
-              <div className={`${panel} overflow-hidden flex flex-col min-h-0`}>
+              <div className={`${panel} overflow-hidden flex flex-col min-h-[220px]`}>
                 <div className="shrink-0 px-4 py-2.5 border-b border-[#E7E0D2] dark:border-white/[0.08]">
                   <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                     Required Material Estimate.

@@ -141,6 +141,7 @@ export default function PreJobWorkOrderView() {
     status: true,
   });
   const [columnsOpen, setColumnsOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
@@ -365,13 +366,37 @@ export default function PreJobWorkOrderView() {
         </div>
 
         {/* Filter Bar Card */}
-        <div className={`${panel} w-full min-w-0 shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}>
-          <div className="flex min-w-0 flex-wrap items-center gap-2.5 flex-1 min-w-[260px]">
-            <span className="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
+        <div className={`${panel} w-full min-w-0 shrink-0 px-3 sm:px-4 py-3 flex flex-col gap-2.5 xl:flex-row xl:flex-nowrap xl:items-center xl:justify-between xl:gap-1.5`}>
+          <div className="relative w-full min-w-0 lg:hidden">
+            <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={globalSearch}
+              onChange={(e) => { setGlobalSearch(e.target.value); setPage(1); }}
+              placeholder="Global search.."
+              className="w-full h-10 pl-9 pr-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+            />
+          </div>
+
+          <div className="hidden lg:flex xl:hidden w-full items-center justify-end gap-2.5 lg:order-2">
+            <span className="w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center"><Filter className="w-4 h-4" /></span>
+            <div className="relative w-[min(100%,220px)]">
+              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input type="text" value={globalSearch} onChange={(e) => { setGlobalSearch(e.target.value); setPage(1); }} placeholder="Global search.." className="w-full h-10 pl-9 pr-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]" />
+            </div>
+            <div className="relative">
+              <button type="button" onClick={() => setColumnsOpen((o) => !o)} aria-label="Toggle columns" className="inline-flex items-center gap-1.5 h-10 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-[#111827] dark:text-white hover:border-[#E8C16D] cursor-pointer"><Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" /><span>Columns</span></button>
+              {columnsOpen && <div className="absolute right-0 mt-1.5 w-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#131B2E] shadow-xl p-2 z-50 space-y-1">{ALL_COLUMNS.map((col) => <button key={col} type="button" onClick={() => setVisibleCols((prev) => ({ ...prev, [col]: !prev[col] }))} className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-[#111827] dark:text-white hover:bg-[#FAF7F0] dark:hover:bg-white/[0.06] cursor-pointer"><span>{COLUMN_LABELS[col]}</span>{visibleCols[col] && <Check className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />}</button>)}</div>}
+            </div>
+            <button type="button" onClick={handleReset} title="Reset filters" aria-label="Reset filters" className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer"><RotateCcw className="w-3.5 h-3.5" /></button>
+          </div>
+
+          <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-2 lg:grid-cols-[1.05fr_0.85fr_1.15fr_1.45fr_1.25fr] xl:grid-cols-none xl:flex xl:flex-nowrap items-center gap-2.5 lg:gap-1.5 xl:gap-1.5 w-full sm:min-w-0 xl:w-auto xl:flex-1 xl:min-w-0 lg:order-1 xl:order-1`}>
+            <span className="hidden xl:flex w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
               <Filter className="w-4 h-4" />
             </span>
 
-            <div className="relative w-36 sm:w-40">
+            <div className="relative w-full min-w-0 sm:w-full xl:w-[100px] 2xl:w-[160px] xl:shrink-0">
               <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -385,7 +410,7 @@ export default function PreJobWorkOrderView() {
               />
             </div>
 
-            <div className="relative w-36 sm:w-40">
+            <div className="relative w-full min-w-0 sm:w-full xl:w-[90px] 2xl:w-[140px] xl:shrink-0">
               <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -399,7 +424,7 @@ export default function PreJobWorkOrderView() {
               />
             </div>
 
-            <div className="w-40">
+            <div className="w-full min-w-0 sm:w-full xl:w-[110px] 2xl:w-[170px] xl:shrink-0">
               <DateRangePicker
                 from={orderDateFrom}
                 to={orderDateTo}
@@ -414,11 +439,11 @@ export default function PreJobWorkOrderView() {
                   setOrderDateTo(undefined);
                   setPage(1);
                 }}
-                triggerClassName="h-11 sm:h-11 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
+                triggerClassName="h-11 sm:h-11 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs lg:px-2 xl:px-3.5"
               />
             </div>
 
-            <div className="w-44">
+            <div className="w-full min-w-0 sm:w-full xl:w-[125px] 2xl:w-[190px] xl:shrink-0">
               <DateRangePicker
                 from={expDateFrom}
                 to={expDateTo}
@@ -433,11 +458,11 @@ export default function PreJobWorkOrderView() {
                   setExpDateTo(undefined);
                   setPage(1);
                 }}
-                triggerClassName="h-11 sm:h-11 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
+                triggerClassName="h-11 sm:h-11 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs lg:px-2 xl:px-3.5"
               />
             </div>
 
-            <div className="w-36">
+            <div className="w-full min-w-0 sm:w-full sm:col-span-2 lg:col-span-1 xl:col-span-1 xl:w-[100px] 2xl:w-[160px] xl:shrink-0">
               <ThemeSelectDropdown
                 value={statusFilter}
                 onChange={(v) => {
@@ -453,34 +478,23 @@ export default function PreJobWorkOrderView() {
                 ]}
                 usePortal
                 className="w-full"
-                buttonClassName="h-11 sm:h-11 w-full justify-between rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs px-3.5"
+                buttonClassName="h-11 sm:h-11 w-full justify-between rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs px-3.5 lg:px-2 xl:px-3.5"
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div className="relative w-44">
-              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={globalSearch}
-                onChange={(e) => {
-                  setGlobalSearch(e.target.value);
-                  setPage(1);
-                }}
-                placeholder="Global search.."
-                className="w-full h-11 pl-9 pr-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-              />
-            </div>
-
+          <div className="flex w-full lg:hidden items-center justify-end gap-2.5">
+            <button type="button" onClick={() => setFiltersOpen((open) => !open)} aria-expanded={filtersOpen} aria-label="Toggle filters" className={`inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-full border text-xs font-semibold transition cursor-pointer ${filtersOpen ? "border-[#E8C16D] bg-[#1A160E] text-[#E8C16D]" : "border-[#E8C16D]/40 bg-[#1A160E] text-[#E8C16D]"}`}>
+              <Filter className="w-4 h-4" /><span>Filters</span>
+            </button>
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setColumnsOpen((o) => !o)}
-                className="inline-flex items-center gap-1.5 h-11 px-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-[#111827] dark:text-white hover:border-[#E8C16D] cursor-pointer"
+                aria-label="Toggle columns"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-[#111827] dark:text-white hover:border-[#E8C16D] cursor-pointer"
               >
                 <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                <span>Columns</span>
               </button>
               {columnsOpen && (
                 <div className="absolute right-0 mt-1.5 w-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#131B2E] shadow-xl p-2 z-50 space-y-1">
@@ -510,10 +524,29 @@ export default function PreJobWorkOrderView() {
               type="button"
               onClick={handleReset}
               title="Reset filters"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer"
+              aria-label="Reset filters"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
+          </div>
+
+          <div className="hidden xl:flex items-center gap-1.5 shrink-0 xl:order-2">
+            <div className="relative w-[120px] 2xl:w-[180px]">
+              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={globalSearch}
+                onChange={(e) => { setGlobalSearch(e.target.value); setPage(1); }}
+                placeholder="Global search.."
+                className="w-full h-10 pl-9 pr-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+              />
+            </div>
+            <div className="relative">
+              <button type="button" onClick={() => setColumnsOpen((o) => !o)} className="inline-flex items-center gap-1.5 h-10 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-[#111827] dark:text-white hover:border-[#E8C16D] cursor-pointer"><Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" /><span>Columns</span></button>
+              {columnsOpen && <div className="absolute right-0 mt-1.5 w-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#131B2E] shadow-xl p-2 z-50 space-y-1">{ALL_COLUMNS.map((col) => <button key={col} type="button" onClick={() => setVisibleCols((prev) => ({ ...prev, [col]: !prev[col] }))} className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-[#111827] dark:text-white hover:bg-[#FAF7F0] dark:hover:bg-white/[0.06] cursor-pointer"><span>{COLUMN_LABELS[col]}</span>{visibleCols[col] && <Check className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />}</button>)}</div>}
+            </div>
+            <button type="button" onClick={handleReset} title="Reset filters" aria-label="Reset filters" className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer"><RotateCcw className="w-3.5 h-3.5" /></button>
           </div>
         </div>
 

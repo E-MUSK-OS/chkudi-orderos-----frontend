@@ -82,6 +82,7 @@ export default function InHouseJobWorkOrderView() {
     end: null,
   });
   const [search, setSearch] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [columnsOpen, setColumnsOpen] = useState(false);
   const [visible, setVisible] = useState<Record<ColumnKey, boolean>>({
     orderNo: true,
@@ -265,77 +266,97 @@ export default function InHouseJobWorkOrderView() {
 
         {/* Filter Bar */}
         <section className={`${panel} min-w-0 shrink-0 p-3 sm:p-3.5`}>
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="hidden h-10 w-10 shrink-0 place-items-center rounded-full border border-[#E7E0D2] bg-[#FFF9EC] text-[#B88728] dark:border-white/[0.08] dark:bg-[#1A160E] dark:text-[#E8C16D] xl:grid">
-              <Filter className="h-4 w-4" />
-            </div>
-
-            <div className="flex w-full flex-wrap items-center gap-2 xl:w-auto">
-              <label className="relative min-w-[140px] flex-1 sm:flex-none sm:w-40">
-                <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                <input
-                  value={skuFilter}
-                  onChange={(e) => setSkuFilter(e.target.value)}
-                  placeholder="Design SKU"
-                  className="h-10 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
-                />
-              </label>
-
-              <label className="relative min-w-[140px] flex-1 sm:flex-none sm:w-40">
-                <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                <input
-                  value={partyFilter}
-                  onChange={(e) => setPartyFilter(e.target.value)}
-                  placeholder="Party"
-                  className="h-10 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
-                />
-              </label>
-
-              <DateRangePicker
-                from={dateRange.start ?? undefined}
-                to={dateRange.end ?? undefined}
-                onChange={({ from, to }) =>
-                  setDateRange({ start: from ?? null, end: to ?? null })
-                }
-                onClear={() => setDateRange({ start: null, end: null })}
-                placeholder="Order Date"
-                triggerClassName="h-10 sm:h-10 w-full min-w-[160px] sm:min-w-[175px] rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-white dark:border-white/[0.08] dark:bg-[#080B11] xl:w-auto"
-              />
-
-              <ThemeSelectDropdown
-                value={statusFilter}
-                onChange={setStatusFilter}
-                options={[
-                  { value: "", label: "Order Status" },
-                  { value: "Pending", label: "Pending" },
-                  { value: "Open", label: "Open" },
-                  { value: "Completed", label: "Completed" },
-                ]}
-                usePortal
-                className="w-40 shrink-0"
-                buttonClassName="h-10 sm:h-10 w-full justify-between rounded-full border-[#E7E0D2] bg-white px-3 text-xs font-semibold text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
-              />
-            </div>
-
-            <div className="flex w-full items-center gap-2 xl:ml-auto xl:w-auto">
-              <label className="relative min-w-[130px] flex-1 xl:flex-none">
-                <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+          <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:gap-2">
+            <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-2 xl:flex-1 xl:min-w-0">
+              <label className="relative w-full lg:w-36 lg:shrink-0 xl:order-2 xl:ml-auto xl:w-44">
+                <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Global search.."
-                  className="h-10 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white xl:w-44"
+                  className="h-9 sm:h-10 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
                 />
               </label>
+
+              <div
+                className={`${
+                  filtersOpen ? "grid" : "hidden"
+                } grid-cols-1 gap-2 sm:grid sm:grid-cols-2 lg:flex lg:flex-1 lg:min-w-0 lg:items-center lg:gap-2 xl:order-1`}
+              >
+                <div className="hidden h-9 w-9 shrink-0 place-items-center rounded-full border border-[#E8C16D]/60 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] xl:grid">
+                  <Filter className="h-4 w-4" />
+                </div>
+
+                <label className="relative min-w-0 w-full lg:flex-1 xl:flex-none xl:w-40">
+                  <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <input
+                    value={skuFilter}
+                    onChange={(e) => setSkuFilter(e.target.value)}
+                    placeholder="Design SKU"
+                    className="h-9 sm:h-10 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
+                  />
+                </label>
+
+                <label className="relative min-w-0 w-full lg:flex-1 xl:flex-none xl:w-40">
+                  <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <input
+                    value={partyFilter}
+                    onChange={(e) => setPartyFilter(e.target.value)}
+                    placeholder="Party"
+                    className="h-9 sm:h-10 w-full rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
+                  />
+                </label>
+
+                <div className="min-w-0 w-full lg:flex-1 xl:flex-none xl:w-44 2xl:w-48">
+                  <DateRangePicker
+                    from={dateRange.start ?? undefined}
+                    to={dateRange.end ?? undefined}
+                    onChange={({ from, to }) =>
+                      setDateRange({ start: from ?? null, end: to ?? null })
+                    }
+                    onClear={() => setDateRange({ start: null, end: null })}
+                    placeholder="Order Date"
+                    triggerClassName="h-9 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-white dark:border-white/[0.08] dark:bg-[#080B11]"
+                  />
+                </div>
+
+                <div className="min-w-0 w-full lg:flex-1 xl:flex-none xl:w-40">
+                  <ThemeSelectDropdown
+                    value={statusFilter}
+                    onChange={setStatusFilter}
+                    options={[
+                      { value: "", label: "Order Status" },
+                      { value: "Pending", label: "Pending" },
+                      { value: "Open", label: "Open" },
+                      { value: "Completed", label: "Completed" },
+                    ]}
+                    usePortal
+                    className="w-full"
+                    buttonClassName="h-9 sm:h-10 w-full justify-between rounded-full border-[#E7E0D2] bg-white px-3 text-xs font-semibold text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex w-full items-center justify-end gap-2 xl:w-auto xl:shrink-0">
+              <button
+                type="button"
+                onClick={() => setFiltersOpen((o) => !o)}
+                title="Filters"
+                className="inline-flex xl:hidden h-9 flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-full border border-[#E8C16D] bg-[#E8C16D] px-4 text-xs font-bold text-[#0A0E1A] shadow-sm transition hover:bg-[#d4af5a] sm:border-[#E8C16D]/60 sm:bg-[#FFF9EC] sm:text-[#B88728] sm:dark:bg-[#1A160E] sm:dark:text-[#E8C16D] cursor-pointer"
+              >
+                <Filter className="h-3.5 w-3.5" />
+                <span>Filters</span>
+              </button>
 
               <div className="relative shrink-0">
                 <button
                   type="button"
                   onClick={() => setColumnsOpen((o) => !o)}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#E7E0D2] bg-white px-3 text-xs font-semibold text-[#0A0E1A] hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white cursor-pointer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E7E0D2] bg-white px-3 text-xs font-semibold text-[#0A0E1A] hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white cursor-pointer"
                 >
                   <Columns3 className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                  <span className="hidden min-[420px]:inline">Columns</span>
+                  <span className="hidden sm:inline">Columns</span>
                 </button>
                 {columnsOpen && (
                   <div className="absolute right-0 z-40 mt-1.5 w-52 rounded-2xl border border-[#E7E0D2] bg-white p-1.5 shadow-2xl dark:border-white/[0.1] dark:bg-[#121620]">
@@ -360,7 +381,7 @@ export default function InHouseJobWorkOrderView() {
                 type="button"
                 onClick={reset}
                 title="Reset & Refresh"
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-rose-200 bg-rose-50 text-rose-500 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 cursor-pointer"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-rose-200 bg-rose-50 text-rose-500 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 cursor-pointer"
               >
                 <RotateCcw className="h-4 w-4" />
               </button>

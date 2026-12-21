@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import Pagination from "@/components/ui/Pagination";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import {
   MaterialIssueOrderRecord,
   materialIssueOrderService,
@@ -96,6 +97,9 @@ export default function MaterialIssueOrderView() {
   } | null>(null);
   const [printingOrder, setPrintingOrder] =
     useState<MaterialIssueOrderRecord | null>(null);
+  const [deleteTarget, setDeleteTarget] =
+    useState<MaterialIssueOrderRecord | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const colsRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
   const actionMenuRef = useRef<HTMLDivElement>(null);
@@ -261,13 +265,18 @@ export default function MaterialIssueOrderView() {
     }
   };
 
-  const handleDelete = async (order: MaterialIssueOrderRecord) => {
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeletingId(deleteTarget.id);
     try {
-      await materialIssueOrderService.remove(order.id);
-      setOrders((prev) => prev.filter((o) => o.id !== order.id));
-      toast.success(`Deleted ${order.miOrderNo}.`);
+      await materialIssueOrderService.remove(deleteTarget.id);
+      setOrders((prev) => prev.filter((o) => o.id !== deleteTarget.id));
+      toast.success(`Deleted ${deleteTarget.miOrderNo}.`);
+      setDeleteTarget(null);
     } catch (err: any) {
       toast.error(err?.message || "Failed to delete order");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -1062,7 +1071,7 @@ export default function MaterialIssueOrderView() {
               onClick={() => {
                 const target = actionMenu.order;
                 setActionMenu(null);
-                handleDelete(target);
+                setDeleteTarget(target);
               }}
               className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 font-semibold cursor-pointer transition-colors"
             >
@@ -1078,6 +1087,15 @@ export default function MaterialIssueOrderView() {
         open={Boolean(printingOrder)}
         order={printingOrder}
         onClose={() => setPrintingOrder(null)}
+      />
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Material Issue Order"
+        itemLabel={deleteTarget?.miOrderNo}
+        loading={Boolean(deleteTarget && deletingId === deleteTarget.id)}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void confirmDelete()}
       />
     </DashboardLayout>
   );

@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import DatePicker from "@/components/ui/DatePicker";
 import Pagination from "@/components/ui/Pagination";
 import CreateStitchingWorkerRemunerationView from "./CreateStitchingWorkerRemunerationView";
@@ -138,6 +139,8 @@ export default function StitchingWorkerRemunerationView() {
   // Table Controls
   const [colsOpen, setColsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<StitchingWorkerRemunerationRecord | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [actionMenu, setActionMenu] = useState<{
     id: string;
     top: number;
@@ -342,15 +345,18 @@ export default function StitchingWorkerRemunerationView() {
     }
   };
 
-  const handleDelete = async (r: StitchingWorkerRemunerationRecord) => {
-    if (!window.confirm(`Delete worker remuneration ${r.remunerationNo}?`)) return;
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeletingId(deleteTarget.id);
     try {
-      await stitchingWorkerRemunerationService.remove(r.id);
-      toast.success(`Deleted ${r.remunerationNo}.`);
-      setActionMenu(null);
+      await stitchingWorkerRemunerationService.remove(deleteTarget.id);
+      toast.success(`Deleted ${deleteTarget.remunerationNo}.`);
+      setDeleteTarget(null);
       await loadAll();
     } catch (err: any) {
       toast.error(err?.message || "Failed to delete record");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -809,7 +815,11 @@ export default function StitchingWorkerRemunerationView() {
             </button>
             <button
               type="button"
-              onClick={() => handleDelete(actionMenu.record)}
+              onClick={() => {
+                const target = actionMenu.record;
+                setActionMenu(null);
+                setDeleteTarget(target);
+              }}
               className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -1043,7 +1053,11 @@ export default function StitchingWorkerRemunerationView() {
             </button>
             <button
               type="button"
-              onClick={() => handleDelete(actionMenu.record)}
+              onClick={() => {
+                const target = actionMenu.record;
+                setActionMenu(null);
+                setDeleteTarget(target);
+              }}
               className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -1192,7 +1206,11 @@ export default function StitchingWorkerRemunerationView() {
             </button>
             <button
               type="button"
-              onClick={() => handleDelete(actionMenu.record)}
+              onClick={() => {
+                const target = actionMenu.record;
+                setActionMenu(null);
+                setDeleteTarget(target);
+              }}
               className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -1201,6 +1219,15 @@ export default function StitchingWorkerRemunerationView() {
           </div>,
           document.body
         )}
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Worker Remuneration"
+        itemLabel={deleteTarget?.remunerationNo}
+        loading={Boolean(deleteTarget && deletingId === deleteTarget.id)}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void confirmDelete()}
+      />
     </DashboardLayout>
   );
 }

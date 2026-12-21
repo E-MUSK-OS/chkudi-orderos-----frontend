@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import Pagination from "@/components/ui/Pagination";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import {
   PreFinishingInvoiceRecord,
@@ -147,6 +148,7 @@ export default function PreFinishingInvoiceView() {
 
   // Row Actions menu
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<PreFinishingInvoiceRecord | null>(null);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number }>({
     top: 0,
     left: 0,
@@ -315,14 +317,14 @@ export default function PreFinishingInvoiceView() {
     setGlobalSearch("");
   };
 
-  const handleDelete = async (row: PreFinishingInvoiceRecord) => {
-    setOpenMenuId(null);
-    if (!window.confirm(`Delete Pre Finishing Invoice ${row.pfivNo}?`)) return;
-    setDeletingId(row.id);
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeletingId(deleteTarget.id);
     try {
-      await preFinishingInvoiceService.remove(row.id);
-      toast.success(`Deleted ${row.pfivNo}`);
-      setInvoices((prev) => prev.filter((item) => item.id !== row.id));
+      await preFinishingInvoiceService.remove(deleteTarget.id);
+      toast.success(`Deleted ${deleteTarget.pfivNo}`);
+      setInvoices((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      setDeleteTarget(null);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to delete invoice");
     } finally {
@@ -1243,7 +1245,11 @@ export default function PreFinishingInvoiceView() {
             </button>
             <button
               type="button"
-              onClick={() => handleDelete(activeMenuRow)}
+              onClick={() => {
+                const target = activeMenuRow;
+                setOpenMenuId(null);
+                setDeleteTarget(target);
+              }}
               className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -1252,6 +1258,15 @@ export default function PreFinishingInvoiceView() {
           </div>,
           document.body
         )}
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Pre Finishing Invoice"
+        itemLabel={deleteTarget?.pfivNo}
+        loading={Boolean(deleteTarget && deletingId === deleteTarget.id)}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void confirmDelete()}
+      />
     </DashboardLayout>
   );
 }

@@ -22,6 +22,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import Pagination from "@/components/ui/Pagination";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import {
   PreStitchingIssueRecord,
   preStitchingIssueService,
@@ -100,6 +101,7 @@ export default function PreStitchingIssueView() {
 
   // Row Actions menu
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<PreStitchingIssueRecord | null>(null);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number }>({
     top: 0,
     left: 0,
@@ -258,14 +260,14 @@ export default function PreStitchingIssueView() {
     setGlobalSearch("");
   };
 
-  const handleDelete = async (row: PreStitchingIssueRecord) => {
-    setOpenMenuId(null);
-    if (!window.confirm(`Delete Pre Stitching Issue ${row.psiNo}?`)) return;
-    setDeletingId(row.id);
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeletingId(deleteTarget.id);
     try {
-      await preStitchingIssueService.remove(row.id);
-      toast.success(`Deleted ${row.psiNo}`);
-      setIssues((prev) => prev.filter((item) => item.id !== row.id));
+      await preStitchingIssueService.remove(deleteTarget.id);
+      toast.success(`Deleted ${deleteTarget.psiNo}`);
+      setIssues((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      setDeleteTarget(null);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to delete issue");
     } finally {
@@ -918,7 +920,11 @@ export default function PreStitchingIssueView() {
             </button>
             <button
               type="button"
-              onClick={() => handleDelete(activeMenuRow)}
+              onClick={() => {
+                const target = activeMenuRow;
+                setOpenMenuId(null);
+                setDeleteTarget(target);
+              }}
               className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -927,6 +933,15 @@ export default function PreStitchingIssueView() {
           </div>,
           document.body
         )}
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Pre Stitching Issue"
+        itemLabel={deleteTarget?.psiNo}
+        loading={Boolean(deleteTarget && deletingId === deleteTarget.id)}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void confirmDelete()}
+      />
     </DashboardLayout>
   );
 }

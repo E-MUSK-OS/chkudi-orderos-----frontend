@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import Pagination from "@/components/ui/Pagination";
+import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import {
   StitchingIssueRecord,
   stitchingIssueService,
@@ -106,6 +107,7 @@ export default function StitchingIssueView() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsRef = useRef<HTMLDivElement>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<(typeof issues)[number] | null>(null);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number }>({
     top: 0,
     left: 0,
@@ -294,17 +296,18 @@ export default function StitchingIssueView() {
     );
   }, [filteredIssues]);
 
-  const handleDelete = async (id: string) => {
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
     try {
-      setDeletingId(id);
-      await stitchingIssueService.remove(id);
-      setIssues((prev) => prev.filter((i) => i.id !== id));
+      setDeletingId(deleteTarget.id);
+      await stitchingIssueService.remove(deleteTarget.id);
+      setIssues((prev) => prev.filter((i) => i.id !== deleteTarget.id));
       toast.success("Stitching issue deleted.");
+      setDeleteTarget(null);
     } catch (err: any) {
       toast.error(err?.message || "Failed to delete Stitching Issue");
     } finally {
       setDeletingId(null);
-      setOpenMenuId(null);
     }
   };
 
@@ -1099,7 +1102,11 @@ export default function StitchingIssueView() {
               <button
                 type="button"
                 disabled={deletingId === activeItem.id}
-                onClick={() => handleDelete(activeItem.id)}
+                onClick={() => {
+                  const target = activeItem;
+                  setOpenMenuId(null);
+                  setDeleteTarget(target);
+                }}
                 className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -1109,6 +1116,15 @@ export default function StitchingIssueView() {
             document.body
           );
         })()}
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Stitching Issue"
+        itemLabel={deleteTarget?.spiNo}
+        loading={Boolean(deleteTarget && deletingId === deleteTarget.id)}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void confirmDelete()}
+      />
     </DashboardLayout>
   );
 }
