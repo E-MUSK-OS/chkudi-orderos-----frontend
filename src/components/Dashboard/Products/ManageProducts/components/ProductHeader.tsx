@@ -2,8 +2,10 @@
 
 import { Plus, Download, Package } from "lucide-react";
 import { usePagePermissions } from "@/utils/pagePermissions";
+import VendorProductImport from "./VendorProductImport";
 
 interface Props {
+  showVendorImport: boolean;
   onAddProduct: () => void;
   buttonLabel?: string;
   onDownloadDemoSheet?: () => void;
@@ -11,6 +13,7 @@ interface Props {
 }
 
 export default function ProductHeader({
+  showVendorImport,
   onAddProduct,
   buttonLabel = "Add Product",
   onDownloadDemoSheet,
@@ -36,7 +39,8 @@ export default function ProductHeader({
         </div>
       </div>
 
-      <div className="flex flex-row items-center gap-2 sm:gap-2.5 w-full xl:w-auto shrink-0">
+      <div className="flex flex-row flex-wrap items-center gap-2 sm:gap-2.5 w-full xl:w-auto xl:justify-end xl:max-w-[65%] shrink-0">
+        {canCreate && showVendorImport && <VendorProductImport />}
         {onDownloadDemoSheet && (
           <button
             type="button"

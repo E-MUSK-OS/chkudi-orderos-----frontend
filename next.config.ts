@@ -104,6 +104,15 @@ const nextConfig: NextConfig = {
         source: "/sales-invoice",
         destination: "/dashboard/sales/sales-invoice",
       },
+      // Resolve existing Product Profile links through the registered dynamic edit pages.
+      {
+        source: "/settings/manage-product/product-profile/edit-product-profile/:id",
+        destination: "/dashboard/settings/manage-product/edit-product-profile/:id",
+      },
+      {
+        source: "/settings/manage-product/product-profile/edit-product-varient/:id",
+        destination: "/dashboard/settings/manage-product/edit-product-varient/:id",
+      },
       {
         source:
           "/:first((?!(?:dashboard|login|forgot-password|reset-password|signup|verify-email|api|_next|static|favicon\\.ico|offline|printbridge|features|marketplaces|about|about-us|contact|contact-us|privacy|privacy-policy|terms|terms-and-conditions|terms-conditions)(?:[/#?]|$))[^/]+)/:rest*",

@@ -19,6 +19,7 @@ const TAB_LABELS: { type: DictionaryEntryType; label: string }[] = [
   { type: "AMAZON_PAYMENT_DESC", label: "Amazon Payment Desc." },
   { type: "MARKETPLACE_COMMISSION_PARTICULAR", label: "Commission Particular" },
   { type: "OC_MARKETPLACE_STATE", label: "OC Marketplace States" },
+  { type: "CATEGORY_HSN", label: "Category HSN" },
 ];
 
 export default function DictionaryView() {
@@ -59,6 +60,10 @@ export default function DictionaryView() {
   // 5. OCMarketplaceStates
   const [ocMarketplaceState, setOcMarketplaceState] = useState("");
   const [ocMappedState, setOcMappedState] = useState("");
+
+  // 6. Category HSN
+  const [categoryName, setCategoryName] = useState("");
+  const [categoryHsnCode, setCategoryHsnCode] = useState("");
 
   // View Modal & Bottom Table Tab
   const [viewModalType, setViewModalType] = useState<DictionaryEntryType | null>(null);
@@ -154,6 +159,7 @@ export default function DictionaryView() {
       AMAZON_PAYMENT_DESC: [],
       MARKETPLACE_COMMISSION_PARTICULAR: [],
       OC_MARKETPLACE_STATE: [],
+      CATEGORY_HSN: [],
     };
     for (const e of entries) {
       if (grouped[e.type]) grouped[e.type].push(e);
@@ -458,7 +464,7 @@ export default function DictionaryView() {
           </div>
 
           {/* 5. Add new OCMarketplaceStates */}
-          <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] items-start lg:items-center gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] items-start lg:items-center gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
             <label className="text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
               5. Add new OCMarketplaceStates
             </label>
@@ -510,6 +516,59 @@ export default function DictionaryView() {
               </button>
             </div>
           </div>
+
+          {/* 6. Add Category-wise HSN Code */}
+          <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] items-start lg:items-center gap-3">
+            <label className="text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
+              6. Add Category-wise HSN Code
+            </label>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <input
+                aria-label="6. Category Name"
+                type="text"
+                value={categoryName}
+                onChange={(e) => setCategoryName(e.target.value)}
+                placeholder="Category (e.g. SHIRT, SAREE)"
+                className="w-full sm:w-56 h-10 sm:h-11 px-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+              />
+              <input
+                aria-label="6. HSN Code"
+                type="text"
+                value={categoryHsnCode}
+                onChange={(e) => setCategoryHsnCode(e.target.value)}
+                placeholder="HSN Code (e.g. 6205)"
+                className="w-full sm:w-56 h-10 sm:h-11 px-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+              />
+              <button
+                type="button"
+                disabled={savingType === "CATEGORY_HSN"}
+                onClick={() =>
+                  handleSave(
+                    "CATEGORY_HSN",
+                    { key1: categoryName, value1: categoryHsnCode },
+                    () => {
+                      setCategoryName("");
+                      setCategoryHsnCode("");
+                    }
+                  )
+                }
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d9b25d] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
+              >
+                <Save className="w-3.5 h-3.5" />
+                <span>
+                  {savingType === "CATEGORY_HSN" ? "Saving..." : "Save"}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewModalType("CATEGORY_HSN")}
+                className="inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+              >
+                <Eye className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+                <span>View</span>
+              </button>
+            </div>
+          </div>
         </section>
 
         {/* View modal for each dictionary form */}
@@ -532,6 +591,8 @@ export default function DictionaryView() {
                         ? "Marketplace"
                         : viewModalType === "AMAZON_PAYMENT_DESC"
                         ? "Fee Type"
+                        : viewModalType === "CATEGORY_HSN"
+                        ? "Category"
                         : "Marketplace State"}
                     </th>
                     <th className="px-4 py-2.5 sm:py-3 text-left">
@@ -542,6 +603,8 @@ export default function DictionaryView() {
                         ? "Invoice Prefix"
                         : viewModalType === "AMAZON_PAYMENT_DESC"
                         ? "Payment Description"
+                        : viewModalType === "CATEGORY_HSN"
+                        ? "HSN Code"
                         : "Invoice Particulars"}
                     </th>
                     {viewModalType === "MARKETPLACE_COMMISSION_PARTICULAR" && (

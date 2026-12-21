@@ -24,6 +24,7 @@ import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import { usePagePermissions } from "@/utils/pagePermissions";
 import { validateImportSheetFormat } from "../utils/validateImportSheet";
 import { downloadDemoSheet } from "../utils/downloadDemoSheet";
+import { profileSheets } from "../utils/profileSheets";
 
 interface Option {
   label: string;
@@ -198,6 +199,28 @@ export default function ProductToolbar({
   const handleDownloadData = async () => {
     try {
       const workbook = new ExcelJS.Workbook();
+      if (importType === "product") {
+        for (const { name, headers, rows } of profileSheets(productsData)) {
+          const sheet = workbook.addWorksheet(name, {
+            views: [{ state: "frozen", xSplit: 1, ySplit: 1, showGridLines: false }],
+          });
+          sheet.columns = headers.map((header, i) => ({
+            header, width: rows.reduce((width, row) =>
+              Math.max(width, Math.min(75, String(row[i] ?? "").length + 5)), header.length + 6),
+          }));
+          sheet.addRows(rows);
+          sheet.autoFilter = { from: "A1", to: { row: rows.length + 1, column: headers.length } };
+          const heading = sheet.getRow(1);
+          heading.height = 24;
+          heading.font = { bold: true, color: { argb: "FFFFFFFF" } };
+          heading.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF233B50" } };
+        }
+        saveAs(new Blob([await workbook.xlsx.writeBuffer()], {
+          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        }), "OrderOS-Product-Profile.xlsx");
+        toast.success(`Exported ${productsData.length} products with variants.`);
+        return;
+      }
       if (selectedTypeRef.current === "asin" && (!asinData || asinData.length === 0)) {
         toast.info("No ASIN records found to export. Downloading sample demo sheet.");
         handleDownloadDemoSheet();
@@ -418,17 +441,17 @@ export default function ProductToolbar({
             </button>
           )}
 
-          {importType !== "product" && (
+          {(importType !== "product" || productsData.length > 0) && (
             <button
               type="button"
               onClick={handleDownloadData}
               className="order-2 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] px-3.5 sm:px-4 h-10 sm:h-11 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#FFF3D6] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer dark:border-[#F5C451]/50 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:ring-[#F5C451]/20 dark:hover:bg-[#F5C451]/25"
-              title={`Export ${importType === "asin" ? "ASIN" : importType === "myntra" ? "Myntra" : "Flipkart"} data`}
+              title={importType === "product" ? "Download all products and variants" : `Export ${importType === "asin" ? "ASIN" : importType === "myntra" ? "Myntra" : "Flipkart"} data`}
             >
               <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF3D6] text-[#B88728] shrink-0 dark:bg-[#E8C16D]/20 dark:text-[#E8C16D]">
                 <Download className="h-3.5 w-3.5" />
               </div>
-              <span className="whitespace-nowrap">Export</span>
+              <span className="whitespace-nowrap">{importType === "product" ? "Export Excel" : "Export"}</span>
             </button>
           )}
 

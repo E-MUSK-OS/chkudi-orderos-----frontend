@@ -6,7 +6,8 @@ export type DictionaryEntryType =
   | "MARKETPLACE_PREFIX"
   | "AMAZON_PAYMENT_DESC"
   | "MARKETPLACE_COMMISSION_PARTICULAR"
-  | "OC_MARKETPLACE_STATE";
+  | "OC_MARKETPLACE_STATE"
+  | "CATEGORY_HSN";
 
 export interface DictionaryEntry {
   id: string;

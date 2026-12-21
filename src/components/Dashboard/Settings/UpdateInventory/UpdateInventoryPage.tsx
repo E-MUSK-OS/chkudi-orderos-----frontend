@@ -259,7 +259,7 @@ export default function UpdateInventoryPage() {
       const headerRow = (matrix[0] || []).map((cell) =>
         String(cell ?? "").trim()
       );
-      const requiredCols = [
+      const marketplaceCols = [
         "MarketplaceName",
         "GrandParentProductSKU",
         "ProductSKU",
@@ -267,12 +267,23 @@ export default function UpdateInventoryPage() {
         "MarketplaceReservedCurrentStock",
         "BoxPOScanPendingUnits",
       ];
-      const missingCols = requiredCols.filter(
+      const downloadedCols = [
+        "Product Master SKU",
+        "Variant SKU",
+        "ASIN",
+        "Current Stock",
+        "Stock",
+        "Warehouse Name",
+      ];
+      const missingMarketplaceCols = marketplaceCols.filter(
         (col) => !headerRow.includes(col)
       );
-      if (missingCols.length > 0) {
+      const missingDownloadedCols = downloadedCols.filter(
+        (col) => !headerRow.includes(col)
+      );
+      if (missingMarketplaceCols.length > 0 && missingDownloadedCols.length > 0) {
         toast.error(
-          `Invalid Excel format. Missing: ${missingCols.join(", ")}`
+          `Invalid Excel format. Missing: ${missingDownloadedCols.join(", ")}`
         );
         resetInput();
         return;
