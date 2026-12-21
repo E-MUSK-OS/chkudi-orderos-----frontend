@@ -62,7 +62,7 @@ export const useVMS = () => {
         if (!old || !old.data) return old;
 
         const existsIndex = old.data.findIndex(
-          (item) => item.id === newVMS.id || item.trackingId.trim().toLowerCase() === newVMS.trackingId.trim().toLowerCase(),
+          (item) => item.id === newVMS.id || item.trackingId.trim() === newVMS.trackingId.trim(),
         );
 
         if (existsIndex > -1) {
@@ -98,8 +98,7 @@ export const useVMS = () => {
           ...old,
           data: old.data.map((item) => {
             const matchesTracking =
-              item.trackingId.trim().toLowerCase() ===
-              payload.trackingId.trim().toLowerCase();
+              item.trackingId.trim() === payload.trackingId.trim();
             const matchesId = item.id === payload.scanId;
 
             if (matchesTracking || matchesId) {

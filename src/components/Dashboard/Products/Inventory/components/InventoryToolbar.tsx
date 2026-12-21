@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   Download,
   RotateCcw,
@@ -10,6 +10,9 @@ import {
   X,
   Warehouse,
   Boxes,
+  Store,
+  Columns3,
+  Check,
 } from "lucide-react";
 
 import type { InventoryFilters } from "../types/inventory.types";
@@ -20,12 +23,27 @@ import CreateTransferModal from "../../Transfer/components/CreateTransferModal";
 import { usePagePermissions } from "@/utils/pagePermissions";
 
 import SearchBar from "@/components/ui/SearchBar";
+const INVENTORY_COLUMNS = [
+  { key: "product", label: "Product" },
+  { key: "variantSku", label: "Variant SKU" },
+  { key: "warehouse", label: "Warehouse" },
+  { key: "available", label: "Available" },
+  { key: "reserved", label: "Reserved" },
+  { key: "incoming", label: "Incoming" },
+  { key: "damaged", label: "Damaged" },
+  { key: "reorder", label: "Reorder" },
+  { key: "status", label: "Status" },
+  { key: "action", label: "Action" },
+];
+
 interface Props {
   filters: InventoryFilters;
   setFilters: React.Dispatch<React.SetStateAction<InventoryFilters>>;
   onRefresh: () => void;
   onExport: () => void;
   isExporting: boolean;
+  visibleCols: Record<string, boolean>;
+  setVisibleCols: React.Dispatch<React.SetStateAction<Record<string, boolean>>>;
 }
 
 const InventoryToolbar = ({
@@ -34,9 +52,22 @@ const InventoryToolbar = ({
   onRefresh,
   onExport,
   isExporting,
+  visibleCols,
+  setVisibleCols,
 }: Props) => {
   const [importOpen, setImportOpen] = useState(false);
   const [transferOpen, setTransferOpen] = useState(false);
+  const [colsMenuOpen, setColsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement)?.closest("[data-inv-cols]")) {
+        setColsMenuOpen(false);
+      }
+    };
+    if (colsMenuOpen) document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [colsMenuOpen]);
   const { canCreate } = usePagePermissions("inventory/product");
   const { data: warehouseResponse } = useWarehouses();
 
@@ -49,6 +80,25 @@ const InventoryToolbar = ({
       label: warehouse.warehouseName,
       value: warehouse.id,
     })) ?? []),
+  ];
+
+  const marketplaceOptions = [
+    {
+      label: "All Marketplaces",
+      value: "",
+    },
+    {
+      label: "Myntra",
+      value: "MYNTRA",
+    },
+    {
+      label: "Amazon",
+      value: "AMAZON",
+    },
+    {
+      label: "Flipkart",
+      value: "FLIPKART",
+    },
   ];
 
   const statusOptions = [
@@ -123,8 +173,28 @@ const InventoryToolbar = ({
         }
         options={warehouseOptions}
         icon={<Warehouse className="h-3.5 w-3.5" />}
-        className={fullWidthMobile ? "w-full sm:w-auto" : ""}
-        buttonClassName={fullWidthMobile ? "w-full sm:w-auto justify-between" : ""}
+        className={fullWidthMobile ? "w-full sm:w-[175px]" : "w-[175px]"}
+        buttonClassName="w-full justify-between"
+      />
+    </div>
+  );
+
+  const renderMarketplace = (className = "shrink-0", fullWidthMobile = false) => (
+    <div className={className}>
+      <ThemeSelectDropdown
+        ariaLabel="Filter by Marketplace"
+        value={filters.marketplace ?? ""}
+        onChange={(val) =>
+          setFilters((prev) => ({
+            ...prev,
+            page: 1,
+            marketplace: val,
+          }))
+        }
+        options={marketplaceOptions}
+        icon={<Store className="h-3.5 w-3.5" />}
+        className={fullWidthMobile ? "w-full sm:w-[175px]" : "w-[175px]"}
+        buttonClassName="w-full justify-between"
       />
     </div>
   );
@@ -143,8 +213,8 @@ const InventoryToolbar = ({
         }
         options={statusOptions}
         icon={<Boxes className="h-3.5 w-3.5" />}
-        className={fullWidthMobile ? "w-full sm:w-auto" : ""}
-        buttonClassName={fullWidthMobile ? "w-full sm:w-auto justify-between" : ""}
+        className={fullWidthMobile ? "w-full sm:w-[175px]" : "w-[175px]"}
+        buttonClassName="w-full justify-between"
       />
     </div>
   );
@@ -223,6 +293,60 @@ const InventoryToolbar = ({
           <span>{isExporting ? "Exporting..." : "Export"}</span>
         </button>
 
+        {/* Columns Dropdown (matching Production tables) */}
+        <div className="relative shrink-0" data-inv-cols>
+          <button
+            type="button"
+            onClick={() => setColsMenuOpen((o) => !o)}
+            title="Columns"
+            className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0B0F17] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer shadow-xs"
+          >
+            <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
+            <span className="hidden sm:inline">Columns</span>
+          </button>
+
+          {colsMenuOpen && (
+            <div className="absolute right-0 mt-1.5 w-52 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#121620] shadow-xl p-1.5 z-40">
+              <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 border-b border-[#E7E0D2]/60 dark:border-white/[0.06] mb-1">
+                Toggle Columns
+              </div>
+              {INVENTORY_COLUMNS.map(({ key, label }) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() =>
+                    setVisibleCols((prev) => ({
+                      ...prev,
+                      [key]: !prev[key],
+                    }))
+                  }
+                  className="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-medium text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
+                >
+                  <span>{label}</span>
+                  {visibleCols[key] !== false && (
+                    <Check className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+                  )}
+                </button>
+              ))}
+              <div className="pt-1 mt-1 border-t border-[#E7E0D2]/60 dark:border-white/[0.06]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const resetMap: Record<string, boolean> = {};
+                    INVENTORY_COLUMNS.forEach((c) => {
+                      resetMap[c.key] = true;
+                    });
+                    setVisibleCols(resetMap);
+                  }}
+                  className="w-full flex items-center justify-center px-3 py-1.5 rounded-xl text-xs font-bold text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
+                >
+                  Reset Columns
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
         {/* Refresh / Reset Button */}
         <button
           type="button"
@@ -232,6 +356,7 @@ const InventoryToolbar = ({
               page: 1,
               search: "",
               warehouseId: "",
+              marketplace: "",
               status: "",
             }));
             onRefresh();
@@ -252,6 +377,7 @@ const InventoryToolbar = ({
         <div className="hidden xl:flex xl:items-center xl:justify-between gap-3 sm:gap-4">
           {renderSearch("w-72 xl:w-80 2xl:w-96 transition-all")}
           <div className="flex items-center gap-2 sm:gap-2.5">
+            {renderMarketplace()}
             {renderWarehouse()}
             {renderStatus()}
             {renderActions("flex items-center gap-1.5 sm:gap-2.5 shrink-0")}
@@ -260,10 +386,11 @@ const InventoryToolbar = ({
 
         {/* Mobile / Tablet / Laptop View (< xl, e.g. 1024px) */}
         <div className="xl:hidden space-y-2 sm:space-y-3">
-          {/* Row 1: Search + Warehouse + Status */}
+          {/* Row 1: Search + Marketplace + Warehouse + Status */}
           <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2 md:gap-3">
             {renderSearch("w-full md:flex-1 md:min-w-[200px]")}
-            <div className="grid grid-cols-1 min-[375px]:grid-cols-2 md:flex items-center gap-2 md:gap-2.5 shrink-0">
+            <div className="grid grid-cols-1 min-[375px]:grid-cols-3 md:flex items-center gap-2 md:gap-2.5 shrink-0">
+              {renderMarketplace("w-full md:w-auto shrink-0", true)}
               {renderWarehouse("w-full md:w-auto shrink-0", true)}
               {renderStatus("w-full md:w-auto shrink-0", true)}
             </div>

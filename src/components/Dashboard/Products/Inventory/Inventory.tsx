@@ -119,6 +119,7 @@ const InventoryPage = () => {
     limit: 10,
     search: "",
     warehouseId: "",
+    marketplace: "",
     status: "",
     sortBy: "createdAt",
     sortOrder: "desc",
@@ -131,6 +132,18 @@ const InventoryPage = () => {
   const [selectedInventory, setSelectedInventory] = useState<Inventory | null>(
     null,
   );
+  const [visibleCols, setVisibleCols] = useState<Record<string, boolean>>({
+    product: true,
+    variantSku: true,
+    warehouse: true,
+    available: true,
+    reserved: true,
+    incoming: true,
+    damaged: true,
+    reorder: true,
+    status: true,
+    action: true,
+  });
 
   // ======================================================
   // Modals
@@ -153,6 +166,7 @@ const InventoryPage = () => {
       page: 1,
       search: "",
       warehouseId: "",
+      marketplace: "",
       status: "",
     }));
     refetch();
@@ -326,6 +340,8 @@ const InventoryPage = () => {
               onRefresh={refetch}
               onExport={() => exportInventoryMutation.mutate(filters)}
               isExporting={exportInventoryMutation.isPending}
+              visibleCols={visibleCols}
+              setVisibleCols={setVisibleCols}
             />
           </div>
 
@@ -337,6 +353,7 @@ const InventoryPage = () => {
               pagination={data?.pagination}
               isLoading={isLoading}
               isError={isError}
+              visibleCols={visibleCols}
               tableContainerRef={tableContainerRef}
               onEdit={(inventory) => {
                 setSelectedInventory(inventory);

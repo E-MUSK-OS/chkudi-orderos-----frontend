@@ -34,6 +34,16 @@ const UPDATE_KEYWORDS = [
   "reorder",
   "change status",
   "sync",
+  "accept",
+  "dispatch",
+  "transit",
+  "move to",
+  "ready to ship",
+  "reject",
+  "cancel",
+  "mark",
+  "toggle",
+  "submit",
 ];
 
 const DELETE_KEYWORDS = [

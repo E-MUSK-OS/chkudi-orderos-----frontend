@@ -9,7 +9,9 @@ import OperatorLoginForm from "../auth/components/OperatorLoginForm";
 import { Account } from "@/components/Dashboard/vms/Admin/Account/types/account";
 import { operatorLogout } from "@/services/operatorAuth.service";
 import { toast } from "sonner";
+import Swal from "sweetalert2";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useVMSStore } from "./store/vmsStore";
 
 const OperatorVMS = () => {
   const router = useRouter();
@@ -65,7 +67,71 @@ const OperatorVMS = () => {
     }
   }, []);
 
+  const hasActiveUploads = () =>
+    useVMSStore
+      .getState()
+      .uploadQueue.some(
+        (item) => item.status === "pending" || item.status === "uploading",
+      );
+
+  // Warn before closing/reloading tab while uploads are pending or in progress
+  useEffect(() => {
+    if (!isAuthenticated) return;
+
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (hasActiveUploads()) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [isAuthenticated]);
+
   const handleLogout = async () => {
+    if (hasActiveUploads()) {
+      const isDark =
+        typeof document !== "undefined" &&
+        document.documentElement.classList.contains("dark");
+
+      await Swal.fire({
+        html: `
+          <div class="flex flex-col items-center text-center">
+            <div class="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 border border-amber-200/80 shadow-xs dark:bg-[#E8C16D]/10 dark:text-[#E8C16D] dark:border-[#E8C16D]/25 dark:shadow-[0_0_20px_rgba(232,193,109,0.18)]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#0A0E1A] dark:text-white">
+              Uploads in Progress
+            </h2>
+
+            <p class="mt-2.5 text-xs sm:text-sm leading-6 text-slate-500 dark:text-slate-400 max-w-sm">
+              Please wait for all video uploads to complete before logging out.
+            </p>
+          </div>
+        `,
+        confirmButtonText: "OK",
+        buttonsStyling: false,
+        background: isDark ? "#0F1626" : "#ffffff",
+        color: isDark ? "#ffffff" : "#0A0E1A",
+        customClass: {
+          popup:
+            "!rounded-3xl !border !border-[#E7E0D2] !bg-white !p-6 sm:!p-8 !shadow-2xl dark:!border-white/[0.1] dark:!bg-[#0F1626] !max-w-md !w-full",
+          htmlContainer: "!m-0 !p-0 !overflow-visible",
+          actions:
+            "!flex !items-center !justify-end !gap-3 !w-full !mt-6 !pt-4 !border-t !border-[#E7E0D2] dark:!border-white/[0.08]",
+          confirmButton:
+            "h-11 px-6 rounded-2xl bg-[#0A0E1A] text-[#E8C16D] font-semibold text-sm shadow-sm hover:bg-[#161e33] active:scale-[0.98] transition-all dark:bg-[#E8C16D] dark:text-[#0A0E1A] dark:hover:bg-[#f0cf85] cursor-pointer",
+        },
+      });
+      return;
+    }
+
     // 1. Capture the operator access token BEFORE wiping storage so we can notify backend
     const token =
       typeof window !== "undefined"

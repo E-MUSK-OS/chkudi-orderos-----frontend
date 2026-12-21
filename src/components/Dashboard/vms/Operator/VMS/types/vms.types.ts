@@ -50,6 +50,12 @@ export interface UploadItem {
 
   createdAt: number;
 
+  operatorId?: string;
+
+  accountId?: string;
+
+  userId?: string;
+
   videoUrl?: string;
   
   thumbnailUrl?: string;

@@ -14,31 +14,70 @@ import {
   loadPersistedQueueItems,
 } from "../utils/vmsQueueDb";
 
+// Module-level singleton coordination so multiple useUploadQueue() hook
+// instances (e.g. useRecorder + UploadQueue) share one worker lock and setup.
+let workerRunning = false;
+let mountedInstances = 0;
+let hasRestoredQueue = false;
+let primaryInstanceId: symbol | null = null;
+
+const getStoredEntityId = (storageKey: string): string | undefined => {
+  if (typeof window === "undefined") return undefined;
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw);
+    return typeof parsed?.id === "string" && parsed.id ? parsed.id : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 export const useUploadQueue = () => {
-  console.log("UPLOAD QUEUE HOOK MOUNTED");
   const { uploadQueue, addUpload, updateUpload, removeUpload, setNetwork } =
     useVMSStore();
-  const workerRunning = useRef(false);
+  const instanceIdRef = useRef<symbol>(Symbol("uploadQueueInstance"));
   const successSound = useRef<HTMLAudioElement | null>(null);
   const errorSound = useRef<HTMLAudioElement | null>(null);
 
-  // Restore uncompleted video recordings from IndexedDB upon page load / refresh
+  // Restore uncompleted video recordings from IndexedDB upon page load / refresh (singleton)
   useEffect(() => {
-    loadPersistedQueueItems().then((items) => {
-      if (items && items.length > 0) {
-        console.log(`📦 Restored ${items.length} uncompleted VMS recordings from IndexedDB`);
-        items.forEach((item) => {
-          const currentQueue = useVMSStore.getState().uploadQueue;
-          if (!currentQueue.some((q) => q.id === item.id)) {
-            addUpload(item);
-          }
-        });
+    const instanceId = instanceIdRef.current;
+    mountedInstances += 1;
+    if (!primaryInstanceId) {
+      primaryInstanceId = instanceId;
+    }
+
+    if (!hasRestoredQueue) {
+      hasRestoredQueue = true;
+      const currentUserId = getCurrentUser()?.id;
+      loadPersistedQueueItems(currentUserId).then((items) => {
+        if (items && items.length > 0) {
+          console.log(`📦 Restored ${items.length} uncompleted VMS recordings from IndexedDB`);
+          items.forEach((item) => {
+            const currentQueue = useVMSStore.getState().uploadQueue;
+            if (!currentQueue.some((q) => q.id === item.id)) {
+              addUpload(item);
+            }
+          });
+        }
+      });
+    }
+
+    return () => {
+      mountedInstances = Math.max(0, mountedInstances - 1);
+      if (primaryInstanceId === instanceId) {
+        primaryInstanceId = null;
       }
-    });
+      if (mountedInstances === 0) {
+        hasRestoredQueue = false;
+      }
+    };
   }, []);
 
-  // Synchronize uploadQueue items with IndexedDB
+  // Synchronize uploadQueue items with IndexedDB (primary instance only)
   useEffect(() => {
+    if (primaryInstanceId !== instanceIdRef.current) return;
     uploadQueue.forEach((item) => {
       if (item.status === "completed") {
         void removeQueueItem(item.id);
@@ -73,13 +112,9 @@ export const useUploadQueue = () => {
       //     });
       //   },
       // );
-      const userId = getCurrentUser()?.id;
-      const operatorId = JSON.parse(
-        localStorage.getItem("operator") || "{}",
-      )?.id;
-      const accountId = JSON.parse(
-        localStorage.getItem("selectedAccount") || "{}",
-      )?.id;
+      const userId = item.userId ?? getCurrentUser()?.id;
+      const operatorId = item.operatorId ?? getStoredEntityId("operator");
+      const accountId = item.accountId ?? getStoredEntityId("selectedAccount");
 
       if (!operatorId || !accountId) {
         toast.error("Upload Failed", {
@@ -110,6 +145,9 @@ export const useUploadQueue = () => {
       if (userId) formData.append("userId", userId);
       formData.append("operatorId", operatorId);
       formData.append("accountId", accountId);
+      if (item.createdAt) {
+        formData.append("recordedAt", new Date(item.createdAt).toISOString());
+      }
 
       const res = await uploadRecording(formData, (progress) => {
         updateUpload(item.id, { progress });
@@ -204,6 +242,8 @@ Retry ${item.retryCount + 1}/${SCANNER_CONFIG.MAX_RETRY}`,
   // }, [uploadQueue]);
 
   useEffect(() => {
+    if (primaryInstanceId !== instanceIdRef.current) return;
+
     const handleOnline = () => {
       console.log("Internet Online");
 
@@ -236,27 +276,29 @@ Retry ${item.retryCount + 1}/${SCANNER_CONFIG.MAX_RETRY}`,
   }, []);
 
   const processQueue = async () => {
-    console.log("PROCESS QUEUE");
     if (!navigator.onLine) {
       return;
     }
-    if (workerRunning.current) {
+    if (workerRunning) {
       return;
     }
 
-    workerRunning.current = true;
+    workerRunning = true;
 
     try {
-      // const pending = uploadQueue.filter((item) => item.status === "pending");
-      const pending = useVMSStore
-        .getState()
-        .uploadQueue.filter((item) => item.status === "pending");
+      while (navigator.onLine) {
+        const nextItem = useVMSStore
+          .getState()
+          .uploadQueue.find((item) => item.status === "pending");
 
-      for (const item of pending) {
-        await uploadItem(item);
+        if (!nextItem) {
+          break;
+        }
+
+        await uploadItem(nextItem);
       }
     } finally {
-      workerRunning.current = false;
+      workerRunning = false;
     }
   };
 

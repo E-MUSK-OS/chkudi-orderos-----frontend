@@ -17,6 +17,7 @@ interface Props {
   pagination?: InventoryPagination;
   isLoading: boolean;
   isError: boolean;
+  visibleCols?: Record<string, boolean>;
   onEdit: (inventory: Inventory) => void;
   onAdjust: (inventory: Inventory) => void;
   onDelete: (inventory: Inventory) => void;
@@ -30,6 +31,7 @@ const InventoryTable = ({
   pagination,
   isLoading,
   isError,
+  visibleCols = {},
   onEdit,
   onAdjust,
   onDelete,
@@ -39,6 +41,7 @@ const InventoryTable = ({
 }: Props) => {
   const internalRef = useRef<HTMLDivElement>(null);
   const resolvedRef = tableContainerRef || internalRef;
+  const showCol = (key: string) => visibleCols[key] !== false;
 
   useEffect(() => {
     resolvedRef.current?.scrollTo({ top: 0, behavior: "smooth" });
@@ -97,36 +100,56 @@ const InventoryTable = ({
         <table className="w-full min-w-[950px] lg:min-w-[1100px] border-collapse text-left font-sans relative">
           <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] border-b border-[#F5E6BE] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-[#F5C451] shadow-xs">
  <tr>
- <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-[240px] max-w-[280px]">
+ {showCol("product") && (
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-[240px] max-w-[280px]">
  Product
  </th>
- <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-[150px] min-w-[130px]">
+ )}
+ {showCol("variantSku") && (
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-[150px] min-w-[130px]">
  Variant SKU
  </th>
- <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[150px]">
+ )}
+ {showCol("warehouse") && (
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[150px]">
  Warehouse
  </th>
- <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
+ )}
+ {showCol("available") && (
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
  Available
  </th>
- <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
+ )}
+ {showCol("reserved") && (
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
  Reserved
  </th>
- <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
+ )}
+ {showCol("incoming") && (
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
  Incoming
  </th>
- <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
+ )}
+ {showCol("damaged") && (
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
  Damaged
  </th>
- <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
+ )}
+ {showCol("reorder") && (
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[100px]">
  Reorder
  </th>
- <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[130px]">
+ )}
+ {showCol("status") && (
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap min-w-[130px]">
  Status
  </th>
- <th className="px-3 sm:px-4 py-2.5 sm:py-3 sm:py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-20">
+ )}
+ {showCol("action") && (
+ <th className="px-3 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap w-20">
  Action
  </th>
+ )}
  </tr>
  </thead>
 
@@ -153,6 +176,7 @@ const InventoryTable = ({
                   className="hover:bg-slate-50/80 transition-colors dark:hover:bg-white/[0.06]"
                 >
                   {/* Product */}
+                  {showCol("product") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left max-w-[280px]">
                     <div
                       className="font-bold text-[#0A0E1A] truncate dark:text-white"
@@ -165,8 +189,10 @@ const InventoryTable = ({
                       {inventory.productVariant?.product?.masterSku || "-"}
                     </div>
                   </td>
+                  )}
 
                   {/* Variant SKU & Marketplace Identifiers */}
+                  {showCol("variantSku") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left">
                     <span className="text-xs sm:text-sm font-semibold text-slate-900 font-mono dark:text-slate-200 block">
                       {inventory.productVariant?.variantSku || "-"}
@@ -200,8 +226,10 @@ const InventoryTable = ({
                       </div>
                     )}
                   </td>
+                  )}
 
                   {/* Warehouse */}
+                  {showCol("warehouse") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left">
                     <div className="flex flex-col items-start">
                       <span className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-200">
@@ -214,8 +242,10 @@ const InventoryTable = ({
                       )}
                     </div>
                   </td>
+                  )}
 
                   {/* Available */}
+                  {showCol("available") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left">
                     <span
                       className={`text-xs sm:text-sm font-bold ${
@@ -229,22 +259,28 @@ const InventoryTable = ({
                       {inventory.availableStock?.toLocaleString() ?? 0}
                     </span>
                   </td>
+                  )}
 
                   {/* Reserved */}
+                  {showCol("reserved") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left">
                     <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-300">
                       {inventory.reservedStock?.toLocaleString() ?? 0}
                     </span>
                   </td>
+                  )}
 
                   {/* Incoming */}
+                  {showCol("incoming") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left">
                     <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-300">
                       {inventory.incomingStock?.toLocaleString() ?? 0}
                     </span>
                   </td>
+                  )}
 
                   {/* Damaged */}
+                  {showCol("damaged") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left">
                     <span
                       className={`text-xs sm:text-sm font-semibold ${
@@ -256,15 +292,19 @@ const InventoryTable = ({
                       {inventory.damagedStock?.toLocaleString() ?? 0}
                     </span>
                   </td>
+                  )}
 
                   {/* Reorder Level */}
+                  {showCol("reorder") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left">
                     <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-300">
                       {inventory.reorderLevel?.toLocaleString() ?? 0}
                     </span>
                   </td>
+                  )}
 
                   {/* Status */}
+                  {showCol("status") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left whitespace-nowrap">
                     {isOutOfStock ? (
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-400">
@@ -283,8 +323,10 @@ const InventoryTable = ({
                       </span>
                     )}
                   </td>
+                  )}
 
                   {/* Action */}
+                  {showCol("action") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left">
                     <div className="flex items-center justify-start">
                       <InventoryActionMenu
@@ -295,6 +337,7 @@ const InventoryTable = ({
                       />
                     </div>
                   </td>
+                  )}
                 </tr>
               );
             })}

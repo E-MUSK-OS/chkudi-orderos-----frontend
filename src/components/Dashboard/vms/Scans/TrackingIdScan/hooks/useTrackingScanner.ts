@@ -62,7 +62,7 @@ export const useTrackingScanner = (
 
     // Look for item in current VMS data
     const existing = data.find(
-      (item) => item.trackingId.trim().toLowerCase() === value.toLowerCase(),
+      (item) => item.trackingId.trim() === value,
     );
 
     // If item is found but belongs to Flipkart and is an Order ID, block it
@@ -94,7 +94,7 @@ export const useTrackingScanner = (
           ...old,
           data: old.data.map((item) =>
             item.id === existing.id ||
-              item.trackingId.trim().toLowerCase() === value.toLowerCase()
+              item.trackingId.trim() === value
               ? {
                   ...item,
                   packingScanStatus: "SCANNED",

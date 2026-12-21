@@ -4,6 +4,19 @@ import { useCallback, useRef, useState } from "react";
 import { useVMSStore } from "../store/vmsStore";
 import { useUploadQueue } from "./useUploadQueue";
 import { isQrCode } from "../utils/validateTracking";
+import { getCurrentUser } from "@/utils/pagePermissions";
+
+const getStoredEntityId = (storageKey: string): string | undefined => {
+  if (typeof window === "undefined") return undefined;
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw);
+    return typeof parsed?.id === "string" && parsed.id ? parsed.id : undefined;
+  } catch {
+    return undefined;
+  }
+};
 
 export const useRecorder = () => {
   const { processQueue } = useUploadQueue();
@@ -42,6 +55,12 @@ export const useRecorder = () => {
       console.log("RECORDER START =>", trackingId);
       console.log("START TIME =", Date.now());
       chunksRef.current = [];
+
+      // Capture operator, account, and user at recording time so delayed uploads
+      // never get attributed to a later operator/account session.
+      const recordedUserId = getCurrentUser()?.id;
+      const recordedOperatorId = getStoredEntityId("operator");
+      const recordedAccountId = getStoredEntityId("selectedAccount");
 
       // const recorder = new MediaRecorder(stream);
 
@@ -84,6 +103,12 @@ export const useRecorder = () => {
           retryCount: 0,
 
           createdAt: Date.now(),
+
+          operatorId: recordedOperatorId,
+
+          accountId: recordedAccountId,
+
+          userId: recordedUserId,
         });
 
         processQueue();

@@ -37,6 +37,7 @@ import {
   Target,
   History,
   Link2,
+  RotateCcw,
 } from "lucide-react";
 import { canUserCreate, isRouteAllowed, type UserPermissions } from "@/utils/pagePermissions";
 
@@ -828,6 +829,30 @@ export const navItems: NavItem[] = [
             keywords: ["flipkart", "flipkart", "awb scan", "barcode", "packing scan"],
           },
         ],
+      },
+    ],
+  },
+  {
+    label: "Return",
+    icon: RotateCcw,
+    children: [
+      {
+        label: "Myntra",
+        href: "/dashboard/return/myntra",
+        defaultTimeAgo: "Just now",
+        keywords: ["return", "myntra", "rto", "rtv"],
+      },
+      {
+        label: "Amazon",
+        href: "/dashboard/return/amazon",
+        defaultTimeAgo: "Just now",
+        keywords: ["return", "amazon", "rto", "refund"],
+      },
+      {
+        label: "Flipkart",
+        href: "/dashboard/return/flipkart",
+        defaultTimeAgo: "Just now",
+        keywords: ["return", "flipkart", "rto", "spf"],
       },
     ],
   },

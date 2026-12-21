@@ -70,9 +70,14 @@ export async function removeQueueItem(id: string): Promise<void> {
 }
 
 /**
- * Load all pending or failed recordings stored in IndexedDB.
+ * Load all pending, uploading, or failed recordings stored in IndexedDB.
+ * - Filters by currentUserId when both are present.
+ * - Resets items (including "failed") to "pending" so they upload automatically
+ *   while preserving their original createdAt (recordedAt), operatorId, and accountId.
  */
-export async function loadPersistedQueueItems(): Promise<UploadItem[]> {
+export async function loadPersistedQueueItems(
+  currentUserId?: string,
+): Promise<UploadItem[]> {
   try {
     const db = await openDb();
     return new Promise((resolve, reject) => {
@@ -82,15 +87,26 @@ export async function loadPersistedQueueItems(): Promise<UploadItem[]> {
 
       request.onsuccess = () => {
         const items = (request.result as UploadItem[]) || [];
-        // Only return items that are pending or failed or uploading (reset uploading to pending)
-        const uncompleted = items
-          .filter((item) => item.status !== "completed")
-          .map((item) => ({
+        const restored: UploadItem[] = [];
+
+        for (const item of items) {
+          if (item.status === "completed") {
+            continue;
+          }
+
+          // Do not load another user's queued recordings
+          if (currentUserId && item.userId && item.userId !== currentUserId) {
+            continue;
+          }
+
+          restored.push({
             ...item,
             status: "pending" as const,
             progress: 0,
-          }));
-        resolve(uncompleted);
+          });
+        }
+
+        resolve(restored);
       };
       request.onerror = () => reject(request.error);
       tx.oncomplete = () => db.close();

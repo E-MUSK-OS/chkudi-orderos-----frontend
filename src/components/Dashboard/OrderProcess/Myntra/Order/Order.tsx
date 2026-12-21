@@ -4,6 +4,7 @@ import React, { useMemo, useState, useRef, useEffect, useCallback } from "react"
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import { coordinateTableWheelScroll } from "@/utils/tableScrollCoordinator";
 import { toast } from "sonner";
+import Swal from "sweetalert2";
 import {
   ArrowRight,
   ChevronDown,
@@ -202,6 +203,61 @@ const Order = () => {
     [orders, selectedRows]
   );
 
+  const confirmStageTransition = async ({
+    title,
+    text,
+    confirmText,
+  }: {
+    title: string;
+    text: string;
+    confirmText: string;
+  }): Promise<boolean> => {
+    const isDark =
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("dark");
+
+    const result = await Swal.fire({
+      html: `
+        <div class="flex flex-col items-center text-center">
+          <div class="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 border border-amber-200/80 shadow-xs dark:bg-[#E8C16D]/10 dark:text-[#E8C16D] dark:border-[#E8C16D]/25 dark:shadow-[0_0_20px_rgba(232,193,109,0.18)]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#0A0E1A] dark:text-white">
+            ${title}
+          </h2>
+
+          <p class="mt-2.5 text-xs sm:text-sm leading-6 text-slate-500 dark:text-slate-400 max-w-sm">
+            ${text}
+          </p>
+        </div>
+      `,
+      showCancelButton: true,
+      confirmButtonText: confirmText,
+      cancelButtonText: "Cancel",
+      reverseButtons: true,
+      buttonsStyling: false,
+      background: isDark ? "#0F1626" : "#ffffff",
+      color: isDark ? "#ffffff" : "#0A0E1A",
+      customClass: {
+        popup:
+          "!rounded-3xl !border !border-[#E7E0D2] !bg-white !p-6 sm:!p-8 !shadow-2xl dark:!border-white/[0.1] dark:!bg-[#0F1626] !max-w-md !w-full",
+        htmlContainer: "!m-0 !p-0 !overflow-visible",
+        actions:
+          "!flex !items-center !justify-end !gap-3 !w-full !mt-6 !pt-4 !border-t !border-[#E7E0D2] dark:!border-white/[0.08]",
+        cancelButton:
+          "h-11 px-5 rounded-2xl border border-[#E2E5EA] bg-white text-[#0A0E1A] font-semibold text-sm hover:bg-[#F8F8F8] active:scale-[0.98] transition-all dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08] cursor-pointer",
+        confirmButton:
+          "h-11 px-6 rounded-2xl bg-[#0A0E1A] text-[#E8C16D] font-semibold text-sm shadow-sm hover:bg-[#161e33] active:scale-[0.98] transition-all dark:bg-[#E8C16D] dark:text-[#0A0E1A] dark:hover:bg-[#f0cf85] cursor-pointer",
+      },
+    });
+
+    return Boolean(result.isConfirmed);
+  };
+
   const moveToPicking = async () => {
     if (!selectedRows.length) return;
     const targetOrderIds = orders
@@ -213,6 +269,13 @@ const Order = () => {
       .map((order) => order.orderId);
 
     if (targetOrderIds.length === 0) return;
+
+    const confirmed = await confirmStageTransition({
+      title: "Accept & Move to In Picking?",
+      text: `Are you sure you want to accept and move ${targetOrderIds.length} selected order(s) to In Picking?`,
+      confirmText: "Yes, Accept & Move",
+    });
+    if (!confirmed) return;
 
     try {
       await myntraOrderService.updateOrdersStatus(targetOrderIds, "PICKING");
@@ -235,8 +298,16 @@ const Order = () => {
     }
   };
 
-  const moveToDispatch = () => {
+  const moveToDispatch = async () => {
     if (selectedPickingOrders.length === 0) return;
+
+    const confirmed = await confirmStageTransition({
+      title: "Move to Dispatch?",
+      text: `Are you sure you want to proceed with ${selectedPickingOrders.length} selected order(s) to Dispatch?`,
+      confirmText: "Yes, Move to Dispatch",
+    });
+    if (!confirmed) return;
+
     setIsProcessModalOpen(true);
   };
 
@@ -272,6 +343,13 @@ const Order = () => {
       .map((order) => order.orderId);
 
     if (targetOrderIds.length === 0) return;
+
+    const confirmed = await confirmStageTransition({
+      title: "Move to In Transit?",
+      text: `Are you sure you want to mark ${targetOrderIds.length} selected order(s) as Ready to Ship and move to In Transit?`,
+      confirmText: "Yes, Move to Transit",
+    });
+    if (!confirmed) return;
 
     try {
       await myntraOrderService.updateOrdersStatus(targetOrderIds, "TRANSIT");
@@ -525,7 +603,7 @@ const Order = () => {
                           className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
                         >
                           <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                          <span>Combined Invoice and Label</span>
+                          <span>Combined Invoice + Label</span>
                         </button>
 
                         <div className="my-1.5 border-t border-[#E7E0D2] dark:border-white/[0.08]" />
