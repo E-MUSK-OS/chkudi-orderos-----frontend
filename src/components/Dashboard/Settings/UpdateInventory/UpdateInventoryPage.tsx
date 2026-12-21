@@ -631,7 +631,7 @@ export default function UpdateInventoryPage() {
   };
 
   const setDraftNumber = (row: InventoryRow, nextVal: number) => {
-    const clamped = Math.min(row.totalStock, Math.max(0, Math.floor(nextVal)));
+    const clamped = Math.max(0, Math.floor(nextVal));
     setStockDrafts((prev) => ({
       ...prev,
       [row.variantId]: String(clamped),
@@ -645,14 +645,6 @@ export default function UpdateInventoryPage() {
   };
 
   const handleStockInputChange = (row: InventoryRow, rawValue: string) => {
-    if (rawValue !== "") {
-      const parsed = Number(rawValue);
-      if (Number.isFinite(parsed) && parsed > row.totalStock) {
-        toast.error(`Stock cannot exceed Current Stock (${row.totalStock}).`);
-        setDraftNumber(row, row.totalStock);
-        return;
-      }
-    }
     setStockDrafts((prev) => ({
       ...prev,
       [row.variantId]: rawValue,
@@ -665,11 +657,6 @@ export default function UpdateInventoryPage() {
 
     if (!Number.isFinite(targetStock) || targetStock < 0 || !Number.isInteger(targetStock)) {
       toast.error("Please enter a valid whole number for stock.");
-      return;
-    }
-
-    if (targetStock > row.totalStock) {
-      toast.error(`Stock cannot exceed Current Stock (${row.totalStock}).`);
       return;
     }
 
@@ -1141,7 +1128,6 @@ export default function UpdateInventoryPage() {
                               <input aria-label="Enter number"
                                 type="number"
                                 min={0}
-                                max={row.totalStock}
                                 step={1}
                                 value={draftStr}
                                 onChange={(e) => handleStockInputChange(row, e.target.value)}
@@ -1321,7 +1307,6 @@ export default function UpdateInventoryPage() {
                                   <input aria-label="Enter number"
                                     type="number"
                                     min={0}
-                                    max={row.totalStock}
                                     step={1}
                                     value={draftStr}
                                     onChange={(e) => handleStockInputChange(row, e.target.value)}
@@ -1554,7 +1539,6 @@ export default function UpdateInventoryPage() {
                             <input aria-label="Enter number"
                               type="number"
                               min={0}
-                              max={row.totalStock}
                               step={1}
                               value={draftStr}
                               onChange={(e) => handleStockInputChange(row, e.target.value)}
@@ -1735,7 +1719,6 @@ export default function UpdateInventoryPage() {
                                 <input aria-label="Enter number"
                                   type="number"
                                   min={0}
-                                  max={row.totalStock}
                                   step={1}
                                   value={draftStr}
                                   onChange={(e) => handleStockInputChange(row, e.target.value)}
