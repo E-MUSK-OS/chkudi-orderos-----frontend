@@ -173,3 +173,101 @@ export const uploadCurrentStockExcel = async (
     token,
   );
 };
+
+export interface StockCountSession {
+  id: string;
+  ownerId: string;
+  staffUserId: string;
+  staffName?: string;
+  staffEmail?: string;
+  staffRole?: string;
+  warehouseId?: string | null;
+  warehouseName?: string | null;
+  status: "IN_PROGRESS" | "COMPLETED";
+  startedAt: string;
+  completedAt?: string | null;
+  durationSeconds: number;
+  productsCounted: number;
+  totalUnitsCounted: number;
+}
+
+export interface StockCountReportResponse {
+  success: boolean;
+  data: {
+    sessions: StockCountSession[];
+    staffUsers: Array<{ id: string; name: string }>;
+    summary: {
+      totalSessions: number;
+      completedSessions: number;
+      totalProductsCounted: number;
+      totalDurationSeconds: number;
+      avgDurationSeconds: number;
+    };
+  };
+}
+
+export const getActiveCountSession = async (
+  token: string,
+): Promise<{ success: boolean; data: StockCountSession | null }> => {
+  return api.get<{ success: boolean; data: StockCountSession | null }>(
+    "/inventories/count-sessions/active",
+    token,
+  );
+};
+
+export const startCountSession = async (
+  payload: { warehouseId?: string; warehouseName?: string },
+  token: string,
+): Promise<{ success: boolean; message: string; data: StockCountSession }> => {
+  return api.post<{ success: boolean; message: string; data: StockCountSession }>(
+    "/inventories/count-sessions/start",
+    payload,
+    token,
+  );
+};
+
+export const recordCountSessionVariant = async (
+  sessionId: string,
+  payload: { variantId: string; quantity: number },
+  token: string,
+): Promise<{ success: boolean; data: StockCountSession }> => {
+  return api.post<{ success: boolean; data: StockCountSession }>(
+    `/inventories/count-sessions/${sessionId}/record`,
+    payload,
+    token,
+  );
+};
+
+export const completeCountSession = async (
+  sessionId: string,
+  token: string,
+): Promise<{ success: boolean; message: string; data: StockCountSession }> => {
+  return api.post<{ success: boolean; message: string; data: StockCountSession }>(
+    `/inventories/count-sessions/${sessionId}/complete`,
+    {},
+    token,
+  );
+};
+
+export const getStockCountReport = async (
+  params: {
+    startDate?: string;
+    endDate?: string;
+    staffUserId?: string;
+    warehouseId?: string;
+    status?: string;
+  },
+  token: string,
+): Promise<StockCountReportResponse> => {
+  const qs = new URLSearchParams();
+  if (params.startDate) qs.append("startDate", params.startDate);
+  if (params.endDate) qs.append("endDate", params.endDate);
+  if (params.staffUserId) qs.append("staffUserId", params.staffUserId);
+  if (params.warehouseId) qs.append("warehouseId", params.warehouseId);
+  if (params.status) qs.append("status", params.status);
+  const query = qs.toString();
+  return api.get<StockCountReportResponse>(
+    `/inventories/count-sessions/report${query ? `?${query}` : ""}`,
+    token,
+  );
+};

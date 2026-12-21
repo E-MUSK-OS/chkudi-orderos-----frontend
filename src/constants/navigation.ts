@@ -1082,6 +1082,13 @@ export const navItems: NavItem[] = [
         defaultTimeAgo: "Just now",
         keywords: ["custom", "reports", "ledger", "payable", "receivable", "collection", "indirect expense"],
       },
+      {
+        label: "Stock Count Report",
+        href: "/dashboard/report/stock-count",
+        icon: FileSpreadsheet,
+        defaultTimeAgo: "Just now",
+        keywords: ["stock", "count", "inventory", "time", "duration", "user", "report"],
+      },
     ],
   },
   {

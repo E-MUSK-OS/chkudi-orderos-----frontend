@@ -4,16 +4,20 @@ import React, { Fragment, useState, useRef, useEffect, useCallback, useMemo } fr
 import { useRouter } from "next/navigation";
 import {
   Barcode,
+  BarChart3,
   Camera,
   Check,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  Clock,
   Download,
   AlertTriangle,
   Copy,
   Palette,
+  Play,
   Search,
+  Square,
   Trash2,
   Upload,
   Warehouse,
@@ -34,6 +38,14 @@ import {
   useAdjustInventory,
   useUploadCurrentStock,
 } from "@/components/Dashboard/Products/Inventory/hooks/useInventories";
+import {
+  getActiveCountSession,
+  startCountSession,
+  recordCountSessionVariant,
+  completeCountSession,
+  type StockCountSession,
+} from "@/components/Dashboard/Products/Inventory/services/inventory.service";
+import { getCurrentUser } from "@/utils/pagePermissions";
 import type { Inventory } from "@/components/Dashboard/Products/Inventory/types/inventory.types";
 import type { Product } from "@/components/Dashboard/Products/ManageProducts/types/product.types";
 import type { ProductVariant } from "@/components/Dashboard/Products/ManageProducts/types/productVariant.types";
@@ -376,6 +388,82 @@ export default function UpdateInventoryPage() {
   const [addQtyDrafts, setAddQtyDrafts] = useState<Record<string, string>>({});
   const [updatingVariantId, setUpdatingVariantId] = useState<string | null>(null);
   const [doneVariantIds, setDoneVariantIds] = useState<Record<string, boolean>>({});
+  const [activeSession, setActiveSession] = useState<StockCountSession | null>(null);
+  const [sessionBusy, setSessionBusy] = useState(false);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+
+  const currentUser = typeof window !== "undefined" ? getCurrentUser() : null;
+  const isOwnerOrAdmin = currentUser?.role === "SUPERADMIN";
+
+  const formatTimer = (totalSecs: number) => {
+    const hrs = Math.floor(totalSecs / 3600);
+    const mins = Math.floor((totalSecs % 3600) / 60);
+    const secs = totalSecs % 60;
+    return [hrs, mins, secs].map((v) => String(v).padStart(2, "0")).join(":");
+  };
+
+  useEffect(() => {
+    const token = typeof window !== "undefined" ? localStorage.getItem("accessToken") || "" : "";
+    getActiveCountSession(token)
+      .then((res) => {
+        if (res?.data) setActiveSession(res.data);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!activeSession || activeSession.status !== "IN_PROGRESS") {
+      setElapsedSeconds(0);
+      return;
+    }
+    const startMs = new Date(activeSession.startedAt).getTime();
+    const update = () => {
+      setElapsedSeconds(Math.max(0, Math.floor((Date.now() - startMs) / 1000)));
+    };
+    update();
+    const id = setInterval(update, 1000);
+    return () => clearInterval(id);
+  }, [activeSession]);
+
+  const handleStartCounting = async () => {
+    const token = localStorage.getItem("accessToken") || "";
+    const activeWhName =
+      warehouses.find((w) => w.id === effectiveWarehouseId)?.warehouseName || "";
+    try {
+      setSessionBusy(true);
+      const res = await startCountSession(
+        {
+          warehouseId: effectiveWarehouseId || undefined,
+          warehouseName: activeWhName || undefined,
+        },
+        token,
+      );
+      setActiveSession(res.data);
+      toast.success("Stock counting started!");
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to start counting session.");
+    } finally {
+      setSessionBusy(false);
+    }
+  };
+
+  const handleCompleteCounting = async () => {
+    if (!activeSession) return;
+    const token = localStorage.getItem("accessToken") || "";
+    try {
+      setSessionBusy(true);
+      const res = await completeCountSession(activeSession.id, token);
+      const done = res.data;
+      setActiveSession(null);
+      toast.success(
+        `Counting completed! ${done.productsCounted} product(s) in ${formatTimer(done.durationSeconds)}.`,
+      );
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to complete counting session.");
+    } finally {
+      setSessionBusy(false);
+    }
+  };
 
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -729,6 +817,18 @@ export default function UpdateInventoryPage() {
 
     if (delta === 0) {
       setDoneVariantIds((prev) => ({ ...prev, [row.variantId]: true }));
+      if (activeSession) {
+        const token = localStorage.getItem("accessToken") || "";
+        recordCountSessionVariant(
+          activeSession.id,
+          { variantId: row.variantId, quantity: targetStock },
+          token,
+        )
+          .then((res) => {
+            if (res?.data) setActiveSession(res.data);
+          })
+          .catch(() => {});
+      }
       toast.success(`Verified ${row.sku} (Stock: ${row.currentStock})`);
       return;
     }
@@ -761,6 +861,18 @@ export default function UpdateInventoryPage() {
         ...prev,
         [row.variantId]: targetStock,
       }));
+      if (activeSession) {
+        const token = localStorage.getItem("accessToken") || "";
+        recordCountSessionVariant(
+          activeSession.id,
+          { variantId: row.variantId, quantity: targetStock },
+          token,
+        )
+          .then((res) => {
+            if (res?.data) setActiveSession(res.data);
+          })
+          .catch(() => {});
+      }
     } finally {
       setUpdatingVariantId(null);
     }
@@ -888,7 +1000,49 @@ export default function UpdateInventoryPage() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto shrink-0">
+              {activeSession ? (
+                <div className="inline-flex flex-wrap items-center gap-2 rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-500/10 px-3 py-1.5">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 font-mono">
+                    <Clock className="h-3.5 w-3.5 animate-pulse" />
+                    {formatTimer(elapsedSeconds)}
+                  </span>
+                  <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                    ({activeSession.productsCounted} counted)
+                  </span>
+                  <button
+                    type="button"
+                    disabled={sessionBusy}
+                    onClick={handleCompleteCounting}
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white cursor-pointer disabled:opacity-50 transition"
+                  >
+                    <Square className="h-3 w-3 fill-current" />
+                    <span>{sessionBusy ? "Completing..." : "Complete"}</span>
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  disabled={sessionBusy}
+                  onClick={handleStartCounting}
+                  className="inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-4 rounded-2xl bg-[#E8C16D] hover:bg-[#d4af5a] text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-xs cursor-pointer disabled:opacity-50 transition"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  <span>{sessionBusy ? "Starting..." : "Start Counting"}</span>
+                </button>
+              )}
+
+              {isOwnerOrAdmin && (
+                <button
+                  type="button"
+                  onClick={() => router.push("/dashboard/report/stock-count")}
+                  className="inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-3.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer transition"
+                >
+                  <BarChart3 className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                  <span>Count Report</span>
+                </button>
+              )}
+
               <input
                 ref={uploadFileInputRef}
                 type="file"
