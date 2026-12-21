@@ -1,9 +1,10 @@
 "use client";
 
-import { useNotifications } from "../hooks/useNotifications";
+import { useMarkAllNotificationsRead, useNotifications } from "../hooks/useNotifications";
 import { timeAgo } from "@/utils/timeAgo";
-import { Bell, ChevronRight } from "lucide-react";
+import { Bell, CheckCheck, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { toast } from "sonner";
 
 interface Props {
   onClose: () => void;
@@ -11,8 +12,10 @@ interface Props {
 
 export default function NotificationDropdown({ onClose }: Props) {
   const { data, isLoading } = useNotifications();
+  const markAllRead = useMarkAllNotificationsRead();
 
   const notifications = data?.data ?? [];
+  const hasUnread = notifications.some((n) => n.status === "UNREAD");
 
   return (
     <div
@@ -49,9 +52,29 @@ export default function NotificationDropdown({ onClose }: Props) {
           </div>
         </div>
 
-        <span className="rounded-full bg-[#E8C16D]/20 px-2.5 py-0.5 text-xs font-bold text-[#C89B3C] dark:border dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-[#F5C451]">
-          {notifications.length}
-        </span>
+        <div className="flex items-center gap-2">
+          {hasUnread && (
+            <button
+              type="button"
+              disabled={markAllRead.isPending}
+              onClick={() =>
+                markAllRead.mutate(undefined, {
+                  onSuccess: () => toast.success("All notifications marked as read."),
+                  onError: (err: any) =>
+                    toast.error(err?.message || "Failed to mark all notifications as read."),
+                })
+              }
+              className="inline-flex items-center gap-1 rounded-full border border-[#E8C16D]/40 bg-[#E8C16D]/15 px-2.5 py-1 text-[11px] font-bold text-[#E8C16D] hover:bg-[#E8C16D]/25 cursor-pointer disabled:opacity-50 transition"
+              title="Mark all notifications as read"
+            >
+              <CheckCheck size={12} />
+              <span>{markAllRead.isPending ? "Reading..." : "Read All"}</span>
+            </button>
+          )}
+          <span className="rounded-full bg-[#E8C16D]/20 px-2.5 py-0.5 text-xs font-bold text-[#C89B3C] dark:border dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-[#F5C451]">
+            {notifications.length}
+          </span>
+        </div>
       </div>
 
       {/* Body */}

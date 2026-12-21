@@ -123,6 +123,8 @@ export default function UpdateInventoryPage() {
     data: variantsRes,
     isLoading: isLoadingVariants,
     isError: isVariantsError,
+    error: variantsError,
+    refetch: refetchVariants,
   } = useAllProductVariants();
 
   const {
@@ -394,6 +396,7 @@ export default function UpdateInventoryPage() {
 
   const currentUser = typeof window !== "undefined" ? getCurrentUser() : null;
   const isOwnerOrAdmin = currentUser?.role === "SUPERADMIN";
+  const isCountingActive = activeSession?.status === "IN_PROGRESS";
 
   const formatTimer = (totalSecs: number) => {
     const hrs = Math.floor(totalSecs / 3600);
@@ -720,6 +723,10 @@ export default function UpdateInventoryPage() {
   };
 
   const setDraftNumber = (row: InventoryRow, nextVal: number) => {
+    if (!isCountingActive) {
+      toast.error("Please click 'Start Counting' first to update stock.");
+      return;
+    }
     const clamped = Math.max(0, Math.floor(nextVal));
     setStockDrafts((prev) => ({
       ...prev,
@@ -734,6 +741,10 @@ export default function UpdateInventoryPage() {
   };
 
   const handleStockInputChange = (row: InventoryRow, rawValue: string) => {
+    if (!isCountingActive) {
+      toast.error("Please click 'Start Counting' first to update stock.");
+      return;
+    }
     setStockDrafts((prev) => ({
       ...prev,
       [row.variantId]: rawValue,
@@ -741,6 +752,10 @@ export default function UpdateInventoryPage() {
   };
 
   const handleAddToStock = (row: InventoryRow) => {
+    if (!isCountingActive) {
+      toast.error("Please click 'Start Counting' first to update stock.");
+      return;
+    }
     const rawAdd = (addQtyDrafts[row.variantId] ?? "").trim();
     const addNum = Number(rawAdd);
     if (!rawAdd || !Number.isFinite(addNum) || addNum <= 0 || !Number.isInteger(addNum)) {
@@ -769,6 +784,7 @@ export default function UpdateInventoryPage() {
           type="number"
           min={1}
           step={1}
+          disabled={!isCountingActive}
           placeholder="Add qty"
           value={addValue}
           onChange={(e) =>
@@ -785,17 +801,18 @@ export default function UpdateInventoryPage() {
           }}
           className={
             compact
-              ? "h-8 w-20 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F4] dark:bg-[#080B11] px-2 text-center text-xs font-bold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] placeholder:text-slate-400"
-              : "h-10 flex-1 min-w-0 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F4] dark:bg-[#080B11] px-3 text-center text-sm font-bold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] placeholder:text-slate-400"
+              ? "h-8 w-20 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F4] dark:bg-[#080B11] px-2 text-center text-xs font-bold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] placeholder:text-slate-400 disabled:opacity-50 disabled:cursor-not-allowed"
+              : "h-10 flex-1 min-w-0 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F4] dark:bg-[#080B11] px-3 text-center text-sm font-bold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] placeholder:text-slate-400 disabled:opacity-50 disabled:cursor-not-allowed"
           }
         />
         <button
           type="button"
+          disabled={!isCountingActive}
           onClick={() => handleAddToStock(row)}
           className={
             compact
-              ? "h-8 px-2.5 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-xs font-bold text-[#794E03] dark:text-[#E8C16D] hover:bg-[#FFF1CE] cursor-pointer shrink-0 transition"
-              : "h-10 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-xs sm:text-sm font-bold text-[#794E03] dark:text-[#E8C16D] hover:bg-[#FFF1CE] cursor-pointer shrink-0 transition"
+              ? "h-8 px-2.5 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-xs font-bold text-[#794E03] dark:text-[#E8C16D] hover:bg-[#FFF1CE] cursor-pointer shrink-0 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              : "h-10 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-xs sm:text-sm font-bold text-[#794E03] dark:text-[#E8C16D] hover:bg-[#FFF1CE] cursor-pointer shrink-0 transition disabled:opacity-50 disabled:cursor-not-allowed"
           }
         >
           + Add
@@ -805,6 +822,10 @@ export default function UpdateInventoryPage() {
   };
 
   const handleDoneRow = async (row: InventoryRow) => {
+    if (!isCountingActive) {
+      toast.error("Please click 'Start Counting' first to update stock.");
+      return;
+    }
     const rawDraft = getDraftValue(row).trim();
     const targetStock = Number(rawDraft);
 
@@ -1167,9 +1188,30 @@ export default function UpdateInventoryPage() {
             </div>
           </div>
 
+          {!isCountingActive && (
+            <div className="rounded-2xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/80 dark:bg-amber-500/10 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-amber-900 dark:text-amber-300 flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+              <span>
+                Click <strong>Start Counting</strong> above to unlock stock updates.
+              </span>
+            </div>
+          )}
+
           {isVariantsError && (
-            <div className="rounded-2xl border border-red-200 dark:border-red-500/20 bg-red-50/80 dark:bg-red-500/10 p-3.5 text-xs sm:text-sm font-semibold text-red-900 dark:text-red-300">
-              Failed to load product catalog.
+            <div className="rounded-2xl border border-red-200 dark:border-red-500/20 bg-red-50/80 dark:bg-red-500/10 p-3.5 text-xs sm:text-sm font-semibold text-red-900 dark:text-red-300 flex flex-wrap items-center justify-between gap-2">
+              <span>
+                Failed to load product catalog.
+                {variantsError instanceof Error && variantsError.message
+                  ? ` (${variantsError.message})`
+                  : ""}
+              </span>
+              <button
+                type="button"
+                onClick={() => void refetchVariants()}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-red-100 hover:bg-red-200 dark:bg-red-500/20 dark:hover:bg-red-500/30 text-xs font-bold text-red-800 dark:text-red-200 cursor-pointer transition"
+              >
+                Retry
+              </button>
             </div>
           )}
 
@@ -1375,7 +1417,7 @@ export default function UpdateInventoryPage() {
                         <button
                           type="button"
                           onClick={() => handleDoneRow(row)}
-                          disabled={isUpdating}
+                          disabled={!isCountingActive || isUpdating}
                           className={getActionButtonClass(isDone, hasChanged, isUpdating, true)}
                         >
                           <Check className="h-4 w-4" />
@@ -1559,7 +1601,7 @@ export default function UpdateInventoryPage() {
                               <button
                                 type="button"
                                 onClick={() => handleDoneRow(row)}
-                                disabled={isUpdating}
+                                disabled={!isCountingActive || isUpdating}
                                 className={getActionButtonClass(isDone, hasChanged, isUpdating, false)}
                               >
                                 <Check className="h-3.5 w-3.5" />
@@ -1787,7 +1829,7 @@ export default function UpdateInventoryPage() {
                       <button
                         type="button"
                         onClick={() => handleDoneRow(row)}
-                        disabled={isUpdating}
+                        disabled={!isCountingActive || isUpdating}
                         className={getActionButtonClass(isDone, hasChanged, isUpdating, true)}
                       >
                         <Check className="h-4 w-4" />
@@ -1978,7 +2020,7 @@ export default function UpdateInventoryPage() {
                               <button
                                 type="button"
                                 onClick={() => handleDoneRow(row)}
-                                disabled={isUpdating}
+                                disabled={!isCountingActive || isUpdating}
                                 className={getActionButtonClass(isDone, hasChanged, isUpdating, false)}
                               >
                                 <Check className="h-3.5 w-3.5" />
