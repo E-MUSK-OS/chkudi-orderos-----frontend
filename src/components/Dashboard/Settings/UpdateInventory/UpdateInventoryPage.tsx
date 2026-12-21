@@ -373,6 +373,7 @@ export default function UpdateInventoryPage() {
   const [scannedVariantIds, setScannedVariantIds] = useState<string[]>([]);
   const [highlightedVariantIds, setHighlightedVariantIds] = useState<string[]>([]);
   const [stockDrafts, setStockDrafts] = useState<Record<string, string>>({});
+  const [addQtyDrafts, setAddQtyDrafts] = useState<Record<string, string>>({});
   const [updatingVariantId, setUpdatingVariantId] = useState<string | null>(null);
   const [doneVariantIds, setDoneVariantIds] = useState<Record<string, boolean>>({});
 
@@ -649,6 +650,70 @@ export default function UpdateInventoryPage() {
       ...prev,
       [row.variantId]: rawValue,
     }));
+  };
+
+  const handleAddToStock = (row: InventoryRow) => {
+    const rawAdd = (addQtyDrafts[row.variantId] ?? "").trim();
+    const addNum = Number(rawAdd);
+    if (!rawAdd || !Number.isFinite(addNum) || addNum <= 0 || !Number.isInteger(addNum)) {
+      toast.error("Please enter a valid positive whole number to add.");
+      return;
+    }
+    const currentDraft = Number(getDraftValue(row));
+    const baseStock =
+      Number.isFinite(currentDraft) && currentDraft >= 0
+        ? Math.floor(currentDraft)
+        : row.currentStock;
+    setDraftNumber(row, baseStock + addNum);
+    setAddQtyDrafts((prev) => {
+      const copy = { ...prev };
+      delete copy[row.variantId];
+      return copy;
+    });
+  };
+
+  const renderAddStockControl = (row: InventoryRow, compact: boolean) => {
+    const addValue = addQtyDrafts[row.variantId] ?? "";
+    return (
+      <div className={compact ? "inline-flex items-center gap-1.5" : "flex items-center gap-2"}>
+        <input
+          aria-label="Add stock quantity"
+          type="number"
+          min={1}
+          step={1}
+          placeholder="Add qty"
+          value={addValue}
+          onChange={(e) =>
+            setAddQtyDrafts((prev) => ({
+              ...prev,
+              [row.variantId]: e.target.value,
+            }))
+          }
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              handleAddToStock(row);
+            }
+          }}
+          className={
+            compact
+              ? "h-8 w-20 rounded-xl border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F4] dark:bg-[#080B11] px-2 text-center text-xs font-bold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] placeholder:text-slate-400"
+              : "h-10 flex-1 min-w-0 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F4] dark:bg-[#080B11] px-3 text-center text-sm font-bold text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D] placeholder:text-slate-400"
+          }
+        />
+        <button
+          type="button"
+          onClick={() => handleAddToStock(row)}
+          className={
+            compact
+              ? "h-8 px-2.5 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-xs font-bold text-[#794E03] dark:text-[#E8C16D] hover:bg-[#FFF1CE] cursor-pointer shrink-0 transition"
+              : "h-10 px-4 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-xs sm:text-sm font-bold text-[#794E03] dark:text-[#E8C16D] hover:bg-[#FFF1CE] cursor-pointer shrink-0 transition"
+          }
+        >
+          + Add
+        </button>
+      </div>
+    );
   };
 
   const handleDoneRow = async (row: InventoryRow) => {
@@ -1149,6 +1214,9 @@ export default function UpdateInventoryPage() {
                           </div>
                         </div>
 
+                        {/* Add to Stock quick box */}
+                        {renderAddStockControl(row, false)}
+
                         {/* Row 2: Done Button */}
                         <button
                           type="button"
@@ -1330,6 +1398,7 @@ export default function UpdateInventoryPage() {
                                     (was {row.currentStock})
                                   </span>
                                 )}
+                                {renderAddStockControl(row, true)}
                               </div>
                             </td>
                             <td className="px-4 py-3 text-left">
@@ -1557,6 +1626,9 @@ export default function UpdateInventoryPage() {
                         </div>
                       </div>
 
+                      {/* Add to Stock quick box */}
+                      {renderAddStockControl(row, false)}
+
                       {/* Row 2: Done Button */}
                       <button
                         type="button"
@@ -1743,6 +1815,7 @@ export default function UpdateInventoryPage() {
                                   (was {row.currentStock})
                                 </span>
                               )}
+                              {renderAddStockControl(row, true)}
                             </div>
                           </td>
 
