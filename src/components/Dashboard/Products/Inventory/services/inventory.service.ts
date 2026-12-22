@@ -49,6 +49,20 @@ export const getInventories = async (
   );
 };
 
+export async function getAllWarehouseInventories(warehouseId: string, token: string) {
+  const load = (page: number) => getInventories({ warehouseId, page, limit: 1000 }, token);
+  const first = await load(1);
+  const rows = [...first.data];
+  for (let page = 2; page <= first.pagination.totalPages; page++) {
+    const next = await load(page);
+    rows.push(...next.data);
+  }
+  if (rows.length !== first.pagination.total || new Set(rows.map((row) => row.id)).size !== rows.length) {
+    throw new Error("Incomplete inventory results. Please retry.");
+  }
+  return rows;
+}
+
 // ==================================================================================
 // =========================== GET INVENTORY BY ID ==================================
 // ==================================================================================
@@ -174,7 +188,32 @@ export const uploadCurrentStockExcel = async (
   );
 };
 
+export interface VariantTiming {
+  variantId: string;
+  sku: string;
+  quantity: number;
+  startedAt: string;
+  endedAt: string;
+  durationMs: number;
+}
+
+export function skuTotals(timings: VariantTiming[] = []) {
+  const totals = new Map<string, VariantTiming>();
+  for (const entry of timings) {
+    const previous = totals.get(entry.variantId);
+    totals.set(entry.variantId, {
+      ...entry,
+      startedAt: previous?.startedAt ?? entry.startedAt,
+      durationMs: (previous?.durationMs ?? 0) + entry.durationMs,
+    });
+  }
+  return totals;
+}
+
 export interface StockCountSession {
+  variantTimings?: VariantTiming[];
+  countedVariantIds?: string[];
+  updatedAt?: string;
   id: string;
   ownerId: string;
   staffUserId: string;

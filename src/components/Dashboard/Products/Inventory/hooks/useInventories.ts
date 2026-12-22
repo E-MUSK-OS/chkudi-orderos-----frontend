@@ -3,6 +3,7 @@ import { toast } from "sonner";
 
 import {
   getInventories,
+  getAllWarehouseInventories,
   getInventoryById,
   updateInventory,
   adjustInventory,
@@ -48,6 +49,12 @@ export const inventoryKeys = {
 // ==================================================================================
 // ============================== GET INVENTORIES ===================================
 // ==================================================================================
+
+export const useWarehouseStock = (warehouseId: string) => useQuery({
+  queryKey: [...inventoryKeys.lists(), "warehouse-stock", warehouseId],
+  queryFn: () => getAllWarehouseInventories(warehouseId, getToken()),
+  enabled: !!warehouseId,
+});
 
 export const useInventories = (filters: InventoryFilters) => {
   return useQuery({
@@ -220,12 +227,26 @@ export const useUploadCurrentStock = () => {
     mutationFn: ({ file, warehouseId }) =>
       uploadCurrentStockExcel(file, warehouseId, getToken()),
 
-    onSuccess: (response) => {
-      toast.success(response.message);
-
-      queryClient.invalidateQueries({
-        queryKey: ["inventories"],
-      });
+    onSuccess: async (response) => {
+      const { updatedCount, matchedVariantsCount } = response.data;
+      if (!updatedCount) {
+        toast.error("No stock was updated. Check the SKU, Current Stock and warehouse.");
+        return;
+      }
+      try {
+        await queryClient.invalidateQueries(
+          { queryKey: inventoryKeys.all },
+          { throwOnError: true },
+        );
+      } catch {
+        toast.warning("Stock was saved, but inventory could not refresh. Retry loading the page.");
+        return;
+      }
+      if (updatedCount < matchedVariantsCount) {
+        toast.warning(`Updated ${updatedCount} of ${matchedVariantsCount} matched variants in this warehouse.`);
+      } else {
+        toast.success(response.message);
+      }
     },
 
     onError: (error) => {

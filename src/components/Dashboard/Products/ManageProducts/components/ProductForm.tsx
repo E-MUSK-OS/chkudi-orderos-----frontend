@@ -186,7 +186,7 @@ export default function ProductForm({
     watch,
     setValue,
     getValues,
-    formState: { errors },
+    formState: { errors, defaultValues: initialValues },
   } = form;
 
   const createProductMutation = useCreateProduct();
@@ -474,6 +474,15 @@ export default function ProductForm({
         ...(Array.isArray(variantsResponse?.data) ? variantsResponse.data : []),
       ];
 
+      const normalize = (value = "") => value.trim().toLowerCase();
+      const longestFirst = (a: string, b: string) => b.length - a.length;
+      const originalColors = (initialValues?.colors || []).map(normalize).filter(Boolean).sort(longestFirst);
+      const originalSizes = (initialValues?.sizeList || "").split(",").map(normalize).filter(Boolean).sort(longestFirst);
+      const selectedColors = new Set(colorParts.map(normalize));
+      const selectedSizes = new Set(sizeParts.map(normalize));
+      const prefix = normalize(activeProd?.masterSku || masterSku) + "-";
+      const matches = (text: string, option: string) => text === option || text.startsWith(option + "-");
+
       allVars.forEach((v) => {
         if (!v?.variantSku) return;
         const rawSku = String(v.variantSku).trim();
@@ -492,32 +501,15 @@ export default function ProductForm({
               (a.productAttribute?.attributeName || a.attributeName || "").toLowerCase().trim()
             )
           );
-          let col = colAttr?.attributeValue?.trim() || "";
-          let sz = szAttr?.attributeValue?.trim() || "";
+          const suffix = normalize(rawSku).startsWith(prefix) ? normalize(rawSku).slice(prefix.length) : "";
+          const col = colAttr?.attributeValue?.trim() || originalColors.find((c) => matches(suffix, c)) || "";
+          const color = normalize(col);
+          const rest = color && matches(suffix, color) ? suffix.slice(color.length + 1) : suffix;
+          const sz = szAttr?.attributeValue?.trim() || originalSizes.find((s) => matches(rest, s)) || "";
+          const size = normalize(sz);
 
-          if (!col || !sz) {
-            if (masterSku && rawSku.startsWith(masterSku + "-")) {
-              const remainder = rawSku.slice(masterSku.length + 1);
-              const parts = remainder.split("-");
-              if (parts.length >= 2) {
-                if (!col) col = parts[0];
-                if (!sz) sz = parts[1];
-              }
-            }
-          }
-
-          const productColors = Array.isArray(product?.colors) ? product.colors : [];
-          const isFromProductColor = productColors.length === 0 || productColors.some((pc: string) => pc.toLowerCase() === col.toLowerCase());
-
-          // If this variant belongs to a product color and its size was removed from sizeParts:
-          if (sz && sizeParts.length > 0 && isFromProductColor && !sizeParts.some((sp) => sp.toLowerCase() === sz.toLowerCase())) {
-            return;
-          }
-
-          // If this variant's color was a product color, but that color was removed from colorParts:
-          if (col && isFromProductColor && colorParts.length > 0 && !colorParts.some((cp) => cp.toLowerCase() === col.toLowerCase())) {
-            return;
-          }
+          if (originalColors.includes(color) && !selectedColors.has(color)) return;
+          if (originalSizes.includes(size) && !selectedSizes.has(size)) return;
 
           list.push({
             id: v.id,
@@ -530,7 +522,7 @@ export default function ProductForm({
     }
 
     return list;
-  }, [watchedColors, watchedSizeList, watchedMasterSku, watchedAttributes, mode, singleProductResponse, product, variantsResponse]);
+  }, [watchedColors, watchedSizeList, watchedMasterSku, watchedAttributes, mode, singleProductResponse, product, variantsResponse, initialValues]);
 
   // Load existing variant pricing into variantPricing state in edit mode
   useEffect(() => {

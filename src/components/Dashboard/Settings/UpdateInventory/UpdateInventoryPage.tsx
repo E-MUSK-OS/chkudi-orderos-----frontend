@@ -34,11 +34,12 @@ import MobileCameraScanner from "@/components/Dashboard/vms/Scans/TrackingIdScan
 import { useWarehouses } from "@/components/Dashboard/Warehouse/hooks/useWarehouse";
 import { useAllProductVariants } from "@/components/Dashboard/Products/ManageProducts/hooks/useProductVariants";
 import {
-  useInventories,
+  useWarehouseStock,
   useAdjustInventory,
   useUploadCurrentStock,
 } from "@/components/Dashboard/Products/Inventory/hooks/useInventories";
 import {
+  skuTotals,
   getActiveCountSession,
   startCountSession,
   recordCountSessionVariant,
@@ -93,7 +94,7 @@ const isMobileDevice = () => {
 export default function UpdateInventoryPage() {
   const router = useRouter();
 
-  const { data: warehouseRes } = useWarehouses();
+  const { data: warehouseRes, isLoading: loadingWarehouses, refetch: reloadWarehouses } = useWarehouses();
 
   const warehouses = useMemo(() => {
     const list = Array.isArray(warehouseRes?.data) ? warehouseRes.data : [];
@@ -129,12 +130,12 @@ export default function UpdateInventoryPage() {
 
   const {
     data: inventoriesRes,
-    isLoading: isLoadingInventories,
-  } = useInventories({
-    page: 1,
-    limit: 1000,
-    warehouseId: effectiveWarehouseId || undefined,
-  });
+    isLoading: loadingStock,
+    isError: stockError,
+    refetch: reloadStock,
+  } = useWarehouseStock(effectiveWarehouseId);
+  const isLoadingInventories = loadingWarehouses || loadingStock;
+  const stockUnavailable = stockError || (!loadingWarehouses && !effectiveWarehouseId);
 
   const adjustInventoryMutation = useAdjustInventory();
   const uploadCurrentStockMutation = useUploadCurrentStock();
@@ -146,14 +147,6 @@ export default function UpdateInventoryPage() {
         ? (variantsRes.data as VariantWithProduct[])
         : [],
     [variantsRes]
-  );
-
-  const inventories: Inventory[] = useMemo(
-    () =>
-      Array.isArray(inventoriesRes?.data)
-        ? (inventoriesRes.data as Inventory[])
-        : [],
-    [inventoriesRes]
   );
 
   // Instant stock overrides applied right after an adjustment, before the
@@ -176,7 +169,7 @@ export default function UpdateInventoryPage() {
   // Map productVariantId -> inventory record for the active/selected warehouse
   const inventoryByVariantId = useMemo(() => {
     const map = new Map<string, Inventory>();
-    for (const inv of inventories) {
+    for (const inv of inventoriesRes ?? []) {
       const vid = inv.productVariant?.id;
       if (!vid) continue;
       if (effectiveWarehouseId && inv.warehouse?.id && inv.warehouse.id !== effectiveWarehouseId) {
@@ -187,11 +180,12 @@ export default function UpdateInventoryPage() {
       }
     }
     return map;
-  }, [inventories, effectiveWarehouseId]);
+  }, [inventoriesRes, effectiveWarehouseId]);
 
   // Build lookup map of product variants with live stock
   const rowByVariantId = useMemo(() => {
     const map = new Map<string, InventoryRow>();
+    if (!inventoriesRes || stockUnavailable) return map;
     for (const variant of variants) {
       const inv = inventoryByVariantId.get(variant.id);
       const colorVal = getColorValue(variant, variant.product) || "--";
@@ -218,7 +212,7 @@ export default function UpdateInventoryPage() {
       });
     }
     return map;
-  }, [variants, inventoryByVariantId, stockOverrides]);
+  }, [variants, inventoriesRes, stockUnavailable, inventoryByVariantId, stockOverrides]);
 
   // Group all variants by Master SKU / productId
   const variantsByMasterKey = useMemo(() => {
@@ -237,7 +231,7 @@ export default function UpdateInventoryPage() {
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+    if (!file || !effectiveWarehouseId) return;
 
     const resetInput = () => {
       if (uploadFileInputRef.current) {
@@ -389,7 +383,6 @@ export default function UpdateInventoryPage() {
   const [stockDrafts, setStockDrafts] = useState<Record<string, string>>({});
   const [addQtyDrafts, setAddQtyDrafts] = useState<Record<string, string>>({});
   const [updatingVariantId, setUpdatingVariantId] = useState<string | null>(null);
-  const [doneVariantIds, setDoneVariantIds] = useState<Record<string, boolean>>({});
   const [activeSession, setActiveSession] = useState<StockCountSession | null>(null);
   const [sessionBusy, setSessionBusy] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
@@ -427,6 +420,29 @@ export default function UpdateInventoryPage() {
     const id = setInterval(update, 1000);
     return () => clearInterval(id);
   }, [activeSession]);
+
+  const timings = activeSession?.variantTimings;
+  const totals = useMemo(() => skuTotals(timings), [timings]);
+  const doneIds = useMemo(() => new Set(activeSession?.countedVariantIds), [activeSession]);
+  const lastDone = timings?.[timings.length - 1];
+  const lastDoneAt = lastDone?.endedAt ?? (doneIds.size ? activeSession?.updatedAt : undefined);
+  const previousSeconds = lastDoneAt && activeSession
+    ? Math.floor((Date.parse(lastDoneAt) - Date.parse(activeSession.startedAt)) / 1000)
+    : 0;
+
+  const isRowCounted = (row: InventoryRow) => {
+    const entry = totals.get(row.variantId);
+    return doneIds.has(row.variantId) && (!entry || entry.quantity === row.currentStock);
+  };
+
+  const renderSkuTime = (variantId: string) => {
+    const entry = totals.get(variantId);
+    return entry && (
+      <span className="block text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-300">
+        Count time {formatTimer(Math.round(entry.durationMs / 1000))}
+      </span>
+    );
+  };
 
   const handleStartCounting = async () => {
     const token = localStorage.getItem("accessToken") || "";
@@ -732,12 +748,7 @@ export default function UpdateInventoryPage() {
       ...prev,
       [row.variantId]: String(clamped),
     }));
-    setDoneVariantIds((prev) => {
-      if (!prev[row.variantId]) return prev;
-      const copy = { ...prev };
-      delete copy[row.variantId];
-      return copy;
-    });
+
   };
 
   const handleStockInputChange = (row: InventoryRow, rawValue: string) => {
@@ -836,63 +847,40 @@ export default function UpdateInventoryPage() {
 
     const delta = targetStock - row.currentStock;
 
-    if (delta === 0) {
-      setDoneVariantIds((prev) => ({ ...prev, [row.variantId]: true }));
-      if (activeSession) {
-        const token = localStorage.getItem("accessToken") || "";
-        recordCountSessionVariant(
-          activeSession.id,
-          { variantId: row.variantId, quantity: targetStock },
-          token,
-        )
-          .then((res) => {
-            if (res?.data) setActiveSession(res.data);
-          })
-          .catch(() => {});
-      }
-      toast.success(`Verified ${row.sku} (Stock: ${row.currentStock})`);
-      return;
-    }
-
-    if (!row.inventoryId) {
-      toast.error(
-        `No inventory record exists yet for ${row.sku}. Open Edit or Inventory page to initialize it.`
-      );
+    if (!activeSession || updatingVariantId || sessionBusy) return;
+    if (delta !== 0 && !row.inventoryId) {
+      toast.error(`No inventory record exists yet for ${row.sku}. Open Edit or Inventory page to initialize it.`);
       return;
     }
 
     setUpdatingVariantId(row.variantId);
     try {
-      await adjustInventoryMutation.mutateAsync({
-        id: row.inventoryId,
-        payload: {
-          quantity: Math.abs(delta),
-          adjustmentType: delta > 0 ? "IN" : "OUT",
-          reason: "Updated from Update Inventory page",
-        },
-      });
-      setDoneVariantIds((prev) => ({ ...prev, [row.variantId]: true }));
-      setStockDrafts((prev) => {
-        const copy = { ...prev };
-        delete copy[row.variantId];
-        return copy;
-      });
-      // Show the new stock immediately, before the refetch lands
-      setStockOverrides((prev) => ({
-        ...prev,
-        [row.variantId]: targetStock,
-      }));
-      if (activeSession) {
-        const token = localStorage.getItem("accessToken") || "";
-        recordCountSessionVariant(
+      if (delta !== 0 && row.inventoryId) {
+        await adjustInventoryMutation.mutateAsync({
+          id: row.inventoryId,
+          payload: {
+            quantity: Math.abs(delta),
+            adjustmentType: delta > 0 ? "IN" : "OUT",
+            reason: "Updated from Update Inventory page",
+          },
+        });
+        setStockDrafts((prev) => {
+          const copy = { ...prev };
+          delete copy[row.variantId];
+          return copy;
+        });
+        setStockOverrides((prev) => ({ ...prev, [row.variantId]: targetStock }));
+      }
+      try {
+        const res = await recordCountSessionVariant(
           activeSession.id,
           { variantId: row.variantId, quantity: targetStock },
-          token,
-        )
-          .then((res) => {
-            if (res?.data) setActiveSession(res.data);
-          })
-          .catch(() => {});
+          localStorage.getItem("accessToken") || "",
+        );
+        setActiveSession(res.data);
+        if (delta === 0) toast.success(`Verified ${row.sku} (Stock: ${row.currentStock})`);
+      } catch {
+        toast.error("Count time could not be confirmed. Press Done again to retry.");
       }
     } finally {
       setUpdatingVariantId(null);
@@ -1026,14 +1014,17 @@ export default function UpdateInventoryPage() {
                 <div className="inline-flex flex-wrap items-center gap-2 rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-500/10 px-3 py-1.5">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 font-mono">
                     <Clock className="h-3.5 w-3.5 animate-pulse" />
-                    {formatTimer(elapsedSeconds)}
+                    Total {formatTimer(elapsedSeconds)}
+                  </span>
+                  <span className="font-mono text-xs font-bold" title="Time since Start Counting or the last Done">
+                    SKU {formatTimer(Math.max(0, elapsedSeconds - previousSeconds))}
                   </span>
                   <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                     ({activeSession.productsCounted} counted)
                   </span>
                   <button
                     type="button"
-                    disabled={sessionBusy}
+                    disabled={sessionBusy || !!updatingVariantId}
                     onClick={handleCompleteCounting}
                     className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white cursor-pointer disabled:opacity-50 transition"
                   >
@@ -1076,8 +1067,7 @@ export default function UpdateInventoryPage() {
                 type="button"
                 onClick={() => uploadFileInputRef.current?.click()}
                 disabled={
-                  isLoadingVariants ||
-                  isLoadingInventories ||
+                  isLoading || stockUnavailable || isVariantsError ||
                   uploadCurrentStockMutation.isPending
                 }
                 className="inline-flex w-full sm:w-auto h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-4 py-2 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs disabled:opacity-50 whitespace-nowrap"
@@ -1092,7 +1082,7 @@ export default function UpdateInventoryPage() {
               <button
                 type="button"
                 onClick={handleDownloadInventoryExcel}
-                disabled={isLoadingVariants || isLoadingInventories}
+                disabled={isLoading || stockUnavailable || isVariantsError || uploadCurrentStockMutation.isPending}
                 className="inline-flex w-full sm:w-auto h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] px-4 py-2 text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] transition-all hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 cursor-pointer shadow-xs disabled:opacity-50 whitespace-nowrap"
                 title="Download all product inventory details as Excel"
               >
@@ -1108,7 +1098,6 @@ export default function UpdateInventoryPage() {
                     onChange={(val) => {
                       setSelectedWarehouseId(val);
                       setStockDrafts({});
-                      setDoneVariantIds({});
                     }}
                     options={warehouseOptions}
                     placeholder="Select Warehouse"
@@ -1197,17 +1186,21 @@ export default function UpdateInventoryPage() {
             </div>
           )}
 
-          {isVariantsError && (
+          {(isVariantsError || stockUnavailable) && (
             <div className="rounded-2xl border border-red-200 dark:border-red-500/20 bg-red-50/80 dark:bg-red-500/10 p-3.5 text-xs sm:text-sm font-semibold text-red-900 dark:text-red-300 flex flex-wrap items-center justify-between gap-2">
               <span>
-                Failed to load product catalog.
+                {isVariantsError ? "Failed to load product catalog." : "Could not load warehouse stock."}
                 {variantsError instanceof Error && variantsError.message
                   ? ` (${variantsError.message})`
                   : ""}
               </span>
               <button
                 type="button"
-                onClick={() => void refetchVariants()}
+                onClick={() => {
+                  if (isVariantsError) void refetchVariants();
+                  if (!effectiveWarehouseId) void reloadWarehouses();
+                  else if (stockError) void reloadStock();
+                }}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-red-100 hover:bg-red-200 dark:bg-red-500/20 dark:hover:bg-red-500/30 text-xs font-bold text-red-800 dark:text-red-200 cursor-pointer transition"
               >
                 Retry
@@ -1259,7 +1252,6 @@ export default function UpdateInventoryPage() {
                   setHighlightedVariantIds([]);
                   setSelectedSizeKey("");
                   setStockDrafts({});
-                  setDoneVariantIds({});
                   setFeedback(null);
                   setScanInput("");
                   lastAutoMatchedRef.current = "";
@@ -1279,7 +1271,7 @@ export default function UpdateInventoryPage() {
               </div>
             ) : paginatedCatalogRows.length === 0 ? (
               <div className="p-8 sm:p-12 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                No matching products found.
+                {stockUnavailable ? "Stock unavailable. Retry loading above." : "No matching products found."}
               </div>
             ) : (
               <>
@@ -1291,7 +1283,7 @@ export default function UpdateInventoryPage() {
                     const hasChanged =
                       Number.isFinite(draftNum) && draftNum !== row.currentStock;
                     const isUpdating = updatingVariantId === row.variantId;
-                    const isDone = !!doneVariantIds[row.variantId];
+                    const isDone = isRowCounted(row);
 
                     return (
                       <div key={row.variantId} className="p-4 space-y-3">
@@ -1310,6 +1302,7 @@ export default function UpdateInventoryPage() {
                           >
                             {row.sku}
                           </button>
+                          {renderSkuTime(row.variantId)}
                           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs text-slate-500 dark:text-slate-400">
                             <span className="inline-flex items-center gap-1">
                               <span>ASIN: {row.asin}</span>
@@ -1417,7 +1410,7 @@ export default function UpdateInventoryPage() {
                         <button
                           type="button"
                           onClick={() => handleDoneRow(row)}
-                          disabled={!isCountingActive || isUpdating}
+                          disabled={!isCountingActive || sessionBusy || !!updatingVariantId || (isDone && !hasChanged)}
                           className={getActionButtonClass(isDone, hasChanged, isUpdating, true)}
                         >
                           <Check className="h-4 w-4" />
@@ -1466,7 +1459,7 @@ export default function UpdateInventoryPage() {
                         const hasChanged =
                           Number.isFinite(draftNum) && draftNum !== row.currentStock;
                         const isUpdating = updatingVariantId === row.variantId;
-                        const isDone = !!doneVariantIds[row.variantId];
+                        const isDone = isRowCounted(row);
 
                         return (
                           <tr
@@ -1496,6 +1489,7 @@ export default function UpdateInventoryPage() {
                               >
                                 {row.sku}
                               </button>
+                              {renderSkuTime(row.variantId)}
                             </td>
                             <td className="px-4 py-3 text-left font-semibold text-[#0A0E1A] dark:text-white border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
                               <div className="space-y-1">
@@ -1601,7 +1595,7 @@ export default function UpdateInventoryPage() {
                               <button
                                 type="button"
                                 onClick={() => handleDoneRow(row)}
-                                disabled={!isCountingActive || isUpdating}
+                                disabled={!isCountingActive || sessionBusy || !!updatingVariantId || (isDone && !hasChanged)}
                                 className={getActionButtonClass(isDone, hasChanged, isUpdating, false)}
                               >
                                 <Check className="h-3.5 w-3.5" />
@@ -1691,7 +1685,7 @@ export default function UpdateInventoryPage() {
                   const hasChanged =
                     Number.isFinite(draftNum) && draftNum !== row.currentStock;
                   const isUpdating = updatingVariantId === row.variantId;
-                  const isDone = !!doneVariantIds[row.variantId];
+                  const isDone = isRowCounted(row);
 
                   return (
                     <div
@@ -1728,6 +1722,7 @@ export default function UpdateInventoryPage() {
                         >
                           {row.sku}
                         </button>
+                        {renderSkuTime(row.variantId)}
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs text-slate-500 dark:text-slate-400">
                           <span className="inline-flex items-center gap-1">
                             <span>ASIN: {row.asin}</span>
@@ -1829,7 +1824,7 @@ export default function UpdateInventoryPage() {
                       <button
                         type="button"
                         onClick={() => handleDoneRow(row)}
-                        disabled={!isCountingActive || isUpdating}
+                        disabled={!isCountingActive || sessionBusy || !!updatingVariantId || (isDone && !hasChanged)}
                         className={getActionButtonClass(isDone, hasChanged, isUpdating, true)}
                       >
                         <Check className="h-4 w-4" />
@@ -1867,7 +1862,7 @@ export default function UpdateInventoryPage() {
                       const hasChanged =
                         Number.isFinite(draftNum) && draftNum !== row.currentStock;
                       const isUpdating = updatingVariantId === row.variantId;
-                      const isDone = !!doneVariantIds[row.variantId];
+                      const isDone = isRowCounted(row);
 
                       return (
                         <tr
@@ -1950,6 +1945,7 @@ export default function UpdateInventoryPage() {
                             >
                               {row.sku}
                             </button>
+                            {renderSkuTime(row.variantId)}
                           </td>
 
                           <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
@@ -2020,7 +2016,7 @@ export default function UpdateInventoryPage() {
                               <button
                                 type="button"
                                 onClick={() => handleDoneRow(row)}
-                                disabled={!isCountingActive || isUpdating}
+                                disabled={!isCountingActive || sessionBusy || !!updatingVariantId || (isDone && !hasChanged)}
                                 className={getActionButtonClass(isDone, hasChanged, isUpdating, false)}
                               >
                                 <Check className="h-3.5 w-3.5" />

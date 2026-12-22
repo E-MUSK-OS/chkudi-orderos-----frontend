@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  ChevronDown,
   Clock,
   Download,
   PackageCheck,
@@ -20,6 +21,7 @@ import Pagination from "@/components/ui/Pagination";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import {
   getStockCountReport,
+  skuTotals,
   type StockCountSession,
 } from "@/components/Dashboard/Products/Inventory/services/inventory.service";
 
@@ -47,6 +49,88 @@ function formatDateTime(iso?: string | null) {
   });
 }
 
+function SessionTime({ value }: { value?: string | null }) {
+  if (!value) return <span className="text-slate-400">—</span>;
+  const date = new Date(value);
+  return (
+    <time dateTime={value} className="block whitespace-nowrap tabular-nums">
+      <span className="block font-semibold text-slate-800 dark:text-slate-100">{format(date, "hh:mm:ss a")}</span>
+      <span className="text-[11px] text-slate-500 dark:text-slate-400">{format(date, "dd MMM yyyy")}</span>
+    </time>
+  );
+}
+
+function SkuTimes({ session }: { session: StockCountSession }) {
+  const entries = Array.from(skuTotals(session.variantTimings).values());
+  if (!entries.length) return null;
+  const longest = entries.reduce((max, row) => Math.max(max, row.durationMs), 1);
+  const day = format(new Date(session.startedAt), "dd MMM yyyy");
+  const showDates = entries.some(({ startedAt, endedAt }) =>
+    [startedAt, endedAt].some((value) => format(new Date(value), "dd MMM yyyy") !== day)
+  );
+
+  return (
+    <section aria-label="SKU times" className="overflow-hidden rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm dark:border-white/10 dark:bg-[#101828] dark:text-slate-200">
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 px-3 py-3 lg:px-5 dark:border-white/10">
+        <Timer aria-hidden="true" className="size-4 text-[#996611] dark:text-[#E8C16D]" />
+        <h3 className="text-sm font-bold text-slate-900 dark:text-white">SKU breakdown</h3>
+        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold dark:bg-white/10">{entries.length}</span>
+        {!showDates && <span className="ml-auto text-xs text-slate-500 dark:text-slate-400">{day}</span>}
+      </div>
+      <div className="lg:max-h-80 lg:overflow-auto custom-scrollbar">
+        <table aria-label="SKU count times" className="block w-full text-left text-xs tabular-nums lg:table lg:table-fixed">
+          <thead className="sticky top-0 hidden bg-slate-50 text-slate-600 lg:table-header-group dark:bg-[#1B2536] dark:text-slate-300">
+            <tr>
+              <th scope="col" className="w-[36%] px-5 py-2.5">SKU</th>
+              <th scope="col" className="w-[10%] px-3 py-2.5 text-right">Qty</th>
+              <th scope="col" className="w-[17%] px-3 py-2.5 text-center">Start Time</th>
+              <th scope="col" className="w-[17%] px-3 py-2.5 text-center">End Time</th>
+              <th scope="col" className="px-5 py-2.5 text-right">Total Time</th>
+            </tr>
+          </thead>
+          <tbody className="block divide-y divide-slate-100 lg:table-row-group dark:divide-white/10">
+            {entries.map((entry) => (
+              <tr key={entry.variantId} className="grid grid-cols-3 gap-y-3 p-3 lg:table-row hover:bg-slate-50/70 dark:hover:bg-white/[0.03]">
+                <th scope="row" className="col-span-2 break-words font-semibold text-slate-900 lg:px-5 lg:py-3 lg:text-[13px] dark:text-slate-100">
+                  {entry.sku}
+                </th>
+                <td className="text-right font-bold lg:px-3 lg:py-3">
+                  <span className="mr-1 font-normal text-slate-500 lg:hidden dark:text-slate-400">Qty</span>
+                  {entry.quantity}
+                </td>
+                {[entry.startedAt, entry.endedAt].map((value, index) => (
+                  <td key={index} className="lg:px-3 lg:py-3 lg:text-center">
+                    <span className="mb-1 block text-[11px] text-slate-500 lg:hidden dark:text-slate-400">{index ? "End Time" : "Start Time"}</span>
+                    {showDates ? <SessionTime value={value} /> : (
+                      <time dateTime={value}>{format(new Date(value), "hh:mm:ss a")}</time>
+                    )}
+                  </td>
+                ))}
+                <td className="text-right lg:px-5 lg:py-3">
+                  <span className="mb-1 block text-[11px] text-slate-500 lg:hidden dark:text-slate-400">Total Time</span>
+                  <div className="flex items-center justify-end gap-3">
+                    <div aria-hidden="true" className="hidden h-1.5 w-1/2 overflow-hidden rounded-full bg-slate-100 lg:block dark:bg-white/10">
+                      <div className="h-full rounded-full bg-teal-500" style={{ width: `${100 * entry.durationMs / longest}%` }} />
+                    </div>
+                    <span className="min-w-12 font-bold text-teal-700 dark:text-teal-300">
+                      {formatDurationHuman(Math.round(entry.durationMs / 1000))}
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {entries.length < (session.variantTimings?.length ?? 0) && (
+        <p className="border-t border-slate-200 px-4 py-2 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+          Recounted SKUs show the first start, last end and latest quantity. Total time includes only intervals spent on that SKU.
+        </p>
+      )}
+    </section>
+  );
+}
+
 function getInitials(name?: string) {
   const parts = String(name || "U").trim().split(/\s+/);
   if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
@@ -54,6 +138,40 @@ function getInitials(name?: string) {
 }
 
 export default function StockCountReportView() {
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  function renderStatus(session: StockCountSession) {
+    const open = expandedId === session.id;
+    const completed = session.status === "COMPLETED";
+    return (
+      <div className="flex shrink-0 items-center justify-between gap-3 whitespace-nowrap">
+        <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+          completed
+            ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+            : "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+        }`}>
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+          {completed ? "Completed" : "In Progress"}
+        </span>
+        {!!session.variantTimings?.length && (
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setExpandedId(open ? null : session.id)}
+            className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 ${
+              open
+                ? "border-slate-900 bg-slate-900 text-white dark:border-[#E8C16D] dark:bg-[#E8C16D] dark:text-slate-950"
+                : "border-slate-200 bg-white text-slate-700 hover:border-amber-400 hover:bg-amber-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10"
+            }`}
+          >
+            SKU Times
+            <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
+          </button>
+        )}
+      </div>
+    );
+  }
+
   const [loading, setLoading] = useState(true);
   const [sessions, setSessions] = useState<StockCountSession[]>([]);
   const [staffUsers, setStaffUsers] = useState<Array<{ id: string; name: string }>>([]);
@@ -161,6 +279,23 @@ export default function StockCountReportView() {
     const ws = XLSX.utils.json_to_sheet(rows);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Stock Count Report");
+    const timingRows = filteredSessions.flatMap((session, index) => {
+      const totals = skuTotals(session.variantTimings);
+      return (session.variantTimings ?? []).map((entry) => ({
+        "Session No.": index + 1,
+        "User Name": session.staffName || "-",
+        Warehouse: session.warehouseName || "All Warehouses",
+        "Variant SKU": entry.sku,
+        Qty: entry.quantity,
+        "Start Time": formatDateTime(entry.startedAt),
+        "Done Time": formatDateTime(entry.endedAt),
+        "Count Seconds": entry.durationMs / 1000,
+        "SKU Total Seconds": (totals.get(entry.variantId)?.durationMs ?? 0) / 1000,
+      }));
+    });
+    if (timingRows.length) {
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(timingRows), "SKU Times");
+    }
     XLSX.writeFile(wb, `Stock_Count_Report_${new Date().toISOString().slice(0, 10)}.xlsx`);
   };
 
@@ -344,7 +479,7 @@ export default function StockCountReportView() {
         {/* Data Section (Mobile Cards + Desktop Table + Pagination) */}
         <section className="flex-1 min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden">
           {/* Mobile Cards */}
-          <div className="md:hidden divide-y divide-[#E7E0D2] dark:divide-white/[0.06] overflow-y-auto">
+          <div className="lg:hidden divide-y divide-[#E7E0D2] dark:divide-white/[0.06] overflow-y-auto">
             {loading ? (
               <div className="py-12 text-center text-xs text-slate-500">
                 Loading stock count sessions...
@@ -361,8 +496,8 @@ export default function StockCountReportView() {
                     : null;
                 return (
                   <div key={s.id} className="p-4 space-y-2.5">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1 basis-40">
                         <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] text-xs font-black text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
                           {getInitials(s.staffName)}
                         </div>
@@ -375,44 +510,41 @@ export default function StockCountReportView() {
                           </div>
                         </div>
                       </div>
-                      <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${
-                          s.status === "COMPLETED"
-                            ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-                            : "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
-                        }`}
-                      >
-                        {s.status === "COMPLETED" ? "Completed" : "In Progress"}
-                      </span>
+                      {renderStatus(s)}
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#FAF8F4] dark:bg-[#080B11] p-2.5 text-center border border-[#F0EAE0] dark:border-white/[0.06]">
+                    <div className="grid grid-cols-4 gap-1 rounded-xl bg-[#FAF8F4] dark:bg-[#080B11] p-2.5 text-center border border-[#F0EAE0] dark:border-white/[0.06]">
                       <div>
-                        <p className="text-[10px] font-semibold text-slate-400 uppercase">Time</p>
-                        <p className="text-xs font-black font-mono text-[#B88728] dark:text-[#E8C16D]">
+                        <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Time</p>
+                        <p className="text-xs font-black text-[#B88728] dark:text-[#E8C16D]">
                           {s.status === "COMPLETED"
                             ? formatDurationHuman(s.durationSeconds)
                             : "Running"}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-semibold text-slate-400 uppercase">Products</p>
+                        <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Products</p>
                         <p className="text-xs font-black text-[#0A0E1A] dark:text-white">
                           {s.productsCounted}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-semibold text-slate-400 uppercase">Avg/Prod</p>
-                        <p className="text-xs font-bold font-mono text-slate-600 dark:text-slate-300">
+                        <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Units</p>
+                        <p className="text-xs font-bold">{s.totalUnitsCounted}</p>
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Avg/SKU</p>
+                        <p className="text-xs font-bold text-slate-600 dark:text-slate-300">
                           {avgSec !== null ? formatDurationHuman(avgSec) : "-"}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex flex-col gap-0.5 text-[11px] text-slate-500 font-mono">
-                      <span>Start: {formatDateTime(s.startedAt)}</span>
-                      <span>End: {formatDateTime(s.completedAt)}</span>
+                    <div className="grid grid-cols-2 gap-2 text-xs text-slate-500">
+                      <div>Start Time<SessionTime value={s.startedAt} /></div>
+                      <div className="text-right">Complete Time<SessionTime value={s.completedAt} /></div>
                     </div>
+                    {expandedId === s.id && <SkuTimes session={s} />}
                   </div>
                 );
               })
@@ -420,23 +552,23 @@ export default function StockCountReportView() {
           </div>
 
           {/* Desktop Table */}
-          <div className="hidden md:block flex-1 min-h-0 overflow-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse">
+          <div className="hidden lg:block flex-1 min-h-0 overflow-auto custom-scrollbar">
+            <table className="w-full min-w-[1120px] text-left border-collapse tabular-nums">
               <thead className="sticky top-0 z-10">
-                <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#F0EAE0] dark:divide-white/[0.06]">
-                  <th className="px-4 py-3 w-12 text-center">No.</th>
-                  <th className="px-4 py-3">User</th>
-                  <th className="px-4 py-3">Warehouse</th>
-                  <th className="px-4 py-3">Start Time</th>
-                  <th className="px-4 py-3">Complete Time</th>
-                  <th className="px-4 py-3">Total Time</th>
-                  <th className="px-4 py-3 text-center">Products</th>
-                  <th className="px-4 py-3 text-center">Units</th>
-                  <th className="px-4 py-3">Avg / Product</th>
-                  <th className="px-4 py-3">Status</th>
+                <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                  <th className="px-3 py-3.5 w-12 text-center">No.</th>
+                  <th className="px-3 py-3.5">User</th>
+                  <th className="px-3 py-3.5">Warehouse</th>
+                  <th className="px-3 py-3.5">Start Time</th>
+                  <th className="px-3 py-3.5">Complete Time</th>
+                  <th className="px-3 py-3.5">Total Time</th>
+                  <th className="px-3 py-3.5 text-center">Products</th>
+                  <th className="px-3 py-3.5 text-center">Units</th>
+                  <th className="px-3 py-3.5">Avg / Product</th>
+                  <th className="px-3 py-3.5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm">
+              <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-[13px]">
                 {loading ? (
                   <tr>
                     <td colSpan={10} className="py-16 text-center text-slate-500">
@@ -456,63 +588,65 @@ export default function StockCountReportView() {
                         ? Math.round(s.durationSeconds / s.productsCounted)
                         : null;
                     return (
-                      <tr
-                        key={s.id}
-                        className="hover:bg-[#FEFAEE]/50 dark:hover:bg-white/[0.02] divide-x divide-[#F0EAE0] dark:divide-white/[0.06] transition-colors"
-                      >
-                        <td className="px-4 py-3 text-center font-mono text-xs text-slate-500">
-                          {(safePage - 1) * pageSize + idx + 1}
-                        </td>
-                        <td className="px-4 py-3">
-                          <div className="flex items-center gap-2.5">
-                            <div className="grid h-8 w-8 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[11px] font-black text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
-                              {getInitials(s.staffName)}
-                            </div>
-                            <div className="min-w-0">
-                              <div className="font-bold text-[#0A0E1A] dark:text-white truncate">
-                                {s.staffName || "User"}
+                      <React.Fragment key={s.id}>
+                        <tr
+                          className={expandedId === s.id
+                            ? "bg-[#FFFAEC] shadow-[inset_3px_0_0_#D7A63C] dark:bg-amber-400/10"
+                            : "transition-colors hover:bg-slate-50 dark:hover:bg-white/[0.03]"}
+                        >
+                          <td className="px-3 py-3.5 text-center text-xs text-slate-500">
+                            {(safePage - 1) * pageSize + idx + 1}
+                          </td>
+                          <td className="px-3 py-3.5">
+                            <div className="flex items-center gap-2.5">
+                              <div className="grid h-8 w-8 place-items-center rounded-xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[11px] font-black text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+                                {getInitials(s.staffName)}
                               </div>
-                              <div className="text-[11px] text-slate-500 truncate">
-                                {s.staffEmail || ""}
+                              <div className="min-w-0">
+                                <div className="font-bold text-[#0A0E1A] dark:text-white truncate">
+                                  {s.staffName || "User"}
+                                </div>
+                                <div className="max-w-48 text-[11px] text-slate-500 dark:text-slate-400 truncate" title={s.staffEmail}>
+                                  {s.staffEmail || ""}
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        </td>
-                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
-                          {s.warehouseName || "All Warehouses"}
-                        </td>
-                        <td className="px-4 py-3 font-mono text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                          {formatDateTime(s.startedAt)}
-                        </td>
-                        <td className="px-4 py-3 font-mono text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                          {formatDateTime(s.completedAt)}
-                        </td>
-                        <td className="px-4 py-3 font-mono font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
-                          {s.status === "COMPLETED"
-                            ? formatDurationHuman(s.durationSeconds)
-                            : "Running..."}
-                        </td>
-                        <td className="px-4 py-3 text-center font-bold text-[#0A0E1A] dark:text-white">
-                          {s.productsCounted}
-                        </td>
-                        <td className="px-4 py-3 text-center font-semibold text-slate-600 dark:text-slate-300">
-                          {s.totalUnitsCounted}
-                        </td>
-                        <td className="px-4 py-3 font-mono text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                          {avgSec !== null ? formatDurationHuman(avgSec) : "-"}
-                        </td>
-                        <td className="px-4 py-3">
-                          <span
-                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                              s.status === "COMPLETED"
-                                ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-                                : "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
-                            }`}
-                          >
-                            {s.status === "COMPLETED" ? "Completed" : "In Progress"}
-                          </span>
-                        </td>
-                      </tr>
+                          </td>
+                          <td className="px-3 py-3.5 text-slate-600 dark:text-slate-300">
+                            {s.warehouseName || "All Warehouses"}
+                          </td>
+                          <td className="px-3 py-3.5 text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                            <SessionTime value={s.startedAt} />
+                          </td>
+                          <td className="px-3 py-3.5 text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                            <SessionTime value={s.completedAt} />
+                          </td>
+                          <td className="px-3 py-3.5 font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                            {s.status === "COMPLETED"
+                              ? formatDurationHuman(s.durationSeconds)
+                              : "Running..."}
+                          </td>
+                          <td className="px-3 py-3.5 text-center font-bold text-[#0A0E1A] dark:text-white">
+                            {s.productsCounted}
+                          </td>
+                          <td className="px-3 py-3.5 text-center font-semibold text-slate-600 dark:text-slate-300">
+                            {s.totalUnitsCounted}
+                          </td>
+                          <td className="px-3 py-3.5 text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                            {avgSec !== null ? formatDurationHuman(avgSec) : "-"}
+                          </td>
+                          <td className="px-3 py-3.5">
+                            {renderStatus(s)}
+                          </td>
+                        </tr>
+                        {expandedId === s.id && (
+                          <tr>
+                            <td colSpan={10} className="bg-[#F7F8FA] py-4 pl-12 pr-5 shadow-[inset_3px_0_0_#D7A63C] dark:bg-[#090F1C]">
+                              <SkuTimes session={s} />
+                            </td>
+                          </tr>
+                        )}
+                      </React.Fragment>
                     );
                   })
                 )}
