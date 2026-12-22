@@ -2,14 +2,16 @@
 
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { format } from "date-fns";
 import { ChevronDown, Download, PackageCheck, RefreshCw } from "lucide-react";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
+import DateRangePicker from "@/components/ui/DateRangePicker";
 import Pagination from "@/components/ui/Pagination";
+import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import { api } from "@/services/api";
 import { measure, scanGap, type Run } from "./timing";
 
 type Row = ReturnType<typeof measure>;
-const dateKey = (ms: number) => new Date(ms + 19800000).toISOString().slice(0, 10);
 const stamp = new Intl.DateTimeFormat("en-IN", {
   timeZone: "Asia/Kolkata",
   day: "2-digit",
@@ -141,8 +143,10 @@ async function download(rows: Row[]) {
 }
 
 export default function OrderProcessingReport() {
-  const [from, setFrom] = useState(() => dateKey(Date.now() - 6 * 86400000));
-  const [to, setTo] = useState(() => dateKey(Date.now()));
+  const [fromDate, setFromDate] = useState<Date | undefined>(() => new Date(Date.now() - 6 * 86400000));
+  const [toDate, setToDate] = useState<Date | undefined>(() => new Date());
+  const from = fromDate ? format(fromDate, "yyyy-MM-dd") : "";
+  const to = toDate ? format(toDate, "yyyy-MM-dd") : "";
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [staff, setStaff] = useState("");
@@ -251,66 +255,74 @@ export default function OrderProcessingReport() {
               Export Excel
             </button>
           </div>
-          <div className="flex flex-wrap gap-2 items-end" onChange={() => setPage(1)}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_240px_180px_180px] gap-2.5 items-center">
             <input
-              className={control + " flex-1 min-w-48"}
+              className={control + " w-full h-10"}
               aria-label="Search batches"
               placeholder="Batch, staff, order ID or AWB"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
             />
-            <label className="grid gap-1 text-xs">
-              From
-              <input
-                type="date"
-                className={control}
-                value={from}
-                onChange={(e) => {
-                  setFrom(e.target.value);
-                  setStaff("");
-                }}
-              />
-            </label>
-            <label className="grid gap-1 text-xs">
-              To
-              <input
-                type="date"
-                className={control}
-                value={to}
-                onChange={(e) => {
-                  setTo(e.target.value);
-                  setStaff("");
-                }}
-              />
-            </label>
-            <select
-              className={control}
-              aria-label="Staff"
+            <DateRangePicker
+              from={fromDate}
+              to={toDate}
+              onChange={({ from: nextFrom, to: nextTo }) => {
+                setFromDate(nextFrom);
+                setToDate(nextTo);
+                setStaff("");
+                setPage(1);
+              }}
+              onClear={() => {
+                setFromDate(new Date(Date.now() - 6 * 86400000));
+                setToDate(new Date());
+                setStaff("");
+                setPage(1);
+              }}
+              placeholder="Select Date Range"
+              className="w-full"
+              triggerClassName="w-full h-10 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626]"
+            />
+            <ThemeSelectDropdown
               value={staff}
-              onChange={(e) => setStaff(e.target.value)}
-            >
-              <option value="">All staff</option>
-              {names.map((n) => n && <option key={n}>{n}</option>)}
-            </select>
-            <select
-              className={control}
-              aria-label="Status"
+              onChange={(val) => {
+                setStaff(val);
+                setPage(1);
+              }}
+              options={[
+                { label: "All staff", value: "" },
+                ...names
+                  .filter((n): n is string => Boolean(n))
+                  .map((n) => ({ label: n, value: n })),
+              ]}
+              placeholder="All staff"
+              className="w-full"
+              buttonClassName="w-full justify-between h-10 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626]"
+            />
+            <ThemeSelectDropdown
               value={status}
-              onChange={(e) => setStatus(e.target.value)}
-            >
-              <option value="">All statuses</option>
-              {[
-                "Awaiting 1st print",
-                "Packing",
-                "Packing + scanning",
-                "Awaiting scan",
-                "Scanning",
-                "Completed",
-                "No matched AWBs",
-              ].map((n) => (
-                <option key={n}>{n}</option>
-              ))}
-            </select>
+              onChange={(val) => {
+                setStatus(val);
+                setPage(1);
+              }}
+              options={[
+                { label: "All statuses", value: "" },
+                ...[
+                  "Awaiting 1st print",
+                  "Packing",
+                  "Packing + scanning",
+                  "Awaiting scan",
+                  "Scanning",
+                  "Completed",
+                  "No matched AWBs",
+                ].map((n) => ({ label: n, value: n })),
+              ]}
+              placeholder="All statuses"
+              className="w-full"
+              buttonClassName="w-full justify-between h-10 px-3 text-xs rounded-xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626]"
+            />
           </div>
         </section>
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 2xl:grid-cols-9">
