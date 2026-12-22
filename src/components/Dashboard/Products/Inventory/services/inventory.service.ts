@@ -49,8 +49,38 @@ export const getInventories = async (
   );
 };
 
+type CountCatalog = {
+  warehouses: { id: string; warehouseName: string; isActive: boolean; isDefault: boolean }[];
+  variants: {
+    id: string;
+    productId: string;
+    variantSku: string;
+    asin: string | null;
+    myntraSku: string | null;
+    fsnCode: string | null;
+    product: {
+      id: string; masterSku: string; productName: string; asin: string | null;
+      colors: string[]; sizeList: string | null;
+    };
+    attributes: { attributeValue: string; productAttribute: { attributeName: string } }[];
+  }[];
+};
+
+export type CountStock = {
+  id: string; totalStock: number; availableStock: number; reservedStock: number;
+  productVariant: { id: string };
+  warehouse: { id: string; warehouseName: string };
+};
+
+export async function getCountCatalog(token: string) {
+  const result = await api.get<{ data: CountCatalog }>("/inventories/count-catalog", token);
+  return result.data;
+}
+
 export async function getAllWarehouseInventories(warehouseId: string, token: string) {
-  const load = (page: number) => getInventories({ warehouseId, page, limit: 1000 }, token);
+  const load = (page: number) => api.get<{ data: CountStock[]; pagination: InventoryListResponse["pagination"] }>(
+    `/inventories/count-stock?warehouseId=${encodeURIComponent(warehouseId)}&page=${page}`, token,
+  );
   const first = await load(1);
   const rows = [...first.data];
   for (let page = 2; page <= first.pagination.totalPages; page++) {

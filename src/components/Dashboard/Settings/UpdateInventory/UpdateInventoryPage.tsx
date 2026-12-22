@@ -31,9 +31,8 @@ import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import Pagination from "@/components/ui/Pagination";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import MobileCameraScanner from "@/components/Dashboard/vms/Scans/TrackingIdScan/components/MobileCameraScanner";
-import { useWarehouses } from "@/components/Dashboard/Warehouse/hooks/useWarehouse";
-import { useAllProductVariants } from "@/components/Dashboard/Products/ManageProducts/hooks/useProductVariants";
 import {
+  useCountCatalog,
   useWarehouseStock,
   useAdjustInventory,
   useUploadCurrentStock,
@@ -44,19 +43,16 @@ import {
   startCountSession,
   recordCountSessionVariant,
   completeCountSession,
+  type CountStock,
   type StockCountSession,
 } from "@/components/Dashboard/Products/Inventory/services/inventory.service";
-import { getCurrentUser } from "@/utils/pagePermissions";
-import type { Inventory } from "@/components/Dashboard/Products/Inventory/types/inventory.types";
-import type { Product } from "@/components/Dashboard/Products/ManageProducts/types/product.types";
-import type { ProductVariant } from "@/components/Dashboard/Products/ManageProducts/types/productVariant.types";
+import { getCurrentUser, usePagePermissions } from "@/utils/pagePermissions";
 import {
   getColorHex,
   getColorValue,
   getSizeValue,
 } from "@/components/Dashboard/Products/ManageProducts/utils/productVariant.utils";
 
-type VariantWithProduct = ProductVariant & { product?: Product };
 
 interface InventoryRow {
   variantId: string;
@@ -94,13 +90,20 @@ const isMobileDevice = () => {
 export default function UpdateInventoryPage() {
   const router = useRouter();
 
-  const { data: warehouseRes, isLoading: loadingWarehouses, refetch: reloadWarehouses } = useWarehouses();
+  const { canRead: canOpenProduct } = usePagePermissions("settings/manage-product");
+  const {
+    data: catalog,
+    isLoading: isLoadingVariants,
+    isError: isVariantsError,
+    error: variantsError,
+    refetch: refetchVariants,
+  } = useCountCatalog();
 
   const warehouses = useMemo(() => {
-    const list = Array.isArray(warehouseRes?.data) ? warehouseRes.data : [];
+    const list = catalog?.warehouses ?? [];
     const active = list.filter((w) => w.isActive !== false);
     return active.length > 0 ? active : list;
-  }, [warehouseRes]);
+  }, [catalog]);
 
   const [selectedWarehouseId, setSelectedWarehouseId] = useState<string>("");
 
@@ -120,13 +123,6 @@ export default function UpdateInventoryPage() {
     [warehouses]
   );
 
-  const {
-    data: variantsRes,
-    isLoading: isLoadingVariants,
-    isError: isVariantsError,
-    error: variantsError,
-    refetch: refetchVariants,
-  } = useAllProductVariants();
 
   const {
     data: inventoriesRes,
@@ -134,20 +130,14 @@ export default function UpdateInventoryPage() {
     isError: stockError,
     refetch: reloadStock,
   } = useWarehouseStock(effectiveWarehouseId);
-  const isLoadingInventories = loadingWarehouses || loadingStock;
-  const stockUnavailable = stockError || (!loadingWarehouses && !effectiveWarehouseId);
+  const isLoadingInventories = isLoadingVariants || loadingStock;
+  const stockUnavailable = stockError || (!isLoadingVariants && !effectiveWarehouseId);
 
   const adjustInventoryMutation = useAdjustInventory();
   const uploadCurrentStockMutation = useUploadCurrentStock();
   const uploadFileInputRef = useRef<HTMLInputElement>(null);
 
-  const variants: VariantWithProduct[] = useMemo(
-    () =>
-      Array.isArray(variantsRes?.data)
-        ? (variantsRes.data as VariantWithProduct[])
-        : [],
-    [variantsRes]
-  );
+  const variants = useMemo(() => catalog?.variants ?? [], [catalog]);
 
   // Instant stock overrides applied right after an adjustment, before the
   // invalidated query refetch lands, so the UI never flashes old stock.
@@ -168,7 +158,7 @@ export default function UpdateInventoryPage() {
 
   // Map productVariantId -> inventory record for the active/selected warehouse
   const inventoryByVariantId = useMemo(() => {
-    const map = new Map<string, Inventory>();
+    const map = new Map<string, CountStock>();
     for (const inv of inventoriesRes ?? []) {
       const vid = inv.productVariant?.id;
       if (!vid) continue;
@@ -1189,8 +1179,7 @@ export default function UpdateInventoryPage() {
               <button
                 type="button"
                 onClick={() => {
-                  if (isVariantsError) void refetchVariants();
-                  if (!effectiveWarehouseId) void reloadWarehouses();
+                  if (isVariantsError || !effectiveWarehouseId) void refetchVariants();
                   else if (stockError) void reloadStock();
                 }}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-red-100 hover:bg-red-200 dark:bg-red-500/20 dark:hover:bg-red-500/30 text-xs font-bold text-red-800 dark:text-red-200 cursor-pointer transition"
@@ -1285,6 +1274,7 @@ export default function UpdateInventoryPage() {
                           </div>
                           <button
                             type="button"
+                            disabled={!canOpenProduct}
                             onClick={() =>
                               router.push(
                                 `/dashboard/settings/manage-product/product-profile/edit-product-varient/${row.variantId}?from=update-inventory`
@@ -1472,6 +1462,7 @@ export default function UpdateInventoryPage() {
                             <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
                               <button
                                 type="button"
+                                disabled={!canOpenProduct}
                                 onClick={() =>
                                   router.push(
                                     `/dashboard/settings/manage-product/product-profile/edit-product-varient/${row.variantId}?from=update-inventory`
@@ -1705,6 +1696,7 @@ export default function UpdateInventoryPage() {
                         </div>
                         <button
                           type="button"
+                          disabled={!canOpenProduct}
                           onClick={() =>
                             router.push(
                               `/dashboard/settings/manage-product/product-profile/edit-product-varient/${row.variantId}?from=update-inventory`
@@ -1928,6 +1920,7 @@ export default function UpdateInventoryPage() {
                           <td className="px-4 py-3 text-left border-r border-[#EAE4D8]/80 dark:border-white/[0.06]">
                             <button
                               type="button"
+                              disabled={!canOpenProduct}
                               onClick={() =>
                                 router.push(
                                   `/dashboard/settings/manage-product/product-profile/edit-product-varient/${row.variantId}?from=update-inventory`

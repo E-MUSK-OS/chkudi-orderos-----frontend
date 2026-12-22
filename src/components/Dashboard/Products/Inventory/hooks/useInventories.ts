@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import {
   getInventories,
   getAllWarehouseInventories,
+  getCountCatalog,
   getInventoryById,
   updateInventory,
   adjustInventory,
@@ -49,6 +50,11 @@ export const inventoryKeys = {
 // ==================================================================================
 // ============================== GET INVENTORIES ===================================
 // ==================================================================================
+
+export const useCountCatalog = () => useQuery({
+  queryKey: ["product-variants", "inventory-count-catalog"],
+  queryFn: () => getCountCatalog(getToken()),
+});
 
 export const useWarehouseStock = (warehouseId: string) => useQuery({
   queryKey: [...inventoryKeys.lists(), "warehouse-stock", warehouseId],

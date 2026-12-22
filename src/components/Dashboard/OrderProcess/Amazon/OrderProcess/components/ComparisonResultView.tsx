@@ -110,6 +110,7 @@ import { asinImportService } from "@/components/Dashboard/Products/ManageProduct
 import { productService } from "@/components/Dashboard/Products/ManageProducts/services/product.service";
 import { productVariantService } from "@/components/Dashboard/Products/ManageProducts/services/productVariant.service";
 import { amazonOrderService } from "../services/amazonOrder.service";
+import PackingComplete from "./PackingComplete";
 import { AmazonOrderType } from "../types";
 import {
   generateAmazonPicklist,
@@ -310,6 +311,7 @@ export default function ComparisonResultView({
     restoreProcessData,
     clearProcessData,
     activeHistoryBatchId,
+    historySyncStatus,
     initialShowPrinted,
     setInitialShowPrinted,
   } = useAmazonOrderStore();
@@ -1505,18 +1507,24 @@ const persistPrintedOrdersToAwbScan = useCallback(
 
       if (ordersToSave.length === 0) return;
 
-      // If history batch sync is in flight, poll briefly for the resolved batch ID
+      // The chunk uploader polls every five seconds. An early print must wait for
+      // the actual database ID, not the temporary file upload ID.
       let targetBatchId =
-        activeHistoryBatchId || (summary as any)?.id || (summary as any)?.batchId;
+        activeHistoryBatchId || (summary as any)?.id || (summary as any)?.batchId ||
+        useAmazonOrderStore.getState().activeHistoryBatchId;
       if (!targetBatchId && useAmazonOrderStore.getState().historySyncStatus === "syncing") {
-        for (let attempt = 0; attempt < 5; attempt++) {
-          await new Promise((r) => setTimeout(r, 500));
-          targetBatchId =
-            useAmazonOrderStore.getState().activeHistoryBatchId ||
-            (summary as any)?.id ||
-            (summary as any)?.batchId;
-          if (targetBatchId) break;
-        }
+        targetBatchId = await new Promise<string | null>((resolve, reject) => {
+          const timeout = setTimeout(() => {
+            unsubscribe();
+            reject(new Error("Batch sync timed out. Retry printing from batch history."));
+          }, 180000);
+          const unsubscribe = useAmazonOrderStore.subscribe(state => {
+            if (state.historySyncStatus === "syncing") return;
+            clearTimeout(timeout);
+            unsubscribe();
+            resolve(state.activeHistoryBatchId);
+          });
+        });
       }
 
       try {
@@ -3512,6 +3520,15 @@ const executePrintForItems = async (
           </div>
         </div>
 
+        {activeHistoryBatchId && (
+          <PackingComplete
+            batchId={activeHistoryBatchId}
+            allPrinted={summary.matchedCount > 0 && remainingMatchedCount === 0}
+          />
+        )}
+        {!activeHistoryBatchId && historySyncStatus === "syncing" && (
+          <p className="mt-3 text-xs text-slate-500">Saving batch…</p>
+        )}
         {/* Persistent Warning Banner if any Seller SKU is missing */}
         {modalMissingAsins.length > 0 && (
           <div className="mt-5 rounded-2xl border border-rose-300 dark:border-rose-900/50 bg-rose-50/90 dark:bg-rose-950/30 p-4 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">

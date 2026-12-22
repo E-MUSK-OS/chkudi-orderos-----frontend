@@ -22,7 +22,7 @@ import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import Button from "@/components/ui/Button";
 import ProcessingProgressModal from "./components/ProcessingProgressModal";
 import ComparisonResultView from "./components/ComparisonResultView";
-import { useAmazonOrderStore, saveBatchBlobToIDB } from "./store/useAmazonOrderStore";
+import { ACTIVE_HISTORY_BATCH_STORAGE_KEY, useAmazonOrderStore, saveBatchBlobToIDB } from "./store/useAmazonOrderStore";
 import { AmazonProcessResponse, AmazonComparisonResult } from "./types";
 import {
   enhanceInvoicePages,
@@ -67,6 +67,14 @@ export default function OrderProcess() {
 
   const [excelRows, setExcelRows] = useState<Record<string, unknown>[]>([]);
   const [hasExcelFiles, setHasExcelFiles] = useState(false);
+  const firstFileAt = useRef<number | null>(null);
+  useEffect(() => {
+    if (pdfFiles.length || zplFiles.length || hasExcelFiles) {
+      firstFileAt.current ??= performance.now();
+    } else {
+      firstFileAt.current = null;
+    }
+  }, [pdfFiles, zplFiles, hasExcelFiles]);
   const [excelClearSignal, setExcelClearSignal] = useState(0);
   const [connectedSaasUser, setConnectedSaasUser] =
     useState<MarketingSaasUser | null>(null);
@@ -313,6 +321,7 @@ export default function OrderProcess() {
   // Submit & Real-Time Processing Handler
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const startedAt = firstFileAt.current ?? performance.now();
 
     if (!canCreate) {
       toast.error("Access denied. You do not have permission to process new batches.");
@@ -930,6 +939,7 @@ export default function OrderProcess() {
         (async () => {
           try {
             const fullFormData = new FormData();
+            fullFormData.append("firstFileAt", String(startedAt));
             fullFormData.append("summary", JSON.stringify(processResponse.summary));
             fullFormData.append("results", JSON.stringify(processResponse.results));
 
@@ -966,6 +976,11 @@ export default function OrderProcess() {
                 activeHistoryBatchId: saveRes.data.id,
                 historySyncStatus: "synced",
               });
+              try {
+                localStorage.setItem(ACTIVE_HISTORY_BATCH_STORAGE_KEY, saveRes.data.id);
+              } catch {
+                // The in-memory batch remains usable when browser storage is unavailable.
+              }
               if (combinedBytes) {
                 const blob = new Blob([combinedBytes as unknown as BlobPart], { type: "application/pdf" });
                 saveBatchBlobToIDB(saveRes.data.id, blob);

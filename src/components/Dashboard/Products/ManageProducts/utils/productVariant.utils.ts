@@ -66,9 +66,14 @@ export const getActiveMarketplacesInfo = (
   };
 };
 
+type VariantOptions = {
+  variantSku: string;
+  attributes?: { attributeValue: string; productAttribute?: { attributeName: string } }[];
+};
+
 export const getSizeValue = (
-  variant: ProductVariant,
-  product?: Product | null
+  variant: VariantOptions,
+  product?: { sizeList?: string | null } | null
 ): string => {
   const sizeAttr = variant.attributes?.find((a) =>
     ["size"].includes(
@@ -113,8 +118,8 @@ export const getSizeValue = (
 };
 
 export const getColorValue = (
-  variant: ProductVariant,
-  product?: Product | null
+  variant: VariantOptions,
+  product?: { colors?: string[] } | null
 ): string => {
   const colAttr = variant.attributes?.find((a) =>
     ["colour", "color"].includes(

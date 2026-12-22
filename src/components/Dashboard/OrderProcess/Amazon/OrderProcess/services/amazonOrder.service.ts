@@ -228,8 +228,12 @@ export const amazonOrderService = {
 
       onProgress?.(100, "Starting background processing...");
       // Extract non-file fields to send to process
+      const summary = JSON.parse(String(formData.get("summary") || "{}"));
+      if (formData.has("firstFileAt")) {
+        summary.processingElapsedMs = Math.round(performance.now() - Number(formData.get("firstFileAt")));
+      }
       const processPayload = {
-        summary: formData.get("summary") as string,
+        summary: JSON.stringify(summary),
         results: formData.get("results") as string,
         batchNumber: formData.get("batchNumber") as string,
         batchDate: formData.get("batchDate") as string,

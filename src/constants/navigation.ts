@@ -1108,6 +1108,13 @@ export const navItems: NavItem[] = [
         keywords: ["custom", "reports", "ledger", "payable", "receivable", "collection", "indirect expense"],
       },
       {
+        label: "Order Processing Report",
+        href: "/dashboard/report/order-processing",
+        icon: FileSpreadsheet,
+        defaultTimeAgo: "Just now",
+        keywords: ["amazon", "orders", "processing", "packing", "awb", "scan", "time"],
+      },
+      {
         label: "Stock Count Report",
         href: "/dashboard/report/stock-count",
         icon: FileSpreadsheet,
