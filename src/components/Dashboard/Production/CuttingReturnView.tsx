@@ -664,12 +664,12 @@ export default function CuttingReturnView() {
           </div>
 
           {/* Desktop (>= 1280px): Original Bar */}
-          <div className="hidden xl:flex flex-wrap items-center gap-2">
+          <div className="hidden xl:grid xl:grid-cols-[44px_repeat(3,minmax(0,1fr))] 2xl:flex 2xl:flex-wrap items-center gap-2">
             <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
               <Filter className="w-4 h-4" />
             </div>
 
-            <div className="relative flex-1 min-w-[115px] xl:flex-none">
+            <div className="relative min-w-0 2xl:flex-none">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -679,11 +679,11 @@ export default function CuttingReturnView() {
                   setPage(1);
                 }}
                 placeholder="Product SKU"
-                className="h-10 sm:h-11 w-full xl:w-28 2xl:w-40 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 w-full xl:w-full 2xl:w-40 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="relative flex-1 min-w-[100px] xl:flex-none">
+            <div className="relative min-w-0 2xl:flex-none">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -693,11 +693,11 @@ export default function CuttingReturnView() {
                   setPage(1);
                 }}
                 placeholder="Lot No"
-                className="h-10 sm:h-11 w-full xl:w-24 2xl:w-36 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 w-full xl:w-full 2xl:w-36 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="relative flex-1 min-w-[120px] xl:flex-none">
+            <div className="relative min-w-0 2xl:flex-none">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -707,11 +707,11 @@ export default function CuttingReturnView() {
                   setPage(1);
                 }}
                 placeholder="Party"
-                className="h-10 sm:h-11 w-full xl:w-24 2xl:w-36 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 sm:h-11 w-full xl:w-full 2xl:w-36 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="flex-1 min-w-[140px] xl:flex-none">
+            <div className="min-w-0 xl:col-start-1 xl:col-span-2 2xl:flex-none">
               <DateRangePicker
                 from={dateRange.from}
                 to={dateRange.to}
@@ -725,12 +725,12 @@ export default function CuttingReturnView() {
                 }}
                 placeholder="Select Date"
                 align="end"
-                triggerClassName="h-10 sm:h-11 sm:h-10 sm:h-11 py-0 w-full xl:w-auto sm:min-w-0 xl:min-w-[130px] 2xl:min-w-[210px] px-3.5 rounded-2xl text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                triggerClassName="h-10 sm:h-11 sm:h-10 sm:h-11 py-0 w-full xl:w-full 2xl:w-auto sm:min-w-0 xl:min-w-0 2xl:min-w-[210px] px-3.5 rounded-2xl text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
 
-            <div className="flex items-center gap-2 w-full xl:w-auto xl:ml-auto flex-wrap md:flex-nowrap">
-              <div className="relative flex-1 min-w-[140px] xl:flex-none">
+            <div className="flex items-center gap-2 w-full xl:col-start-3 xl:col-span-2 2xl:w-auto 2xl:ml-auto flex-wrap md:flex-nowrap">
+              <div className="relative flex-1 min-w-0 2xl:flex-none">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -740,7 +740,7 @@ export default function CuttingReturnView() {
                     setPage(1);
                   }}
                   placeholder="Global search.."
-                  className="h-10 sm:h-11 w-full xl:w-32 2xl:w-48 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="h-10 sm:h-11 w-full xl:w-full 2xl:w-48 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
 

@@ -466,7 +466,8 @@ export default function StitchingWorkerRemunerationView() {
                     />
                   </div>
 
-                  <div className="relative shrink-0" ref={colsRef}>
+                  <div className="flex items-center gap-2 ml-auto shrink-0">
+                    <div className="relative shrink-0" ref={colsRef}>
                     <button
                       type="button"
                       onClick={() => setColsOpen((o) => !o)}
@@ -583,6 +584,7 @@ export default function StitchingWorkerRemunerationView() {
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
                   </button>
+                  </div>
                 </div>
               </div>
             </section>

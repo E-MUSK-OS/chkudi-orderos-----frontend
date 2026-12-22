@@ -5,8 +5,10 @@ import {
   BarChart3,
   ChevronDown,
   ChevronRight,
+  Columns3,
   Download,
   Filter,
+  RotateCcw,
   Search,
   X,
 } from "lucide-react";
@@ -22,6 +24,21 @@ import {
 
 const panel =
   "rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm";
+
+const REPORT_COLUMNS = [
+  ["partyName", "Party Name"],
+  ["designSku", "Design SKU"],
+  ["orderQty", "Order Qty."],
+  ["processName", "Process Name"],
+  ["materialSku", "Material SKU"],
+  ["consumedQty", "Consumed Qty."],
+  ["returnQty", "Return Qty."],
+  ["returnWeight", "Return Weight"],
+  ["shortPercent", "Short (%)"],
+  ["date", "Date"],
+  ["pendingQty", "Pending Qty."],
+] as const;
+type ReportColumnKey = (typeof REPORT_COLUMNS)[number][0];
 
 function fmtDate(val?: string | null): string {
   if (!val) return "-";
@@ -71,6 +88,22 @@ export default function PreJobWorkReportView() {
   const [dateToInput, setDateToInput] = useState<Date | undefined>(undefined);
   const [expFromInput, setExpFromInput] = useState<Date | undefined>(undefined);
   const [expToInput, setExpToInput] = useState<Date | undefined>(undefined);
+  const [globalSearchInput, setGlobalSearchInput] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [columnsOpen, setColumnsOpen] = useState(false);
+  const [visibleColumns, setVisibleColumns] = useState<Record<ReportColumnKey, boolean>>({
+    partyName: true,
+    designSku: true,
+    orderQty: true,
+    processName: true,
+    materialSku: true,
+    consumedQty: true,
+    returnQty: true,
+    returnWeight: true,
+    shortPercent: true,
+    date: true,
+    pendingQty: true,
+  });
 
   const [appliedFilters, setAppliedFilters] = useState({
     party: "",
@@ -79,6 +112,7 @@ export default function PreJobWorkReportView() {
     dateTo: undefined as Date | undefined,
     expFrom: undefined as Date | undefined,
     expTo: undefined as Date | undefined,
+    globalSearch: "",
   });
 
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
@@ -119,13 +153,62 @@ export default function PreJobWorkReportView() {
       dateTo: dateToInput,
       expFrom: expFromInput,
       expTo: expToInput,
+      globalSearch: globalSearchInput,
     });
     setPage(1);
   };
 
+  const handleReset = () => {
+    setPartyInput("");
+    setSkuInput("");
+    setDateFromInput(undefined);
+    setDateToInput(undefined);
+    setExpFromInput(undefined);
+    setExpToInput(undefined);
+    setGlobalSearchInput("");
+    setAppliedFilters({ party: "", sku: "", dateFrom: undefined, dateTo: undefined, expFrom: undefined, expTo: undefined, globalSearch: "" });
+    setPage(1);
+    setFiltersOpen(false);
+  };
+
+  const renderTextFilter = (
+    value: string,
+    onChange: (value: string) => void,
+    placeholder: string,
+    className: string
+  ) => (
+    <label className={`relative block min-w-0 ${className}`}>
+      <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" />
+      <input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="h-10 w-full min-w-0 rounded-full border border-[#E7E0D2] bg-[#FAF8F3] pl-8 pr-3 text-xs text-[#111827] outline-none focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white" />
+    </label>
+  );
+
+  const renderDateFilter = (
+    from: Date | undefined,
+    to: Date | undefined,
+    setFrom: (date: Date | undefined) => void,
+    setTo: (date: Date | undefined) => void,
+    placeholder: string,
+    className: string
+  ) => (
+    <div className={`min-w-0 ${className}`}>
+      <DateRangePicker from={from} to={to} placeholder={placeholder} onChange={({ from: nextFrom, to: nextTo }) => { setFrom(nextFrom); setTo(nextTo); }} onClear={() => { setFrom(undefined); setTo(undefined); }} triggerClassName="h-10 w-full min-w-0 sm:w-full sm:min-w-0 rounded-full border-[#E7E0D2] bg-[#FAF8F3] text-xs dark:border-white/[0.1] dark:bg-[#0B0F1A]" />
+    </div>
+  );
+
+  const renderColumnsControl = (iconOnly = false) => (
+    <div className="relative shrink-0">
+      <button type="button" onClick={() => setColumnsOpen((open) => !open)} aria-label="Columns" title="Columns" className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#E7E0D2] bg-[#FAF8F3] text-xs text-[#111827] dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white ${iconOnly ? "w-10" : "px-3"}`}>
+        <Columns3 className="h-3.5 w-3.5 shrink-0 text-[#B88728] dark:text-[#E8C16D]" />{!iconOnly && <span>Columns</span>}
+      </button>
+      {columnsOpen && <div className="absolute right-0 z-50 mt-1.5 w-48 rounded-2xl border border-[#E7E0D2] bg-white p-2 shadow-xl dark:border-white/[0.12] dark:bg-[#131B2E]">{REPORT_COLUMNS.map(([key, label]) => <button key={key} type="button" onClick={() => setVisibleColumns((current) => ({ ...current, [key]: !current[key] }))} className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs text-[#111827] hover:bg-[#FAF7F0] dark:text-white dark:hover:bg-white/[0.06]"><span>{label}</span>{visibleColumns[key] && <span className="text-[#B88728] dark:text-[#E8C16D]">✓</span>}</button>)}</div>}
+    </div>
+  );
+
   const filtered = useMemo(() => {
     const pQ = appliedFilters.party.trim().toLowerCase();
     const sQ = appliedFilters.sku.trim().toLowerCase();
+    const gQ = appliedFilters.globalSearch.trim().toLowerCase();
     const dFrom = appliedFilters.dateFrom
       ? new Date(
           appliedFilters.dateFrom.getFullYear(),
@@ -166,6 +249,13 @@ export default function PreJobWorkReportView() {
     return rows.filter((r) => {
       if (pQ && !r.partyName.toLowerCase().includes(pQ)) return false;
       if (sQ && !r.designSku.toLowerCase().includes(sQ)) return false;
+      if (gQ) {
+        const searchable = [r.partyName, r.designSku, r.orderQty, r.processName,
+          r.materialSku, r.consumedQty, r.returnQty, r.returnWeight,
+          r.shortPercent, r.date, r.expRequiredDate, r.pendingQty]
+          .join(" ").toLowerCase();
+        if (!searchable.includes(gQ)) return false;
+      }
       if (dFrom !== null || dTo !== null) {
         const ms = parseDateMs(r.date);
         if (ms === null) return false;
@@ -493,79 +583,53 @@ export default function PreJobWorkReportView() {
           </button>
         </div>
 
-        {/* Filter Bar */}
-        <div
-          className={`${panel} shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}
-        >
-          <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-[260px]">
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
-              <Filter className="w-4 h-4" />
-            </span>
-
-            <div className="relative w-40">
-              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={partyInput}
-                onChange={(e) => setPartyInput(e.target.value)}
-                placeholder="Party"
-                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-              />
+        {/* Responsive Filter Bar */}
+        <div className={`${panel} shrink-0 min-w-0 p-3 sm:p-3.5`}>
+          <div className="lg:hidden space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="relative order-1 w-full min-[375px]:flex-1 min-[375px]:w-auto">
+                <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" />
+                <input value={globalSearchInput} onChange={(event) => setGlobalSearchInput(event.target.value)} placeholder="Global search..." className="h-10 w-full rounded-full border border-[#E7E0D2] bg-[#FAF8F3] pl-8 pr-3 text-xs text-[#111827] outline-none focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white" />
+              </label>
+              <button type="button" onClick={() => setFiltersOpen((open) => !open)} aria-expanded={filtersOpen} className="order-2 inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#E8C16D] bg-[#FFF9EC] px-3 text-xs font-semibold text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"><Filter className="h-3.5 w-3.5" /><span>Filters</span></button>
+              <div className="order-3">{renderColumnsControl(true)}</div>
+              <button type="button" onClick={handleReset} aria-label="Reset filters" title="Reset filters" className="order-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500"><RotateCcw className="h-3.5 w-3.5" /></button>
             </div>
+            {filtersOpen && <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2">
+              {renderTextFilter(partyInput, setPartyInput, "Party", "")}
+              {renderTextFilter(skuInput, setSkuInput, "Design SKU", "")}
+              {renderDateFilter(dateFromInput, dateToInput, setDateFromInput, setDateToInput, "Date", "")}
+              {renderDateFilter(expFromInput, expToInput, setExpFromInput, setExpToInput, "Exp. Req. Date", "")}
+              <button type="button" onClick={handleSearch} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#F4D37C] px-4 text-xs font-bold text-[#111827] shadow-sm hover:bg-[#e9c461]"><Search className="h-3.5 w-3.5" /><span>Search</span></button>
+            </div>}
+          </div>
 
-            <div className="relative w-44">
-              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={skuInput}
-                onChange={(e) => setSkuInput(e.target.value)}
-                placeholder="Design SKU"
-                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-              />
+          <div className="hidden lg:block 2xl:hidden">
+            <div className="flex min-w-0 items-center gap-2">
+              <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"><Filter className="h-4 w-4" /></span>
+              {renderTextFilter(partyInput, setPartyInput, "Party", "flex-1")}
+              {renderTextFilter(skuInput, setSkuInput, "Design SKU", "flex-1")}
+              {renderDateFilter(dateFromInput, dateToInput, setDateFromInput, setDateToInput, "Date", "flex-1")}
             </div>
-
-            <div className="w-40">
-              <DateRangePicker
-                from={dateFromInput}
-                to={dateToInput}
-                placeholder="Date"
-                onChange={({ from, to }) => {
-                  setDateFromInput(from);
-                  setDateToInput(to);
-                }}
-                onClear={() => {
-                  setDateFromInput(undefined);
-                  setDateToInput(undefined);
-                }}
-                triggerClassName="h-10 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
-              />
+            <div className="mt-2 flex min-w-0 items-center gap-2">
+              {renderDateFilter(expFromInput, expToInput, setExpFromInput, setExpToInput, "Exp. Req. Date", "min-w-[160px] flex-1")}
+              <label className="relative min-w-[150px] flex-[1.2]"><Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" /><input value={globalSearchInput} onChange={(event) => setGlobalSearchInput(event.target.value)} placeholder="Global search..." className="h-10 w-full rounded-full border border-[#E7E0D2] bg-[#FAF8F3] pl-8 pr-3 text-xs text-[#111827] outline-none focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white" /></label>
+              <button type="button" onClick={handleSearch} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#F4D37C] px-4 text-xs font-bold text-[#111827] shadow-sm hover:bg-[#e9c461]"><Search className="h-3.5 w-3.5" /><span>Search</span></button>
+              {renderColumnsControl()}
+              <button type="button" onClick={handleReset} title="Reset filters" aria-label="Reset filters" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500"><RotateCcw className="h-3.5 w-3.5" /></button>
             </div>
+          </div>
 
-            <div className="w-44">
-              <DateRangePicker
-                from={expFromInput}
-                to={expToInput}
-                placeholder="Exp. Req. Date"
-                onChange={({ from, to }) => {
-                  setExpFromInput(from);
-                  setExpToInput(to);
-                }}
-                onClear={() => {
-                  setExpFromInput(undefined);
-                  setExpToInput(undefined);
-                }}
-                triggerClassName="h-10 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={handleSearch}
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-bold shadow-sm cursor-pointer"
-            >
-              <Search className="w-3.5 h-3.5" />
-              <span>Search</span>
-            </button>
+          <div className="hidden 2xl:flex min-w-0 items-center gap-2">
+            <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"><Filter className="h-4 w-4" /></span>
+            {renderTextFilter(partyInput, setPartyInput, "Party", "flex-1")}
+            {renderTextFilter(skuInput, setSkuInput, "Design SKU", "flex-1")}
+            {renderDateFilter(dateFromInput, dateToInput, setDateFromInput, setDateToInput, "Date", "flex-1")}
+            {renderDateFilter(expFromInput, expToInput, setExpFromInput, setExpToInput, "Exp. Req. Date", "flex-1")}
+            <label className="relative min-w-0 flex-1"><Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" /><input value={globalSearchInput} onChange={(event) => setGlobalSearchInput(event.target.value)} placeholder="Global search..." className="h-10 w-full rounded-full border border-[#E7E0D2] bg-[#FAF8F3] pl-8 pr-3 text-xs text-[#111827] outline-none focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white" /></label>
+            {renderColumnsControl()}
+            <button type="button" onClick={handleReset} aria-label="Reset filters" title="Reset filters" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500"><RotateCcw className="h-3.5 w-3.5" /></button>
+            <button type="button" onClick={handleSearch} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#F4D37C] px-4 text-xs font-bold text-[#111827] shadow-sm hover:bg-[#e9c461]"><Search className="h-3.5 w-3.5" /><span>Search</span></button>
           </div>
         </div>
 
@@ -573,6 +637,12 @@ export default function PreJobWorkReportView() {
         <div className={`${panel} flex min-h-0 flex-1 flex-col overflow-hidden`}>
           <div className="min-h-0 flex-1 overflow-auto rounded-t-2xl sm:rounded-t-3xl">
             <table className="w-full min-w-[1160px] text-sm border-collapse">
+              <colgroup>
+                <col />
+                {REPORT_COLUMNS.map(([key]) => (
+                  <col key={key} style={{ display: visibleColumns[key] ? undefined : "none" }} />
+                ))}
+              </colgroup>
               <thead className="sticky top-0 z-10">
                 <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
                   <th className="px-3 py-3 text-center w-10" />

@@ -295,7 +295,7 @@ export default function SubStitchingReadyToReturnView() {
               <Filter className="w-4 h-4" />
             </div>
 
-            <div className="relative flex-1 min-w-[115px] sm:basis-0 sm:min-w-[100px] xl:flex-none xl:basis-auto">
+            <div className="relative flex-1 min-w-[115px] sm:basis-0 sm:min-w-[100px] xl:flex-none xl:basis-auto xl:w-[260px]">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -305,11 +305,11 @@ export default function SubStitchingReadyToReturnView() {
                   setPage(1);
                 }}
                 placeholder="Lot No."
-                className="h-10 w-full xl:w-36 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="flex-1 min-w-[120px] sm:basis-0 sm:min-w-[105px] xl:flex-none xl:basis-auto xl:w-36">
+            <div className="flex-1 min-w-[120px] sm:basis-0 sm:min-w-[105px] xl:flex-none xl:basis-auto xl:w-[260px]">
               <ThemeSelectDropdown
                 value={processFilter}
                 onChange={(v) => {

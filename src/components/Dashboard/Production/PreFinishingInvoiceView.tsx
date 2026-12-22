@@ -659,56 +659,58 @@ export default function PreFinishingInvoiceView() {
           </div>
 
           {/* Desktop (>= 1280px) */}
-          <div className="hidden xl:flex flex-col 2xl:flex-row 2xl:items-center gap-2">
-          <div className="flex flex-wrap items-center gap-2 2xl:flex-1 2xl:flex-nowrap 2xl:min-w-0">
-            <div className="grid h-10 w-10 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
+          <div className="hidden xl:flex xl:flex-col 2xl:flex-row 2xl:flex-nowrap 2xl:items-center gap-2">
+          <div className="flex items-center gap-2 w-full 2xl:contents">
+            <div className="grid h-11 w-11 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
               <Filter className="w-4 h-4" />
             </div>
 
-            <div className="relative flex-1 min-w-[125px]">
+            <div className="relative flex-1 min-w-0 2xl:min-w-[105px] 2xl:max-w-[165px]">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={productSkuFilter}
                 onChange={(e) => setProductSkuFilter(e.target.value)}
                 placeholder="Product SKU"
-                className="h-10 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="h-11 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="relative flex-1 min-w-[110px]">
+            <div className="relative flex-1 min-w-0 2xl:min-w-[95px] 2xl:max-w-[150px]">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={lotNoFilter}
                 onChange={(e) => setLotNoFilter(e.target.value)}
                 placeholder="Lot No"
-                className="h-10 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="h-11 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="relative flex-1 min-w-[120px]">
+            <div className="relative flex-1 min-w-0 2xl:min-w-[100px] 2xl:max-w-[155px]">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={partyFilter}
                 onChange={(e) => setPartyFilter(e.target.value)}
                 placeholder="Party"
-                className="h-10 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="h-11 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="relative flex-1 min-w-[125px]">
+            <div className="relative flex-1 min-w-0 2xl:min-w-[105px] 2xl:max-w-[165px]">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={partyBillFilter}
                 onChange={(e) => setPartyBillFilter(e.target.value)}
                 placeholder="Party Bill No"
-                className="h-10 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="h-11 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
             </div>
+          </div>
 
+          <div className="flex items-center gap-2 w-full 2xl:contents">
             <ThemeSelectDropdown
               value={invoiceTypeFilter}
               onChange={setInvoiceTypeFilter}
@@ -722,11 +724,11 @@ export default function PreFinishingInvoiceView() {
               searchable
               searchPlaceholder="Search select..."
               usePortal
-              className="flex-1 min-w-[135px]"
-              buttonClassName="w-full justify-between h-10 px-3.5 text-xs font-semibold rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+              className="flex-1 min-w-0 2xl:min-w-[120px] 2xl:max-w-[165px]"
+              buttonClassName="w-full justify-between h-11 px-3.5 text-xs font-semibold rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
             />
 
-            <div className="flex-1 min-w-[155px]">
+            <div className="flex-[1.2] min-w-0 2xl:min-w-[145px] 2xl:max-w-[195px]">
               <DateRangePicker
                 from={dateRange.start ?? undefined}
                 to={dateRange.end ?? undefined}
@@ -735,21 +737,20 @@ export default function PreFinishingInvoiceView() {
                 }
                 onClear={() => setDateRange({ start: null, end: null })}
                 placeholder="Select Date"
-                className="w-full sm:w-full"
-                triggerClassName="h-10 py-0 w-full sm:w-full sm:min-w-0 px-3.5 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                className="w-full min-w-0 sm:w-full sm:min-w-0"
+                triggerClassName="h-11 sm:h-11 py-0 w-full sm:w-full min-w-0 sm:min-w-0 px-3.5 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
-          </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 w-full 2xl:w-auto 2xl:shrink-0 flex-nowrap min-w-0">
-            <div className="relative flex-1 min-w-0 2xl:flex-none">
+          <div className="flex items-center gap-1.5 sm:gap-2 ml-auto shrink-0 flex-nowrap">
+            <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 placeholder="Global search.."
-                className="h-10 w-full 2xl:w-44 pl-7 sm:pl-8 pr-2 sm:pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
+                className="h-11 w-52 2xl:w-44 pl-7 sm:pl-8 pr-2 sm:pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]"
               />
             </div>
 
@@ -758,7 +759,7 @@ export default function PreFinishingInvoiceView() {
                   ref={colsBtnRef}
                   type="button"
                   onClick={() => setColsOpen((v) => !v)}
-                  className="inline-flex items-center gap-1 sm:gap-1.5 h-10 px-2.5 sm:px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 h-11 px-2.5 sm:px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
                 >
                   <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                   <span>Columns</span>
@@ -797,7 +798,7 @@ export default function PreFinishingInvoiceView() {
                   type="button"
                   onClick={() => setSettingsOpen((v) => !v)}
                   title="Table Settings"
-                  className="w-10 h-10 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:border-[#E8C16D] flex items-center justify-center text-[#0A0E1A] dark:text-white transition-colors cursor-pointer shrink-0"
+                  className="w-11 h-11 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:border-[#E8C16D] flex items-center justify-center text-[#0A0E1A] dark:text-white transition-colors cursor-pointer shrink-0"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B88728] dark:text-[#E8C16D]" />
                 </button>
@@ -888,10 +889,11 @@ export default function PreFinishingInvoiceView() {
                   loadData();
                 }}
                 title="Reset & Refresh"
-                className="w-10 h-10 rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer shrink-0"
+                className="w-11 h-11 rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer shrink-0"
               >
                 <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
+          </div>
           </div>
           </div>
         </section>

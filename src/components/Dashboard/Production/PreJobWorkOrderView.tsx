@@ -366,7 +366,7 @@ export default function PreJobWorkOrderView() {
         </div>
 
         {/* Filter Bar Card */}
-        <div className={`${panel} w-full min-w-0 shrink-0 px-3 sm:px-4 py-3 flex flex-col gap-2.5 xl:flex-row xl:flex-nowrap xl:items-center xl:justify-between xl:gap-1.5`}>
+        <div className={`${panel} w-full min-w-0 shrink-0 px-3 sm:px-4 py-3 flex flex-col gap-2.5 lg:grid lg:grid-cols-12 lg:items-center lg:gap-1.5 xl:grid-cols-[40px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1.55fr)] xl:gap-2 2xl:flex 2xl:flex-row 2xl:flex-nowrap 2xl:items-center 2xl:justify-between 2xl:gap-1.5`}>
           <div className="relative w-full min-w-0 lg:hidden">
             <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -378,9 +378,9 @@ export default function PreJobWorkOrderView() {
             />
           </div>
 
-          <div className="hidden lg:flex xl:hidden w-full items-center justify-end gap-2.5 lg:order-2">
+          <div className="hidden lg:flex xl:hidden w-full min-w-0 items-center justify-end gap-2.5 lg:order-2 lg:col-start-7 lg:col-span-6 lg:row-start-2 lg:gap-1.5">
             <span className="w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center"><Filter className="w-4 h-4" /></span>
-            <div className="relative w-[min(100%,220px)]">
+            <div className="relative w-[min(100%,220px)] lg:w-[min(100%,140px)]">
               <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input type="text" value={globalSearch} onChange={(e) => { setGlobalSearch(e.target.value); setPage(1); }} placeholder="Global search.." className="w-full h-10 pl-9 pr-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]" />
             </div>
@@ -391,12 +391,12 @@ export default function PreJobWorkOrderView() {
             <button type="button" onClick={handleReset} title="Reset filters" aria-label="Reset filters" className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer"><RotateCcw className="w-3.5 h-3.5" /></button>
           </div>
 
-          <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-2 lg:grid-cols-[1.05fr_0.85fr_1.15fr_1.45fr_1.25fr] xl:grid-cols-none xl:flex xl:flex-nowrap items-center gap-2.5 lg:gap-1.5 xl:gap-1.5 w-full sm:min-w-0 xl:w-auto xl:flex-1 xl:min-w-0 lg:order-1 xl:order-1`}>
+          <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-2 lg:contents xl:contents items-center gap-2.5 lg:gap-1.5 xl:gap-2 w-full sm:min-w-0 xl:order-1 2xl:flex 2xl:flex-nowrap 2xl:items-center 2xl:gap-1.5 2xl:w-auto 2xl:flex-1 2xl:min-w-0`}>
             <span className="hidden xl:flex w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
               <Filter className="w-4 h-4" />
             </span>
 
-            <div className="relative w-full min-w-0 sm:w-full xl:w-[100px] 2xl:w-[160px] xl:shrink-0">
+            <div className="relative w-full min-w-0 sm:w-full lg:col-start-1 lg:col-span-4 lg:row-start-1 xl:col-auto xl:col-span-1 xl:row-auto xl:w-full 2xl:w-[160px] 2xl:shrink-0">
               <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -410,7 +410,7 @@ export default function PreJobWorkOrderView() {
               />
             </div>
 
-            <div className="relative w-full min-w-0 sm:w-full xl:w-[90px] 2xl:w-[140px] xl:shrink-0">
+            <div className="relative w-full min-w-0 sm:w-full lg:col-start-5 lg:col-span-4 lg:row-start-1 xl:col-auto xl:col-span-1 xl:row-auto xl:w-full 2xl:w-[140px] 2xl:shrink-0">
               <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -424,7 +424,7 @@ export default function PreJobWorkOrderView() {
               />
             </div>
 
-            <div className="w-full min-w-0 sm:w-full xl:w-[110px] 2xl:w-[170px] xl:shrink-0">
+            <div className="w-full min-w-0 sm:w-full lg:col-start-9 lg:col-span-4 lg:row-start-1 xl:col-auto xl:col-span-1 xl:row-auto xl:w-full 2xl:w-[170px] 2xl:shrink-0">
               <DateRangePicker
                 from={orderDateFrom}
                 to={orderDateTo}
@@ -443,7 +443,7 @@ export default function PreJobWorkOrderView() {
               />
             </div>
 
-            <div className="w-full min-w-0 sm:w-full xl:w-[125px] 2xl:w-[190px] xl:shrink-0">
+            <div className="w-full min-w-0 sm:w-full lg:col-start-1 lg:col-span-3 lg:row-start-2 xl:col-auto xl:col-span-1 xl:row-auto xl:w-full 2xl:w-[190px] 2xl:shrink-0">
               <DateRangePicker
                 from={expDateFrom}
                 to={expDateTo}
@@ -462,7 +462,7 @@ export default function PreJobWorkOrderView() {
               />
             </div>
 
-            <div className="w-full min-w-0 sm:w-full sm:col-span-2 lg:col-span-1 xl:col-span-1 xl:w-[100px] 2xl:w-[160px] xl:shrink-0">
+            <div className="w-full min-w-0 sm:w-full sm:col-span-2 lg:col-start-4 lg:col-span-3 lg:row-start-2 xl:col-start-1 xl:col-span-2 xl:row-start-2 xl:w-full 2xl:w-[160px] 2xl:shrink-0">
               <ThemeSelectDropdown
                 value={statusFilter}
                 onChange={(v) => {
@@ -531,8 +531,8 @@ export default function PreJobWorkOrderView() {
             </button>
           </div>
 
-          <div className="hidden xl:flex items-center gap-1.5 shrink-0 xl:order-2">
-            <div className="relative w-[120px] 2xl:w-[180px]">
+          <div className="hidden xl:flex xl:col-start-3 xl:col-span-3 xl:row-start-2 w-full items-center justify-end gap-1.5 shrink-0 2xl:w-auto 2xl:col-auto 2xl:row-auto 2xl:order-2">
+            <div className="relative w-[120px] xl:flex-1 xl:min-w-[160px] 2xl:w-[180px] 2xl:flex-none">
               <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"

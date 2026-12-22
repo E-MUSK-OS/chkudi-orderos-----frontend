@@ -109,11 +109,11 @@ export default function FinishingPcsIssueView() {
     </section>
 
     <section className={`${panel} min-w-0 shrink-0 p-3 sm:p-3.5`}>
-      <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:gap-2">
-        {/* Top/Left: Global search (top on <lg, inline first on lg, inline after filters on xl+) + 6 Filters */}
-        <div className="flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-2 xl:flex-nowrap xl:flex-1 xl:min-w-0">
-          {/* Global Search: top on mobile/tablet, first on lg, moves after filters on xl */}
-          <label className="relative w-full lg:w-44 lg:shrink-0 xl:order-2 xl:ml-auto xl:w-36 2xl:w-44">
+      {/* Mobile, Tablet & Laptop (< 1280px) */}
+      <div className="flex flex-col gap-2 xl:hidden">
+        {/* Top/Left: Global search (top on <lg, inline first on lg) + 6 Filters */}
+        <div className="flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-2">
+          <label className="relative w-full lg:w-44 lg:shrink-0">
             <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 pointer-events-none" />
             <input
               value={globalSearch}
@@ -123,36 +123,32 @@ export default function FinishingPcsIssueView() {
             />
           </label>
 
-          {/* 6 Filter Inputs: collapsible on mobile (<sm), 2-col grid on tablet (sm..lg), single row on lg+ */}
           <div
             className={`${
               filtersOpen ? "grid" : "hidden"
-            } grid-cols-1 gap-2 sm:grid sm:grid-cols-2 lg:contents xl:flex xl:flex-1 xl:min-w-0 xl:items-center xl:gap-2 xl:order-1`}
+            } grid-cols-1 gap-2 sm:grid sm:grid-cols-2 lg:contents`}
           >
-            <div className="hidden h-9 w-9 shrink-0 place-items-center rounded-full border border-[#E8C16D]/60 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] xl:grid">
-              <Filter className="h-4 w-4" />
-            </div>
             {filterItems.map(filterInput)}
-            <div className="min-w-0 w-full lg:flex-1 lg:min-w-[155px] xl:flex-none xl:min-w-0 xl:w-auto xl:shrink-0">
+            <div className="min-w-0 w-full lg:flex-1 lg:min-w-[155px]">
               <DateRangePicker
                 from={dateRange.start ?? undefined}
                 to={dateRange.end ?? undefined}
                 onChange={({ from, to }) => setDateRange({ start: from ?? null, end: to ?? null })}
                 onClear={() => setDateRange({ start: null, end: null })}
                 placeholder="Order Date"
-                triggerClassName="h-9 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full px-3 py-0 text-xs border-[#E7E0D2] bg-white dark:border-white/[0.08] dark:bg-[#080B11] xl:w-auto xl:min-w-[135px]"
+                triggerClassName="h-9 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full px-3 py-0 text-xs border-[#E7E0D2] bg-white dark:border-white/[0.08] dark:bg-[#080B11]"
               />
             </div>
           </div>
         </div>
 
         {/* Bottom/Right Controls: Filters toggle + Columns + Reset */}
-        <div className="flex w-full items-center justify-end gap-2 xl:w-auto xl:shrink-0">
+        <div className="flex w-full items-center justify-end gap-2">
           <button
             type="button"
             onClick={() => setFiltersOpen((o) => !o)}
             title="Filters"
-            className="inline-flex xl:hidden h-9 flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-full border border-[#E8C16D] bg-[#E8C16D] px-4 text-xs font-bold text-[#0A0E1A] shadow-sm transition hover:bg-[#d4af5a] sm:border-[#E8C16D]/60 sm:bg-[#FFF9EC] sm:text-[#B88728] sm:dark:bg-[#1A160E] sm:dark:text-[#E8C16D] cursor-pointer"
+            className="inline-flex h-9 flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-full border border-[#E8C16D] bg-[#E8C16D] px-4 text-xs font-bold text-[#0A0E1A] shadow-sm transition hover:bg-[#d4af5a] sm:border-[#E8C16D]/60 sm:bg-[#FFF9EC] sm:text-[#B88728] sm:dark:bg-[#1A160E] sm:dark:text-[#E8C16D] cursor-pointer"
           >
             <Filter className="h-3.5 w-3.5" />
             <span>Filters</span>
@@ -194,6 +190,101 @@ export default function FinishingPcsIssueView() {
           >
             <RotateCcw className="h-4 w-4" />
           </button>
+        </div>
+      </div>
+
+      {/* Desktop (>= 1280px): 2 rows on xl, 1 row on 2xl */}
+      <div className="hidden xl:flex xl:flex-col 2xl:flex-row 2xl:flex-nowrap 2xl:items-center gap-2">
+        <div className="flex items-center gap-2 w-full 2xl:contents">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#E8C16D]/60 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
+            <Filter className="h-4 w-4" />
+          </div>
+          {filterItems.slice(0, 4).map((item) => (
+            <div key={item.placeholder} className="relative flex-1 min-w-0 2xl:min-w-[100px] 2xl:max-w-[160px]">
+              <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              <input
+                value={item.value}
+                onChange={(event) => item.set(event.target.value)}
+                placeholder={item.placeholder}
+                className="h-11 w-full rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] pl-8 pr-3 text-xs text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2 w-full 2xl:contents">
+          {filterItems.slice(4).map((item) => (
+            <div key={item.placeholder} className="relative flex-1 min-w-0 2xl:min-w-[105px] 2xl:max-w-[160px]">
+              <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              <input
+                value={item.value}
+                onChange={(event) => item.set(event.target.value)}
+                placeholder={item.placeholder}
+                className="h-11 w-full rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] pl-8 pr-3 text-xs text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+              />
+            </div>
+          ))}
+
+          <div className="flex-[1.2] min-w-0 2xl:min-w-[140px] 2xl:max-w-[190px]">
+            <DateRangePicker
+              from={dateRange.start ?? undefined}
+              to={dateRange.end ?? undefined}
+              onChange={({ from, to }) => setDateRange({ start: from ?? null, end: to ?? null })}
+              onClear={() => setDateRange({ start: null, end: null })}
+              placeholder="Order Date"
+              className="w-full min-w-0 sm:w-full sm:min-w-0"
+              triggerClassName="h-11 sm:h-11 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full px-3.5 py-0 text-xs border-[#E7E0D2] bg-white dark:border-white/[0.08] dark:bg-[#080B11]"
+            />
+          </div>
+
+          <div className="flex items-center gap-2 ml-auto shrink-0">
+            <label className="relative">
+              <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              <input
+                value={globalSearch}
+                onChange={(event) => setGlobalSearch(event.target.value)}
+                placeholder="Global search..."
+                className="h-11 w-56 2xl:w-44 rounded-full border border-[#E7E0D2] bg-white pl-8 pr-3 text-xs text-[#0A0E1A] outline-none focus:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white"
+              />
+            </label>
+
+            <div className="relative shrink-0" ref={colsRef}>
+              <button
+                type="button"
+                onClick={() => setColsOpen((open) => !open)}
+                className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[#E7E0D2] bg-white px-3.5 text-xs font-semibold text-[#0A0E1A] hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white cursor-pointer"
+              >
+                <Columns3 className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+                <span>Columns</span>
+              </button>
+              {colsOpen && (
+                <div className="absolute right-0 z-40 mt-1.5 w-56 rounded-2xl border border-[#E7E0D2] bg-white p-1.5 shadow-2xl dark:border-white/[0.1] dark:bg-[#121620]">
+                  {COLS.map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setVisibleCols((old) => ({ ...old, [key]: !old[key] }))}
+                      className="flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs font-semibold text-[#0A0E1A] hover:bg-[#FFF9EC] dark:text-white dark:hover:bg-white/[0.06]"
+                    >
+                      <span>{LABELS[key]}</span>
+                      {visibleCols[key] && (
+                        <Check className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+                      )}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={reset}
+              title="Reset & Refresh"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-rose-200 bg-rose-50 text-rose-500 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 cursor-pointer"
+            >
+              <RotateCcw className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

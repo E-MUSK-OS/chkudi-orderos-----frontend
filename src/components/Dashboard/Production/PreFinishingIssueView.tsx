@@ -337,36 +337,36 @@ export default function PreFinishingIssueView() {
           </div>
 
           {/* Desktop (>= 1280px) */}
-          <div className="hidden xl:flex flex-wrap items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
+          <div className="hidden xl:flex flex-wrap 2xl:flex-nowrap items-center gap-2">
+            <div className="grid h-11 w-11 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
               <Filter className="w-4 h-4" />
             </div>
 
             {[
-              { val: productSkuFilter, set: setProductSkuFilter, ph: "Product SKU", w: "xl:w-28 2xl:w-36" },
-              { val: lotNoFilter, set: setLotNoFilter, ph: "Lot No", w: "xl:w-24 2xl:w-32" },
-              { val: partyFilter, set: setPartyFilter, ph: "Party", w: "xl:w-24 2xl:w-32" },
-              { val: processFilter, set: setProcessFilter, ph: "Process", w: "xl:w-24 2xl:w-32" },
-              { val: sourceTypeFilter, set: setSourceTypeFilter, ph: "Source Type", w: "xl:w-24 2xl:w-32" },
+              { val: productSkuFilter, set: setProductSkuFilter, ph: "Product SKU", w: "xl:w-28 2xl:flex-1 2xl:min-w-[130px] 2xl:max-w-[175px]" },
+              { val: lotNoFilter, set: setLotNoFilter, ph: "Lot No", w: "xl:w-24 2xl:flex-1 2xl:min-w-[115px] 2xl:max-w-[155px]" },
+              { val: partyFilter, set: setPartyFilter, ph: "Party", w: "xl:w-24 2xl:flex-1 2xl:min-w-[115px] 2xl:max-w-[155px]" },
+              { val: processFilter, set: setProcessFilter, ph: "Process", w: "xl:w-24 2xl:flex-1 2xl:min-w-[115px] 2xl:max-w-[155px]" },
+              { val: sourceTypeFilter, set: setSourceTypeFilter, ph: "Source Type", w: "xl:w-24 2xl:flex-1 2xl:min-w-[125px] 2xl:max-w-[165px]" },
             ].map(({ val, set, ph, w }) => (
-              <div key={ph} className={`relative flex-1 min-w-[100px] xl:flex-none`}>
+              <div key={ph} className={`relative flex-1 min-w-[100px] xl:flex-none ${w}`}>
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input type="text" value={val} onChange={(e) => set(e.target.value)} placeholder={ph} className={`h-9 w-full ${w} pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]`} />
+                <input type="text" value={val} onChange={(e) => set(e.target.value)} placeholder={ph} className="h-11 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]" />
               </div>
             ))}
 
-            <div className="flex-1 min-w-[140px] xl:flex-none">
-              <DateRangePicker from={dateRange.start ?? undefined} to={dateRange.end ?? undefined} onChange={({ from, to }) => setDateRange({ start: from ?? null, end: to ?? null })} onClear={() => setDateRange({ start: null, end: null })} placeholder="Select Date" triggerClassName="h-9 py-0 w-full xl:w-auto xl:min-w-[130px] 2xl:min-w-[180px] px-3.5 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white" />
+            <div className="flex-1 min-w-[140px] xl:flex-none 2xl:flex-[1.3] 2xl:min-w-[180px] 2xl:max-w-[230px]">
+              <DateRangePicker from={dateRange.start ?? undefined} to={dateRange.end ?? undefined} onChange={({ from, to }) => setDateRange({ start: from ?? null, end: to ?? null })} onClear={() => setDateRange({ start: null, end: null })} placeholder="Select Date" triggerClassName="h-11 sm:h-11 py-0 w-full xl:w-auto xl:min-w-[130px] 2xl:w-full 2xl:min-w-0 px-3.5 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white" />
             </div>
 
-            <div className="flex items-center gap-2 w-full xl:w-auto xl:ml-auto">
+            <div className="flex items-center gap-2 w-full xl:w-auto xl:ml-auto shrink-0">
               <div className="relative flex-1 min-w-[140px] xl:flex-none">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input type="text" value={globalSearch} onChange={(e) => setGlobalSearch(e.target.value)} placeholder="Global search.." className="h-9 w-full xl:w-32 2xl:w-44 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]" />
+                <input type="text" value={globalSearch} onChange={(e) => setGlobalSearch(e.target.value)} placeholder="Global search.." className="h-11 w-full xl:w-32 2xl:w-52 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]" />
               </div>
 
               <div className="relative" data-pfi-cols>
-                <button ref={colsBtnRef} type="button" onClick={() => setColsOpen((v) => !v)} className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer">
+                <button ref={colsBtnRef} type="button" onClick={() => setColsOpen((v) => !v)} className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer">
                   <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                   <span>Columns</span>
                 </button>
@@ -382,7 +382,7 @@ export default function PreFinishingIssueView() {
                 )}
               </div>
 
-              <button type="button" onClick={() => { handleResetFilters(); loadData(); }} title="Reset & Refresh" className="w-9 h-9 rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer shrink-0">
+              <button type="button" onClick={() => { handleResetFilters(); loadData(); }} title="Reset & Refresh" className="w-11 h-11 rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer shrink-0">
                 <RotateCcw className="w-4 h-4" />
               </button>
             </div>

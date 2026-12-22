@@ -128,6 +128,7 @@ export default function PreJobWorkInvoiceView() {
   const [dateFrom, setDateFrom] = useState<Date | undefined>(undefined);
   const [dateTo, setDateTo] = useState<Date | undefined>(undefined);
   const [globalSearch, setGlobalSearch] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const [visibleCols, setVisibleCols] = useState<Record<ColumnKey, boolean>>({
     invoiceNo: true,
@@ -347,6 +348,135 @@ export default function PreJobWorkInvoiceView() {
     ? records.find((r) => r.id === menuState.id) || null
     : null;
 
+  const renderTextFilter = (
+    value: string,
+    update: (value: string) => void,
+    placeholder: string,
+    wrapperClass: string,
+    inputHeight = "h-10 sm:h-11"
+  ) => (
+    <div className={`relative min-w-0 ${wrapperClass}`}>
+      <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+      <input
+        type="text"
+        value={value}
+        onChange={(event) => {
+          update(event.target.value);
+          setPage(1);
+        }}
+        placeholder={placeholder}
+        className={`${inputHeight} w-full min-w-0 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]`}
+      />
+    </div>
+  );
+
+  const renderInvoiceTypeFilter = (
+    wrapperClass: string,
+    heightClass = "h-10 sm:h-11"
+  ) => (
+    <div className={`min-w-0 ${wrapperClass}`}>
+      <ThemeSelectDropdown
+        value={invoiceTypeFilter}
+        onChange={(value) => {
+          setInvoiceTypeFilter(value);
+          setPage(1);
+        }}
+        options={[
+          { value: "All", label: "Invoice Type" },
+          { value: "Tax Invoice", label: "Tax Invoice" },
+          { value: "Retail Invoice", label: "Retail Invoice" },
+          { value: "URD Tax Invoice", label: "URD Tax Invoice" },
+        ]}
+        usePortal
+        className="w-full"
+        buttonClassName={`${heightClass} w-full justify-between rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs px-3.5`}
+      />
+    </div>
+  );
+
+  const renderStatusFilter = (
+    wrapperClass: string,
+    heightClass = "h-10 sm:h-11"
+  ) => (
+    <div className={`min-w-0 ${wrapperClass}`}>
+      <ThemeSelectDropdown
+        value={statusFilter}
+        onChange={(value) => {
+          setStatusFilter(value);
+          setPage(1);
+        }}
+        options={[
+          { value: "All", label: "Status" },
+          { value: "Due", label: "Due" },
+          { value: "Close", label: "Close" },
+        ]}
+        usePortal
+        className="w-full"
+        buttonClassName={`${heightClass} w-full justify-between rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs px-3.5`}
+      />
+    </div>
+  );
+
+  const renderDateFilter = (
+    wrapperClass: string,
+    heightClass = "h-10 sm:h-11",
+    roundedClass = "rounded-full"
+  ) => (
+    <div className={`min-w-0 ${wrapperClass}`}>
+      <DateRangePicker
+        from={dateFrom}
+        to={dateTo}
+        placeholder="Select Date"
+        onChange={({ from, to }) => {
+          setDateFrom(from);
+          setDateTo(to);
+          setPage(1);
+        }}
+        onClear={() => {
+          setDateFrom(undefined);
+          setDateTo(undefined);
+          setPage(1);
+        }}
+        className="w-full min-w-0"
+        triggerClassName={`${heightClass} w-full sm:w-full min-w-0 sm:min-w-0 ${roundedClass} border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs`}
+      />
+    </div>
+  );
+
+  const renderColumnsControl = (buttonClass: string, showLabel = true) => (
+    <div className="relative shrink-0">
+      <button
+        type="button"
+        onClick={() => setColumnsOpen((open) => !open)}
+        title="Columns"
+        aria-label="Columns"
+        className={buttonClass}
+      >
+        <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+        {showLabel && <span>Columns</span>}
+      </button>
+      {columnsOpen && (
+        <div className="absolute right-0 mt-1.5 w-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#131B2E] shadow-xl p-2 z-50 space-y-1">
+          {ALL_COLUMNS.map((col) => (
+            <button
+              key={col}
+              type="button"
+              onClick={() =>
+                setVisibleCols((prev) => ({ ...prev, [col]: !prev[col] }))
+              }
+              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-[#111827] dark:text-white hover:bg-[#FAF7F0] dark:hover:bg-white/[0.06] cursor-pointer"
+            >
+              <span>{COLUMN_LABELS[col]}</span>
+              {visibleCols[col] && (
+                <Check className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <DashboardLayout title="Invoice [ Pre Job Work ]">
       <div className="flex h-[calc(100dvh-140px)] min-h-0 flex-col gap-3 overflow-hidden">
@@ -383,167 +513,93 @@ export default function PreJobWorkInvoiceView() {
         </div>
 
         {/* Filter Bar */}
-        <div
-          className={`${panel} shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}
-        >
-          <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
-              <Filter className="w-4 h-4" />
+        <div className={`${panel} shrink-0 min-w-0 p-3 sm:p-3.5`}>
+          {/* Mobile and tablet toolbar */}
+          <div className="lg:hidden space-y-2.5">
+            <div className="relative flex flex-wrap items-center gap-2">
+              <div className="relative order-1 w-full min-[375px]:flex-1 min-[375px]:w-auto md:order-2 md:flex-1 md:w-auto">
+                <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={globalSearch}
+                  onChange={(event) => {
+                    setGlobalSearch(event.target.value);
+                    setPage(1);
+                  }}
+                  placeholder="Global search..."
+                  aria-label="Global search"
+                  className="h-10 sm:h-11 w-full pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#111827] dark:text-white outline-none focus:border-[#E8C16D]"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setFiltersOpen((open) => !open)}
+                aria-expanded={filtersOpen}
+                title="Filters"
+                className={`order-2 flex-1 min-[375px]:flex-none min-[375px]:w-10 md:order-1 md:w-11 inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 px-3 min-[375px]:px-0 rounded-2xl border text-xs font-bold transition cursor-pointer shrink-0 ${filtersOpen || billFilter || challanFilter || partyFilter || invoiceTypeFilter !== "All" || statusFilter !== "All" || dateFrom || dateTo ? "border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D]" : "border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC]/60 dark:bg-[#1A160E]/60 text-[#B88728] dark:text-[#E8C16D]"}`}
+              >
+                <Filter className="w-4 h-4 shrink-0" />
+                <span className="inline min-[375px]:hidden">Filters</span>
+              </button>
+
+              <div className="order-3 ml-auto flex shrink-0 items-center gap-2">
+                {renderColumnsControl("inline-flex h-10 sm:h-11 w-10 sm:w-11 items-center justify-center rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#111827] dark:text-white hover:border-[#E8C16D] cursor-pointer", false)}
+                <button type="button" onClick={handleReset} title="Reset filters" aria-label="Reset filters" className="inline-flex h-10 sm:h-11 w-10 sm:w-11 items-center justify-center rounded-2xl border border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer">
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {filtersOpen && (
+              <div className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-2 border-t border-[#E7E0D2]/60 dark:border-white/[0.06] pt-2.5 md:grid-cols-2">
+                {renderTextFilter(billFilter, setBillFilter, "Party Bill No", "w-full")}
+                {renderTextFilter(challanFilter, setChallanFilter, "Party Challan No", "w-full")}
+                {renderTextFilter(partyFilter, setPartyFilter, "Party", "w-full")}
+                {renderInvoiceTypeFilter("w-full")}
+                {renderStatusFilter("w-full")}
+                {renderDateFilter("w-full")}
+              </div>
+            )}
+          </div>
+
+          {/* Responsive 1024-1535px: fields and actions use two rows */}
+          <div className="hidden lg:grid 2xl:hidden w-full min-w-0 grid-cols-12 items-center gap-2">
+            {renderTextFilter(billFilter, setBillFilter, "Party Bill No", "lg:col-start-2 lg:col-span-3 lg:row-start-1", "h-9 sm:h-11")}
+            {renderTextFilter(challanFilter, setChallanFilter, "Party Challan No", "lg:col-start-5 lg:col-span-3 lg:row-start-1", "h-9 sm:h-11")}
+            {renderTextFilter(partyFilter, setPartyFilter, "Party", "lg:col-start-8 lg:col-span-2 lg:row-start-1", "h-9 sm:h-11")}
+            {renderInvoiceTypeFilter("lg:col-start-10 lg:col-span-3 lg:row-start-1", "h-9 sm:h-11")}
+            {renderStatusFilter("lg:col-start-1 lg:col-span-3 lg:row-start-2", "h-9 sm:h-11")}
+            {renderDateFilter("lg:col-start-4 lg:col-span-3 lg:row-start-2", "h-9 sm:h-11")}
+            <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] lg:col-start-1 lg:row-start-1">
+              <Filter className="w-3.5 h-3.5" />
             </span>
-
-            <div className="relative w-36">
-              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={billFilter}
-                onChange={(e) => {
-                  setBillFilter(e.target.value);
-                  setPage(1);
-                }}
-                placeholder="Party Bill No"
-                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-              />
-            </div>
-
-            <div className="relative w-40">
-              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={challanFilter}
-                onChange={(e) => {
-                  setChallanFilter(e.target.value);
-                  setPage(1);
-                }}
-                placeholder="Party Challan No"
-                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-              />
-            </div>
-
-            <div className="relative w-36">
-              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={partyFilter}
-                onChange={(e) => {
-                  setPartyFilter(e.target.value);
-                  setPage(1);
-                }}
-                placeholder="Party"
-                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-              />
-            </div>
-
-            <div className="w-40">
-              <ThemeSelectDropdown
-                value={invoiceTypeFilter}
-                onChange={(v) => {
-                  setInvoiceTypeFilter(v);
-                  setPage(1);
-                }}
-                options={[
-                  { value: "All", label: "Invoice Type" },
-                  { value: "Tax Invoice", label: "Tax Invoice" },
-                  { value: "Retail Invoice", label: "Retail Invoice" },
-                  { value: "URD Tax Invoice", label: "URD Tax Invoice" },
-                ]}
-                usePortal
-                className="w-full"
-                buttonClassName="h-10 sm:h-10 w-full justify-between rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs px-3.5"
-              />
-            </div>
-
-            <div className="w-36">
-              <ThemeSelectDropdown
-                value={statusFilter}
-                onChange={(v) => {
-                  setStatusFilter(v);
-                  setPage(1);
-                }}
-                options={[
-                  { value: "All", label: "Status" },
-                  { value: "Due", label: "Due" },
-                  { value: "Close", label: "Close" },
-                ]}
-                usePortal
-                className="w-full"
-                buttonClassName="h-10 sm:h-10 w-full justify-between rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs px-3.5"
-              />
-            </div>
-
-            <div className="w-40">
-              <DateRangePicker
-                from={dateFrom}
-                to={dateTo}
-                placeholder="Select Date"
-                onChange={({ from, to }) => {
-                  setDateFrom(from);
-                  setDateTo(to);
-                  setPage(1);
-                }}
-                onClear={() => {
-                  setDateFrom(undefined);
-                  setDateTo(undefined);
-                  setPage(1);
-                }}
-                triggerClassName="h-10 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
-              />
+            <div className="flex items-center justify-end gap-2 lg:col-start-7 lg:col-span-6 lg:row-start-2">
+              <div className="relative min-w-[140px] flex-1">
+                <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input type="text" value={globalSearch} onChange={(event) => { setGlobalSearch(event.target.value); setPage(1); }} placeholder="Global search..." className="h-9 sm:h-11 w-full min-w-0 pl-8 pr-2 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]" />
+              </div>
+              {renderColumnsControl("inline-flex h-9 sm:h-11 w-[104px] items-center justify-center gap-1 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] px-2.5 text-xs font-medium text-[#111827] dark:text-white cursor-pointer")}
+              <button type="button" onClick={handleReset} title="Reset filters" aria-label="Reset filters" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer">
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="relative w-44">
-              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={globalSearch}
-                onChange={(e) => {
-                  setGlobalSearch(e.target.value);
-                  setPage(1);
-                }}
-                placeholder="Global search..."
-                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-              />
-            </div>
-
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setColumnsOpen((o) => !o)}
-                className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-[#111827] dark:text-white hover:border-[#E8C16D] cursor-pointer"
-              >
-                <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                <span>Columns</span>
-              </button>
-              {columnsOpen && (
-                <div className="absolute right-0 mt-1.5 w-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#131B2E] shadow-xl p-2 z-50 space-y-1">
-                  {ALL_COLUMNS.map((col) => (
-                    <button
-                      key={col}
-                      type="button"
-                      onClick={() =>
-                        setVisibleCols((prev) => ({
-                          ...prev,
-                          [col]: !prev[col],
-                        }))
-                      }
-                      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-[#111827] dark:text-white hover:bg-[#FAF7F0] dark:hover:bg-white/[0.06] cursor-pointer"
-                    >
-                      <span>{COLUMN_LABELS[col]}</span>
-                      {visibleCols[col] && (
-                        <Check className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                      )}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={handleReset}
-              title="Reset filters"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer"
-            >
+          {/* Wide desktop 1536px+: single-row filter bar */}
+          <div className="hidden 2xl:flex w-full min-w-0 items-center gap-1.5">
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
+              <Filter className="w-4 h-4" />
+            </span>
+            {renderTextFilter(billFilter, setBillFilter, "Party Bill No", "flex-[1.05]", "h-9 sm:h-11")}
+            {renderTextFilter(challanFilter, setChallanFilter, "Party Challan No", "flex-[1.25]", "h-9 sm:h-11")}
+            {renderTextFilter(partyFilter, setPartyFilter, "Party", "flex-[0.9]", "h-9 sm:h-11")}
+            {renderInvoiceTypeFilter("flex-[1.1]", "h-9 sm:h-11")}
+            {renderStatusFilter("flex-[0.9]", "h-9 sm:h-11")}
+            {renderDateFilter("flex-[1.1]", "h-9 sm:h-11")}
+            {renderTextFilter(globalSearch, setGlobalSearch, "Global search...", "flex-[1.1]", "h-9 sm:h-11")}
+            {renderColumnsControl("inline-flex items-center gap-1.5 h-9 sm:h-11 px-2.5 xl:px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-[#111827] dark:text-white hover:border-[#E8C16D] cursor-pointer")}
+            <button type="button" onClick={handleReset} title="Reset filters" aria-label="Reset filters" className="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 cursor-pointer">
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
           </div>

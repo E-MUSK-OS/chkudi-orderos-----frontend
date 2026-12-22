@@ -327,7 +327,7 @@ export default function MillProcessInvoiceView() {
         </div>
 
         {/* Filter Bar */}
-        <div className={`${panel} shrink-0 px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 sm:flex-col sm:items-stretch xl:flex-row xl:flex-nowrap xl:items-center xl:justify-start xl:gap-1.5`}>
+        <div className={`${panel} shrink-0 px-3 sm:px-4 py-3 flex flex-col items-stretch gap-2.5 xl:grid xl:grid-cols-[40px_repeat(5,minmax(0,1fr))] xl:items-center 2xl:flex 2xl:flex-row 2xl:flex-nowrap 2xl:justify-between 2xl:gap-2`}>
             <div className="flex sm:hidden w-full flex-wrap items-center gap-2">
               <div className="relative order-1 basis-full w-full min-w-0">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -371,12 +371,12 @@ export default function MillProcessInvoiceView() {
               </button>
             </div>
 
-            <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:flex xl:flex-nowrap items-center gap-2.5 xl:gap-1.5 w-full sm:min-w-0 xl:w-auto xl:flex-none xl:min-w-0`}>
+            <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:contents items-center gap-2.5 xl:gap-2 w-full sm:min-w-0 xl:flex-1 xl:min-w-0`}>
               <span className="hidden xl:flex w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
                 <Filter className="w-4 h-4" />
               </span>
 
-              <div className="relative w-full min-w-0 sm:w-full xl:w-[100px] xl:shrink-0">
+              <div className="relative w-full min-w-0 sm:w-full xl:flex-1 xl:min-w-[105px] 2xl:max-w-[165px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -390,7 +390,7 @@ export default function MillProcessInvoiceView() {
                 />
               </div>
 
-              <div className="relative w-full min-w-0 sm:w-full xl:w-[125px] xl:shrink-0">
+              <div className="relative w-full min-w-0 sm:w-full xl:flex-1 xl:min-w-[120px] 2xl:max-w-[175px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -404,7 +404,7 @@ export default function MillProcessInvoiceView() {
                 />
               </div>
 
-              <div className="relative w-full min-w-0 sm:w-full xl:w-[100px] xl:shrink-0">
+              <div className="relative w-full min-w-0 sm:w-full xl:flex-1 xl:min-w-[95px] 2xl:max-w-[155px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -431,7 +431,7 @@ export default function MillProcessInvoiceView() {
                   { value: "Other", label: "Other" },
                 ]}
                 usePortal
-                className="w-full min-w-0 sm:w-full xl:w-[120px] xl:shrink-0"
+                className="w-full min-w-0 sm:w-full xl:w-full 2xl:w-[155px] 2xl:shrink-0"
                 buttonClassName="h-11 sm:h-11 w-full justify-between rounded-full border-[#E7E0D2] bg-[#FAF8F3] px-3.5 text-xs font-semibold whitespace-nowrap dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white"
               />
 
@@ -448,11 +448,11 @@ export default function MillProcessInvoiceView() {
                   { value: "Paid", label: "Paid" },
                 ]}
                 usePortal
-                className="w-full min-w-0 sm:w-full xl:w-[100px] xl:shrink-0"
+                className="w-full min-w-0 sm:w-full xl:w-full 2xl:w-[135px] 2xl:shrink-0"
                 buttonClassName="h-11 sm:h-11 w-full justify-between rounded-full border-[#E7E0D2] bg-[#FAF8F3] px-3.5 text-xs font-semibold whitespace-nowrap dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white"
               />
 
-              <div className="w-full min-w-0 sm:w-full xl:w-[140px] xl:shrink-0">
+              <div className="w-full min-w-0 sm:w-full xl:col-span-3 xl:max-w-none 2xl:flex-[1.15] 2xl:min-w-[135px] 2xl:max-w-[185px]">
                 <DateRangePicker
                   from={dateRange.start ?? undefined}
                   to={dateRange.end ?? undefined}
@@ -470,11 +470,11 @@ export default function MillProcessInvoiceView() {
               </div>
             </div>
 
-            <div className="hidden sm:flex sm:w-full xl:w-auto flex-wrap items-center justify-end gap-2 xl:gap-1.5 xl:flex-nowrap xl:shrink-0">
+            <div className="hidden sm:flex sm:w-full xl:col-start-4 xl:col-span-3 2xl:w-auto 2xl:ml-auto flex-wrap items-center justify-end gap-2 xl:gap-2 xl:flex-nowrap xl:shrink-0">
               <span className="hidden sm:flex xl:hidden w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
                 <Filter className="w-4 h-4" />
               </span>
-              <div className="relative">
+              <div className="relative xl:flex-1 2xl:flex-none">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -484,7 +484,7 @@ export default function MillProcessInvoiceView() {
                     setPage(1);
                   }}
                   placeholder="Global search.."
-                  className="h-11 pl-9 pr-3.5 w-44 sm:w-52 xl:w-[140px] rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-11 pl-9 pr-3.5 w-44 sm:w-52 xl:w-full 2xl:w-[190px] rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
               </div>
 

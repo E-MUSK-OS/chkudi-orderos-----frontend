@@ -8,6 +8,7 @@ import {
   Download,
   Filter,
   FilterX,
+  RotateCcw,
   Search,
   X,
 } from "lucide-react";
@@ -79,11 +80,14 @@ export default function OutSideJobWorkReportView() {
   const [lotInput, setLotInput] = useState("");
   const [dateFromInput, setDateFromInput] = useState<Date | undefined>(undefined);
   const [dateToInput, setDateToInput] = useState<Date | undefined>(undefined);
+  const [globalSearchInput, setGlobalSearchInput] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const [appliedFilters, setAppliedFilters] = useState({
     party: "",
     sku: "",
     lot: "",
+    globalSearch: "",
     dateFrom: undefined as Date | undefined,
     dateTo: undefined as Date | undefined,
   });
@@ -123,6 +127,7 @@ export default function OutSideJobWorkReportView() {
       party: partyInput,
       sku: skuInput,
       lot: lotInput,
+      globalSearch: globalSearchInput,
       dateFrom: dateFromInput,
       dateTo: dateToInput,
     });
@@ -133,12 +138,14 @@ export default function OutSideJobWorkReportView() {
     setPartyInput("");
     setSkuInput("");
     setLotInput("");
+    setGlobalSearchInput("");
     setDateFromInput(undefined);
     setDateToInput(undefined);
     setAppliedFilters({
       party: "",
       sku: "",
       lot: "",
+      globalSearch: "",
       dateFrom: undefined,
       dateTo: undefined,
     });
@@ -149,11 +156,13 @@ export default function OutSideJobWorkReportView() {
     partyInput.trim() ||
       skuInput.trim() ||
       lotInput.trim() ||
+      globalSearchInput.trim() ||
       dateFromInput ||
       dateToInput ||
       appliedFilters.party.trim() ||
       appliedFilters.sku.trim() ||
       appliedFilters.lot.trim() ||
+      appliedFilters.globalSearch.trim() ||
       appliedFilters.dateFrom ||
       appliedFilters.dateTo
   );
@@ -162,6 +171,7 @@ export default function OutSideJobWorkReportView() {
     const pQ = appliedFilters.party.trim().toLowerCase();
     const sQ = appliedFilters.sku.trim().toLowerCase();
     const lQ = appliedFilters.lot.trim().toLowerCase();
+    const globalQ = appliedFilters.globalSearch.trim().toLowerCase();
     const dFrom = appliedFilters.dateFrom
       ? new Date(
           appliedFilters.dateFrom.getFullYear(),
@@ -185,6 +195,31 @@ export default function OutSideJobWorkReportView() {
       if (pQ && !r.partyName.toLowerCase().includes(pQ)) return false;
       if (sQ && !r.productSku.toLowerCase().includes(sQ)) return false;
       if (lQ && !r.lotNo.toLowerCase().includes(lQ)) return false;
+      if (
+        globalQ &&
+        ![
+          r.orderNo,
+          r.orderDate,
+          r.partyName,
+          r.lotNo,
+          r.productSku,
+          r.unit,
+          r.returnNo,
+          r.partyChallanNo,
+          r.returnDate,
+          r.status,
+          ...r.returnDetails.flatMap((detail) => [
+            detail.no,
+            detail.partyChallanNo,
+            detail.date,
+            detail.unit,
+            detail.source,
+          ]),
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(globalQ)
+      ) return false;
       if (dFrom !== null || dTo !== null) {
         const ms = parseDateMs(r.orderDate);
         if (ms === null) return false;
@@ -445,83 +480,102 @@ export default function OutSideJobWorkReportView() {
 
         {/* Filter Bar + Table */}
         <div className={`${panel} flex min-h-0 flex-1 flex-col overflow-hidden`}>
-          <div className="shrink-0 px-4 py-3 border-b border-[#EFE9DC] dark:border-white/[0.07] flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
-              <Filter className="w-4 h-4" />
-            </span>
-
-            <div className="relative w-40">
-              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={partyInput}
-                onChange={(e) => setPartyInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                placeholder="Party Name"
-                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-              />
-            </div>
-
-            <div className="relative w-40">
-              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={skuInput}
-                onChange={(e) => setSkuInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                placeholder="Product SKU"
-                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-              />
-            </div>
-
-            <div className="relative w-36">
-              <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={lotInput}
-                onChange={(e) => setLotInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                placeholder="Lot No"
-                className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-              />
-            </div>
-
-            <div className="w-44">
-              <DateRangePicker
-                from={dateFromInput}
-                to={dateToInput}
-                placeholder="Date"
-                onChange={({ from, to }) => {
-                  setDateFromInput(from);
-                  setDateToInput(to);
-                }}
-                onClear={() => {
-                  setDateFromInput(undefined);
-                  setDateToInput(undefined);
-                }}
-                triggerClassName="h-10 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={handleSearch}
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-semibold shadow-sm transition cursor-pointer"
-            >
-              <Search className="w-3.5 h-3.5" />
-              <span>Search</span>
-            </button>
-
-            {hasAnyFilter && (
+          <div className="shrink-0 border-b border-[#EFE9DC] dark:border-white/[0.07] p-3 sm:p-4">
+            {/* Compact mobile/tablet toolbar. Filter fields expand below it. */}
+            <div className="flex lg:hidden items-center gap-2">
+              <div className="relative min-w-0 flex-1">
+                <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={globalSearchInput}
+                  onChange={(e) => setGlobalSearchInput(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+                  placeholder="Global search..."
+                  aria-label="Search report records"
+                  className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+                />
+              </div>
+              <button
+                type="button"
+                aria-expanded={filtersOpen}
+                onClick={() => setFiltersOpen((open) => !open)}
+                className="inline-flex shrink-0 items-center justify-center gap-1.5 h-10 px-3 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] text-xs font-semibold"
+              >
+                <Filter className="w-4 h-4" />
+                <span>Filters</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${filtersOpen ? "rotate-180" : ""}`} />
+              </button>
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="inline-flex items-center gap-1.5 h-10 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white hover:border-[#E8C16D] cursor-pointer"
+                aria-label="Reset filters"
+                title="Reset filters"
+                className="inline-flex shrink-0 items-center justify-center w-10 h-10 rounded-full border border-rose-500/40 text-rose-500 hover:bg-rose-500/10"
               >
-                <FilterX className="w-3.5 h-3.5" />
-                <span>Clear Filters</span>
+                <RotateCcw className="w-4 h-4" />
               </button>
-            )}
+            </div>
+
+            {/* Expandable mobile/tablet filters */}
+            <div className={`${filtersOpen ? "grid" : "hidden"} lg:hidden grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3`}>
+              <input
+                type="text" value={partyInput} onChange={(e) => setPartyInput(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Party Name"
+                className="w-full h-10 px-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+              />
+              <input
+                type="text" value={skuInput} onChange={(e) => setSkuInput(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Product SKU"
+                className="w-full h-10 px-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+              />
+              <input
+                type="text" value={lotInput} onChange={(e) => setLotInput(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Lot No"
+                className="w-full h-10 px-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
+              />
+              <DateRangePicker
+                from={dateFromInput} to={dateToInput} placeholder="Date"
+                onChange={({ from, to }) => { setDateFromInput(from); setDateToInput(to); }}
+                onClear={() => { setDateFromInput(undefined); setDateToInput(undefined); }}
+                triggerClassName="h-10 w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
+              />
+              <div className="flex gap-2 sm:col-span-2">
+                <button type="button" onClick={handleSearch} className="inline-flex flex-1 items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-semibold shadow-sm transition cursor-pointer">
+                  <Search className="w-3.5 h-3.5" /><span>Search</span>
+                </button>
+                {hasAnyFilter && <button type="button" onClick={handleClearFilters} className="inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-[#6B7280] dark:text-[#9CA3AF] hover:border-[#E8C16D]"><FilterX className="w-3.5 h-3.5" /><span>Clear</span></button>}
+              </div>
+            </div>
+
+            {/* 1024px–1535px: filters on the first row, date/search/actions on the second. */}
+            <div className="hidden lg:grid 2xl:hidden grid-cols-12 gap-2.5">
+              <span className="col-span-1 inline-flex items-center justify-center h-10 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"><Filter className="w-4 h-4" /></span>
+              <input type="text" value={partyInput} onChange={(e) => setPartyInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Party Name" className="col-span-3 w-full h-10 px-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]" />
+              <input type="text" value={skuInput} onChange={(e) => setSkuInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Product SKU" className="col-span-3 w-full h-10 px-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]" />
+              <input type="text" value={lotInput} onChange={(e) => setLotInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Lot No" className="col-span-3 w-full h-10 px-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]" />
+              <div className="col-span-3 min-w-0"><DateRangePicker from={dateFromInput} to={dateToInput} placeholder="Date" onChange={({ from, to }) => { setDateFromInput(from); setDateToInput(to); }} onClear={() => { setDateFromInput(undefined); setDateToInput(undefined); }} triggerClassName="h-10 w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs" /></div>
+              <div className="relative col-span-5 min-w-0">
+                <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input type="text" value={globalSearchInput} onChange={(e) => setGlobalSearchInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Global search..." aria-label="Search report records" className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]" />
+              </div>
+              <button type="button" onClick={handleSearch} className="col-span-2 inline-flex items-center justify-center gap-1.5 h-10 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-semibold"><Search className="w-3.5 h-3.5" /><span>Search</span></button>
+              <button type="button" onClick={handleClearFilters} aria-label="Clear filters" title="Clear filters" className="col-span-2 inline-flex items-center justify-center h-10 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] text-[#6B7280] dark:text-[#9CA3AF] hover:border-[#E8C16D]"><FilterX className="w-4 h-4" /></button>
+            </div>
+
+            {/* 1536px+: keep every control on one row. */}
+            <div className="hidden 2xl:grid grid-cols-[40px_repeat(3,minmax(0,1fr))_minmax(150px,1.1fr)_minmax(180px,1.4fr)_auto_auto] items-center gap-2.5">
+              <span className="inline-flex items-center justify-center h-10 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"><Filter className="w-4 h-4" /></span>
+              <input type="text" value={partyInput} onChange={(e) => setPartyInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Party Name" className="w-full h-10 px-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]" />
+              <input type="text" value={skuInput} onChange={(e) => setSkuInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Product SKU" className="w-full h-10 px-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]" />
+              <input type="text" value={lotInput} onChange={(e) => setLotInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Lot No" className="w-full h-10 px-4 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]" />
+              <DateRangePicker from={dateFromInput} to={dateToInput} placeholder="Date" onChange={({ from, to }) => { setDateFromInput(from); setDateToInput(to); }} onClear={() => { setDateFromInput(undefined); setDateToInput(undefined); }} triggerClassName="h-10 w-full min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs" />
+              <div className="relative min-w-0">
+                <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input type="text" value={globalSearchInput} onChange={(e) => setGlobalSearchInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Global search..." aria-label="Search report records" className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]" />
+              </div>
+              <button type="button" onClick={handleSearch} className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-semibold"><Search className="w-3.5 h-3.5" /><span>Search</span></button>
+              <button type="button" onClick={handleClearFilters} aria-label="Clear filters" title="Clear filters" className="inline-flex items-center justify-center h-10 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] text-[#6B7280] dark:text-[#9CA3AF] hover:border-[#E8C16D]"><FilterX className="w-4 h-4" /></button>
+            </div>
           </div>
 
           {/* Table */}

@@ -342,12 +342,12 @@ export default function MillProcessReturnView() {
               </button>
             </div>
 
-            <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-2 sm:grid sm:grid-cols-[40px_repeat(2,minmax(0,1fr))] xl:flex xl:flex-wrap items-center gap-2.5 w-full sm:min-w-0 xl:w-auto xl:flex-1`}>
-              <span className="w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] flex items-center justify-center col-start-1 row-start-1">
+            <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-[40px_repeat(2,minmax(0,1fr))] xl:flex xl:flex-wrap items-center gap-2.5 w-full sm:min-w-0 xl:w-auto xl:flex-1`}>
+              <span className="hidden sm:flex w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center sm:col-start-1 sm:row-start-1">
                 <Filter className="w-4 h-4" />
               </span>
 
-              <div className="relative w-full min-w-0 col-start-2 row-start-1 sm:col-start-2 sm:row-start-1 xl:w-auto xl:flex-1 xl:min-w-[120px]">
+              <div className="relative w-full min-w-0 sm:col-start-2 sm:row-start-1 xl:w-auto xl:flex-1 xl:min-w-[120px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -361,7 +361,7 @@ export default function MillProcessReturnView() {
                 />
               </div>
 
-              <div className="relative w-full min-w-0 col-start-1 row-start-2 sm:col-start-3 sm:row-start-1 xl:w-auto xl:flex-1 xl:min-w-[110px]">
+              <div className="relative w-full min-w-0 sm:col-start-3 sm:row-start-1 xl:w-auto xl:flex-1 xl:min-w-[110px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -375,7 +375,7 @@ export default function MillProcessReturnView() {
                 />
               </div>
 
-              <div className="relative w-full min-w-0 col-start-2 row-start-2 sm:col-start-1 sm:col-span-2 sm:row-start-2 xl:w-auto xl:flex-1 xl:min-w-[135px]">
+              <div className="relative w-full min-w-0 sm:col-start-1 sm:col-span-2 sm:row-start-2 xl:w-auto xl:flex-1 xl:min-w-[135px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -389,7 +389,7 @@ export default function MillProcessReturnView() {
                 />
               </div>
 
-              <div className="w-full min-w-0 col-start-1 col-span-2 row-start-3 sm:col-start-3 sm:col-span-1 sm:row-start-2 sm:min-w-0 xl:w-auto xl:flex-1 xl:min-w-[160px]">
+              <div className="w-full min-w-0 sm:col-start-3 sm:col-span-1 sm:row-start-2 sm:min-w-0 xl:w-auto xl:flex-1 xl:min-w-[160px]">
                 <DateRangePicker
                   from={dateRange.start ?? undefined}
                   to={dateRange.end ?? undefined}

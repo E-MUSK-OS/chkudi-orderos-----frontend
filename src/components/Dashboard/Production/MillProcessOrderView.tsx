@@ -390,7 +390,7 @@ export default function MillProcessOrderView() {
         </div>
 
         {/* Filter Bar */}
-        <div className={`${panel} shrink-0 px-3 sm:px-4 py-3 flex flex-col gap-2.5 sm:items-stretch xl:flex-row xl:flex-nowrap xl:items-center xl:justify-between xl:gap-1.5`}>
+        <div className={`${panel} shrink-0 px-3 sm:px-4 py-3 flex flex-col gap-2.5 sm:items-stretch 2xl:flex-row 2xl:flex-nowrap 2xl:items-center 2xl:justify-between 2xl:gap-1.5`}>
             <div className="flex sm:hidden w-full flex-wrap items-center gap-2">
                 <div className="relative order-1 basis-full w-full min-w-0">
                   <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -433,12 +433,12 @@ export default function MillProcessOrderView() {
                   <span className="text-xs font-semibold min-[375px]:hidden">Filters</span>
                 </button>
             </div>
-            <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-2 lg:grid-cols-5 xl:flex xl:flex-nowrap items-center gap-2.5 xl:gap-1.5 w-full sm:min-w-0 xl:w-auto xl:flex-1 xl:min-w-0 sm:order-2 xl:order-1`}>
-              <span className="hidden xl:flex w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
+            <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-2 lg:grid-cols-3 2xl:flex 2xl:flex-nowrap items-center gap-2.5 2xl:gap-1.5 w-full sm:min-w-0 2xl:w-auto 2xl:flex-1 2xl:min-w-0 sm:order-2 2xl:order-1`}>
+              <span className="hidden 2xl:flex w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
                 <Filter className="w-4 h-4" />
               </span>
 
-              <div className="relative w-full min-w-0 sm:w-full xl:w-[95px] 2xl:w-[125px] xl:shrink-0">
+              <div className="relative w-full min-w-0 sm:w-full 2xl:w-[125px] 2xl:flex-1 2xl:min-w-[125px] 2xl:max-w-[190px] 2xl:shrink-0">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -452,7 +452,7 @@ export default function MillProcessOrderView() {
                 />
               </div>
 
-              <div className="relative w-full min-w-0 sm:w-full xl:w-[85px] 2xl:w-[115px] xl:shrink-0">
+              <div className="relative w-full min-w-0 sm:w-full 2xl:w-[115px] 2xl:flex-1 2xl:min-w-[115px] 2xl:max-w-[180px] 2xl:shrink-0">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -466,7 +466,7 @@ export default function MillProcessOrderView() {
                 />
               </div>
 
-              <div className="w-full min-w-0 sm:w-full xl:w-[105px] 2xl:w-[130px] xl:shrink-0">
+              <div className="w-full min-w-0 sm:w-full 2xl:w-[140px] 2xl:flex-1 2xl:min-w-[140px] 2xl:max-w-[200px] 2xl:shrink-0">
                 <DateRangePicker
                   from={orderDateRange.start ?? undefined}
                   to={orderDateRange.end ?? undefined}
@@ -483,7 +483,7 @@ export default function MillProcessOrderView() {
                 />
               </div>
 
-              <div className="w-full min-w-0 sm:w-full xl:w-[120px] 2xl:w-[150px] xl:shrink-0">
+              <div className="w-full min-w-0 sm:w-full 2xl:w-[170px] 2xl:flex-[1.3] 2xl:min-w-[170px] 2xl:max-w-[225px] 2xl:shrink-0">
                 <DateRangePicker
                   from={expDateRange.start ?? undefined}
                   to={expDateRange.end ?? undefined}
@@ -513,7 +513,7 @@ export default function MillProcessOrderView() {
                   { value: "Completed", label: "Completed" },
                 ]}
                 usePortal
-                className="w-full min-w-0 sm:w-full xl:w-[100px] 2xl:w-[130px] xl:shrink-0"
+                className="w-full min-w-0 sm:w-full 2xl:w-[145px] 2xl:shrink-0"
                 buttonClassName="h-10 w-full justify-between rounded-full border-[#E7E0D2] bg-[#FAF8F3] px-3.5 text-xs font-semibold whitespace-nowrap dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white"
               />
 
@@ -530,13 +530,13 @@ export default function MillProcessOrderView() {
                   { value: "Completed", label: "Completed" },
                 ]}
                 usePortal
-                className="w-full min-w-0 sm:w-full xl:w-[95px] 2xl:w-[120px] xl:shrink-0"
+                className="w-full min-w-0 sm:w-full 2xl:w-[135px] 2xl:shrink-0"
                 buttonClassName="h-10 w-full justify-between rounded-full border-[#E7E0D2] bg-[#FAF8F3] px-3.5 text-xs font-semibold whitespace-nowrap dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white"
               />
             </div>
 
-            <div className="hidden sm:flex sm:w-full xl:w-auto flex-wrap items-center justify-end gap-2.5 xl:gap-1.5 shrink-0 sm:order-1 xl:order-2">
-              <span className="hidden sm:flex xl:hidden w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
+            <div className="hidden sm:flex sm:w-full 2xl:w-auto flex-wrap items-center justify-end gap-2.5 2xl:gap-1.5 shrink-0 sm:order-3 2xl:order-2">
+              <span className="hidden sm:flex 2xl:hidden w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
                 <Filter className="w-4 h-4" />
               </span>
               <div className="relative">
@@ -549,7 +549,7 @@ export default function MillProcessOrderView() {
                     setPage(1);
                   }}
                   placeholder="Global search.."
-                  className="h-10 pl-9 pr-3.5 w-44 sm:w-52 xl:w-[120px] 2xl:w-[160px] rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
+                  className="h-10 pl-9 pr-3.5 w-44 sm:w-52 2xl:w-[160px] rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F4D37C]/40"
                 />
               </div>
 
@@ -557,7 +557,7 @@ export default function MillProcessOrderView() {
                 <button
                   type="button"
                   onClick={() => setColumnsOpen((o) => !o)}
-                  className="h-10 px-4 xl:px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition cursor-pointer"
+                  className="h-10 px-4 2xl:px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition cursor-pointer"
                 >
                   <Columns3 className="w-3.5 h-3.5 text-[#E8C16D]" />
                   Columns

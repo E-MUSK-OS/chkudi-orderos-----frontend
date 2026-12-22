@@ -318,10 +318,11 @@ export default function StockTransferOrderView() {
 
         {/* Card 2: Filters & Toolbar */}
         <section className="relative min-w-0 w-full shrink-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
-          <div className="flex flex-col gap-2.5 xl:flex-row xl:items-center xl:justify-between xl:gap-2">
-            <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:flex-1 lg:min-w-0">
+          {/* Mobile, Tablet & Laptop (< 1280px) */}
+          <div className="flex flex-col gap-2.5 xl:hidden">
+            <div className="flex flex-col gap-2">
               {/* Global Search */}
-              <div className="relative w-full lg:w-36 lg:shrink-0 xl:order-2 xl:ml-auto xl:w-32 2xl:w-44">
+              <div className="relative w-full">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   aria-label="Global search.."
@@ -336,16 +337,12 @@ export default function StockTransferOrderView() {
                 />
               </div>
 
-              {/* Filters (Collapsible on <1024px, inline row on 1024px+, first on 1280px+) */}
+              {/* Filters (Collapsible on <640px, 2-col on sm, 3-col on lg) */}
               <div
                 className={`${
                   filtersOpen ? "flex flex-col" : "hidden"
-                } gap-2 sm:grid sm:grid-cols-2 lg:flex lg:flex-row lg:flex-1 lg:min-w-0 lg:items-center lg:gap-1.5 xl:order-1`}
+                } gap-2 sm:grid sm:grid-cols-2 lg:grid-cols-3`}
               >
-                <span className="hidden xl:grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
-                  <Filter className="w-3.5 h-3.5" />
-                </span>
-
                 {[
                   { val: materialFilter, set: setMaterialFilter, ph: "Material SKU" },
                   { val: productSkuFilter, set: setProductSkuFilter, ph: "Product SKU" },
@@ -353,10 +350,7 @@ export default function StockTransferOrderView() {
                   { val: partyFilter, set: setPartyFilter, ph: "Party Name" },
                   { val: deptFilter, set: setDeptFilter, ph: "Department" },
                 ].map((f) => (
-                  <div
-                    key={f.ph}
-                    className="relative w-full lg:flex-1 lg:min-w-0 xl:min-w-[82px] 2xl:max-w-[175px]"
-                  >
+                  <div key={f.ph} className="relative w-full min-w-0">
                     <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       aria-label={f.ph}
@@ -372,7 +366,7 @@ export default function StockTransferOrderView() {
                   </div>
                 ))}
 
-                <div className="w-full lg:flex-[1.15] lg:min-w-0 xl:min-w-[110px] 2xl:max-w-[175px]">
+                <div className="w-full min-w-0">
                   <DateRangePicker
                     from={dateRange.from}
                     to={dateRange.to}
@@ -383,22 +377,21 @@ export default function StockTransferOrderView() {
                     onClear={() => setDateRange({})}
                     placeholder="Order Date"
                     align="end"
-                    className="w-full min-w-0 sm:min-w-0"
-                    triggerClassName="w-full min-w-0 sm:min-w-0 h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                    className="w-full sm:w-full min-w-0 sm:min-w-0"
+                    triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-10 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Right / Bottom Action Controls */}
-            <div className="flex w-full items-center justify-end gap-2 xl:w-auto xl:shrink-0">
-              {/* Filters Toggle (< 1280px) */}
+            {/* Bottom Action Controls */}
+            <div className="flex w-full items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setFiltersOpen((o) => !o)}
                 aria-expanded={filtersOpen}
                 title="Filters"
-                className={`inline-flex xl:hidden flex-1 sm:flex-none items-center justify-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border text-xs font-bold transition-all cursor-pointer ${
+                className={`inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 h-10 sm:h-11 px-4 rounded-2xl border text-xs font-bold transition-all cursor-pointer ${
                   filtersOpen ||
                   Boolean(
                     materialFilter ||
@@ -417,7 +410,6 @@ export default function StockTransferOrderView() {
                 <span>Filters</span>
               </button>
 
-              {/* Columns Dropdown */}
               <div data-sto-cols className="relative shrink-0">
                 <button
                   type="button"
@@ -460,7 +452,6 @@ export default function StockTransferOrderView() {
                 )}
               </div>
 
-              {/* Table Settings */}
               <div data-sto-settings className="relative shrink-0">
                 <button
                   type="button"
@@ -542,6 +533,214 @@ export default function StockTransferOrderView() {
               >
                 <RotateCcw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
               </button>
+            </div>
+          </div>
+
+          {/* Desktop (>= 1280px): 2 rows on xl, 1 row on 2xl */}
+          <div className="hidden xl:flex xl:flex-col 2xl:flex-row 2xl:flex-nowrap 2xl:items-center gap-2">
+            <div className="flex items-center gap-2 w-full 2xl:contents">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
+                <Filter className="w-3.5 h-3.5" />
+              </span>
+
+              {[
+                { val: materialFilter, set: setMaterialFilter, ph: "Material SKU" },
+                { val: productSkuFilter, set: setProductSkuFilter, ph: "Product SKU" },
+                { val: lotFilter, set: setLotFilter, ph: "Lot No" },
+                { val: partyFilter, set: setPartyFilter, ph: "Party Name" },
+              ].map((f) => (
+                <div
+                  key={f.ph}
+                  className="relative flex-1 min-w-0 2xl:min-w-[95px] 2xl:max-w-[160px]"
+                >
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    aria-label={f.ph}
+                    type="text"
+                    value={f.val}
+                    onChange={(e) => {
+                      f.set(e.target.value);
+                      setPage(1);
+                    }}
+                    placeholder={f.ph}
+                    className="w-full h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2 w-full 2xl:contents">
+              <div className="relative flex-1 min-w-0 2xl:min-w-[95px] 2xl:max-w-[160px]">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  aria-label="Department"
+                  type="text"
+                  value={deptFilter}
+                  onChange={(e) => {
+                    setDeptFilter(e.target.value);
+                    setPage(1);
+                  }}
+                  placeholder="Department"
+                  className="w-full h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                />
+              </div>
+
+              <div className="flex-[1.2] min-w-0 2xl:min-w-[130px] 2xl:max-w-[180px]">
+                <DateRangePicker
+                  from={dateRange.from}
+                  to={dateRange.to}
+                  onChange={(r) => {
+                    setDateRange(r);
+                    setPage(1);
+                  }}
+                  onClear={() => setDateRange({})}
+                  placeholder="Order Date"
+                  align="end"
+                  className="w-full sm:w-full min-w-0 sm:min-w-0"
+                  triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-11 sm:h-11 px-3 text-xs rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11]"
+                />
+              </div>
+
+              <div className="flex items-center gap-2 ml-auto shrink-0">
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    aria-label="Global search.."
+                    type="text"
+                    value={globalSearch}
+                    onChange={(e) => {
+                      setGlobalSearch(e.target.value);
+                      setPage(1);
+                    }}
+                    placeholder="Global search.."
+                    className="w-52 2xl:w-44 h-11 pl-8 pr-3 text-xs rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  />
+                </div>
+
+                <div data-sto-cols className="relative shrink-0">
+                  <button
+                    type="button"
+                    aria-label="Columns"
+                    onClick={() => {
+                      setColsOpen((o) => !o);
+                      setSettingsOpen(false);
+                    }}
+                    title="Columns"
+                    className="inline-flex items-center justify-center gap-1.5 h-11 px-3.5 text-xs font-bold rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white cursor-pointer hover:border-[#E8C16D] transition"
+                  >
+                    <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
+                    <span>Columns</span>
+                  </button>
+                  {colsOpen && (
+                    <div className="absolute right-0 mt-1.5 z-40 w-48 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#111827] shadow-2xl p-1.5 text-xs">
+                      <p className="px-2.5 py-1.5 text-[11px] font-bold text-[#0A0E1A] dark:text-white border-b border-[#E7E0D2]/60 dark:border-white/[0.08] mb-1">
+                        Toggle Columns
+                      </p>
+                      {COLS_LIST.map((c) => (
+                        <button
+                          key={c}
+                          type="button"
+                          onClick={() =>
+                            setVisibleCols((p) => ({ ...p, [c]: !p[c] }))
+                          }
+                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#FAF8F4] dark:hover:bg-white/[0.06] text-[#0A0E1A] dark:text-slate-200 cursor-pointer"
+                        >
+                          <Check
+                            className={`w-3.5 h-3.5 ${
+                              visibleCols[c]
+                                ? "text-[#E8C16D] opacity-100"
+                                : "opacity-0"
+                            }`}
+                          />
+                          <span>{c}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div data-sto-settings className="relative shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSettingsOpen((o) => !o);
+                      setColsOpen(false);
+                    }}
+                    title="Table Settings"
+                    className="h-11 w-11 inline-flex items-center justify-center rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-500 hover:border-[#E8C16D] cursor-pointer transition"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                  </button>
+                  {settingsOpen && (
+                    <div className="absolute right-0 mt-1.5 z-40 w-52 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#111827] shadow-2xl p-1.5 text-xs">
+                      <p className="px-2.5 py-1.5 text-[11px] font-bold text-[#0A0E1A] dark:text-white border-b border-[#E7E0D2]/60 dark:border-white/[0.08] mb-1">
+                        Table Settings
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSortAsc((s) => !s);
+                          setSettingsOpen(false);
+                        }}
+                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#FAF8F4] dark:hover:bg-white/[0.06] text-[#0A0E1A] dark:text-slate-200 cursor-pointer"
+                      >
+                        <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
+                        <span>Toggle Date Sort</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMaterialFilter("");
+                          setProductSkuFilter("");
+                          setLotFilter("");
+                          setPartyFilter("");
+                          setDeptFilter("");
+                          setDateRange({});
+                          setGlobalSearch("");
+                          setPage(1);
+                          setSettingsOpen(false);
+                        }}
+                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#FAF8F4] dark:hover:bg-white/[0.06] text-[#0A0E1A] dark:text-slate-200 cursor-pointer"
+                      >
+                        <Filter className="w-3.5 h-3.5 text-slate-400" />
+                        <span>Clear All Filters</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setVisibleCols({
+                            STNOrderNo: true,
+                            LotProduct: true,
+                            Date: true,
+                            MaterialSKU: true,
+                            OrderQty: true,
+                            STNQty: true,
+                            PartyName: true,
+                            RefNo: true,
+                            Department: true,
+                            PreparedBy: true,
+                            Status: true,
+                          });
+                          setSettingsOpen(false);
+                        }}
+                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#FAF8F4] dark:hover:bg-white/[0.06] text-[#0A0E1A] dark:text-slate-200 cursor-pointer"
+                      >
+                        <PinOff className="w-3.5 h-3.5 text-slate-400" />
+                        <span>Reset Columns</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={fetchOrders}
+                  title="Refresh"
+                  className="h-11 w-11 shrink-0 inline-flex items-center justify-center rounded-2xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/60 dark:bg-rose-500/10 text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-500/20 cursor-pointer transition"
+                >
+                  <RotateCcw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
+                </button>
+              </div>
             </div>
           </div>
         </section>

@@ -128,6 +128,7 @@ export default function OutSideJobWorkChallanView() {
 
   const [selectedIds, setSelectedIds] = useState<Record<string, boolean>>({});
   const [columnsOpen, setColumnsOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [visibleCols, setVisibleCols] = useState<Record<ColKey, boolean>>({
     challanNo: true,
     lotSku: true,
@@ -292,6 +293,28 @@ export default function OutSideJobWorkChallanView() {
     setPage(1);
   };
 
+  const renderTextFilter = (value: string, onChange: (value: string) => void, placeholder: string, className: string) => (
+    <label className={`relative block min-w-0 ${className}`}>
+      <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" />
+      <input value={value} onChange={(event) => { onChange(event.target.value); setPage(1); }} placeholder={placeholder} className="h-10 w-full min-w-0 rounded-full border border-[#E7E0D2] bg-[#FAF8F3] pl-8 pr-3 text-xs text-[#111827] outline-none focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white" />
+    </label>
+  );
+
+  const renderDateFilter = (className: string) => (
+    <div className={`min-w-0 ${className}`}>
+      <DateRangePicker from={dateFrom} to={dateTo} placeholder="Select Date" onChange={({ from, to }) => { setDateFrom(from); setDateTo(to); setPage(1); }} onClear={() => { setDateFrom(undefined); setDateTo(undefined); setPage(1); }} triggerClassName="h-10 w-full min-w-0 sm:w-full sm:min-w-0 rounded-full border-[#E7E0D2] bg-[#FAF8F3] text-xs dark:border-white/[0.1] dark:bg-[#0B0F1A]" />
+    </div>
+  );
+
+  const renderColumnsControl = (iconOnly = false) => (
+    <div className="relative shrink-0">
+      <button type="button" onClick={() => setColumnsOpen((open) => !open)} aria-label="Columns" title="Columns" className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#E7E0D2] bg-[#FAF8F3] text-xs font-medium text-[#111827] dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white ${iconOnly ? "w-10" : "px-3.5"}`}>
+        <Columns3 className="h-3.5 w-3.5 shrink-0 text-[#B88728] dark:text-[#E8C16D]" />{!iconOnly && <span>Columns</span>}
+      </button>
+      {columnsOpen && <div className="absolute right-0 z-50 mt-1.5 w-52 rounded-2xl border border-[#E7E0D2] bg-white p-2 shadow-xl dark:border-white/[0.12] dark:bg-[#131B2E]">{ALL_COLUMNS.map((col) => <button key={col} type="button" onClick={() => setVisibleCols((prev) => ({ ...prev, [col]: !prev[col] }))} className="flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-xs text-[#111827] hover:bg-[#FAF8F3] dark:text-white dark:hover:bg-white/[0.06]"><span>{COL_LABELS[col]}</span>{visibleCols[col] && <Check className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />}</button>)}</div>}
+    </div>
+  );
+
   const allOnPageSelected =
     paged.length > 0 && paged.every((r) => Boolean(selectedIds[r.id]));
 
@@ -393,161 +416,62 @@ export default function OutSideJobWorkChallanView() {
           </button>
         </div>
 
-        {/* Filter Bar */}
-        <div
-          className={`${panel} shrink-0 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5`}
-        >
-            <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
-              <span className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
-                <Filter className="w-4 h-4" />
-              </span>
-
-              <div className="relative w-40">
-                <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={skuFilter}
-                  onChange={(e) => {
-                    setSkuFilter(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Product SKU"
-                  className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-                />
-              </div>
-
-              <div className="relative w-36">
-                <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={lotFilter}
-                  onChange={(e) => {
-                    setLotFilter(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Lot No"
-                  className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-                />
-              </div>
-
-              <div className="relative w-36">
-                <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={partyFilter}
-                  onChange={(e) => {
-                    setPartyFilter(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Party"
-                  className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-                />
-              </div>
-
-              <div className="relative w-44">
-                <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={partyChallanFilter}
-                  onChange={(e) => {
-                    setPartyChallanFilter(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Party Challan No"
-                  className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-                />
-              </div>
-
-              <div className="w-44">
-                <DateRangePicker
-                  from={dateFrom}
-                  to={dateTo}
-                  placeholder="Select Date"
-                  onChange={({ from, to }) => {
-                    setDateFrom(from);
-                    setDateTo(to);
-                    setPage(1);
-                  }}
-                  onClear={() => {
-                    setDateFrom(undefined);
-                    setDateTo(undefined);
-                    setPage(1);
-                  }}
-                  triggerClassName="h-10 sm:h-10 w-full sm:w-full min-w-0 sm:min-w-0 rounded-full border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs"
-                />
-              </div>
-
-              {hasActiveFilters && (
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 h-10 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white hover:border-[#E8C16D] cursor-pointer"
-                >
-                  <FilterX className="w-3.5 h-3.5" />
-                  <span>Clear Filters</span>
-                </button>
-              )}
+        {/* Responsive Filter Bar */}
+        <div className={panel + " shrink-0 min-w-0 p-3 sm:p-3.5"}>
+          <div className="lg:hidden space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="relative order-1 w-full min-[375px]:flex-1 min-[375px]:w-auto">
+                <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" />
+                <input value={globalSearch} onChange={(event) => { setGlobalSearch(event.target.value); setPage(1); }} placeholder="Global search..." className="h-10 w-full rounded-full border border-[#E7E0D2] bg-[#FAF8F3] pl-8 pr-3 text-xs text-[#111827] outline-none focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white" />
+              </label>
+              <button type="button" onClick={() => setFiltersOpen((open) => !open)} aria-expanded={filtersOpen} className="order-2 inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#E8C16D] bg-[#FFF9EC] px-3 text-xs font-semibold text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"><Filter className="h-3.5 w-3.5" /><span>Filters</span></button>
+              <div className="order-3">{renderColumnsControl(true)}</div>
+              <button type="button" onClick={handleReset} aria-label="Reset filters" title="Reset filters" className="order-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-500"><RotateCcw className="h-3.5 w-3.5" /></button>
             </div>
+            {filtersOpen && <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2">
+              {renderTextFilter(skuFilter, setSkuFilter, "Product SKU", "")}
+              {renderTextFilter(lotFilter, setLotFilter, "Lot No", "")}
+              {renderTextFilter(partyFilter, setPartyFilter, "Party", "")}
+              {renderTextFilter(partyChallanFilter, setPartyChallanFilter, "Party Challan No", "")}
+              {renderDateFilter("")}
+              {hasActiveFilters && <button type="button" onClick={handleReset} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#E7E0D2] bg-[#FAF8F3] px-3 text-xs text-[#6B7280] dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-[#9CA3AF]"><FilterX className="h-3.5 w-3.5" /><span>Clear Filters</span></button>}
+            </div>}
+          </div>
 
-            <div className="flex items-center gap-2">
-              <div className="relative w-44">
-                <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={globalSearch}
-                  onChange={(e) => {
-                    setGlobalSearch(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Global search..."
-                  className="w-full h-10 pl-8 pr-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs text-[#111827] dark:text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#E8C16D]"
-                />
-              </div>
-
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setColumnsOpen((o) => !o)}
-                  className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] text-xs font-medium text-[#111827] dark:text-white hover:border-[#E8C16D] cursor-pointer"
-                >
-                  <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                  <span>Columns</span>
-                </button>
-                {columnsOpen && (
-                  <div className="absolute right-0 mt-1.5 w-52 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#131B2E] shadow-xl p-2 z-50 space-y-1">
-                    {ALL_COLUMNS.map((col) => (
-                      <button
-                        key={col}
-                        type="button"
-                        onClick={() =>
-                          setVisibleCols((prev) => ({
-                            ...prev,
-                            [col]: !prev[col],
-                          }))
-                        }
-                        className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs text-[#111827] dark:text-white hover:bg-[#FAF8F3] dark:hover:bg-white/[0.06] cursor-pointer"
-                      >
-                        <span>{COL_LABELS[col]}</span>
-                        {visibleCols[col] && (
-                          <Check className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={handleReset}
-                title="Reset filters"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition cursor-pointer"
-              >
-                <RotateCcw className="w-4 h-4" />
-              </button>
+          <div className="hidden lg:block 2xl:hidden">
+            <div className="flex min-w-0 items-center gap-2">
+              <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"><Filter className="h-4 w-4" /></span>
+              {renderTextFilter(skuFilter, setSkuFilter, "Product SKU", "flex-1")}
+              {renderTextFilter(lotFilter, setLotFilter, "Lot No", "flex-1")}
+              {renderTextFilter(partyFilter, setPartyFilter, "Party", "flex-1")}
+              {renderTextFilter(partyChallanFilter, setPartyChallanFilter, "Party Challan No", "flex-1")}
             </div>
+            <div className="mt-2 flex min-w-0 items-center gap-2">
+              {renderDateFilter("min-w-[160px] flex-1")}
+              <label className="relative min-w-[150px] flex-[1.2]">
+                <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" />
+                <input value={globalSearch} onChange={(event) => { setGlobalSearch(event.target.value); setPage(1); }} placeholder="Global search..." className="h-10 w-full rounded-full border border-[#E7E0D2] bg-[#FAF8F3] pl-8 pr-3 text-xs text-[#111827] outline-none focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white" />
+              </label>
+              {renderColumnsControl()}
+              <button type="button" onClick={handleReset} title="Reset filters" aria-label="Reset filters" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-500"><RotateCcw className="h-3.5 w-3.5" /></button>
+            </div>
+          </div>
+
+          <div className="hidden 2xl:flex min-w-0 items-center gap-2">
+            <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"><Filter className="h-4 w-4" /></span>
+            {renderTextFilter(skuFilter, setSkuFilter, "Product SKU", "flex-1")}
+            {renderTextFilter(lotFilter, setLotFilter, "Lot No", "flex-1")}
+            {renderTextFilter(partyFilter, setPartyFilter, "Party", "flex-1")}
+            {renderTextFilter(partyChallanFilter, setPartyChallanFilter, "Party Challan No", "flex-1")}
+            {renderDateFilter("flex-1")}
+            <label className="relative min-w-0 flex-1">
+              <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" />
+              <input value={globalSearch} onChange={(event) => { setGlobalSearch(event.target.value); setPage(1); }} placeholder="Global search..." className="h-10 w-full rounded-full border border-[#E7E0D2] bg-[#FAF8F3] pl-8 pr-3 text-xs text-[#111827] outline-none focus:border-[#E8C16D] dark:border-white/[0.1] dark:bg-[#0B0F1A] dark:text-white" />
+            </label>
+            {renderColumnsControl()}
+            <button type="button" onClick={handleReset} aria-label="Reset filters" title="Reset filters" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-500"><RotateCcw className="h-3.5 w-3.5" /></button>
+          </div>
         </div>
-
         {/* Table */}
         <div className={`${panel} flex min-h-0 flex-1 flex-col overflow-hidden`}>
           <div className="min-h-0 flex-1 overflow-auto">

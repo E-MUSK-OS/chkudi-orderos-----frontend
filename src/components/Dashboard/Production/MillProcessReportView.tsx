@@ -461,7 +461,7 @@ export default function MillProcessReportView() {
         </div>
 
         {/* Filter Bar */}
-        <div className={`${panel} w-full min-w-0 shrink-0 px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 sm:flex-col sm:items-stretch lg:flex-row lg:flex-nowrap lg:items-center lg:gap-1.5`}>
+        <div className={`${panel} w-full min-w-0 shrink-0 px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 sm:flex-col sm:items-stretch xl:flex-row xl:flex-nowrap xl:items-center xl:gap-1.5`}>
             <div className="flex sm:hidden w-full flex-col gap-2">
               <div className="relative w-full min-w-0">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -487,12 +487,12 @@ export default function MillProcessReportView() {
               </div>
             </div>
 
-            <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-2 lg:flex lg:flex-nowrap items-center gap-2.5 lg:gap-1.5 w-full sm:min-w-0 lg:w-auto lg:flex-1 lg:min-w-0 sm:order-1 lg:order-1`}>
-              <span className="hidden lg:flex w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
+            <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-2 xl:flex xl:flex-nowrap items-center gap-2.5 xl:gap-1.5 w-full sm:min-w-0 xl:w-auto xl:flex-1 xl:min-w-0 sm:order-1 xl:order-1`}>
+              <span className="hidden xl:flex w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
                 <Filter className="w-4 h-4" />
               </span>
 
-              <div className="relative w-full min-w-0 sm:w-full lg:w-[90px] xl:w-[150px] lg:shrink-0">
+              <div className="relative w-full min-w-0 sm:w-full xl:w-[150px] xl:shrink-0">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -506,7 +506,7 @@ export default function MillProcessReportView() {
                 />
               </div>
 
-              <div className="relative w-full min-w-0 sm:w-full lg:w-[110px] xl:w-[170px] lg:shrink-0">
+              <div className="relative w-full min-w-0 sm:w-full xl:w-[170px] xl:shrink-0">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -520,7 +520,7 @@ export default function MillProcessReportView() {
                 />
               </div>
 
-              <div className="w-full min-w-0 sm:w-full lg:w-[100px] xl:w-[150px] lg:shrink-0">
+              <div className="w-full min-w-0 sm:w-full xl:w-[150px] xl:shrink-0">
                 <DateRangePicker
                   from={dateRange.start ?? undefined}
                   to={dateRange.end ?? undefined}
@@ -537,7 +537,7 @@ export default function MillProcessReportView() {
                 />
               </div>
 
-              <div className="w-full min-w-0 sm:w-full lg:w-[120px] xl:w-[170px] lg:shrink-0">
+              <div className="w-full min-w-0 sm:w-full xl:w-[170px] xl:shrink-0">
                 <DateRangePicker
                   from={expDateRange.start ?? undefined}
                   to={expDateRange.end ?? undefined}
@@ -556,11 +556,11 @@ export default function MillProcessReportView() {
 
             </div>
 
-            <div className="hidden sm:flex sm:w-full lg:w-auto flex-wrap items-center justify-end gap-2.5 lg:gap-1.5 shrink-0 sm:order-2 lg:order-2">
-              <span className="hidden sm:flex lg:hidden w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
+            <div className="hidden sm:flex sm:w-full xl:w-auto flex-wrap items-center justify-end gap-2.5 xl:gap-1.5 shrink-0 sm:order-2 xl:order-2">
+              <span className="hidden sm:flex xl:hidden w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
                 <Filter className="w-4 h-4" />
               </span>
-              <button type="button" onClick={() => void loadData()} className="inline-flex items-center justify-center gap-1.5 h-11 px-3 lg:px-2 xl:px-4 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-bold shadow-sm transition cursor-pointer">
+              <button type="button" onClick={() => void loadData()} className="inline-flex items-center justify-center gap-1.5 h-11 px-3 lg:px-4 xl:px-4 rounded-full bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-bold shadow-sm transition cursor-pointer">
                 <Search className="w-3.5 h-3.5" /> Search
               </button>
               <button type="button" onClick={handleReset} title="Reset filters & refresh" aria-label="Reset filters and refresh" className="w-10 h-10 shrink-0 rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 flex items-center justify-center transition cursor-pointer">

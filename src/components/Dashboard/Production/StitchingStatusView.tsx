@@ -657,7 +657,7 @@ export default function StitchingStatusView() {
               </div>
             </section>
           ) : groupMode === "party" ? (
-            <div className="space-y-3.5">
+            <div className="min-h-0 flex-1 overflow-auto space-y-3.5">
               {partyGroups.map((pg) => {
                 const initials = pg.partyName
                   .split(/\s+/)
@@ -825,7 +825,7 @@ export default function StitchingStatusView() {
               })}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+            <div className="min-h-0 flex-1 overflow-auto grid content-start items-start grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
               {filteredRecords.map((r) => {
                 const days = calcDays(r.issueDate);
                 const pendPct = r.issueQty > 0 ? Math.round((r.pendingQty / r.issueQty) * 100) : 0;

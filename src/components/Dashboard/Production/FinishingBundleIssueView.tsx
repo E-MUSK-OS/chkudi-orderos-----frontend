@@ -336,54 +336,62 @@ export default function FinishingBundleIssueView() {
           </div>
 
           {/* Desktop (>= 1280px) */}
-          <div className="hidden xl:flex flex-wrap items-center gap-2">
-            <div className="grid h-10 w-10 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
-              <Filter className="w-4 h-4" />
-            </div>
-
-            {[
-              { val: productSkuFilter, set: setProductSkuFilter, ph: "Product SKU", w: "xl:w-28 2xl:w-36" },
-              { val: partyFilter, set: setPartyFilter, ph: "Party", w: "xl:w-24 2xl:w-32" },
-              { val: lotNoFilter, set: setLotNoFilter, ph: "Lot No", w: "xl:w-24 2xl:w-32" },
-              { val: processFilter, set: setProcessFilter, ph: "Process", w: "xl:w-24 2xl:w-32" },
-              { val: sourceTypeFilter, set: setSourceTypeFilter, ph: "Source Type", w: "xl:w-24 2xl:w-32" },
-            ].map(({ val, set, ph, w }) => (
-              <div key={ph} className={`relative flex-1 min-w-[100px] xl:flex-none`}>
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input type="text" value={val} onChange={(e) => set(e.target.value)} placeholder={ph} className={`h-10 w-full ${w} pl-8 pr-3 text-sm rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]`} />
-              </div>
-            ))}
-
-            <div className="flex-1 min-w-[140px] xl:flex-none">
-              <DateRangePicker from={dateRange.start ?? undefined} to={dateRange.end ?? undefined} onChange={({ from, to }) => setDateRange({ start: from ?? null, end: to ?? null })} onClear={() => setDateRange({ start: null, end: null })} placeholder="Order Date" triggerClassName="h-10 py-0 w-full xl:w-auto xl:min-w-[130px] 2xl:min-w-[180px] px-3.5 rounded-full text-sm border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white" />
-            </div>
-
-            <div className="flex items-center gap-2 w-full xl:w-auto xl:ml-auto">
-              <div className="relative flex-1 min-w-[140px] xl:flex-none">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input type="text" value={globalSearch} onChange={(e) => setGlobalSearch(e.target.value)} placeholder="Global search.." className="h-10 w-full xl:w-32 2xl:w-44 pl-8 pr-3 text-sm rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]" />
+          <div className="hidden xl:flex xl:flex-col 2xl:flex-row 2xl:flex-nowrap 2xl:items-center gap-2">
+            <div className="flex items-center gap-2 w-full 2xl:contents">
+              <div className="grid h-11 w-11 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
+                <Filter className="w-4 h-4" />
               </div>
 
-              <div className="relative" data-pfi-cols>
-                <button ref={colsBtnRef} type="button" onClick={() => setColsOpen((v) => !v)} className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-sm font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer">
-                  <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                  <span>Columns</span>
+              {[
+                { val: productSkuFilter, set: setProductSkuFilter, ph: "Product SKU", w: "2xl:min-w-[115px] 2xl:max-w-[165px]" },
+                { val: partyFilter, set: setPartyFilter, ph: "Party", w: "2xl:min-w-[95px] 2xl:max-w-[150px]" },
+                { val: lotNoFilter, set: setLotNoFilter, ph: "Lot No", w: "2xl:min-w-[95px] 2xl:max-w-[150px]" },
+                { val: processFilter, set: setProcessFilter, ph: "Process", w: "2xl:min-w-[95px] 2xl:max-w-[150px]" },
+              ].map(({ val, set, ph, w }) => (
+                <div key={ph} className={`relative flex-1 min-w-0 ${w}`}>
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input type="text" value={val} onChange={(e) => set(e.target.value)} placeholder={ph} className="h-11 w-full pl-8 pr-3 text-sm rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]" />
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2 w-full 2xl:contents">
+              <div className="relative flex-1 min-w-0 2xl:min-w-[110px] 2xl:max-w-[165px]">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input type="text" value={sourceTypeFilter} onChange={(e) => setSourceTypeFilter(e.target.value)} placeholder="Source Type" className="h-11 w-full pl-8 pr-3 text-sm rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]" />
+              </div>
+
+              <div className="flex-[1.2] min-w-0 2xl:min-w-[145px] 2xl:max-w-[195px]">
+                <DateRangePicker from={dateRange.start ?? undefined} to={dateRange.end ?? undefined} onChange={({ from, to }) => setDateRange({ start: from ?? null, end: to ?? null })} onClear={() => setDateRange({ start: null, end: null })} placeholder="Order Date" className="w-full min-w-0 sm:w-full sm:min-w-0" triggerClassName="h-11 sm:h-11 py-0 w-full sm:w-full min-w-0 sm:min-w-0 px-3.5 rounded-full text-sm border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white" />
+              </div>
+
+              <div className="flex items-center gap-2 ml-auto shrink-0">
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input type="text" value={globalSearch} onChange={(e) => setGlobalSearch(e.target.value)} placeholder="Global search.." className="h-11 w-56 2xl:w-44 pl-8 pr-3 text-sm rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white placeholder:text-slate-400 outline-none focus:border-[#E8C16D]" />
+                </div>
+
+                <div className="relative" data-pfi-cols>
+                  <button ref={colsBtnRef} type="button" onClick={() => setColsOpen((v) => !v)} className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-sm font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer">
+                    <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+                    <span>Columns</span>
+                  </button>
+                  {colsOpen && (
+                    <div ref={colsMenuRef} className="absolute right-0 mt-1.5 w-56 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#121620] shadow-2xl z-40 p-1.5 space-y-0.5">
+                      {COLS_LIST.map((colKey) => (
+                        <button key={colKey} type="button" onClick={() => setVisibleCols((prev) => ({ ...prev, [colKey]: !prev[colKey] }))} className="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer">
+                          <span>{COL_LABELS[colKey]}</span>
+                          {visibleCols[colKey] && <Check className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <button type="button" onClick={() => { handleResetFilters(); loadData(); }} title="Reset & Refresh" className="w-11 h-11 rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer shrink-0">
+                  <RotateCcw className="w-4 h-4" />
                 </button>
-                {colsOpen && (
-                  <div ref={colsMenuRef} className="absolute right-0 mt-1.5 w-56 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#121620] shadow-2xl z-40 p-1.5 space-y-0.5">
-                    {COLS_LIST.map((colKey) => (
-                      <button key={colKey} type="button" onClick={() => setVisibleCols((prev) => ({ ...prev, [colKey]: !prev[colKey] }))} className="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer">
-                        <span>{COL_LABELS[colKey]}</span>
-                        {visibleCols[colKey] && <Check className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />}
-                      </button>
-                    ))}
-                  </div>
-                )}
               </div>
-
-              <button type="button" onClick={() => { handleResetFilters(); loadData(); }} title="Reset & Refresh" className="w-10 h-10 rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer shrink-0">
-                <RotateCcw className="w-4 h-4" />
-              </button>
             </div>
           </div>
         </section>

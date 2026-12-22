@@ -16,6 +16,7 @@ import {
   Pencil,
   PinOff,
   Plus,
+  RotateCcw,
   RefreshCw,
   Search,
   SlidersHorizontal,
@@ -136,6 +137,7 @@ export default function StitchingInvoiceView() {
   const [invoiceTypeFilter, setInvoiceTypeFilter] = useState("");
   const [dateFilter, setDateFilter] = useState("");
   const [globalSearch, setGlobalSearch] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const [colsOpen, setColsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -216,6 +218,17 @@ export default function StitchingInvoiceView() {
       dateFilter ||
       globalSearch
   );
+
+  const resetFilters = () => {
+    setSkuFilter("");
+    setLotFilter("");
+    setPartyFilter("");
+    setBillNoFilter("");
+    setInvoiceTypeFilter("");
+    setDateFilter("");
+    setGlobalSearch("");
+    setPage(1);
+  };
 
   const filteredRecords = useMemo(() => {
     const sq = skuFilter.trim().toLowerCase();
@@ -352,12 +365,12 @@ export default function StitchingInvoiceView() {
 
         {/* Filter Bar */}
         <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-3.5 shadow-sm">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="grid h-10 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
+          <div className="grid grid-cols-6 sm:grid-cols-12 gap-2 lg:grid-cols-10 xl:grid-cols-[36px_repeat(12,minmax(0,1fr))] 2xl:flex 2xl:flex-wrap 2xl:items-center">
+            <div className="hidden xl:grid h-10 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] shrink-0">
               <Filter className="w-4 h-4" />
             </div>
 
-            <div className="relative flex-1 min-w-[130px] xl:flex-none">
+            <div className={`${filtersOpen ? "" : "hidden"} order-last col-span-3 sm:col-span-3 lg:order-none lg:block relative min-w-0 lg:col-span-3 2xl:flex-none 2xl:w-[160px]`}>
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -367,11 +380,11 @@ export default function StitchingInvoiceView() {
                   setPage(1);
                 }}
                 placeholder="Product SKU"
-                className="h-10 w-full xl:w-40 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="relative flex-1 min-w-[120px] xl:flex-none">
+            <div className={`${filtersOpen ? "" : "hidden"} order-last col-span-3 sm:col-span-3 lg:order-none lg:block relative min-w-0 lg:col-span-2 2xl:flex-none 2xl:w-[140px]`}>
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -381,11 +394,11 @@ export default function StitchingInvoiceView() {
                   setPage(1);
                 }}
                 placeholder="Lot No"
-                className="h-10 w-full xl:w-36 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="relative flex-1 min-w-[120px] xl:flex-none">
+            <div className={`${filtersOpen ? "" : "hidden"} order-last col-span-3 sm:col-span-3 lg:order-none lg:block relative min-w-0 lg:col-span-2 2xl:flex-none 2xl:w-[140px]`}>
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -395,11 +408,11 @@ export default function StitchingInvoiceView() {
                   setPage(1);
                 }}
                 placeholder="Party"
-                className="h-10 w-full xl:w-36 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="relative flex-1 min-w-[130px] xl:flex-none">
+            <div className={`${filtersOpen ? "" : "hidden"} order-last col-span-3 sm:col-span-3 lg:order-none lg:block relative min-w-0 lg:col-span-3 2xl:flex-none 2xl:w-[160px]`}>
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -409,11 +422,11 @@ export default function StitchingInvoiceView() {
                   setPage(1);
                 }}
                 placeholder="Party Bill No"
-                className="h-10 w-full xl:w-40 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                className="h-10 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
               />
             </div>
 
-            <div className="flex-1 min-w-[140px] xl:flex-none xl:w-44">
+            <div className={`${filtersOpen ? "" : "hidden"} order-last col-span-3 sm:col-span-3 lg:order-last xl:order-none lg:block min-w-0 lg:col-span-2 xl:col-span-2 2xl:flex-none 2xl:w-[160px]`}>
               <ThemeSelectDropdown
                 value={invoiceTypeFilter}
                 onChange={(v) => {
@@ -428,7 +441,7 @@ export default function StitchingInvoiceView() {
               />
             </div>
 
-            <div className="w-40 xl:w-44 shrink-0">
+            <div className={`${filtersOpen ? "" : "hidden"} order-last col-span-3 sm:col-span-3 lg:order-last xl:order-none lg:block min-w-0 lg:col-span-3 xl:col-span-4 2xl:flex-none 2xl:w-[200px]`}>
               <DatePicker
                 allowInput
                 value={dateFilter}
@@ -438,13 +451,12 @@ export default function StitchingInvoiceView() {
                 }}
                 placeholder="Select Date"
                 dateFormat="yyyy-MM-dd"
-                className="w-full"
-                buttonClassName="!h-10 !min-h-0 !py-0 px-3 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                className="w-full min-w-0"
+                buttonClassName="!h-10 !min-h-0 !py-0 !w-full !min-w-0 px-3 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
 
-            <div className="contents xl:flex xl:items-center xl:gap-2 xl:ml-auto">
-              <div className="relative flex-1 min-w-[130px] xl:flex-none">
+            <div className="relative min-w-0 col-span-6 sm:col-span-12 order-first lg:order-last xl:order-none lg:col-span-2 xl:col-span-5 2xl:flex-1 2xl:min-w-[180px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -454,18 +466,30 @@ export default function StitchingInvoiceView() {
                     setPage(1);
                   }}
                   placeholder="Global search..."
-                  className="h-10 w-full xl:w-44 pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                  className="h-10 w-full pl-8 pr-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                 />
               </div>
+
+            <div className="col-span-6 sm:col-span-12 order-2 flex items-center gap-2 lg:order-last xl:order-none lg:col-span-3 xl:col-span-4 2xl:flex-none">
+
+              <button
+                type="button"
+                aria-expanded={filtersOpen}
+                onClick={() => setFiltersOpen((open) => !open)}
+                className="inline-flex lg:hidden items-center justify-center gap-1 h-10 px-3 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-semibold shrink-0"
+              >
+                <Filter className="w-3.5 h-3.5" />
+                <span>Filters</span>
+              </button>
 
               <div className="relative shrink-0" ref={colsRef}>
                 <button
                   type="button"
                   onClick={() => setColsOpen((o) => !o)}
-                  className="inline-flex items-center gap-1.5 h-10 px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center sm:justify-start gap-1.5 h-10 w-10 sm:w-auto px-0 sm:px-3 rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-xs font-semibold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer whitespace-nowrap"
                 >
                   <Columns3 className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                  <span>Columns</span>
+                  <span className="hidden xl:inline">Columns</span>
                 </button>
 
                 {colsOpen && (
@@ -497,7 +521,7 @@ export default function StitchingInvoiceView() {
                   type="button"
                   onClick={() => setSettingsOpen((o) => !o)}
                   title="Table Settings"
-                  className="grid h-10 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
                 </button>
@@ -523,29 +547,6 @@ export default function StitchingInvoiceView() {
                       >
                         <ArrowUpDown className="w-3.5 h-3.5 shrink-0" />
                         <span>Clear All Sorting</span>
-                      </button>
-                      <button
-                        type="button"
-                        disabled={!hasActiveFilters}
-                        onClick={() => {
-                          setSkuFilter("");
-                          setLotFilter("");
-                          setPartyFilter("");
-                          setBillNoFilter("");
-                          setInvoiceTypeFilter("");
-                          setDateFilter("");
-                          setGlobalSearch("");
-                          setPage(1);
-                          setSettingsOpen(false);
-                        }}
-                        className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs ${
-                          hasActiveFilters
-                            ? "text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
-                            : "text-slate-400 dark:text-slate-500 cursor-not-allowed"
-                        }`}
-                      >
-                        <Filter className="w-3.5 h-3.5 shrink-0" />
-                        <span>Clear All Filters</span>
                       </button>
                       <button
                         type="button"
@@ -591,9 +592,24 @@ export default function StitchingInvoiceView() {
 
               <button
                 type="button"
+                onClick={resetFilters}
+                disabled={!hasActiveFilters}
+                title="Reset filters"
+                aria-label="Reset filters"
+                className={`grid h-10 w-10 place-items-center rounded-full border cursor-pointer shrink-0 ${
+                  hasActiveFilters
+                    ? "border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-500/20"
+                    : "border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-slate-400 dark:text-slate-500"
+                }`}
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                type="button"
                 onClick={loadInvoices}
                 title="Refresh"
-                className="grid h-10 w-9 place-items-center rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-500/20 cursor-pointer shrink-0"
+                className="grid h-10 w-10 place-items-center rounded-full border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-500/20 cursor-pointer shrink-0"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
               </button>

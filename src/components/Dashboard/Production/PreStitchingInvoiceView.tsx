@@ -726,6 +726,9 @@ export default function PreStitchingInvoiceView() {
               buttonClassName="w-full justify-between h-10 px-3.5 text-xs font-semibold rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
             />
 
+          </div>
+
+          <div className="flex items-center gap-1.5 sm:gap-2 w-full 2xl:w-auto 2xl:shrink-0 flex-nowrap min-w-0">
             <div className="flex-1 min-w-[155px]">
               <DateRangePicker
                 from={dateRange.start ?? undefined}
@@ -739,9 +742,6 @@ export default function PreStitchingInvoiceView() {
                 triggerClassName="h-10 sm:h-10 py-0 w-full sm:w-full sm:min-w-0 px-3.5 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
               />
             </div>
-          </div>
-
-          <div className="flex items-center gap-1.5 sm:gap-2 w-full 2xl:w-auto 2xl:shrink-0 flex-nowrap min-w-0">
             <div className="relative flex-1 min-w-0 2xl:flex-none">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
