@@ -27,7 +27,7 @@ export default function ProductActionMenu({
   onDelete,
   onStatusChange,
 }: Props) {
-  const { canUpdate, canDelete } = usePagePermissions("settings/manage-product");
+  const { canUpdate, canDelete } = usePagePermissions("settings/manage-product/product-profile");
 
   const items: any[] = [];
 

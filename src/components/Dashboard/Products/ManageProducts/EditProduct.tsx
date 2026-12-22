@@ -60,7 +60,7 @@ export default function EditProduct({
     }
   };
 
-  const { canUpdate, canDelete } = usePagePermissions("settings/manage-product");
+  const { canUpdate, canDelete } = usePagePermissions("settings/manage-product/product-profile");
 
   if (!canUpdate) {
     return (

@@ -45,6 +45,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/settings/manage-product/edit-product-profile/:id",
+        destination: "/settings/manage-product/product-profile/edit-product-profile/:id",
+        permanent: false,
+      },
+      {
         source: "/offline-sales/invoices/:path*",
         destination: "/dashboard/offline-sales/sales-invoice",
         permanent: false,

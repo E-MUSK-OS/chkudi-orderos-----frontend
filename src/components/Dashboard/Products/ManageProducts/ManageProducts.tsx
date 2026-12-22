@@ -432,7 +432,7 @@ const ManageProducts = () => {
   };
 
   const handleEdit = (product: Product) => {
-    router.push(`/settings/manage-product/edit-product-profile/${encodeURIComponent(product.id)}`);
+    router.push(`/settings/manage-product/product-profile/edit-product-profile/${encodeURIComponent(product.id)}`);
   };
 
   const handleEditAsin = (item: AsinImportItem) => {
