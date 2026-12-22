@@ -267,22 +267,8 @@ export default function UpdateInventoryPage() {
       const headerRow = (matrix[0] || []).map((cell) =>
         String(cell ?? "").trim()
       );
-      const marketplaceCols = [
-        "MarketplaceName",
-        "GrandParentProductSKU",
-        "ProductSKU",
-        "MarketplaceASIN",
-        "MarketplaceReservedCurrentStock",
-        "BoxPOScanPendingUnits",
-      ];
-      const downloadedCols = [
-        "Product Master SKU",
-        "Variant SKU",
-        "ASIN",
-        "Current Stock",
-        "Stock",
-        "Warehouse Name",
-      ];
+      const marketplaceCols = ["MarketplaceASIN", "MarketplaceReservedCurrentStock"];
+      const downloadedCols = ["ASIN", "Current Stock"];
       const missingMarketplaceCols = marketplaceCols.filter(
         (col) => !headerRow.includes(col)
       );
@@ -303,9 +289,15 @@ export default function UpdateInventoryPage() {
       });
 
       if (res?.data?.unmatchedAsins?.length > 0) {
-        toast.info(
-          `${res.data.unmatchedAsins.length} MarketplaceASIN value(s) did not match any variant.`
+        toast.warning(
+          `${res.data.unmatchedAsins.length} ASIN value(s) did not match any variant.`
         );
+      }
+      if (res.data.missingAsinCount) {
+        toast.warning(`Skipped ${res.data.missingAsinCount} row(s) without an ASIN.`);
+      }
+      if (res.data.skippedMultiAsinCount) {
+        toast.warning(`Skipped ${res.data.skippedMultiAsinCount} row(s) with multiple ASINs.`);
       }
     } catch {
       // Mutation onError handles API errors; invalid workbook parse falls through here

@@ -230,7 +230,7 @@ export const useUploadCurrentStock = () => {
     onSuccess: async (response) => {
       const { updatedCount, matchedVariantsCount } = response.data;
       if (!updatedCount) {
-        toast.error("No stock was updated. Check the SKU, Current Stock and warehouse.");
+        toast.error("No stock was updated. Check the variant ASIN, Current Stock and warehouse.");
         return;
       }
       try {

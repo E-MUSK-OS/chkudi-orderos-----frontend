@@ -167,6 +167,8 @@ export interface UploadCurrentStockResponse {
     matchedVariantsCount: number;
     updatedCount: number;
     unmatchedAsins: string[];
+    skippedMultiAsinCount?: number;
+    missingAsinCount?: number;
   };
 }
 

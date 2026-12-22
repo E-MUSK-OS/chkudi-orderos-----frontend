@@ -154,6 +154,8 @@ const defaultValues: ProductFormValues = {
   attributes: [],
 };
 
+const pricingKey = (sku: string) => sku.trim().toUpperCase();
+
 export default function ProductForm({
   mode,
   product,
@@ -171,7 +173,7 @@ export default function ProductForm({
 
   // Cost, MRP & ASIN state for each variant
   const [variantPricing, setVariantPricing] = useState<
-    Record<string, { cost: number | string; mrp: number | string; asin?: string; id?: string }>
+    Record<string, { cost: number | string; mrp: number | string; asin?: string; id?: string; asinEdited?: boolean }>
   >({});
 
   const form = useForm<ProductFormValues>({
@@ -562,11 +564,14 @@ export default function ProductForm({
 
             const asinVal = v.asin ? String(v.asin).trim() : "";
 
-            if (v.variantSku && next[v.variantSku] === undefined) {
-              next[v.variantSku] = { cost: costVal, mrp: mrpVal, asin: asinVal, id: v.id };
-            }
-            if (v.id && next[v.id] === undefined) {
-              next[v.id] = { cost: costVal, mrp: mrpVal, asin: asinVal, id: v.id };
+            if (!v.variantSku) return;
+            const key = pricingKey(v.variantSku);
+            const existing = next[key];
+            if (!existing) {
+              next[key] = { cost: costVal, mrp: mrpVal, asin: asinVal, id: v.id };
+            } else if (asinVal && !existing.asin && !existing.asinEdited) {
+              // A later response may include an ASIN missing from the initial list.
+              next[key] = { ...existing, asin: asinVal };
             }
           });
           return next;
@@ -600,7 +605,7 @@ export default function ProductForm({
   }, [watchedMrp]);
 
   const getVariantCost = (sku: string, fallbackCost?: number) => {
-    const custom = variantPricing[sku]?.cost;
+    const custom = variantPricing[pricingKey(sku)]?.cost;
     if (custom !== undefined && custom !== "" && Number(custom) >= 0) return Number(custom);
     if (
       watchedProductCost !== undefined &&
@@ -615,7 +620,7 @@ export default function ProductForm({
   };
 
   const getVariantMrp = (sku: string, fallbackMrp?: number) => {
-    const custom = variantPricing[sku]?.mrp;
+    const custom = variantPricing[pricingKey(sku)]?.mrp;
     if (custom !== undefined && custom !== "" && Number(custom) >= 0) return Number(custom);
     if (
       watchedMrp !== undefined &&
@@ -631,7 +636,7 @@ export default function ProductForm({
   };
 
   const getVariantAsin = (sku: string, fallbackAsin?: string | null) => {
-    const custom = variantPricing[sku]?.asin;
+    const custom = variantPricing[pricingKey(sku)]?.asin;
     if (custom !== undefined) return String(custom).trim();
     return fallbackAsin ? String(fallbackAsin).trim() : "";
   };
@@ -642,11 +647,13 @@ export default function ProductForm({
     value: string
   ) => {
     setVariantPricing((prev) => {
-      const current = prev[sku];
+      const key = pricingKey(sku);
+      const current = prev[key];
       return {
         ...prev,
-        [sku]: {
+        [key]: {
           id: current?.id,
+          asinEdited: field === "asin" || current?.asinEdited,
           cost:
             field === "cost"
               ? value
@@ -3068,7 +3075,7 @@ export default function ProductForm({
  </thead>
                   <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                     {computedVariants.map((item, idx) => {
-                      const pricing = variantPricing[item.sku] || (item.id ? variantPricing[item.id] : {}) || {};
+                      const pricing = variantPricing[pricingKey(item.sku)] || {};
                       const currentCost =
                         pricing.cost !== undefined && pricing.cost !== ""
                           ? pricing.cost
