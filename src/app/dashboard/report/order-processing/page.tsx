@@ -3,12 +3,14 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { ChevronDown, Download, PackageCheck, RefreshCw } from "lucide-react";
+import { ChevronDown, Download, PackageCheck, RefreshCw, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import Pagination from "@/components/ui/Pagination";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import { api } from "@/services/api";
+import { showDeleteConfirmation } from "@/utils/deleteConfirmation";
 import { measure, scanGap, type Run } from "./timing";
 
 type Row = ReturnType<typeof measure>;
@@ -151,6 +153,7 @@ export default function OrderProcessingReport() {
   const [status, setStatus] = useState("");
   const [staff, setStaff] = useState("");
   const [open, setOpen] = useState("");
+  const [deletingId, setDeletingId] = useState("");
   const [page, setPage] = useState(1);
   const [size, setSize] = useState(10);
   const [clock, setClock] = useState(Date.now);
@@ -167,7 +170,29 @@ export default function OrderProcessingReport() {
   });
   useEffect(() => {
     const timer = setInterval(() => setClock(Date.now()), 1000);
-    return () => clearInterval(timer);
+    const handleDelete = async (row: Row) => {
+    const confirm = await showDeleteConfirmation({
+      title: "Delete Report?",
+      text: `Are you sure you want to delete the processing report for ${row.batchNumber}?`,
+    });
+    if (!confirm.isConfirmed) return;
+    try {
+      setDeletingId(row.batchId);
+      await api.delete(
+        "/amazon-orders/processing-report/" + encodeURIComponent(row.batchId),
+        localStorage.getItem("accessToken") || "",
+      );
+      if (open === row.batchId) setOpen("");
+      toast.success("Processing report deleted.");
+      await query.refetch();
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to delete processing report.");
+    } finally {
+      setDeletingId("");
+    }
+  };
+
+  return () => clearInterval(timer);
   }, []);
   const batches = useMemo(
     () =>
@@ -228,7 +253,30 @@ export default function OrderProcessingReport() {
     "Other time",
     "Total time",
     "Status",
+    "Actions",
   ];
+
+  const handleDelete = async (row: Row) => {
+    const confirm = await showDeleteConfirmation({
+      title: "Delete Report?",
+      text: `Are you sure you want to delete the processing report for ${row.batchNumber}?`,
+    });
+    if (!confirm.isConfirmed) return;
+    try {
+      setDeletingId(row.batchId);
+      await api.delete(
+        "/amazon-orders/processing-report/" + encodeURIComponent(row.batchId),
+        localStorage.getItem("accessToken") || "",
+      );
+      if (open === row.batchId) setOpen("");
+      toast.success("Processing report deleted.");
+      await query.refetch();
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to delete processing report.");
+    } finally {
+      setDeletingId("");
+    }
+  };
 
   return (
     <DashboardLayout title="Order Processing Report">
@@ -356,14 +404,26 @@ export default function OrderProcessingReport() {
                     <div className="p-4 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <strong>{r.batchNumber}</strong>
-                        <button
-                          className={button}
-                          aria-expanded={open === r.batchId}
-                          onClick={() => setOpen(open === r.batchId ? "" : r.batchId)}
-                        >
-                          Details
-                          <ChevronDown size={14} className={open === r.batchId ? "rotate-180" : ""} />
-                        </button>
+                        <div className="flex items-center gap-2">
+                          <button
+                            className={button}
+                            aria-expanded={open === r.batchId}
+                            onClick={() => setOpen(open === r.batchId ? "" : r.batchId)}
+                          >
+                            Details
+                            <ChevronDown size={14} className={open === r.batchId ? "rotate-180" : ""} />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={deletingId === r.batchId}
+                            onClick={() => void handleDelete(r)}
+                            title="Delete report"
+                            aria-label={`Delete ${r.batchNumber}`}
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer disabled:opacity-50 transition"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
                         {r.operator} · {time(r.startedAt)}
@@ -418,14 +478,18 @@ export default function OrderProcessingReport() {
                           <td className="p-3">{duration(r.other)}</td>
                           <td className="p-3 font-bold">{duration(r.total)}</td>
                           <td className="p-3">
-                            <div className="flex items-center justify-between gap-3">
-                              <span
-                                className={
-                                  r.status === "Completed" ? "text-emerald-600" : "text-amber-600"
-                                }
-                              >
-                                {r.status}
-                              </span>
+                            <span
+                              className={
+                                r.status === "Completed"
+                                  ? "inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                                  : "inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+                              }
+                            >
+                              {r.status}
+                            </span>
+                          </td>
+                          <td className="p-3">
+                            <div className="flex items-center justify-end gap-2">
                               <button
                                 className={button}
                                 aria-expanded={open === r.batchId}
@@ -436,6 +500,16 @@ export default function OrderProcessingReport() {
                                   size={14}
                                   className={open === r.batchId ? "rotate-180" : ""}
                                 />
+                              </button>
+                              <button
+                                type="button"
+                                disabled={deletingId === r.batchId}
+                                onClick={() => void handleDelete(r)}
+                                title="Delete report"
+                                aria-label={`Delete ${r.batchNumber}`}
+                                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200 bg-rose-50/70 text-rose-600 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-500/20 cursor-pointer disabled:opacity-50 transition"
+                              >
+                                <Trash2 size={15} />
                               </button>
                             </div>
                           </td>

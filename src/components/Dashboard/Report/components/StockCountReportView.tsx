@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Search,
   Timer,
+  Trash2,
   UserCheck,
 } from "lucide-react";
 import { format } from "date-fns";
@@ -19,7 +20,9 @@ import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import Pagination from "@/components/ui/Pagination";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
+import { showDeleteConfirmation } from "@/utils/deleteConfirmation";
 import {
+  deleteCountSession,
   getStockCountReport,
   skuTotals,
   type StockCountSession,
@@ -140,34 +143,49 @@ function getInitials(name?: string) {
 export default function StockCountReportView() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  function renderStatus(session: StockCountSession) {
-    const open = expandedId === session.id;
+  function renderStatusBadge(session: StockCountSession) {
     const completed = session.status === "COMPLETED";
     return (
-      <div className="flex shrink-0 items-center justify-between gap-3 whitespace-nowrap">
-        <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-          completed
-            ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-            : "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
-        }`}>
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
-          {completed ? "Completed" : "In Progress"}
-        </span>
+      <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold whitespace-nowrap ${
+        completed
+          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+          : "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+      }`}>
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+        {completed ? "Completed" : "In Progress"}
+      </span>
+    );
+  }
+
+  function renderActions(session: StockCountSession) {
+    const open = expandedId === session.id;
+    return (
+      <div className="flex items-center justify-end gap-2">
         {!!session.variantTimings?.length && (
           <button
             type="button"
             aria-expanded={open}
             onClick={() => setExpandedId(open ? null : session.id)}
-            className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 ${
+            className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 ${
               open
                 ? "border-slate-900 bg-slate-900 text-white dark:border-[#E8C16D] dark:bg-[#E8C16D] dark:text-slate-950"
-                : "border-slate-200 bg-white text-slate-700 hover:border-amber-400 hover:bg-amber-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10"
+                : "border-[#E7E0D2] bg-white text-slate-700 hover:border-amber-400 hover:bg-amber-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10"
             }`}
           >
             SKU Times
             <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
           </button>
         )}
+        <button
+          type="button"
+          disabled={deletingId === session.id}
+          onClick={() => void handleDeleteSession(session)}
+          title="Delete report"
+          aria-label="Delete stock count report"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200 bg-rose-50/70 text-rose-600 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-500/20 cursor-pointer disabled:opacity-50 transition shrink-0"
+        >
+          <Trash2 size={15} />
+        </button>
       </div>
     );
   }
@@ -188,6 +206,7 @@ export default function StockCountReportView() {
   const [selectedStaffId, setSelectedStaffId] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [deletingId, setDeletingId] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
@@ -251,6 +270,26 @@ export default function StockCountReportView() {
     setSelectedStaffId("");
     setSelectedStatus("");
     setSearchQuery("");
+  };
+
+  const handleDeleteSession = async (s: StockCountSession) => {
+    const confirm = await showDeleteConfirmation({
+      title: "Delete Stock Count Report?",
+      text: `Are you sure you want to delete this count session by ${s.staffName || "User"}?`,
+    });
+    if (!confirm.isConfirmed) return;
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("accessToken") || "" : "";
+    try {
+      setDeletingId(s.id);
+      await deleteCountSession(s.id, token);
+      toast.success("Stock count report deleted.");
+      await fetchReport();
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to delete stock count report.");
+    } finally {
+      setDeletingId("");
+    }
   };
 
   const handleExportExcel = () => {
@@ -510,7 +549,12 @@ export default function StockCountReportView() {
                           </div>
                         </div>
                       </div>
-                      {renderStatus(s)}
+                      <div className="flex items-center gap-2 shrink-0">
+                        {renderStatusBadge(s)}
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-end">
+                      {renderActions(s)}
                     </div>
 
                     <div className="grid grid-cols-4 gap-1 rounded-xl bg-[#FAF8F4] dark:bg-[#080B11] p-2.5 text-center border border-[#F0EAE0] dark:border-white/[0.06]">
@@ -566,18 +610,19 @@ export default function StockCountReportView() {
                   <th className="px-3 py-3.5 text-center">Units</th>
                   <th className="px-3 py-3.5">Avg / Product</th>
                   <th className="px-3 py-3.5">Status</th>
+                  <th className="px-3 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-[13px]">
                 {loading ? (
                   <tr>
-                    <td colSpan={10} className="py-16 text-center text-slate-500">
+                    <td colSpan={11} className="py-16 text-center text-slate-500">
                       Loading stock count sessions...
                     </td>
                   </tr>
                 ) : paginatedSessions.length === 0 ? (
                   <tr>
-                    <td colSpan={10} className="py-16 text-center text-slate-500">
+                    <td colSpan={11} className="py-16 text-center text-slate-500">
                       No stock counting sessions found.
                     </td>
                   </tr>
@@ -636,12 +681,15 @@ export default function StockCountReportView() {
                             {avgSec !== null ? formatDurationHuman(avgSec) : "-"}
                           </td>
                           <td className="px-3 py-3.5">
-                            {renderStatus(s)}
+                            {renderStatusBadge(s)}
+                          </td>
+                          <td className="px-3 py-3.5 text-right">
+                            {renderActions(s)}
                           </td>
                         </tr>
                         {expandedId === s.id && (
                           <tr>
-                            <td colSpan={10} className="bg-[#F7F8FA] py-4 pl-12 pr-5 shadow-[inset_3px_0_0_#D7A63C] dark:bg-[#090F1C]">
+                            <td colSpan={11} className="bg-[#F7F8FA] py-4 pl-12 pr-5 shadow-[inset_3px_0_0_#D7A63C] dark:bg-[#090F1C]">
                               <SkuTimes session={s} />
                             </td>
                           </tr>

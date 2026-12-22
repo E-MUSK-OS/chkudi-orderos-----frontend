@@ -342,3 +342,13 @@ export const getStockCountReport = async (
     token,
   );
 };
+
+export const deleteCountSession = async (
+  sessionId: string,
+  token: string,
+): Promise<{ success: boolean; message: string }> => {
+  return api.delete<{ success: boolean; message: string }>(
+    `/inventories/count-sessions/${encodeURIComponent(sessionId)}`,
+    token,
+  );
+};

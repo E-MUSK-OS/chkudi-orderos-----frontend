@@ -62,6 +62,7 @@ interface InventoryRow {
   asin: string;
   myntraSku: string;
   fsnCode: string;
+  marketplace: string;
   sku: string;
   masterSku: string;
   productName: string;
@@ -192,6 +193,7 @@ export default function UpdateInventoryPage() {
         asin: (variant.asin || variant.product?.asin || "--").trim() || "--",
         myntraSku: (variant.myntraSku || "").trim() || "--",
         fsnCode: (variant.fsnCode || "").trim() || "--",
+        marketplace: ((variant.product as { marketplace?: string } | undefined)?.marketplace || "").trim(),
         sku: variant.variantSku || "--",
         masterSku: variant.product?.masterSku || "--",
         productName: variant.product?.productName || variant.product?.masterSku || "--",
@@ -258,16 +260,19 @@ export default function UpdateInventoryPage() {
         String(cell ?? "").trim()
       );
       const marketplaceCols = ["MarketplaceASIN", "MarketplaceReservedCurrentStock"];
-      const downloadedCols = ["ASIN", "Current Stock"];
+      const hasDownloadedCols =
+        headerRow.includes("Current Stock") &&
+        (headerRow.includes("ASIN") || headerRow.includes("Myntra SKU") || headerRow.includes("MyntraSKU"));
       const missingMarketplaceCols = marketplaceCols.filter(
         (col) => !headerRow.includes(col)
       );
-      const missingDownloadedCols = downloadedCols.filter(
-        (col) => !headerRow.includes(col)
-      );
-      if (missingMarketplaceCols.length > 0 && missingDownloadedCols.length > 0) {
+      if (missingMarketplaceCols.length > 0 && !hasDownloadedCols) {
+        const missing = [
+          ...(headerRow.includes("Current Stock") ? [] : ["Current Stock"]),
+          ...(headerRow.includes("ASIN") || headerRow.includes("Myntra SKU") || headerRow.includes("MyntraSKU") ? [] : ["ASIN or Myntra SKU"]),
+        ];
         toast.error(
-          `Invalid Excel format. Missing: ${missingDownloadedCols.join(", ")}`
+          `Invalid Excel format. Missing: ${missing.join(", ")}`
         );
         resetInput();
         return;
@@ -296,11 +301,29 @@ export default function UpdateInventoryPage() {
     }
   };
 
+  const [marketplaceFilter, setMarketplaceFilter] = useState("ALL");
+  const matchesMarketplace = (row: InventoryRow, filter: string) => {
+    if (!filter || filter === "ALL") return true;
+    const mp = (row.marketplace || "").toLowerCase();
+    if (filter === "MYNTRA") return mp.includes("myntra") || (row.myntraSku !== "--" && row.myntraSku !== "");
+    if (filter === "AMAZON") return mp.includes("amazon") || (row.asin !== "--" && row.asin !== "");
+    if (filter === "FLIPKART") return mp.includes("flipkart") || (row.fsnCode !== "--" && row.fsnCode !== "");
+    return true;
+  };
+  const marketplaceFilterOptions = [
+    { label: "All Marketplaces", value: "ALL" },
+    { label: "Myntra", value: "MYNTRA" },
+    { label: "Amazon", value: "AMAZON" },
+    { label: "Flipkart", value: "FLIPKART" },
+  ];
+
   const handleDownloadInventoryExcel = useCallback(() => {
-    const allRows = Array.from(rowByVariantId.values()).sort((a, b) =>
-      (a.masterSku || "").localeCompare(b.masterSku || "") ||
-      (a.sku || "").localeCompare(b.sku || "")
-    );
+    const allRows = Array.from(rowByVariantId.values())
+      .filter((r) => matchesMarketplace(r, marketplaceFilter))
+      .sort((a, b) =>
+        (a.masterSku || "").localeCompare(b.masterSku || "") ||
+        (a.sku || "").localeCompare(b.sku || "")
+      );
 
     if (allRows.length === 0) {
       toast.info("No product inventory records available to download.");
@@ -314,10 +337,21 @@ export default function UpdateInventoryPage() {
     const exportRows = allRows.map((row) => {
       const inv = inventoryByVariantId.get(row.variantId);
       const reservedStock = typeof inv?.reservedStock === "number" ? inv.reservedStock : 0;
+      if (marketplaceFilter === "MYNTRA") {
+        return {
+          "Product Master SKU": row.masterSku,
+          "Variant SKU": row.sku,
+          "Myntra SKU": row.myntraSku,
+          "Current Stock": row.totalStock,
+          Stock: row.currentStock + reservedStock,
+          "Warehouse Name": row.warehouseName === "Default" ? activeWarehouseName : row.warehouseName,
+        };
+      }
       return {
         "Product Master SKU": row.masterSku,
         "Variant SKU": row.sku,
         ASIN: row.asin,
+        "Myntra SKU": row.myntraSku,
         "Current Stock": row.totalStock,
         Stock: row.currentStock + reservedStock,
         "Warehouse Name": row.warehouseName === "Default" ? activeWarehouseName : row.warehouseName,
@@ -328,10 +362,11 @@ export default function UpdateInventoryPage() {
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Product Inventory");
     const safeWh = activeWarehouseName.replace(/[^a-zA-Z0-9_-]+/g, "_");
+    const mpSuffix = marketplaceFilter !== "ALL" ? `_${marketplaceFilter}` : "";
     const dateStr = new Date().toISOString().slice(0, 10);
-    XLSX.writeFile(wb, `Product_Inventory_${safeWh}_${dateStr}.xlsx`);
+    XLSX.writeFile(wb, `Product_Inventory_${safeWh}${mpSuffix}_${dateStr}.xlsx`);
     toast.success(`Downloaded ${exportRows.length} product inventory records.`);
-  }, [rowByVariantId, inventoryByVariantId, warehouses, effectiveWarehouseId]);
+  }, [rowByVariantId, inventoryByVariantId, warehouses, effectiveWarehouseId, marketplaceFilter]);
 
   // Fast ASIN lookup
   const asinMap = useMemo(() => {
@@ -937,9 +972,11 @@ export default function UpdateInventoryPage() {
   const [catalogPageSize, setCatalogPageSize] = useState(10);
 
   const allCatalogRows: InventoryRow[] = useMemo(() => {
-    const list = Array.from(rowByVariantId.values()).sort((a, b) =>
-      a.masterSku.localeCompare(b.masterSku, undefined, { sensitivity: "base" })
-    );
+    const list = Array.from(rowByVariantId.values())
+      .filter((r) => matchesMarketplace(r, marketplaceFilter))
+      .sort((a, b) =>
+        a.masterSku.localeCompare(b.masterSku, undefined, { sensitivity: "base" })
+      );
     const q = scanInput.trim().toLowerCase();
     if (!q) return list;
     return list.filter(
@@ -947,10 +984,11 @@ export default function UpdateInventoryPage() {
         r.masterSku.toLowerCase().includes(q) ||
         r.sku.toLowerCase().includes(q) ||
         r.asin.toLowerCase().includes(q) ||
+        r.myntraSku.toLowerCase().includes(q) ||
         r.color.toLowerCase().includes(q) ||
         r.size.toLowerCase().includes(q)
     );
-  }, [rowByVariantId, scanInput]);
+  }, [rowByVariantId, scanInput, marketplaceFilter]);
 
   const totalCatalogPages = Math.max(1, Math.ceil(allCatalogRows.length / catalogPageSize));
   const safeCatalogPage = Math.min(catalogPage, totalCatalogPages);
@@ -1137,7 +1175,18 @@ export default function UpdateInventoryPage() {
               )}
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <ThemeSelectDropdown
+                value={marketplaceFilter}
+                onChange={(val) => {
+                  setMarketplaceFilter(val || "ALL");
+                  setCatalogPage(1);
+                }}
+                options={marketplaceFilterOptions}
+                placeholder="All Marketplaces"
+                className="w-full sm:w-44"
+                buttonClassName="w-full justify-between h-12 px-3.5 text-xs sm:text-sm rounded-2xl border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F4] dark:bg-[#080B11]"
+              />
               <button
                 type="button"
                 onClick={handleSubmitScan}
