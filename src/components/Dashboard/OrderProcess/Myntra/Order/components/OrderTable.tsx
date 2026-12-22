@@ -9,6 +9,9 @@ interface Props {
   status?: Order["status"];
   selectedRows: number[];
   onSelectionChange: (rows: number[]) => void;
+  onOrderClick?: (order: Order) => void;
+  onDownloadPicklistPdf?: (orders: Order[]) => void;
+  onDownloadPicklistCsv?: (orders: Order[]) => void;
   tableScrollRef?: React.RefObject<HTMLDivElement | null>;
   pagination?: React.ReactNode;
 }
@@ -18,10 +21,15 @@ const OrderTable = ({
   status,
   selectedRows,
   onSelectionChange,
+  onOrderClick,
+  onDownloadPicklistPdf,
+  onDownloadPicklistCsv,
   tableScrollRef,
   pagination,
 }: Props) => {
-  const showDispatchCols = status === "PICKING" || status === "TRANSIT";
+  const isPicking = status === "PICKING";
+  const isTransit = status === "TRANSIT";
+  const showDispatchCols = false;
   const allSelected =
     orders.length > 0 && orders.every((order) => selectedRows.includes(order.id));
 
@@ -53,7 +61,58 @@ const OrderTable = ({
         style={{ WebkitOverflowScrolling: "touch" }}
       >
         <table className="w-full min-w-[800px] border-collapse text-left font-sans">
-          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none shadow-xs">
+          <thead className="lg:sticky lg:top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none shadow-xs">
+            {isPicking ? (
+              <tr>
+                <th className="w-12 min-w-[44px] px-2.5 sm:px-4 py-2.5 sm:py-3 text-left whitespace-nowrap">
+                  <div className="flex items-center justify-start">
+                    <Checkbox
+                      checked={allSelected}
+                      onCheckedChange={toggleAll}
+                    />
+                  </div>
+                </th>
+                <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+                  Picklist ID
+                </th>
+                <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+                  Status
+                </th>
+                <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+                  Created On
+                </th>
+                <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+                  Type
+                </th>
+                <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-right font-bold whitespace-nowrap">
+                  Quantities To Be Packed
+                </th>
+                <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-right font-bold whitespace-nowrap">
+                  Quantity
+                </th>
+                <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+                  Download Picklist
+                </th>
+              </tr>
+            ) : isTransit ? (
+              <tr>
+                <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+                  Packet Id
+                </th>
+                <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+                  Packed On
+                </th>
+                <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+                  Type (Quantity)
+                </th>
+                <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+                  Status
+                </th>
+                <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
+                  Tracking ID
+                </th>
+              </tr>
+            ) : (
  <tr>
  <th className="w-12 min-w-[44px] px-2.5 sm:px-4 py-2.5 sm:py-3 text-left whitespace-nowrap">
  <div className="flex items-center justify-start">
@@ -73,7 +132,7 @@ const OrderTable = ({
  </th>
 
  <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
- On Hold
+ On Hold Items
  </th>
 
  <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
@@ -102,10 +161,162 @@ const OrderTable = ({
    </>
  )}
  </tr>
+            )}
  </thead>
 
           <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
-            {orders.length === 0 ? (
+            {isPicking ? (
+              orders.length === 0 ? (
+                <tr>
+                  <td colSpan={8} className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">
+                    No picking orders match your current search or filter.
+                  </td>
+                </tr>
+              ) : (
+                orders.map((order) => {
+                  const isSelected = selectedRows.includes(order.id);
+                  const qty = Number(order.quantity) || 1;
+                  const typeLabel = qty > 1 ? "Multi" : "Single";
+                  return (
+                    <tr
+                      key={order.id}
+                      className={`transition ${
+                        isSelected
+                          ? "bg-[#FFF9EC]/70 dark:bg-[#1A160E]/70 hover:bg-[#FFF9EC]/90 dark:hover:bg-[#1A160E]/90"
+                          : "hover:bg-[#FAF8F5] dark:hover:bg-white/[0.06]"
+                      }`}
+                    >
+                      <td className="w-12 min-w-[44px] px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left whitespace-nowrap">
+                        <div className="flex items-center justify-start">
+                          <Checkbox
+                            checked={isSelected}
+                            onCheckedChange={() => toggleRow(order.id)}
+                          />
+                        </div>
+                      </td>
+
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold whitespace-nowrap">
+                        {onOrderClick ? (
+                          <button
+                            type="button"
+                            onClick={() => onOrderClick(order)}
+                            className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
+                            title={`View details for ${order.packetId || order.orderId}`}
+                          >
+                            {order.packetId || order.orderId}
+                          </button>
+                        ) : (
+                          <span className="text-slate-900 dark:text-white">
+                            {order.packetId || order.orderId}
+                          </span>
+                        )}
+                      </td>
+
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                        <span>Pick Initiated</span>
+                      </td>
+
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                        <span>{order.orderedOn}</span>
+                      </td>
+
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                        <span>{typeLabel}</span>
+                      </td>
+
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                        <span>{qty}</span>
+                      </td>
+
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                        <span>{qty}</span>
+                      </td>
+
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold whitespace-nowrap">
+                        <div className="inline-flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => onDownloadPicklistPdf?.([order])}
+                            className="text-xs font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
+                          >
+                            PDF
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onDownloadPicklistCsv?.([order])}
+                            className="text-xs font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
+                          >
+                            CSV
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              )
+            ) : isTransit ? (
+              orders.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">
+                    No transit packets match your current search or filter.
+                  </td>
+                </tr>
+              ) : (
+                orders.map((order) => {
+                  const qty = Number(order.quantity) || 1;
+                  const typeQtyLabel = `${qty > 1 ? "MULTI" : "SINGLE"} (${qty})`;
+                  const lineCodes = (order.orderLineIds || [])
+                    .map((l) => String(l.status_code || "").toUpperCase())
+                    .filter(Boolean);
+                  const packetStatus = lineCodes.includes("DL")
+                    ? "DELIVERED"
+                    : lineCodes.includes("SH")
+                      ? "SHIPPED"
+                      : "PICKED";
+                  return (
+                    <tr
+                      key={order.id}
+                      className="transition hover:bg-[#FAF8F5] dark:hover:bg-white/[0.06]"
+                    >
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold whitespace-nowrap">
+                        {onOrderClick ? (
+                          <button
+                            type="button"
+                            onClick={() => onOrderClick(order)}
+                            className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
+                            title={`View details for ${order.packetId || order.orderId}`}
+                          >
+                            {order.packetId || order.orderId}
+                          </button>
+                        ) : (
+                          <span className="text-slate-900 dark:text-white">
+                            {order.packetId || order.orderId}
+                          </span>
+                        )}
+                      </td>
+
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                        <span>{order.orderedOn}</span>
+                      </td>
+
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                        <span>{typeQtyLabel}</span>
+                      </td>
+
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold whitespace-nowrap">
+                        <span className="inline-flex items-center rounded-md border border-emerald-200 dark:border-emerald-900/40 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                          {packetStatus}
+                        </span>
+                      </td>
+
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-mono text-xs font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                        <span>{order.trackingNumber || "—"}</span>
+                      </td>
+                    </tr>
+                  );
+                })
+              )
+            ) : orders.length === 0 ? (
               <tr>
                 <td colSpan={showDispatchCols ? 10 : 7} className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">
                   No orders match your current search or filter.
@@ -135,7 +346,18 @@ const OrderTable = ({
 
                     {/* Order ID */}
                     <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap">
-                      <span>{order.orderId}</span>
+                      {onOrderClick ? (
+                        <button
+                          type="button"
+                          onClick={() => onOrderClick(order)}
+                          className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
+                          title={`View details for ${order.orderId}`}
+                        >
+                          {order.orderId}
+                        </button>
+                      ) : (
+                        <span>{order.orderId}</span>
+                      )}
                     </td>
 
                     {/* Ordered On */}
@@ -143,15 +365,15 @@ const OrderTable = ({
                       <span>{order.orderedOn}</span>
                     </td>
 
-                    {/* On Hold */}
+                    {/* On Hold Items */}
                     <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium whitespace-nowrap">
                       {order.onHold ? (
                         <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold bg-red-100 dark:bg-red-950/40 text-red-700 dark:text-red-400">
                           Yes
                         </span>
                       ) : (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400">
-                          No
+                        <span className="text-slate-400 dark:text-slate-500 font-medium">
+                          --
                         </span>
                       )}
                     </td>

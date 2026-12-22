@@ -28,20 +28,31 @@ export function mapMyntraApiOrderToUi(
   index: number
 ): Order {
   const orderedDate = item.orderedOn ? new Date(item.orderedOn) : new Date();
-  const formattedDate = Number.isNaN(orderedDate.getTime())
-    ? "—"
-    : orderedDate.toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      });
-  const formattedTime = Number.isNaN(orderedDate.getTime())
-    ? "—"
-    : orderedDate.toLocaleTimeString("en-IN", {
+  const isValidDate = !Number.isNaN(orderedDate.getTime());
+  const timeStr = isValidDate
+    ? orderedDate.toLocaleTimeString("en-US", {
         hour: "2-digit",
         minute: "2-digit",
         hour12: true,
-      });
+      })
+    : "—";
+  const monthDayStr = isValidDate
+    ? orderedDate.toLocaleDateString("en-US", {
+        month: "short",
+        day: "2-digit",
+      })
+    : "—";
+  const dayMonthYearStr = isValidDate
+    ? orderedDate.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "2-digit",
+      })
+    : "—";
+  const formattedOrderedOn = isValidDate ? `${monthDayStr} - ${timeStr}` : "—";
+  const formattedProcessStart = isValidDate
+    ? `${dayMonthYearStr} - ${timeStr}`
+    : "—";
 
   const allowedStatuses = ["OPEN", "PRIORITY", "PICKING", "TRANSIT", "CANCELLED"] as const;
   const rawNormalized = item.status === "DISPATCH" ? "PICKING" : item.status;
@@ -55,11 +66,12 @@ export function mapMyntraApiOrderToUi(
     id: index + 1,
     orderId: item.sellerOrderId,
     sku: item.sku || "—",
-    orderedOn: formattedDate,
+    orderedOn: formattedOrderedOn,
+    orderedOnIso: item.orderedOn || "",
     onHold: Boolean(item.onHold),
     items: item.itemsCount || 1,
     quantity: item.quantity || 1,
-    processStartTime: formattedTime,
+    processStartTime: formattedProcessStart,
     store: item.warehouse || "WH1",
     status: normalizedStatus,
     tagLoopRequired: Boolean(

@@ -21,8 +21,9 @@ import SearchBar from "@/components/ui/SearchBar";
 
 import Toolbar from "./components/Toolbar";
 import OrderTable from "./components/OrderTable";
-import ProcessPickingModal from "./components/ProcessPickingModal";
 import OrderToolsModal, { type OrderToolsMode } from "./components/OrderToolsModal";
+import OrderDetailsModal from "./components/OrderDetailsModal";
+import TransitTagLoopModal from "./components/TransitTagLoopModal";
 import type { Order as OrderType } from "./types";
 import { downloadMyntraOrderPicklistExcel } from "./utils/myntraPicklistExcel";
 import { socket } from "@/lib/socket";
@@ -42,6 +43,14 @@ const Order = () => {
   const [limit, setLimit] = useState(10);
 
   const [search, setSearch] = useState("");
+  const [pickingSearchBy, setPickingSearchBy] = useState<
+    "picklistId" | "orderId" | "sku"
+  >("picklistId");
+  const [transitSearchBy, setTransitSearchBy] = useState<
+    "packetId" | "orderId" | "trackingId"
+  >("packetId");
+  const [transitPacketStatus, setTransitPacketStatus] = useState<string>("ALL");
+  const [dateRange, setDateRange] = useState<{ from?: Date; to?: Date }>({});
   const [status, setStatus] = useState<
     "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT"
   >("OPEN");
@@ -53,16 +62,15 @@ const Order = () => {
   const [isLoadingCancelled, setIsLoadingCancelled] = useState(false);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [pickingOrderType, setPickingOrderType] = useState<"ALL" | "SINGLE" | "COMBO">("ALL");
-  const [isProcessModalOpen, setIsProcessModalOpen] = useState(false);
-  const [pendingDispatchOrders, setPendingDispatchOrders] = useState<OrderType[]>([]);
   const [isPickingDownloadOpen, setIsPickingDownloadOpen] = useState(false);
   const [isPickingCsvOpen, setIsPickingCsvOpen] = useState(false);
   const [isDownloadingPicking, setIsDownloadingPicking] = useState(false);
   const [isOrderToolsOpen, setIsOrderToolsOpen] = useState(false);
-  const [isSyncingOrderList, setIsSyncingOrderList] = useState(false);
-  const [isFetchingBySearch, setIsFetchingBySearch] = useState(false);
+  const [isTransitModalOpen, setIsTransitModalOpen] = useState(false);
+  const [pendingTransitOrders, setPendingTransitOrders] = useState<OrderType[]>([]);
   const [toolsMode, setToolsMode] = useState<OrderToolsMode>(null);
   const [activePacketId, setActivePacketId] = useState<string | null>(null);
+  const [selectedOrderDetails, setSelectedOrderDetails] = useState<OrderType | null>(null);
   const pickingDownloadRef = useRef<HTMLDivElement>(null);
   const pickingCsvRef = useRef<HTMLDivElement>(null);
   const orderToolsRef = useRef<HTMLDivElement>(null);
@@ -102,11 +110,13 @@ const Order = () => {
       | "combo-combined"
   ) => {
     setIsPickingCsvOpen(false);
-    const pickingOrders = orders.filter((o) => o.status === "PICKING");
+    const stageOrders = orders.filter(
+      (o) => o.status === (status === "TRANSIT" ? "TRANSIT" : "PICKING")
+    );
     const selectedOrAll =
       selectedRows.length > 0
-        ? pickingOrders.filter((o) => selectedRows.includes(o.id))
-        : pickingOrders;
+        ? stageOrders.filter((o) => selectedRows.includes(o.id))
+        : stageOrders;
 
     const isCombo = kind.startsWith("combo-");
     const targetOrders = selectedOrAll.filter((o) =>
@@ -250,11 +260,13 @@ const Order = () => {
       | "combo-combined"
   ) => {
     setIsPickingDownloadOpen(false);
-    const pickingOrders = orders.filter((o) => o.status === "PICKING");
+    const stageOrders = orders.filter(
+      (o) => o.status === (status === "TRANSIT" ? "TRANSIT" : "PICKING")
+    );
     const selectedOrAll =
       selectedRows.length > 0
-        ? pickingOrders.filter((o) => selectedRows.includes(o.id))
-        : pickingOrders;
+        ? stageOrders.filter((o) => selectedRows.includes(o.id))
+        : stageOrders;
 
     const isCombo = kind.startsWith("combo-");
     const targetOrders = selectedOrAll.filter((o) =>
@@ -336,16 +348,79 @@ const Order = () => {
     };
   }, [loadLiveMyntraOrders]);
 
-  // Filtered orders: Search by Order ID or Packet ID, Status, and Picking Qty Type
+  // Filtered orders: Search, Date Range, Status, and Picking Qty Type
   const filteredOrders = useMemo(() => {
     const q = search.trim().toLowerCase();
+    const fromStart = dateRange.from
+      ? new Date(
+          dateRange.from.getFullYear(),
+          dateRange.from.getMonth(),
+          dateRange.from.getDate(),
+          0,
+          0,
+          0,
+          0
+        ).getTime()
+      : null;
+    const toEnd = dateRange.to
+      ? new Date(
+          dateRange.to.getFullYear(),
+          dateRange.to.getMonth(),
+          dateRange.to.getDate(),
+          23,
+          59,
+          59,
+          999
+        ).getTime()
+      : dateRange.from
+        ? new Date(
+            dateRange.from.getFullYear(),
+            dateRange.from.getMonth(),
+            dateRange.from.getDate(),
+            23,
+            59,
+            59,
+            999
+          ).getTime()
+        : null;
+
     return orders.filter((order) => {
-      const matchSearch =
-        !q ||
-        order.orderId.toLowerCase().includes(q) ||
-        (order.packetId || "").toLowerCase().includes(q);
+      const matchSearch = !q
+        ? true
+        : status === "PICKING"
+          ? (order.packetId || "").toLowerCase().includes(q) ||
+            order.orderId.toLowerCase().includes(q) ||
+            (order.sku || "").toLowerCase().includes(q) ||
+            (order.store || "").toLowerCase().includes(q)
+          : order.orderId.toLowerCase().includes(q) ||
+            (order.packetId || "").toLowerCase().includes(q) ||
+            (order.sku || "").toLowerCase().includes(q) ||
+            (order.store || "").toLowerCase().includes(q) ||
+            (order.trackingNumber || "").toLowerCase().includes(q) ||
+            (order.assignedTag || "").toLowerCase().includes(q);
       const matchStatus = order.status === status;
       if (!matchSearch || !matchStatus) return false;
+
+      if (status === "TRANSIT" && transitPacketStatus !== "ALL") {
+        const lineCodes = (order.orderLineIds || [])
+          .map((l) => String(l.status_code || "").toUpperCase())
+          .filter(Boolean);
+        const derived = lineCodes.includes("DL")
+          ? "DELIVERED"
+          : lineCodes.includes("SH")
+            ? "SHIPPED"
+            : "PICKED";
+        if (derived !== transitPacketStatus) return false;
+      }
+
+      if (fromStart !== null || toEnd !== null) {
+        const orderTime = order.orderedOnIso
+          ? new Date(order.orderedOnIso).getTime()
+          : NaN;
+        if (Number.isNaN(orderTime)) return false;
+        if (fromStart !== null && orderTime < fromStart) return false;
+        if (toEnd !== null && orderTime > toEnd) return false;
+      }
 
       if (status === "PICKING" && pickingOrderType !== "ALL") {
         const qty = Number(order.quantity) || 1;
@@ -354,7 +429,16 @@ const Order = () => {
 
       return true;
     });
-  }, [orders, search, status, pickingOrderType]);
+  }, [
+    orders,
+    search,
+    pickingSearchBy,
+    transitSearchBy,
+    transitPacketStatus,
+    dateRange,
+    status,
+    pickingOrderType,
+  ]);
 
   const totalRecords = filteredOrders.length;
   const totalPages = Math.max(1, Math.ceil(totalRecords / limit));
@@ -455,7 +539,7 @@ const Order = () => {
     return Boolean(result.isConfirmed);
   };
 
-  const moveToPicking = () => {
+  const moveToPicking = async () => {
     if (!selectedRows.length) return;
     const acceptedOrders = orders.filter(
       (order) =>
@@ -464,8 +548,160 @@ const Order = () => {
     );
     if (acceptedOrders.length === 0) return;
 
-    setPendingDispatchOrders(acceptedOrders);
-    setIsProcessModalOpen(true);
+    const confirmed = await confirmStageTransition({
+      title: "Move to In Picking?",
+      text: `Are you sure you want to accept & dispatch ${acceptedOrders.length} selected order(s) and move them to In Picking?`,
+      confirmText: "Yes, Move to Picking",
+    });
+    if (!confirmed) return;
+
+    try {
+      const ids = acceptedOrders.map((o) => o.orderId);
+      await myntraOrderService.updateOrdersStatus(ids, "PICKING");
+      setOrders((prev) =>
+        prev.map((order) =>
+          selectedRows.includes(order.id) &&
+          (order.status === "OPEN" || order.status === "PRIORITY")
+            ? { ...order, status: "PICKING" }
+            : order
+        )
+      );
+      setSelectedRows([]);
+      toast.success(
+        `Accepted & moved ${ids.length} order(s) to In Picking.`
+      );
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Failed to accept & move selected orders to In Picking."
+      );
+    }
+  };
+
+  const handleDownloadAllOpenOrders = () => {
+    const targetOrders =
+      selectedRows.length > 0
+        ? filteredOrders.filter((o) => selectedRows.includes(o.id))
+        : filteredOrders;
+
+    if (targetOrders.length === 0) {
+      toast.info("No orders available to download.");
+      return;
+    }
+
+    const esc = (v: unknown) => {
+      const s = String(v ?? "");
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+
+    const headers = [
+      "Order ID",
+      "SKU",
+      "Ordered On",
+      "On Hold Items",
+      "Items Count",
+      "Quantity",
+      "Process Start Time",
+      "Store",
+      "Status",
+      "Packet ID",
+      "Tracking Number",
+      "Assigned Tag",
+      "TagLoop Required",
+      "Order Line IDs",
+    ];
+
+    const rows = targetOrders.map((o) => [
+      o.orderId,
+      o.sku,
+      o.orderedOn,
+      o.onHold ? "Yes" : "No",
+      o.items,
+      o.quantity,
+      o.processStartTime,
+      o.store,
+      o.status,
+      o.packetId || "",
+      o.trackingNumber || "",
+      o.assignedTag || "",
+      o.tagLoopRequired ? "Yes" : "No",
+      (o.orderLineIds || [])
+        .map((l) => l.orderLineId || l.id || "")
+        .filter(Boolean)
+        .join("; "),
+    ]);
+
+    const csv = [headers, ...rows].map((r) => r.map(esc).join(",")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Myntra_${status}_Orders_Details_${new Date()
+      .toISOString()
+      .slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success(`Downloaded ${targetOrders.length} order(s) with all details.`);
+  };
+
+  const handleRowPicklistPdf = async (groupOrders: OrderType[]) => {
+    if (groupOrders.length === 0) return;
+    try {
+      setIsDownloadingPicking(true);
+      const res = await myntraOrderService.fetchDocuments(
+        groupOrders.map((o) => o.orderId)
+      );
+      const docs = res?.orders || [];
+      if (docs.length > 0 && docs.some((d) => d.invoiceDocument?.base64 || d.shippingLabelDocument?.base64)) {
+        await downloadCombinedDocsPdf(docs);
+      } else {
+        toast.info("No Myntra PDF documents found; generating Excel picklist instead.");
+        await downloadMyntraOrderPicklistExcel(groupOrders);
+      }
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error ? err.message : "Failed to download picklist PDF."
+      );
+    } finally {
+      setIsDownloadingPicking(false);
+    }
+  };
+
+  const handleRowPicklistCsv = async (groupOrders: OrderType[]) => {
+    if (groupOrders.length === 0) return;
+    const esc = (v: unknown) => {
+      const s = String(v ?? "");
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const headers = [
+      "Picklist ID",
+      "Order ID",
+      "SKU",
+      "Quantity",
+      "Store",
+      "Created On",
+      "Tracking Number",
+    ];
+    const rows = groupOrders.map((o) => [
+      o.packetId || o.orderId,
+      o.orderId,
+      o.sku,
+      o.quantity,
+      o.store,
+      o.orderedOn,
+      o.trackingNumber || "",
+    ]);
+    const csv =
+      [headers, ...rows].map((r) => r.map(esc).join(",")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Picklist_${groupOrders[0].packetId || groupOrders[0].orderId}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success("Downloaded Picklist CSV.");
   };
 
   const handleGeneratePicklist = async () => {
@@ -490,42 +726,46 @@ const Order = () => {
     }
   };
 
-  const moveToTransit = async () => {
+  const moveToTransit = () => {
     if (!selectedRows.length) return;
 
-    const targetOrderIds = orders
-      .filter(
-        (order) => selectedRows.includes(order.id) && order.status === "PICKING"
-      )
-      .map((order) => order.orderId);
+    const targetOrders = orders.filter(
+      (order) => selectedRows.includes(order.id) && order.status === "PICKING"
+    );
 
-    if (targetOrderIds.length === 0) return;
+    if (targetOrders.length === 0) return;
 
-    const confirmed = await confirmStageTransition({
-      title: "Move to In Transit?",
-      text: `Are you sure you want to mark ${targetOrderIds.length} selected order(s) as Ready to Ship and move to In Transit?`,
-      confirmText: "Yes, Move to Transit",
-    });
-    if (!confirmed) return;
+    setPendingTransitOrders(targetOrders);
+    setIsTransitModalOpen(true);
+  };
 
-    try {
-      await myntraOrderService.updateOrdersStatus(targetOrderIds, "TRANSIT");
-      setOrders((prev) =>
-        prev.map((order) =>
-          selectedRows.includes(order.id) && order.status === "PICKING"
-            ? { ...order, status: "TRANSIT" }
-            : order
-        )
-      );
-      toast.success(`Moved ${targetOrderIds.length} order(s) to In Transit`);
-      setSelectedRows([]);
-    } catch (err: unknown) {
-      toast.error(
-        err instanceof Error
-          ? err.message
-          : "Myntra API rejected Move to Transit."
-      );
-    }
+  const handleTransitConfirmed = (
+    processedIds: string[],
+    processedResults?: Array<{
+      sellerOrderId: string;
+      packetId?: string | null;
+      trackingNumber?: string | null;
+      assignedTag?: string | null;
+    }>
+  ) => {
+    const idSet = new Set(processedIds);
+    const resultMap = new Map(
+      (processedResults || []).map((r) => [r.sellerOrderId, r])
+    );
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (!idSet.has(order.orderId)) return order;
+        const details = resultMap.get(order.orderId);
+        return {
+          ...order,
+          status: "TRANSIT",
+          packetId: details?.packetId || order.packetId || null,
+          trackingNumber: details?.trackingNumber || order.trackingNumber || null,
+          assignedTag: details?.assignedTag || order.assignedTag || null,
+        };
+      })
+    );
+    setSelectedRows([]);
   };
 
   const handleDispatchProcessed = (
@@ -555,57 +795,6 @@ const Order = () => {
       })
     );
     setSelectedRows([]);
-  };
-
-  const handleFetchBySearch = async () => {
-    const clean = search.trim();
-    if (!clean) return;
-    try {
-      setIsFetchingBySearch(true);
-      const looksLikePacket = /^pkt[-_]?/i.test(clean);
-      if (looksLikePacket) {
-        try {
-          await myntraOrderService.fetchOrderByPacketId(clean);
-          toast.success(`Fetched Packet ${clean} from Myntra.`);
-        } catch {
-          await myntraOrderService.fetchOrderById(clean);
-          toast.success(`Fetched Order ${clean} from Myntra.`);
-        }
-      } else {
-        try {
-          await myntraOrderService.fetchOrderById(clean);
-          toast.success(`Fetched Order ${clean} from Myntra.`);
-        } catch {
-          await myntraOrderService.fetchOrderByPacketId(clean);
-          toast.success(`Fetched Packet ${clean} from Myntra.`);
-        }
-      }
-      await loadLiveMyntraOrders();
-    } catch (err: unknown) {
-      toast.error(
-        err instanceof Error
-          ? err.message
-          : `Could not find Order or Packet "${clean}" on Myntra.`
-      );
-    } finally {
-      setIsFetchingBySearch(false);
-    }
-  };
-
-  const handleSyncOrderList = async () => {
-    setIsOrderToolsOpen(false);
-    try {
-      setIsSyncingOrderList(true);
-      await myntraOrderService.getOrderList().catch(() => null);
-      await loadLiveMyntraOrders();
-      toast.success("Refreshed live orders from Myntra.");
-    } catch (err: unknown) {
-      toast.error(
-        err instanceof Error ? err.message : "Failed to sync Myntra orders."
-      );
-    } finally {
-      setIsSyncingOrderList(false);
-    }
   };
 
   const handleRejectOrder = async (order: OrderType) => {
@@ -858,30 +1047,16 @@ const Order = () => {
                 <div ref={orderToolsRef} className="relative w-full sm:w-auto">
                 <button
                   type="button"
-                  disabled={isSyncingOrderList}
                   onClick={() => setIsOrderToolsOpen((prev) => !prev)}
-                  className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F5] dark:bg-white/[0.04] px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white transition-all hover:border-[#E8C16D] cursor-pointer disabled:opacity-50"
+                  className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F5] dark:bg-white/[0.04] px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white transition-all hover:border-[#E8C16D] cursor-pointer"
                 >
-                  {isSyncingOrderList ? (
-                    <Loader2 className="h-4 w-4 animate-spin text-[#B88728] dark:text-[#E8C16D]" />
-                  ) : (
-                    <RefreshCw className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                  )}
+                  <RefreshCw className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
                   <span>Myntra API</span>
                   <ChevronDown className="h-4 w-4" />
                 </button>
 
                 {isOrderToolsOpen && (
                   <div className="absolute right-0 mt-2 w-60 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] p-1.5 shadow-xl z-50">
-                    <button
-                      type="button"
-                      onClick={handleSyncOrderList}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                    >
-                      <RefreshCw className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                      <span>Pull Myntra Order List</span>
-                    </button>
-                    <div className="my-1 border-t border-[#E7E0D2] dark:border-white/[0.08]" />
                     <button
                       type="button"
                       onClick={() => {
@@ -931,7 +1106,8 @@ const Order = () => {
                   </button>
                 )}
 
-                {status === "PICKING" && counts.PICKING > 0 && (
+                {((status === "PICKING" && counts.PICKING > 0) ||
+                  (status === "TRANSIT" && counts.TRANSIT > 0)) && (
                   <>
                     <div ref={pickingDownloadRef} className="relative w-full sm:w-auto">
                     <button
@@ -1148,8 +1324,32 @@ const Order = () => {
                 setSearch(value);
                 setPage(1);
               }}
-              onFetchBySearch={handleFetchBySearch}
-              isFetchingBySearch={isFetchingBySearch}
+              pickingSearchBy={pickingSearchBy}
+              onPickingSearchByChange={(val) => {
+                setPickingSearchBy(val);
+                setPage(1);
+              }}
+              transitSearchBy={transitSearchBy}
+              onTransitSearchByChange={(val) => {
+                setTransitSearchBy(val);
+                setPage(1);
+              }}
+              transitPacketStatus={transitPacketStatus}
+              onTransitPacketStatusChange={(val) => {
+                setTransitPacketStatus(val);
+                setPage(1);
+              }}
+              dateRange={dateRange}
+              onDateRangeChange={(range) => {
+                setDateRange(range);
+                setPage(1);
+              }}
+              onClearFilters={() => {
+                setSearch("");
+                setDateRange({});
+                setTransitPacketStatus("ALL");
+                setPage(1);
+              }}
               status={status}
               onStatusChange={(value) => {
                 setStatus(value);
@@ -1167,6 +1367,7 @@ const Order = () => {
               counts={counts}
               selectedRows={selectedRows}
               onMoveToPicking={moveToPicking}
+              onDownloadAll={handleDownloadAllOpenOrders}
               onGeneratePicklist={handleGeneratePicklist}
               onProcess={moveToTransit}
             />
@@ -1179,6 +1380,9 @@ const Order = () => {
             status={status}
             selectedRows={selectedRows}
             onSelectionChange={setSelectedRows}
+            onOrderClick={(order) => setSelectedOrderDetails(order)}
+            onDownloadPicklistPdf={handleRowPicklistPdf}
+            onDownloadPicklistCsv={handleRowPicklistCsv}
             pagination={
               totalRecords > 0 ? (
                 <Pagination
@@ -1235,20 +1439,11 @@ const Order = () => {
               status="CANCELLED"
               selectedRows={[]}
               onSelectionChange={() => {}}
+              onOrderClick={(order) => setSelectedOrderDetails(order)}
             />
           </div>
         )}
       </div>
-
-      <ProcessPickingModal
-        open={isProcessModalOpen}
-        selectedOrders={pendingDispatchOrders}
-        onClose={() => {
-          setIsProcessModalOpen(false);
-          setPendingDispatchOrders([]);
-        }}
-        onProcessed={handleDispatchProcessed}
-      />
 
       <OrderToolsModal
         mode={toolsMode}
@@ -1258,6 +1453,21 @@ const Order = () => {
           setActivePacketId(null);
         }}
         onSuccess={loadLiveMyntraOrders}
+      />
+
+      <OrderDetailsModal
+        order={selectedOrderDetails}
+        onClose={() => setSelectedOrderDetails(null)}
+      />
+
+      <TransitTagLoopModal
+        open={isTransitModalOpen}
+        selectedOrders={pendingTransitOrders}
+        onClose={() => {
+          setIsTransitModalOpen(false);
+          setPendingTransitOrders([]);
+        }}
+        onConfirmed={handleTransitConfirmed}
       />
     </DashboardLayout>
   );

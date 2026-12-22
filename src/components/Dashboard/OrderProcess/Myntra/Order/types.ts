@@ -12,6 +12,7 @@ export interface Order {
   orderId: string;
   sku: string;
   orderedOn: string;
+  orderedOnIso?: string;
   onHold: boolean;
   items: number;
   quantity: number;

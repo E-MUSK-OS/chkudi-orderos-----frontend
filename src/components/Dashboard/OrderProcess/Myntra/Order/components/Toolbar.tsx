@@ -3,23 +3,32 @@
 import React from "react";
 import SearchBar from "@/components/ui/SearchBar";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
+import DateRangePicker from "@/components/ui/DateRangePicker";
 import {
   ArrowRight,
+  Download,
   Layers,
-  Loader2,
   Printer,
   PackageOpen,
   AlertCircle,
   Boxes,
   Search,
   Truck,
+  X,
 } from "lucide-react";
 
 interface Props {
   search: string;
   onSearch: (value: string) => void;
-  onFetchBySearch?: () => void;
-  isFetchingBySearch?: boolean;
+  pickingSearchBy?: "picklistId" | "orderId" | "sku";
+  onPickingSearchByChange?: (value: "picklistId" | "orderId" | "sku") => void;
+  transitSearchBy?: "packetId" | "orderId" | "trackingId";
+  onTransitSearchByChange?: (value: "packetId" | "orderId" | "trackingId") => void;
+  transitPacketStatus?: string;
+  onTransitPacketStatusChange?: (value: string) => void;
+  dateRange?: { from?: Date; to?: Date };
+  onDateRangeChange?: (range: { from?: Date; to?: Date }) => void;
+  onClearFilters?: () => void;
 
   status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT";
   onStatusChange: (status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT") => void;
@@ -34,6 +43,7 @@ interface Props {
   pickingOrderType?: "ALL" | "SINGLE" | "COMBO";
   onPickingOrderTypeChange?: (value: "ALL" | "SINGLE" | "COMBO") => void;
   onMoveToPicking: () => void;
+  onDownloadAll?: () => void;
   onGeneratePicklist: () => void;
   onProcess?: () => void;
 }
@@ -41,8 +51,15 @@ interface Props {
 const Toolbar = ({
   search,
   onSearch,
-  onFetchBySearch,
-  isFetchingBySearch,
+  pickingSearchBy = "picklistId",
+  onPickingSearchByChange,
+  transitSearchBy = "packetId",
+  onTransitSearchByChange,
+  transitPacketStatus = "ALL",
+  onTransitPacketStatusChange,
+  dateRange,
+  onDateRangeChange,
+  onClearFilters,
   status,
   onStatusChange,
   counts,
@@ -50,6 +67,7 @@ const Toolbar = ({
   pickingOrderType = "ALL",
   onPickingOrderTypeChange,
   onMoveToPicking,
+  onDownloadAll,
   onGeneratePicklist,
   onProcess,
 }: Props) => {
@@ -149,73 +167,212 @@ const Toolbar = ({
 
       {/* Searchbar & Stage Actions */}
       <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4">
-        {/* Left side: Search input + Fetch by Order/Packet ID + Picking Qty Type filter */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1 min-w-0">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (search.trim() && onFetchBySearch) onFetchBySearch();
-            }}
-            className="flex items-center gap-2 w-full min-w-0 md:max-w-lg flex-initial"
-          >
-            <SearchBar
-              value={search}
-              onChange={onSearch}
-              placeholder="Search or fetch Order ID / Packet ID..."
-              ariaLabel="Search or fetch Order ID or Packet ID"
-              className="w-full min-w-0 flex-1"
-            />
-            {onFetchBySearch && search.trim().length > 0 && (
-              <button
-                type="submit"
-                disabled={isFetchingBySearch}
-                title="Fetch Order or Packet ID from Myntra"
-                className="inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 text-xs font-bold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] transition cursor-pointer disabled:opacity-50 shrink-0"
-              >
-                {isFetchingBySearch ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : (
-                  <Search className="h-3.5 w-3.5" />
-                )}
-                <span>Fetch</span>
-              </button>
-            )}
-          </form>
+        {/* Left side: Search / Filter controls (hidden for OPEN orders) */}
+        <div className="flex flex-col lg:flex-row lg:items-center gap-2.5 flex-1 min-w-0">
+          {status === "OPEN" && (
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full min-w-0 lg:max-w-lg flex-initial">
+              <SearchBar
+                value={search}
+                onChange={onSearch}
+                placeholder="Search by Order ID..."
+                ariaLabel="Search open orders by Order ID"
+                className="w-full min-w-0 flex-1"
+              />
 
-          {status === "PICKING" && onPickingOrderTypeChange && (
-            <ThemeSelectDropdown
-              value={pickingOrderType}
-              onChange={(val) =>
-                onPickingOrderTypeChange(val as "ALL" | "SINGLE" | "COMBO")
-              }
-              options={[
-                { value: "ALL", label: "All Orders" },
-                { value: "SINGLE", label: "Single Quantity" },
-                { value: "COMBO", label: "Combo Orders" },
-              ]}
-              icon={
-                <Layers className="h-4 w-4 shrink-0 text-[#B88728] dark:text-[#E8C16D]" />
-              }
-              placeholder="Order Type"
-              className="w-full sm:w-48 shrink-0"
-              buttonClassName="w-full h-10 sm:h-11 rounded-2xl text-xs sm:text-sm"
-              usePortal
-            />
+              {search.trim().length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onClearFilters) {
+                      onClearFilters();
+                    } else {
+                      onSearch("");
+                    }
+                  }}
+                  className="inline-flex h-10 sm:h-11 items-center justify-center gap-1 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-white/[0.04] px-3.5 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#FAF8F5] dark:hover:bg-white/[0.08] transition cursor-pointer shrink-0"
+                >
+                  <X className="h-3.5 w-3.5" />
+                  <span>Clear</span>
+                </button>
+              )}
+            </div>
+          )}
+
+          {status === "PICKING" && (
+            <>
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full min-w-0 lg:max-w-lg flex-initial">
+                <SearchBar
+                  value={search}
+                  onChange={onSearch}
+                  placeholder="Search by Packet ID, Order ID, SKU..."
+                  ariaLabel="Search picking orders"
+                  className="w-full min-w-0 flex-1"
+                />
+
+                {search.trim().length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (onClearFilters) {
+                        onClearFilters();
+                      } else {
+                        onSearch("");
+                      }
+                    }}
+                    className="inline-flex h-10 sm:h-11 items-center justify-center gap-1 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-white/[0.04] px-3.5 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#FAF8F5] dark:hover:bg-white/[0.08] transition cursor-pointer shrink-0"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                    <span>Clear</span>
+                  </button>
+                )}
+              </div>
+
+              {onPickingOrderTypeChange && (
+                <ThemeSelectDropdown
+                  value={pickingOrderType}
+                  onChange={(val) =>
+                    onPickingOrderTypeChange(val as "ALL" | "SINGLE" | "COMBO")
+                  }
+                  options={[
+                    { value: "ALL", label: "All Orders" },
+                    { value: "SINGLE", label: "Single Quantity" },
+                    { value: "COMBO", label: "Combo Orders" },
+                  ]}
+                  icon={
+                    <Layers className="h-4 w-4 shrink-0 text-[#B88728] dark:text-[#E8C16D]" />
+                  }
+                  placeholder="Order Type"
+                  className="w-full sm:w-44 shrink-0"
+                  buttonClassName="w-full h-10 sm:h-11 rounded-2xl text-xs sm:text-sm"
+                  usePortal
+                />
+              )}
+            </>
+          )}
+
+          {status === "PRIORITY" && (
+            <>
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full min-w-0 lg:max-w-xl flex-initial">
+                <SearchBar
+                  value={search}
+                  onChange={onSearch}
+                  placeholder="Search by Order ID, SKU, Store..."
+                  ariaLabel="Search orders by Order ID, SKU, or Store"
+                  className="w-full min-w-0 flex-1"
+                />
+
+                {(search.trim().length > 0 ||
+                  dateRange?.from ||
+                  dateRange?.to) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (onClearFilters) {
+                        onClearFilters();
+                      } else {
+                        onSearch("");
+                        onDateRangeChange?.({ from: undefined, to: undefined });
+                      }
+                    }}
+                    className="inline-flex h-10 sm:h-11 items-center justify-center gap-1 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-white/[0.04] px-3.5 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#FAF8F5] dark:hover:bg-white/[0.08] transition cursor-pointer shrink-0"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                    <span>Clear</span>
+                  </button>
+                )}
+              </div>
+
+              {onDateRangeChange && (
+                <DateRangePicker
+                  from={dateRange?.from}
+                  to={dateRange?.to}
+                  onChange={onDateRangeChange}
+                  onClear={() =>
+                    onDateRangeChange({ from: undefined, to: undefined })
+                  }
+                  placeholder="Select Date Range"
+                  className="w-full sm:w-auto shrink-0"
+                  triggerClassName="h-10 sm:h-11 rounded-2xl border-[#E7E0D2] dark:border-white/[0.12] text-xs sm:text-sm"
+                />
+              )}
+            </>
+          )}
+
+          {status === "TRANSIT" && (
+            <div className="flex flex-wrap items-center gap-2.5 w-full">
+              <SearchBar
+                value={search}
+                onChange={onSearch}
+                placeholder="Search by Packet ID, Order ID, Tracking ID..."
+                ariaLabel="Search transit packets"
+                className="w-full sm:w-72 min-w-0"
+              />
+
+              {onTransitPacketStatusChange && (
+                <ThemeSelectDropdown
+                  value={transitPacketStatus}
+                  onChange={onTransitPacketStatusChange}
+                  options={[
+                    { value: "ALL", label: "Packet Status: ALL" },
+                    { value: "PICKED", label: "PICKED" },
+                    { value: "SHIPPED", label: "SHIPPED" },
+                    { value: "DELIVERED", label: "DELIVERED" },
+                  ]}
+                  icon={
+                    <Truck className="h-4 w-4 shrink-0 text-[#B88728] dark:text-[#E8C16D]" />
+                  }
+                  placeholder="Packet Status"
+                  className="w-full sm:w-48 shrink-0"
+                  buttonClassName="w-full h-10 sm:h-11 rounded-2xl text-xs sm:text-sm"
+                  usePortal
+                />
+              )}
+
+              {onDateRangeChange && (
+                <DateRangePicker
+                  from={dateRange?.from}
+                  to={dateRange?.to}
+                  onChange={onDateRangeChange}
+                  onClear={() =>
+                    onDateRangeChange({ from: undefined, to: undefined })
+                  }
+                  placeholder="Select Date Range"
+                  className="w-full sm:w-auto shrink-0"
+                  triggerClassName="h-10 sm:h-11 rounded-2xl border-[#E7E0D2] dark:border-white/[0.12] text-xs sm:text-sm"
+                />
+              )}
+            </div>
           )}
         </div>
 
         {/* Right side: Action Buttons for selected orders */}
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0 w-full md:w-auto">
           {(status === "OPEN" || status === "PRIORITY") && (
-            <button
-              type="button"
-              disabled={selectedRows.length === 0}
-              onClick={onMoveToPicking}
-              className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
-            >
-              <ArrowRight className="h-4 w-4" />
-              <span>Move To In Picking ({selectedRows.length})</span>
-            </button>
+            <>
+              {onDownloadAll && (
+                <button
+                  type="button"
+                  disabled={
+                    (status === "OPEN" ? counts.OPEN : counts.PRIORITY) === 0
+                  }
+                  onClick={onDownloadAll}
+                  className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
+                >
+                  <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                  <span>Download All</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                disabled={selectedRows.length === 0}
+                onClick={onMoveToPicking}
+                className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
+              >
+                <ArrowRight className="h-4 w-4" />
+                <span>Move To In Picking ({selectedRows.length})</span>
+              </button>
+            </>
           )}
 
           {status === "PICKING" && (
@@ -243,6 +400,18 @@ const Toolbar = ({
                 <span>Move to Transit ({selectedRows.length})</span>
               </button>
             </div>
+          )}
+
+          {status === "TRANSIT" && onDownloadAll && (
+            <button
+              type="button"
+              disabled={counts.TRANSIT === 0}
+              onClick={onDownloadAll}
+              className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
+            >
+              <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+              <span>Download All</span>
+            </button>
           )}
         </div>
       </div>
