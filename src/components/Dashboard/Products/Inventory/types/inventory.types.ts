@@ -94,8 +94,6 @@ export interface InventoryFilters {
 
   warehouseId?: string;
 
-  marketplace?: string;
-
   productId?: string;
 
   variantStatus?: boolean;

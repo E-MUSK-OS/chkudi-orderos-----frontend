@@ -10,10 +10,11 @@ import {
   X,
   Warehouse,
   Boxes,
-  Store,
   Columns3,
   Check,
+  RefreshCw,
 } from "lucide-react";
+import type { MyntraInventoryToolMode } from "./MyntraInventoryToolsModal";
 
 import type { InventoryFilters } from "../types/inventory.types";
 import { useWarehouses } from "@/components/Dashboard/Warehouse/hooks/useWarehouse";
@@ -33,6 +34,9 @@ const INVENTORY_COLUMNS = [
   { key: "damaged", label: "Damaged" },
   { key: "reorder", label: "Reorder" },
   { key: "status", label: "Status" },
+  { key: "myntra", label: "Myntra" },
+  { key: "amazon", label: "Amazon" },
+  { key: "flipkart", label: "Flipkart" },
   { key: "action", label: "Action" },
 ];
 
@@ -44,6 +48,9 @@ interface Props {
   isExporting: boolean;
   visibleCols: Record<string, boolean>;
   setVisibleCols: React.Dispatch<React.SetStateAction<Record<string, boolean>>>;
+  onMyntraAsyncSync?: () => void;
+  isMyntraAsyncSyncing?: boolean;
+  onOpenMyntraTool?: (mode: Exclude<MyntraInventoryToolMode, null>) => void;
 }
 
 const InventoryToolbar = ({
@@ -54,20 +61,29 @@ const InventoryToolbar = ({
   isExporting,
   visibleCols,
   setVisibleCols,
+  onMyntraAsyncSync,
+  isMyntraAsyncSyncing,
+  onOpenMyntraTool,
 }: Props) => {
   const [importOpen, setImportOpen] = useState(false);
   const [transferOpen, setTransferOpen] = useState(false);
   const [colsMenuOpen, setColsMenuOpen] = useState(false);
+  const [myntraMenuOpen, setMyntraMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
       if (!(e.target as HTMLElement)?.closest("[data-inv-cols]")) {
         setColsMenuOpen(false);
       }
+      if (!(e.target as HTMLElement)?.closest("[data-inv-myntra]")) {
+        setMyntraMenuOpen(false);
+      }
     };
-    if (colsMenuOpen) document.addEventListener("mousedown", handleOutside);
+    if (colsMenuOpen || myntraMenuOpen) {
+      document.addEventListener("mousedown", handleOutside);
+    }
     return () => document.removeEventListener("mousedown", handleOutside);
-  }, [colsMenuOpen]);
+  }, [colsMenuOpen, myntraMenuOpen]);
   const { canCreate } = usePagePermissions("inventory/product");
   const { data: warehouseResponse } = useWarehouses();
 
@@ -80,25 +96,6 @@ const InventoryToolbar = ({
       label: warehouse.warehouseName,
       value: warehouse.id,
     })) ?? []),
-  ];
-
-  const marketplaceOptions = [
-    {
-      label: "All Marketplaces",
-      value: "",
-    },
-    {
-      label: "Myntra",
-      value: "MYNTRA",
-    },
-    {
-      label: "Amazon",
-      value: "AMAZON",
-    },
-    {
-      label: "Flipkart",
-      value: "FLIPKART",
-    },
   ];
 
   const statusOptions = [
@@ -173,26 +170,6 @@ const InventoryToolbar = ({
         }
         options={warehouseOptions}
         icon={<Warehouse className="h-3.5 w-3.5" />}
-        className={fullWidthMobile ? "w-full sm:w-[175px]" : "w-[175px]"}
-        buttonClassName="w-full justify-between"
-      />
-    </div>
-  );
-
-  const renderMarketplace = (className = "shrink-0", fullWidthMobile = false) => (
-    <div className={className}>
-      <ThemeSelectDropdown
-        ariaLabel="Filter by Marketplace"
-        value={filters.marketplace ?? ""}
-        onChange={(val) =>
-          setFilters((prev) => ({
-            ...prev,
-            page: 1,
-            marketplace: val,
-          }))
-        }
-        options={marketplaceOptions}
-        icon={<Store className="h-3.5 w-3.5" />}
         className={fullWidthMobile ? "w-full sm:w-[175px]" : "w-[175px]"}
         buttonClassName="w-full justify-between"
       />
@@ -347,6 +324,97 @@ const InventoryToolbar = ({
           )}
         </div>
 
+        {/* Myntra API Tools Dropdown */}
+        {onOpenMyntraTool && (
+          <div className="relative shrink-0" data-inv-myntra>
+            <button
+              type="button"
+              disabled={isMyntraAsyncSyncing}
+              onClick={() => setMyntraMenuOpen((o) => !o)}
+              title="Myntra Inventory APIs"
+              className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-3 rounded-2xl border border-[#E8C16D]/60 dark:border-[#E8C16D]/30 bg-[#FFF9EC] dark:bg-[#1A160E] text-xs font-bold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] cursor-pointer shadow-xs disabled:opacity-50"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D] shrink-0 ${
+                  isMyntraAsyncSyncing ? "animate-spin" : ""
+                }`}
+              />
+              <span className="hidden sm:inline">Myntra API</span>
+            </button>
+
+            {myntraMenuOpen && (
+              <div className="absolute right-0 mt-1.5 w-60 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#121620] shadow-xl p-1.5 z-40">
+                <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 border-b border-[#E7E0D2]/60 dark:border-white/[0.06] mb-1">
+                  Myntra Inventory APIs
+                </div>
+                {onMyntraAsyncSync && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMyntraMenuOpen(false);
+                      onMyntraAsyncSync();
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
+                  >
+                    Async Sync Visible Stock
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMyntraMenuOpen(false);
+                    onOpenMyntraTool("discount");
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
+                >
+                  Discount Override
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMyntraMenuOpen(false);
+                    onOpenMyntraTool("expiry");
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
+                >
+                  Update Expiry
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMyntraMenuOpen(false);
+                    onOpenMyntraTool("failureAck");
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
+                >
+                  Failure Inventory Callback
+                </button>
+                <div className="my-1 border-t border-[#E7E0D2]/60 dark:border-white/[0.06]" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMyntraMenuOpen(false);
+                    onOpenMyntraTool("upsertSku");
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
+                >
+                  Add / Update SKU
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMyntraMenuOpen(false);
+                    onOpenMyntraTool("upsertWarehouse");
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
+                >
+                  Upsert Warehouse SKUs
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Refresh / Reset Button */}
         <button
           type="button"
@@ -356,7 +424,6 @@ const InventoryToolbar = ({
               page: 1,
               search: "",
               warehouseId: "",
-              marketplace: "",
               status: "",
             }));
             onRefresh();
@@ -377,7 +444,6 @@ const InventoryToolbar = ({
         <div className="hidden xl:flex xl:items-center xl:justify-between gap-3 sm:gap-4">
           {renderSearch("w-72 xl:w-80 2xl:w-96 transition-all")}
           <div className="flex items-center gap-2 sm:gap-2.5">
-            {renderMarketplace()}
             {renderWarehouse()}
             {renderStatus()}
             {renderActions("flex items-center gap-1.5 sm:gap-2.5 shrink-0")}
@@ -386,11 +452,10 @@ const InventoryToolbar = ({
 
         {/* Mobile / Tablet / Laptop View (< xl, e.g. 1024px) */}
         <div className="xl:hidden space-y-2 sm:space-y-3">
-          {/* Row 1: Search + Marketplace + Warehouse + Status */}
+          {/* Row 1: Search + Warehouse + Status */}
           <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2 md:gap-3">
             {renderSearch("w-full md:flex-1 md:min-w-[200px]")}
-            <div className="grid grid-cols-1 min-[375px]:grid-cols-3 md:flex items-center gap-2 md:gap-2.5 shrink-0">
-              {renderMarketplace("w-full md:w-auto shrink-0", true)}
+            <div className="grid grid-cols-1 min-[375px]:grid-cols-2 md:flex items-center gap-2 md:gap-2.5 shrink-0">
               {renderWarehouse("w-full md:w-auto shrink-0", true)}
               {renderStatus("w-full md:w-auto shrink-0", true)}
             </div>

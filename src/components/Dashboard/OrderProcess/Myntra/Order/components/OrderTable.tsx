@@ -21,7 +21,7 @@ const OrderTable = ({
   tableScrollRef,
   pagination,
 }: Props) => {
-  const showDispatchCols = status === "DISPATCH" || status === "TRANSIT";
+  const showDispatchCols = status === "PICKING" || status === "TRANSIT";
   const allSelected =
     orders.length > 0 && orders.every((order) => selectedRows.includes(order.id));
 

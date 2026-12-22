@@ -1,3 +1,12 @@
+export interface MyntraOrderLineEntry {
+  orderLineId?: string | number;
+  id?: string | number;
+  skuCode?: string;
+  sku?: string;
+  status_code?: string;
+  warehouse?: string;
+}
+
 export interface Order {
   id: number;
   orderId: string;
@@ -9,9 +18,10 @@ export interface Order {
   processStartTime: string;
   store: string;
 
-  status: "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT";
+  status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT" | "CANCELLED";
   tagLoopRequired?: boolean;
   packetId?: string | null;
   trackingNumber?: string | null;
   assignedTag?: string | null;
+  orderLineIds?: MyntraOrderLineEntry[];
 }

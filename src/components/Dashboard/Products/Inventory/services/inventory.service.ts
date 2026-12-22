@@ -352,3 +352,103 @@ export const deleteCountSession = async (
     token,
   );
 };
+
+export interface MyntraInventoryUpdateEntry {
+  sku: string;
+  store_code: string;
+  quantity: number;
+  processingSla?: number;
+}
+
+export const searchMyntraInventory = async (
+  skus: string[],
+  token: string,
+): Promise<{ success: boolean; data: unknown }> => {
+  return api.post<{ success: boolean; data: unknown }>(
+    "/myntra-orders/partner/v4/inventory/search",
+    { skus },
+    token,
+  );
+};
+
+export const updateMyntraInventory = async (
+  entries: MyntraInventoryUpdateEntry[],
+  token: string,
+): Promise<{ success: boolean; data: unknown }> => {
+  return api.put<{ success: boolean; data: unknown }>(
+    "/myntra-orders/partner/v4/inventory/update",
+    { entries },
+    token,
+  );
+};
+
+export const updateMyntraAsyncInventory = async (
+  entries: MyntraInventoryUpdateEntry[],
+  token: string,
+): Promise<{ success: boolean; data: unknown }> => {
+  return api.put<{ success: boolean; data: unknown }>(
+    "/myntra-orders/partner/v4/inventory/async/update",
+    { entries },
+    token,
+  );
+};
+
+export const registerMyntraFailureInventory = async (
+  payload: { url: string; headers?: Record<string, string>; method?: string },
+  token: string,
+): Promise<{ success: boolean; data: unknown }> => {
+  return api.post<{ success: boolean; data: unknown }>(
+    "/myntra-orders/failureinventory/update",
+    payload,
+    token,
+  );
+};
+
+export const overrideMyntraDiscount = async (
+  payload: {
+    startDate: string;
+    endDate: string;
+    discountType?: string;
+    discountEntries: Array<{ sku: string; discount: number }>;
+  },
+  token: string,
+): Promise<{ success: boolean; data: unknown }> => {
+  return api.put<{ success: boolean; data: unknown }>(
+    "/myntra-orders/partner/v4/discount/override",
+    payload,
+    token,
+  );
+};
+
+export const updateMyntraExpiry = async (
+  entries: Array<{ sku: string; expiryDate: string }>,
+  token: string,
+): Promise<{ success: boolean; data: unknown }> => {
+  return api.put<{ success: boolean; data: unknown }>(
+    "/myntra-orders/partner/v4/expiry/update",
+    { entries },
+    token,
+  );
+};
+
+export const upsertMyntraSkus = async (
+  skus: Array<{ sku: string; price: number }>,
+  token: string,
+): Promise<{ success: boolean; data: unknown }> => {
+  return api.put<{ success: boolean; data: unknown }>(
+    "/myntra-orders/sku",
+    { skus },
+    token,
+  );
+};
+
+export const upsertMyntraWarehouseSkus = async (
+  warehouses: Array<{ warehouseName: string; skus: string[] }>,
+  token: string,
+): Promise<{ success: boolean; data: unknown }> => {
+  return api.put<{ success: boolean; data: unknown }>(
+    "/myntra-orders/warehouse",
+    { warehouses },
+    token,
+  );
+};

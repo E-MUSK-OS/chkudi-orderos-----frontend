@@ -1,5 +1,5 @@
 import { api } from "@/services/api";
-import type { Order } from "../types";
+import type { MyntraOrderLineEntry, Order } from "../types";
 
 export interface MyntraOrderApiRecord {
   id: string;
@@ -12,10 +12,11 @@ export interface MyntraOrderApiRecord {
   sku?: string | null;
   itemsCount: number;
   quantity: number;
-  status: "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT" | string;
+  status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT" | "CANCELLED" | string;
   onHold: boolean;
   tagLoopRequired?: boolean;
   assignedTag?: string | null;
+  orderLineIds?: MyntraOrderLineEntry[] | null;
   rawPayload?: Record<string, unknown>;
   orderedOn: string;
   createdAt: string;
@@ -42,11 +43,12 @@ export function mapMyntraApiOrderToUi(
         hour12: true,
       });
 
-  const allowedStatuses = ["OPEN", "PRIORITY", "PICKING", "DISPATCH", "TRANSIT"] as const;
+  const allowedStatuses = ["OPEN", "PRIORITY", "PICKING", "TRANSIT", "CANCELLED"] as const;
+  const rawNormalized = item.status === "DISPATCH" ? "PICKING" : item.status;
   const normalizedStatus = allowedStatuses.includes(
-    item.status as (typeof allowedStatuses)[number]
+    rawNormalized as (typeof allowedStatuses)[number]
   )
-    ? (item.status as Order["status"])
+    ? (rawNormalized as Order["status"])
     : "OPEN";
 
   return {
@@ -70,6 +72,7 @@ export function mapMyntraApiOrderToUi(
       (typeof item.rawPayload?.assignedTag === "string"
         ? item.rawPayload.assignedTag
         : null),
+    orderLineIds: Array.isArray(item.orderLineIds) ? item.orderLineIds : [],
   };
 }
 
@@ -160,7 +163,18 @@ export const myntraOrderService = {
 
   async processPicking(
     sellerOrderIds: string[],
-    tagLoopId?: string | null
+    tagLoopId?: string | null,
+    sellerInvoice?: {
+      invoiceNumber: string;
+      invoiceDate: string;
+      unitTotalAmount: number;
+      taxEntries?: Array<{
+        taxRate: number;
+        taxType: string;
+        unitTaxAmount: number;
+        unitTaxableAmount: number;
+      }>;
+    } | null
   ): Promise<{
     processedCount: number;
     processedOrders: ProcessedPickingOrderResult[];
@@ -173,7 +187,11 @@ export const myntraOrderService = {
       };
     }>(
       "/myntra-orders/process-picking",
-      { sellerOrderIds, tagLoopId: tagLoopId || null },
+      {
+        sellerOrderIds,
+        tagLoopId: tagLoopId || null,
+        ...(sellerInvoice ? { sellerInvoice } : {}),
+      },
       getToken()
     );
     return res.data;
@@ -187,6 +205,110 @@ export const myntraOrderService = {
       data: { orders: ProcessedPickingOrderResult[] };
     }>("/myntra-orders/fetch-documents", { sellerOrderIds }, getToken());
     return res.data || { orders: [] };
+  },
+
+  async getOrderList(params?: {
+    statusCode?: string;
+    status?: string;
+    page?: number;
+    pageSize?: number;
+  }): Promise<unknown> {
+    const qs = new URLSearchParams();
+    const resolvedStatusCode = params?.statusCode || params?.status;
+    if (resolvedStatusCode) qs.set("statusCode", resolvedStatusCode);
+    if (params?.page !== undefined) qs.set("page", String(params.page));
+    if (params?.pageSize !== undefined) qs.set("pageSize", String(params.pageSize));
+    const query = qs.toString();
+    const res = await api.get<{ success: boolean; data: unknown }>(
+      `/myntra-orders/partner/v4/order/getOrderList${query ? `?${query}` : ""}`,
+      getToken()
+    );
+    return res.data;
+  },
+
+  async rejectOrder(
+    sellerOrderId: string,
+    payload: {
+      warehouse?: string;
+      orderLineEntries?: Array<{
+        orderLineId: string | number;
+        rejectionReasonId?: number;
+        imgUrl?: Record<string, string>;
+      }>;
+      eventTime?: string;
+    }
+  ): Promise<unknown> {
+    const res = await api.put<{ success: boolean; data: unknown }>(
+      `/myntra-orders/partner/v4/order/${encodeURIComponent(sellerOrderId)}/reject`,
+      payload,
+      getToken()
+    );
+    return res.data;
+  },
+
+  async triggerMockPacketEvent(
+    packetId: string,
+    action: "shipped" | "delivered" | "lost"
+  ): Promise<unknown> {
+    const res = await api.put<{ success: boolean; data: unknown }>(
+      `/myntra-orders/mock/packet/${encodeURIComponent(packetId)}/${action}`,
+      { orderLineIds: [] },
+      getToken()
+    );
+    return res.data;
+  },
+
+  async triggerMockOrderEvent(
+    sellerOrderId: string,
+    action: "itemCancellation" | "onhold" | "unhold" | "assignmentUpdate",
+    orderLineIds: Array<string | number> = []
+  ): Promise<unknown> {
+    const res = await api.put<{ success: boolean; data: unknown }>(
+      `/myntra-orders/mock/order/${encodeURIComponent(sellerOrderId)}/${action}`,
+      { orderLineIds },
+      getToken()
+    );
+    return res.data;
+  },
+
+  async updateOrderAssignment(
+    sellerOrderId: string,
+    payload: Record<string, unknown> = {}
+  ): Promise<unknown> {
+    const res = await api.put<{ success: boolean; data: unknown }>(
+      `/myntra-orders/partner/v4/order/${encodeURIComponent(sellerOrderId)}/assignmentUpdate`,
+      payload,
+      getToken()
+    );
+    return res.data;
+  },
+
+  async cancelOrderItems(
+    sellerOrderId: string,
+    items: Array<Record<string, unknown>>
+  ): Promise<unknown> {
+    const res = await api.put<{ success: boolean; data: unknown }>(
+      `/myntra-orders/partner/v4/order/${encodeURIComponent(sellerOrderId)}/cancelItems`,
+      { items },
+      getToken()
+    );
+    return res.data;
+  },
+
+  async getPacketInvoiceDetails(packetId: string): Promise<unknown> {
+    const res = await api.get<{ success: boolean; data: unknown }>(
+      `/myntra-orders/partner/v4/packet/${encodeURIComponent(packetId)}/invoice-details`,
+      getToken()
+    );
+    return res.data;
+  },
+
+  async getPacketCreditNoteDetails(packetId: string): Promise<unknown> {
+    const res = await api.get<{ success: boolean; data: unknown }>(
+      `/myntra-orders/partner/v4/packet/${encodeURIComponent(packetId)}/creditNoteDetails`,
+      getToken()
+    );
+    return res.data;
   },
 };
 

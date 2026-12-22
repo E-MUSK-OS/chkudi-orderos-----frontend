@@ -3,6 +3,7 @@
 import React from "react";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import { RotateCcw } from "lucide-react";
+import MyntraReturnView from "./MyntraReturnView";
 
 interface MarketplaceReturnPageProps {
   marketplace: "Myntra" | "Amazon" | "Flipkart";
@@ -11,6 +12,9 @@ interface MarketplaceReturnPageProps {
 export default function MarketplaceReturnPage({
   marketplace,
 }: MarketplaceReturnPageProps) {
+  if (marketplace === "Myntra") {
+    return <MyntraReturnView />;
+  }
   return (
     <DashboardLayout title={`${marketplace} Return`}>
       <div className="space-y-4 sm:space-y-6">

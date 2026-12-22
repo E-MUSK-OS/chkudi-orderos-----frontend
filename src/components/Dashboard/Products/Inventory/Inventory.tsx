@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import { socket } from "@/lib/socket";
 import { coordinateTableWheelScroll } from "@/utils/tableScrollCoordinator";
 import {
   Package,
@@ -27,6 +28,11 @@ import InventoryTable from "./components/InventoryTable";
 import InventoryModal from "./components/InventoryModal";
 import AdjustInventoryModal from "./components/AdjustInventoryModal";
 import DeleteInventoryModal from "./components/DeleteInventoryModal";
+import MyntraInventoryToolsModal, {
+  type MyntraInventoryToolMode,
+} from "./components/MyntraInventoryToolsModal";
+import { updateMyntraAsyncInventory } from "./services/inventory.service";
+import { toast } from "sonner";
 
 const InventoryPage = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -119,7 +125,6 @@ const InventoryPage = () => {
     limit: 10,
     search: "",
     warehouseId: "",
-    marketplace: "",
     status: "",
     sortBy: "createdAt",
     sortOrder: "desc",
@@ -129,21 +134,67 @@ const InventoryPage = () => {
   // Selected Inventory
   // ======================================================
 
+const PRODUCT_INVENTORY_COLS_STORAGE_KEY = "product_inventory_visible_cols";
+
+const DEFAULT_VISIBLE_COLS: Record<string, boolean> = {
+  product: true,
+  variantSku: true,
+  warehouse: true,
+  available: true,
+  reserved: true,
+  incoming: true,
+  damaged: true,
+  reorder: true,
+  status: true,
+  myntra: true,
+  amazon: true,
+  flipkart: true,
+  action: true,
+};
+
   const [selectedInventory, setSelectedInventory] = useState<Inventory | null>(
     null,
   );
-  const [visibleCols, setVisibleCols] = useState<Record<string, boolean>>({
-    product: true,
-    variantSku: true,
-    warehouse: true,
-    available: true,
-    reserved: true,
-    incoming: true,
-    damaged: true,
-    reorder: true,
-    status: true,
-    action: true,
-  });
+  const [visibleCols, setVisibleCols] = useState<Record<string, boolean>>(
+    DEFAULT_VISIBLE_COLS,
+  );
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(PRODUCT_INVENTORY_COLS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          const merged: Record<string, boolean> = { ...DEFAULT_VISIBLE_COLS };
+          for (const key of Object.keys(DEFAULT_VISIBLE_COLS)) {
+            if (typeof parsed[key] === "boolean") {
+              merged[key] = parsed[key];
+            }
+          }
+          setVisibleCols(merged);
+        }
+      }
+    } catch {
+      // Ignore malformed localStorage data and keep defaults
+    }
+  }, []);
+
+  const handleSetVisibleCols: React.Dispatch<
+    React.SetStateAction<Record<string, boolean>>
+  > = useCallback((updater) => {
+    setVisibleCols((prev) => {
+      const next = typeof updater === "function" ? updater(prev) : updater;
+      try {
+        localStorage.setItem(
+          PRODUCT_INVENTORY_COLS_STORAGE_KEY,
+          JSON.stringify(next),
+        );
+      } catch {
+        // Ignore storage quota / private mode errors
+      }
+      return next;
+    });
+  }, []);
 
   // ======================================================
   // Modals
@@ -152,6 +203,9 @@ const InventoryPage = () => {
   const [isUpdateOpen, setIsUpdateOpen] = useState(false);
   const [isAdjustOpen, setIsAdjustOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [myntraToolMode, setMyntraToolMode] =
+    useState<MyntraInventoryToolMode>(null);
+  const [isMyntraAsyncSyncing, setIsMyntraAsyncSyncing] = useState(false);
 
   // ======================================================
   // Query
@@ -166,7 +220,6 @@ const InventoryPage = () => {
       page: 1,
       search: "",
       warehouseId: "",
-      marketplace: "",
       status: "",
     }));
     refetch();
@@ -229,6 +282,76 @@ const InventoryPage = () => {
   // ======================================================
   // Render
   // ======================================================
+
+  useEffect(() => {
+    const onFailureInventory = (data: { payload?: unknown }) => {
+      const msg =
+        data?.payload && typeof data.payload === "object"
+          ? JSON.stringify(data.payload).slice(0, 140)
+          : "Myntra async inventory update failed.";
+      toast.error(`Myntra Async Inventory Failure: ${msg}`);
+    };
+    socket.on("myntra:failureInventory", onFailureInventory);
+    return () => {
+      socket.off("myntra:failureInventory", onFailureInventory);
+    };
+  }, []);
+
+  const handleMyntraAsyncSync = async () => {
+    const entries = inventories
+      .filter((inv) => {
+        const raw = String(inv.productVariant?.product?.marketplace || "")
+          .trim()
+          .toUpperCase();
+        if (!raw) return false;
+        return raw
+          .split(",")
+          .map((t) => t.trim())
+          .some(
+            (t) =>
+              t === "MYNTRA" ||
+              t === "ALL" ||
+              t === "ALL MARKETPLACE" ||
+              t === "ALL MARKETPLACES"
+          );
+      })
+      .map((inv) => ({
+        sku: String(
+          inv.productVariant?.myntraSku ||
+            inv.productVariant?.product?.myntraSku ||
+            ""
+        ).trim(),
+        store_code: inv.warehouse?.warehouseCode || "WH1",
+        quantity: inv.availableStock ?? 0,
+        processingSla: 5,
+      }))
+      .filter((e) => Boolean(e.sku));
+
+    if (entries.length === 0) {
+      toast.info("No visible inventory rows have a Myntra SKU.");
+      return;
+    }
+
+    try {
+      setIsMyntraAsyncSyncing(true);
+      const token =
+        typeof window !== "undefined"
+          ? localStorage.getItem("accessToken") ?? ""
+          : "";
+      await updateMyntraAsyncInventory(entries, token);
+      toast.success(
+        `Queued async Myntra inventory update for ${entries.length} SKU(s).`
+      );
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Failed to sync async inventory to Myntra."
+      );
+    } finally {
+      setIsMyntraAsyncSyncing(false);
+    }
+  };
 
   return (
     <DashboardLayout title="Inventory">
@@ -341,7 +464,10 @@ const InventoryPage = () => {
               onExport={() => exportInventoryMutation.mutate(filters)}
               isExporting={exportInventoryMutation.isPending}
               visibleCols={visibleCols}
-              setVisibleCols={setVisibleCols}
+              setVisibleCols={handleSetVisibleCols}
+              onMyntraAsyncSync={handleMyntraAsyncSync}
+              isMyntraAsyncSyncing={isMyntraAsyncSyncing}
+              onOpenMyntraTool={(m) => setMyntraToolMode(m)}
             />
           </div>
 
@@ -400,6 +526,11 @@ const InventoryPage = () => {
           open={isDeleteOpen}
           onOpenChange={setIsDeleteOpen}
           inventory={selectedInventory}
+        />
+
+        <MyntraInventoryToolsModal
+          mode={myntraToolMode}
+          onClose={() => setMyntraToolMode(null)}
         />
       </div>
     </DashboardLayout>

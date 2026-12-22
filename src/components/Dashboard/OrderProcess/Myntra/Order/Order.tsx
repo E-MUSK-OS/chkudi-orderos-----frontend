@@ -13,12 +13,16 @@ import {
   Layers,
   Loader2,
   PackageCheck,
+  PackagePlus,
+  RefreshCw,
 } from "lucide-react";
 import Pagination from "@/components/ui/Pagination";
+import SearchBar from "@/components/ui/SearchBar";
 
 import Toolbar from "./components/Toolbar";
 import OrderTable from "./components/OrderTable";
 import ProcessPickingModal from "./components/ProcessPickingModal";
+import OrderToolsModal, { type OrderToolsMode } from "./components/OrderToolsModal";
 import type { Order as OrderType } from "./types";
 import { downloadMyntraOrderPicklistExcel } from "./utils/myntraPicklistExcel";
 import { socket } from "@/lib/socket";
@@ -39,14 +43,29 @@ const Order = () => {
 
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<
-    "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT"
+    "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT"
   >("OPEN");
+  const [activeSection, setActiveSection] = useState<
+    "ORDERS" | "RETURNS" | "CANCEL"
+  >("ORDERS");
+  const [cancelSearch, setCancelSearch] = useState("");
+  const [cancelApiOrders, setCancelApiOrders] = useState<OrderType[]>([]);
+  const [isLoadingCancelled, setIsLoadingCancelled] = useState(false);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
   const [pickingOrderType, setPickingOrderType] = useState<"ALL" | "SINGLE" | "COMBO">("ALL");
   const [isProcessModalOpen, setIsProcessModalOpen] = useState(false);
+  const [pendingDispatchOrders, setPendingDispatchOrders] = useState<OrderType[]>([]);
   const [isPickingDownloadOpen, setIsPickingDownloadOpen] = useState(false);
+  const [isPickingCsvOpen, setIsPickingCsvOpen] = useState(false);
   const [isDownloadingPicking, setIsDownloadingPicking] = useState(false);
+  const [isOrderToolsOpen, setIsOrderToolsOpen] = useState(false);
+  const [isSyncingOrderList, setIsSyncingOrderList] = useState(false);
+  const [isFetchingBySearch, setIsFetchingBySearch] = useState(false);
+  const [toolsMode, setToolsMode] = useState<OrderToolsMode>(null);
+  const [activePacketId, setActivePacketId] = useState<string | null>(null);
   const pickingDownloadRef = useRef<HTMLDivElement>(null);
+  const pickingCsvRef = useRef<HTMLDivElement>(null);
+  const orderToolsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -56,10 +75,170 @@ const Order = () => {
       ) {
         setIsPickingDownloadOpen(false);
       }
+      if (
+        pickingCsvRef.current &&
+        !pickingCsvRef.current.contains(e.target as Node)
+      ) {
+        setIsPickingCsvOpen(false);
+      }
+      if (
+        orderToolsRef.current &&
+        !orderToolsRef.current.contains(e.target as Node)
+      ) {
+        setIsOrderToolsOpen(false);
+      }
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  const handlePickingCsvDownload = async (
+    kind:
+      | "invoices"
+      | "labels"
+      | "combined"
+      | "combo-invoices"
+      | "combo-labels"
+      | "combo-combined"
+  ) => {
+    setIsPickingCsvOpen(false);
+    const pickingOrders = orders.filter((o) => o.status === "PICKING");
+    const selectedOrAll =
+      selectedRows.length > 0
+        ? pickingOrders.filter((o) => selectedRows.includes(o.id))
+        : pickingOrders;
+
+    const isCombo = kind.startsWith("combo-");
+    const targetOrders = selectedOrAll.filter((o) =>
+      isCombo ? (Number(o.quantity) || 1) > 1 : (Number(o.quantity) || 1) <= 1
+    );
+
+    if (targetOrders.length === 0) {
+      toast.info(
+        isCombo
+          ? "No combo In Picking orders available to download CSV."
+          : "No single-qty In Picking orders available to download CSV."
+      );
+      return;
+    }
+
+    let docMap = new Map<string, Awaited<ReturnType<typeof myntraOrderService.fetchDocuments>>["orders"][number]>();
+    try {
+      setIsDownloadingPicking(true);
+      const res = await myntraOrderService.fetchDocuments(
+        targetOrders.map((o) => o.orderId)
+      );
+      for (const d of res?.orders || []) {
+        if (d.sellerOrderId) docMap.set(d.sellerOrderId, d);
+      }
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Failed to fetch Myntra documents for CSV."
+      );
+      return;
+    } finally {
+      setIsDownloadingPicking(false);
+    }
+
+    const docs = Array.from(docMap.values());
+    const hasAnyDoc = docs.some((d) =>
+      kind.includes("combined")
+        ? Boolean(d.invoiceDocument || d.shippingLabelDocument)
+        : kind.includes("labels")
+          ? Boolean(d.shippingLabelDocument)
+          : Boolean(d.invoiceDocument)
+    );
+
+    if (!hasAnyDoc) {
+      toast.error("No Myntra documents were returned for CSV export.");
+      return;
+    }
+
+    const escCsv = (val: unknown) => {
+      const str = String(val ?? "");
+      return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+    };
+
+    const docTypeLabel = kind.includes("combined")
+      ? "Combined Invoice + Label"
+      : kind.includes("labels")
+        ? "Labels"
+        : "Invoice";
+
+    const headers = [
+      "Order ID",
+      "SKU",
+      "Ordered On",
+      "On Hold",
+      "Quantity",
+      "Process Start Time",
+      "Store",
+      "Packet ID",
+      "Tracking No.",
+      "TagLoop",
+      "Document Type",
+      "Myntra Invoice Data",
+      "Myntra Label Data",
+    ];
+
+    const stringifyDoc = (
+      doc?: { contentType?: string; base64?: string | null; json?: unknown; text?: string } | null
+    ) => {
+      if (!doc) return "";
+      if (doc.json) return JSON.stringify(doc.json);
+      if (doc.text) return doc.text;
+      if (doc.base64) return `PDF (${doc.contentType || "application/pdf"})`;
+      return "";
+    };
+
+    const rows = targetOrders.map((o) => {
+      const fetched = docMap.get(o.orderId);
+      const includeInv = !kind.includes("labels") || kind.includes("combined");
+      const includeLbl = kind.includes("labels") || kind.includes("combined");
+      return [
+        o.orderId,
+        o.sku || "",
+        o.orderedOn,
+        o.onHold ? "Yes" : "No",
+        o.quantity,
+        o.processStartTime,
+        o.store,
+        fetched?.packetId || o.packetId || "",
+        fetched?.trackingNumber || o.trackingNumber || "",
+        fetched?.assignedTag || o.assignedTag || "",
+        docTypeLabel,
+        includeInv ? stringifyDoc(fetched?.invoiceDocument) : "",
+        includeLbl ? stringifyDoc(fetched?.shippingLabelDocument) : "",
+      ]
+        .map(escCsv)
+        .join(",");
+    });
+
+    const fileMap: Record<typeof kind, string> = {
+      invoices: "Myntra_Invoices",
+      labels: "Myntra_Labels",
+      combined: "Myntra_Invoice_Label",
+      "combo-invoices": "Myntra_Combo_Invoices",
+      "combo-labels": "Myntra_Combo_Labels",
+      "combo-combined": "Myntra_Combo_Invoice_Label",
+    };
+
+    const csv = [headers.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${fileMap[kind]}_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast.success(
+      `Downloaded ${docTypeLabel} CSV for ${targetOrders.length} order(s).`
+    );
+  };
 
   const handlePickingDownload = async (
     kind:
@@ -71,11 +250,11 @@ const Order = () => {
       | "combo-combined"
   ) => {
     setIsPickingDownloadOpen(false);
-    const dispatchOrders = orders.filter((o) => o.status === "DISPATCH");
+    const pickingOrders = orders.filter((o) => o.status === "PICKING");
     const selectedOrAll =
       selectedRows.length > 0
-        ? dispatchOrders.filter((o) => selectedRows.includes(o.id))
-        : dispatchOrders;
+        ? pickingOrders.filter((o) => selectedRows.includes(o.id))
+        : pickingOrders;
 
     const isCombo = kind.startsWith("combo-");
     const targetOrders = selectedOrAll.filter((o) =>
@@ -85,8 +264,8 @@ const Order = () => {
     if (targetOrders.length === 0) {
       toast.info(
         isCombo
-          ? "No combo Dispatch orders available to download."
-          : "No single-qty Dispatch orders available to download."
+          ? "No combo In Picking orders available to download."
+          : "No single-qty In Picking orders available to download."
       );
       return;
     }
@@ -136,8 +315,10 @@ const Order = () => {
       if (Array.isArray(res?.orders)) {
         setOrders(res.orders.map((item, idx) => mapMyntraApiOrderToUi(item, idx)));
       }
-    } catch {
-      // Keep current orders if request fails
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error ? err.message : "Failed to load Myntra orders."
+      );
     }
   }, []);
 
@@ -155,16 +336,18 @@ const Order = () => {
     };
   }, [loadLiveMyntraOrders]);
 
-  // Filtered orders matching original logic: Search by Order ID, Status, and Picking Qty Type
+  // Filtered orders: Search by Order ID or Packet ID, Status, and Picking Qty Type
   const filteredOrders = useMemo(() => {
+    const q = search.trim().toLowerCase();
     return orders.filter((order) => {
-      const matchSearch = order.orderId
-        .toLowerCase()
-        .includes(search.toLowerCase());
+      const matchSearch =
+        !q ||
+        order.orderId.toLowerCase().includes(q) ||
+        (order.packetId || "").toLowerCase().includes(q);
       const matchStatus = order.status === status;
       if (!matchSearch || !matchStatus) return false;
 
-      if ((status === "PICKING" || status === "DISPATCH") && pickingOrderType !== "ALL") {
+      if (status === "PICKING" && pickingOrderType !== "ALL") {
         const qty = Number(order.quantity) || 1;
         return pickingOrderType === "COMBO" ? qty > 1 : qty <= 1;
       }
@@ -189,18 +372,32 @@ const Order = () => {
       OPEN: orders.filter((o) => o.status === "OPEN").length,
       PRIORITY: orders.filter((o) => o.status === "PRIORITY").length,
       PICKING: orders.filter((o) => o.status === "PICKING").length,
-      DISPATCH: orders.filter((o) => o.status === "DISPATCH").length,
       TRANSIT: orders.filter((o) => o.status === "TRANSIT").length,
     }),
     [orders]
   );
 
-  const selectedPickingOrders = useMemo(
-    () =>
-      orders.filter(
-        (order) => selectedRows.includes(order.id) && order.status === "PICKING"
-      ),
-    [orders, selectedRows]
+  const cancelledOrders = useMemo(() => {
+    const dbCancelled = orders.filter((o) => o.status === "CANCELLED");
+    const byId = new Map<string, OrderType>();
+    for (const o of [...cancelApiOrders, ...dbCancelled]) {
+      if (o.orderId) byId.set(o.orderId, o);
+    }
+    const merged = Array.from(byId.values());
+    const q = cancelSearch.trim().toLowerCase();
+    if (!q) return merged;
+    return merged.filter(
+      (o) =>
+        o.orderId.toLowerCase().includes(q) ||
+        o.sku.toLowerCase().includes(q) ||
+        o.store.toLowerCase().includes(q) ||
+        (o.packetId || "").toLowerCase().includes(q)
+    );
+  }, [orders, cancelApiOrders, cancelSearch]);
+
+  const nonCancelledOrdersCount = useMemo(
+    () => orders.filter((o) => o.status !== "CANCELLED").length,
+    [orders]
   );
 
   const confirmStageTransition = async ({
@@ -258,56 +455,16 @@ const Order = () => {
     return Boolean(result.isConfirmed);
   };
 
-  const moveToPicking = async () => {
+  const moveToPicking = () => {
     if (!selectedRows.length) return;
-    const targetOrderIds = orders
-      .filter(
-        (order) =>
-          selectedRows.includes(order.id) &&
-          (order.status === "OPEN" || order.status === "PRIORITY")
-      )
-      .map((order) => order.orderId);
+    const acceptedOrders = orders.filter(
+      (order) =>
+        selectedRows.includes(order.id) &&
+        (order.status === "OPEN" || order.status === "PRIORITY")
+    );
+    if (acceptedOrders.length === 0) return;
 
-    if (targetOrderIds.length === 0) return;
-
-    const confirmed = await confirmStageTransition({
-      title: "Accept & Move to In Picking?",
-      text: `Are you sure you want to accept and move ${targetOrderIds.length} selected order(s) to In Picking?`,
-      confirmText: "Yes, Accept & Move",
-    });
-    if (!confirmed) return;
-
-    try {
-      await myntraOrderService.updateOrdersStatus(targetOrderIds, "PICKING");
-      setOrders((prev) =>
-        prev.map((order) =>
-          selectedRows.includes(order.id) &&
-          (order.status === "OPEN" || order.status === "PRIORITY")
-            ? { ...order, status: "PICKING", onHold: false }
-            : order
-        )
-      );
-      toast.success(`Accepted & moved ${targetOrderIds.length} order(s) to In Picking`);
-      setSelectedRows([]);
-    } catch (err: unknown) {
-      toast.error(
-        err instanceof Error
-          ? err.message
-          : "Myntra API rejected Move to Picking."
-      );
-    }
-  };
-
-  const moveToDispatch = async () => {
-    if (selectedPickingOrders.length === 0) return;
-
-    const confirmed = await confirmStageTransition({
-      title: "Move to Dispatch?",
-      text: `Are you sure you want to proceed with ${selectedPickingOrders.length} selected order(s) to Dispatch?`,
-      confirmText: "Yes, Move to Dispatch",
-    });
-    if (!confirmed) return;
-
+    setPendingDispatchOrders(acceptedOrders);
     setIsProcessModalOpen(true);
   };
 
@@ -338,7 +495,7 @@ const Order = () => {
 
     const targetOrderIds = orders
       .filter(
-        (order) => selectedRows.includes(order.id) && order.status === "DISPATCH"
+        (order) => selectedRows.includes(order.id) && order.status === "PICKING"
       )
       .map((order) => order.orderId);
 
@@ -355,7 +512,7 @@ const Order = () => {
       await myntraOrderService.updateOrdersStatus(targetOrderIds, "TRANSIT");
       setOrders((prev) =>
         prev.map((order) =>
-          selectedRows.includes(order.id) && order.status === "DISPATCH"
+          selectedRows.includes(order.id) && order.status === "PICKING"
             ? { ...order, status: "TRANSIT" }
             : order
         )
@@ -390,7 +547,7 @@ const Order = () => {
         const details = resultMap.get(order.orderId);
         return {
           ...order,
-          status: "DISPATCH",
+          status: "PICKING",
           packetId: details?.packetId || order.packetId || null,
           trackingNumber: details?.trackingNumber || order.trackingNumber || null,
           assignedTag: details?.assignedTag || order.assignedTag || null,
@@ -398,6 +555,177 @@ const Order = () => {
       })
     );
     setSelectedRows([]);
+  };
+
+  const handleFetchBySearch = async () => {
+    const clean = search.trim();
+    if (!clean) return;
+    try {
+      setIsFetchingBySearch(true);
+      const looksLikePacket = /^pkt[-_]?/i.test(clean);
+      if (looksLikePacket) {
+        try {
+          await myntraOrderService.fetchOrderByPacketId(clean);
+          toast.success(`Fetched Packet ${clean} from Myntra.`);
+        } catch {
+          await myntraOrderService.fetchOrderById(clean);
+          toast.success(`Fetched Order ${clean} from Myntra.`);
+        }
+      } else {
+        try {
+          await myntraOrderService.fetchOrderById(clean);
+          toast.success(`Fetched Order ${clean} from Myntra.`);
+        } catch {
+          await myntraOrderService.fetchOrderByPacketId(clean);
+          toast.success(`Fetched Packet ${clean} from Myntra.`);
+        }
+      }
+      await loadLiveMyntraOrders();
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : `Could not find Order or Packet "${clean}" on Myntra.`
+      );
+    } finally {
+      setIsFetchingBySearch(false);
+    }
+  };
+
+  const handleSyncOrderList = async () => {
+    setIsOrderToolsOpen(false);
+    try {
+      setIsSyncingOrderList(true);
+      await myntraOrderService.getOrderList().catch(() => null);
+      await loadLiveMyntraOrders();
+      toast.success("Refreshed live orders from Myntra.");
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error ? err.message : "Failed to sync Myntra orders."
+      );
+    } finally {
+      setIsSyncingOrderList(false);
+    }
+  };
+
+  const handleRejectOrder = async (order: OrderType) => {
+    const confirmed = await confirmStageTransition({
+      title: `Reject Order ${order.orderId}?`,
+      text: "This will send a Reject request to Myntra Partner API for this order.",
+      confirmText: "Yes, Reject Order",
+    });
+    if (!confirmed) return;
+
+    try {
+      const orderLineEntries = (order.orderLineIds || [])
+        .map((line) => line.orderLineId ?? line.id)
+        .filter((id): id is string | number => id !== undefined && id !== null)
+        .map((orderLineId) => ({
+          orderLineId,
+          rejectionReasonId: 3,
+        }));
+
+      await myntraOrderService.rejectOrder(order.orderId, {
+        warehouse: order.store || "WH1",
+        orderLineEntries,
+      });
+      toast.success(`Rejected order ${order.orderId} on Myntra.`);
+      await loadLiveMyntraOrders();
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error ? err.message : "Failed to reject Myntra order."
+      );
+    }
+  };
+
+  const loadCancelledFromApi = useCallback(async () => {
+    try {
+      setIsLoadingCancelled(true);
+      const listRes = await myntraOrderService
+        .getOrderList({ statusCode: "CANCELLED" })
+        .catch(() => null);
+
+      const mapped: OrderType[] = [];
+      if (listRes) {
+        const raw = listRes as Record<string, unknown>;
+        const arr = Array.isArray(raw)
+          ? raw
+          : Array.isArray(raw.orders)
+            ? raw.orders
+            : Array.isArray((raw.data as Record<string, unknown>)?.orders)
+              ? ((raw.data as Record<string, unknown>).orders as unknown[])
+              : [];
+        arr.forEach((entry, idx) => {
+          if (!entry || typeof entry !== "object") return;
+          const obj = entry as Record<string, unknown>;
+          const rawStatus = String(
+            obj.status || obj.orderStatus || obj.status_code || ""
+          )
+            .trim()
+            .toUpperCase();
+          if (
+            rawStatus &&
+            rawStatus !== "CANCELLED" &&
+            rawStatus !== "CANCELED" &&
+            rawStatus !== "CL"
+          ) {
+            return;
+          }
+          const orderId = String(obj.sellerOrderId || obj.orderId || "").trim();
+          if (!orderId) return;
+          mapped.push({
+            id: 10000 + idx,
+            orderId,
+            sku: String(obj.sku || obj.skuCode || "—"),
+            orderedOn: String(obj.orderedOn || obj.createdAt || "—"),
+            onHold: false,
+            items: Number(obj.itemsCount || 1),
+            quantity: Number(obj.quantity || 1),
+            processStartTime: "—",
+            store: String(obj.warehouse || obj.storeCode || "—"),
+            status: "CANCELLED",
+            packetId: obj.packetId ? String(obj.packetId) : null,
+            trackingNumber: obj.trackingNumber ? String(obj.trackingNumber) : null,
+          });
+        });
+      } else {
+        const liveCancelled = await myntraOrderService.getOrders({
+          status: "CANCELLED",
+          limit: 100,
+        });
+        if (Array.isArray(liveCancelled?.orders)) {
+          liveCancelled.orders.forEach((item, idx) => {
+            mapped.push(mapMyntraApiOrderToUi(item, idx));
+          });
+        }
+      }
+
+      setCancelApiOrders(mapped);
+    } catch (err: unknown) {
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Failed to fetch cancelled orders from Myntra."
+      );
+      setCancelApiOrders([]);
+    } finally {
+      setIsLoadingCancelled(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (activeSection === "CANCEL") {
+      loadCancelledFromApi();
+    }
+  }, [activeSection, loadCancelledFromApi]);
+
+  const handleViewPacketDetails = (order: OrderType) => {
+    if (!order.packetId) {
+      toast.info("No Packet ID available for this order.");
+      return;
+    }
+    setActivePacketId(order.packetId);
+    setToolsMode("packetDetails");
   };
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -523,10 +851,65 @@ const Order = () => {
               </div>
             </div>
 
-            {/* Quick Action Buttons in Header when rows are selected (or Download dropdown on DISPATCH) */}
-            {(selectedRows.length > 0 || (status === "DISPATCH" && counts.DISPATCH > 0)) && (
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 self-stretch md:self-center">
-                {(status === "OPEN" || status === "PRIORITY") && selectedRows.length > 0 && (
+            {/* Quick Action Buttons & Order Tools in Header */}
+            {activeSection === "ORDERS" && (
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 self-stretch md:self-center">
+              {status === "OPEN" && (
+                <div ref={orderToolsRef} className="relative w-full sm:w-auto">
+                <button
+                  type="button"
+                  disabled={isSyncingOrderList}
+                  onClick={() => setIsOrderToolsOpen((prev) => !prev)}
+                  className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F5] dark:bg-white/[0.04] px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white transition-all hover:border-[#E8C16D] cursor-pointer disabled:opacity-50"
+                >
+                  {isSyncingOrderList ? (
+                    <Loader2 className="h-4 w-4 animate-spin text-[#B88728] dark:text-[#E8C16D]" />
+                  ) : (
+                    <RefreshCw className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                  )}
+                  <span>Myntra API</span>
+                  <ChevronDown className="h-4 w-4" />
+                </button>
+
+                {isOrderToolsOpen && (
+                  <div className="absolute right-0 mt-2 w-60 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] p-1.5 shadow-xl z-50">
+                    <button
+                      type="button"
+                      onClick={handleSyncOrderList}
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                    >
+                      <RefreshCw className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                      <span>Pull Myntra Order List</span>
+                    </button>
+                    <div className="my-1 border-t border-[#E7E0D2] dark:border-white/[0.08]" />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsOrderToolsOpen(false);
+                        setToolsMode("createMock");
+                      }}
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                    >
+                      <PackagePlus className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                      <span>Create Mock Order</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsOrderToolsOpen(false);
+                        setToolsMode("mockEvent");
+                      }}
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                    >
+                      <RefreshCw className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                      <span>Mock Lifecycle Event</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+              )}
+
+              {(status === "OPEN" || status === "PRIORITY") && selectedRows.length > 0 && (
                   <button
                     type="button"
                     onClick={moveToPicking}
@@ -540,17 +923,6 @@ const Order = () => {
                 {status === "PICKING" && selectedRows.length > 0 && (
                   <button
                     type="button"
-                    onClick={moveToDispatch}
-                    className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer"
-                  >
-                    <ArrowRight className="h-4 w-4" />
-                    <span>Move to Dispatch ({selectedRows.length})</span>
-                  </button>
-                )}
-
-                {status === "DISPATCH" && selectedRows.length > 0 && (
-                  <button
-                    type="button"
                     onClick={moveToTransit}
                     className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer"
                   >
@@ -559,12 +931,16 @@ const Order = () => {
                   </button>
                 )}
 
-                {status === "DISPATCH" && counts.DISPATCH > 0 && (
-                  <div ref={pickingDownloadRef} className="relative w-full sm:w-auto">
+                {status === "PICKING" && counts.PICKING > 0 && (
+                  <>
+                    <div ref={pickingDownloadRef} className="relative w-full sm:w-auto">
                     <button
                       type="button"
                       disabled={isDownloadingPicking}
-                      onClick={() => setIsPickingDownloadOpen((prev) => !prev)}
+                      onClick={() => {
+                        setIsPickingCsvOpen(false);
+                        setIsPickingDownloadOpen((prev) => !prev);
+                      }}
                       className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer disabled:opacity-50"
                     >
                       {isDownloadingPicking ? (
@@ -573,7 +949,7 @@ const Order = () => {
                         <Download className="h-4 w-4" />
                       )}
                       <span>
-                        Download
+                        Download PDF
                         {selectedRows.length > 0 ? ` (${selectedRows.length})` : ""}
                       </span>
                       <ChevronDown className="h-4 w-4" />
@@ -636,14 +1012,127 @@ const Order = () => {
                         </button>
                       </div>
                     )}
-                  </div>
+                    </div>
+
+                    <div ref={pickingCsvRef} className="relative w-full sm:w-auto">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsPickingDownloadOpen(false);
+                          setIsPickingCsvOpen((prev) => !prev);
+                        }}
+                        className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer"
+                      >
+                        <Download className="h-4 w-4" />
+                        <span>
+                          Download CSV
+                          {selectedRows.length > 0 ? ` (${selectedRows.length})` : ""}
+                        </span>
+                        <ChevronDown className="h-4 w-4" />
+                      </button>
+
+                      {isPickingCsvOpen && (
+                        <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] p-1.5 shadow-xl z-50">
+                          <button
+                            type="button"
+                            onClick={() => handlePickingCsvDownload("invoices")}
+                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                          >
+                            <FileText className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                            <span>Invoice</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handlePickingCsvDownload("labels")}
+                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                          >
+                            <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                            <span>Labels</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handlePickingCsvDownload("combined")}
+                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                          >
+                            <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                            <span>Combined Invoice + Label</span>
+                          </button>
+
+                          <div className="my-1.5 border-t border-[#E7E0D2] dark:border-white/[0.08]" />
+                          <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            Combo Orders
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => handlePickingCsvDownload("combo-invoices")}
+                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                          >
+                            <FileText className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                            <span>Combo Invoice</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handlePickingCsvDownload("combo-labels")}
+                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                          >
+                            <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                            <span>Combo Labels</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handlePickingCsvDownload("combo-combined")}
+                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                          >
+                            <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                            <span>Combo Invoice + Label</span>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </>
                 )}
-              </div>
+            </div>
             )}
+          </div>
+
+          {/* Header Navigation Tabs: Orders | Returns | Cancel */}
+          <div className="mt-4 pt-4 border-t border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center gap-2">
+            {(
+              [
+                { key: "ORDERS", label: "Orders", count: nonCancelledOrdersCount },
+                { key: "RETURNS", label: "Returns", count: 0 },
+                { key: "CANCEL", label: "Cancel", count: cancelledOrders.length },
+              ] as const
+            ).map((tab) => {
+              const isActive = activeSection === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setActiveSection(tab.key)}
+                  className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-[#E8C16D] text-[#0A0E1A] shadow-xs"
+                      : "border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F5] dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 hover:border-[#E8C16D]"
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                      isActive
+                        ? "bg-[#0A0E1A]/10 text-[#0A0E1A]"
+                        : "bg-slate-200/70 dark:bg-white/[0.08] text-slate-700 dark:text-slate-300"
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Lower Section (Shown in user's image): Stage Cards, Toolbar & Order Table */}
+        {activeSection === "ORDERS" && (
         <div
           ref={lowerSectionRef}
           style={{
@@ -659,11 +1148,14 @@ const Order = () => {
                 setSearch(value);
                 setPage(1);
               }}
+              onFetchBySearch={handleFetchBySearch}
+              isFetchingBySearch={isFetchingBySearch}
               status={status}
               onStatusChange={(value) => {
                 setStatus(value);
                 setSelectedRows([]);
                 setPickingOrderType("ALL");
+                setIsOrderToolsOpen(false);
                 setPage(1);
               }}
               pickingOrderType={pickingOrderType}
@@ -676,7 +1168,6 @@ const Order = () => {
               selectedRows={selectedRows}
               onMoveToPicking={moveToPicking}
               onGeneratePicklist={handleGeneratePicklist}
-              onMoveToDispatch={moveToDispatch}
               onProcess={moveToTransit}
             />
           </div>
@@ -708,13 +1199,65 @@ const Order = () => {
             }
           />
         </div>
+        )}
+
+        {activeSection === "RETURNS" && (
+          <div className="rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-8 sm:p-12 text-center shadow-sm">
+            <h2 className="text-base sm:text-lg font-bold text-[#0A0E1A] dark:text-white">
+              Myntra Returns
+            </h2>
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              No return API calls are wired here yet.
+            </p>
+          </div>
+        )}
+
+        {activeSection === "CANCEL" && (
+          <div className="space-y-4 sm:space-y-5">
+            <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex items-center justify-between gap-3">
+              <SearchBar
+                value={cancelSearch}
+                onChange={setCancelSearch}
+                placeholder="Search cancelled orders by Order ID, SKU, Store, Packet ID..."
+                ariaLabel="Search Cancelled Orders"
+                className="w-full md:max-w-md"
+              />
+              {isLoadingCancelled && (
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+                  <Loader2 className="h-4 w-4 animate-spin text-[#B88728] dark:text-[#E8C16D]" />
+                  <span>Fetching from Myntra...</span>
+                </div>
+              )}
+            </div>
+
+            <OrderTable
+              orders={cancelledOrders}
+              status="CANCELLED"
+              selectedRows={[]}
+              onSelectionChange={() => {}}
+            />
+          </div>
+        )}
       </div>
 
       <ProcessPickingModal
         open={isProcessModalOpen}
-        selectedOrders={selectedPickingOrders}
-        onClose={() => setIsProcessModalOpen(false)}
+        selectedOrders={pendingDispatchOrders}
+        onClose={() => {
+          setIsProcessModalOpen(false);
+          setPendingDispatchOrders([]);
+        }}
         onProcessed={handleDispatchProcessed}
+      />
+
+      <OrderToolsModal
+        mode={toolsMode}
+        packetId={activePacketId}
+        onClose={() => {
+          setToolsMode(null);
+          setActivePacketId(null);
+        }}
+        onSuccess={loadLiveMyntraOrders}
       />
     </DashboardLayout>
   );

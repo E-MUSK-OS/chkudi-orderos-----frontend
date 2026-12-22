@@ -6,26 +6,28 @@ import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import {
   ArrowRight,
   Layers,
+  Loader2,
   Printer,
-  PackageCheck,
   PackageOpen,
   AlertCircle,
   Boxes,
+  Search,
   Truck,
 } from "lucide-react";
 
 interface Props {
   search: string;
   onSearch: (value: string) => void;
+  onFetchBySearch?: () => void;
+  isFetchingBySearch?: boolean;
 
-  status: "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT";
-  onStatusChange: (status: "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT") => void;
+  status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT";
+  onStatusChange: (status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT") => void;
 
   counts: {
     OPEN: number;
     PRIORITY: number;
     PICKING: number;
-    DISPATCH: number;
     TRANSIT: number;
   };
   selectedRows: number[];
@@ -33,13 +35,14 @@ interface Props {
   onPickingOrderTypeChange?: (value: "ALL" | "SINGLE" | "COMBO") => void;
   onMoveToPicking: () => void;
   onGeneratePicklist: () => void;
-  onMoveToDispatch?: () => void;
   onProcess?: () => void;
 }
 
 const Toolbar = ({
   search,
   onSearch,
+  onFetchBySearch,
+  isFetchingBySearch,
   status,
   onStatusChange,
   counts,
@@ -48,7 +51,6 @@ const Toolbar = ({
   onPickingOrderTypeChange,
   onMoveToPicking,
   onGeneratePicklist,
-  onMoveToDispatch,
   onProcess,
 }: Props) => {
   const statusCards = [
@@ -89,18 +91,6 @@ const Toolbar = ({
         "border-purple-200 dark:border-purple-900/40 bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300",
     },
     {
-      key: "DISPATCH" as const,
-      label: "Dispatch",
-      count: counts.DISPATCH,
-      icon: <PackageCheck className="h-4 w-4" />,
-      badge: "Dispatch",
-      hoverBorder: "hover:border-indigo-300 dark:hover:border-indigo-500/50",
-      iconStyle:
-        "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border-indigo-200/60 dark:border-indigo-900/40",
-      badgeStyle:
-        "border-indigo-200 dark:border-indigo-900/40 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300",
-    },
-    {
       key: "TRANSIT" as const,
       label: "In Transit",
       count: counts.TRANSIT,
@@ -117,7 +107,7 @@ const Toolbar = ({
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Status Stage Cards matching VMS Dashboard */}
-      <div className="grid grid-cols-1 min-[425px]:grid-cols-2 gap-3 md:gap-4 xl:grid-cols-5">
+      <div className="grid grid-cols-1 min-[425px]:grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
         {statusCards.map((card) => {
           const isActive = status === card.key;
           return (
@@ -159,17 +149,40 @@ const Toolbar = ({
 
       {/* Searchbar & Stage Actions */}
       <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4">
-        {/* Left side: Search input + Picking Qty Type filter */}
+        {/* Left side: Search input + Fetch by Order/Packet ID + Picking Qty Type filter */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1 min-w-0">
-          <SearchBar
-            value={search}
-            onChange={onSearch}
-            placeholder="Search Order ID..."
-            ariaLabel="Search Order ID"
-            className="w-full min-w-0 md:max-w-md flex-initial"
-          />
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (search.trim() && onFetchBySearch) onFetchBySearch();
+            }}
+            className="flex items-center gap-2 w-full min-w-0 md:max-w-lg flex-initial"
+          >
+            <SearchBar
+              value={search}
+              onChange={onSearch}
+              placeholder="Search or fetch Order ID / Packet ID..."
+              ariaLabel="Search or fetch Order ID or Packet ID"
+              className="w-full min-w-0 flex-1"
+            />
+            {onFetchBySearch && search.trim().length > 0 && (
+              <button
+                type="submit"
+                disabled={isFetchingBySearch}
+                title="Fetch Order or Packet ID from Myntra"
+                className="inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] px-3.5 text-xs font-bold text-[#0A0E1A] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] transition cursor-pointer disabled:opacity-50 shrink-0"
+              >
+                {isFetchingBySearch ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Search className="h-3.5 w-3.5" />
+                )}
+                <span>Fetch</span>
+              </button>
+            )}
+          </form>
 
-          {(status === "PICKING" || status === "DISPATCH") && onPickingOrderTypeChange && (
+          {status === "PICKING" && onPickingOrderTypeChange && (
             <ThemeSelectDropdown
               value={pickingOrderType}
               onChange={(val) =>
@@ -223,25 +236,13 @@ const Toolbar = ({
               <button
                 type="button"
                 disabled={selectedRows.length === 0}
-                onClick={onMoveToDispatch || (() => {})}
+                onClick={onProcess || (() => {})}
                 className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
               >
                 <ArrowRight className="h-4 w-4" />
-                <span>Move to Dispatch ({selectedRows.length})</span>
+                <span>Move to Transit ({selectedRows.length})</span>
               </button>
             </div>
-          )}
-
-          {status === "DISPATCH" && (
-            <button
-              type="button"
-              disabled={selectedRows.length === 0}
-              onClick={onProcess || (() => {})}
-              className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
-            >
-              <ArrowRight className="h-4 w-4" />
-              <span>Move to Transit ({selectedRows.length})</span>
-            </button>
           )}
         </div>
       </div>
