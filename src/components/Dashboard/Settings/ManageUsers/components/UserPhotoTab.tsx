@@ -212,18 +212,26 @@ export default function UserPhotoTab({
 
   const filteredPermissions = React.useMemo(() => {
     const query = permSearch.toLowerCase().trim();
-    if (!query) return permissions;
-    return permissions.filter((permission) => {
-      const subPath = (permission.path || "")
-        .replace(/^\/dashboard\/?/, "")
-        .toLowerCase();
-      return (
-        permission.name?.toLowerCase().includes(query) ||
-        permission.description?.toLowerCase().includes(query) ||
-        permission.id?.toLowerCase().includes(query) ||
-        subPath.includes(query)
-      );
-    });
+    const base = !query
+      ? permissions
+      : permissions.filter((permission) => {
+          const subPath = (permission.path || "")
+            .replace(/^\/dashboard\/?/, "")
+            .toLowerCase();
+          return (
+            permission.name?.toLowerCase().includes(query) ||
+            permission.description?.toLowerCase().includes(query) ||
+            permission.id?.toLowerCase().includes(query) ||
+            subPath.includes(query)
+          );
+        });
+    const grantScore = (p: (typeof permissions)[number]) =>
+      p.create && p.read && p.update && p.delete
+        ? 2
+        : p.create || p.read || p.update || p.delete
+          ? 1
+          : 0;
+    return [...base].sort((a, b) => grantScore(b) - grantScore(a));
   }, [permissions, permSearch]);
   const totalPermPages = Math.ceil(filteredPermissions.length / permPageSize) || 1;
   const paginatedPermissions = filteredPermissions.slice(

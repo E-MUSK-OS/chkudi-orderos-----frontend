@@ -143,18 +143,26 @@ export default function UserProfileDetailView({ userId }: Props) {
 
   const filteredPermissions = React.useMemo(() => {
     const q = permSearch.toLowerCase().trim();
-    if (!q) return permissions;
-    return permissions.filter((p) => {
-      const subPath = (p.path || "")
-        .replace(/^\/dashboard\/?/, "")
-        .toLowerCase();
-      return (
-        p.name?.toLowerCase().includes(q) ||
-        p.description?.toLowerCase().includes(q) ||
-        p.id?.toLowerCase().includes(q) ||
-        subPath.includes(q)
-      );
-    });
+    const base = !q
+      ? permissions
+      : permissions.filter((p) => {
+          const subPath = (p.path || "")
+            .replace(/^\/dashboard\/?/, "")
+            .toLowerCase();
+          return (
+            p.name?.toLowerCase().includes(q) ||
+            p.description?.toLowerCase().includes(q) ||
+            p.id?.toLowerCase().includes(q) ||
+            subPath.includes(q)
+          );
+        });
+    const grantScore = (p: (typeof permissions)[number]) =>
+      p.create && p.read && p.update && p.delete
+        ? 2
+        : p.create || p.read || p.update || p.delete
+          ? 1
+          : 0;
+    return [...base].sort((a, b) => grantScore(b) - grantScore(a));
   }, [permissions, permSearch]);
 
   useEffect(() => {
