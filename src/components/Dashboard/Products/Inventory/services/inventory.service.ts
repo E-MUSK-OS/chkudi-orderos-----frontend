@@ -452,3 +452,79 @@ export const upsertMyntraWarehouseSkus = async (
     token,
   );
 };
+
+export const getStockVariationThreshold = async (
+  token: string,
+): Promise<number> => {
+  const res = await api.get<{
+    success: boolean;
+    data: { stockVariationThreshold: number };
+  }>("/inventories/variation-threshold", token);
+  return Number(res.data?.stockVariationThreshold ?? 0);
+};
+
+export const updateStockVariationThreshold = async (
+  stockVariationThreshold: number,
+  token: string,
+): Promise<number> => {
+  const res = await api.patch<{
+    success: boolean;
+    data: { stockVariationThreshold: number };
+  }>("/inventories/variation-threshold", { stockVariationThreshold }, token);
+  return Number(res.data?.stockVariationThreshold ?? 0);
+};
+
+export type StockVariationApproval = {
+  id: string;
+  ownerId: string;
+  inventoryId: string;
+  productVariantId: string;
+  warehouseId: string;
+  requestedByUserId: string;
+  requestedByName: string;
+  sku: string | null;
+  masterSku: string | null;
+  productName: string | null;
+  warehouseName: string | null;
+  sheetStock: number;
+  previousStock: number;
+  requestedStock: number;
+  difference: number;
+  variationThreshold: number;
+  reason: string | null;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export const getPendingVariationApprovals = async (
+  token: string,
+): Promise<StockVariationApproval[]> => {
+  const res = await api.get<{
+    success: boolean;
+    data: StockVariationApproval[];
+  }>("/inventories/variation-approvals", token);
+  return Array.isArray(res.data) ? res.data : [];
+};
+
+export const approveVariationApproval = async (
+  approvalId: string,
+  token: string,
+): Promise<{ success: boolean; message?: string }> => {
+  return api.post<{ success: boolean; message?: string }>(
+    `/inventories/variation-approvals/${approvalId}/approve`,
+    {},
+    token,
+  );
+};
+
+export const rejectVariationApproval = async (
+  approvalId: string,
+  token: string,
+): Promise<{ success: boolean; message?: string }> => {
+  return api.post<{ success: boolean; message?: string }>(
+    `/inventories/variation-approvals/${approvalId}/reject`,
+    {},
+    token,
+  );
+};

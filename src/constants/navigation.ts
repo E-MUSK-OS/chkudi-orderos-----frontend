@@ -1293,6 +1293,12 @@ export const navItems: NavItem[] = [
         defaultTimeAgo: "Just now",
       },
       {
+        label: "Variation Approvals",
+        icon: CheckCircle,
+        href: "/dashboard/settings/variation-approvals",
+        defaultTimeAgo: "Just now",
+      },
+      {
         label: "Setting Masters",
         icon: SlidersHorizontal,
         href: "/dashboard/settings/setting-masters",

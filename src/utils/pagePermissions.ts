@@ -641,6 +641,8 @@ const PERMISSION_ID_TO_PAGE_SLUG: Record<string, string> = {
   "settings/update-inventory": "settings/update-inventory",
   "/dashboard/settings/update-inventory": "settings/update-inventory",
   settings_update_inventory: "settings/update-inventory",
+  "settings/variation-approvals": "settings/update-inventory",
+  "/dashboard/settings/variation-approvals": "settings/update-inventory",
   "settings/manage-product": "settings/manage-product",
   "settings/manage-product/rack-structure": "settings/manage-product/rack-structure",
   "order-process": "order-process",

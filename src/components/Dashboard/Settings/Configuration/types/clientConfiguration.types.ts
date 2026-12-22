@@ -18,6 +18,7 @@ export interface ClientConfigurationData {
   subscriptionPlan: string;
   hasSeparateInventoryDept: boolean;
   dropdownManagementMode?: DropdownManagementMode;
+  stockVariationThreshold?: number;
   enabledSections: string[];
   enabledRoutes: string[];
   configurationData?: any;

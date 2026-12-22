@@ -873,7 +873,7 @@ export default function UpdateInventoryPage() {
     setUpdatingVariantId(row.variantId);
     try {
       if (delta !== 0 && row.inventoryId) {
-        await adjustInventoryMutation.mutateAsync({
+        const adjustRes = await adjustInventoryMutation.mutateAsync({
           id: row.inventoryId,
           payload: {
             quantity: Math.abs(delta),
@@ -886,7 +886,9 @@ export default function UpdateInventoryPage() {
           delete copy[row.variantId];
           return copy;
         });
-        setStockOverrides((prev) => ({ ...prev, [row.variantId]: targetStock }));
+        if (!(adjustRes as { pendingApproval?: boolean })?.pendingApproval) {
+          setStockOverrides((prev) => ({ ...prev, [row.variantId]: targetStock }));
+        }
       }
       try {
         const res = await recordCountSessionVariant(

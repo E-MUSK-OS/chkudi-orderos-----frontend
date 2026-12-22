@@ -6,6 +6,7 @@ import ClientConfigHeader from "./components/ClientConfigHeader";
 import ClientConfigStatsBanner from "./components/ClientConfigStatsBanner";
 import InventoryDepartmentSwitch from "./components/InventoryDepartmentSwitch";
 import DropdownModeCard from "./components/DropdownModeCard";
+import StockVariationCard from "./components/StockVariationCard";
 import ClientConfigSectionCard from "./components/ClientConfigSectionCard";
 import {
   buildDynamicClientConfigTree,
@@ -26,6 +27,7 @@ export default function ClientConfiguration() {
 
   const [hasSeparateInventoryDept, setHasSeparateInventoryDept] = useState(false);
   const [dropdownManagementMode, setDropdownManagementMode] = useState<DropdownManagementMode>("SETTING_MASTERS");
+  const [stockVariationThreshold, setStockVariationThreshold] = useState<number>(0);
   const [planName, setPlanName] = useState("Enterprise Plus");
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -44,6 +46,18 @@ export default function ClientConfiguration() {
             data.dropdownManagementMode ||
             data.configurationData?.dropdownManagementMode ||
             "SETTING_MASTERS"
+          );
+          setStockVariationThreshold(
+            Math.max(
+              0,
+              Math.floor(
+                Number(
+                  data.stockVariationThreshold ??
+                    data.configurationData?.stockVariationThreshold ??
+                    0
+                ) || 0
+              )
+            )
           );
           setColumns(buildDynamicClientConfigTree(data.configurationData));
         }
@@ -85,6 +99,7 @@ export default function ClientConfiguration() {
     setColumns(buildDynamicClientConfigTree(null));
     setHasSeparateInventoryDept(false);
     setDropdownManagementMode("SETTING_MASTERS");
+    setStockVariationThreshold(0);
     toast.info("Permissions reset to defaults. Click 'Save Permissions' to apply.");
   }, []);
 
@@ -109,6 +124,7 @@ export default function ClientConfiguration() {
         configurationData: {
           ...payload.configurationData,
           dropdownManagementMode,
+          stockVariationThreshold,
         },
       });
 
@@ -137,6 +153,12 @@ export default function ClientConfiguration() {
         <DropdownModeCard
           mode={dropdownManagementMode}
           onChange={setDropdownManagementMode}
+        />
+
+        {/* Stock Count Variation Alert Setting */}
+        <StockVariationCard
+          value={stockVariationThreshold}
+          onChange={setStockVariationThreshold}
         />
 
         {/* 3 Columns Layout */}

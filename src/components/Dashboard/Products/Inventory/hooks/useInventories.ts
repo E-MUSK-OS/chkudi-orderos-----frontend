@@ -145,6 +145,14 @@ export const useAdjustInventory = () => {
         queryKey: inventoryKeys.detail(variables.id),
       });
 
+      if ((response as { pendingApproval?: boolean })?.pendingApproval) {
+        toast.warning(
+          response?.message ||
+            "Stock variation exceeds threshold. Sent for Admin/SuperAdmin approval."
+        );
+        return;
+      }
+
       toast.success(response?.message || "Inventory adjusted successfully");
     },
 

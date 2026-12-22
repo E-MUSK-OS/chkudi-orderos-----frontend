@@ -28,7 +28,8 @@ export function verifyClientActionPermission(endpoint: string, method: string): 
     cleanEndpoint.includes("/me") ||
     cleanEndpoint.startsWith("/profile") ||
     cleanEndpoint.includes("/upload-photo") ||
-    cleanEndpoint.includes("/count-sessions");
+    cleanEndpoint.includes("/count-sessions") ||
+    cleanEndpoint.includes("/variation-approvals");
 
   if (isSafeEndpoint) return true;
 
