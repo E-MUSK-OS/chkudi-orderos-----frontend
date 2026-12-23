@@ -30,6 +30,52 @@ const OrderTable = ({
   const isPicking = status === "PICKING";
   const isTransit = status === "TRANSIT";
   const showDispatchCols = false;
+
+  const pickingGroups = React.useMemo(() => {
+    if (!isPicking) return [];
+    const map = new Map<string, Order[]>();
+    for (const o of orders) {
+      const key = o.picklistId || o.packetId || o.orderId;
+      if (!map.has(key)) map.set(key, []);
+      map.get(key)!.push(o);
+    }
+    return Array.from(map.entries()).map(([picklistId, group]) => {
+      const totalQty = group.reduce(
+        (sum, item) => sum + (Number(item.quantity) || 1),
+        0
+      );
+      const hasSingle = group.some((item) => (Number(item.quantity) || 1) <= 1);
+      const hasMulti = group.some((item) => (Number(item.quantity) || 1) > 1);
+      const typeLabel =
+        hasSingle && hasMulti
+          ? "Single+Multi"
+          : group.length > 1
+            ? "Single+Multi"
+            : hasMulti
+              ? "Multi"
+              : "Single";
+
+      return {
+        picklistId,
+        orders: group,
+        rowIds: group.map((item) => item.id),
+        createdOn: group[0]?.orderedOn || "—",
+        typeLabel,
+        quantitiesToBePacked: totalQty,
+        quantity: totalQty,
+      };
+    });
+  }, [isPicking, orders]);
+
+  const toggleGroup = (rowIds: number[]) => {
+    const allGroupSelected = rowIds.every((id) => selectedRows.includes(id));
+    if (allGroupSelected) {
+      const removeSet = new Set(rowIds);
+      onSelectionChange(selectedRows.filter((id) => !removeSet.has(id)));
+    } else {
+      onSelectionChange(Array.from(new Set([...selectedRows, ...rowIds])));
+    }
+  };
   const allSelected =
     orders.length > 0 && orders.every((order) => selectedRows.includes(order.id));
 
@@ -166,20 +212,20 @@ const OrderTable = ({
 
           <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06] bg-white dark:bg-[#0F1626] text-xs sm:text-sm font-sans">
             {isPicking ? (
-              orders.length === 0 ? (
+              pickingGroups.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">
                     No picking orders match your current search or filter.
                   </td>
                 </tr>
               ) : (
-                orders.map((order) => {
-                  const isSelected = selectedRows.includes(order.id);
-                  const qty = Number(order.quantity) || 1;
-                  const typeLabel = qty > 1 ? "Multi" : "Single";
+                pickingGroups.map((group) => {
+                  const isSelected = group.rowIds.every((id) =>
+                    selectedRows.includes(id)
+                  );
                   return (
                     <tr
-                      key={order.id}
+                      key={group.picklistId}
                       className={`transition ${
                         isSelected
                           ? "bg-[#FFF9EC]/70 dark:bg-[#1A160E]/70 hover:bg-[#FFF9EC]/90 dark:hover:bg-[#1A160E]/90"
@@ -190,7 +236,7 @@ const OrderTable = ({
                         <div className="flex items-center justify-start">
                           <Checkbox
                             checked={isSelected}
-                            onCheckedChange={() => toggleRow(order.id)}
+                            onCheckedChange={() => toggleGroup(group.rowIds)}
                           />
                         </div>
                       </td>
@@ -199,15 +245,15 @@ const OrderTable = ({
                         {onOrderClick ? (
                           <button
                             type="button"
-                            onClick={() => onOrderClick(order)}
+                            onClick={() => onOrderClick(group.orders[0])}
                             className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
-                            title={`View details for ${order.packetId || order.orderId}`}
+                            title={`View details for ${group.picklistId} (${group.orders.length} order(s))`}
                           >
-                            {order.packetId || order.orderId}
+                            {group.picklistId}
                           </button>
                         ) : (
                           <span className="text-slate-900 dark:text-white">
-                            {order.packetId || order.orderId}
+                            {group.picklistId}
                           </span>
                         )}
                       </td>
@@ -217,33 +263,33 @@ const OrderTable = ({
                       </td>
 
                       <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
-                        <span>{order.orderedOn}</span>
+                        <span>{group.createdOn}</span>
                       </td>
 
                       <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
-                        <span>{typeLabel}</span>
+                        <span>{group.typeLabel}</span>
                       </td>
 
                       <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">
-                        <span>{qty}</span>
+                        <span>{group.quantitiesToBePacked}</span>
                       </td>
 
                       <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">
-                        <span>{qty}</span>
+                        <span>{group.quantity}</span>
                       </td>
 
                       <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold whitespace-nowrap">
                         <div className="inline-flex items-center gap-3">
                           <button
                             type="button"
-                            onClick={() => onDownloadPicklistPdf?.([order])}
+                            onClick={() => onDownloadPicklistPdf?.(group.orders)}
                             className="text-xs font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
                           >
                             PDF
                           </button>
                           <button
                             type="button"
-                            onClick={() => onDownloadPicklistCsv?.([order])}
+                            onClick={() => onDownloadPicklistCsv?.(group.orders)}
                             className="text-xs font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
                           >
                             CSV

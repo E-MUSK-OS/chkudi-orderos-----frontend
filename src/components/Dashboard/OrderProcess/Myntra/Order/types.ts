@@ -21,8 +21,10 @@ export interface Order {
 
   status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT" | "CANCELLED";
   tagLoopRequired?: boolean;
+  picklistId?: string | null;
   packetId?: string | null;
   trackingNumber?: string | null;
   assignedTag?: string | null;
   orderLineIds?: MyntraOrderLineEntry[];
+  rawPayload?: Record<string, unknown>;
 }

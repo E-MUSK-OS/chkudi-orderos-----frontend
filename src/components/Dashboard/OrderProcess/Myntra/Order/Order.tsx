@@ -388,7 +388,8 @@ const Order = () => {
       const matchSearch = !q
         ? true
         : status === "PICKING"
-          ? (order.packetId || "").toLowerCase().includes(q) ||
+          ? (order.picklistId || "").toLowerCase().includes(q) ||
+            (order.packetId || "").toLowerCase().includes(q) ||
             order.orderId.toLowerCase().includes(q) ||
             (order.sku || "").toLowerCase().includes(q) ||
             (order.store || "").toLowerCase().includes(q)
@@ -557,12 +558,21 @@ const Order = () => {
 
     try {
       const ids = acceptedOrders.map((o) => o.orderId);
-      await myntraOrderService.updateOrdersStatus(ids, "PICKING");
+      const statusRes = await myntraOrderService.updateOrdersStatus(
+        ids,
+        "PICKING"
+      );
+      const picklistMap = statusRes?.picklistAssignments || {};
       setOrders((prev) =>
         prev.map((order) =>
           selectedRows.includes(order.id) &&
           (order.status === "OPEN" || order.status === "PRIORITY")
-            ? { ...order, status: "PICKING" }
+            ? {
+                ...order,
+                status: "PICKING",
+                picklistId:
+                  picklistMap[order.orderId] || order.picklistId || null,
+              }
             : order
         )
       );
@@ -647,25 +657,7 @@ const Order = () => {
 
   const handleRowPicklistPdf = async (groupOrders: OrderType[]) => {
     if (groupOrders.length === 0) return;
-    try {
-      setIsDownloadingPicking(true);
-      const res = await myntraOrderService.fetchDocuments(
-        groupOrders.map((o) => o.orderId)
-      );
-      const docs = res?.orders || [];
-      if (docs.length > 0 && docs.some((d) => d.invoiceDocument?.base64 || d.shippingLabelDocument?.base64)) {
-        await downloadCombinedDocsPdf(docs);
-      } else {
-        toast.info("No Myntra PDF documents found; generating Excel picklist instead.");
-        await downloadMyntraOrderPicklistExcel(groupOrders);
-      }
-    } catch (err: unknown) {
-      toast.error(
-        err instanceof Error ? err.message : "Failed to download picklist PDF."
-      );
-    } finally {
-      setIsDownloadingPicking(false);
-    }
+    toast.info("Picklist PDF format will be configured soon.");
   };
 
   const handleRowPicklistCsv = async (groupOrders: OrderType[]) => {
@@ -675,30 +667,80 @@ const Order = () => {
       return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
     };
     const headers = [
-      "Picklist ID",
-      "Order ID",
-      "SKU",
-      "Quantity",
-      "Store",
-      "Created On",
-      "Tracking Number",
+      "binBarcode",
+      "myntraSkuCode",
+      "sellerSkuCode",
+      "productDescription",
+      "quantity",
+      "expiryDates",
     ];
-    const rows = groupOrders.map((o) => [
-      o.packetId || o.orderId,
-      o.orderId,
-      o.sku,
-      o.quantity,
-      o.store,
-      o.orderedOn,
-      o.trackingNumber || "",
-    ]);
+
+    const rows: Array<Array<string | number>> = [];
+    for (const o of groupOrders) {
+      const rawEntries = Array.isArray(o.rawPayload?.orderLineEntries)
+        ? (o.rawPayload.orderLineEntries as Array<Record<string, unknown>>)
+        : [];
+      const lineItems =
+        rawEntries.length > 0
+          ? rawEntries
+          : ((o.orderLineIds || []) as Array<Record<string, unknown>>);
+
+      if (lineItems.length > 0) {
+        for (let idx = 0; idx < lineItems.length; idx++) {
+          const line = lineItems[idx] || {};
+          const lineQty = Number(line.quantity ?? line.qty);
+          const qty =
+            Number.isFinite(lineQty) && lineQty > 0
+              ? lineQty
+              : lineItems.length === 1
+                ? Math.max(1, Number(o.quantity) || 1)
+                : 1;
+          rows.push([
+            String(line.binBarcode || "N/A"),
+            String(
+              line.myntraSkuCode ||
+                line.skuId ||
+                line.myntraSku ||
+                line.skuCode ||
+                line.sku ||
+                o.sku ||
+                "N/A"
+            ),
+            String(
+              line.sellerSkuCode || line.skuCode || line.sku || o.sku || "N/A"
+            ),
+            String(
+              line.productDescription ||
+                line.productName ||
+                line.itemName ||
+                line.styleName ||
+                line.title ||
+                line.description ||
+                "N/A"
+            ),
+            qty,
+            String(line.expiryDates || line.expiryDate || "N/A"),
+          ]);
+        }
+      } else {
+        rows.push([
+          "N/A",
+          o.sku || "N/A",
+          o.sku || "N/A",
+          "N/A",
+          Math.max(1, Number(o.quantity) || 1),
+          "N/A",
+        ]);
+      }
+    }
+
     const csv =
       [headers, ...rows].map((r) => r.map(esc).join(",")).join("\r\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Picklist_${groupOrders[0].packetId || groupOrders[0].orderId}.csv`;
+    a.download = `Picklist_${groupOrders[0].picklistId || groupOrders[0].packetId || groupOrders[0].orderId}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     toast.success("Downloaded Picklist CSV.");
@@ -1106,8 +1148,7 @@ const Order = () => {
                   </button>
                 )}
 
-                {((status === "PICKING" && counts.PICKING > 0) ||
-                  (status === "TRANSIT" && counts.TRANSIT > 0)) && (
+                {status === "TRANSIT" && counts.TRANSIT > 0 && (
                   <>
                     <div ref={pickingDownloadRef} className="relative w-full sm:w-auto">
                     <button

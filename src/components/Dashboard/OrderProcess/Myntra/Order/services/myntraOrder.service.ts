@@ -6,6 +6,7 @@ export interface MyntraOrderApiRecord {
   userId: string;
   marketplaceAccountId?: string | null;
   sellerOrderId: string;
+  picklistId?: string | null;
   packetId?: string | null;
   trackingNumber?: string | null;
   warehouse?: string | null;
@@ -77,6 +78,7 @@ export function mapMyntraApiOrderToUi(
     tagLoopRequired: Boolean(
       item.tagLoopRequired ?? item.rawPayload?.tagLoopRequired
     ),
+    picklistId: item.picklistId || null,
     packetId: item.packetId || null,
     trackingNumber: item.trackingNumber || null,
     assignedTag:
@@ -85,6 +87,10 @@ export function mapMyntraApiOrderToUi(
         ? item.rawPayload.assignedTag
         : null),
     orderLineIds: Array.isArray(item.orderLineIds) ? item.orderLineIds : [],
+    rawPayload:
+      item.rawPayload && typeof item.rawPayload === "object"
+        ? item.rawPayload
+        : undefined,
   };
 }
 
@@ -160,14 +166,35 @@ export const myntraOrderService = {
 
   async updateOrdersStatus(
     sellerOrderIds: string[],
-    targetStatus: "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT"
-  ): Promise<{ updatedCount: number; status: string }> {
+    targetStatus: "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT",
+    options?: {
+      trackingByOrderId?: Record<string, string>;
+      packetByOrderId?: Record<string, string>;
+    }
+  ): Promise<{
+    updatedCount: number;
+    status: string;
+    picklistAssignments?: Record<string, string>;
+  }> {
     const res = await api.patch<{
       success: boolean;
-      data: { updatedCount: number; status: string };
+      data: {
+        updatedCount: number;
+        status: string;
+        picklistAssignments?: Record<string, string>;
+      };
     }>(
       "/myntra-orders/status",
-      { sellerOrderIds, targetStatus },
+      {
+        sellerOrderIds,
+        targetStatus,
+        ...(options?.trackingByOrderId
+          ? { trackingByOrderId: options.trackingByOrderId }
+          : {}),
+        ...(options?.packetByOrderId
+          ? { packetByOrderId: options.packetByOrderId }
+          : {}),
+      },
       getToken()
     );
     return res.data;
