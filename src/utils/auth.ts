@@ -5,6 +5,30 @@ let isRedirecting = false;
 let isExplicitLogout = false;
 let rememberRestorePromise: Promise<string | null> | null = null;
 let refreshSessionPromise: Promise<string | null> | null = null;
+let lastRefreshFailedDueToNetwork = false;
+
+export const isNetworkOrOfflineError = (err?: unknown): boolean => {
+  if (typeof navigator !== "undefined" && !navigator.onLine) return true;
+  if (!err) return false;
+  if (err instanceof TypeError) return true;
+  const msg = String(
+    err instanceof Error ? err.message : err
+  ).toLowerCase();
+  return (
+    msg.includes("failed to fetch") ||
+    msg.includes("networkerror") ||
+    msg.includes("network error") ||
+    msg.includes("load failed") ||
+    msg.includes("internet_disconnected") ||
+    msg.includes("net::err_") ||
+    msg.includes("temporarily unavailable") ||
+    msg.includes("can't reach database")
+  );
+};
+
+export const wasLastRefreshNetworkError = (): boolean =>
+  lastRefreshFailedDueToNetwork ||
+  (typeof navigator !== "undefined" && !navigator.onLine);
 
 export const STEP_UP_EVENT = "orderos:step-up-required";
 export const SKIP_AUTO_LOGIN_KEY = "orderos_skip_auto_login";
@@ -101,9 +125,14 @@ export const tryRememberMeRestore = async (): Promise<string | null> => {
  */
 export const refreshAuthSession = async (): Promise<string | null> => {
   if (typeof window === "undefined" || isExplicitLogout) return null;
+  if (typeof navigator !== "undefined" && !navigator.onLine) {
+    lastRefreshFailedDueToNetwork = true;
+    return null;
+  }
   if (refreshSessionPromise) return refreshSessionPromise;
 
   refreshSessionPromise = (async () => {
+    lastRefreshFailedDueToNetwork = false;
     try {
       const res = await fetch(`${API_BASE_URL}/auth/refresh-token`, {
         method: "POST",
@@ -115,6 +144,11 @@ export const refreshAuthSession = async (): Promise<string | null> => {
         body: JSON.stringify({}),
       });
 
+      if (res.status === 502 || res.status === 503 || res.status === 504) {
+        lastRefreshFailedDueToNetwork = true;
+        return null;
+      }
+
       if (!res.ok) {
         throw new Error("Refresh token expired or invalid");
       }
@@ -122,9 +156,17 @@ export const refreshAuthSession = async (): Promise<string | null> => {
       await res.json().catch(() => null);
       setToken("");
       return "cookie-session";
-    } catch {
+    } catch (err) {
+      if (isNetworkOrOfflineError(err)) {
+        lastRefreshFailedDueToNetwork = true;
+        return null;
+      }
       const restored = await tryRememberMeRestore();
       if (restored) return restored;
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        lastRefreshFailedDueToNetwork = true;
+        return null;
+      }
       handleAuthFailure();
       return null;
     } finally {
@@ -259,6 +301,7 @@ export const isPublicRoute = (rawPath?: string): boolean => {
 
 export const handleAuthFailure = () => {
   if (typeof window === "undefined" || isRedirecting) return;
+  if (typeof navigator !== "undefined" && !navigator.onLine) return;
 
   const rawPath = window.location.pathname;
   if (isPublicRoute(rawPath)) return;

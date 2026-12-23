@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
+import { api } from "@/services/api";
 import { Switch } from "@/components/ui/switch";
 import {
   Package,
@@ -1566,10 +1567,15 @@ export default function ProductForm({
           ? localStorage.getItem("accessToken") ?? ""
           : "";
 
+      let syncedProductForMyntra: {
+        variants?: Array<{ myntraSku?: string | null; variantSku?: string | null }>;
+      } | null = null;
+
       if (mode === "create") {
         setIsSubmittingVariants(true);
         const createRes: any = await createProductMutation.mutateAsync(sanitizedPayload as any);
         const createdProduct = createRes?.data;
+        syncedProductForMyntra = createdProduct ?? null;
 
         if (createdProduct?.id && (values.colors?.length > 0 || values.sizeList?.trim())) {
           const freshVariants = createdProduct.variants || [];
@@ -1744,6 +1750,92 @@ export default function ProductForm({
 
         if (updateCostPromises.length > 0) {
           await Promise.allSettled(updateCostPromises);
+        }
+      }
+
+      // Trigger Myntra inventory update from UI so it is visible in Network tab & reports status
+      const mpTokens = String(sanitizedPayload.marketplace || "")
+        .toUpperCase()
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean);
+      const isMyntraEnabled = mpTokens.some(
+        (t) =>
+          t === "MYNTRA" ||
+          t === "ALL" ||
+          t === "ALL MARKETPLACE" ||
+          t === "ALL MARKETPLACES"
+      );
+
+      if (isMyntraEnabled && mode === "create") {
+        const targetWhList =
+          selectedWarehouseIds.length > 0
+            ? selectedWarehouseIds.map((whId) => ({
+                code:
+                  availableWarehouses.find((w) => w.id === whId)?.warehouseCode || "WH1",
+                quantity: Math.max(0, Number(warehouseAllocations[whId]?.openingStock) || 0),
+              }))
+            : (availableWarehouses.length > 0
+                ? availableWarehouses
+                : [{ warehouseCode: "WH1" }]
+              ).map((w) => ({
+                code: w.warehouseCode || "WH1",
+                quantity: Math.max(0, Number(sanitizedPayload.openingStock) || 0),
+              }));
+
+        const createdVariants = Array.isArray(syncedProductForMyntra?.variants)
+          ? syncedProductForMyntra.variants
+          : [];
+        const myntraSkuField =
+          "myntraSku" in sanitizedPayload
+            ? String((sanitizedPayload as { myntraSku?: string }).myntraSku || "")
+            : "";
+        const targetSkus =
+          createdVariants.length > 0
+            ? createdVariants
+                .map((v) =>
+                  String(
+                    v?.myntraSku ||
+                      myntraSkuField ||
+                      v?.variantSku ||
+                      ""
+                  ).trim()
+                )
+                .filter(Boolean)
+            : [
+                String(
+                  myntraSkuField ||
+                    sanitizedPayload.sku ||
+                    sanitizedPayload.masterSku ||
+                    ""
+                ).trim(),
+              ].filter(Boolean);
+
+        const uniqueSkus = Array.from(new Set<string>(targetSkus));
+        const myntraEntries = uniqueSkus.flatMap((sku) =>
+          targetWhList.map((wh) => ({
+            sku,
+            store_code: wh.code,
+            quantity: wh.quantity,
+            processingSla: 3,
+          }))
+        );
+
+        if (myntraEntries.length > 0) {
+          try {
+            await api.put(
+              "/myntra-orders/partner/v4/inventory/update",
+              myntraEntries,
+              token
+            );
+            toast.success("Myntra inventory synced successfully.");
+          } catch (myntraErr: unknown) {
+            const msg =
+              myntraErr instanceof Error ? myntraErr.message : "Invalid data";
+            toast.warning(
+              `Product saved, but Myntra inventory sync failed: ${msg}`
+            );
+          }
         }
       }
 

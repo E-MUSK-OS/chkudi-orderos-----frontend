@@ -135,12 +135,14 @@ export default function DashboardLayout({
     window.addEventListener("user_permissions_updated", handleStorage);
     window.addEventListener("storage", handleStorage);
     window.addEventListener("client_configuration_updated", handleStorage);
+    window.addEventListener("online", refreshCurrentUser);
     return () => {
       socket.off("user:permissionsUpdated", handlePermissionsSocket);
       socket.off("clientConfig:updated", handleClientConfigSocket);
       window.removeEventListener("user_permissions_updated", handleStorage);
       window.removeEventListener("storage", handleStorage);
       window.removeEventListener("client_configuration_updated", handleStorage);
+      window.removeEventListener("online", refreshCurrentUser);
     };
   }, []);
 

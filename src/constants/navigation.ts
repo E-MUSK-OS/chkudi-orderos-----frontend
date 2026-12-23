@@ -780,6 +780,12 @@ export const navItems: NavItem[] = [
             href: "/dashboard/order-process/myntra/invoice-formatter",
             defaultTimeAgo: "2d ago",
           },
+          {
+            label: "Discount",
+            href: "/dashboard/order-process/myntra/discount",
+            defaultTimeAgo: "Just now",
+            keywords: ["myntra", "discount", "override", "flatpercent", "offer"],
+          },
         ],
       },
       {

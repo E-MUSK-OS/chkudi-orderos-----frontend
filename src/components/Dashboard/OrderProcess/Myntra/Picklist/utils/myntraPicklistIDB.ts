@@ -28,14 +28,32 @@ function openIDB(): Promise<IDBDatabase> {
     if (typeof window === "undefined" || !window.indexedDB) {
       return reject("IndexedDB not available");
     }
-    const request = indexedDB.open(IDB_NAME, 1);
+    const request = indexedDB.open(IDB_NAME);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(IDB_STORE)) {
         db.createObjectStore(IDB_STORE);
       }
     };
-    request.onsuccess = () => resolve(request.result);
+    request.onsuccess = () => {
+      const db = request.result;
+      if (db.objectStoreNames.contains(IDB_STORE)) {
+        resolve(db);
+        return;
+      }
+      const nextVersion = db.version + 1;
+      db.close();
+      const upgradeReq = indexedDB.open(IDB_NAME, nextVersion);
+      upgradeReq.onupgradeneeded = () => {
+        const upgradedDb = upgradeReq.result;
+        if (!upgradedDb.objectStoreNames.contains(IDB_STORE)) {
+          upgradedDb.createObjectStore(IDB_STORE);
+        }
+      };
+      upgradeReq.onsuccess = () => resolve(upgradeReq.result);
+      upgradeReq.onerror = () => reject(upgradeReq.error);
+      upgradeReq.onblocked = () => reject("IndexedDB upgrade blocked");
+    };
     request.onerror = () => reject(request.error);
   });
 }
@@ -95,6 +113,7 @@ export async function saveMyntraPicklistToIDB(
     };
 
     const db = await openIDB();
+    if (!db.objectStoreNames.contains(IDB_STORE)) return;
     const tx = db.transaction(IDB_STORE, "readwrite");
     const store = tx.objectStore(IDB_STORE);
     store.put(payload, IDB_KEY);
@@ -120,6 +139,7 @@ export async function loadMyntraPicklistFromIDB(): Promise<{
 } | null> {
   try {
     const db = await openIDB();
+    if (!db.objectStoreNames.contains(IDB_STORE)) return null;
     const tx = db.transaction(IDB_STORE, "readonly");
     const store = tx.objectStore(IDB_STORE);
     const request = store.get(IDB_KEY);
@@ -158,6 +178,7 @@ export async function loadMyntraPicklistFromIDB(): Promise<{
 export async function clearMyntraPicklistIDB(): Promise<void> {
   try {
     const db = await openIDB();
+    if (!db.objectStoreNames.contains(IDB_STORE)) return;
     const tx = db.transaction(IDB_STORE, "readwrite");
     const store = tx.objectStore(IDB_STORE);
     store.delete(IDB_KEY);

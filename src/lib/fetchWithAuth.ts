@@ -3,6 +3,7 @@ import {
   ensureCsrfToken,
   refreshAuthSession,
   requestStepUpAuth,
+  wasLastRefreshNetworkError,
 } from "@/utils/auth";
 
 const CSRF_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
@@ -46,6 +47,9 @@ export const fetchWithAuth = async (
     const freshToken = await refreshAuthSession();
     if (freshToken) {
       return fetchWithAuth(url, options, true);
+    }
+    if (wasLastRefreshNetworkError()) {
+      throw new Error("Network error. You appear to be offline.");
     }
     throw new Error("Session expired. Please log in again.");
   }

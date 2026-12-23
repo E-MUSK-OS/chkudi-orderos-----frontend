@@ -14,6 +14,7 @@ export default function AccountLockChecker() {
   useEffect(() => {
     const checkAccountServer = async () => {
       if (typeof window === "undefined") return;
+      if (typeof navigator !== "undefined" && !navigator.onLine) return;
       if (isPublicRoute(window.location.pathname)) return;
 
       try {
@@ -52,11 +53,13 @@ export default function AccountLockChecker() {
     };
 
     window.addEventListener("focus", handleFocus);
+    window.addEventListener("online", handleFocus);
     document.addEventListener("visibilitychange", handleFocus);
 
     return () => {
       clearInterval(serverInterval);
       window.removeEventListener("focus", handleFocus);
+      window.removeEventListener("online", handleFocus);
       document.removeEventListener("visibilitychange", handleFocus);
     };
   }, [pathname]);

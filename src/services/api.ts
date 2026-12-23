@@ -1,6 +1,12 @@
 import { API_BASE_URL } from "@/lib/config";
 import { getCurrentUser, getPagePermission, getSlugFromPathname } from "@/utils/pagePermissions";
-import { handleAuthFailure, refreshAuthSession, requestStepUpAuth, tryRememberMeRestore } from "@/utils/auth";
+import {
+  handleAuthFailure,
+  refreshAuthSession,
+  requestStepUpAuth,
+  tryRememberMeRestore,
+  wasLastRefreshNetworkError,
+} from "@/utils/auth";
 import { toast } from "sonner";
 
 export function verifyClientActionPermission(endpoint: string, method: string): boolean {
@@ -85,12 +91,12 @@ async function request<T>(
     headers: {
       ...(body instanceof FormData
         ? {
-            "ngrok-skip-browser-warning": "true",
-          }
+          "ngrok-skip-browser-warning": "true",
+        }
         : {
-            "Content-Type": "application/json",
-            "ngrok-skip-browser-warning": "true",
-          }),
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "true",
+        }),
       ...(effectiveToken && {
         Authorization: `Bearer ${effectiveToken}`,
       }),
@@ -113,6 +119,9 @@ async function request<T>(
 
     // 2. If refresh-token endpoint itself gave 401, try remember-me restore before redirecting
     if (endpoint.includes("/auth/refresh-token")) {
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        throw new Error("Network error. You appear to be offline.");
+      }
       const restored = await tryRememberMeRestore();
       if (!restored) {
         handleAuthFailure();
@@ -126,6 +135,10 @@ async function request<T>(
       if (freshToken) {
         return request<T>(endpoint, { ...options, token: freshToken }, true);
       }
+    }
+
+    if (wasLastRefreshNetworkError()) {
+      throw new Error("Network error. You appear to be offline.");
     }
 
     // 4. Refresh token not found, refresh failed, or retrying with new token still gave 401:
@@ -220,6 +233,9 @@ export const api = {
         if (freshToken) {
           return api.download(url, freshToken, true);
         }
+      }
+      if (wasLastRefreshNetworkError()) {
+        throw new Error("Network error. You appear to be offline.");
       }
       handleAuthFailure();
       throw new Error("Session expired. Please log in again.");
