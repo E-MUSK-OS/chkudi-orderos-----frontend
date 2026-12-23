@@ -65,6 +65,7 @@ const Order = () => {
   const [isPickingDownloadOpen, setIsPickingDownloadOpen] = useState(false);
   const [isPickingCsvOpen, setIsPickingCsvOpen] = useState(false);
   const [isDownloadingPicking, setIsDownloadingPicking] = useState(false);
+  const [isDownloadingPickingCsv, setIsDownloadingPickingCsv] = useState(false);
   const [isOrderToolsOpen, setIsOrderToolsOpen] = useState(false);
   const [isTransitModalOpen, setIsTransitModalOpen] = useState(false);
   const [pendingTransitOrders, setPendingTransitOrders] = useState<OrderType[]>([]);
@@ -134,7 +135,7 @@ const Order = () => {
 
     let docMap = new Map<string, Awaited<ReturnType<typeof myntraOrderService.fetchDocuments>>["orders"][number]>();
     try {
-      setIsDownloadingPicking(true);
+      setIsDownloadingPickingCsv(true);
       const res = await myntraOrderService.fetchDocuments(
         targetOrders.map((o) => o.orderId)
       );
@@ -149,7 +150,7 @@ const Order = () => {
       );
       return;
     } finally {
-      setIsDownloadingPicking(false);
+      setIsDownloadingPickingCsv(false);
     }
 
     const docs = Array.from(docMap.values());
@@ -423,7 +424,10 @@ const Order = () => {
         if (toEnd !== null && orderTime > toEnd) return false;
       }
 
-      if (status === "PICKING" && pickingOrderType !== "ALL") {
+      if (
+        (status === "PICKING" || status === "TRANSIT") &&
+        pickingOrderType !== "ALL"
+      ) {
         const qty = Number(order.quantity) || 1;
         return pickingOrderType === "COMBO" ? qty > 1 : qty <= 1;
       }
@@ -1148,7 +1152,27 @@ const Order = () => {
                   </button>
                 )}
 
-                {status === "TRANSIT" && counts.TRANSIT > 0 && (
+                {status === "TRANSIT" && counts.TRANSIT > 0 && (() => {
+                  const transitOrders = orders.filter((o) => o.status === "TRANSIT");
+                  const activeTransit =
+                    selectedRows.length > 0
+                      ? transitOrders.filter((o) => selectedRows.includes(o.id))
+                      : transitOrders;
+                  const singleDownloadCount = activeTransit.filter(
+                    (o) => (Number(o.quantity) || 1) <= 1
+                  ).length;
+                  const comboDownloadCount = activeTransit.filter(
+                    (o) => (Number(o.quantity) || 1) > 1
+                  ).length;
+                  const showSingleOptions = pickingOrderType !== "COMBO";
+                  const showComboOptions = pickingOrderType !== "SINGLE";
+                  const activeButtonCount =
+                    pickingOrderType === "SINGLE"
+                      ? singleDownloadCount
+                      : pickingOrderType === "COMBO"
+                        ? comboDownloadCount
+                        : activeTransit.length;
+                  return (
                   <>
                     <div ref={pickingDownloadRef} className="relative w-full sm:w-auto">
                     <button
@@ -1166,67 +1190,77 @@ const Order = () => {
                         <Download className="h-4 w-4" />
                       )}
                       <span>
-                        Download PDF
-                        {selectedRows.length > 0 ? ` (${selectedRows.length})` : ""}
+                        Download PDF ({activeButtonCount})
                       </span>
                       <ChevronDown className="h-4 w-4" />
                     </button>
 
                     {isPickingDownloadOpen && (
                       <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] p-1.5 shadow-xl z-50">
-                        <button
-                          type="button"
-                          onClick={() => handlePickingDownload("invoices")}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                        >
-                          <FileText className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                          <span>Invoice</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handlePickingDownload("labels")}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                        >
-                          <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                          <span>Labels</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handlePickingDownload("combined")}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                        >
-                          <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                          <span>Combined Invoice + Label</span>
-                        </button>
+                        {showSingleOptions && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => handlePickingDownload("invoices")}
+                              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                            >
+                              <FileText className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                              <span>Invoice ({singleDownloadCount})</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handlePickingDownload("labels")}
+                              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                            >
+                              <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                              <span>Labels ({singleDownloadCount})</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handlePickingDownload("combined")}
+                              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                            >
+                              <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                              <span>Combined Invoice + Label ({singleDownloadCount})</span>
+                            </button>
+                          </>
+                        )}
 
-                        <div className="my-1.5 border-t border-[#E7E0D2] dark:border-white/[0.08]" />
-                        <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                          Combo Orders
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => handlePickingDownload("combo-invoices")}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                        >
-                          <FileText className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                          <span>Combo Invoice</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handlePickingDownload("combo-labels")}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                        >
-                          <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                          <span>Combo Labels</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handlePickingDownload("combo-combined")}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                        >
-                          <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                          <span>Combo Invoice + Label</span>
-                        </button>
+                        {showSingleOptions && showComboOptions && (
+                          <div className="my-1.5 border-t border-[#E7E0D2] dark:border-white/[0.08]" />
+                        )}
+
+                        {showComboOptions && (
+                          <>
+                            <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                              Combo Orders
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => handlePickingDownload("combo-invoices")}
+                              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                            >
+                              <FileText className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                              <span>Combo Invoice ({comboDownloadCount})</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handlePickingDownload("combo-labels")}
+                              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                            >
+                              <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                              <span>Combo Labels ({comboDownloadCount})</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handlePickingDownload("combo-combined")}
+                              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                            >
+                              <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                              <span>Combo Invoice + Label ({comboDownloadCount})</span>
+                            </button>
+                          </>
+                        )}
                       </div>
                     )}
                     </div>
@@ -1234,91 +1268,107 @@ const Order = () => {
                     <div ref={pickingCsvRef} className="relative w-full sm:w-auto">
                       <button
                         type="button"
+                        disabled={isDownloadingPickingCsv}
                         onClick={() => {
                           setIsPickingDownloadOpen(false);
                           setIsPickingCsvOpen((prev) => !prev);
                         }}
-                        className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer"
+                        className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer disabled:opacity-50"
                       >
-                        <Download className="h-4 w-4" />
+                        {isDownloadingPickingCsv ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        ) : (
+                          <Download className="h-4 w-4" />
+                        )}
                         <span>
-                          Download CSV
-                          {selectedRows.length > 0 ? ` (${selectedRows.length})` : ""}
+                          Download CSV ({activeButtonCount})
                         </span>
                         <ChevronDown className="h-4 w-4" />
                       </button>
 
                       {isPickingCsvOpen && (
                         <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#0F1626] p-1.5 shadow-xl z-50">
-                          <button
-                            type="button"
-                            onClick={() => handlePickingCsvDownload("invoices")}
-                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                          >
-                            <FileText className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                            <span>Invoice</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handlePickingCsvDownload("labels")}
-                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                          >
-                            <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                            <span>Labels</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handlePickingCsvDownload("combined")}
-                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                          >
-                            <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                            <span>Combined Invoice + Label</span>
-                          </button>
+                          {showSingleOptions && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => handlePickingCsvDownload("invoices")}
+                                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                              >
+                                <FileText className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                                <span>Invoice ({singleDownloadCount})</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handlePickingCsvDownload("labels")}
+                                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                              >
+                                <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                                <span>Labels ({singleDownloadCount})</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handlePickingCsvDownload("combined")}
+                                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                              >
+                                <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                                <span>Combined Invoice + Label ({singleDownloadCount})</span>
+                              </button>
+                            </>
+                          )}
 
-                          <div className="my-1.5 border-t border-[#E7E0D2] dark:border-white/[0.08]" />
-                          <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                            Combo Orders
-                          </p>
-                          <button
-                            type="button"
-                            onClick={() => handlePickingCsvDownload("combo-invoices")}
-                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                          >
-                            <FileText className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                            <span>Combo Invoice</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handlePickingCsvDownload("combo-labels")}
-                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                          >
-                            <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                            <span>Combo Labels</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handlePickingCsvDownload("combo-combined")}
-                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
-                          >
-                            <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
-                            <span>Combo Invoice + Label</span>
-                          </button>
+                          {showSingleOptions && showComboOptions && (
+                            <div className="my-1.5 border-t border-[#E7E0D2] dark:border-white/[0.08]" />
+                          )}
+
+                          {showComboOptions && (
+                            <>
+                              <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                Combo Orders
+                              </p>
+                              <button
+                                type="button"
+                                onClick={() => handlePickingCsvDownload("combo-invoices")}
+                                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                              >
+                                <FileText className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                                <span>Combo Invoice ({comboDownloadCount})</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handlePickingCsvDownload("combo-labels")}
+                                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                              >
+                                <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                                <span>Combo Labels ({comboDownloadCount})</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handlePickingCsvDownload("combo-combined")}
+                                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] transition cursor-pointer"
+                              >
+                                <Layers className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                                <span>Combo Invoice + Label ({comboDownloadCount})</span>
+                              </button>
+                            </>
+                          )}
                         </div>
                       )}
                     </div>
                   </>
-                )}
+                  );
+                })()}
             </div>
             )}
           </div>
 
-          {/* Header Navigation Tabs: Orders | Returns | Cancel */}
+          {/* Header Navigation Tabs: Orders | Returned | Cancelled */}
           <div className="mt-4 pt-4 border-t border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center gap-2">
             {(
               [
                 { key: "ORDERS", label: "Orders", count: nonCancelledOrdersCount },
-                { key: "RETURNS", label: "Returns", count: 0 },
-                { key: "CANCEL", label: "Cancel", count: cancelledOrders.length },
+                { key: "RETURNS", label: "Returned", count: 0 },
+                { key: "CANCEL", label: "Cancelled", count: cancelledOrders.length },
               ] as const
             ).map((tab) => {
               const isActive = activeSection === tab.key;
@@ -1388,7 +1438,6 @@ const Order = () => {
               onClearFilters={() => {
                 setSearch("");
                 setDateRange({});
-                setTransitPacketStatus("ALL");
                 setPage(1);
               }}
               status={status}
@@ -1396,6 +1445,12 @@ const Order = () => {
                 setStatus(value);
                 setSelectedRows([]);
                 setPickingOrderType("ALL");
+                setTransitPacketStatus("ALL");
+                setDateRange(
+                  value === "TRANSIT"
+                    ? { from: new Date(), to: new Date() }
+                    : {}
+                );
                 setIsOrderToolsOpen(false);
                 setPage(1);
               }}

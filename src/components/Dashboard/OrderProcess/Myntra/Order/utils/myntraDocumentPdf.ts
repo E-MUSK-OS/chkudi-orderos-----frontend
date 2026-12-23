@@ -28,31 +28,40 @@ function triggerPdfDownload(bytes: Uint8Array, filename: string) {
 
 async function stampTagOnLabelDoc(
   srcDoc: PDFDocument,
-  assignedTag?: string | null
+  assignedTag?: string | null,
+  sku?: string | null
 ) {
   if (!assignedTag) return;
-  const fontBold = await srcDoc.embedFont(StandardFonts.HelveticaBold);
-  const tagText = `TagLoop: ${assignedTag}`;
+  const tags = String(assignedTag)
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (tags.length === 0) return;
+
+  const skus = String(sku || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s) => Boolean(s) && s !== "—");
+
+  const lines = tags.map((tag, idx) => {
+    const skuLabel = skus[idx] || skus[0] || "";
+    return skuLabel ? `${skuLabel} - ${tag}` : tag;
+  });
+
+  const font = await srcDoc.embedFont(StandardFonts.Helvetica);
   const pages = srcDoc.getPages();
+  const lineHeight = 10;
+  const topY = 60;
 
   for (const page of pages) {
-    const { width } = page.getSize();
-    const barHeight = 24;
-    page.drawRectangle({
-      x: 12,
-      y: 10,
-      width: Math.max(120, width - 24),
-      height: barHeight,
-      color: rgb(1, 0.98, 0.93),
-      borderColor: rgb(0.72, 0.53, 0.16),
-      borderWidth: 1,
-    });
-    page.drawText(tagText, {
-      x: 20,
-      y: 17,
-      size: 10.5,
-      font: fontBold,
-      color: rgb(0.04, 0.05, 0.1),
+    lines.forEach((line, idx) => {
+      page.drawText(line, {
+        x: 75,
+        y: topY - idx * lineHeight,
+        size: 8.5,
+        font,
+        color: rgb(0, 0, 0),
+      });
     });
   }
 }
@@ -107,7 +116,7 @@ export async function downloadMergedLabelsPdf(
     try {
       const srcBytes = base64ToUint8Array(item.shippingLabelDocument.base64);
       const srcDoc = await PDFDocument.load(srcBytes);
-      await stampTagOnLabelDoc(srcDoc, item.assignedTag);
+      await stampTagOnLabelDoc(srcDoc, item.assignedTag, item.sku);
       const pages = await merged.copyPages(srcDoc, srcDoc.getPageIndices());
       pages.forEach((p) => merged.addPage(p));
       appendedCount += 1;
@@ -137,9 +146,9 @@ async function formatMergedDocTo4x6(srcDoc: PDFDocument): Promise<PDFDocument> {
 
   const TARGET_WIDTH = 4 * 72; // 288 pt
   const TARGET_HEIGHT = 6 * 72; // 432 pt
-  const cropX = 24;
-  const cropY = 16;
-  const sideMargin = 1;
+  const cropX = 0;
+  const cropY = 0;
+  const sideMargin = 4;
   const availInvoiceW = TARGET_WIDTH - 2 * sideMargin;
   const availInvoiceH = TARGET_HEIGHT - 16; // 416 pt
 
@@ -172,17 +181,21 @@ async function formatMergedDocTo4x6(srcDoc: PDFDocument): Promise<PDFDocument> {
         targetX = (TARGET_WIDTH - scaledVisualW) / 2;
         targetY = (TARGET_HEIGHT - scaledVisualH) / 2;
       } else {
-        const boxLeft = isSideways ? cropY : cropX;
-        const boxBottom = isSideways ? cropX : cropY;
-        const boxRight = isSideways ? origW - cropY : origW - cropX;
-        const boxTop = isSideways ? origH - cropX : origH - cropY;
+        if (cropX > 0 || cropY > 0) {
+          const boxLeft = isSideways ? cropY : cropX;
+          const boxBottom = isSideways ? cropX : cropY;
+          const boxRight = isSideways ? origW - cropY : origW - cropX;
+          const boxTop = isSideways ? origH - cropX : origH - cropY;
 
-        embedded = await formattedDoc.embedPage(srcPage, {
-          left: boxLeft,
-          bottom: boxBottom,
-          right: boxRight,
-          top: boxTop,
-        });
+          embedded = await formattedDoc.embedPage(srcPage, {
+            left: boxLeft,
+            bottom: boxBottom,
+            right: boxRight,
+            top: boxTop,
+          });
+        } else {
+          embedded = await formattedDoc.embedPage(srcPage);
+        }
 
         const embVisualW = isSideways ? embedded.height : embedded.width;
         const embVisualH = isSideways ? embedded.width : embedded.height;

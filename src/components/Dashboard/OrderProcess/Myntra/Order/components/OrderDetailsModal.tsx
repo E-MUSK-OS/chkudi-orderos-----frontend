@@ -81,10 +81,45 @@ const OrderDetailsModal = ({ order, onClose }: OrderDetailsModalProps) => {
       })()
     : "—";
 
+  const resolvedState = (() => {
+    if (!liveRecord) return "—";
+    const codes = orderLines.map((l) =>
+      String(l.status_code || "").trim().toUpperCase()
+    );
+    const raw = (liveRecord.rawPayload || {}) as Record<string, unknown>;
+    const lastEvt = String(raw.lastPacketEvent || "").trim().toLowerCase();
+
+    if (codes.includes("DL") || codes.includes("DELIVERED") || lastEvt === "delivered") {
+      return "DELIVERED";
+    }
+    if (codes.includes("SH") || codes.includes("SHIPPED") || lastEvt === "shipped") {
+      return "SHIPPED";
+    }
+    if (codes.includes("CN") || codes.includes("CA") || codes.includes("CANCELLED") || codes.includes("CANCELED")) {
+      return "CANCELLED";
+    }
+    if (codes.includes("RTS") || codes.includes("READY_TO_SHIP")) {
+      return "READY_TO_SHIP";
+    }
+    if (codes.includes("RTD") || codes.includes("READY_TO_DISPATCH")) {
+      return "READY_TO_DISPATCH";
+    }
+    if (codes.includes("PK") || codes.includes("PACKED")) {
+      return "PACKED";
+    }
+    if (codes.includes("WP") || codes.includes("ACCEPTED")) {
+      return "ACCEPTED";
+    }
+    if (codes.includes("AP")) {
+      return liveRecord.status || "OPEN";
+    }
+    return liveRecord.status || "—";
+  })();
+
   const summaryItems = liveRecord
     ? [
         { label: "Order ID", value: liveRecord.sellerOrderId || "—" },
-        { label: "Status", value: liveRecord.status || "—" },
+        { label: "State", value: resolvedState },
         { label: "Store / Warehouse", value: liveRecord.warehouse || "—" },
         { label: "SKU", value: liveRecord.sku || "—" },
         { label: "Quantity", value: String(liveRecord.quantity ?? 1) },

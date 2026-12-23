@@ -131,20 +131,6 @@ export default function TransitTagLoopModal({
         ids,
         effectiveLoopId
       );
-      const trackingByOrderId: Record<string, string> = {};
-      const packetByOrderId: Record<string, string> = {};
-      for (const item of rtdRes.processedOrders || []) {
-        if (item.sellerOrderId && item.trackingNumber) {
-          trackingByOrderId[item.sellerOrderId] = item.trackingNumber;
-        }
-        if (item.sellerOrderId && item.packetId) {
-          packetByOrderId[item.sellerOrderId] = item.packetId;
-        }
-      }
-      await myntraOrderService.updateOrdersStatus(ids, "TRANSIT", {
-        trackingByOrderId,
-        packetByOrderId,
-      });
       toast.success(
         `Dispatched & shipped ${ids.length} order(s) to In Transit.`
       );

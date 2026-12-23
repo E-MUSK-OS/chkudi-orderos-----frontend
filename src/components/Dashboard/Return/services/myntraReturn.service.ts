@@ -118,14 +118,30 @@ export function extractMyntraReturnsFromResponse(
       ? (raw as Record<string, unknown>).data
       : raw;
 
-  const list: unknown[] = Array.isArray(root)
+  const rootObj =
+    root && typeof root === "object" && !Array.isArray(root)
+      ? (root as Record<string, unknown>)
+      : null;
+
+  const listCandidate = Array.isArray(root)
     ? root
-    : root && typeof root === "object"
-      ? ((root as Record<string, unknown>).returns as unknown[]) ||
-        ((root as Record<string, unknown>).returnReconList as unknown[]) ||
-        ((root as Record<string, unknown>).items as unknown[]) ||
-        ((root as Record<string, unknown>).data as unknown[]) ||
-        []
+    : rootObj
+      ? (rootObj.returns as unknown[]) ||
+        (rootObj.returnReconList as unknown[]) ||
+        (rootObj.items as unknown[]) ||
+        (Array.isArray(rootObj.data) ? (rootObj.data as unknown[]) : null)
+      : null;
+
+  const list: unknown[] = Array.isArray(listCandidate)
+    ? listCandidate
+    : rootObj &&
+        (rootObj.returnId ||
+          rootObj.return_id ||
+          rootObj.id ||
+          rootObj.cusReturnId ||
+          rootObj.sellerOrderId ||
+          rootObj.packetId)
+      ? [rootObj]
       : [];
 
   if (!Array.isArray(list)) return [];

@@ -142,6 +142,14 @@ const OrderTable = ({
               </tr>
             ) : isTransit ? (
               <tr>
+                <th className="w-12 min-w-[44px] px-2.5 sm:px-4 py-2.5 sm:py-3 text-left whitespace-nowrap">
+                  <div className="flex items-center justify-start">
+                    <Checkbox
+                      checked={allSelected}
+                      onCheckedChange={toggleAll}
+                    />
+                  </div>
+                </th>
                 <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 text-left font-bold whitespace-nowrap">
                   Packet Id
                 </th>
@@ -303,12 +311,13 @@ const OrderTable = ({
             ) : isTransit ? (
               orders.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">
+                  <td colSpan={6} className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">
                     No transit packets match your current search or filter.
                   </td>
                 </tr>
               ) : (
                 orders.map((order) => {
+                  const isSelected = selectedRows.includes(order.id);
                   const qty = Number(order.quantity) || 1;
                   const typeQtyLabel = `${qty > 1 ? "MULTI" : "SINGLE"} (${qty})`;
                   const lineCodes = (order.orderLineIds || [])
@@ -322,8 +331,20 @@ const OrderTable = ({
                   return (
                     <tr
                       key={order.id}
-                      className="transition hover:bg-[#FAF8F5] dark:hover:bg-white/[0.06]"
+                      className={`transition ${
+                        isSelected
+                          ? "bg-[#FFF9EC] dark:bg-white/[0.08]"
+                          : "hover:bg-[#FAF8F5] dark:hover:bg-white/[0.06]"
+                      }`}
                     >
+                      <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left whitespace-nowrap">
+                        <div className="flex items-center justify-start">
+                          <Checkbox
+                            checked={isSelected}
+                            onCheckedChange={() => toggleRow(order.id)}
+                          />
+                        </div>
+                      </td>
                       <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold whitespace-nowrap">
                         {onOrderClick ? (
                           <button

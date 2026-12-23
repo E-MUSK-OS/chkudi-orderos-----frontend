@@ -156,6 +156,7 @@ export const myntraOrderService = {
     warehouse?: string;
     webhookUrl?: string;
     marketplaceAccountId?: string;
+    tagLoopRequired?: boolean;
   }): Promise<{ mockResponse: unknown; order: MyntraOrderApiRecord | null }> {
     const res = await api.post<{
       success: boolean;
@@ -287,11 +288,12 @@ export const myntraOrderService = {
 
   async triggerMockPacketEvent(
     packetId: string,
-    action: "shipped" | "delivered" | "lost"
+    action: "shipped" | "delivered" | "lost",
+    orderLineIds: string[] = []
   ): Promise<unknown> {
     const res = await api.put<{ success: boolean; data: unknown }>(
       `/myntra-orders/mock/packet/${encodeURIComponent(packetId)}/${action}`,
-      { orderLineIds: [] },
+      { orderLineIds },
       getToken()
     );
     return res.data;

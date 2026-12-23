@@ -23,6 +23,7 @@ export default function MyntraReturnView() {
     "ALL" | "RTV" | "RTO"
   >("ALL");
   const [returnsList, setReturnsList] = useState<MyntraReturnRecord[]>([]);
+  const [returnIdInput, setReturnIdInput] = useState("");
   const [search, setSearch] = useState("");
   const [isLoadingAccounts, setIsLoadingAccounts] = useState(true);
   const [isFetchingReturns, setIsFetchingReturns] = useState(false);
@@ -64,7 +65,15 @@ export default function MyntraReturnView() {
     };
   }, []);
 
-  const fetchReturnsForSelection = useCallback(async () => {
+  const fetchReturnsForSelection = useCallback(async (overrideReturnId?: string) => {
+    const cleanReturnId = (
+      typeof overrideReturnId === "string" ? overrideReturnId : returnIdInput
+    ).trim();
+    if (!cleanReturnId) {
+      toast.error("Please enter a Return ID (e.g. cou_<packetId> or RTV return ID) to fetch from Myntra API.");
+      return;
+    }
+
     const targetAccounts =
       selectedAccountId === "ALL"
         ? accounts
@@ -81,7 +90,10 @@ export default function MyntraReturnView() {
         targetAccounts.map(async (acc) => {
           const accLabel =
             acc.displayName || acc.sellerName || acc.sellerCode || "Myntra";
-          const res = await myntraReturnService.fetchReturnRecon({}, acc.id);
+          const res = await myntraReturnService.fetchReturnRecon(
+            { id: cleanReturnId },
+            acc.id
+          );
           return extractMyntraReturnsFromResponse(res, accLabel, acc.id);
         })
       );
@@ -108,19 +120,7 @@ export default function MyntraReturnView() {
     } finally {
       setIsFetchingReturns(false);
     }
-  }, [accounts, selectedAccountId]);
-
-  useEffect(() => {
-    if (!isLoadingAccounts && accounts.length > 0) {
-      fetchReturnsForSelection();
-    }
-  }, [
-    isLoadingAccounts,
-    accounts,
-    selectedAccountId,
-    selectedReturnType,
-    fetchReturnsForSelection,
-  ]);
+  }, [accounts, selectedAccountId, returnIdInput]);
 
   const accountOptions = useMemo(
     () => [
@@ -162,17 +162,21 @@ export default function MyntraReturnView() {
     const accId = selectedAccountId === "ALL" ? accounts[0]?.id || null : selectedAccountId;
     try {
       setIsSubmittingMock(true);
+      let nextReturnId = returnIdInput.trim();
       if (mockMode === "rto") {
-        if (!mockPacketOrReturnKey.trim()) {
+        const cleanPacket = mockPacketOrReturnKey.trim().replace(/^cou_/i, "");
+        if (!cleanPacket) {
           toast.error("Packet ID is required for Mock RTO.");
           return;
         }
         await myntraReturnService.triggerMockReturn({
           type: "rto",
-          packetId: mockPacketOrReturnKey.trim(),
+          packetId: cleanPacket,
           marketplaceAccountId: accId,
         });
-        toast.success(`Triggered Mock RTO for packet ${mockPacketOrReturnKey.trim()}.`);
+        nextReturnId = `cou_${cleanPacket}`;
+        setReturnIdInput(nextReturnId);
+        toast.success(`Triggered Mock RTO for packet ${cleanPacket}.`);
       } else if (mockMode === "rtv") {
         if (!mockOrderId.trim() || !mockOrderLineId.trim()) {
           toast.error("Seller Order ID and Order Line ID are required for Mock RTV.");
@@ -200,10 +204,14 @@ export default function MyntraReturnView() {
         await myntraReturnService.updateMockReturn(normalizedKey, {
           marketplaceAccountId: accId,
         });
+        nextReturnId = normalizedKey;
+        setReturnIdInput(nextReturnId);
         toast.success(`Updated mock return ${normalizedKey}.`);
       }
       setMockModalOpen(false);
-      await fetchReturnsForSelection();
+      if (nextReturnId) {
+        await fetchReturnsForSelection(nextReturnId);
+      }
     } catch (err: unknown) {
       toast.error(
         err instanceof Error ? err.message : "Failed to trigger mock return."
@@ -325,10 +333,24 @@ export default function MyntraReturnView() {
                 usePortal
               />
 
+              <input
+                type="text"
+                value={returnIdInput}
+                onChange={(e) => setReturnIdInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !isFetchingReturns && accounts.length > 0) {
+                    fetchReturnsForSelection();
+                  }
+                }}
+                placeholder="Return ID (e.g. cou_...)"
+                aria-label="Myntra Return ID"
+                className="h-10 sm:h-11 w-full sm:w-52 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F5] dark:bg-white/[0.04] px-3.5 text-xs sm:text-sm font-medium text-[#0A0E1A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C16D]"
+              />
+
               <button
                 type="button"
                 disabled={isFetchingReturns || accounts.length === 0}
-                onClick={fetchReturnsForSelection}
+                onClick={() => fetchReturnsForSelection()}
                 className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer disabled:opacity-50"
               >
                 {isFetchingReturns ? (

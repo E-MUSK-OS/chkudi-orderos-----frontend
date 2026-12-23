@@ -1,11 +1,24 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Loader2, Search, PackagePlus, FileText, Zap } from "lucide-react";
+import {
+  Loader2,
+  Search,
+  PackagePlus,
+  FileText,
+  Zap,
+  CheckCircle2,
+  PackageCheck,
+  Truck,
+  Home,
+} from "lucide-react";
 import { toast } from "sonner";
 import Modal from "@/components/ui/Modal";
 import Button from "@/components/ui/Button";
-import { myntraOrderService } from "../services/myntraOrder.service";
+import {
+  myntraOrderService,
+  type MyntraOrderApiRecord,
+} from "../services/myntraOrder.service";
 
 export type OrderToolsMode =
   | "fetchById"
@@ -41,11 +54,14 @@ const OrderToolsModal = ({
   const [inputValue, setInputValue] = useState("");
   const [skusInput, setSkusInput] = useState("SKU1");
   const [warehouseInput, setWarehouseInput] = useState("WH1");
+  const [tagLoopRequired, setTagLoopRequired] = useState(false);
   const [mockAction, setMockAction] =
     useState<MockLifecycleAction>("packet:shipped");
   const [orderLineIdsInput, setOrderLineIdsInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [packetData, setPacketData] = useState<{
+    packet: MyntraOrderApiRecord | null;
+    packetError?: string;
     invoice: unknown;
     creditNote: unknown;
   } | null>(null);
@@ -57,11 +73,19 @@ const OrderToolsModal = ({
     if (mode === "packetDetails" && packetId) {
       setIsLoading(true);
       Promise.allSettled([
+        myntraOrderService.fetchOrderByPacketId(packetId),
         myntraOrderService.getPacketInvoiceDetails(packetId),
         myntraOrderService.getPacketCreditNoteDetails(packetId),
       ])
-        .then(([invRes, cnRes]) => {
+        .then(([pktRes, invRes, cnRes]) => {
           setPacketData({
+            packet: pktRes.status === "fulfilled" ? pktRes.value : null,
+            packetError:
+              pktRes.status === "rejected"
+                ? pktRes.reason instanceof Error
+                  ? pktRes.reason.message
+                  : "Failed"
+                : undefined,
             invoice:
               invRes.status === "fulfilled"
                 ? invRes.value
@@ -122,6 +146,7 @@ const OrderToolsModal = ({
         await myntraOrderService.createMockOrder({
           skus: skus.length ? skus : ["SKU1"],
           warehouse: warehouseInput.trim() || "WH1",
+          tagLoopRequired,
         });
         toast.success("Mock Myntra order created.");
       } else if (mode === "mockEvent") {
@@ -135,20 +160,21 @@ const OrderToolsModal = ({
           return;
         }
         const [scope, action] = mockAction.split(":");
+        const lineIds = orderLineIdsInput
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
         if (scope === "packet") {
           await myntraOrderService.triggerMockPacketEvent(
             cleanTarget,
-            action as "shipped" | "delivered" | "lost"
+            action as "shipped" | "delivered" | "lost",
+            lineIds
           );
           toast.success(`Triggered mock packet ${action} for ${cleanTarget}.`);
         } else if (scope === "partner") {
           await myntraOrderService.updateOrderAssignment(cleanTarget, {});
           toast.success(`Updated partner assignment for ${cleanTarget}.`);
         } else {
-          const lineIds = orderLineIdsInput
-            .split(",")
-            .map((s) => s.trim())
-            .filter(Boolean);
           await myntraOrderService.triggerMockOrderEvent(
             cleanTarget,
             action as
@@ -187,6 +213,147 @@ const OrderToolsModal = ({
             </div>
           ) : (
             <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+              {(() => {
+                const pkt = packetData?.packet;
+                const raw = (pkt?.rawPayload || {}) as Record<string, unknown>;
+                const rawLines = Array.isArray(pkt?.orderLineIds)
+                  ? pkt.orderLineIds
+                  : Array.isArray(raw.orderLineEntries)
+                    ? (raw.orderLineEntries as Array<Record<string, unknown>>)
+                    : [];
+                const lineCodes = rawLines.map((l) => {
+                  const rec = l as Record<string, unknown>;
+                  return String(rec?.status_code || rec?.status || "").toUpperCase();
+                });
+                const lastEvent = String(
+                  raw.lastPacketEvent ||
+                    (pkt as unknown as Record<string, unknown>)?.lastWebhookEvent ||
+                    ""
+                ).toLowerCase();
+                const pktStatus = String(pkt?.status || raw.status || "").toUpperCase();
+
+                const isDelivered =
+                  lineCodes.some((c) => ["DL", "DELIVERED"].includes(c)) ||
+                  lastEvent === "delivered" ||
+                  pktStatus === "DELIVERED";
+                const isShipped =
+                  isDelivered ||
+                  lineCodes.some((c) => ["SH", "SHIPPED"].includes(c)) ||
+                  lastEvent === "shipped" ||
+                  pktStatus === "SHIPPED";
+                const isPicked =
+                  isShipped ||
+                  Boolean(packetId) ||
+                  lineCodes.some((c) =>
+                    ["PK", "PACKED", "RTD", "RTS"].includes(c)
+                  ) ||
+                  pktStatus === "TRANSIT" ||
+                  pktStatus === "PICKING";
+
+                const currentStep = isDelivered ? 3 : isShipped ? 2 : isPicked ? 1 : 0;
+                const steps = [
+                  {
+                    key: "picked",
+                    label: "Picked",
+                    done: currentStep >= 1,
+                    active: currentStep === 1,
+                    icon: PackageCheck,
+                  },
+                  {
+                    key: "shipped",
+                    label: "Shipped",
+                    done: currentStep >= 2,
+                    active: currentStep === 2,
+                    icon: Truck,
+                  },
+                  {
+                    key: "delivered",
+                    label: "Delivered",
+                    done: currentStep >= 3,
+                    active: currentStep === 3,
+                    icon: Home,
+                  },
+                ];
+
+                return (
+                  <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-[#080B11] p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] flex items-center gap-1.5">
+                        <Truck className="h-3.5 w-3.5" /> Packet Tracking
+                      </p>
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                        {pkt?.trackingNumber && (
+                          <span className="rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] px-2 py-0.5 text-slate-700 dark:text-slate-200">
+                            AWB: {pkt.trackingNumber}
+                          </span>
+                        )}
+                        <span className="rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-emerald-700 dark:text-emerald-300">
+                          {isDelivered
+                            ? "Delivered"
+                            : isShipped
+                              ? "Shipped"
+                              : "Picked"}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="relative flex items-center justify-between">
+                      <div className="absolute left-6 right-6 top-5 h-1 rounded-full bg-slate-200 dark:bg-white/[0.08]" />
+                      <div
+                        className="absolute left-6 top-5 h-1 rounded-full bg-emerald-500 transition-all duration-300"
+                        style={{
+                          width:
+                            currentStep >= 3
+                              ? "calc(100% - 3rem)"
+                              : currentStep === 2
+                                ? "calc(50% - 1.5rem)"
+                                : "0%",
+                        }}
+                      />
+
+                      {steps.map((step) => {
+                        const StepIcon = step.icon;
+                        return (
+                          <div
+                            key={step.key}
+                            className="relative z-10 flex flex-col items-center gap-1.5"
+                          >
+                            <div
+                              className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-colors ${
+                                step.done
+                                  ? "border-emerald-500 bg-emerald-500 text-white shadow-sm"
+                                  : "border-slate-300 dark:border-white/[0.15] bg-white dark:bg-[#0F1626] text-slate-400"
+                              }`}
+                            >
+                              {step.done ? (
+                                <CheckCircle2 className="h-5 w-5" />
+                              ) : (
+                                <StepIcon className="h-4 w-4" />
+                              )}
+                            </div>
+                            <span
+                              className={`text-xs font-bold ${
+                                step.done
+                                  ? "text-emerald-700 dark:text-emerald-300"
+                                  : "text-slate-400 dark:text-slate-500"
+                              }`}
+                            >
+                              {step.label}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {packetData?.packetError && (
+                      <p className="mt-3 text-[11px] text-amber-600 dark:text-amber-400">
+                        Live packet refresh note: {packetData.packetError}
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
+
               <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-[#080B11] p-3">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] mb-1.5 flex items-center gap-1.5">
                   <FileText className="h-3.5 w-3.5" /> Invoice Details
@@ -239,6 +406,17 @@ const OrderToolsModal = ({
                   className="w-full h-11 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] px-4 text-sm text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/50"
                 />
               </div>
+              <label className="flex items-center gap-2.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F5] dark:bg-white/[0.03] px-4 py-3 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={tagLoopRequired}
+                  onChange={(e) => setTagLoopRequired(e.target.checked)}
+                  className="h-4 w-4 rounded border-slate-300 text-[#B88728] focus:ring-[#E8C16D]"
+                />
+                <span className="text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-white">
+                  TagLoop Required
+                </span>
+              </label>
             </>
           ) : mode === "mockEvent" ? (
             <>
@@ -284,7 +462,8 @@ const OrderToolsModal = ({
                   className="w-full h-11 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] px-4 text-sm text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/50"
                 />
               </div>
-              {mockAction === "order:itemCancellation" && (
+              {(mockAction === "order:itemCancellation" ||
+                mockAction.startsWith("packet:")) && (
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     Order Line IDs (comma separated)
