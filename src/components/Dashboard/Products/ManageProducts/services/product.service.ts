@@ -131,10 +131,18 @@ export const productService = {
   /**
    * Import Products From Excel
    */
-  importExcel(file: File, token?: string, createProducts = false) {
+  importExcel(
+    file: File,
+    token?: string,
+    createProducts = false,
+    strictTemplate = false,
+    updateOnly = false
+  ) {
     const formData = new FormData();
     formData.append("file", file);
-    if (createProducts) formData.append("mode", "create");
+    if (updateOnly) formData.append("mode", "update");
+    else if (createProducts) formData.append("mode", "create");
+    if (strictTemplate) formData.append("strictTemplate", "true");
     return api.post<{ success: boolean; message: string; data?: unknown }>(
       `${BASE_URL}/import-excel`,
       formData,

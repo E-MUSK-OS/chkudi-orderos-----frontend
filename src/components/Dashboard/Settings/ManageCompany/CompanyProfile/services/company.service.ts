@@ -85,6 +85,25 @@ export const companyService = {
     return await res.json();
   },
 
+  async importExcel(file: File): Promise<{
+    success: boolean;
+    message: string;
+    data: { importedCount: number; updatedCount: number };
+  }> {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const res = await fetchWithAuth(`${API_BASE_URL}/companies/import-excel`, {
+      method: "POST",
+      body: formData,
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(extractErrorMessage(json, "Failed to import company Excel file."));
+    }
+    return json;
+  },
+
   async updateCompany(id: string, payload: UpdateCompanyPayload): Promise<{ data: Company; message: string }> {
     const res = await fetchWithAuth(`${API_BASE_URL}/companies/${id}`, {
       method: "PUT",

@@ -120,6 +120,25 @@ export const salariedEmployeeService = {
     return json.data;
   },
 
+  async importExcel(file: File): Promise<{
+    success: boolean;
+    message: string;
+    data: { importedCount: number };
+  }> {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const res = await fetchWithAuth(`${API_BASE_URL}/salaried-employees/import-excel`, {
+      method: "POST",
+      body: formData,
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(extractErrorMessage(json, "Failed to import attendance Excel file."));
+    }
+    return json;
+  },
+
   async deleteAbsentRecord(id: string, recordId: string): Promise<boolean> {
     const res = await fetchWithAuth(
       `${API_BASE_URL}/salaried-employees/${id}/absent-records/${recordId}`,
@@ -144,12 +163,13 @@ export const salariedEmployeeService = {
       absentHours?: number;
       overtimeHours?: number;
       financialYear?: string;
-    }>
+    }>,
+    options?: { upsert?: boolean }
   ): Promise<{ importedCount: number; errors: string[] }> {
     const res = await fetchWithAuth(`${API_BASE_URL}/salaried-employees/upload-attendance`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ records }),
+      body: JSON.stringify({ records, ...(options?.upsert ? { upsert: true } : {}) }),
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));

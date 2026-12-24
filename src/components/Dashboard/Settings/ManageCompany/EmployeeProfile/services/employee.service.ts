@@ -118,4 +118,23 @@ export const employeeService = {
     }
     return await res.json();
   },
+
+  async importExcel(file: File): Promise<{
+    success: boolean;
+    message: string;
+    data: { importedCount: number; updatedCount: number };
+  }> {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const res = await fetchWithAuth(`${API_BASE_URL}/employees/import-excel`, {
+      method: "POST",
+      body: formData,
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(extractErrorMessage(json, "Failed to import employee Excel file."));
+    }
+    return json;
+  },
 };

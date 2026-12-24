@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Checkbox } from "@/components/ui/checkbox";
+import CopyButton from "@/components/ui/CopyButton";
 import { Order } from "../types";
 
 interface Props {
@@ -250,20 +251,25 @@ const OrderTable = ({
                       </td>
 
                       <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold whitespace-nowrap">
-                        {onOrderClick ? (
-                          <button
-                            type="button"
-                            onClick={() => onOrderClick(group.orders[0])}
-                            className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
-                            title={`View details for ${group.picklistId} (${group.orders.length} order(s))`}
-                          >
-                            {group.picklistId}
-                          </button>
-                        ) : (
-                          <span className="text-slate-900 dark:text-white">
-                            {group.picklistId}
-                          </span>
-                        )}
+                        <div className="inline-flex items-center gap-1">
+                          {onOrderClick ? (
+                            <button
+                              type="button"
+                              onClick={() => onOrderClick(group.orders[0])}
+                              className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
+                              title={`View details for ${group.picklistId} (${group.orders.length} order(s))`}
+                            >
+                              {group.picklistId}
+                            </button>
+                          ) : (
+                            <span className="text-slate-900 dark:text-white">
+                              {group.picklistId}
+                            </span>
+                          )}
+                          {group.picklistId && group.picklistId !== "—" && (
+                            <CopyButton text={group.picklistId} />
+                          )}
+                        </div>
                       </td>
 
                       <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
@@ -346,20 +352,25 @@ const OrderTable = ({
                         </div>
                       </td>
                       <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold whitespace-nowrap">
-                        {onOrderClick ? (
-                          <button
-                            type="button"
-                            onClick={() => onOrderClick(order)}
-                            className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
-                            title={`View details for ${order.packetId || order.orderId}`}
-                          >
-                            {order.packetId || "—"}
-                          </button>
-                        ) : (
-                          <span className="text-slate-900 dark:text-white">
-                            {order.packetId || "—"}
-                          </span>
-                        )}
+                        <div className="inline-flex items-center gap-1">
+                          {onOrderClick ? (
+                            <button
+                              type="button"
+                              onClick={() => onOrderClick(order)}
+                              className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
+                              title={`View details for ${order.packetId || order.orderId}`}
+                            >
+                              {order.packetId || "—"}
+                            </button>
+                          ) : (
+                            <span className="text-slate-900 dark:text-white">
+                              {order.packetId || "—"}
+                            </span>
+                          )}
+                          {order.packetId && order.packetId !== "—" && (
+                            <CopyButton text={order.packetId} />
+                          )}
+                        </div>
                       </td>
 
                       <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
@@ -377,7 +388,12 @@ const OrderTable = ({
                       </td>
 
                       <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-mono text-xs font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
-                        <span>{order.trackingNumber || "—"}</span>
+                        <div className="inline-flex items-center gap-1">
+                          <span>{order.trackingNumber || "—"}</span>
+                          {order.trackingNumber && order.trackingNumber !== "—" && (
+                            <CopyButton text={order.trackingNumber} />
+                          )}
+                        </div>
                       </td>
                     </tr>
                   );
@@ -413,18 +429,23 @@ const OrderTable = ({
 
                     {/* Order ID */}
                     <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold text-slate-900 dark:text-white whitespace-nowrap">
-                      {onOrderClick ? (
-                        <button
-                          type="button"
-                          onClick={() => onOrderClick(order)}
-                          className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
-                          title={`View details for ${order.orderId}`}
-                        >
-                          {order.orderId}
-                        </button>
-                      ) : (
-                        <span>{order.orderId}</span>
-                      )}
+                      <div className="inline-flex items-center gap-1">
+                        {onOrderClick ? (
+                          <button
+                            type="button"
+                            onClick={() => onOrderClick(order)}
+                            className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
+                            title={`View details for ${order.orderId}`}
+                          >
+                            {order.orderId}
+                          </button>
+                        ) : (
+                          <span>{order.orderId}</span>
+                        )}
+                        {order.orderId && order.orderId !== "—" && (
+                          <CopyButton text={order.orderId} />
+                        )}
+                      </div>
                     </td>
 
                     {/* Ordered On */}
@@ -465,10 +486,20 @@ const OrderTable = ({
                     {showDispatchCols && (
                       <>
                         <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
-                          {order.packetId || "—"}
+                          <div className="inline-flex items-center gap-1">
+                            <span>{order.packetId || "—"}</span>
+                            {order.packetId && order.packetId !== "—" && (
+                              <CopyButton text={order.packetId} />
+                            )}
+                          </div>
                         </td>
                         <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
-                          {order.trackingNumber || "—"}
+                          <div className="inline-flex items-center gap-1">
+                            <span>{order.trackingNumber || "—"}</span>
+                            {order.trackingNumber && order.trackingNumber !== "—" && (
+                              <CopyButton text={order.trackingNumber} />
+                            )}
+                          </div>
                         </td>
                         <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left whitespace-nowrap">
                           {order.assignedTag ? (

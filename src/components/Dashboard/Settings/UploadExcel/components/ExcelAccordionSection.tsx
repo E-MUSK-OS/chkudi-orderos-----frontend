@@ -99,6 +99,17 @@ export default function ExcelAccordionSection({
       return;
     }
 
+    if (section.filterKeys.length > 0) {
+      const hasFilterSelected = section.filterKeys.some((key) => {
+        const val = filters[key];
+        return Array.isArray(val) ? val.length > 0 : Boolean(val && val !== "All");
+      });
+      if (!hasFilterSelected) {
+        toast.error("Please select at least one filter first, then download.");
+        return;
+      }
+    }
+
     try {
       setIsDownloading(true);
       await handleDownloadFilteredData({
@@ -123,6 +134,7 @@ export default function ExcelAccordionSection({
           profile,
           sectionId: section.id,
           file,
+          selectedFields,
         })
       );
       if (res.success) {
@@ -296,13 +308,7 @@ export default function ExcelAccordionSection({
                       const options = filterKey === "variantSku" ? variantOptions : getOptionsForFilterKey(filterKey);
                       const currentVal = filters[filterKey] ?? "";
 
-                      const isMulti =
-                        filterKey === "product" ||
-                        filterKey === "category" ||
-                        filterKey === "subCategory" ||
-                        filterKey === "masterSku" ||
-                        filterKey === "variantSku" ||
-                        filterKey === "warehouse";
+                      const isMulti = true;
 
                       if (isMulti) {
                         const selectedArray = Array.isArray(currentVal)
@@ -321,7 +327,7 @@ export default function ExcelAccordionSection({
                               onChange={(val) => handleFilterChange(filterKey, val)}
                               options={options}
                               placeholder={`Select ${label}`}
-                              buttonClassName="h-10 sm:h-11 px-3.5 text-xs sm:text-sm rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
+                              buttonClassName="h-10 sm:h-11 w-[210px] sm:w-[220px] px-3.5 text-xs sm:text-sm rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
                               onOpenChange={(open) => setActiveDropdownKey((prev) => (open ? filterKey : prev === filterKey ? null : prev))}
                             />
                           </div>
@@ -339,7 +345,7 @@ export default function ExcelAccordionSection({
                             showAllLabel
                             onChange={(val) => handleFilterChange(filterKey, val)}
                             options={options as ThemeSelectOption[]}
-                              buttonClassName="h-10 sm:h-11 px-3.5 text-xs sm:text-sm rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
+                              buttonClassName="h-10 sm:h-11 w-[210px] sm:w-[220px] px-3.5 text-xs sm:text-sm rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
                               onOpenChange={(open) => setActiveDropdownKey((prev) => (open ? filterKey : prev === filterKey ? null : prev))}
                           />
                         </div>

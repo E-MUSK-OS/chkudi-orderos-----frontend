@@ -499,7 +499,7 @@ export default function ProductVariantInline({
     setEditAsin(variant.asin || "");
     setEditMyntraSku(variant.myntraSku || "");
     setEditFsnCode(variant.fsnCode || "");
-    setEditRackAddress(variant.rackAddress || "");
+    setEditRackAddress(variant.rackAddress || product?.rackAddress || "");
     setEditStatus(variant.isActive);
 
     const otherVals: Record<string, string> = {};
@@ -1796,7 +1796,7 @@ export default function ProductVariantInline({
                                   className="h-8 w-full min-w-[90px] max-w-[140px] px-2.5 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-[#0B0F17] text-xs text-slate-900 dark:text-white outline-none focus:border-[#E8C16D] focus:ring-1 focus:ring-[#E8C16D]/30 shadow-2xs text-left"
                                 />
                               ) : (
-                                <span className="text-left">{variant.rackAddress || "--"}</span>
+                                <span className="text-left">{variant.rackAddress || product?.rackAddress || "--"}</span>
                               )}
                             </div>
                           );

@@ -101,5 +101,24 @@ export const ledgerService = {
     }
     return await res.json();
   },
+
+  async importExcel(file: File): Promise<{
+    success: boolean;
+    message: string;
+    data: { importedCount: number; updatedCount: number };
+  }> {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const res = await fetchWithAuth(`${API_BASE_URL}/parties/import-excel`, {
+      method: "POST",
+      body: formData,
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(extractErrorMessage(json, "Failed to import ledger Excel file."));
+    }
+    return json;
+  },
 };
 

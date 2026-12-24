@@ -95,9 +95,10 @@ export const materialService = {
   /**
    * Import Materials From Excel
    */
-  importExcel(file: File, token?: string) {
+  importExcel(file: File, token?: string, strictTemplate = false) {
     const formData = new FormData();
     formData.append("file", file);
+    if (strictTemplate) formData.append("strictTemplate", "true");
 
     return api.post<{
       success: boolean;

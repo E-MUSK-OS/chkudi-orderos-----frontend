@@ -14,6 +14,8 @@ import { employeeService } from "@/components/Dashboard/Settings/ManageCompany/E
 import { salariedEmployeeService } from "@/components/Dashboard/Settings/ManageCompany/SalariedEmployee/services/salariedEmployee.service";
 import { settingMastersService } from "@/components/Dashboard/Settings/SettingMasters/services/settingMasters.service";
 import { buildMergedOptions } from "@/utils/dropdownOptions.utils";
+import { API_BASE_URL } from "@/lib/config";
+import { fetchWithAuth } from "@/lib/fetchWithAuth";
 import type { ThemeSelectOption } from "@/components/ui/ThemeSelectDropdown";
 import type { ProfileKey } from "../constants/uploadExcel.constants";
 
@@ -255,18 +257,24 @@ export function useUploadExcelFilters(profile: ProfileKey) {
             }
           }
         } else if (profile === "company") {
-          const res = await companyService.getCompanies();
+          const res = await companyService.getCompanies({ pageSize: 500 });
           if (isMounted && res?.data) {
             const items = Array.isArray(res.data) ? res.data : [];
-            const seenCompany = new Set<string>();
+            const seenIds = new Set<string>();
             const dedupedCompanies: ThemeSelectOption[] = [];
             items.forEach((c) => {
-              const val = String(c.companyCode || c.id || "").trim();
-              if (val && !seenCompany.has(val.toLowerCase())) {
-                seenCompany.add(val.toLowerCase());
+              const idVal = String(c.id || c.companyCode || "").trim();
+              if (idVal && !seenIds.has(idVal)) {
+                seenIds.add(idVal);
+                const name = c.companyName || c.companyCode || "Company";
+                const suffix = c.isBranch
+                  ? ` (Branch${c.gstNumber ? ` - ${c.gstNumber}` : ""})`
+                  : c.companyCode
+                  ? ` (${c.companyCode})`
+                  : "";
                 dedupedCompanies.push({
-                  label: c.companyName || c.companyCode || "Company",
-                  value: val,
+                  label: `${name}${suffix}`,
+                  value: idVal,
                 });
               }
             });
@@ -282,8 +290,8 @@ export function useUploadExcelFilters(profile: ProfileKey) {
           } catch (_) {}
         } else if (profile === "employee" || profile === "salaried") {
           const [empRes, salRes, deptSmRes] = await Promise.allSettled([
-            employeeService.getEmployees({ pageSize: 200 }),
-            salariedEmployeeService.getSalariedEmployees({ pageSize: 200 }),
+            employeeService.getEmployees({ pageSize: 1000 }),
+            salariedEmployeeService.getSalariedEmployees({ pageSize: 1000 }),
             settingMastersService.getFieldOptions("department"),
           ]);
 
@@ -315,9 +323,7 @@ export function useUploadExcelFilters(profile: ProfileKey) {
           }
         } else if (profile === "productAnalytics") {
           try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/amazon-analytics`, {
-              credentials: "include",
-            });
+            const res = await fetchWithAuth(`${API_BASE_URL}/amazon-analytics`);
             if (res.ok) {
               const json = await res.json();
               const items = Array.isArray(json?.data) ? json.data : [];
@@ -398,7 +404,7 @@ export function useUploadExcelFilters(profile: ProfileKey) {
           return [
             { label: "All Status", value: "All" },
             { label: "Active", value: "ACTIVE" },
-            ...(profile === "product" ? [] : [{ label: "Draft", value: "DRAFT" }]),
+            ...(profile === "product" || profile === "employee" ? [] : [{ label: "Draft", value: "DRAFT" }]),
             { label: "Inactive", value: "INACTIVE" },
           ];
         }
