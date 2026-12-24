@@ -14,7 +14,7 @@ const idColumnMap: Record<ProfileKey, { header: string; key: string; width: numb
 
 export function getUpdateIdColumn(profile: ProfileKey, sectionId: string) {
   return sectionId === "product-sku-details"
-    ? { header: "Variant SKU", key: "variant_sku", width: 25 }
+    ? { header: "Master SKU", key: "master_sku", width: 25 }
     : idColumnMap[profile];
 }
 
@@ -30,6 +30,7 @@ export async function validateUpdateFile(profile: ProfileKey, sectionId: string,
   const allowed = new Set([
     getUpdateIdColumn(profile, sectionId).header,
     ...(section.fields ?? []),
+    ...(sectionId === "product-sku-details" ? ["Variant SKU (Reference)"] : []),
     ...(section.fixedFields ?? []),
     ...(sectionId.endsWith("-rack-address") ? ["Master SKU", "Rack Address"] : []),
   ].map(normalizeHeader));

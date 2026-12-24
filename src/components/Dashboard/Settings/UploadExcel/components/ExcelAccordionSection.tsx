@@ -297,6 +297,7 @@ export default function ExcelAccordionSection({
                       const currentVal = filters[filterKey] ?? "";
 
                       const isMulti =
+                        filterKey === "product" ||
                         filterKey === "category" ||
                         filterKey === "subCategory" ||
                         filterKey === "masterSku" ||

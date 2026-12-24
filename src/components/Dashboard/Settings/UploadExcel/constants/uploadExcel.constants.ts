@@ -82,7 +82,7 @@ export const PROFILE_SECTIONS: Record<ProfileKey, SectionConfig[]> = {
     },
     {
       id: "product-sku-details",
-      title: "Update Variant SKU, Master SKU, Name, Category, Size, HSN, GST, Brand, etc...",
+      title: "Update product details (select Variant SKU for one row per variant)",
       fields: [
         "Variant SKU",
         "Master SKU",
@@ -101,6 +101,7 @@ export const PROFILE_SECTIONS: Record<ProfileKey, SectionConfig[]> = {
         "Reference Party",
         "Active",
         "Product Points",
+        "Generate Barcode",
         "Is Paired",
         "Availability",
         "ASIN",
@@ -108,7 +109,7 @@ export const PROFILE_SECTIONS: Record<ProfileKey, SectionConfig[]> = {
         "Myntra SKU",
         "Warehouse",
       ],
-      filterKeys: ["product", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
+      filterKeys: ["product", "status", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
     },
     {
       id: "product-cost-pricing",
@@ -121,19 +122,19 @@ export const PROFILE_SECTIONS: Record<ProfileKey, SectionConfig[]> = {
         "Re-Order Level Stock",
         "Minimum Stock",
       ],
-      filterKeys: ["product", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
+      filterKeys: ["product", "status", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
     },
     {
       id: "product-opening-stock",
       title: "Update Product Opening Stock",
       fields: ["Warehouse", "Opening Stock"],
-      filterKeys: ["product", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
+      filterKeys: ["product", "status", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
     },
     {
       id: "product-rack-address",
       title: "Update Product Rack Address",
       fields: [],
-      filterKeys: ["product", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
+      filterKeys: ["product", "status", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
     },
   ],
 

@@ -48,6 +48,7 @@ import ProductImageAdjustModal from "./ProductImageAdjustModal";
 import { toast } from "sonner";
 
 interface Props {
+  displayColor: (color: string) => string;
   productId: string;
   attributes: ProductAttribute[];
   masterSku?: string;
@@ -64,6 +65,7 @@ interface ColorGroup {
 }
 
 export default function ProductVariantInline({
+  displayColor,
   productId,
   attributes,
   masterSku,
@@ -1071,6 +1073,7 @@ export default function ProductVariantInline({
               </tr>
             ) : (
               colorGroups.map((group) => {
+                const displayName = displayColor(group.colorName);
                 const isQuickAddOpen = quickAddColorKey === group.colorKey;
 
                 return (
@@ -1213,8 +1216,8 @@ export default function ProductVariantInline({
                               backgroundColor: getColorHex(group.colorName),
                             }}
                           />
-                          <span className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm truncate max-w-[85px]" title={group.colorName}>
-                            {group.colorName}
+                          <span className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm truncate max-w-[85px]" title={displayName}>
+                            {displayName}
                           </span>
                         </div>
 
@@ -1382,7 +1385,7 @@ export default function ProductVariantInline({
                               }}
                               title={
                                 !isEditing
-                                  ? `${getCleanVariantSku(variant, group.colorName)} (Double-click to edit)`
+                                  ? `${getCleanVariantSku(variant, displayName)} (Double-click to edit)`
                                   : undefined
                               }
                               className={`min-h-[42px] py-1 flex items-center justify-start font-mono font-semibold text-slate-900 dark:text-white text-xs sm:text-sm text-left ${
@@ -1403,9 +1406,9 @@ export default function ProductVariantInline({
                               ) : (
                                 <span
                                   className="truncate text-left"
-                                  title={getCleanVariantSku(variant, group.colorName)}
+                                  title={getCleanVariantSku(variant, displayName)}
                                 >
-                                  {getCleanVariantSku(variant, group.colorName)}
+                                  {getCleanVariantSku(variant, displayName)}
                                 </span>
                               )}
                             </div>

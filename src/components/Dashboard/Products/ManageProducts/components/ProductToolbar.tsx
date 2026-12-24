@@ -446,12 +446,17 @@ export default function ProductToolbar({
               type="button"
               onClick={handleDownloadData}
               className="order-2 sm:order-none inline-flex flex-1 sm:flex-initial w-[calc(50%-4px)] sm:w-auto min-w-[calc(50%-4px)] sm:min-w-0 justify-center items-center gap-2 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] px-3.5 sm:px-4 h-10 sm:h-11 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#FFF3D6] ring-2 ring-[#E8C16D]/30 active:scale-[0.98] cursor-pointer dark:border-[#F5C451]/50 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:ring-[#F5C451]/20 dark:hover:bg-[#F5C451]/25"
-              title={importType === "product" ? "Download all products and variants" : `Export ${importType === "asin" ? "ASIN" : importType === "myntra" ? "Myntra" : "Flipkart"} data`}
+              title={importType === "product"
+                ? selectedCount ? "Download selected products and their variants" : "Download products matching the current filters and their variants"
+                : `Export ${importType === "asin" ? "ASIN" : importType === "myntra" ? "Myntra" : "Flipkart"} data`}
             >
               <div className="grid h-5 w-5 place-items-center rounded-md bg-[#FFF3D6] text-[#B88728] shrink-0 dark:bg-[#E8C16D]/20 dark:text-[#E8C16D]">
                 <Download className="h-3.5 w-3.5" />
               </div>
-              <span className="whitespace-nowrap">{importType === "product" ? "Export Excel" : "Export"}</span>
+              <span className="whitespace-nowrap">
+                {importType === "product" ? "Export Excel" : "Export"}
+                {importType === "product" && selectedCount > 0 && ` (${productsData.length})`}
+              </span>
             </button>
           )}
 

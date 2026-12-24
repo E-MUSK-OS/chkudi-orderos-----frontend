@@ -10,6 +10,9 @@ import ProductHeader from "./components/ProductHeader";
 import ProductStats from "./components/ProductStats";
 import ProductToolbar, { type ImportType } from "./components/ProductToolbar";
 import ProductTable from "./components/ProductTable";
+import { productsForExport } from "./utils/profileSheets";
+import { colorDisplayName } from "./utils/colorDisplay";
+import { defaultColorPresets } from "./constants/product.constants";
 import AsinTable from "./components/AsinTable";
 import AsinModal from "./components/AsinModal";
 import MyntraModal from "./components/MyntraModal";
@@ -156,6 +159,10 @@ const ManageProducts = () => {
   // Fetch dynamic dropdown options from DB / Setting Masters
   const { data: dropdownResponse } = useDropdownOptions();
   const dropdownData = dropdownResponse?.data;
+  const displayColor = useMemo(
+    () => colorDisplayName(dropdownData?.savedOptions ?? [], defaultColorPresets),
+    [dropdownData]
+  );
 
   // Category Options dynamically from Setting Masters / DB
   const categoryOptions = useMemo(() => [
@@ -642,7 +649,7 @@ const ManageProducts = () => {
                       ? importFlipkartExcelMutation.isPending
                       : importProductExcelMutation.isPending
               }
-              productsData={products}
+              productsData={productsForExport(products, filteredProducts, selectedProductIds)}
               asinData={asinItems}
               myntraData={myntraItems}
               flipkartData={flipkartItems}
@@ -666,6 +673,7 @@ const ManageProducts = () => {
               >
                 {importType === "product" ? (
                   <ProductTable
+                    displayColor={displayColor}
                     products={paginatedProducts}
                     onEdit={handleEdit}
                     onDelete={handleDelete}

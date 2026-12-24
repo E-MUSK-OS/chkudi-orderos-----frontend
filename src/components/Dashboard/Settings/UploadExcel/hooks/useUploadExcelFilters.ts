@@ -193,12 +193,14 @@ export function useUploadExcelFilters(profile: ProfileKey) {
               const seenProduct = new Set<string>();
               const dedupedProducts: ThemeSelectOption[] = [];
               items.forEach((p) => {
-                const val = String(p.sku || p.masterSku || p.id || "").trim();
+                const val = String(p.id || p.masterSku || p.sku || "").trim();
                 if (val && !seenProduct.has(val.toLowerCase())) {
                   seenProduct.add(val.toLowerCase());
                   const statusSuffix = p.isActive === false ? " (Inactive)" : "";
+                  const name = p.productName || p.masterSku || p.sku || "Product";
+                  const sku = p.masterSku || p.sku;
                   dedupedProducts.push({
-                    label: `${p.productName || p.masterSku || p.sku || "Product"}${statusSuffix}`,
+                    label: `${name}${sku && sku !== name ? ` (${sku})` : ""}${statusSuffix}`,
                     value: val,
                   });
                 }
@@ -368,12 +370,7 @@ export function useUploadExcelFilters(profile: ProfileKey) {
         }
 
         case "product": {
-          return [
-            { label: "All Products", value: "All" },
-            { label: "Active Products", value: "ACTIVE" },
-            { label: "Inactive Products", value: "INACTIVE" },
-            ...productOptions,
-          ];
+          return productOptions;
         }
 
         case "material": {
@@ -401,7 +398,7 @@ export function useUploadExcelFilters(profile: ProfileKey) {
           return [
             { label: "All Status", value: "All" },
             { label: "Active", value: "ACTIVE" },
-            { label: "Draft", value: "DRAFT" },
+            ...(profile === "product" ? [] : [{ label: "Draft", value: "DRAFT" }]),
             { label: "Inactive", value: "INACTIVE" },
           ];
         }

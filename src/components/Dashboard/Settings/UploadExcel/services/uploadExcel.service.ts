@@ -745,6 +745,10 @@ export async function handleDownloadFilteredData({
       columns = [idCol];
       selectedFields.forEach((field) => {
         if (isProductDetails && field.toLowerCase() === "sku") return;
+        if (isProductDetails && field === "Variant SKU") {
+          columns.push({ header: field, key: "variant_sku", width: 36 });
+          return;
+        }
         if (field.toLowerCase() === idCol.header.toLowerCase().replace("*", "")) return;
         columns.push({
           header: field,
@@ -754,13 +758,14 @@ export async function handleDownloadFilteredData({
       });
     }
 
-    // Select All has no SKU whitelist, but still requests one row per variant.
-    const exportVariants = profile === "product" && (
-      Boolean(variantFilter?.length) ||
-      columns.some((col) => col.key === "variant_sku")
-    );
+    const variantDetails = isProductDetails && selectedFields.includes("Variant SKU");
+    const exportVariants = profile === "product" && (variantDetails ||
+      (!isProductDetails && (Boolean(variantFilter?.length) || columns.some(col => col.key === "variant_sku"))));
     sheet.columns = columns as ExcelJS.Column[];
     styleHeaderRow(sheet.getRow(1));
+    if (isProductDetails) {
+      sheet.views = [{ state: "frozen", xSplit: 1, ySplit: 1, showGridLines: false }];
+    }
 
     let rowCount = 0;
     try {
@@ -793,6 +798,11 @@ export async function handleDownloadFilteredData({
         const masters = selectedSkus(filters.masterSku);
         if (masters.size) {
           items = items.filter((p) => masters.has(String(p.masterSku ?? "").trim()));
+        }
+        if (isProductDetails && !exportVariants && variantSkus.size) {
+          items = items.filter(p => p.variants?.some((v: { variantSku: string }) =>
+            variantSkus.has(String(v.variantSku ?? "").trim())
+          ));
         }
         if (exportVariants) {
           items = items.flatMap((p) => {
@@ -845,22 +855,9 @@ export async function handleDownloadFilteredData({
           });
         }
 
-        // Product filter (All, ACTIVE, INACTIVE, or specific product)
-        if (filters.product && filters.product !== "All") {
-          const fp = String(filters.product);
-          if (fp === "ACTIVE") {
-            items = items.filter((p: any) => p.isActive !== false);
-          } else if (fp === "INACTIVE") {
-            items = items.filter((p: any) => p.isActive === false);
-          } else {
-            const fpLower = fp.toLowerCase();
-            items = items.filter((p: any) =>
-              String(p.masterSku || "").toLowerCase() === fpLower ||
-              String(p.sku || "").toLowerCase() === fpLower ||
-              String(p.productName || "").toLowerCase() === fpLower ||
-              String(p.id || "").toLowerCase() === fpLower
-            );
-          }
+        const productIds = selectedSkus(filters.product);
+        if (productIds.size) {
+          items = items.filter(p => productIds.has(String(p.id || p.masterSku || p.sku || "").trim()));
         }
         if (filters.status && filters.status !== "All") {
           if (filters.status === "ACTIVE") items = items.filter((p: any) => p.isActive !== false);
@@ -899,9 +896,11 @@ export async function handleDownloadFilteredData({
             }
           }
 
+          const variants: { generateBarcode?: string }[] = isProductDetails && !variant ? p.variants ?? [] : [];
+          const barcodeValues = new Set(variants.map(v => v.generateBarcode || p.generateBarcode || "No"));
           const row = sheet.addRow({
             sku: variant?.variantSku || p.sku || p.masterSku || "",
-            variant_sku: variant?.variantSku || "",
+            variant_sku: variant?.variantSku ?? "",
             master_sku: p.masterSku || "",
             masterSku: p.masterSku || "",
             name: p.productName || "",
@@ -909,21 +908,22 @@ export async function handleDownloadFilteredData({
             category: p.category || "",
             sub_category: p.subCategory || "",
             unit: p.unit || "",
-            color: variantColor || (Array.isArray(p.colors) ? p.colors.join(", ") : ""),
-            size_list: variantSize || p.sizeList || "",
+            color: variantDetails ? variantColor : (Array.isArray(p.colors) ? p.colors.join(", ") : ""),
+            size_list: variantDetails ? variantSize : p.sizeList || "",
             gender: Array.isArray(p.gender) ? p.gender.join(", ") : p.gender || "",
             hsn_code: p.hsnCode || "",
             gst__: p.gstRate || 0,
             description: p.description || "",
             brand_name: p.brand || "",
             reference_party: p.referenceParty || "",
-            active: p.isActive !== false ? "Yes" : "No",
+            active: (variant ?? p).isActive !== false ? "Yes" : "No",
             product_points: p.productPoints ?? 1,
+            generate_barcode: barcodeValues.size > 1 ? "" : variant?.generateBarcode || variants[0]?.generateBarcode || p.generateBarcode || "No",
             is_paired: p.isPaired ? "Yes" : "No",
             availability: p.availability || "Public",
             asin: variant ? variant.asin ?? "" : p.asin ?? "",
-            fsn_code: variant?.fsnCode || p.fsnCode || "",
-            myntra_sku: variant?.myntraSku || p.myntraSku || "",
+            fsn_code: (variant ?? p).fsnCode ?? "",
+            myntra_sku: (variant ?? p).myntraSku ?? "",
             warehouse: warehouseDisplay,
             opening_stock: openingStockDisplay,
             minimum_stock: p.minimumStock ?? 0,
@@ -935,11 +935,25 @@ export async function handleDownloadFilteredData({
             rack_address: variant?.rackAddress || p.rackAddress || "",
             rackAddress: variant?.rackAddress || p.rackAddress || "",
           });
+          if (isProductDetails && selectedFields.includes("Generate Barcode")) {
+            row.getCell("generate_barcode").dataValidation = {
+              showInputMessage: true,
+              prompt: variantDetails
+                ? "Yes or No applies to this variant. Leave blank to keep its setting."
+                : "Yes or No applies to the whole product and all variants. Leave blank to keep existing settings.",
+              type: "list",
+              formulae: ['"Yes,No"'],
+              allowBlank: true,
+              showErrorMessage: true,
+              errorStyle: "stop",
+              error: "Select Yes or No, or leave blank to keep the current setting.",
+            };
+          }
           row.height = 20;
           rowCount++;
         };
 
-        (exportVariants ? items : items.slice(0, 50)).forEach((p: any) => {
+        items.forEach((p: any) => {
           if (exportVariants) {
             p.variants.forEach((v: any) => appendProductRow(p, v));
           } else {
@@ -1221,13 +1235,17 @@ export async function handleDownloadFilteredData({
           });
         });
       }
-    } catch (_) {
+    } catch (error) {
+      if (isProductDetails) throw error;
       // Fallback if network or offline
     }
 
-    if (rowCount === 0 && exportVariants) {
-      toast.warning("No matching variants found. Check the filters and try again.");
+    if (rowCount === 0 && profile === "product") {
+      toast.warning("No matches found. Check the filters and try again.");
       return;
+    }
+    if (isProductDetails) {
+      sheet.autoFilter = { from: "A1", to: { row: rowCount + 1, column: columns.length } };
     }
     if (rowCount === 0) {
       const sampleRow: Record<string, any> = {};
@@ -1330,7 +1348,7 @@ export async function handleCreateOrUpdateProductsFromRows(
       const lastDash = variantSku.lastIndexOf("-");
       masterSku = lastDash > 0 ? variantSku.slice(0, lastDash) : variantSku;
     }
-    const groupKey = masterSku || variantSku || String(row["productname"] || row["name"] || "").trim();
+    const groupKey = masterSku || variantSku || String(row["asin"] || row["myntrasku"] || row["fsncode"] || row["fsn"] || "").trim();
     if (!groupKey) continue;
 
     if (!groupedProducts.has(groupKey)) {
@@ -1369,10 +1387,7 @@ export async function handleCreateOrUpdateProductsFromRows(
       );
 
       const existing = existingProducts.find((p) =>
-        (masterSku && p.masterSku && p.masterSku.toLowerCase() === masterSku.toLowerCase()) ||
-        (masterSku && p.sku && p.sku.toLowerCase() === masterSku.toLowerCase()) ||
-        (variantSku && p.sku && p.sku.toLowerCase() === variantSku.toLowerCase()) ||
-        (productName && p.productName && p.productName.toLowerCase() === productName.toLowerCase())
+        p.masterSku?.toLowerCase() === masterSku.toLowerCase()
       );
 
       if (existing) {
@@ -1668,7 +1683,7 @@ export async function handleUploadFile({
       // Use the fast single-request backend bulk importer for Create New Product
       if (sectionId === "product-create") {
         try {
-          const res = await productService.importExcel(file);
+          const res = await productService.importExcel(file, undefined, true);
           return {
             success: res.success !== false,
             message: res.message || "Products created/imported successfully!",

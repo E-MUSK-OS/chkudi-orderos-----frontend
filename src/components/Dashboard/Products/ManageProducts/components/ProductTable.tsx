@@ -10,6 +10,7 @@ import ProductVariantInline from "./ProductVariantInline";
 import { getDefaultAttributesForCategory, sortSizes } from "../constants/product.constants";
 
 interface Props {
+  displayColor: (color: string) => string;
   products: Product[];
   onEdit: (product: Product) => void;
   onDelete: (product: Product) => void;
@@ -23,7 +24,7 @@ interface Props {
   parentScrollRef?: React.RefObject<HTMLDivElement | null>;
 }
 
-const getProductAttributeItems = (product: Product) => {
+const getProductAttributeItems = (product: Product, displayColor: Props["displayColor"]) => {
   const defaultNames = getDefaultAttributesForCategory(product.category);
   const baseAttrs: {
     id?: string;
@@ -138,7 +139,7 @@ const getProductAttributeItems = (product: Product) => {
 
       return {
         name: attrName,
-        values: colors,
+        values: colors.map(displayColor),
       };
     }
 
@@ -210,6 +211,7 @@ const getProductAttributeItems = (product: Product) => {
 };
 
 export default function ProductTable({
+  displayColor,
   products,
   onEdit,
   onDelete,
@@ -417,7 +419,7 @@ export default function ProductTable({
                         {product.category}
                       </span>
                       <div className="mt-1 flex flex-wrap items-center justify-start gap-x-2.5 gap-y-1">
-                        {getProductAttributeItems(product).map((attr, idx) => {
+                        {getProductAttributeItems(product, displayColor).map((attr, idx) => {
                           const hasValues = attr.values.length > 0;
                           return (
                             <span
@@ -484,6 +486,7 @@ export default function ProductTable({
                       className="border-t border-[#E7E0D2] bg-slate-50/60 p-2 sm:p-4 md:p-5 dark:border-white/[0.08] dark:bg-[#080B11]/50"
                     >
                       <ProductVariantInline
+                        displayColor={displayColor}
                         productId={product.id}
                         attributes={
                           product.attributes && product.attributes.length > 0

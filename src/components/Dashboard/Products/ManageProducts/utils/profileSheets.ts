@@ -12,6 +12,13 @@ function amount(value?: string) {
   return Number.isFinite(Number(value)) ? Number(value) : value;
 }
 
+export function productsForExport(products: Product[], filtered: Product[], selectedIds: string[]) {
+  if (!selectedIds.length) return filtered;
+  // Selections can span multiple pages and survive filter changes.
+  const selected = new Set(selectedIds);
+  return products.filter(product => selected.has(product.id));
+}
+
 export function profileSheets(products: Product[]) {
   const variants = products.flatMap(p => (p.variants ?? []).map((v: Variant) => ({
     p, v, attributes: new Map(v.attributes?.map(a => [a.productAttribute.attributeName, a.attributeValue])),

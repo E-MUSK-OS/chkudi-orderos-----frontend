@@ -1716,7 +1716,8 @@ export default function ProductForm({
         setIsSubmittingVariants(true);
         const updateRes: any = await updateProductMutation.mutateAsync({
           id: product.id,
-          data: sanitizedPayload as any,
+          // The product form has no barcode control. Preserve per-variant Excel settings.
+          data: { ...sanitizedPayload, generateBarcode: undefined } as any,
         });
 
         // Check if backend already handled and returned variants
