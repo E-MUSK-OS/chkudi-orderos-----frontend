@@ -9,8 +9,14 @@ import POItemsTable from "./components/POItemsTable";
 import DeletePOModal from "./components/DeletePOModal";
 import { requestedPoService } from "./services/requestedPo.service";
 import { RequestedPO, RequestedPOItem } from "./types/requestedPo.types";
+import { exportPOItemSheet } from "./utils/poExport";
+import { getCellStringValue } from "./utils/excelParser";
+import { api } from "@/services/api";
+import ExcelJS from "exceljs";
 import {
   ArrowLeft,
+  Download,
+  Upload,
   FileSpreadsheet,
   Trash2,
   Building2,
@@ -37,6 +43,10 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
   const [po, setPo] = useState<RequestedPO | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [hasDownloadedSheet, setHasDownloadedSheet] = useState(false);
+  const [isUploadingSheet, setIsUploadingSheet] = useState(false);
+  const [pendingUploadFile, setPendingUploadFile] = useState<File | null>(null);
+  const uploadInputRef = useRef<HTMLInputElement | null>(null);
 
   // Fetch PO details directly from the database via API
   useEffect(() => {
@@ -99,6 +109,207 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
 
   const handleDelete = () => {
     setDeleteModalOpen(true);
+  };
+
+  const handleDownloadSheet = async () => {
+    if (!po) return;
+    try {
+      await exportPOItemSheet(po);
+      setHasDownloadedSheet(true);
+      toast.success(`Downloaded POItemExport for PO #${po.poNumber}`);
+    } catch (err: unknown) {
+      console.error("Failed to export PO sheet:", err);
+      toast.error("Failed to download PO sheet.");
+    }
+  };
+
+  const handleUploadSheetClick = () => {
+    uploadInputRef.current?.click();
+  };
+
+  const handleUploadSheetChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !po) return;
+    setPendingUploadFile(file);
+  };
+
+  const handleConfirmUploadSheet = async () => {
+    const file = pendingUploadFile;
+    if (!file || !po) return;
+
+    setIsUploadingSheet(true);
+    try {
+      const buffer = await file.arrayBuffer();
+      const workbook = new ExcelJS.Workbook();
+      await workbook.xlsx.load(buffer);
+      const sheet =
+        workbook.getWorksheet("Line Items") || workbook.worksheets[0];
+      if (!sheet) {
+        toast.error("No worksheet found in uploaded file.");
+        return;
+      }
+
+      const headerRow = sheet.getRow(1);
+      const colIndexByName = new Map<string, number>();
+      headerRow.eachCell((cell, colNumber) => {
+        const name = getCellStringValue(cell).toLowerCase().trim();
+        if (name) colIndexByName.set(name, colNumber);
+      });
+
+      const asinCol = colIndexByName.get("asin");
+      const extIdCol = colIndexByName.get("external id");
+      const modelCol = colIndexByName.get("model number");
+      const availCol = colIndexByName.get("availability");
+      const accQtyCol = colIndexByName.get("accepted quantity");
+      const expDateCol = colIndexByName.get("expected date");
+
+      const rowUpdates = new Map<
+        string,
+        { acceptedQty?: number; availability?: string; expectedDate?: string }
+      >();
+
+      for (let r = 2; r <= sheet.rowCount; r++) {
+        const row = sheet.getRow(r);
+        const asin = asinCol ? getCellStringValue(row.getCell(asinCol)).toUpperCase() : "";
+        const extId = extIdCol ? getCellStringValue(row.getCell(extIdCol)).toUpperCase() : "";
+        const model = modelCol ? getCellStringValue(row.getCell(modelCol)).toUpperCase() : "";
+        const rawAcc = accQtyCol ? getCellStringValue(row.getCell(accQtyCol)) : "";
+        const parsedAcc = rawAcc !== "" ? Number(rawAcc.replace(/[^0-9.-]/g, "")) : NaN;
+        const availability = availCol ? getCellStringValue(row.getCell(availCol)) : "";
+        const expectedDate = expDateCol ? getCellStringValue(row.getCell(expDateCol)) : "";
+
+        const updateObj = {
+          ...(Number.isFinite(parsedAcc) ? { acceptedQty: Math.max(0, parsedAcc) } : {}),
+          ...(availability ? { availability } : {}),
+          ...(expectedDate ? { expectedDate } : {}),
+        };
+        if (asin) rowUpdates.set(`asin:${asin}`, updateObj);
+        if (extId) rowUpdates.set(`sku:${extId}`, updateObj);
+        if (model) rowUpdates.set(`sku:${model}`, updateObj);
+      }
+
+      let matchedCount = 0;
+      const updatedItems = (po.items || []).map((item) => {
+        const itemAsin = String(item.asin || "").trim().toUpperCase();
+        const itemSku = String(item.sku || "").trim().toUpperCase();
+        const patch =
+          (itemAsin ? rowUpdates.get(`asin:${itemAsin}`) : undefined) ||
+          (itemSku ? rowUpdates.get(`sku:${itemSku}`) : undefined);
+        if (!patch) return item;
+
+        matchedCount++;
+        const nextAcc =
+          patch.acceptedQty !== undefined ? patch.acceptedQty : item.acceptedQuantity;
+        const nextReq = item.initialQuantity ?? item.quantity ?? 0;
+        const nextRej =
+          nextAcc !== undefined && nextAcc !== null
+            ? Math.max(0, nextReq - Number(nextAcc))
+            : item.rejectedQuantity;
+
+        return {
+          ...item,
+          ...(typeof nextAcc === "number"
+            ? { acceptedQuantity: nextAcc, packableQuantity: nextAcc }
+            : {}),
+          ...(typeof nextRej === "number" ? { rejectedQuantity: nextRej } : {}),
+          rawData: {
+            ...(item.rawData || {}),
+            ...(patch.availability ? { Availability: patch.availability } : {}),
+            ...(typeof nextAcc === "number" ? { "Accepted quantity": nextAcc } : {}),
+            ...(patch.expectedDate ? { "Expected date": patch.expectedDate } : {}),
+          },
+        };
+      });
+
+      if (matchedCount === 0) {
+        toast.warning("No matching PO line items found in the uploaded sheet.");
+        return;
+      }
+
+      await handleItemsChange(updatedItems);
+      toast.success(`Updated ${matchedCount} line item(s) from uploaded sheet.`);
+
+      // Also submit PO Confirmation to Amazon Vendor API when this is an open Amazon Vendor PO
+      if (po.vendorAccountId && po.amazonState === "Pending acceptance") {
+        const toIsoYmd = (raw?: string): string | undefined => {
+          if (!raw) return undefined;
+          const s = raw.trim();
+          if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+          const dt = new Date(s);
+          if (Number.isNaN(dt.getTime())) return undefined;
+          const y = dt.getFullYear();
+          const m = String(dt.getMonth() + 1).padStart(2, "0");
+          const d = String(dt.getDate()).padStart(2, "0");
+          return `${y}-${m}-${d}`;
+        };
+
+        const mapReason = (avail?: unknown): string => {
+          const text = String(avail || "").toLowerCase();
+          if (text.includes("invalid")) return "InvalidProductIdentifier";
+          if (text.includes("obsolete")) return "ObsoleteProduct";
+          return "TemporarilyUnavailable";
+        };
+
+        const decisions = updatedItems.map((it) => {
+          const seq = String(it.sequence ?? it.lineNo ?? "");
+          const ordered = Number(it.initialQuantity ?? it.quantity ?? 0);
+          const accepted = Number(
+            it.acceptedQuantity ?? it.packableQuantity ?? ordered
+          );
+          const availVal = it.rawData?.Availability ?? it.rawData?.availability;
+          return {
+            sequence: seq,
+            accepted,
+            ...(accepted < ordered ? { reason: mapReason(availVal) } : {}),
+          };
+        });
+
+        let deliveryDate: string | undefined;
+        for (const it of updatedItems) {
+          const rawExp = it.rawData?.["Expected date"];
+          const parsed = toIsoYmd(typeof rawExp === "string" ? rawExp : undefined);
+          if (parsed) {
+            deliveryDate = parsed;
+            break;
+          }
+        }
+
+        const token =
+          typeof window !== "undefined"
+            ? localStorage.getItem("accessToken") ?? ""
+            : "";
+
+        try {
+          await api.post(
+            "/amazon/po/acknowledge",
+            {
+              poId: po.id,
+              confirm: po.poNumber,
+              revision: po.amazonRevision,
+              decisions,
+              ...(deliveryDate ? { deliveryDate } : {}),
+            },
+            token
+          );
+          toast.success(`PO #${po.poNumber} confirmation submitted to Amazon Vendor API.`);
+        } catch (amazonErr: unknown) {
+          const msg =
+            amazonErr instanceof Error
+              ? amazonErr.message
+              : "Amazon Vendor API confirmation failed.";
+          toast.warning(`OrderOS saved, but Amazon confirmation failed: ${msg}`);
+        }
+      }
+    } catch (err: unknown) {
+      console.error("Failed to upload PO sheet:", err);
+      toast.error("Failed to read uploaded sheet. Please upload a valid .xlsx file.");
+    } finally {
+      setIsUploadingSheet(false);
+      setPendingUploadFile(null);
+    }
   };
 
   const totalScanned = useMemo(() => {
@@ -302,7 +513,7 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
               </div>
             </div>
 
-            {/* Top Action Buttons (Back & Delete PO) */}
+            {/* Top Action Buttons (Back, Download / Upload & Delete PO) */}
             <div className="flex shrink-0 items-center gap-2 self-start sm:self-center">
               <button
                 type="button"
@@ -312,6 +523,37 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
                 <ArrowLeft size={14} />
                 <span>Back</span>
               </button>
+              <input
+                ref={uploadInputRef}
+                type="file"
+                accept=".xlsx,.xls"
+                onChange={handleUploadSheetChange}
+                className="hidden"
+              />
+              {!hasDownloadedSheet ? (
+                <button
+                  type="button"
+                  onClick={handleDownloadSheet}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-2xl border border-[#E7E0D2] bg-white px-3 py-2 text-xs font-bold text-[#0A0E1A] shadow-xs transition-all hover:border-[#E8C16D] hover:bg-[#FFF9EC] active:scale-[0.98] dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-white dark:hover:border-[#E8C16D]/40 dark:hover:bg-[#1A160E] sm:px-3.5"
+                >
+                  <Download size={14} className="text-[#B88728] dark:text-[#E8C16D]" />
+                  <span>Download</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={isUploadingSheet}
+                  onClick={handleUploadSheetClick}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] px-3 py-2 text-xs font-bold text-[#0A0E1A] shadow-xs transition-all hover:bg-[#FFF3D6] active:scale-[0.98] disabled:opacity-50 dark:border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] dark:hover:bg-[#251F14] sm:px-3.5"
+                >
+                  {isUploadingSheet ? (
+                    <Loader2 size={14} className="animate-spin text-[#B88728] dark:text-[#E8C16D]" />
+                  ) : (
+                    <Upload size={14} className="text-[#B88728] dark:text-[#E8C16D]" />
+                  )}
+                  <span>{isUploadingSheet ? "Uploading..." : "Upload"}</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleDelete}
@@ -436,6 +678,69 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
       {/* Delete Confirmation Modal */}
       {deleteModalOpen && (
         <DeletePOModal po={po} onClose={() => setDeleteModalOpen(false)} onDeleted={handleBack} />
+      )}
+
+      {/* Upload Confirmation Modal */}
+      {pendingUploadFile && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+          onClick={() => {
+            if (!isUploadingSheet) setPendingUploadFile(null);
+          }}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-[#E7E0D2] bg-white p-5 shadow-2xl dark:border-white/[0.1] dark:bg-[#0F1626] sm:rounded-3xl sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3.5">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]">
+                <Upload size={18} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3 className="text-base font-black text-[#0A0E1A] dark:text-white">
+                  Confirm PO Sheet Upload
+                </h3>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                  Are you sure you want to upload{" "}
+                  <span className="font-bold text-[#0A0E1A] dark:text-white break-all">
+                    {pendingUploadFile.name}
+                  </span>{" "}
+                  for <span className="font-bold">PO #{po.poNumber}</span>?
+                </p>
+                <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+                  This will update Accepted quantity, Availability, and Expected date in OrderOS
+                  {po.vendorAccountId && po.amazonState === "Pending acceptance"
+                    ? " and submit PO confirmation to Amazon Vendor API."
+                    : "."}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                disabled={isUploadingSheet}
+                onClick={() => setPendingUploadFile(null)}
+                className="inline-flex cursor-pointer items-center rounded-2xl border border-[#E7E0D2] bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-all hover:bg-slate-50 disabled:opacity-50 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={isUploadingSheet}
+                onClick={handleConfirmUploadSheet}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-2xl bg-[#E8C16D] px-4 py-2 text-xs font-bold text-[#0A0E1A] shadow-xs transition-all hover:bg-[#d4af5a] disabled:opacity-50"
+              >
+                {isUploadingSheet ? (
+                  <Loader2 size={14} className="animate-spin" />
+                ) : (
+                  <Upload size={14} />
+                )}
+                <span>{isUploadingSheet ? "Uploading..." : "Confirm & Upload"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </DashboardLayout>
   );
