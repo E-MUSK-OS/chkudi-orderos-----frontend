@@ -182,13 +182,37 @@ export default function MyntraReturnView() {
           toast.error("Seller Order ID and Order Line ID are required for Mock RTV.");
           return;
         }
-        await myntraReturnService.triggerMockReturn({
+        const rtvRes = await myntraReturnService.triggerMockReturn({
           type: "rtv",
           sellerOrderId: mockOrderId.trim(),
           orderLineId: mockOrderLineId.trim(),
           marketplaceAccountId: accId,
         });
-        toast.success(`Triggered Mock RTV for order ${mockOrderId.trim()}.`);
+        const rtvObj =
+          rtvRes && typeof rtvRes === "object"
+            ? (rtvRes as Record<string, unknown>)
+            : null;
+        const rtvData =
+          rtvObj?.data && typeof rtvObj.data === "object"
+            ? (rtvObj.data as Record<string, unknown>)
+            : rtvObj;
+        const generatedRtvId = String(
+          rtvData?.returnId ||
+            rtvData?.return_id ||
+            rtvData?.id ||
+            rtvData?.cusReturnId ||
+            rtvData?.returnReferenceId ||
+            ""
+        ).trim();
+        if (generatedRtvId) {
+          nextReturnId = generatedRtvId;
+          setReturnIdInput(generatedRtvId);
+          toast.success(
+            `Triggered Mock RTV for order ${mockOrderId.trim()} (Return ID: ${generatedRtvId}).`
+          );
+        } else {
+          toast.success(`Triggered Mock RTV for order ${mockOrderId.trim()}.`);
+        }
       } else {
         const key = mockPacketOrReturnKey.trim();
         if (!key) {

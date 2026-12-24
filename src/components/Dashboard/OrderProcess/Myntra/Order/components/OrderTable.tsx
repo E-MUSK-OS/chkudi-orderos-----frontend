@@ -353,11 +353,11 @@ const OrderTable = ({
                             className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
                             title={`View details for ${order.packetId || order.orderId}`}
                           >
-                            {order.packetId || order.orderId}
+                            {order.packetId || "—"}
                           </button>
                         ) : (
                           <span className="text-slate-900 dark:text-white">
-                            {order.packetId || order.orderId}
+                            {order.packetId || "—"}
                           </span>
                         )}
                       </td>

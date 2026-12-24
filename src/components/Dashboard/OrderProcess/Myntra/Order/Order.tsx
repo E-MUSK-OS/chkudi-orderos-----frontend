@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Pagination from "@/components/ui/Pagination";
 import SearchBar from "@/components/ui/SearchBar";
+import DateRangePicker from "@/components/ui/DateRangePicker";
 
 import Toolbar from "./components/Toolbar";
 import OrderTable from "./components/OrderTable";
@@ -36,6 +37,42 @@ import {
   downloadMergedInvoicesPdf,
   downloadMergedLabelsPdf,
 } from "./utils/myntraDocumentPdf";
+
+const getDateRangeBounds = (range: { from?: Date; to?: Date }) => {
+  const fromStart = range.from
+    ? new Date(
+        range.from.getFullYear(),
+        range.from.getMonth(),
+        range.from.getDate(),
+        0,
+        0,
+        0,
+        0
+      ).getTime()
+    : null;
+  const toEnd = range.to
+    ? new Date(
+        range.to.getFullYear(),
+        range.to.getMonth(),
+        range.to.getDate(),
+        23,
+        59,
+        59,
+        999
+      ).getTime()
+    : range.from
+      ? new Date(
+          range.from.getFullYear(),
+          range.from.getMonth(),
+          range.from.getDate(),
+          23,
+          59,
+          59,
+          999
+        ).getTime()
+      : null;
+  return { fromStart, toEnd };
+};
 
 const Order = () => {
   const [orders, setOrders] = useState<OrderType[]>([]);
@@ -58,6 +95,10 @@ const Order = () => {
     "ORDERS" | "RETURNS" | "CANCEL"
   >("ORDERS");
   const [cancelSearch, setCancelSearch] = useState("");
+  const [cancelDateRange, setCancelDateRange] = useState<{ from?: Date; to?: Date }>(() => ({
+    from: new Date(),
+    to: new Date(),
+  }));
   const [cancelApiOrders, setCancelApiOrders] = useState<OrderType[]>([]);
   const [isLoadingCancelled, setIsLoadingCancelled] = useState(false);
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
@@ -349,41 +390,20 @@ const Order = () => {
     };
   }, [loadLiveMyntraOrders]);
 
+  const transitDateBounds = useMemo(
+    () => getDateRangeBounds(dateRange),
+    [dateRange]
+  );
+
+  const cancelDateBounds = useMemo(
+    () => getDateRangeBounds(cancelDateRange),
+    [cancelDateRange]
+  );
+
   // Filtered orders: Search, Date Range, Status, and Picking Qty Type
   const filteredOrders = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const fromStart = dateRange.from
-      ? new Date(
-          dateRange.from.getFullYear(),
-          dateRange.from.getMonth(),
-          dateRange.from.getDate(),
-          0,
-          0,
-          0,
-          0
-        ).getTime()
-      : null;
-    const toEnd = dateRange.to
-      ? new Date(
-          dateRange.to.getFullYear(),
-          dateRange.to.getMonth(),
-          dateRange.to.getDate(),
-          23,
-          59,
-          59,
-          999
-        ).getTime()
-      : dateRange.from
-        ? new Date(
-            dateRange.from.getFullYear(),
-            dateRange.from.getMonth(),
-            dateRange.from.getDate(),
-            23,
-            59,
-            59,
-            999
-          ).getTime()
-        : null;
+    const { fromStart, toEnd } = transitDateBounds;
 
     return orders.filter((order) => {
       const matchSearch = !q
@@ -440,7 +460,7 @@ const Order = () => {
     pickingSearchBy,
     transitSearchBy,
     transitPacketStatus,
-    dateRange,
+    transitDateBounds,
     status,
     pickingOrderType,
   ]);
@@ -456,15 +476,34 @@ const Order = () => {
   const currentOrders = filteredOrders.slice(start, end);
 
   // Stage summary counts
-  const counts = useMemo(
-    () => ({
+  const counts = useMemo(() => {
+    const now = new Date();
+    const fromStart =
+      status === "TRANSIT"
+        ? transitDateBounds.fromStart
+        : new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+    const toEnd =
+      status === "TRANSIT"
+        ? transitDateBounds.toEnd
+        : new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).getTime();
+
+    const transitOrders = orders.filter((o) => {
+      if (o.status !== "TRANSIT") return false;
+      if (fromStart === null && toEnd === null) return true;
+      const orderTime = o.orderedOnIso ? new Date(o.orderedOnIso).getTime() : NaN;
+      if (Number.isNaN(orderTime)) return false;
+      if (fromStart !== null && orderTime < fromStart) return false;
+      if (toEnd !== null && orderTime > toEnd) return false;
+      return true;
+    });
+
+    return {
       OPEN: orders.filter((o) => o.status === "OPEN").length,
       PRIORITY: orders.filter((o) => o.status === "PRIORITY").length,
       PICKING: orders.filter((o) => o.status === "PICKING").length,
-      TRANSIT: orders.filter((o) => o.status === "TRANSIT").length,
-    }),
-    [orders]
-  );
+      TRANSIT: transitOrders.length,
+    };
+  }, [orders, status, transitDateBounds]);
 
   const cancelledOrders = useMemo(() => {
     const dbCancelled = orders.filter((o) => o.status === "CANCELLED");
@@ -474,15 +513,28 @@ const Order = () => {
     }
     const merged = Array.from(byId.values());
     const q = cancelSearch.trim().toLowerCase();
-    if (!q) return merged;
-    return merged.filter(
-      (o) =>
-        o.orderId.toLowerCase().includes(q) ||
-        o.sku.toLowerCase().includes(q) ||
-        o.store.toLowerCase().includes(q) ||
-        (o.packetId || "").toLowerCase().includes(q)
-    );
-  }, [orders, cancelApiOrders, cancelSearch]);
+    const { fromStart, toEnd } = cancelDateBounds;
+
+    return merged.filter((o) => {
+      if (q) {
+        const matchesSearch =
+          o.orderId.toLowerCase().includes(q) ||
+          o.sku.toLowerCase().includes(q) ||
+          o.store.toLowerCase().includes(q) ||
+          (o.packetId || "").toLowerCase().includes(q);
+        if (!matchesSearch) return false;
+      }
+
+      if (fromStart !== null || toEnd !== null) {
+        const orderTime = o.orderedOnIso ? new Date(o.orderedOnIso).getTime() : NaN;
+        if (Number.isNaN(orderTime)) return false;
+        if (fromStart !== null && orderTime < fromStart) return false;
+        if (toEnd !== null && orderTime > toEnd) return false;
+      }
+
+      return true;
+    });
+  }, [orders, cancelApiOrders, cancelSearch, cancelDateBounds]);
 
   const nonCancelledOrdersCount = useMemo(
     () => orders.filter((o) => o.status !== "CANCELLED").length,
@@ -1514,14 +1566,27 @@ const Order = () => {
 
         {activeSection === "CANCEL" && (
           <div className="space-y-4 sm:space-y-5">
-            <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex items-center justify-between gap-3">
-              <SearchBar
-                value={cancelSearch}
-                onChange={setCancelSearch}
-                placeholder="Search cancelled orders by Order ID, SKU, Store, Packet ID..."
-                ariaLabel="Search Cancelled Orders"
-                className="w-full md:max-w-md"
-              />
+            <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-3 flex-1 min-w-0">
+                <SearchBar
+                  value={cancelSearch}
+                  onChange={setCancelSearch}
+                  placeholder="Search cancelled orders by Order ID, SKU, Store, Packet ID..."
+                  ariaLabel="Search Cancelled Orders"
+                  className="w-full md:max-w-md"
+                />
+                <DateRangePicker
+                  from={cancelDateRange.from}
+                  to={cancelDateRange.to}
+                  onChange={setCancelDateRange}
+                  onClear={() =>
+                    setCancelDateRange({ from: undefined, to: undefined })
+                  }
+                  placeholder="Select Date Range"
+                  className="w-full sm:w-auto shrink-0"
+                  triggerClassName="h-10 sm:h-11 rounded-2xl border-[#E7E0D2] dark:border-white/[0.12] text-xs sm:text-sm"
+                />
+              </div>
               {isLoadingCancelled && (
                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
                   <Loader2 className="h-4 w-4 animate-spin text-[#B88728] dark:text-[#E8C16D]" />

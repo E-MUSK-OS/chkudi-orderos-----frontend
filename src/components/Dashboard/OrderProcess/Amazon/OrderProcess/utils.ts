@@ -353,6 +353,21 @@ export function getCleanSkuList(sellerSku?: string): string[] {
   return uniqueSkus;
 }
 
+async function withRetry<T>(fn: () => Promise<T>, retries = 2, delayMs = 400): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastError = err;
+      if (attempt < retries) {
+        await new Promise((resolve) => setTimeout(resolve, delayMs * (attempt + 1)));
+      }
+    }
+  }
+  throw lastError;
+}
+
 /**
  * Loads the complete ASIN-to-SellerSKU mapping from database.
  * Combines AsinImport (primary), Products (masterSku & variants), and ProductVariants table.
@@ -362,9 +377,9 @@ export async function loadAsinToSkuMap(token: string): Promise<Map<string, strin
   const map = new Map<string, string>();
 
   const [asinSettled, prodSettled, varSettled] = await Promise.allSettled([
-    asinImportService.getAll("", token),
-    productService.getAll(token),
-    productVariantService.getAll(token),
+    withRetry(() => asinImportService.getAll("", token)),
+    withRetry(() => productService.getAll(token)),
+    withRetry(() => productVariantService.getAll(token)),
   ]);
 
   // 1. Primary: Fetch from AsinImport table
@@ -630,11 +645,13 @@ export function extractSkuQtyPairsFromInvoice(
       }
 
       let sku = asinToSkuMap.get(asin);
-      if (!sku || sku === "N/A" || sku === "-") {
-        sku = fallbackSkus[i] || fallbackSkus[0] || asin;
+      if (!sku || sku === "N/A" || sku === "-" || /^B0[A-Z0-9]{8}$/i.test(sku.trim())) {
+        sku = fallbackSkus[i] || fallbackSkus[0] || "";
       }
 
-      pairs.push({ sku, qty });
+      if (sku && !/^B0[A-Z0-9]{8}$/i.test(sku.trim())) {
+        pairs.push({ sku, qty });
+      }
     }
 
     // Combine same SKU if duplicated
@@ -652,9 +669,10 @@ export function extractSkuQtyPairsFromInvoice(
   if (uniqueAsins.length === 1 || rawAsinsList.length <= 1) {
     const singleAsin = uniqueAsins[0]?.asin || rawAsinsList[0] || "";
     let singleSku = singleAsin ? asinToSkuMap.get(singleAsin) : "";
-    if (!singleSku || singleSku === "N/A" || singleSku === "-") {
-      singleSku = fallbackSkus[0] || singleAsin || "N/A";
+    if (!singleSku || singleSku === "N/A" || singleSku === "-" || /^B0[A-Z0-9]{8}$/i.test(singleSku.trim())) {
+      singleSku = fallbackSkus[0] || "";
     }
+    if (!singleSku) return "";
     const finalQty = totalQuantity !== undefined && totalQuantity >= 1 ? totalQuantity : 1;
     return `[${singleSku}][${finalQty}]`;
   }
@@ -715,7 +733,13 @@ export async function drawSkuOnLabelPage(
 
   let formattedSkus: string[] = [];
   if (preformattedPairs.length > 0) {
-    formattedSkus = preformattedPairs.map((m) => `[${m[1].trim()}][${m[2].trim()}]`);
+    formattedSkus = preformattedPairs
+      .filter((m) => {
+        const token = m[1].trim();
+        return token && !/^(?:N\/?A|-)$/i.test(token) && !/^B0[A-Z0-9]{8}$/i.test(token);
+      })
+      .map((m) => `[${m[1].trim()}][${m[2].trim()}]`);
+    if (formattedSkus.length === 0) return;
   } else {
     const skus = getCleanSkuList(sellerSku);
     if (skus.length === 0) return; // Do NOT print [NA] or [N/A]!

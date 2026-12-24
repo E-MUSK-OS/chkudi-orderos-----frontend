@@ -17,6 +17,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { toast } from "sonner";
+import Swal from "sweetalert2";
 import {
   marketingSaasService,
   type MarketingSaasUser,
@@ -168,7 +169,60 @@ export default function LinkAccountPage() {
     marketingSaasService.redirectToMarketingSaas("login");
   };
 
+  const confirmDisconnect = async (accountName: string): Promise<boolean> => {
+    const isDark =
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("dark");
+
+    const result = await Swal.fire({
+      html: `
+        <div class="flex flex-col items-center text-center">
+          <div class="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 border border-rose-200/80 shadow-xs dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/25">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71"/>
+              <path d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71"/>
+              <line x1="8" x2="8" y1="2" y2="5"/>
+              <line x1="2" x2="5" y1="8" y2="8"/>
+              <line x1="16" x2="16" y1="19" y2="22"/>
+              <line x1="19" x2="22" y1="16" y2="16"/>
+            </svg>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#0A0E1A] dark:text-white">
+            Disconnect ${accountName}?
+          </h2>
+
+          <p class="mt-2.5 text-xs sm:text-sm leading-6 text-slate-500 dark:text-slate-400 max-w-sm">
+            Are you sure you want to disconnect your ${accountName} account? You can reconnect it anytime from Link Account.
+          </p>
+        </div>
+      `,
+      showCancelButton: true,
+      confirmButtonText: "Disconnect",
+      cancelButtonText: "Cancel",
+      reverseButtons: true,
+      buttonsStyling: false,
+      background: isDark ? "#0F1626" : "#ffffff",
+      color: isDark ? "#ffffff" : "#0A0E1A",
+      customClass: {
+        popup:
+          "!rounded-3xl !border !border-[#E7E0D2] !bg-white !p-6 sm:!p-8 !shadow-2xl dark:!border-white/[0.1] dark:!bg-[#0F1626] !max-w-md !w-full",
+        htmlContainer: "!m-0 !p-0 !overflow-visible",
+        actions:
+          "!flex !items-center !justify-end !gap-3 !w-full !mt-6 !pt-4 !border-t !border-[#E7E0D2] dark:!border-white/[0.08]",
+        cancelButton:
+          "h-11 px-5 rounded-2xl border border-[#E2E5EA] bg-white text-[#0A0E1A] font-semibold text-sm hover:bg-[#F8F8F8] active:scale-[0.98] transition-all dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08] cursor-pointer",
+        confirmButton:
+          "h-11 px-6 rounded-2xl bg-rose-600 text-white font-semibold text-sm shadow-sm hover:bg-rose-700 active:scale-[0.98] transition-all cursor-pointer",
+      },
+    });
+
+    return Boolean(result.isConfirmed);
+  };
+
   const handleDisconnectMarketingSaas = async () => {
+    const confirmed = await confirmDisconnect("Marketing SaaS");
+    if (!confirmed) return;
     try {
       setIsDisconnecting(true);
       await marketingSaasService.logoutSession();
@@ -191,6 +245,8 @@ export default function LinkAccountPage() {
   };
 
   const handleDisconnectWhatsApp = async () => {
+    const confirmed = await confirmDisconnect("WhatsApp Messaging");
+    if (!confirmed) return;
     try {
       setIsDisconnectingWa(true);
       await whatsappMessagingService.logoutSession();

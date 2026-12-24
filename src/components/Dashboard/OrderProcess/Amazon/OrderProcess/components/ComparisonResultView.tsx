@@ -848,6 +848,7 @@ const [printedRows, setPrintedRows] = useState<Set<number>>(() =>
 const printedRowsRef = useRef<Set<number>>(new Set());
 const printQueuePromiseRef = useRef<Promise<void>>(Promise.resolve());
 const orderPrintPdfCacheRef = useRef<Map<number, string>>(new Map());
+const skipCombinedFastPathRef = useRef<boolean>(false);
 const persistedIndicesRef = useRef<Set<number>>(
   getStoredPrintedRows(batchKey, activeHistoryBatchId, summary)
 );
@@ -876,6 +877,7 @@ useEffect(() => {
   const isNewBatch = prevBatchIdentifierRef.current !== currentId;
   if (isNewBatch) {
     prevBatchIdentifierRef.current = currentId;
+    skipCombinedFastPathRef.current = false;
     setPage(1);
     setSelectedRows(new Set());
   }
@@ -1029,6 +1031,19 @@ const fetchAsinMappings = useCallback(async (): Promise<{ success: boolean; rema
     const map = new Map<string, string>();
     const detailsMap = new Map<string, { rackAddress?: string; generateBarcode?: string }>();
 
+    const hasUnbakedResolvedSkus = (resolvedMap: Map<string, string>) =>
+      results.some((item) => {
+        if (!item.isMatch || !item.asin) return false;
+        if (item.formattedLabelSku && item.formattedLabelSku.trim() !== "") return false;
+        return item.asin
+          .split(/[\r\n]+|\s+\/\s+/)
+          .map((s) => s.trim().toUpperCase())
+          .some((a) => {
+            const sku = resolvedMap.get(a)?.trim();
+            return Boolean(sku && sku !== "N/A" && sku !== "-");
+          });
+      });
+
     const mergeDetails = (key: string, rack?: string | null, barcode?: string | null) => {
       if (!key) return;
       const trimmedKey = String(key).trim();
@@ -1088,8 +1103,10 @@ const fetchAsinMappings = useCallback(async (): Promise<{ success: boolean; rema
 
       const remainingAfterFast = computeMissingAsins(map);
       if (remainingAfterFast.length === 0) {
-        if (modalMissingAsins.length > 0) {
+        if (modalMissingAsins.length > 0 || hasUnbakedResolvedSkus(map)) {
+          skipCombinedFastPathRef.current = true;
           clearCachedAmazonDocs();
+          clearOrderPdfCache();
           orderPrintPdfCacheRef.current.clear();
           loadedPdfDocsRef.current = null;
         }
@@ -1206,9 +1223,11 @@ const fetchAsinMappings = useCallback(async (): Promise<{ success: boolean; rema
     setModalMissingAsins(stillMissing);
 
     if (stillMissing.length === 0) {
-      // Only invalidate cached PDF document if missing SKUs were previously active and resolved
-      if (modalMissingAsins.length > 0) {
+      // Invalidate cached PDF document if missing SKUs were resolved or any matched order missed its label SKU during initial processing
+      if (modalMissingAsins.length > 0 || hasUnbakedResolvedSkus(map)) {
+        skipCombinedFastPathRef.current = true;
         clearCachedAmazonDocs();
+        clearOrderPdfCache();
         orderPrintPdfCacheRef.current.clear();
         loadedPdfDocsRef.current = null;
       }
@@ -2361,8 +2380,13 @@ const executePrintForItems = async (
       };
     }
 
+    const canRebuildFromSource = Boolean(
+      activeFiles?.convertedZplPdfBase64 && activeFiles?.originalPdfBase64
+    );
+    const useCombinedFastPath = !skipCombinedFastPathRef.current || !canRebuildFromSource;
+
     // 2. ULTRA-FAST SUB-SECOND PATH FOR SINGLE ORDER (Barcode ASIN scan print):
-    if (targetResults.length === 1) {
+    if (targetResults.length === 1 && useCombinedFastPath) {
       const singleItem = targetResults[0];
       let singlePrintBase64: string | null = getCachedOrderPdf(singleItem.index, batchKey) || orderPrintPdfCacheRef.current.get(singleItem.index) || null;
 
@@ -2469,7 +2493,9 @@ const executePrintForItems = async (
       let builtSuccessfully = false;
 
       // 1. FAST PATH: Instant page extraction from pre-generated combinedDoc (< 50ms!)
-      const combinedDoc = await getOrLoadCombinedDoc(activeFiles, batchKey);
+      const combinedDoc = useCombinedFastPath
+        ? await getOrLoadCombinedDoc(activeFiles, batchKey)
+        : null;
       if (combinedDoc && combinedDoc.getPageCount() > 0) {
         const targetPageIndices: number[] = [];
         const matchedList = mappedResults.filter((r) => r.isMatch);
