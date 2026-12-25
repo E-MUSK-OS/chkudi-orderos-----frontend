@@ -1,12 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Boxes,
   CheckCircle2,
   AlertTriangle,
   AlertCircle,
-  RefreshCw,
   Loader2,
 } from "lucide-react";
 import type { Inventory, InventoryPagination } from "../types/inventory.types";
@@ -14,13 +13,16 @@ import { searchMyntraInventory } from "../services/inventory.service";
 import InventoryActionMenu from "./InventoryActionMenu";
 import Pagination from "@/components/ui/Pagination";
 
-function isMyntraMarketplaceEnabled(marketplace?: string | null): boolean {
+function isMarketplaceEnabled(
+  marketplace: string | null | undefined,
+  target: "MYNTRA" | "AMAZON" | "FLIPKART"
+): boolean {
   const raw = String(marketplace || "").trim().toUpperCase();
   if (!raw) return false;
   const tokens = raw.split(",").map((t) => t.trim()).filter(Boolean);
   return tokens.some(
     (t) =>
-      t === "MYNTRA" ||
+      t === target ||
       t === "ALL" ||
       t === "ALL MARKETPLACE" ||
       t === "ALL MARKETPLACES"
@@ -44,6 +46,21 @@ function extractMyntraSkuCounts(raw: unknown): Record<string, number> {
       if (!item || typeof item !== "object") continue;
       const obj = item as Record<string, unknown>;
       const sku = String(obj.skuCode || obj.sku || obj.sellerSkuCode || "").trim();
+      if (sku && Array.isArray(obj.stores)) {
+        if (obj.stores.length === 0) continue;
+        for (const st of obj.stores) {
+          if (!st || typeof st !== "object") continue;
+          const stObj = st as Record<string, unknown>;
+          const stCode = String(stObj.stores_code || stObj.store_code || "").trim();
+          const rawStCount = stObj.inventoryCount ?? stObj.quantity;
+          if (rawStCount === undefined || rawStCount === null) continue;
+          const stCount = Number(rawStCount);
+          if (Number.isFinite(stCount) && stCode) {
+            counts[`${sku}::${stCode}`] = stCount;
+          }
+        }
+        continue;
+      }
       const rawCount =
         obj.count ?? obj.quantity ?? obj.availableCount ?? obj.inventoryCount;
       if (sku && rawCount !== undefined && rawCount !== null && !Number.isNaN(Number(rawCount))) {
@@ -56,7 +73,8 @@ function extractMyntraSkuCounts(raw: unknown): Record<string, number> {
     inspectList(payload);
   } else if (payload && typeof payload === "object") {
     const obj = payload as Record<string, unknown>;
-    if (Array.isArray(obj.inventory)) inspectList(obj.inventory);
+    if (Array.isArray(obj.inventoryDetails)) inspectList(obj.inventoryDetails);
+    else if (Array.isArray(obj.inventory)) inspectList(obj.inventory);
     else if (Array.isArray(obj.skus)) inspectList(obj.skus);
     else if (Array.isArray(obj.data)) inspectList(obj.data);
     else {
@@ -109,52 +127,52 @@ const InventoryTable = ({
   const showCol = (key: string) => visibleCols[key] !== false;
 
   const [myntraCounts, setMyntraCounts] = useState<Record<string, number>>({});
-  const [amazonInputs, setAmazonInputs] = useState<Record<string, string>>({});
-  const [flipkartInputs, setFlipkartInputs] = useState<Record<string, string>>({});
-  const [myntraLoadingSkus, setMyntraLoadingSkus] = useState<Record<string, boolean>>({});
+  const [completedMyntraKey, setCompletedMyntraKey] = useState<string>("");
 
-  const fetchMyntraForSkus = useCallback(async (skus: string[]) => {
-    const cleanSkus = Array.from(new Set(skus.map((s) => s.trim()).filter(Boolean)));
-    if (cleanSkus.length === 0) return;
-
-    const loadingPatch: Record<string, boolean> = {};
-    cleanSkus.forEach((s) => {
-      loadingPatch[s] = true;
-    });
-    setMyntraLoadingSkus((prev) => ({ ...prev, ...loadingPatch }));
-
-    try {
-      const res = await searchMyntraInventory(cleanSkus, getToken());
-      const parsed = extractMyntraSkuCounts(res?.data ?? res);
-      setMyntraCounts((prev) => ({ ...prev, ...parsed }));
-    } catch {
-      // Keep existing counts if Myntra is disconnected or errors
-    } finally {
-      const donePatch: Record<string, boolean> = {};
-      cleanSkus.forEach((s) => {
-        donePatch[s] = false;
-      });
-      setMyntraLoadingSkus((prev) => ({ ...prev, ...donePatch }));
-    }
-  }, []);
+  const myntraSkusToFetch =
+    visibleCols.myntra === false
+      ? []
+      : Array.from(
+          new Set(
+            inventories
+              .filter((inv) =>
+                isMarketplaceEnabled(inv.productVariant?.product?.marketplace, "MYNTRA")
+              )
+              .map(
+                (inv) =>
+                  inv.productVariant?.myntraSku ||
+                  inv.productVariant?.product?.myntraSku ||
+                  inv.productVariant?.variantSku ||
+                  inv.productVariant?.product?.masterSku ||
+                  ""
+              )
+              .map((s) => s.trim())
+              .filter(Boolean)
+          )
+        );
+  const myntraSkusKey = myntraSkusToFetch.join(",");
+  const isMyntraLoading = Boolean(myntraSkusKey) && completedMyntraKey !== myntraSkusKey;
 
   useEffect(() => {
-    if (!showCol("myntra")) return;
-    const skus = inventories
-      .filter((inv) =>
-        isMyntraMarketplaceEnabled(inv.productVariant?.product?.marketplace)
-      )
-      .map(
-        (inv) =>
-          inv.productVariant?.myntraSku ||
-          inv.productVariant?.product?.myntraSku ||
-          ""
-      )
-      .filter(Boolean);
-    if (skus.length > 0) {
-      fetchMyntraForSkus(skus);
-    }
-  }, [inventories, fetchMyntraForSkus, visibleCols.myntra]);
+    if (!myntraSkusKey) return;
+    let active = true;
+    const cleanSkus = myntraSkusKey.split(",");
+    searchMyntraInventory(cleanSkus, getToken())
+      .then((res) => {
+        if (!active) return;
+        const parsed = extractMyntraSkuCounts(res?.data ?? res);
+        setMyntraCounts((prev) => ({ ...prev, ...parsed }));
+      })
+      .catch(() => {
+        // Keep existing counts if Myntra is disconnected or errors
+      })
+      .finally(() => {
+        if (active) setCompletedMyntraKey(myntraSkusKey);
+      });
+    return () => {
+      active = false;
+    };
+  }, [myntraSkusKey]);
 
   useEffect(() => {
     resolvedRef.current?.scrollTo({ top: 0, behavior: "smooth" });
@@ -163,7 +181,7 @@ const InventoryTable = ({
   if (isLoading) {
     return (
       <div className="lg:h-full flex flex-col items-center justify-center rounded-2xl sm:rounded-3xl border border-[#E7E0D2] bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626] p-12">
-        <RefreshCw className="h-8 w-8 animate-spin text-[#B88728] dark:text-[#F5C451]" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#B88728] dark:text-[#F5C451]" />
         <p className="mt-4 text-sm font-semibold text-slate-600 dark:text-slate-400">
           Loading inventories...
         </p>
@@ -291,11 +309,14 @@ const InventoryTable = ({
               const variantAsin =
                 inventory.productVariant?.asin ||
                 inventory.productVariant?.product?.asin;
-              const variantMyntra = isMyntraMarketplaceEnabled(
-                inventory.productVariant?.product?.marketplace
+              const variantMyntra = isMarketplaceEnabled(
+                inventory.productVariant?.product?.marketplace,
+                "MYNTRA"
               )
                 ? inventory.productVariant?.myntraSku ||
-                  inventory.productVariant?.product?.myntraSku
+                  inventory.productVariant?.product?.myntraSku ||
+                  inventory.productVariant?.variantSku ||
+                  inventory.productVariant?.product?.masterSku
                 : null;
               const variantFsn =
                 inventory.productVariant?.fsnCode ||
@@ -459,89 +480,54 @@ const InventoryTable = ({
                   {/* Myntra (Auto-synced Qty Display) */}
                   {showCol("myntra") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left whitespace-nowrap">
-                    {variantMyntra ? (
-                      <div className="flex items-center gap-1.5">
+                    {variantMyntra ? (() => {
+                      const myntraCount =
+                        myntraCounts[
+                          `${variantMyntra}::${inventory.warehouse?.warehouseCode || "WH1"}`
+                        ] ?? myntraCounts[variantMyntra];
+                      return (
                         <span className="inline-flex h-8 min-w-[3.25rem] items-center justify-center rounded-lg border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F5] dark:bg-[#080B11] px-2.5 text-xs font-bold text-[#0A0E1A] dark:text-white">
-                          {myntraCounts[variantMyntra] !== undefined
-                            ? myntraCounts[variantMyntra]
-                            : inventory.availableStock}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => fetchMyntraForSkus([variantMyntra])}
-                          disabled={myntraLoadingSkus[variantMyntra]}
-                          title={`Refresh Myntra stock for ${variantMyntra}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F5] dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 hover:border-[#E8C16D] cursor-pointer disabled:opacity-50"
-                        >
-                          {myntraLoadingSkus[variantMyntra] ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          {myntraCount === undefined && isMyntraLoading ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin text-slate-400" />
+                          ) : myntraCount !== undefined ? (
+                            myntraCount
                           ) : (
-                            <RefreshCw className="h-3.5 w-3.5" />
+                            inventory.availableStock
                           )}
-                        </button>
-                      </div>
-                    ) : (
+                        </span>
+                      );
+                    })() : (
                       <span className="text-xs text-slate-400">—</span>
                     )}
                   </td>
                   )}
 
-                  {/* Amazon (UI Only) */}
+                  {/* Amazon */}
                   {showCol("amazon") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left whitespace-nowrap">
-                    {variantAsin ? (
-                      <div className="flex items-center gap-1.5">
-                        <input
-                          type="number"
-                          min={0}
-                          value={amazonInputs[inventory.id] ?? ""}
-                          onChange={(e) =>
-                            setAmazonInputs((prev) => ({
-                              ...prev,
-                              [inventory.id]: e.target.value,
-                            }))
-                          }
-                          placeholder="—"
-                          className="h-8 w-16 rounded-lg border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] px-2 text-xs font-bold text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#E8C16D]"
-                        />
-                        <button
-                          type="button"
-                          className="inline-flex h-8 items-center rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F5] dark:bg-white/[0.04] px-2.5 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-[#E8C16D] cursor-pointer"
-                        >
-                          Update
-                        </button>
-                      </div>
+                    {isMarketplaceEnabled(
+                      inventory.productVariant?.product?.marketplace,
+                      "AMAZON"
+                    ) ? (
+                      <span className="inline-flex h-8 min-w-[3.25rem] items-center justify-center rounded-lg border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F5] dark:bg-[#080B11] px-2.5 text-xs font-bold text-[#0A0E1A] dark:text-white">
+                        {inventory.availableStock}
+                      </span>
                     ) : (
                       <span className="text-xs text-slate-400">—</span>
                     )}
                   </td>
                   )}
 
-                  {/* Flipkart (UI Only) */}
+                  {/* Flipkart */}
                   {showCol("flipkart") && (
                   <td className="px-3 sm:px-4 py-3.5 text-left whitespace-nowrap">
-                    {variantFsn ? (
-                      <div className="flex items-center gap-1.5">
-                        <input
-                          type="number"
-                          min={0}
-                          value={flipkartInputs[inventory.id] ?? ""}
-                          onChange={(e) =>
-                            setFlipkartInputs((prev) => ({
-                              ...prev,
-                              [inventory.id]: e.target.value,
-                            }))
-                          }
-                          placeholder="—"
-                          className="h-8 w-16 rounded-lg border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#080B11] px-2 text-xs font-bold text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#E8C16D]"
-                        />
-                        <button
-                          type="button"
-                          className="inline-flex h-8 items-center rounded-lg border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F5] dark:bg-white/[0.04] px-2.5 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-[#E8C16D] cursor-pointer"
-                        >
-                          Update
-                        </button>
-                      </div>
+                    {isMarketplaceEnabled(
+                      inventory.productVariant?.product?.marketplace,
+                      "FLIPKART"
+                    ) ? (
+                      <span className="inline-flex h-8 min-w-[3.25rem] items-center justify-center rounded-lg border border-[#E7E0D2] dark:border-white/[0.12] bg-[#FAF8F5] dark:bg-[#080B11] px-2.5 text-xs font-bold text-[#0A0E1A] dark:text-white">
+                        {inventory.availableStock}
+                      </span>
                     ) : (
                       <span className="text-xs text-slate-400">—</span>
                     )}

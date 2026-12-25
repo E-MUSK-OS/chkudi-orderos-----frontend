@@ -83,6 +83,36 @@ function formatAmazonDate(val: unknown): string {
   return str;
 }
 
+function formatValidWindowDate(part: string): string {
+  const trimmed = part.trim();
+  if (!trimmed) return "";
+  if (/^\d{2}-[A-Za-z]{3}-\d{4}$/.test(trimmed)) return trimmed;
+  if (/^\d{1,2}[/-]\d{1,2}[/-]\d{4}$/.test(trimmed)) return formatAmazonDate(trimmed);
+  const dt = new Date(trimmed);
+  return Number.isNaN(dt.getTime()) ? "" : formatAmazonDate(trimmed);
+}
+
+function parseWindowRange(val: unknown): { start: string; end: string } {
+  if (!val) return { start: "", end: "" };
+  const str = String(val).trim();
+  if (!str) return { start: "", end: "" };
+
+  // Amazon SP-API uses "start--end" (ISO-8601 interval), also support " - ", " to ", or "/"
+  const parts = str.includes("--")
+    ? str.split("--")
+    : str.includes(" to ")
+      ? str.split(" to ")
+      : str.includes(" - ")
+        ? str.split(" - ")
+        : str.includes("/") && !/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(str)
+          ? str.split("/")
+          : [str];
+
+  const start = parts[0] ? formatValidWindowDate(parts[0]) : "";
+  const end = parts[1] ? formatValidWindowDate(parts[1]) : "";
+  return { start, end };
+}
+
 function formatFileDate(val?: string): string {
   if (val) {
     const dt = new Date(val);
@@ -239,11 +269,22 @@ export async function exportPOItemSheet(po: RequestedPO): Promise<void> {
         (acceptedQty > 0 ? "AC - Accepted: In stock" : "OS - Cancelled: Out of stock")
     );
 
+    const deliveryWindow = parseWindowRange(
+      pickRawValue(item, "Delivery window", "deliveryWindow")
+    );
+    const shipWindow = parseWindowRange(pickRawValue(item, "Ship window", "shipWindow"));
+
     const orderDate =
       formatAmazonDate(pickRawValue(item, "Order date", "orderDate")) || defaultOrderDate;
     const windowStart =
-      formatAmazonDate(pickRawValue(item, "Window start", "windowStart")) || orderDate;
-    const windowEnd = formatAmazonDate(pickRawValue(item, "Window end", "windowEnd"));
+      formatAmazonDate(pickRawValue(item, "Window start", "windowStart")) ||
+      deliveryWindow.start ||
+      shipWindow.start ||
+      orderDate;
+    const windowEnd =
+      formatAmazonDate(pickRawValue(item, "Window end", "windowEnd")) ||
+      deliveryWindow.end ||
+      shipWindow.end;
     const expectedDate =
       formatAmazonDate(pickRawValue(item, "Expected date", "expectedDate")) || windowEnd;
 
@@ -253,7 +294,16 @@ export async function exportPOItemSheet(po: RequestedPO): Promise<void> {
       orderDate,
       String(pickRawValue(item, "Status", "status") || po.amazonState || po.status || "Unconfirmed"),
       String(
-        pickRawValue(item, "Product name", "productName", "Title", "title", "Product") ||
+        pickRawValue(
+          item,
+          "Amazon product name",
+          "amazonProductName",
+          "Product name",
+          "productName",
+          "Title",
+          "title",
+          "Product"
+        ) ||
           item.productTitle ||
           ""
       ),
@@ -322,7 +372,7 @@ export async function exportPOItemSheet(po: RequestedPO): Promise<void> {
           type: "list",
           allowBlank: true,
           formulae: [
-            '"AC - Accepted: In stock,OS - Cancelled: Out of stock,BO - Backordered: Not yet available"',
+            '"AC - Accepted: In stock,CA - Cancelled: Not yet available,OS - Cancelled: Out of stock,R2 - Cancelled: Invalid product information,CP - Discontinued: Obsolete"',
           ],
         };
       }

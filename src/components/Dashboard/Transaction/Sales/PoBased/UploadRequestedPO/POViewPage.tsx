@@ -47,6 +47,8 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
   const [isUploadingSheet, setIsUploadingSheet] = useState(false);
   const [pendingUploadFile, setPendingUploadFile] = useState<File | null>(null);
   const uploadInputRef = useRef<HTMLInputElement | null>(null);
+  const enrichPromiseRef = useRef<Promise<RequestedPO | null> | null>(null);
+  const enrichedPoIdRef = useRef<string | null>(null);
 
   // Fetch PO details directly from the database via API
   useEffect(() => {
@@ -79,6 +81,84 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
       ignore = true;
     };
   }, [poId]);
+
+  const mergeAmazonNames = useCallback(
+    (current: RequestedPO, enriched: RequestedPO): RequestedPO => {
+      const nameByItemId = new Map<string, string>();
+      const nameByAsin = new Map<string, string>();
+      for (const item of enriched.items || []) {
+        const name = item.rawData?.["Amazon product name"];
+        if (typeof name === "string" && name) {
+          if (item.id) nameByItemId.set(item.id, name);
+          if (item.asin) nameByAsin.set(item.asin.toUpperCase(), name);
+        }
+      }
+      if (nameByItemId.size === 0 && nameByAsin.size === 0) return current;
+      return {
+        ...current,
+        items: (current.items || []).map((item) => {
+          const amazonName =
+            (item.id ? nameByItemId.get(item.id) : undefined) ||
+            (item.asin ? nameByAsin.get(item.asin.toUpperCase()) : undefined);
+          if (!amazonName || item.rawData?.["Amazon product name"] === amazonName) {
+            return item;
+          }
+          return {
+            ...item,
+            rawData: {
+              ...(item.rawData || {}),
+              "Amazon product name": amazonName,
+            },
+          };
+        }),
+      };
+    },
+    []
+  );
+
+  const runEnrichAmazonNames = useCallback(
+    (targetPo: RequestedPO): Promise<RequestedPO | null> => {
+      const needsAmazonNames =
+        (Boolean(targetPo.vendorAccountId) || targetPo.fileName === "Amazon API") &&
+        Array.isArray(targetPo.items) &&
+        targetPo.items.some((item) => item.asin && !item.rawData?.["Amazon product name"]);
+
+      if (!needsAmazonNames) return Promise.resolve(null);
+      if (enrichPromiseRef.current && enrichedPoIdRef.current === targetPo.id) {
+        return enrichPromiseRef.current;
+      }
+
+      enrichedPoIdRef.current = targetPo.id;
+      const promise = api
+        .post<{ success?: boolean; data?: RequestedPO }>(
+          `/requested-pos/${targetPo.id}/enrich-amazon-names`
+        )
+        .then((res) => {
+          if (res?.success && res?.data) {
+            const enriched = res.data;
+            setPo((prev) => (prev && prev.id === enriched.id ? mergeAmazonNames(prev, enriched) : prev));
+            return enriched;
+          }
+          return null;
+        })
+        .catch(() => null)
+        .finally(() => {
+          if (enrichPromiseRef.current === promise) {
+            enrichPromiseRef.current = null;
+          }
+        });
+
+      enrichPromiseRef.current = promise;
+      return promise;
+    },
+    [mergeAmazonNames]
+  );
+
+  // Pre-fetch Amazon full product names once in the background when opening the PO page
+  useEffect(() => {
+    if (!po || enrichedPoIdRef.current === po.id) return;
+    void runEnrichAmazonNames(po);
+  }, [po, runEnrichAmazonNames]);
 
   // Handle scanned items change and persist to database
   const handleItemsChange = async (newItems: RequestedPOItem[]) => {
@@ -114,9 +194,15 @@ export default function POViewPage({ id: propId }: POViewPageProps) {
   const handleDownloadSheet = async () => {
     if (!po) return;
     try {
-      await exportPOItemSheet(po);
+      let targetPo = po;
+      const enriched = await runEnrichAmazonNames(po);
+      if (enriched) {
+        targetPo = mergeAmazonNames(po, enriched);
+      }
+
+      await exportPOItemSheet(targetPo);
       setHasDownloadedSheet(true);
-      toast.success(`Downloaded POItemExport for PO #${po.poNumber}`);
+      toast.success(`Downloaded POItemExport for PO #${targetPo.poNumber}`);
     } catch (err: unknown) {
       console.error("Failed to export PO sheet:", err);
       toast.error("Failed to download PO sheet.");

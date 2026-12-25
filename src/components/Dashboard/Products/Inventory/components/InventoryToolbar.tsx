@@ -26,7 +26,6 @@ import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
 import CreateTransferModal from "../../Transfer/components/CreateTransferModal";
 import { usePagePermissions } from "@/utils/pagePermissions";
 
-import SearchBar from "@/components/ui/SearchBar";
 const INVENTORY_COLUMNS = [
   { key: "product", label: "Product" },
   { key: "variantSku", label: "Variant SKU" },
