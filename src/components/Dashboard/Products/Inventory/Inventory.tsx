@@ -125,6 +125,7 @@ const InventoryPage = () => {
     limit: 10,
     search: "",
     warehouseId: "",
+    marketplace: "",
     status: "",
     sortBy: "createdAt",
     sortOrder: "desc",
@@ -220,6 +221,7 @@ const DEFAULT_VISIBLE_COLS: Record<string, boolean> = {
       page: 1,
       search: "",
       warehouseId: "",
+      marketplace: "",
       status: "",
     }));
     refetch();

@@ -27,6 +27,10 @@ import OrderDetailsModal from "./components/OrderDetailsModal";
 import TransitTagLoopModal from "./components/TransitTagLoopModal";
 import type { Order as OrderType } from "./types";
 import { downloadMyntraOrderPicklistExcel } from "./utils/myntraPicklistExcel";
+import {
+  downloadMyntraRowPicklistPDF,
+  extractPicklistLineRows,
+} from "./pdf/PicklistPDF";
 import { socket } from "@/lib/socket";
 import {
   mapMyntraApiOrderToUi,
@@ -152,9 +156,7 @@ const Order = () => {
       | "combo-combined"
   ) => {
     setIsPickingCsvOpen(false);
-    const stageOrders = orders.filter(
-      (o) => o.status === (status === "TRANSIT" ? "TRANSIT" : "PICKING")
-    );
+    const stageOrders = filteredOrders;
     const selectedOrAll =
       selectedRows.length > 0
         ? stageOrders.filter((o) => selectedRows.includes(o.id))
@@ -302,9 +304,7 @@ const Order = () => {
       | "combo-combined"
   ) => {
     setIsPickingDownloadOpen(false);
-    const stageOrders = orders.filter(
-      (o) => o.status === (status === "TRANSIT" ? "TRANSIT" : "PICKING")
-    );
+    const stageOrders = filteredOrders;
     const selectedOrAll =
       selectedRows.length > 0
         ? stageOrders.filter((o) => selectedRows.includes(o.id))
@@ -329,7 +329,15 @@ const Order = () => {
       const res = await myntraOrderService.fetchDocuments(
         targetOrders.map((o) => o.orderId)
       );
-      const docs = res?.orders || [];
+      const orderById = new Map(targetOrders.map((o) => [o.orderId, o]));
+      const docs = (res?.orders || []).map((d) => {
+        const uiOrder = orderById.get(d.sellerOrderId);
+        return {
+          ...d,
+          sku: d.sku || uiOrder?.sku || "",
+          assignedTag: d.assignedTag || uiOrder?.assignedTag || null,
+        };
+      });
       if (kind === "invoices") {
         await downloadMergedInvoicesPdf(docs);
       } else if (kind === "labels") {
@@ -661,6 +669,151 @@ const Order = () => {
       return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
     };
 
+    if (status === "TRANSIT") {
+      const transitHeaders = [
+        "CGST",
+        "Destination Pincode",
+        "Packed On",
+        "Order id",
+        "Destination City",
+        "Status",
+        "MRP",
+        "SGST",
+        "Myntra SKU",
+        "Type",
+        "IGST",
+        "Seller_sku_code",
+        "Store Packet Id",
+        "Selling value",
+        "Order_release_id",
+        "Created On",
+        "Destination State",
+        "Tracking_id",
+      ];
+
+      const transitRows: Array<Array<string | number>> = [];
+
+      for (const o of targetOrders) {
+        const raw = (o.rawPayload || {}) as Record<string, unknown>;
+        const addr = ((raw.shippingAddress ||
+          raw.deliveryAddress ||
+          raw.customerAddress ||
+          {}) as Record<string, unknown>);
+        const rawEntries = Array.isArray(raw.orderLineEntries)
+          ? (raw.orderLineEntries as Array<Record<string, unknown>>)
+          : [];
+        const lineItems =
+          rawEntries.length > 0
+            ? rawEntries
+            : Array.isArray(o.orderLineIds) && o.orderLineIds.length > 0
+              ? (o.orderLineIds as Array<Record<string, unknown>>)
+              : [{} as Record<string, unknown>];
+
+        const lineCodes = (o.orderLineIds || [])
+          .map((l) => String(l.status_code || "").toUpperCase())
+          .filter(Boolean);
+        const lastEvt = String(raw.lastPacketEvent || "").trim().toLowerCase();
+        const derivedStatus =
+          lineCodes.includes("DL") || lastEvt === "delivered"
+            ? "DELIVERED"
+            : lineCodes.includes("SH") || lastEvt === "shipped"
+              ? "SHIPPED"
+              : lineCodes.includes("PK") || lastEvt === "packed"
+                ? "PACKED"
+                : "PICKED";
+
+        for (const line of lineItems) {
+          const lineCode = String(line.status_code || "").toUpperCase();
+          const rowStatus =
+            lineCode === "DL"
+              ? "DELIVERED"
+              : lineCode === "SH"
+                ? "SHIPPED"
+                : lineCode === "PK"
+                  ? "PACKED"
+                  : derivedStatus;
+
+          transitRows.push([
+            String(line.cgst ?? line.cgstAmount ?? raw.cgst ?? 0),
+            String(
+              raw.destinationPincode ??
+                raw.pincode ??
+                addr.pincode ??
+                addr.postalCode ??
+                line.pincode ??
+                ""
+            ),
+            String(
+              raw.packedOn ??
+                raw.packedAt ??
+                raw.packetCreatedOn ??
+                o.orderedOnIso ??
+                o.orderedOn ??
+                ""
+            ),
+            o.orderId,
+            String(raw.destinationCity ?? raw.city ?? addr.city ?? ""),
+            rowStatus,
+            String(line.mrp ?? line.itemMrp ?? raw.mrp ?? ""),
+            String(line.sgst ?? line.sgstAmount ?? raw.sgst ?? 0),
+            String(
+              line.myntraSkuCode ??
+                line.skuId ??
+                line.myntraSku ??
+                line.skuCode ??
+                line.sku ??
+                o.sku ??
+                ""
+            ),
+            String(line.orderType ?? raw.orderType ?? raw.type ?? "Regular"),
+            String(line.igst ?? line.igstAmount ?? raw.igst ?? 0),
+            String(
+              line.sellerSkuCode ?? line.skuCode ?? line.sku ?? o.sku ?? ""
+            ),
+            String(
+              o.packetId ?? raw.storePacketId ?? raw.packetId ?? ""
+            ),
+            String(
+              line.sellingValue ??
+                line.sellingPrice ??
+                line.price ??
+                line.finalAmount ??
+                raw.sellingValue ??
+                raw.totalAmount ??
+                ""
+            ),
+            String(
+              line.orderReleaseId ??
+                line.orderLineId ??
+                line.id ??
+                raw.orderReleaseId ??
+                ""
+            ),
+            String(
+              o.orderedOnIso ?? raw.createdOn ?? raw.orderedOn ?? o.orderedOn ?? ""
+            ),
+            String(raw.destinationState ?? raw.state ?? addr.state ?? ""),
+            String(
+              o.trackingNumber ?? raw.trackingNumber ?? raw.trackingId ?? ""
+            ),
+          ]);
+        }
+      }
+
+      const csv = [transitHeaders, ...transitRows]
+        .map((r) => r.map(esc).join(","))
+        .join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Myntra_TRANSIT_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success(`Downloaded ${targetOrders.length} transit order(s).`);
+      return;
+    }
+
     const headers = [
       "Order ID",
       "SKU",
@@ -713,7 +866,8 @@ const Order = () => {
 
   const handleRowPicklistPdf = async (groupOrders: OrderType[]) => {
     if (groupOrders.length === 0) return;
-    toast.info("Picklist PDF format will be configured soon.");
+    downloadMyntraRowPicklistPDF(groupOrders);
+    toast.success("Downloaded Picklist PDF.");
   };
 
   const handleRowPicklistCsv = async (groupOrders: OrderType[]) => {
@@ -731,64 +885,14 @@ const Order = () => {
       "expiryDates",
     ];
 
-    const rows: Array<Array<string | number>> = [];
-    for (const o of groupOrders) {
-      const rawEntries = Array.isArray(o.rawPayload?.orderLineEntries)
-        ? (o.rawPayload.orderLineEntries as Array<Record<string, unknown>>)
-        : [];
-      const lineItems =
-        rawEntries.length > 0
-          ? rawEntries
-          : ((o.orderLineIds || []) as Array<Record<string, unknown>>);
-
-      if (lineItems.length > 0) {
-        for (let idx = 0; idx < lineItems.length; idx++) {
-          const line = lineItems[idx] || {};
-          const lineQty = Number(line.quantity ?? line.qty);
-          const qty =
-            Number.isFinite(lineQty) && lineQty > 0
-              ? lineQty
-              : lineItems.length === 1
-                ? Math.max(1, Number(o.quantity) || 1)
-                : 1;
-          rows.push([
-            String(line.binBarcode || "N/A"),
-            String(
-              line.myntraSkuCode ||
-                line.skuId ||
-                line.myntraSku ||
-                line.skuCode ||
-                line.sku ||
-                o.sku ||
-                "N/A"
-            ),
-            String(
-              line.sellerSkuCode || line.skuCode || line.sku || o.sku || "N/A"
-            ),
-            String(
-              line.productDescription ||
-                line.productName ||
-                line.itemName ||
-                line.styleName ||
-                line.title ||
-                line.description ||
-                "N/A"
-            ),
-            qty,
-            String(line.expiryDates || line.expiryDate || "N/A"),
-          ]);
-        }
-      } else {
-        rows.push([
-          "N/A",
-          o.sku || "N/A",
-          o.sku || "N/A",
-          "N/A",
-          Math.max(1, Number(o.quantity) || 1),
-          "N/A",
-        ]);
-      }
-    }
+    const rows = extractPicklistLineRows(groupOrders).map((r) => [
+      r.binBarcode,
+      r.myntraSkuCode,
+      r.sellerSkuCode,
+      r.productDescription,
+      r.quantity,
+      r.expiryDates,
+    ]);
 
     const csv =
       [headers, ...rows].map((r) => r.map(esc).join(",")).join("\r\n");
@@ -1205,7 +1309,7 @@ const Order = () => {
                 )}
 
                 {status === "TRANSIT" && counts.TRANSIT > 0 && (() => {
-                  const transitOrders = orders.filter((o) => o.status === "TRANSIT");
+                  const transitOrders = filteredOrders;
                   const activeTransit =
                     selectedRows.length > 0
                       ? transitOrders.filter((o) => selectedRows.includes(o.id))

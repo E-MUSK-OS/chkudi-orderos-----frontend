@@ -4,6 +4,9 @@ import React from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import CopyButton from "@/components/ui/CopyButton";
 import { Order } from "../types";
+import PicklistOrdersModal, {
+  type PicklistSelection,
+} from "./PicklistOrdersModal";
 
 interface Props {
   orders: Order[];
@@ -31,6 +34,8 @@ const OrderTable = ({
   const isPicking = status === "PICKING";
   const isTransit = status === "TRANSIT";
   const showDispatchCols = false;
+  const [selectedPicklist, setSelectedPicklist] =
+    React.useState<PicklistSelection | null>(null);
 
   const pickingGroups = React.useMemo(() => {
     if (!isPicking) return [];
@@ -252,20 +257,19 @@ const OrderTable = ({
 
                       <td className="px-2.5 sm:px-4 py-2.5 sm:py-3.5 text-left font-semibold whitespace-nowrap">
                         <div className="inline-flex items-center gap-1">
-                          {onOrderClick ? (
-                            <button
-                              type="button"
-                              onClick={() => onOrderClick(group.orders[0])}
-                              className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
-                              title={`View details for ${group.picklistId} (${group.orders.length} order(s))`}
-                            >
-                              {group.picklistId}
-                            </button>
-                          ) : (
-                            <span className="text-slate-900 dark:text-white">
-                              {group.picklistId}
-                            </span>
-                          )}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setSelectedPicklist({
+                                picklistId: group.picklistId,
+                                orders: group.orders,
+                              })
+                            }
+                            className="text-left font-bold text-[#B88728] dark:text-[#E8C16D] hover:underline cursor-pointer"
+                            title={`View orders in ${group.picklistId} (${group.orders.length} order(s))`}
+                          >
+                            {group.picklistId}
+                          </button>
                           {group.picklistId && group.picklistId !== "—" && (
                             <CopyButton text={group.picklistId} />
                           )}
@@ -525,6 +529,11 @@ const OrderTable = ({
           {pagination}
         </div>
       )}
+
+      <PicklistOrdersModal
+        picklist={selectedPicklist}
+        onClose={() => setSelectedPicklist(null)}
+      />
     </div>
   );
 };

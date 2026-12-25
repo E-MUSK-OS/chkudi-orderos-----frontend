@@ -211,7 +211,20 @@ async function pruneStore(db: IDBDatabase, storeName: string, now: number): Prom
  * Clean expired Myntra picklist state (> 7 days) from myntra_picklist_idb_v1
  */
 async function pruneMyntraPicklist(now: number): Promise<boolean> {
-  const db = await openDatabase("myntra_picklist_idb_v1", 1);
+  if (typeof window === "undefined" || !window.indexedDB) return false;
+
+  if (typeof window.indexedDB.databases === "function") {
+    try {
+      const dbs = await window.indexedDB.databases();
+      if (!dbs.some((entry) => entry.name === "myntra_picklist_idb_v1")) {
+        return false;
+      }
+    } catch {
+      // Fallback to opening without a hardcoded version
+    }
+  }
+
+  const db = await openDatabase("myntra_picklist_idb_v1");
   if (!db) return false;
 
   return new Promise((resolve) => {

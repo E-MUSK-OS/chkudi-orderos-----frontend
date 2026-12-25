@@ -10,6 +10,7 @@ import {
   overrideMyntraDiscount,
   registerMyntraFailureInventory,
   updateMyntraExpiry,
+  updateMyntraInventory,
   upsertMyntraSkus,
   upsertMyntraWarehouseSkus,
 } from "../services/inventory.service";
@@ -43,6 +44,7 @@ const MyntraInventoryToolsModal = ({ mode, onClose }: Props) => {
   const [price, setPrice] = useState("999");
   const [warehouseName, setWarehouseName] = useState("WH1");
   const [skusList, setSkusList] = useState("SKU1, SKU2");
+  const [warehouseStockQty, setWarehouseStockQty] = useState("");
   const [discount, setDiscount] = useState("10");
   const [startDate, setStartDate] = useState(
     () => new Date().toISOString().slice(0, 10)
@@ -128,11 +130,29 @@ const MyntraInventoryToolsModal = ({ mode, onClose }: Props) => {
           toast.error("Warehouse name and at least one SKU are required.");
           return;
         }
+        const trimmedWh = warehouseName.trim();
         await upsertMyntraWarehouseSkus(
-          [{ warehouseName: warehouseName.trim(), skus }],
+          [{ warehouseName: trimmedWh, skus }],
           token
         );
-        toast.success(`Upserted Myntra warehouse ${warehouseName.trim()}.`);
+        const trimmedQty = warehouseStockQty.trim();
+        if (trimmedQty !== "") {
+          const parsedQty = Math.max(0, Number(trimmedQty) || 0);
+          await updateMyntraInventory(
+            skus.map((sku) => ({
+              sku,
+              store_code: trimmedWh,
+              quantity: parsedQty,
+              processingSla: 3,
+            })),
+            token
+          );
+          toast.success(
+            `Upserted Myntra warehouse ${trimmedWh} & synced stock (${parsedQty}).`
+          );
+        } else {
+          toast.success(`Upserted Myntra warehouse ${trimmedWh}.`);
+        }
       }
       onClose();
     } catch (err: unknown) {
@@ -188,6 +208,19 @@ const MyntraInventoryToolsModal = ({ mode, onClose }: Props) => {
                   value={skusList}
                   onChange={(e) => setSkusList(e.target.value)}
                   placeholder="SKU1, SKU2"
+                  className="w-full h-11 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] px-4 text-sm text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/50"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Initial Stock Quantity (optional, syncs via Myntra Inventory API)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={warehouseStockQty}
+                  onChange={(e) => setWarehouseStockQty(e.target.value)}
+                  placeholder="e.g. 10 (leave blank to skip inventory update)"
                   className="w-full h-11 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] px-4 text-sm text-[#0A0E1A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#E8C16D]/50"
                 />
               </div>

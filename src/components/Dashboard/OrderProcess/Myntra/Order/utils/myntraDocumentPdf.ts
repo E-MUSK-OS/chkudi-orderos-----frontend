@@ -281,7 +281,7 @@ export async function downloadCombinedDocsPdf(
       try {
         const lblBytes = base64ToUint8Array(item.shippingLabelDocument.base64);
         const lblDoc = await PDFDocument.load(lblBytes);
-        await stampTagOnLabelDoc(lblDoc, item.assignedTag);
+        await stampTagOnLabelDoc(lblDoc, item.assignedTag, item.sku);
         const lblPages = await merged.copyPages(lblDoc, lblDoc.getPageIndices());
         lblPages.forEach((p) => merged.addPage(p));
         addedForOrder = true;
