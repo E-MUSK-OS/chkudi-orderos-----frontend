@@ -22,7 +22,6 @@ export function indexVariants(products: { masterSku?: string; variants?: { varia
 
 export function availableVariants(index: VariantIndex, selection?: string | string[]) {
   const result = new Set<string>();
-  if (!selection?.length) return result;
   const masters = selectedSkus(selection);
   for (const [master, variants] of index) {
     if (masters.size && !masters.has(master)) continue;

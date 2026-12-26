@@ -31,6 +31,9 @@ export default function ThemeMultiSelectFilter({
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [openUpward, setOpenUpward] = useState(false);
+  const [alignRight, setAlignRight] = useState(false);
+  const [listMaxHeight, setListMaxHeight] = useState(224);
+  const [menuMaxWidth, setMenuMaxWidth] = useState(300);
   const containerRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -62,18 +65,40 @@ export default function ThemeMultiSelectFilter({
     };
   }, [isOpen, onOpenChange]);
 
-  // Determine direction to open
+  // Determine direction & clamped height/alignment so menu stays inside viewport/container/card on all screens
   const determineDirection = () => {
     if (!containerRef.current) return;
-    const { spaceBelow, spaceAbove } = getAvailableVerticalSpace(containerRef.current);
-    const neededSpace = Math.min(Math.max(realOptions.length * 36 + 90, 120), 300);
-    if (spaceBelow >= neededSpace) {
-      setOpenUpward(false);
-    } else if (spaceAbove >= neededSpace) {
-      setOpenUpward(true);
-    } else {
-      setOpenUpward(spaceAbove > spaceBelow);
+    let { spaceBelow, spaceAbove, rect, viewportWidth } = getAvailableVerticalSpace(containerRef.current);
+    const boundary = containerRef.current.closest("[data-dropdown-boundary]") as HTMLElement | null;
+    let rightSpace = viewportWidth - rect.left - 12;
+    let leftSpace = rect.right - 12;
+    if (boundary) {
+      const bRect = boundary.getBoundingClientRect();
+      spaceBelow = Math.min(spaceBelow, bRect.bottom - rect.bottom);
+      spaceAbove = Math.min(spaceAbove, rect.top - bRect.top);
+      rightSpace = Math.min(rightSpace, bRect.right - rect.left - 12);
+      leftSpace = Math.min(leftSpace, rect.right - bRect.left - 12);
     }
+
+    const chromeHeight = realOptions.length > 5 ? 104 : 58;
+    const neededSpace = Math.min(Math.max(realOptions.length * 36 + chromeHeight, 140), 330);
+    const upward =
+      spaceBelow >= neededSpace
+        ? false
+        : spaceAbove >= neededSpace
+          ? true
+          : spaceAbove > spaceBelow;
+
+    const availSpace = Math.max(0, (upward ? spaceAbove : spaceBelow) - 12);
+    const clampedListHeight = Math.max(72, Math.min(224, availSpace - chromeHeight));
+
+    const shouldAlignRight = rightSpace < 240 && leftSpace > rightSpace;
+    const clampedMaxWidth = Math.max(160, Math.min(300, shouldAlignRight ? leftSpace : rightSpace));
+
+    setOpenUpward(upward);
+    setListMaxHeight(clampedListHeight);
+    setAlignRight(shouldAlignRight);
+    setMenuMaxWidth(clampedMaxWidth);
   };
 
   const handleToggleOpen = () => {
@@ -146,25 +171,29 @@ export default function ThemeMultiSelectFilter({
           buttonClassName
         )}
       >
-        <span className="truncate max-w-[170px]">{displayText}</span>
-        {hasSpecificSelection && (
-          <span className="ml-1 inline-flex items-center justify-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF9EC] text-[#B88728] border border-[#B88728]/20 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:border-[#F5C451]/20">
-            {value.length}
-          </span>
-        )}
-        <ChevronDown
-          className={cn(
-            "h-3.5 w-3.5 shrink-0 text-[#B88728] dark:text-[#F5C451] transition-transform duration-200",
-            isOpen && "rotate-180"
+        <span className="truncate min-w-0">{displayText}</span>
+        <span className="inline-flex items-center gap-1.5 shrink-0">
+          {hasSpecificSelection && (
+            <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF9EC] text-[#B88728] border border-[#B88728]/20 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:border-[#F5C451]/20">
+              {value.length}
+            </span>
           )}
-        />
+          <ChevronDown
+            className={cn(
+              "h-3.5 w-3.5 shrink-0 text-[#B88728] dark:text-[#F5C451] transition-transform duration-200",
+              isOpen && "rotate-180"
+            )}
+          />
+        </span>
       </button>
 
       {isOpen && (
         <div
           ref={menuRef}
+          style={{ maxWidth: `${menuMaxWidth}px` }}
           className={cn(
-            "absolute z-50 min-w-[220px] max-w-[300px] w-max rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 text-xs animate-in fade-in duration-100",
+            "absolute z-50 min-w-[min(220px,100%)] w-max rounded-2xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-xl dark:shadow-black/50 p-1.5 text-xs animate-in fade-in duration-100",
+            alignRight ? "right-0" : "left-0",
             openUpward ? "bottom-full mb-2 origin-bottom" : "top-full mt-2 origin-top"
           )}
         >
@@ -218,7 +247,10 @@ export default function ThemeMultiSelectFilter({
           </div>
 
           {/* Options list */}
-          <div className="max-h-56 overflow-y-auto py-0.5 flex flex-col gap-0.5 pr-1 custom-scrollbar">
+          <div
+            style={{ maxHeight: `${listMaxHeight}px` }}
+            className="overflow-y-auto py-0.5 flex flex-col gap-0.5 pr-1 custom-scrollbar"
+          >
             {filteredOptions.length === 0 ? (
               <div className="px-3 py-2 text-center text-slate-400 text-[11px]">
                 No matching options found

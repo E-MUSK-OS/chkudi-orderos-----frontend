@@ -250,6 +250,7 @@ export function useUploadExcelFilters(profile: ProfileKey) {
                 }
               });
               setMaterialOptions(dedupedMaterials);
+              setVariantIndex(indexVariants(items));
               const distinctMaster = Array.from(
                 new Set(items.map((m) => String(m.masterSku || "").trim()).filter(Boolean))
               );

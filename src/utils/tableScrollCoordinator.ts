@@ -278,6 +278,12 @@ export function coordinateTableWheelScroll({
     (e.composedPath().includes(tableContainer) ||
       tableContainer.contains(e.target as Node));
 
+  // If cursor is over a scrollable element outside the table (e.g. dropdowns/popovers),
+  // let the browser handle native wheel scrolling instead of hijacking it.
+  if (!isOverTable && findScrollableElement(e.target, scrollContainer)) {
+    return;
+  }
+
   // Find if cursor is over a nested inner scroll container (e.g. variant table)
   const innerContainer =
     isOverTable && tableContainer

@@ -78,6 +78,28 @@ const getDateRangeBounds = (range: { from?: Date; to?: Date }) => {
   return { fromStart, toEnd };
 };
 
+const matchesOrderType = (
+  order: OrderType,
+  orderType: "ALL" | "SINGLE" | "COMBO"
+) => {
+  if (orderType === "ALL") return true;
+  const qty = Number(order.quantity) || 1;
+  return orderType === "COMBO" ? qty > 1 : qty <= 1;
+};
+
+const matchesTransitPacketStatus = (order: OrderType, packetStatus: string) => {
+  if (packetStatus === "ALL") return true;
+  const lineCodes = (order.orderLineIds || [])
+    .map((l) => String(l.status_code || "").toUpperCase())
+    .filter(Boolean);
+  const derived = lineCodes.includes("DL")
+    ? "DELIVERED"
+    : lineCodes.includes("SH")
+      ? "SHIPPED"
+      : "PICKED";
+  return derived === packetStatus;
+};
+
 const Order = () => {
   const [orders, setOrders] = useState<OrderType[]>([]);
   const [page, setPage] = useState(1);
@@ -431,16 +453,8 @@ const Order = () => {
       const matchStatus = order.status === status;
       if (!matchSearch || !matchStatus) return false;
 
-      if (status === "TRANSIT" && transitPacketStatus !== "ALL") {
-        const lineCodes = (order.orderLineIds || [])
-          .map((l) => String(l.status_code || "").toUpperCase())
-          .filter(Boolean);
-        const derived = lineCodes.includes("DL")
-          ? "DELIVERED"
-          : lineCodes.includes("SH")
-            ? "SHIPPED"
-            : "PICKED";
-        if (derived !== transitPacketStatus) return false;
+      if (status === "TRANSIT" && !matchesTransitPacketStatus(order, transitPacketStatus)) {
+        return false;
       }
 
       if (fromStart !== null || toEnd !== null) {
@@ -454,10 +468,9 @@ const Order = () => {
 
       if (
         (status === "PICKING" || status === "TRANSIT") &&
-        pickingOrderType !== "ALL"
+        !matchesOrderType(order, pickingOrderType)
       ) {
-        const qty = Number(order.quantity) || 1;
-        return pickingOrderType === "COMBO" ? qty > 1 : qty <= 1;
+        return false;
       }
 
       return true;
@@ -497,6 +510,13 @@ const Order = () => {
 
     const transitOrders = orders.filter((o) => {
       if (o.status !== "TRANSIT") return false;
+      if (
+        status === "TRANSIT" &&
+        (!matchesOrderType(o, pickingOrderType) ||
+          !matchesTransitPacketStatus(o, transitPacketStatus))
+      ) {
+        return false;
+      }
       if (fromStart === null && toEnd === null) return true;
       const orderTime = o.orderedOnIso ? new Date(o.orderedOnIso).getTime() : NaN;
       if (Number.isNaN(orderTime)) return false;
@@ -505,13 +525,19 @@ const Order = () => {
       return true;
     });
 
+    const pickingOrders = orders.filter((o) => {
+      if (o.status !== "PICKING") return false;
+      if (status === "PICKING" && !matchesOrderType(o, pickingOrderType)) return false;
+      return true;
+    });
+
     return {
       OPEN: orders.filter((o) => o.status === "OPEN").length,
       PRIORITY: orders.filter((o) => o.status === "PRIORITY").length,
-      PICKING: orders.filter((o) => o.status === "PICKING").length,
+      PICKING: pickingOrders.length,
       TRANSIT: transitOrders.length,
     };
-  }, [orders, status, transitDateBounds]);
+  }, [orders, status, transitDateBounds, pickingOrderType, transitPacketStatus]);
 
   const cancelledOrders = useMemo(() => {
     const dbCancelled = orders.filter((o) => o.status === "CANCELLED");

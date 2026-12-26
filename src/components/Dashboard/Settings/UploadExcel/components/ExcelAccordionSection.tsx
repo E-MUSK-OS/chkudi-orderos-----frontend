@@ -57,7 +57,7 @@ export default function ExcelAccordionSection({
   const handleFilterChange = (key: string, value: string | string[]) => {
     setFilters((prev) => {
       const next = { ...prev, [key]: value };
-      if (profile === "product" && key === "masterSku") {
+      if ((profile === "product" || profile === "material") && key === "masterSku") {
         const allowed = availableVariants(variantIndex, value);
         const kept = [...selectedSkus(prev.variantSku)].filter((sku) => allowed.has(sku));
         next.variantSku = kept;
@@ -161,7 +161,9 @@ export default function ExcelAccordionSection({
         title={`Uploading ${section.title}`}
         subtitle="Processing your Excel spreadsheet & syncing records in real-time."
       />
-      <div className={cn(
+      <div
+        data-dropdown-boundary
+        className={cn(
         "rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm mb-3 sm:mb-3.5 transition-all hover:border-[#E8C16D]/40 dark:hover:border-white/[0.14]",
         activeDropdownKey
           ? "relative z-50 overflow-visible"
@@ -197,17 +199,17 @@ export default function ExcelAccordionSection({
       {isOpen && (
         <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-5 space-y-4 sm:space-y-5 animate-in fade-in duration-150 rounded-b-2xl sm:rounded-b-3xl">
           {section.isCreate ? (
-            <div className="flex flex-row items-center gap-2 sm:gap-3 pt-2 w-full sm:w-auto">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-2 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={handleBlankTemplateClick}
                 disabled={isDownloading}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] px-3.5 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:h-11 text-xs sm:text-sm font-bold shadow-xs hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial whitespace-nowrap"
+                className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] px-2.5 min-[375px]:px-3.5 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:h-11 text-xs sm:text-sm font-bold shadow-xs hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial min-w-0 whitespace-nowrap"
               >
                 {isDownloading ? (
-                  <Loader2 className="h-4 w-4 animate-spin text-[#B88728] dark:text-[#E8C16D] shrink-0" />
+                  <Loader2 className="h-3.5 w-3.5 min-[375px]:h-4 min-[375px]:w-4 animate-spin text-[#B88728] dark:text-[#E8C16D] group-hover:text-[#4A3514] dark:group-hover:text-[#0A0E1A] shrink-0" />
                 ) : (
-                  <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
+                  <Download className="h-3.5 w-3.5 min-[375px]:h-4 min-[375px]:w-4 text-[#B88728] dark:text-[#E8C16D] group-hover:text-[#4A3514] dark:group-hover:text-[#0A0E1A] shrink-0" />
                 )}
                 <span>Blank Template</span>
               </button>
@@ -216,12 +218,12 @@ export default function ExcelAccordionSection({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploading}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] px-4 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:h-11 text-xs sm:text-sm font-bold shadow-sm cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] px-2.5 min-[375px]:px-4 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:h-11 text-xs sm:text-sm font-bold shadow-sm cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial min-w-0 whitespace-nowrap"
               >
                 {isUploading ? (
-                  <Loader2 className="h-4 w-4 animate-spin text-[#0A0E1A] shrink-0" />
+                  <Loader2 className="h-3.5 w-3.5 min-[375px]:h-4 min-[375px]:w-4 animate-spin text-[#0A0E1A] shrink-0" />
                 ) : (
-                  <Upload className="h-4 w-4 text-[#0A0E1A] shrink-0" />
+                  <Upload className="h-3.5 w-3.5 min-[375px]:h-4 min-[375px]:w-4 text-[#0A0E1A] shrink-0" />
                 )}
                 <span>Upload</span>
               </button>
@@ -251,7 +253,7 @@ export default function ExcelAccordionSection({
                     </label>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5">
                     {availableFields.map((field) => {
                       const isFixed = fixedFields.includes(field);
                       const isSelected = selectedFields.includes(field);
@@ -262,7 +264,7 @@ export default function ExcelAccordionSection({
                           aria-pressed={isSelected}
                           onClick={() => handleToggleField(field)}
                           className={cn(
-                            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs transition-all select-none border",
+                            "inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 text-[11px] sm:px-3 sm:py-1.5 sm:text-xs rounded-2xl transition-all select-none border",
                             isSelected
                               ? "bg-[#FFF9EC] dark:bg-transparent border-[#B88728] dark:border-white text-[#B88728] dark:text-white font-semibold shadow-2xs"
                               : "bg-white dark:bg-[#1A1D27] border-slate-300 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500",
@@ -293,7 +295,7 @@ export default function ExcelAccordionSection({
                     <div className="h-px flex-1 bg-slate-200 dark:bg-white/[0.08]" />
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="grid grid-cols-1 min-[425px]:grid-cols-2 lg:grid-cols-3 gap-3">
                     {section.filterKeys.map((filterKey) => {
                       const label =
                         filterKey === "masterSku"
@@ -318,8 +320,8 @@ export default function ExcelAccordionSection({
                           : [currentVal];
 
                         return (
-                          <div key={filterKey} className="flex items-center gap-2 text-xs">
-                            <span className="text-slate-500 dark:text-slate-400 font-medium">
+                          <div key={filterKey} className="flex flex-col gap-1.5 min-w-0 sm:flex-row sm:items-center sm:gap-2 text-xs">
+                            <span className="text-slate-500 dark:text-slate-400 font-medium sm:w-24 sm:shrink-0 truncate">
                               {label}
                             </span>
                             <ThemeMultiSelectFilter
@@ -327,7 +329,8 @@ export default function ExcelAccordionSection({
                               onChange={(val) => handleFilterChange(filterKey, val)}
                               options={options}
                               placeholder={`Select ${label}`}
-                              buttonClassName="h-10 sm:h-11 w-[210px] sm:w-[220px] px-3.5 text-xs sm:text-sm rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
+                              className="w-full sm:flex-1 sm:min-w-0"
+                              buttonClassName="h-10 sm:h-11 w-full px-3.5 text-xs sm:text-sm rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
                               onOpenChange={(open) => setActiveDropdownKey((prev) => (open ? filterKey : prev === filterKey ? null : prev))}
                             />
                           </div>
@@ -335,8 +338,8 @@ export default function ExcelAccordionSection({
                       }
 
                       return (
-                        <div key={filterKey} className="flex items-center gap-2 text-xs">
-                          <span className="text-slate-500 dark:text-slate-400 font-medium">
+                        <div key={filterKey} className="flex flex-col gap-1.5 min-w-0 sm:flex-row sm:items-center sm:gap-2 text-xs">
+                          <span className="text-slate-500 dark:text-slate-400 font-medium sm:w-24 sm:shrink-0 truncate">
                             {label}
                           </span>
                           <ThemeSelectDropdown
@@ -345,8 +348,9 @@ export default function ExcelAccordionSection({
                             showAllLabel
                             onChange={(val) => handleFilterChange(filterKey, val)}
                             options={options as ThemeSelectOption[]}
-                              buttonClassName="h-10 sm:h-11 w-[210px] sm:w-[220px] px-3.5 text-xs sm:text-sm rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
-                              onOpenChange={(open) => setActiveDropdownKey((prev) => (open ? filterKey : prev === filterKey ? null : prev))}
+                            className="w-full sm:flex-1 sm:min-w-0"
+                            buttonClassName="h-10 sm:h-11 w-full px-3.5 text-xs sm:text-sm rounded-2xl bg-white dark:bg-[#131622] border border-[#E7E0D2] dark:border-white/[0.08] text-slate-800 dark:text-white font-medium hover:border-[#E8C16D] dark:hover:border-[#F5C451]/50 shadow-xs"
+                            onOpenChange={(open) => setActiveDropdownKey((prev) => (open ? filterKey : prev === filterKey ? null : prev))}
                           />
                         </div>
                       );
@@ -356,17 +360,17 @@ export default function ExcelAccordionSection({
               )}
 
               {/* Action Buttons matching OrderOS theme */}
-              <div className="flex flex-row items-center gap-2 sm:gap-3 pt-3 w-full sm:w-auto">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-3 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={handleDownloadClick}
                   disabled={isDownloading}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] px-3.5 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:h-11 text-xs sm:text-sm font-bold shadow-xs hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial whitespace-nowrap"
+                className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E8C16D]/60 dark:border-white/[0.15] bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] px-2.5 min-[375px]:px-3.5 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:h-11 text-xs sm:text-sm font-bold shadow-xs hover:bg-[#FDF2D1] hover:border-[#E8C16D] hover:text-[#4A3514] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] ring-1 ring-[#E8C16D]/20 dark:ring-0 active:scale-[0.98] cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial min-w-0 whitespace-nowrap"
               >
                 {isDownloading ? (
-                  <Loader2 className="h-4 w-4 animate-spin text-[#B88728] dark:text-[#E8C16D] shrink-0" />
+                  <Loader2 className="h-3.5 w-3.5 min-[375px]:h-4 min-[375px]:w-4 animate-spin text-[#B88728] dark:text-[#E8C16D] group-hover:text-[#4A3514] dark:group-hover:text-[#0A0E1A] shrink-0" />
                 ) : (
-                  <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D] shrink-0" />
+                  <Download className="h-3.5 w-3.5 min-[375px]:h-4 min-[375px]:w-4 text-[#B88728] dark:text-[#E8C16D] group-hover:text-[#4A3514] dark:group-hover:text-[#0A0E1A] shrink-0" />
                   )}
                   <span>Download</span>
                 </button>
@@ -375,12 +379,12 @@ export default function ExcelAccordionSection({
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isUploading}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] px-4 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:h-11 text-xs sm:text-sm font-bold shadow-sm cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] text-[#0A0E1A] px-2.5 min-[375px]:px-4 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:h-11 text-xs sm:text-sm font-bold shadow-sm cursor-pointer transition-all disabled:opacity-60 flex-1 sm:flex-initial min-w-0 whitespace-nowrap"
               >
                 {isUploading ? (
-                  <Loader2 className="h-4 w-4 animate-spin text-[#0A0E1A] shrink-0" />
+                  <Loader2 className="h-3.5 w-3.5 min-[375px]:h-4 min-[375px]:w-4 animate-spin text-[#0A0E1A] shrink-0" />
                 ) : (
-                  <Upload className="h-4 w-4 text-[#0A0E1A] shrink-0" />
+                  <Upload className="h-3.5 w-3.5 min-[375px]:h-4 min-[375px]:w-4 text-[#0A0E1A] shrink-0" />
                   )}
                   <span>Upload & Update</span>
                 </button>

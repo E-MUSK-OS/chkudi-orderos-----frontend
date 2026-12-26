@@ -126,7 +126,8 @@ export default function ThemeSelectDropdown({
   // Recalculate on scroll or resize while open
   useEffect(() => {
     if (!isOpen) return;
-    const handleScrollOrResize = () => {
+    const handleScrollOrResize = (e?: Event) => {
+      if (e?.target && menuRef.current?.contains(e.target as Node)) return;
       determineDirection();
     };
     window.addEventListener("resize", handleScrollOrResize, { passive: true });
@@ -256,10 +257,8 @@ export default function ThemeSelectDropdown({
             )}
           >
             <div
-              className="overflow-y-auto flex flex-col gap-0.5 pr-1 custom-scrollbar"
+              className="overflow-y-auto overscroll-contain flex flex-col gap-0.5 pr-1 custom-scrollbar"
               style={{
-                scrollbarWidth: "none",
-                msOverflowStyle: "none",
                 maxHeight: `${maxMenuHeight || 240}px`,
               }}
             >
@@ -298,6 +297,7 @@ export default function ThemeSelectDropdown({
                       onOpenChange?.(false);
                     }}
                     className={`
+                      shrink-0
                       flex
                       items-center
                       justify-between

@@ -758,12 +758,15 @@ export async function validateUpdateFile(
   const expectedList = hasSelectableFields
     ? [idHeader, ...(selectedFields ?? []), ...(section.fixedFields ?? [])]
     : [
-        idHeader,
-        ...(section.fixedFields ?? []),
-        ...(sectionId.endsWith("-rack-address") ? ["Master SKU", "Rack Address"] : []),
-      ];
+      idHeader,
+      ...(section.fixedFields ?? []),
+      ...(sectionId.endsWith("-rack-address") ? ["Master SKU", "Rack Address"] : []),
+    ];
 
   const allowed = new Set(expectedList.map(normalizeHeader));
+  if (sectionId === "product-rack-address" || sectionId === "material-rack-address") {
+    allowed.add(normalizeHeader("Variant SKU"));
+  }
 
   const XLSX = await import("xlsx");
   const workbook = XLSX.read(await file.arrayBuffer(), { type: "array", raw: true });

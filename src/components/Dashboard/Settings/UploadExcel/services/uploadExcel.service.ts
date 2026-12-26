@@ -11,6 +11,7 @@ import {
 } from "@/components/Dashboard/Products/ManageProducts/constants/product.constants";
 import { buildMergedOptions } from "@/utils/dropdownOptions.utils";
 import { materialService } from "@/components/Dashboard/Materials/ManageMaterials/services/material.service";
+import { materialVariantService } from "@/components/Dashboard/Materials/ManageMaterials/services/materialVariant.service";
 import { warehouseService } from "@/components/Dashboard/Warehouse/services/warehouse.service";
 import { getInventories } from "@/components/Dashboard/Products/Inventory/services/inventory.service";
 import { ledgerService } from "@/components/Dashboard/Settings/ManageCompany/LedgerBook/services/ledger.service";
@@ -390,7 +391,7 @@ export async function handleDownloadBlankTemplate(profile: ProfileKey) {
               (w: any) => w.isActive !== false
             );
           }
-        } catch (_) {}
+        } catch (_) { }
 
         const defaultFormCats = formProductCategoryOptions
           .filter((opt) => opt.value !== "other")
@@ -932,7 +933,8 @@ export async function handleDownloadFilteredData({
 
     const isProductDetails = sectionId === "product-sku-details";
     const idCol = getUpdateIdColumn(profile, sectionId);
-    const variantFilter = profile === "product" ? filters.variantSku : undefined;
+    const variantFilter =
+      profile === "product" || profile === "material" ? filters.variantSku : undefined;
     const variantSkus = selectedSkus(variantFilter);
     let columns: Partial<ExcelJS.Column>[] = [];
 
@@ -967,13 +969,16 @@ export async function handleDownloadFilteredData({
       columns = [
         idCol,
         { header: "Master SKU", key: "masterSku", width: 25 },
+        ...(profile === "product" || profile === "material"
+          ? [{ header: "Variant SKU", key: "variant_sku", width: 32 }]
+          : []),
         { header: "Rack Address", key: "rackAddress", width: 22 },
       ];
     } else {
       columns = [idCol];
       selectedFields.forEach((field) => {
         if (isProductDetails && field.toLowerCase() === "sku") return;
-        if (isProductDetails && field === "Variant SKU") {
+        if (profile === "product" && field === "Variant SKU") {
           columns.push({ header: field, key: "variant_sku", width: 36 });
           return;
         }
@@ -1005,8 +1010,8 @@ export async function handleDownloadFilteredData({
         const selectedCategories = Array.isArray(filters.category)
           ? filters.category
           : typeof filters.category === "string" && filters.category !== "All"
-          ? filters.category.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.category.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedCategories.length > 0 && !selectedCategories.includes("All")) {
           const catSet = new Set(selectedCategories.map((c) => c.toLowerCase()));
           items = items.filter((p: any) => catSet.has(String(p.category || "").toLowerCase()));
@@ -1016,8 +1021,8 @@ export async function handleDownloadFilteredData({
         const selectedSubCategories = Array.isArray(filters.subCategory)
           ? filters.subCategory
           : typeof filters.subCategory === "string" && filters.subCategory !== "All"
-          ? filters.subCategory.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.subCategory.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedSubCategories.length > 0 && !selectedSubCategories.includes("All")) {
           const subCatSet = new Set(selectedSubCategories.map((sc) => sc.toLowerCase()));
           items = items.filter((p: any) => subCatSet.has(String(p.subCategory || "").toLowerCase()));
@@ -1046,8 +1051,8 @@ export async function handleDownloadFilteredData({
         const selectedWarehouses = Array.isArray(filters.warehouse)
           ? filters.warehouse
           : typeof filters.warehouse === "string" && filters.warehouse !== "All"
-          ? filters.warehouse.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.warehouse.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         const hasWarehouseFilter =
           selectedWarehouses.length > 0 && !selectedWarehouses.includes("All");
         const needsWarehouseData =
@@ -1071,7 +1076,7 @@ export async function handleDownloadFilteredData({
               const whMap = productWarehouseMap.get(prodId)!;
               whMap.set(whName, (whMap.get(whName) || 0) + Number(inv?.availableStock || 0));
             });
-          } catch (_) {}
+          } catch (_) { }
         }
 
         if (hasWarehouseFilter && !exportVariants) {
@@ -1090,8 +1095,8 @@ export async function handleDownloadFilteredData({
         const selectedStatuses = Array.isArray(filters.status)
           ? filters.status
           : typeof filters.status === "string" && filters.status !== "All"
-          ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedStatuses.length > 0 && !selectedStatuses.includes("All")) {
           const statusSet = new Set(selectedStatuses.map((s) => String(s).toUpperCase()));
           items = items.filter((p: any) => statusSet.has(p.isActive === false ? "INACTIVE" : "ACTIVE"));
@@ -1132,7 +1137,7 @@ export async function handleDownloadFilteredData({
           const variants: { generateBarcode?: string }[] = isProductDetails && !variant ? p.variants ?? [] : [];
           const barcodeValues = new Set(variants.map(v => v.generateBarcode || p.generateBarcode || "No"));
           const row = sheet.addRow({
-            sku: variant?.variantSku || p.sku || p.masterSku || "",
+            sku: p.sku || p.masterSku || "",
             variant_sku: variant?.variantSku ?? "",
             master_sku: p.masterSku || "",
             masterSku: p.masterSku || "",
@@ -1201,8 +1206,8 @@ export async function handleDownloadFilteredData({
         const selectedCategories = Array.isArray(filters.category)
           ? filters.category
           : typeof filters.category === "string" && filters.category !== "All"
-          ? filters.category.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.category.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedCategories.length > 0 && !selectedCategories.includes("All")) {
           const catSet = new Set(selectedCategories.map((c) => c.toLowerCase()));
           items = items.filter((m: any) => catSet.has(String(m.category || "").toLowerCase()));
@@ -1212,8 +1217,8 @@ export async function handleDownloadFilteredData({
         const selectedMasterSkus = Array.isArray(filters.masterSku)
           ? filters.masterSku
           : typeof filters.masterSku === "string" && filters.masterSku !== "All"
-          ? filters.masterSku.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.masterSku.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedMasterSkus.length > 0 && !selectedMasterSkus.includes("All")) {
           const masterSet = new Set(selectedMasterSkus.map((m) => m.toLowerCase()));
           items = items.filter((m: any) => masterSet.has(String(m.masterSku || "").toLowerCase()));
@@ -1223,8 +1228,8 @@ export async function handleDownloadFilteredData({
         const selectedMaterials = Array.isArray(filters.material)
           ? filters.material
           : typeof filters.material === "string" && filters.material !== "All"
-          ? filters.material.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.material.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedMaterials.length > 0 && !selectedMaterials.includes("All")) {
           const matSet = new Set(selectedMaterials.map((v) => String(v).toLowerCase()));
           const wantActive = matSet.has("active");
@@ -1241,15 +1246,19 @@ export async function handleDownloadFilteredData({
         const selectedStatuses = Array.isArray(filters.status)
           ? filters.status
           : typeof filters.status === "string" && filters.status !== "All"
-          ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedStatuses.length > 0 && !selectedStatuses.includes("All")) {
           const statusSet = new Set(selectedStatuses.map((s) => String(s).toUpperCase()));
           items = items.filter((m: any) => statusSet.has(m.isActive === false ? "INACTIVE" : "ACTIVE"));
         }
-        items.forEach((m: any) => {
+        const exportMaterialVariants =
+          isRackAddress || Boolean(variantFilter?.length);
+
+        const appendMaterialRow = (m: any, variant?: any) => {
           const row = sheet.addRow({
             sku: m.sku || m.masterSku || m.id || "",
+            variant_sku: variant?.variantSku ?? "",
             master_sku: m.masterSku || "",
             masterSku: m.masterSku || "",
             material_name: m.materialName || "",
@@ -1262,7 +1271,7 @@ export async function handleDownloadFilteredData({
             hsn_code: m.hsnCode || "",
             gst__: m.gstRate ?? 0,
             brand_name: m.brand || "",
-            active: m.isActive !== false ? "Yes" : "No",
+            active: (variant ?? m).isActive !== false ? "Yes" : "No",
             minimum_stock: m.minimumStock ?? 0,
             material_points: m.materialPoints ?? 0,
             is_paired: m.isPaired ? "Yes" : "No",
@@ -1279,11 +1288,27 @@ export async function handleDownloadFilteredData({
             less__: m.less ?? m.lessPercent ?? 0,
             opening_stock: m.openingStock ?? 0,
             opening_rate: m.openingRate ?? m.materialCost ?? 0,
-            rack_address: m.rackAddress || "",
-            rackAddress: m.rackAddress || "",
+            rack_address: variant?.rackAddress || m.rackAddress || "",
+            rackAddress: variant?.rackAddress || m.rackAddress || "",
           });
           row.height = 20;
           rowCount++;
+        };
+
+        items.forEach((m: any) => {
+          if (exportMaterialVariants) {
+            const variants = (m.variants ?? []).filter((v: { variantSku?: string }) => {
+              const sku = String(v.variantSku ?? "").trim();
+              return sku && (!variantSkus.size || variantSkus.has(sku));
+            });
+            if (variants.length > 0) {
+              variants.forEach((v: any) => appendMaterialRow(m, v));
+            } else if (!variantSkus.size) {
+              appendMaterialRow(m);
+            }
+          } else {
+            appendMaterialRow(m);
+          }
         });
       } else if (profile === "company") {
         const res = await companyService.getCompanies({ pageSize: 500 });
@@ -1291,8 +1316,8 @@ export async function handleDownloadFilteredData({
         const selectedCompanies = Array.isArray(filters.company)
           ? filters.company
           : typeof filters.company === "string" && filters.company !== "All"
-          ? filters.company.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.company.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedCompanies.length > 0 && !selectedCompanies.includes("All")) {
           const companySet = new Set(selectedCompanies.map((c) => String(c).toLowerCase()));
           items = items.filter((c: any) =>
@@ -1304,8 +1329,8 @@ export async function handleDownloadFilteredData({
         const selectedStates = Array.isArray(filters.state)
           ? filters.state
           : typeof filters.state === "string" && filters.state !== "All"
-          ? filters.state.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.state.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedStates.length > 0 && !selectedStates.includes("All")) {
           const stateSet = new Set(selectedStates.map((s) => String(s).toLowerCase()));
           items = items.filter((c: any) => stateSet.has(String(c.state || "").toLowerCase()));
@@ -1313,8 +1338,8 @@ export async function handleDownloadFilteredData({
         const selectedStatuses = Array.isArray(filters.status)
           ? filters.status
           : typeof filters.status === "string" && filters.status !== "All"
-          ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedStatuses.length > 0 && !selectedStatuses.includes("All")) {
           const statusSet = new Set(selectedStatuses.map((s) => String(s).toUpperCase()));
           items = items.filter((c: any) => {
@@ -1363,8 +1388,8 @@ export async function handleDownloadFilteredData({
         const selectedDepts = Array.isArray(filters.department)
           ? filters.department
           : typeof filters.department === "string" && filters.department !== "All"
-          ? filters.department.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.department.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedDepts.length > 0 && !selectedDepts.includes("All")) {
           const deptSet = new Set(selectedDepts.map((d) => String(d).toLowerCase()));
           items = items.filter((e: any) => deptSet.has(String(e.department || "").toLowerCase()));
@@ -1372,8 +1397,8 @@ export async function handleDownloadFilteredData({
         const selectedEmployees = Array.isArray(filters.employee)
           ? filters.employee
           : typeof filters.employee === "string" && filters.employee !== "All"
-          ? filters.employee.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.employee.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedEmployees.length > 0 && !selectedEmployees.includes("All")) {
           const empSet = new Set(selectedEmployees.map((v) => String(v).toLowerCase()));
           items = items.filter((e: any) =>
@@ -1385,8 +1410,8 @@ export async function handleDownloadFilteredData({
         const selectedStatuses = Array.isArray(filters.status)
           ? filters.status
           : typeof filters.status === "string" && filters.status !== "All"
-          ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedStatuses.length > 0 && !selectedStatuses.includes("All")) {
           const statusSet = new Set(selectedStatuses.map((s) => String(s).toUpperCase()));
           items = items.filter((e: any) => {
@@ -1431,8 +1456,8 @@ export async function handleDownloadFilteredData({
         const selectedHeads = Array.isArray(filters.accountHead)
           ? filters.accountHead
           : typeof filters.accountHead === "string" && filters.accountHead !== "All"
-          ? filters.accountHead.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.accountHead.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedHeads.length > 0 && !selectedHeads.includes("All")) {
           const headSet = new Set(selectedHeads.map((h) => String(h).toLowerCase()));
           items = items.filter((l: any) => headSet.has(String(l.accountHead || "").toLowerCase()));
@@ -1440,8 +1465,8 @@ export async function handleDownloadFilteredData({
         const selectedStatuses = Array.isArray(filters.status)
           ? filters.status
           : typeof filters.status === "string" && filters.status !== "All"
-          ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedStatuses.length > 0 && !selectedStatuses.includes("All")) {
           const statusSet = new Set(selectedStatuses.map((s) => String(s).toUpperCase()));
           items = items.filter((l: any) => {
@@ -1490,8 +1515,8 @@ export async function handleDownloadFilteredData({
         const selectedDepts = Array.isArray(filters.department)
           ? filters.department
           : typeof filters.department === "string" && filters.department !== "All"
-          ? filters.department.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.department.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedDepts.length > 0 && !selectedDepts.includes("All")) {
           const deptSet = new Set(selectedDepts.map((d) => String(d).toLowerCase()));
           items = items.filter((s: any) => deptSet.has(String(s.department || "").toLowerCase()));
@@ -1499,8 +1524,8 @@ export async function handleDownloadFilteredData({
         const selectedEmployees = Array.isArray(filters.employee)
           ? filters.employee
           : typeof filters.employee === "string" && filters.employee !== "All"
-          ? filters.employee.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.employee.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedEmployees.length > 0 && !selectedEmployees.includes("All")) {
           const empSet = new Set(selectedEmployees.map((v) => String(v).toLowerCase()));
           items = items.filter((s: any) =>
@@ -1512,8 +1537,8 @@ export async function handleDownloadFilteredData({
         const selectedMonths = Array.isArray(filters.month)
           ? filters.month
           : typeof filters.month === "string" && filters.month !== "All"
-          ? filters.month.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.month.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         const specificMonths = selectedMonths.filter((m) => m && m !== "All");
         if (sectionId === "salaried-attendance-hours") {
           lastSelectedSalariedMonth = specificMonths.length === 1 ? specificMonths[0] : null;
@@ -1538,12 +1563,12 @@ export async function handleDownloadFilteredData({
           const matchingRecords =
             monthSet.size > 0 && Array.isArray(s.absentRecords)
               ? s.absentRecords.filter((rec: any) => {
-                  const rm = String(rec.monthName || "").toLowerCase();
-                  return monthSet.has(rm) || monthSet.has(rm.split(" ")[0]);
-                })
+                const rm = String(rec.monthName || "").toLowerCase();
+                return monthSet.has(rm) || monthSet.has(rm.split(" ")[0]);
+              })
               : Array.isArray(s.absentRecords)
-              ? s.absentRecords
-              : [];
+                ? s.absentRecords
+                : [];
           const absentHoursVal =
             matchingRecords.length > 0
               ? matchingRecords.reduce((sum: number, r: any) => sum + Number(r.absentHours ?? 0), 0)
@@ -1577,13 +1602,13 @@ export async function handleDownloadFilteredData({
         const selectedDays = Array.isArray(filters.day)
           ? filters.day
           : typeof filters.day === "string" && filters.day !== "All"
-          ? filters.day.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.day.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         const selectedOperators = Array.isArray(filters.operator)
           ? filters.operator
           : typeof filters.operator === "string" && filters.operator !== "All"
-          ? filters.operator.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.operator.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
 
         const res = await fetchWithAuth(`${API_BASE_URL}/amazon-analytics`);
         if (!res.ok) {
@@ -1602,8 +1627,8 @@ export async function handleDownloadFilteredData({
         const selectedStatuses = Array.isArray(filters.status)
           ? filters.status
           : typeof filters.status === "string" && filters.status !== "All"
-          ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedStatuses.length > 0 && !selectedStatuses.includes("All")) {
           const statusSet = new Set(selectedStatuses.map((s) => String(s).toUpperCase()));
           items = items.filter((i: any) => statusSet.has(i.isActive === false ? "INACTIVE" : "ACTIVE"));
@@ -1625,8 +1650,8 @@ export async function handleDownloadFilteredData({
         const selectedStatuses = Array.isArray(filters.status)
           ? filters.status
           : typeof filters.status === "string" && filters.status !== "All"
-          ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedStatuses.length > 0 && !selectedStatuses.includes("All")) {
           const statusSet = new Set<string>();
           selectedStatuses.forEach((s) => {
@@ -1681,8 +1706,8 @@ export async function handleDownloadFilteredData({
         const selectedStatuses = Array.isArray(filters.status)
           ? filters.status
           : typeof filters.status === "string" && filters.status !== "All"
-          ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
-          : [];
+            ? filters.status.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
         if (selectedStatuses.length > 0 && !selectedStatuses.includes("All")) {
           const statusSet = new Set<string>();
           selectedStatuses.forEach((s) => {
@@ -1805,7 +1830,7 @@ export async function handleCreateOrUpdateProductsFromRows(
     ]);
     if (prodRes.status === "fulfilled") existingProducts = prodRes.value?.data || [];
     if (whRes.status === "fulfilled") warehouses = whRes.value?.data || [];
-  } catch (_) {}
+  } catch (_) { }
 
   const resolveWarehouseStocks = (
     groupRows: Record<string, any>[],
@@ -2041,7 +2066,7 @@ export async function handleCreateOrUpdateMaterialsFromRows(
   try {
     const res = await materialService.getAll();
     existingMaterials = res?.data || [];
-  } catch (_) {}
+  } catch (_) { }
 
   let importedCount = 0;
   let updatedCount = 0;
@@ -2253,13 +2278,25 @@ export async function handleUploadFile({
           const rowNum = i + 2;
 
           const lookupSku = String(row["materialsku"] || row["sku"] || "").trim();
-          if (!lookupSku) {
+          const variantSku = String(row["variantsku"] || "").trim();
+          if (!lookupSku && !variantSku) {
             errors.push(`Row ${rowNum}: Material SKU is required.`);
             continue;
           }
 
           const lookupLower = lookupSku.toLowerCase();
+          const variantLower = variantSku.toLowerCase();
           const existing =
+            (variantLower
+              ? existingMaterials.find((m) =>
+                Array.isArray(m.variants) &&
+                m.variants.some(
+                  (v: any) =>
+                    v.variantSku &&
+                    String(v.variantSku).trim().toLowerCase() === variantLower
+                )
+              )
+              : undefined) ||
             existingMaterials.find(
               (m) => m.sku && String(m.sku).trim().toLowerCase() === lookupLower
             ) ||
@@ -2276,7 +2313,33 @@ export async function handleUploadFile({
             );
 
           if (!existing) {
-            errors.push(`Row ${rowNum}: Material with SKU "${lookupSku}" not found.`);
+            errors.push(`Row ${rowNum}: Material with SKU "${variantSku || lookupSku}" not found.`);
+            continue;
+          }
+
+          const matchedVariant =
+            variantLower && Array.isArray(existing.variants)
+              ? existing.variants.find(
+                (v: any) =>
+                  v.variantSku &&
+                  String(v.variantSku).trim().toLowerCase() === variantLower
+              )
+              : undefined;
+
+          if (sectionId === "material-rack-address" && matchedVariant) {
+            if (hasRowField(row, "rackaddress", "rack")) {
+              const rackAddress = getRowVal(row, "rackaddress", "rack") ?? "";
+              updateTasks.push(async () => {
+                try {
+                  await materialVariantService.update(matchedVariant.id, { rackAddress });
+                  updatedCount++;
+                } catch (err: any) {
+                  errors.push(
+                    `Row ${rowNum} (${variantSku || lookupSku}): ${err.message || "Failed to update"}`
+                  );
+                }
+              });
+            }
             continue;
           }
 
@@ -2441,7 +2504,7 @@ export async function handleUploadFile({
         let existingEmployees: any[] = [];
         try {
           existingEmployees = await fetchAllEmployeesForExcel();
-        } catch (_) {}
+        } catch (_) { }
 
         let importedCount = 0;
         let updatedCount = 0;
@@ -2600,7 +2663,7 @@ export async function handleUploadFile({
         try {
           const res = await companyService.getCompanies({ pageSize: 500 });
           existingCompanies = res?.data || [];
-        } catch (_) {}
+        } catch (_) { }
 
         let importedCount = 0;
         let updatedCount = 0;
@@ -2772,7 +2835,7 @@ export async function handleUploadFile({
         try {
           const res = await ledgerService.getLedgers({ pageSize: 1000 });
           existingLedgers = res?.data || [];
-        } catch (_) {}
+        } catch (_) { }
 
         let importedCount = 0;
         let updatedCount = 0;
@@ -2942,7 +3005,7 @@ export async function handleUploadFile({
         let salariedEmployees: any[] = [];
         try {
           salariedEmployees = await fetchAllSalariedEmployeesForExcel();
-        } catch (_) {}
+        } catch (_) { }
 
         const now = new Date();
         const calMonthNames = [
@@ -3035,13 +3098,13 @@ export async function handleUploadFile({
         const attTask =
           attendanceRecords.length > 0 && errors.length === 0
             ? salariedEmployeeService
-                .uploadAttendance(attendanceRecords, { upsert: true })
-                .then((res) => {
-                  importedAttendanceCount = res?.importedCount ?? attendanceRecords.length;
-                })
-                .catch((err: any) => {
-                  errors.push(err.message || "Failed to upload attendance");
-                })
+              .uploadAttendance(attendanceRecords, { upsert: true })
+              .then((res) => {
+                importedAttendanceCount = res?.importedCount ?? attendanceRecords.length;
+              })
+              .catch((err: any) => {
+                errors.push(err.message || "Failed to upload attendance");
+              })
             : Promise.resolve();
 
         await Promise.all([

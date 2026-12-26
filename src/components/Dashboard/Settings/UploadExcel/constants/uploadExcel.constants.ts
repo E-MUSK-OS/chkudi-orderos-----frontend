@@ -109,12 +109,13 @@ export const PROFILE_SECTIONS: Record<ProfileKey, SectionConfig[]> = {
         "Myntra SKU",
         "Warehouse",
       ],
-      filterKeys: ["product", "status", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
+      filterKeys: ["masterSku", "variantSku", "product", "status", "category", "subCategory", "warehouse"],
     },
     {
       id: "product-cost-pricing",
       title: "Update Product Cost, MRP, Dealer Rate, Retail Rate, Stock Levels, etc...",
       fields: [
+        "Variant SKU",
         "Cost",
         "MRP",
         "Dealer Rate",
@@ -122,19 +123,19 @@ export const PROFILE_SECTIONS: Record<ProfileKey, SectionConfig[]> = {
         "Re-Order Level Stock",
         "Minimum Stock",
       ],
-      filterKeys: ["product", "status", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
+      filterKeys: ["masterSku", "variantSku", "product", "status", "category", "subCategory", "warehouse"],
     },
     {
       id: "product-opening-stock",
       title: "Update Product Opening Stock",
       fields: ["Warehouse", "Opening Stock"],
-      filterKeys: ["product", "status", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
+      filterKeys: ["masterSku", "variantSku", "product", "status", "category", "subCategory", "warehouse"],
     },
     {
       id: "product-rack-address",
       title: "Update Product Rack Address",
       fields: [],
-      filterKeys: ["product", "status", "category", "subCategory", "masterSku", "variantSku", "warehouse"],
+      filterKeys: ["masterSku", "variantSku", "product", "status", "category", "subCategory", "warehouse"],
     },
   ],
 
@@ -197,7 +198,7 @@ export const PROFILE_SECTIONS: Record<ProfileKey, SectionConfig[]> = {
       id: "material-rack-address",
       title: "Update Material Rack Address",
       fields: [],
-      filterKeys: ["material", "category", "masterSku"],
+      filterKeys: ["masterSku", "variantSku", "material", "category"],
     },
   ],
 
