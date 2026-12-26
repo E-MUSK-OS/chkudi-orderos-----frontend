@@ -13,6 +13,7 @@ import {
 import { Party, PartyPendingOrder } from "../types/challan.types";
 import { challanService } from "../services/challan.service";
 import LedgerBookModal from "./LedgerBookModal";
+import CircleSelectButton from "@/components/ui/CircleSelectButton";
 import { toast } from "sonner";
 
 interface PartyDetailsDrawerProps {
@@ -355,16 +356,15 @@ export default function PartyDetailsDrawer({
  <th className="py-2.5 sm:py-3 px-3 w-10 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">
  No.
  </th>
- <th className="py-2.5 sm:py-3 px-2 w-9 text-left border-r border-[#F5E6BE] dark:border-white/[0.08]">
- <input aria-label="Select item"
- type="checkbox"
+ <th className="py-2.5 sm:py-3 px-2 w-9 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
+ <CircleSelectButton
+ ariaLabel="Select all orders"
  checked={
  pendingOrders.length > 0 &&
  selectedOrderIds.length === pendingOrders.length
  }
- onChange={handleToggleSelectAll}
+ onClick={handleToggleSelectAll}
  disabled={pendingOrders.length === 0}
- className="rounded border-slate-300 dark:border-white/20 text-[#E8C16D] focus:ring-[#E8C16D] cursor-pointer"
  />
  </th>
  <th className="py-2.5 sm:py-3 px-3 font-bold border-r border-[#F5E6BE] dark:border-white/[0.08] text-left">
@@ -419,14 +419,12 @@ export default function PartyDetailsDrawer({
                             {idx + 1}
                           </td>
                           <td
-                            className="py-2.5 px-2 text-left border-r border-slate-100 dark:border-white/[0.04]"
+                            className="py-2.5 px-2 text-center border-r border-slate-100 dark:border-white/[0.04]"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <input aria-label="Select item"
-                              type="checkbox"
+                            <CircleSelectButton
                               checked={isSelected}
-                              onChange={() => handleToggleOrder(ord.id)}
-                              className="rounded border-slate-300 dark:border-white/20 text-[#E8C16D] focus:ring-[#E8C16D] cursor-pointer"
+                              onClick={() => handleToggleOrder(ord.id)}
                             />
                           </td>
                           <td className="py-2.5 px-3 font-semibold font-mono text-[11px] border-r border-slate-100 dark:border-white/[0.04] text-left">

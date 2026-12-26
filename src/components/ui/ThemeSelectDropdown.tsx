@@ -284,11 +284,11 @@ export default function ThemeSelectDropdown({
                     !searchQuery.trim() ||
                     opt.label.toLowerCase().includes(searchQuery.trim().toLowerCase())
                 )
-                .map((opt) => {
+                .map((opt, idx) => {
                 const isSelected = opt.value.toLowerCase() === (value || "").toLowerCase();
                 return (
                   <button
-                    key={opt.value}
+                    key={`${opt.value}-${idx}`}
                     type="button"
                     onClick={() => {
                       onChange(opt.value);

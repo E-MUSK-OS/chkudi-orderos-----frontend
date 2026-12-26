@@ -28,6 +28,7 @@ import ThemeSelectDropdown, {
   ThemeSelectOption,
 } from "@/components/ui/ThemeSelectDropdown";
 import LedgerBookModal from "@/components/Dashboard/OfflineSales/SalesChallan/components/LedgerBookModal";
+import CircleSelectButton from "@/components/ui/CircleSelectButton";
 import { Party } from "@/components/Dashboard/OfflineSales/SalesChallan/types/challan.types";
 import {
   CuttingLotOption,
@@ -1271,21 +1272,21 @@ export default function CreateCuttingOrderView() {
                         <thead>
  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
  <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
- <th className="py-2.5 sm:py-3 px-2 w-8 text-left">
- <input
- type="checkbox"
+ <th className="py-2.5 sm:py-3 px-2 w-8 text-center">
+ <CircleSelectButton
+ ariaLabel="Select all lots"
+ disabled={lots.length === 0}
  checked={
  lots.length > 0 &&
  selectedDrawerLots.length === lots.length
  }
- onChange={(e) => {
- if (e.target.checked) {
- setSelectedDrawerLots(lots.map((l) => l.lotNo));
- } else {
+ onClick={() => {
+ if (lots.length > 0 && selectedDrawerLots.length === lots.length) {
  setSelectedDrawerLots([]);
+ } else {
+ setSelectedDrawerLots(lots.map((l) => l.lotNo));
  }
  }}
- className="rounded border-slate-300 accent-[#E8C16D] cursor-pointer"
  />
  </th>
  <th className="py-2.5 sm:py-3 px-2.5 text-left">Lot No.</th>
@@ -1344,14 +1345,13 @@ export default function CreateCuttingOrderView() {
                                     {idx + 1}
                                   </td>
                                   <td
-                                    className="py-2 px-2 text-left"
+                                    className="py-2 px-2 text-center"
                                     onClick={(e) => e.stopPropagation()}
                                   >
-                                    <input
-                                      type="checkbox"
+                                    <CircleSelectButton
                                       checked={checked}
-                                      onChange={(e) => {
-                                        if (e.target.checked) {
+                                      onClick={() => {
+                                        if (!checked) {
                                           setSelectedDrawerLots((prev) =>
                                             prev.includes(l.lotNo)
                                               ? prev
@@ -1363,7 +1363,6 @@ export default function CreateCuttingOrderView() {
                                           );
                                         }
                                       }}
-                                      className="rounded border-slate-300 accent-[#E8C16D] cursor-pointer"
                                     />
                                   </td>
                                   <td className="py-2 px-2.5 text-left">

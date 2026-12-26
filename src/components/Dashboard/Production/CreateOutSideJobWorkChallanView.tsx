@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
+import CircleSelectButton from "@/components/ui/CircleSelectButton";
 import LedgerBookModal from "@/components/Dashboard/OfflineSales/SalesChallan/components/LedgerBookModal";
 import {
   outSideJobWorkChallanService,
@@ -750,16 +751,14 @@ export default function CreateOutSideJobWorkChallanView() {
                             {idx + 1}
                           </td>
                           <td className="py-2.5 px-2 text-center">
-                            <input
-                              type="checkbox"
+                            <CircleSelectButton
                               checked={Boolean(checkedOrderIds[ord.id])}
-                              onChange={() =>
+                              onClick={() =>
                                 setCheckedOrderIds((prev) => ({
                                   ...prev,
                                   [ord.id]: !prev[ord.id],
                                 }))
                               }
-                              className="rounded border-slate-400 cursor-pointer"
                             />
                           </td>
                           <td className="py-2.5 px-3 font-semibold text-[#111827] dark:text-white">

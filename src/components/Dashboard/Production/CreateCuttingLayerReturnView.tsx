@@ -39,6 +39,7 @@ import ThemeSelectDropdown, {
   ThemeSelectOption,
 } from "@/components/ui/ThemeSelectDropdown";
 import LedgerBookModal from "@/components/Dashboard/OfflineSales/SalesChallan/components/LedgerBookModal";
+import CircleSelectButton from "@/components/ui/CircleSelectButton";
 import { Party } from "@/components/Dashboard/OfflineSales/SalesChallan/types/challan.types";
 import {
   CuttingLotOption,
@@ -1817,16 +1818,16 @@ export default function CreateCuttingLayerReturnView() {
                       <thead className="sticky top-0 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
  <tr>
  <th className="py-2.5 sm:py-3 px-2.5 text-left w-9">No.</th>
- <th className="py-2.5 sm:py-3 px-2 w-8 text-left">
- <input
- type="checkbox"
+ <th className="py-2.5 sm:py-3 px-2 w-8 text-center">
+ <CircleSelectButton
+ ariaLabel="Select all lots"
+ disabled={filteredDrawerLots.length === 0}
  checked={
  filteredDrawerLots.length > 0 &&
  selectedDrawerLots.length ===
  filteredDrawerLots.length
  }
- onChange={toggleAllDrawerLots}
- className="h-3.5 w-3.5 rounded accent-[#E8C16D] cursor-pointer"
+ onClick={toggleAllDrawerLots}
  />
  </th>
  <th className="py-2.5 sm:py-3 px-2 text-left">Lot No.</th>
@@ -1863,14 +1864,12 @@ export default function CreateCuttingLayerReturnView() {
                                   {idx + 1}
                                 </td>
                                 <td
-                                  className="py-2 px-2 text-left"
+                                  className="py-2 px-2 text-center"
                                   onClick={(e) => e.stopPropagation()}
                                 >
-                                  <input
-                                    type="checkbox"
+                                  <CircleSelectButton
                                     checked={checked}
-                                    onChange={() => toggleDrawerLot(l.lotNo)}
-                                    className="h-3.5 w-3.5 rounded accent-[#E8C16D] cursor-pointer"
+                                    onClick={() => toggleDrawerLot(l.lotNo)}
                                   />
                                 </td>
                                 <td className="py-2 px-2 text-left">

@@ -17,12 +17,15 @@ import {
   User,
   UserPlus,
   X,
+  CheckCircle2,
+  Circle,
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
+import CircleSelectButton from "@/components/ui/CircleSelectButton";
 import LedgerBookModal from "@/components/Dashboard/OfflineSales/SalesChallan/components/LedgerBookModal";
 import { Party } from "@/components/Dashboard/OfflineSales/SalesChallan/types/challan.types";
 import { CuttingPartyOption } from "./services/cuttingOrder.service";
@@ -1116,16 +1119,22 @@ export default function CreatePreFinishingInvoiceView() {
                         <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
                           <th className="py-2 px-2.5 text-center w-10">No.</th>
                           <th className="py-2 px-2 w-10 text-center">
-                            <input
-                              type="checkbox"
+                            <CircleSelectButton
+                              ariaLabel="Select all returns"
+                              disabled={visibleDrawerReturns.length === 0}
                               checked={
                                 visibleDrawerReturns.length > 0 &&
                                 visibleDrawerReturns.every((r) =>
                                   selectedReturnIds.includes(r.id)
                                 )
                               }
-                              onChange={(e) => {
-                                if (e.target.checked) {
+                              onClick={() => {
+                                const allSelected =
+                                  visibleDrawerReturns.length > 0 &&
+                                  visibleDrawerReturns.every((r) =>
+                                    selectedReturnIds.includes(r.id)
+                                  );
+                                if (!allSelected) {
                                   const ids = visibleDrawerReturns.map((r) => r.id);
                                   setSelectedReturnIds(ids);
                                   syncSelectedReturnItems(ids);
@@ -1134,7 +1143,6 @@ export default function CreatePreFinishingInvoiceView() {
                                   syncSelectedReturnItems([]);
                                 }
                               }}
-                              className="rounded border-slate-300 accent-[#E8C16D] cursor-pointer"
                             />
                           </th>
                           <th className="py-2 px-2.5">Product &amp; Lot.</th>
@@ -1173,15 +1181,7 @@ export default function CreatePreFinishingInvoiceView() {
                                   {idx + 1}
                                 </td>
                                 <td className="py-2 px-2 text-center">
-                                  <span
-                                    className={`w-5 h-5 rounded-full border inline-flex items-center justify-center ${
-                                      checked
-                                        ? "bg-[#E8C16D] border-[#E8C16D] text-[#0A0E1A]"
-                                        : "border-slate-300 dark:border-white/[0.25] text-slate-400"
-                                    }`}
-                                  >
-                                    <Check className="w-3 h-3" />
-                                  </span>
+                                  {checked ? <CheckCircle2 className="w-5 h-5 text-[#E8C16D]" /> : <Circle className="w-5 h-5 text-slate-400" />}
                                 </td>
                                 <td className="py-2 px-2.5">
                                   <div className="font-semibold text-slate-900 dark:text-white truncate max-w-[150px]">

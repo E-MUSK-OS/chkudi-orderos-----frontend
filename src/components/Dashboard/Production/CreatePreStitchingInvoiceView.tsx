@@ -17,12 +17,15 @@ import {
   User,
   UserPlus,
   X,
+  CheckCircle2,
+  Circle,
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DeleteConfirmModal from "@/components/ui/DeleteConfirmModal";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
+import CircleSelectButton from "@/components/ui/CircleSelectButton";
 import LedgerBookModal from "@/components/Dashboard/OfflineSales/SalesChallan/components/LedgerBookModal";
 import { Party } from "@/components/Dashboard/OfflineSales/SalesChallan/types/challan.types";
 import { CuttingPartyOption } from "./services/cuttingOrder.service";
@@ -553,28 +556,20 @@ export default function CreatePreStitchingInvoiceView() {
                 </span>
               </button>
 
-              <input
-                type="number"
-                min={0}
-                value={dueDays}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  setDueDays(val);
-                  if (val && Number(val) >= 0) {
-                    setDueDate(addDaysToIso(invoiceDate, Number(val)));
-                  }
-                }}
-                placeholder=""
-                className="h-9 w-12 px-2 text-center font-mono text-xs rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
-              />
+              <span
+                title="State Code"
+                className="inline-flex h-9 min-w-[44px] items-center justify-center rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] px-3 text-xs font-bold text-[#0A0E1A] dark:text-white"
+              >
+                {/^\d{2}/.test(partyGstin.trim()) ? partyGstin.trim().slice(0, 2) : "—"}
+              </span>
               <span className="text-slate-400 font-bold">-</span>
-              <input
-                type="text"
-                value={dueDate}
-                onChange={(e) => setDueDate(e.target.value)}
-                placeholder=""
-                className="h-9 w-36 px-3 text-xs font-semibold rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
-              />
+              <span
+                title="Party GSTIN"
+                className="inline-flex h-9 items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] px-3.5 text-xs italic text-slate-500 dark:text-slate-300"
+              >
+                {partyGstin || "Not Available GST"}
+              </span>
+
             </div>
           </div>
         </section>
@@ -997,16 +992,22 @@ export default function CreatePreStitchingInvoiceView() {
                         <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
                           <th className="py-2 px-2.5 text-center w-10">No.</th>
                           <th className="py-2 px-2 w-10 text-center">
-                            <input
-                              type="checkbox"
+                            <CircleSelectButton
+                              ariaLabel="Select all returns"
+                              disabled={visibleDrawerReturns.length === 0}
                               checked={
                                 visibleDrawerReturns.length > 0 &&
                                 visibleDrawerReturns.every((r) =>
                                   selectedReturnIds.includes(r.id)
                                 )
                               }
-                              onChange={(e) => {
-                                if (e.target.checked) {
+                              onClick={() => {
+                                const allSelected =
+                                  visibleDrawerReturns.length > 0 &&
+                                  visibleDrawerReturns.every((r) =>
+                                    selectedReturnIds.includes(r.id)
+                                  );
+                                if (!allSelected) {
                                   const ids = visibleDrawerReturns.map((r) => r.id);
                                   setSelectedReturnIds(ids);
                                   syncSelectedReturnItems(ids);
@@ -1015,7 +1016,6 @@ export default function CreatePreStitchingInvoiceView() {
                                   syncSelectedReturnItems([]);
                                 }
                               }}
-                              className="rounded border-slate-300 accent-[#E8C16D] cursor-pointer"
                             />
                           </th>
                           <th className="py-2 px-2.5">Product &amp; Lot.</th>
@@ -1052,15 +1052,7 @@ export default function CreatePreStitchingInvoiceView() {
                                   {idx + 1}
                                 </td>
                                 <td className="py-2 px-2 text-center">
-                                  <span
-                                    className={`w-5 h-5 rounded-full border inline-flex items-center justify-center ${
-                                      checked
-                                        ? "bg-[#E8C16D] border-[#E8C16D] text-[#0A0E1A]"
-                                        : "border-slate-300 dark:border-white/[0.25] text-slate-400"
-                                    }`}
-                                  >
-                                    <Check className="w-3 h-3" />
-                                  </span>
+                                  {checked ? <CheckCircle2 className="w-5 h-5 text-[#E8C16D]" /> : <Circle className="w-5 h-5 text-slate-400" />}
                                 </td>
                                 <td className="py-2 px-2.5">
                                   <div className="font-semibold text-slate-900 dark:text-white truncate max-w-[150px]">

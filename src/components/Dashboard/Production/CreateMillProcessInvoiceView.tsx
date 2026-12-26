@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
+import CircleSelectButton from "@/components/ui/CircleSelectButton";
 import LedgerBookModal from "@/components/Dashboard/OfflineSales/SalesChallan/components/LedgerBookModal";
 import { Party } from "@/components/Dashboard/OfflineSales/SalesChallan/types/challan.types";
 import {
@@ -533,7 +534,7 @@ export default function CreateMillProcessInvoiceView() {
               <div className="overflow-auto flex-1 min-h-0">
                 <table className="w-full min-w-[1180px] text-sm border-collapse">
                   <thead>
-                    <tr className="sticky top-0 z-10 bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                    <tr className="sticky top-0 z-10 bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                       <th className="py-2.5 px-3 text-left w-10">No.</th>
                       <th className="py-2.5 px-2.5 text-left w-48">Design Material.</th>
                       <th className="py-2.5 px-2.5 text-left w-44">Material Name.</th>
@@ -900,17 +901,15 @@ export default function CreateMillProcessInvoiceView() {
                           <tr key={ret.id}>
                             <td className="py-2.5 px-3 text-slate-500">{idx + 1}</td>
                             <td className="py-2.5 px-2 text-center">
-                              <input
-                                type="checkbox"
+                              <CircleSelectButton
                                 checked={selectedReturnIds.includes(ret.id)}
-                                onChange={() =>
+                                onClick={() =>
                                   setSelectedReturnIds((prev) =>
                                     prev.includes(ret.id)
                                       ? prev.filter((id) => id !== ret.id)
                                       : [...prev, ret.id]
                                   )
                                 }
-                                className="rounded border-slate-300 dark:border-white/20 accent-[#E8C16D]"
                               />
                             </td>
                             <td className="py-2.5 px-2 font-bold text-slate-900 dark:text-white">

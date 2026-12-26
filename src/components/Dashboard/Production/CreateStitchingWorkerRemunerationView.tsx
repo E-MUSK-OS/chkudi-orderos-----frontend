@@ -418,7 +418,7 @@ export default function CreateStitchingWorkerRemunerationView({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E8C16D]/40 bg-[#1A160E] text-xs font-bold text-[#E8C16D] hover:border-[#E8C16D] hover:bg-[#262014] hover:text-[#E8C16D] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-[#E8C16D]/50 bg-[#FFF9EC] text-xs font-bold text-[#B88728] hover:bg-[#FFF3D6] dark:border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] dark:hover:border-[#E8C16D] dark:hover:bg-[#262014] transition-colors cursor-pointer whitespace-nowrap"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to List</span>

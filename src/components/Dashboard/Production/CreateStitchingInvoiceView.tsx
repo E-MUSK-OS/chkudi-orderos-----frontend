@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
+import CircleSelectButton from "@/components/ui/CircleSelectButton";
 import LedgerBookModal from "@/components/Dashboard/OfflineSales/SalesChallan/components/LedgerBookModal";
 import { Party } from "@/components/Dashboard/OfflineSales/SalesChallan/types/challan.types";
 import { CuttingPartyOption } from "./services/cuttingOrder.service";
@@ -785,11 +786,16 @@ export default function CreateStitchingInvoiceView() {
                             >
                               <td className="py-2 px-2.5 text-slate-500">{idx + 1}</td>
                               <td className="py-2 px-2 text-center">
-                                <input
-                                  type="checkbox"
+                                <CircleSelectButton
                                   checked={draftReturnIds.includes(ret.id)}
-                                  onChange={() => {}}
-                                  className="rounded border-slate-400 accent-[#E8C16D] cursor-pointer"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setDraftReturnIds((prev) =>
+                                      prev.includes(ret.id)
+                                        ? prev.filter((x) => x !== ret.id)
+                                        : [...prev, ret.id]
+                                    );
+                                  }}
                                 />
                               </td>
                               <td className="py-2 px-2.5">

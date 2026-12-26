@@ -686,7 +686,7 @@ export default function InHouseJobWorkReturnView() {
           <div className="min-h-0 flex-1 overflow-auto">
             <table className="w-full min-w-[980px] text-xs border-collapse">
               <thead>
-                <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-sm font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-sm font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                   <th className="py-3 px-3 text-left w-12">No.</th>
                   {visible.returnNo && <th className="py-3 px-3 text-left">IHJWR No.</th>}
                   {visible.orderSku && (

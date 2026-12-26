@@ -591,7 +591,7 @@ export default function PreJobWorkReturnView() {
           <div className="overflow-x-auto rounded-t-2xl sm:rounded-t-3xl">
             <table className="w-full min-w-[1150px] text-xs border-collapse">
               <thead>
-                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-[11px] uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-sm uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
                   <th className="px-3 py-3 text-center font-bold w-12">
                     No.
                   </th>

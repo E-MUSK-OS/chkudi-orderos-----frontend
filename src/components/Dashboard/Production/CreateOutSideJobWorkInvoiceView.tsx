@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
 import DatePicker from "@/components/ui/DatePicker";
 import ThemeSelectDropdown from "@/components/ui/ThemeSelectDropdown";
+import CircleSelectButton from "@/components/ui/CircleSelectButton";
 import LedgerBookModal from "@/components/Dashboard/OfflineSales/SalesChallan/components/LedgerBookModal";
 import type { Party } from "@/components/Dashboard/OfflineSales/SalesChallan/types/challan.types";
 import type { PreJobWorkPartyOption } from "./services/preJobWorkOrder.service";
@@ -948,16 +949,14 @@ export default function CreateOutSideJobWorkInvoiceView() {
                             {idx + 1}
                           </td>
                           <td className="py-2.5 px-2 text-center">
-                            <input
-                              type="checkbox"
+                            <CircleSelectButton
                               checked={Boolean(selectedChallanIds[ch.id])}
-                              onChange={() =>
+                              onClick={() =>
                                 setSelectedChallanIds((prev) => ({
                                   ...prev,
                                   [ch.id]: !prev[ch.id],
                                 }))
                               }
-                              className="rounded border-slate-400 cursor-pointer"
                             />
                           </td>
                           <td className="py-2.5 px-3">

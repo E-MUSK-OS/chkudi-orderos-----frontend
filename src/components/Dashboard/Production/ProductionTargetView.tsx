@@ -1904,7 +1904,7 @@ export default function ProductionTargetView() {
                   className={`h-7 w-7 inline-flex items-center justify-center rounded-lg cursor-pointer transition ${
                     viewMode === "grid"
                       ? "bg-[#E8C16D]/15 text-[#B88728] dark:text-[#E8C16D]"
-                      : "text-slate-400 hover:text-slate-200"
+                      : "text-slate-500 dark:text-slate-400 hover:text-[#0A0E1A] dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
                   }`}
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
@@ -1916,7 +1916,7 @@ export default function ProductionTargetView() {
                   className={`h-7 w-7 inline-flex items-center justify-center rounded-lg cursor-pointer transition ${
                     viewMode === "table"
                       ? "bg-[#E8C16D]/15 text-[#B88728] dark:text-[#E8C16D]"
-                      : "text-slate-400 hover:text-slate-200"
+                      : "text-slate-500 dark:text-slate-400 hover:text-[#0A0E1A] dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
                   }`}
                 >
                   <Table2 className="w-3.5 h-3.5" />
@@ -1928,7 +1928,7 @@ export default function ProductionTargetView() {
                   className={`h-7 w-7 inline-flex items-center justify-center rounded-lg cursor-pointer transition ${
                     viewMode === "sets"
                       ? "bg-[#E8C16D]/15 text-[#B88728] dark:text-[#E8C16D]"
-                      : "text-slate-400 hover:text-slate-200"
+                      : "text-slate-500 dark:text-slate-400 hover:text-[#0A0E1A] dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
                   }`}
                 >
                   <Scan className="w-3.5 h-3.5" />

@@ -13,6 +13,7 @@ import {
 import { Party } from "@/components/Dashboard/Purchase/PurchaseChallan/types/purchaseChallan.types";
 import { purchaseInvoiceService } from "../services/purchaseInvoice.service";
 import LedgerBookModal from "@/components/Dashboard/OfflineSales/SalesChallan/components/LedgerBookModal";
+import CircleSelectButton from "@/components/ui/CircleSelectButton";
 import { toast } from "sonner";
 
 export interface PendingChallan {
@@ -388,16 +389,15 @@ export default function PartyDetailsPendingChallansDrawer({
               <thead>
  <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#0B0E14] text-[#6A4D1D] dark:text-[#E8C16D] font-bold divide-x divide-[#F5E6BE] dark:divide-white/[0.08] text-xs sm:text-sm">
  <th className="w-10 px-2 py-2.5 sm:py-3 text-left">No.</th>
- <th className="w-10 px-2 py-2.5 sm:py-3 text-left">
- <input aria-label="Select item"
- type="checkbox"
+ <th className="w-10 px-2 py-2.5 sm:py-3 text-center">
+ <CircleSelectButton
+ ariaLabel="Select all challans"
  checked={
  pendingChallans.length > 0 &&
  selectedChallanIds.length === pendingChallans.length
  }
- onChange={handleToggleSelectAll}
+ onClick={handleToggleSelectAll}
  disabled={pendingChallans.length === 0}
- className="h-3.5 w-3.5 rounded border-slate-300 dark:border-white/20 text-[#0A0E1A] accent-[#0A0E1A] dark:accent-[#E8C16D] cursor-pointer"
  />
  </th>
  <th className="px-3 py-2.5 sm:py-3 text-left">Challan No.</th>
@@ -442,14 +442,12 @@ export default function PartyDetailsPendingChallansDrawer({
                           {idx + 1}
                         </td>
                         <td
-                          className="px-2 py-2 text-left"
+                          className="px-2 py-2 text-center"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <input aria-label="Select item"
-                            type="checkbox"
+                          <CircleSelectButton
                             checked={isSelected}
-                            onChange={() => handleToggleChallan(challan.id)}
-                            className="h-3.5 w-3.5 rounded border-slate-300 dark:border-white/20 text-[#0A0E1A] accent-[#0A0E1A] dark:accent-[#E8C16D] cursor-pointer"
+                            onClick={() => handleToggleChallan(challan.id)}
                           />
                         </td>
                         <td className="px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white text-left">

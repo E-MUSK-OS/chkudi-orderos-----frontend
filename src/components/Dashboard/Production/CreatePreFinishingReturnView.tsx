@@ -17,6 +17,8 @@ import {
   User,
   UserPlus,
   X,
+  CheckCircle2,
+  Circle,
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
@@ -710,9 +712,7 @@ export default function CreatePreFinishingReturnView() {
                                   className={`cursor-pointer transition-colors ${checked ? "bg-[#FFF9EC] dark:bg-[#1A160E]" : "hover:bg-[#FFF9EC]/50 dark:hover:bg-white/[0.03]"}`}>
                                   <td className="py-2 px-2.5 text-center font-mono text-slate-500">{idx + 1}</td>
                                   <td className="py-2 px-2 text-center">
-                                    <span className={`w-5 h-5 rounded-full border inline-flex items-center justify-center ${checked ? "bg-[#E8C16D] border-[#E8C16D] text-[#0A0E1A]" : "border-slate-300 dark:border-white/[0.25] text-slate-400"}`}>
-                                      <Check className="w-3 h-3" />
-                                    </span>
+                                    {checked ? <CheckCircle2 className="w-5 h-5 text-[#E8C16D]" /> : <Circle className="w-5 h-5 text-slate-400" />}
                                   </td>
                                   <td className="py-2 px-2.5">
                                     <div className="font-mono font-bold text-slate-900 dark:text-white flex items-center gap-1.5">

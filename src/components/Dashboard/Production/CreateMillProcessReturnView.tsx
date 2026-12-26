@@ -728,7 +728,7 @@ export default function CreateMillProcessReturnView() {
               <div className="overflow-auto flex-1 min-h-0">
                 <table className="w-full min-w-[1320px] text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C] whitespace-nowrap">
+                    <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
                       <th className="py-2.5 px-2.5 text-left w-10">No.</th>
                       <th className="py-2.5 px-2.5 text-left w-48">
                         Design &amp; Material Name.
@@ -1232,7 +1232,7 @@ export default function CreateMillProcessReturnView() {
             <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto">
               <table className="w-full min-w-[1040px] text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#8C6D1F] dark:text-[#F4D37C]">
+                  <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D]">
                     <th colSpan={4} className="py-2 px-2 text-center border-r border-[#E7E0D2] dark:border-white/[0.08]">
                       Issue Taka
                     </th>
@@ -1528,7 +1528,7 @@ export default function CreateMillProcessReturnView() {
             <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto">
               <table className="w-full min-w-[820px] text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#8C6D1F] dark:text-[#F4D37C]">
+                  <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#B88728] dark:text-[#E8C16D]">
                     <th className="py-2.5 px-3 text-left w-10">No.</th>
                     <th className="py-2.5 px-2 text-left w-48">Particulars</th>
                     <th className="py-2.5 px-2 text-left w-64">Service Provider Name</th>

@@ -223,7 +223,7 @@ export default function CreateSetMakingView() {
               <button
                 type="button"
                 onClick={() => router.push("/dashboard/production/in-house/finishing/set-making")}
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E8C16D]/40 bg-[#1A160E] px-4 text-xs sm:text-sm font-bold text-[#E8C16D] hover:border-[#E8C16D] hover:bg-[#262014] hover:text-[#E8C16D] cursor-pointer transition-colors"
+                className="inline-flex h-10 items-center gap-1.5 rounded-2xl border border-[#E8C16D]/50 bg-[#FFF9EC] px-4 text-xs sm:text-sm font-bold text-[#B88728] hover:bg-[#FFF3D6] dark:border-[#E8C16D]/40 dark:bg-[#1A160E] dark:text-[#E8C16D] dark:hover:border-[#E8C16D] dark:hover:bg-[#262014] cursor-pointer transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Back to List</span>

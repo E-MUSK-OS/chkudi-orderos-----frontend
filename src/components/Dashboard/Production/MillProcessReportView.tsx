@@ -487,12 +487,12 @@ export default function MillProcessReportView() {
               </div>
             </div>
 
-            <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-2 xl:flex xl:flex-nowrap items-center gap-2.5 xl:gap-1.5 w-full sm:min-w-0 xl:w-auto xl:flex-1 xl:min-w-0 sm:order-1 xl:order-1`}>
+            <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-1 sm:grid sm:grid-cols-2 xl:flex xl:flex-nowrap items-center gap-2.5 xl:gap-1.5 2xl:gap-2.5 w-full sm:min-w-0 xl:w-auto xl:flex-1 xl:min-w-0 sm:order-1 xl:order-1`}>
               <span className="hidden xl:flex w-10 h-10 shrink-0 rounded-full border border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D] items-center justify-center">
                 <Filter className="w-4 h-4" />
               </span>
 
-              <div className="relative w-full min-w-0 sm:w-full xl:w-[150px] xl:shrink-0">
+              <div className="relative w-full min-w-0 sm:w-full xl:w-[150px] xl:shrink-0 2xl:w-auto 2xl:flex-1 2xl:min-w-[170px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -506,7 +506,7 @@ export default function MillProcessReportView() {
                 />
               </div>
 
-              <div className="relative w-full min-w-0 sm:w-full xl:w-[170px] xl:shrink-0">
+              <div className="relative w-full min-w-0 sm:w-full xl:w-[170px] xl:shrink-0 2xl:w-auto 2xl:flex-1 2xl:min-w-[180px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -520,7 +520,7 @@ export default function MillProcessReportView() {
                 />
               </div>
 
-              <div className="w-full min-w-0 sm:w-full xl:w-[150px] xl:shrink-0">
+              <div className="w-full min-w-0 sm:w-full xl:w-[150px] xl:shrink-0 2xl:w-auto 2xl:flex-1 2xl:min-w-[170px]">
                 <DateRangePicker
                   from={dateRange.start ?? undefined}
                   to={dateRange.end ?? undefined}
@@ -537,7 +537,7 @@ export default function MillProcessReportView() {
                 />
               </div>
 
-              <div className="w-full min-w-0 sm:w-full xl:w-[170px] xl:shrink-0">
+              <div className="w-full min-w-0 sm:w-full xl:w-[170px] xl:shrink-0 2xl:w-auto 2xl:flex-1 2xl:min-w-[180px]">
                 <DateRangePicker
                   from={expDateRange.start ?? undefined}
                   to={expDateRange.end ?? undefined}
@@ -683,7 +683,7 @@ export default function MillProcessReportView() {
                                   </div>
                                   <table className="w-full text-[11px] border-collapse">
                                     <thead>
-                                      <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#8C6D1F] dark:text-[#F4D37C]">
+                                      <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#B88728] dark:text-[#E8C16D]">
                                         <th className="py-2 px-3 text-left">No.</th>
                                         <th className="py-2 px-2.5 text-left">Date.</th>
                                         <th className="py-2 px-2.5 text-left">Exp. Req. Date.</th>
@@ -723,7 +723,7 @@ export default function MillProcessReportView() {
                                   </div>
                                   <table className="w-full text-[11px] border-collapse">
                                     <thead>
-                                      <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#8C6D1F] dark:text-[#F4D37C]">
+                                      <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#B88728] dark:text-[#E8C16D]">
                                         <th className="py-2 px-3 text-left">No.</th>
                                         <th className="py-2 px-2 text-left">Date.</th>
                                         <th className="py-2 px-2 text-right">Consumed Qty.</th>
