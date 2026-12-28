@@ -1038,6 +1038,12 @@ export const navItems: NavItem[] = [
             defaultTimeAgo: "Just now",
             keywords: ["journal voucher", "journal", "adjustment", "vouchers"],
           },
+          {
+            label: "Courier Expense",
+            href: "/dashboard/account/vouchers/courier-expense",
+            defaultTimeAgo: "Just now",
+            keywords: ["courier expense", "courier", "shipping expense", "vouchers"],
+          },
         ],
       },
     ],
@@ -1103,6 +1109,26 @@ export const navItems: NavItem[] = [
             href: "/dashboard/report/account/sales-report",
             defaultTimeAgo: "1h ago",
             keywords: ["sales", "report", "invoice", "gst", "account"],
+          },
+        ],
+      },
+      {
+        label: "Promotion",
+        icon: Tag,
+        children: [
+          {
+            label: "PLA Analysis",
+            href: "/dashboard/report/promotion/pla-analysis",
+            defaultTimeAgo: "Just now",
+            keywords: [
+              "promotion",
+              "pla",
+              "analysis",
+              "pla analysis",
+              "marketplace advertisements",
+              "advertisement",
+              "ads",
+            ],
           },
         ],
       },
@@ -1205,6 +1231,11 @@ export const navItems: NavItem[] = [
             isCore: true,
           },
           {
+            label: "Upload Mapping",
+            href: "/dashboard/settings/manage-product/upload-mapping",
+            defaultTimeAgo: "Just now",
+          },
+          {
             label: "Rack Structure",
             href: "/dashboard/settings/manage-product/rack-structure",
             defaultTimeAgo: "10m ago",
@@ -1282,6 +1313,11 @@ export const navItems: NavItem[] = [
           {
             label: "Seller Discount",
             href: "/dashboard/settings/marketplace-policy/seller-discount",
+            defaultTimeAgo: "Just now",
+          },
+          {
+            label: "Marketplace - Product Category",
+            href: "/dashboard/settings/marketplace-policy/product-category",
             defaultTimeAgo: "Just now",
           },
         ],

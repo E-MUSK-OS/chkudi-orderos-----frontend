@@ -320,8 +320,8 @@ export default function ExcelAccordionSection({
                           : [currentVal];
 
                         return (
-                          <div key={filterKey} className="flex flex-col gap-1.5 min-w-0 sm:flex-row sm:items-center sm:gap-2 text-xs">
-                            <span className="text-slate-500 dark:text-slate-400 font-medium sm:w-24 sm:shrink-0 truncate">
+                          <div key={filterKey} className="flex flex-col gap-1.5 min-w-0 sm:flex-row sm:items-center sm:gap-1.5 text-xs">
+                            <span className="text-slate-500 dark:text-slate-400 font-medium sm:w-20 sm:shrink-0 truncate">
                               {label}
                             </span>
                             <ThemeMultiSelectFilter
@@ -338,8 +338,8 @@ export default function ExcelAccordionSection({
                       }
 
                       return (
-                        <div key={filterKey} className="flex flex-col gap-1.5 min-w-0 sm:flex-row sm:items-center sm:gap-2 text-xs">
-                          <span className="text-slate-500 dark:text-slate-400 font-medium sm:w-24 sm:shrink-0 truncate">
+                        <div key={filterKey} className="flex flex-col gap-1.5 min-w-0 sm:flex-row sm:items-center sm:gap-1.5 text-xs">
+                          <span className="text-slate-500 dark:text-slate-400 font-medium sm:w-20 sm:shrink-0 truncate">
                             {label}
                           </span>
                           <ThemeSelectDropdown

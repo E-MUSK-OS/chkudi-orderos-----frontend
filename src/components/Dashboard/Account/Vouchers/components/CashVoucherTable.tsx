@@ -382,7 +382,7 @@ export default function CashVoucherTable({
         className="w-full min-h-0 flex-1 overflow-x-auto overflow-y-auto custom-scrollbar overscroll-contain"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
-        <table className="w-full min-w-[960px] text-left border-collapse font-sans">
+        <table className={`w-full min-w-[960px] text-left border-collapse font-sans ${showAggregations && !loading && vouchers.length > 0 ? "h-full" : ""}`}>
           <thead className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none">
  <tr>
  {orderedColumns.map((col) => {
@@ -481,6 +481,11 @@ export default function CashVoucherTable({
                   {orderedColumns.map((col) => renderBodyCell(col, v, rowIdx))}
                 </tr>
               ))
+            )}
+            {showAggregations && !loading && vouchers.length > 0 && (
+              <tr aria-hidden="true" className="h-full">
+                <td colSpan={orderedColumns.length || 1} className="p-0 border-0" />
+              </tr>
             )}
           </tbody>
 

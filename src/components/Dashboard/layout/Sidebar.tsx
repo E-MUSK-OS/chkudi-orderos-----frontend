@@ -23,7 +23,7 @@ import {
   ArrowLeftRight,
   Users,
 } from "lucide-react";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useLayoutEffect, useState, useMemo, useRef } from "react";
 import { getCurrentUser, filterNavItemsForUser, type UserPermissions } from "@/utils/pagePermissions";
 import { AnimatePresence, motion } from "framer-motion";
 import { operatorLogout } from "@/services/operatorAuth.service";
@@ -244,7 +244,8 @@ export const isItemActive = (item: NavItem, path: string): boolean => {
       (itemCanon === "/settings/manage-product" || itemCanon === "/settings/manage-product/product-profile") &&
       currCanon.startsWith("/settings/manage-product") &&
       !currCanon.startsWith("/settings/manage-product/master-product-profile") &&
-      !currCanon.startsWith("/settings/manage-product/rack-structure")
+      !currCanon.startsWith("/settings/manage-product/rack-structure") &&
+      !currCanon.startsWith("/settings/manage-product/upload-mapping")
     ) {
       return true;
     }
@@ -316,6 +317,8 @@ export const isItemActive = (item: NavItem, path: string): boolean => {
   return false;
 };
 
+const SIDEBAR_SCROLL_KEY = "orderos-sidebar-scroll-top";
+
 export default function Sidebar({
   sidebarOpen,
   sidebarCollapsed,
@@ -323,6 +326,8 @@ export default function Sidebar({
 }: SidebarProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
+  const hasRestoredScrollRef = useRef(false);
   const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({});
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [currentUser, setCurrentUser] = useState<UserPermissions | null>(null);
@@ -346,6 +351,9 @@ export default function Sidebar({
   }, [currentUser]);
 
   const handleNavigation = async (href: string) => {
+    if (navRef.current) {
+      sessionStorage.setItem(SIDEBAR_SCROLL_KEY, String(navRef.current.scrollTop));
+    }
     const token = localStorage.getItem("operatorAccessToken");
 
     if (token) {
@@ -371,6 +379,33 @@ export default function Sidebar({
     setSidebarOpen(false);
 
     router.push(normalizeRoute(href));
+  };
+
+  useLayoutEffect(() => {
+    const navEl = navRef.current;
+    if (!navEl) return;
+
+    const raw = sessionStorage.getItem(SIDEBAR_SCROLL_KEY);
+    if (raw !== null) {
+      const savedTop = Number(raw);
+      if (Number.isFinite(savedTop)) {
+        navEl.scrollTop = savedTop;
+        const rafId = requestAnimationFrame(() => {
+          if (navRef.current) {
+            navRef.current.scrollTop = savedTop;
+          }
+          hasRestoredScrollRef.current = true;
+        });
+        return () => cancelAnimationFrame(rafId);
+      }
+    }
+
+    hasRestoredScrollRef.current = true;
+  }, [visibleNavItems, pathname]);
+
+  const handleNavScroll = () => {
+    if (!hasRestoredScrollRef.current || !navRef.current) return;
+    sessionStorage.setItem(SIDEBAR_SCROLL_KEY, String(navRef.current.scrollTop));
   };
 
   const isMenuActive = (item: NavItem): boolean => {
@@ -635,6 +670,8 @@ export default function Sidebar({
           </div>
 
           <nav
+            ref={navRef}
+            onScroll={handleNavScroll}
             className="custom-scroll mt-6 flex-1 space-y-1 overflow-y-auto pr-1"
           >
             {visibleNavItems.length > 0 ? (

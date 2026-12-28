@@ -254,6 +254,7 @@ export default function CashVoucherFilters({
             />
             <div className="w-full min-w-0">
               <DateRangePicker
+                compact
                 from={parseFilterDate(filters.startDate)}
                 to={parseFilterDate(filters.endDate)}
                 align="end"
@@ -264,9 +265,8 @@ export default function CashVoucherFilters({
                   );
                 }}
                 onClear={() => onDateRangeChange("", "")}
-                placeholder="Date"
-                className="w-full sm:w-full min-w-0 sm:min-w-0"
-                triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-10 sm:h-11 py-0 px-3.5 text-xs sm:text-sm rounded-2xl border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] shadow-2xs"
+                className="w-full min-w-0"
+                triggerClassName="w-full min-w-0"
               />
             </div>
           </div>
@@ -282,7 +282,7 @@ export default function CashVoucherFilters({
           onChange={(val) => onChange("search", val)}
           placeholder="Global search..."
           ariaLabel="Global search"
-          className="w-full sm:w-[230px] flex-initial"
+          className="w-full sm:w-auto sm:max-w-md sm:flex-1"
         />
 
         <FilterDropdown
@@ -295,8 +295,9 @@ export default function CashVoucherFilters({
           paddingHorizontal={12}
         />
 
-        <div className="w-full sm:w-[260px]">
+        <div className="w-full sm:w-auto shrink-0">
           <DateRangePicker
+            compact
             from={parseFilterDate(filters.startDate)}
             to={parseFilterDate(filters.endDate)}
             onChange={(range) => {
@@ -306,8 +307,7 @@ export default function CashVoucherFilters({
               );
             }}
             onClear={() => onDateRangeChange("", "")}
-            placeholder="Date"
-            triggerClassName="!min-w-0 w-full !h-10 sm:!h-11 sm:h-11 sm:!h-11 sm:!h-11 !py-0 text-xs"
+            triggerClassName="min-w-0 sm:min-w-[200px]"
           />
         </div>
       </div>

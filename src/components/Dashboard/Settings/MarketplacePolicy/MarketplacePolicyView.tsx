@@ -334,7 +334,7 @@ export default function MarketplacePolicyView() {
                   Marketplace Policy
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Setting / Marketplace Policy / Marketplace
+                  Configure shipping, payment gateway, fulfillment, commission, and claim policies per marketplace.
                 </p>
               </div>
             </div>

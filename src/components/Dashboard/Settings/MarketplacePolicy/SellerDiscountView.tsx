@@ -236,7 +236,7 @@ export default function SellerDiscountView() {
                   Marketplace Sub SKU Discount Records
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Setting / Marketplace Policy / Seller Discount
+                  Manage marketplace Sub SKU discount percentages and active validity periods.
                 </p>
               </div>
             </div>

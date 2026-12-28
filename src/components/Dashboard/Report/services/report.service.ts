@@ -314,6 +314,38 @@ export interface CustomReportResponse {
   totalRow: Record<string, any> | null;
 }
 
+export interface PlaAnalysisRow {
+  monthKey: string;
+  monthYear: string;
+  advertisement: number;
+  unitsSold: number;
+  costPerUnit: number;
+}
+
+export interface PlaAnalysisWebstoreOption {
+  id: string;
+  marketplaceName: string;
+  storeName: string;
+}
+
+export interface PlaAnalysisResponse {
+  filterOptions: {
+    marketplaces: string[];
+    webstores: PlaAnalysisWebstoreOption[];
+  };
+  rows: PlaAnalysisRow[];
+  allRows: PlaAnalysisRow[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  summary: {
+    totalAdvertisement: number;
+    totalUnitsSold: number;
+    avgCostPerUnit: number;
+  };
+}
+
 export const reportService = {
   async getReport(
     marketplace: ReportMarketplace,
@@ -335,6 +367,32 @@ export const reportService = {
     const json = await res.json();
     if (!res.ok) {
       throw new Error(json?.message || `Failed to load ${marketplace} report`);
+    }
+    return json.data;
+  },
+
+  async getPlaAnalysisReport(params: {
+    marketplace?: string;
+    webstore?: string;
+    startDate?: string;
+    endDate?: string;
+    page?: number;
+    limit?: number;
+  }): Promise<PlaAnalysisResponse> {
+    const qs = new URLSearchParams();
+    if (params.marketplace) qs.set("marketplace", params.marketplace);
+    if (params.webstore) qs.set("webstore", params.webstore);
+    if (params.startDate) qs.set("startDate", params.startDate);
+    if (params.endDate) qs.set("endDate", params.endDate);
+    if (params.page) qs.set("page", String(params.page));
+    if (params.limit) qs.set("limit", String(params.limit));
+
+    const res = await fetchWithAuth(
+      `${API_BASE_URL}/reports/promotion/pla-analysis?${qs.toString()}`
+    );
+    const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json?.message || "Failed to load PLA Analysis report");
     }
     return json.data;
   },

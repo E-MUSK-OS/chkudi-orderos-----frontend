@@ -365,7 +365,7 @@ export default function JournalVoucherTable({
         className="w-full min-h-0 flex-1 overflow-x-auto overflow-y-auto custom-scrollbar overscroll-contain"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
-        <table className="w-full min-w-[1050px] text-left border-collapse font-sans">
+        <table className={`w-full min-w-[1050px] text-left border-collapse font-sans ${showAggregations && !loading && vouchers.length > 0 ? "h-full" : ""}`}>
           <thead className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none">
  <tr>
  {orderedColumns.map((col) => {
@@ -462,11 +462,16 @@ export default function JournalVoucherTable({
                 </tr>
               ))
             )}
+            {showAggregations && !loading && vouchers.length > 0 && (
+              <tr aria-hidden="true" className="h-full">
+                <td colSpan={orderedColumns.length || 1} className="p-0 border-0" />
+              </tr>
+            )}
           </tbody>
 
           {/* Summary / Aggregation Footer Row */}
           {showAggregations && !loading && (
-            <tfoot className="bg-[#FEFAEE]/95 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-slate-100">
+            <tfoot className="sticky bottom-0 z-20 bg-[#FEFAEE]/95 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-slate-100">
               <tr>
                 {orderedColumns.map((col, idx) => {
                   const pin = getPinStyleAndClass(col.key, "foot");
