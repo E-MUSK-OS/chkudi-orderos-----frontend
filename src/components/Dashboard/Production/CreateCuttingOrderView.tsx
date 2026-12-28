@@ -209,29 +209,61 @@ export default function CreateCuttingOrderView() {
     [parties, partyId]
   );
 
-  const selectedLot = useMemo(
-    () => lots.find((l) => l.lotNo === lotNo) || null,
-    [lots, lotNo]
-  );
+  const selectedLotsList = useMemo(() => {
+    const lotNos = lotNo
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return lotNos
+      .map((no) => lots.find((l) => l.lotNo === no))
+      .filter((l): l is CuttingLotOption => Boolean(l));
+  }, [lots, lotNo]);
 
-  const handleSelectLot = (chosenLotNo: string) => {
-    setLotNo(chosenLotNo);
-    const found = lots.find((l) => l.lotNo === chosenLotNo);
-    if (!found) {
+  const selectedLot = selectedLotsList[0] || null;
+
+  const handleSelectLots = (chosenLotNos: string[]) => {
+    const uniqueNos = Array.from(
+      new Set(chosenLotNos.map((s) => s.trim()).filter(Boolean))
+    );
+    const matchedLots = uniqueNos
+      .map((no) => lots.find((l) => l.lotNo === no))
+      .filter((l): l is CuttingLotOption => Boolean(l));
+
+    if (matchedLots.length === 0) {
+      setLotNo("");
       setProductSku("");
       setSizes([]);
       return;
     }
-    setProductSku(found.productSku || "");
-    const mappedSizes: CuttingSizeRow[] = Array.isArray(found.sizes)
-      ? found.sizes.map((s) => ({
-          size: String(s.size || ""),
-          target: Number(s.qty || 0),
-          pending: Number(s.qty || 0),
-          order: Number(s.qty || 0),
-        }))
-      : [];
-    setSizes(mappedSizes);
+
+    setLotNo(matchedLots.map((l) => l.lotNo).join(","));
+    setProductSku(
+      Array.from(
+        new Set(matchedLots.map((l) => l.productSku).filter(Boolean))
+      ).join(", ")
+    );
+
+    const sizeMap = new Map<string, CuttingSizeRow>();
+    for (const lot of matchedLots) {
+      if (!Array.isArray(lot.sizes)) continue;
+      for (const s of lot.sizes) {
+        const sizeKey = String(s.size || "").trim();
+        if (!sizeKey || sizeMap.has(sizeKey)) continue;
+        const qty = Number(s.qty || 0);
+        sizeMap.set(sizeKey, {
+          size: sizeKey,
+          target: qty,
+          pending: qty,
+          order: qty,
+        });
+      }
+    }
+    setSizes(Array.from(sizeMap.values()));
+  };
+
+  const handleSelectLot = (chosenLotNo: string) => {
+    setSelectedDrawerLots(chosenLotNo ? [chosenLotNo] : []);
+    handleSelectLots(chosenLotNo ? [chosenLotNo] : []);
   };
 
   const updateSizeOrderQty = (idx: number, val: number) => {
@@ -672,6 +704,97 @@ export default function CreateCuttingOrderView() {
                 <div className="flex-1 min-h-[180px] flex items-center justify-center text-xs text-slate-400">
                   Loading cutting lots...
                 </div>
+              ) : selectedLotsList.length > 0 ? (
+                <div
+                  className={`grid gap-3 flex-1 ${
+                    selectedLotsList.length > 1
+                      ? "grid-cols-1 md:grid-cols-2"
+                      : "grid-cols-1"
+                  }`}
+                >
+                  {selectedLotsList.map((lotItem) => {
+                    const lotRows = (Array.isArray(lotItem.sizes) ? lotItem.sizes : []).map(
+                      (s) => {
+                        const sizeName = String(s.size || "");
+                        const matchedSize = sizes.find((r) => r.size === sizeName);
+                        const qty = Number(s.qty || 0);
+                        return {
+                          size: sizeName,
+                          target: qty,
+                          pending: qty,
+                          order: matchedSize ? Number(matchedSize.order) || 0 : qty,
+                        };
+                      }
+                    );
+                    const lotOrderTotal = lotRows.reduce(
+                      (sum, r) => sum + (Number(r.order) || 0),
+                      0
+                    );
+                    return (
+                      <div
+                        key={lotItem.lotNo}
+                        className="rounded-xl border border-[#E7E0D2]/80 dark:border-white/[0.06] overflow-hidden flex flex-col"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#FFFBF2] dark:bg-[#080B11] border-b border-[#E7E0D2]/70 dark:border-white/[0.06] text-xs font-bold text-[#0A0E1A] dark:text-white">
+                          <span>Lot No. {lotItem.lotNo}</span>
+                          <span className="text-slate-600 dark:text-slate-300 truncate">
+                            SKU. {lotItem.productSku || "-"}
+                          </span>
+                          <span className="font-mono">
+                            Total. {lotOrderTotal} Pcs.
+                          </span>
+                        </div>
+                        <div className="overflow-x-auto flex-1">
+                          <table className="w-full text-xs text-left font-sans">
+                            <thead>
+                              <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.06] text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+                                <th className="py-2.5 sm:py-3 px-3 text-left">Size</th>
+                                <th className="py-2.5 sm:py-3 px-3 text-left">Target</th>
+                                <th className="py-2.5 sm:py-3 px-3 text-left">Past</th>
+                                <th className="py-2.5 sm:py-3 px-3 text-left">Pending</th>
+                                <th className="py-2.5 sm:py-3 px-3 text-left">Order</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#E7E0D2]/50 dark:divide-white/[0.05] bg-white dark:bg-[#0F1626] text-xs sm:text-sm">
+                              {lotRows.map((row) => (
+                                <tr
+                                  key={row.size}
+                                  className="hover:bg-[#FAF8F4]/50 dark:hover:bg-white/[0.02]"
+                                >
+                                  <td className="py-2 px-3 font-bold text-[#0A0E1A] dark:text-white text-left">
+                                    {row.size}
+                                  </td>
+                                  <td className="py-2 px-3 text-left font-mono text-slate-500 dark:text-slate-300">
+                                    {row.target}
+                                  </td>
+                                  <td className="py-2 px-3 text-left font-mono text-slate-500 dark:text-slate-400">
+                                    0
+                                  </td>
+                                  <td className="py-2 px-3 text-left font-mono text-slate-500 dark:text-slate-300">
+                                    {row.pending}
+                                  </td>
+                                  <td className="py-2 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white">
+                                    {row.order}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                            <tfoot>
+                              <tr className="border-t border-[#E7E0D2]/70 dark:border-white/[0.06] bg-[#FAF8F4]/60 dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-white">
+                                <td colSpan={4} className="py-3 sm:py-3.5 px-3 text-left">
+                                  Total:
+                                </td>
+                                <td className="py-3 sm:py-3.5 px-3 text-left font-mono">
+                                  {lotOrderTotal}
+                                </td>
+                              </tr>
+                            </tfoot>
+                          </table>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               ) : lotNo && sizes.length > 0 ? (
                 <div className="rounded-xl border border-[#E7E0D2]/80 dark:border-white/[0.06] overflow-hidden flex flex-col flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#FFFBF2] dark:bg-[#080B11] border-b border-[#E7E0D2]/70 dark:border-white/[0.06] text-xs font-bold text-[#0A0E1A] dark:text-white">
@@ -841,14 +964,6 @@ export default function CreateCuttingOrderView() {
                     </div>
                   </>
                 )}
-                <button
-                  type="button"
-                  onClick={addMaterialRow}
-                  className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] text-xs font-bold hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>Add</span>
-                </button>
               </div>
             </div>
 
@@ -1400,7 +1515,7 @@ export default function CreateCuttingOrderView() {
                   type="button"
                   onClick={() => {
                     if (selectedDrawerLots.length > 0) {
-                      handleSelectLot(selectedDrawerLots[0]);
+                      handleSelectLots(selectedDrawerLots);
                     }
                     setPartyDrawerOpen(false);
                   }}

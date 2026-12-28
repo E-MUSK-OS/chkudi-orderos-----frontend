@@ -388,7 +388,7 @@ export default function InHouseJobWorkReturnView() {
             onClick={() =>
               router.push("/dashboard/production/in-house/job-work/return/create")
             }
-            className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] text-xs font-semibold shadow-sm transition cursor-pointer self-start sm:self-auto"
+            className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl bg-[#F4D37C] dark:bg-[#F5C451] hover:bg-[#e9c461] dark:hover:bg-[#e0b040] text-[#111827] dark:text-[#080B11] text-xs font-semibold shadow-sm transition cursor-pointer self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" />
             Create

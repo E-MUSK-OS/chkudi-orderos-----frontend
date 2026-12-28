@@ -405,7 +405,7 @@ export default function StitchingWorkerRemunerationView() {
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#E8C16D] text-[#0A0E1A] text-xs font-extrabold hover:bg-[#dfb355] cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#E8C16D] dark:bg-[#F5C451] text-[#0A0E1A] dark:text-[#080B11] text-xs font-extrabold hover:bg-[#dfb355] dark:hover:bg-[#e0b040] cursor-pointer shadow-sm"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create</span>

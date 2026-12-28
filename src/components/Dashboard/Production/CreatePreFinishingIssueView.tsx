@@ -521,19 +521,20 @@ export default function CreatePreFinishingIssueView() {
         <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 min-[425px]:p-5 md:p-7 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
             <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-              <button
-                type="button"
-                onClick={() => router.push("/dashboard/production/in-house/pre-finishing/issue")}
-                className="grid h-9 w-9 place-items-center rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] hover:border-[#E8C16D] text-slate-600 dark:text-slate-300 cursor-pointer shrink-0 transition-colors"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
               <h1 className="text-base min-[425px]:text-xl md:text-[22px] lg:text-[24px] font-black text-[#0A0E1A] dark:text-white tracking-tight truncate">
                 Issue [ Pre Finishing ]
               </h1>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0 ml-auto">
+            <div className="flex flex-wrap items-center gap-2 shrink-0 ml-auto">
+              <button
+                type="button"
+                onClick={() => router.push("/dashboard/production/in-house/pre-finishing/issue")}
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E8C16D]/50 bg-[#FFF9EC] dark:bg-[#1A160E] text-xs font-bold text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] transition-all cursor-pointer whitespace-nowrap"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+                <span>Back to List</span>
+              </button>
               <div className="h-9 px-3.5 rounded-xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs flex items-center whitespace-nowrap select-all">
                 {pfiNo || "PFI/2026-2027/1"}
               </div>

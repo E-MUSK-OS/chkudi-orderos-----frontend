@@ -164,7 +164,7 @@ export default function QuickTransferView() {
             <button
               type="button"
               onClick={() => router.push("/dashboard/production/in-house/quick-transfer/create")}
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#E8C16D] px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] shadow-sm hover:bg-[#d4af5a] cursor-pointer"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#E8C16D] dark:bg-[#F5C451] px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] shadow-sm hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Create</span>

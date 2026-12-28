@@ -580,8 +580,16 @@ export const CreateSubStitchingReadyToReturnView: React.FC = () => {
                 <span>Back to List</span>
               </button>
 
-              <div className="h-10 px-3.5 rounded-xl sm:rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-xs sm:text-sm flex items-center justify-center whitespace-nowrap select-all">
-                {srNo || 'SSRTR/2026-2027/1'}
+              <div className="w-36 sm:w-40 shrink-0">
+                <DatePicker
+                  allowInput
+                  value={entryDate}
+                  onChange={(_: unknown, str?: string) => setEntryDate(str || todayIso())}
+                  placeholder="YYYY-MM-DD"
+                  dateFormat="yyyy-MM-dd"
+                  className="w-full"
+                  buttonClassName="h-10 px-3 rounded-xl sm:rounded-2xl text-xs font-semibold border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                />
               </div>
             </div>
           </div>
@@ -603,18 +611,6 @@ export const CreateSubStitchingReadyToReturnView: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 ml-auto max-w-full">
-            <div className="w-36 shrink-0">
-              <DatePicker
-                allowInput
-                value={entryDate}
-                onChange={(_: unknown, str?: string) => setEntryDate(str || todayIso())}
-                placeholder="YYYY-MM-DD"
-                dateFormat="yyyy-MM-dd"
-                className="w-full"
-                buttonClassName="h-9 px-3 rounded-full text-xs font-semibold border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
-              />
-            </div>
-
             {/* Right Summary Chip — toggles Select Lot Drawer */}
             <button
               type="button"
@@ -704,9 +700,8 @@ export const CreateSubStitchingReadyToReturnView: React.FC = () => {
 
         {/* Main Workspace + Slide-over Drawer */}
         <div
-          className={`relative flex-1 min-w-0 w-full overflow-x-clip flex ${
-            isDrawerOpen ? 'min-h-[calc(100vh-235px)] sm:min-h-[580px]' : 'min-h-[460px]'
-          }`}
+          className={`relative flex-1 min-w-0 w-full overflow-x-clip flex ${isDrawerOpen ? 'min-h-[calc(100vh-235px)] sm:min-h-[580px]' : 'min-h-[460px]'
+            }`}
         >
           <div className="flex-1 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-sm overflow-hidden flex flex-col">
             {/* Left / Main Area */}
@@ -715,7 +710,7 @@ export const CreateSubStitchingReadyToReturnView: React.FC = () => {
                 Loading...
               </div>
             ) : bundleRows.length === 0 ? (
-              <div className="flex-1 flex items-center justify-center p-6 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              <div className="flex-1 flex items-start justify-center p-6 pt-8 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 Select a Lot to begin.
               </div>
             ) : (
@@ -845,20 +840,18 @@ export const CreateSubStitchingReadyToReturnView: React.FC = () => {
           {/* Drawer Backdrop */}
           <div
             onClick={() => setIsDrawerOpen(false)}
-            className={`absolute inset-0 z-30 rounded-2xl sm:rounded-3xl bg-black/10 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${
-              isDrawerOpen
-                ? 'opacity-100 pointer-events-auto'
-                : 'opacity-0 pointer-events-none'
-            }`}
+            className={`absolute inset-0 z-30 rounded-2xl sm:rounded-3xl bg-black/10 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${isDrawerOpen
+              ? 'opacity-100 pointer-events-auto'
+              : 'opacity-0 pointer-events-none'
+              }`}
           />
 
           {/* Right Slide-Over Drawer — OrderOS Floating Card Style */}
           <div
-            className={`absolute top-0 right-0 bottom-0 z-40 w-full max-w-lg sm:max-w-xl bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-white/[0.08] rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out overflow-hidden ${
-              isDrawerOpen
-                ? 'translate-x-0 pointer-events-auto'
-                : 'translate-x-full pointer-events-none'
-            }`}
+            className={`absolute top-0 right-0 bottom-0 z-40 w-full max-w-lg sm:max-w-xl bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-white/[0.08] rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out overflow-hidden ${isDrawerOpen
+              ? 'translate-x-0 pointer-events-auto'
+              : 'translate-x-full pointer-events-none'
+              }`}
           >
             <div className="flex items-center justify-between gap-2 px-4 sm:px-6 pt-4 sm:pt-5 pb-3 shrink-0">
               <h2 className="text-sm sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">
@@ -890,11 +883,13 @@ export const CreateSubStitchingReadyToReturnView: React.FC = () => {
                     usePortal
                     className="flex-1 min-w-0"
                     buttonClassName="w-full justify-between h-8 px-3 text-xs font-semibold rounded-xl border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-slate-900 dark:text-white"
+                    disabled={Boolean(editId)}
                   />
                   <button
+                    disabled={Boolean(editId)}
                     type="button"
                     onClick={() => setLedgerModalOpen(true)}
-                    className="w-8 h-8 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] hover:border-[#E8C16D] flex items-center justify-center text-[#B88728] dark:text-[#E8C16D] cursor-pointer shrink-0"
+                    className="w-8 h-8 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#080B11] hover:border-[#E8C16D] flex items-center justify-center text-[#B88728] dark:text-[#E8C16D] cursor-pointer shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
                     title="Add New Party"
                   >
                     <UserPlus className="w-3.5 h-3.5" />
@@ -993,7 +988,7 @@ export const CreateSubStitchingReadyToReturnView: React.FC = () => {
                                   <input
                                     type="checkbox"
                                     checked={checked}
-                                    onChange={() => {}}
+                                    onChange={() => { }}
                                     className="rounded border-slate-400 accent-[#E8C16D] cursor-pointer"
                                   />
                                 </td>

@@ -517,11 +517,10 @@ export default function CreateMaterialIssueOrderView() {
                 <button
                   type="button"
                   onClick={() => setPartyDrawerOpen(true)}
-                  className={`inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer ${
-                    selectedParty
-                      ? "bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30"
-                      : "border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20"
-                  }`}
+                  className={`inline-flex items-center gap-2 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer ${selectedParty
+                    ? "bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30"
+                    : "border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20"
+                    }`}
                 >
                   <Eye className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate max-w-[180px]">
@@ -535,9 +534,8 @@ export default function CreateMaterialIssueOrderView() {
 
         {/* 3. Main Content Area (Scoped for Slide-over Party Details Drawer) */}
         <div
-          className={`relative min-w-0 w-full overflow-x-clip space-y-4 ${
-            partyDrawerOpen ? "min-h-[calc(100vh-235px)] sm:min-h-[580px]" : ""
-          }`}
+          className={`relative min-w-0 w-full overflow-x-clip space-y-4 ${partyDrawerOpen ? "min-h-[calc(100vh-235px)] sm:min-h-[580px]" : ""
+            }`}
         >
           {/* Items Table Card */}
           <section className="min-w-0 w-full rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-5 shadow-sm space-y-3">
@@ -560,18 +558,18 @@ export default function CreateMaterialIssueOrderView() {
             <div className="w-full overflow-x-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
               <table className="w-full text-left border-collapse min-w-[780px] font-sans">
                 <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
- <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
- <th className="py-2.5 sm:py-3 px-3 w-80 min-w-[260px] max-w-[360px] text-left">Material Name.</th>
- <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Real Stock.</th>
- <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Available Stock.</th>
- <th className="py-2.5 sm:py-3 px-2.5 w-32 text-left">Party Available Stock.</th>
- <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Quantity.</th>
- <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Rate.</th>
- <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Amount.</th>
- <th className="py-2.5 sm:py-3 px-2 w-10 text-left" />
- </tr>
- </thead>
+                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                    <th className="py-2.5 sm:py-3 px-2.5 text-left w-10">No.</th>
+                    <th className="py-2.5 sm:py-3 px-3 w-80 min-w-[260px] max-w-[360px] text-left">Material Name.</th>
+                    <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Real Stock.</th>
+                    <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Available Stock.</th>
+                    <th className="py-2.5 sm:py-3 px-2.5 w-32 text-left">Party Available Stock.</th>
+                    <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Quantity.</th>
+                    <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Rate.</th>
+                    <th className="py-2.5 sm:py-3 px-2.5 w-24 text-left">Amount.</th>
+                    <th className="py-2.5 sm:py-3 px-2 w-10 text-left" />
+                  </tr>
+                </thead>
                 <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                   {loading ? (
                     <tr>
@@ -678,11 +676,10 @@ export default function CreateMaterialIssueOrderView() {
                                 rate: parseFloat(e.target.value) || 0,
                               })
                             }
-                            className={`w-24 h-8 px-2 text-xs text-right font-mono font-bold rounded-lg border border-slate-200 dark:border-white/[0.08] outline-none ${
-                              isEditing
-                                ? "bg-slate-50 dark:bg-white/[0.03] text-slate-500 dark:text-slate-400 cursor-not-allowed"
-                                : "bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:border-[#E8C16D]"
-                            }`}
+                            className={`w-24 h-8 px-2 text-xs text-right font-mono font-bold rounded-lg border border-slate-200 dark:border-white/[0.08] outline-none ${isEditing
+                              ? "bg-slate-50 dark:bg-white/[0.03] text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                              : "bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white focus:border-[#E8C16D]"
+                              }`}
                           />
                         </td>
                         <td className="py-2 px-3 text-left font-mono font-bold text-[#0A0E1A] dark:text-white whitespace-nowrap">
@@ -835,19 +832,17 @@ export default function CreateMaterialIssueOrderView() {
 
           {/* 5. Slide-over Party Details Drawer */}
           <div
-            className={`absolute inset-0 z-30 bg-black/10 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-300 rounded-2xl sm:rounded-3xl ${
-              partyDrawerOpen
-                ? "opacity-100 pointer-events-auto"
-                : "opacity-0 pointer-events-none"
-            }`}
+            className={`absolute inset-0 z-30 bg-black/10 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-300 rounded-2xl sm:rounded-3xl ${partyDrawerOpen
+              ? "opacity-100 pointer-events-auto"
+              : "opacity-0 pointer-events-none"
+              }`}
             onClick={() => setPartyDrawerOpen(false)}
           />
           <div
-            className={`absolute top-0 right-0 bottom-0 z-40 w-full max-w-lg sm:max-w-xl bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-white/[0.08] rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out overflow-hidden ${
-              partyDrawerOpen
-                ? "translate-x-0 pointer-events-auto"
-                : "translate-x-full pointer-events-none"
-            }`}
+            className={`absolute top-0 right-0 bottom-0 z-40 w-full max-w-lg sm:max-w-xl bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-white/[0.08] rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out overflow-hidden ${partyDrawerOpen
+              ? "translate-x-0 pointer-events-auto"
+              : "translate-x-full pointer-events-none"
+              }`}
           >
             <div className="flex items-center justify-between px-5 sm:px-6 pt-5 pb-3 shrink-0">
               <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">
@@ -873,11 +868,10 @@ export default function CreateMaterialIssueOrderView() {
                       <button
                         type="button"
                         onClick={() => setPartyDropdownOpen((o) => !o)}
-                        className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${
-                          partyDropdownOpen
-                            ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
-                            : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
-                        }`}
+                        className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${partyDropdownOpen
+                          ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
+                          : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
+                          }`}
                       >
                         <span className="truncate">
                           {selectedParty ? selectedParty.partyName : "Select..."}
@@ -925,11 +919,10 @@ export default function CreateMaterialIssueOrderView() {
                                   setPartyDropdownOpen(false);
                                   setPartyDrawerOpen(false);
                                 }}
-                                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-left transition-colors cursor-pointer ${
-                                  isSelected
-                                    ? "bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"
-                                    : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
-                                }`}
+                                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-left transition-colors cursor-pointer ${isSelected
+                                  ? "bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"
+                                  : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+                                  }`}
                               >
                                 <div className="min-w-0">
                                   <p className="font-semibold truncate">

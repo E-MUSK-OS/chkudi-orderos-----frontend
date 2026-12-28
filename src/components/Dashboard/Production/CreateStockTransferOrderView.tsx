@@ -369,8 +369,8 @@ export default function CreateStockTransferOrderView() {
                     {saving
                       ? "Saving..."
                       : isEditing
-                      ? "Update Order"
-                      : "Save Order"}
+                        ? "Update Order"
+                        : "Save Order"}
                   </span>
                 </button>
               )}
@@ -434,11 +434,10 @@ export default function CreateStockTransferOrderView() {
               <button
                 type="button"
                 onClick={() => setPartyDrawerOpen(true)}
-                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer ${
-                  selectedParty
-                    ? "bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30"
-                    : "border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20"
-                }`}
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-4 rounded-2xl text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer ${selectedParty
+                  ? "bg-[#FFF9EC] dark:bg-[#1A160E] border border-[#E8C16D] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/30"
+                  : "border border-[#E8C16D]/60 bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] ring-2 ring-[#E8C16D]/20"
+                  }`}
               >
                 <Eye className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate max-w-[180px]">
@@ -458,19 +457,19 @@ export default function CreateStockTransferOrderView() {
             <div className="flex-1 min-h-0 w-full overflow-auto custom-scrollbar rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08]">
               <table className="w-full text-left border-collapse min-w-[780px] font-sans">
                 <thead>
- <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
- <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
- <th className="py-2.5 sm:py-3 px-3 min-w-[220px] text-left">Material Name.</th>
- <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Rate.</th>
- <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Quantity.</th>
- <th className="py-2.5 sm:py-3 px-3 w-24 text-left">Real Stock.</th>
- <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Available Stock.</th>
- <th className="py-2.5 sm:py-3 px-3 w-32 text-left">Party Available Stock.</th>
- <th className="py-2.5 sm:py-3 px-3 w-20 text-left">Unit.</th>
- <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Amount.</th>
- <th className="py-2.5 sm:py-3 px-3 w-12 text-left">Del.</th>
- </tr>
- </thead>
+                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                    <th className="py-2.5 sm:py-3 px-3 text-left w-12">No.</th>
+                    <th className="py-2.5 sm:py-3 px-3 min-w-[220px] text-left">Material Name.</th>
+                    <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Rate.</th>
+                    <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Quantity.</th>
+                    <th className="py-2.5 sm:py-3 px-3 w-24 text-left">Real Stock.</th>
+                    <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Available Stock.</th>
+                    <th className="py-2.5 sm:py-3 px-3 w-32 text-left">Party Available Stock.</th>
+                    <th className="py-2.5 sm:py-3 px-3 w-20 text-left">Unit.</th>
+                    <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Amount.</th>
+                    <th className="py-2.5 sm:py-3 px-3 w-12 text-left">Del.</th>
+                  </tr>
+                </thead>
                 <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.05] text-xs sm:text-sm bg-white dark:bg-[#0F1626]">
                   {loading ? (
                     <tr>
@@ -616,34 +615,34 @@ export default function CreateStockTransferOrderView() {
           {/* 4. Bottom Footer Bar */}
           <section className="shrink-0 min-w-0 rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3 sm:p-4 shadow-sm text-xs">
             <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-2 flex-1 min-w-[200px] sm:max-w-md">
-                  <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
-                    Remarks.
-                  </label>
-                  <input aria-label="Remarks."
-                    type="text"
-                    value={remarks}
-                    onChange={(e) => setRemarks(e.target.value)}
-                    placeholder="Remark"
-                    className="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+              <div className="flex items-center gap-2 flex-1 min-w-[200px] sm:max-w-md">
+                <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                  Remarks.
+                </label>
+                <input aria-label="Remarks."
+                  type="text"
+                  value={remarks}
+                  onChange={(e) => setRemarks(e.target.value)}
+                  placeholder="Remark"
+                  className="w-full h-10 sm:h-11 px-3 text-xs rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                />
+              </div>
+              <div className="flex items-center gap-2 flex-1 min-w-[220px] sm:flex-none">
+                <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                  Exp. Req. Date
+                </label>
+                <div className="flex-1 sm:flex-none sm:w-36">
+                  <DatePicker
+                    allowInput
+                    value={expReqDate}
+                    onChange={(_, str) => setExpReqDate(str || todayIso())}
+                    placeholder="YYYY-MM-DD"
+                    dateFormat="yyyy-MM-dd"
+                    className="w-full"
+                    buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                   />
                 </div>
-                <div className="flex items-center gap-2 flex-1 min-w-[220px] sm:flex-none">
-                  <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
-                    Exp. Req. Date
-                  </label>
-                  <div className="flex-1 sm:flex-none sm:w-36">
-                    <DatePicker
-                      allowInput
-                      value={expReqDate}
-                      onChange={(_, str) => setExpReqDate(str || todayIso())}
-                      placeholder="YYYY-MM-DD"
-                      dateFormat="yyyy-MM-dd"
-                      className="w-full"
-                      buttonClassName="h-10 sm:h-11 px-2.5 rounded-2xl text-xs font-semibold border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
-                    />
-                  </div>
-                </div>
+              </div>
               <div className="flex items-center gap-2 flex-1 min-w-[200px] sm:flex-none">
                 <label className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                   Prepared By.
@@ -674,19 +673,17 @@ export default function CreateStockTransferOrderView() {
 
           {/* 5. Slide-over Party Details Drawer */}
           <div
-            className={`absolute inset-0 z-30 bg-black/10 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-300 rounded-2xl sm:rounded-3xl ${
-              partyDrawerOpen
-                ? "opacity-100 pointer-events-auto"
-                : "opacity-0 pointer-events-none"
-            }`}
+            className={`absolute inset-0 z-30 bg-black/10 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-300 rounded-2xl sm:rounded-3xl ${partyDrawerOpen
+              ? "opacity-100 pointer-events-auto"
+              : "opacity-0 pointer-events-none"
+              }`}
             onClick={() => setPartyDrawerOpen(false)}
           />
           <div
-            className={`absolute top-0 right-0 bottom-0 z-40 w-full max-w-lg sm:max-w-xl bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-white/[0.08] rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out overflow-hidden ${
-              partyDrawerOpen
-                ? "translate-x-0 pointer-events-auto"
-                : "translate-x-full pointer-events-none"
-            }`}
+            className={`absolute top-0 right-0 bottom-0 z-40 w-full max-w-lg sm:max-w-xl bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-white/[0.08] rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out overflow-hidden ${partyDrawerOpen
+              ? "translate-x-0 pointer-events-auto"
+              : "translate-x-full pointer-events-none"
+              }`}
           >
             <div className="flex items-center justify-between px-5 sm:px-6 pt-5 pb-3 shrink-0">
               <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">
@@ -712,11 +709,10 @@ export default function CreateStockTransferOrderView() {
                       <button
                         type="button"
                         onClick={() => setPartyDropdownOpen((o) => !o)}
-                        className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-2xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${
-                          partyDropdownOpen
-                            ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
-                            : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
-                        }`}
+                        className={`w-full h-10 sm:h-11 px-3.5 flex items-center justify-between rounded-2xl border text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer ${partyDropdownOpen
+                          ? "border-[#E8C16D] ring-2 ring-[#E8C16D]/30 bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
+                          : "border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#171C28] text-slate-900 dark:text-white"
+                          }`}
                       >
                         <span className="truncate">
                           {selectedParty ? selectedParty.partyName : "Select..."}
@@ -764,11 +760,10 @@ export default function CreateStockTransferOrderView() {
                                   setPartyDropdownOpen(false);
                                   setPartyDrawerOpen(false);
                                 }}
-                                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-left transition-colors cursor-pointer ${
-                                  isSelected
-                                    ? "bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"
-                                    : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
-                                }`}
+                                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-left transition-colors cursor-pointer ${isSelected
+                                  ? "bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"
+                                  : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+                                  }`}
                               >
                                 <div className="min-w-0">
                                   <p className="font-semibold truncate">

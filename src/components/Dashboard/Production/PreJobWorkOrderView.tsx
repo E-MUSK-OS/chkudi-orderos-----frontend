@@ -358,7 +358,7 @@ export default function PreJobWorkOrderView() {
             onClick={() =>
               router.push("/dashboard/production/out-side/pre-job-work/order/create")
             }
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F4D37C] hover:bg-[#e9c461] text-[#111827] px-4 py-2 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F4D37C] dark:bg-[#F5C451] hover:bg-[#e9c461] dark:hover:bg-[#e0b040] text-[#111827] dark:text-[#080B11] px-4 py-2 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Create</span>

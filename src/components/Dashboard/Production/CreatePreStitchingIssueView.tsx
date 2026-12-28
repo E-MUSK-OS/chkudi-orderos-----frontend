@@ -8,6 +8,7 @@ import {
   ClipboardList,
   FileText,
   Pencil,
+  QrCode,
   Save,
   Search,
   Shirt,
@@ -508,6 +509,34 @@ export default function CreatePreStitchingIssueView() {
                 <span>Back to List</span>
               </button>
 
+              {editId && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      router.push(
+                        "/dashboard/production/in-house/pre-stitching/issue/create"
+                      )
+                    }
+                    className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] px-2.5 sm:px-3.5 py-2 text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] transition-all cursor-pointer min-h-[40px] sm:h-11 w-full sm:w-auto whitespace-nowrap"
+                  >
+                    <span>Repairing By Manual</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      router.push(
+                        "/dashboard/production/in-house/pre-stitching/issue/create?mode=scan"
+                      )
+                    }
+                    className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] px-2.5 sm:px-3.5 py-2 text-xs font-bold text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] transition-all cursor-pointer min-h-[40px] sm:h-11 w-full sm:w-auto whitespace-nowrap"
+                  >
+                    <span>Repairing By</span>
+                    <QrCode className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+                  </button>
+                </>
+              )}
+
               <div className="h-10 sm:h-11 px-2.5 sm:px-3.5 rounded-2xl border border-[#E8C16D] bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] font-mono font-bold text-[11px] sm:text-sm flex items-center justify-center whitespace-nowrap select-all w-full sm:w-auto">
                 {psiNo || "PSI/2026-2027/1"}
               </div>
@@ -567,6 +596,17 @@ export default function CreatePreStitchingIssueView() {
                   <Shirt className="w-4 h-4" />
                 )}
               </div>
+              <div className="text-left leading-tight">
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 uppercase">
+                  LOT NO.
+                </div>
+                <div className="text-[11px] font-bold font-mono text-[#0A0E1A] dark:text-white">
+                  {selectedLotNos.length > 0
+                    ? selectedLotNos.join(",")
+                    : selectedPrimaryLot?.lotNo || "—"}
+                </div>
+              </div>
+              <div className="hidden sm:block h-6 w-px bg-[#E8C16D]/30" />
               <div className="text-left leading-tight">
                 <div className="text-[10px] text-slate-500 dark:text-slate-400">
                   SKU

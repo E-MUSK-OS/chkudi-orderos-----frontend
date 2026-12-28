@@ -46,7 +46,7 @@ type ColKey = (typeof COLS_LIST)[number];
 
 const COL_LABELS: Record<ColKey, string> = {
   PfrNo: "PFR No.", LotProduct: "Lot No. & Product SKU.", Date: "Date.",
-  Party: "Party.", WorksiteType: "Worksite Type.", ProcessName: "Worksite Type.",
+  Party: "Party.", WorksiteType: "Worksite Type.", ProcessName: "Process Name.",
   ReturnQty: "Return Qty.", ShortQty: "Short Qty.", SourceType: "Source Type.",
   PreparedBy: "PreparedBy.", Status: "Status.",
 };
@@ -343,7 +343,7 @@ export default function PreFinishingReturnView() {
                   {visibleCols.Date && <th className="py-3 px-3.5">Date.</th>}
                   {visibleCols.Party && <th className="py-3 px-3.5">Party.</th>}
                   {visibleCols.WorksiteType && <th className="py-3 px-3.5">Worksite Type.</th>}
-                  {visibleCols.ProcessName && <th className="py-3 px-3.5">Worksite Type.</th>}
+                  {visibleCols.ProcessName && <th className="py-3 px-3.5">Process Name.</th>}
                   {visibleCols.ReturnQty && <th className="py-3 px-3.5 text-right"><span className="inline-flex items-center justify-end gap-1"><Calculator className="w-3 h-3" /><span>Return Qty.</span></span></th>}
                   {visibleCols.ShortQty && <th className="py-3 px-3.5 text-right"><span className="inline-flex items-center justify-end gap-1"><Calculator className="w-3 h-3" /><span>Short Qty.</span></span></th>}
                   {visibleCols.SourceType && <th className="py-3 px-3.5">Source Type.</th>}

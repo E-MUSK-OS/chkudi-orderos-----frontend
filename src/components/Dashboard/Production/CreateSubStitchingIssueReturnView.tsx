@@ -1020,8 +1020,8 @@ export default function CreateSubStitchingIssueReturnView() {
 
             {/* Bottom Footer Bar */}
             <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-3.5 sm:p-4 shadow-sm">
-              <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-2.5">
-                <div className="flex flex-wrap xl:flex-nowrap items-center gap-2.5 min-w-0">
+              <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-3">
+                <div className="flex flex-wrap xl:flex-nowrap items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                       Prepared By
@@ -1030,7 +1030,7 @@ export default function CreateSubStitchingIssueReturnView() {
                       type="text"
                       value={preparedBy}
                       onChange={(e) => setPreparedBy(e.target.value)}
-                      className="h-9 w-28 xl:w-28 px-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                      className="h-9 w-36 xl:w-40 2xl:w-44 px-3.5 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </div>
 
@@ -1044,8 +1044,8 @@ export default function CreateSubStitchingIssueReturnView() {
                       options={userDropdownOptions}
                       placeholder="Select .."
                       usePortal
-                      className="w-28 xl:w-32"
-                      buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                      className="w-36 xl:w-44 2xl:w-48"
+                      buttonClassName="w-full justify-between h-9 px-3.5 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                     />
                   </div>
 
@@ -1059,12 +1059,12 @@ export default function CreateSubStitchingIssueReturnView() {
                       options={userDropdownOptions}
                       placeholder="Select .."
                       usePortal
-                      className="w-28 xl:w-32"
-                      buttonClassName="w-full justify-between h-9 px-3 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                      className="w-36 xl:w-44 2xl:w-48"
+                      buttonClassName="w-full justify-between h-9 px-3.5 text-xs rounded-full border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                     />
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5 flex-1 min-w-[180px]">
                     <span className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                       Remarks
                     </span>
@@ -1073,7 +1073,7 @@ export default function CreateSubStitchingIssueReturnView() {
                       value={remarks}
                       onChange={(e) => setRemarks(e.target.value)}
                       placeholder="Write remarks"
-                      className="h-9 w-32 xl:w-36 px-3 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
+                      className="h-9 w-full min-w-[140px] px-3.5 text-xs rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white outline-none focus:border-[#E8C16D]"
                     />
                   </div>
 
@@ -1081,7 +1081,7 @@ export default function CreateSubStitchingIssueReturnView() {
                     <span className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                       Exp. Required Date
                     </span>
-                    <div className="w-32 xl:w-36">
+                    <div className="w-36 xl:w-44 2xl:w-48">
                       <DatePicker
                         allowInput
                         value={expDate}
@@ -1089,7 +1089,7 @@ export default function CreateSubStitchingIssueReturnView() {
                         placeholder="Date & Time"
                         dateFormat="yyyy-MM-dd"
                         className="w-full"
-                        buttonClassName="h-9 px-3 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
+                        buttonClassName="h-9 px-3.5 rounded-full text-xs border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white"
                       />
                     </div>
                   </div>

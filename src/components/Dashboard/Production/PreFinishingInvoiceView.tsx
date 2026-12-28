@@ -8,6 +8,7 @@ import {
   Calculator,
   Check,
   Columns3,
+  Download,
   Eye,
   FileText,
   Filter,
@@ -19,6 +20,7 @@ import {
   Search,
   SlidersHorizontal,
   Trash2,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
@@ -84,7 +86,10 @@ const COLS_LIST = [
   "Qty",
   "NetAmount",
   "Paid",
+  "DebitNote",
+  "Pending",
   "PaymentStatus",
+  "DnStatus",
 ] as const;
 
 type ColKey = (typeof COLS_LIST)[number];
@@ -100,7 +105,10 @@ const COL_LABELS: Record<ColKey, string> = {
   Qty: "Qty.",
   NetAmount: "Net Amount.",
   Paid: "Paid.",
+  DebitNote: "Debit Note.",
+  Pending: "Pending.",
   PaymentStatus: "Payment Status.",
+  DnStatus: "DN Status.",
 };
 
 export default function PreFinishingInvoiceView() {
@@ -133,7 +141,10 @@ export default function PreFinishingInvoiceView() {
     Qty: true,
     NetAmount: true,
     Paid: true,
+    DebitNote: true,
+    Pending: true,
     PaymentStatus: true,
+    DnStatus: true,
   });
   const [colsOpen, setColsOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -157,6 +168,8 @@ export default function PreFinishingInvoiceView() {
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(20);
+  const [downloadBarOpen, setDownloadBarOpen] = useState(false);
+  const [exportingExcel, setExportingExcel] = useState<"detail" | "sku" | null>(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -307,6 +320,15 @@ export default function PreFinishingInvoiceView() {
     [filteredInvoices]
   );
 
+  const totalDebitNoteAmount = useMemo(
+    () =>
+      filteredInvoices.reduce(
+        (acc, r) => acc + (Number((r as { debitNoteAmount?: number }).debitNoteAmount) || 0),
+        0
+      ),
+    [filteredInvoices]
+  );
+
   const handleResetFilters = () => {
     setProductSkuFilter("");
     setLotNoFilter("");
@@ -351,6 +373,384 @@ export default function PreFinishingInvoiceView() {
     [invoices, openMenuId]
   );
 
+  const triggerWorkbookDownload = async (
+    wb: import("exceljs").Workbook,
+    fileName: string
+  ) => {
+    const buffer = await wb.xlsx.writeBuffer();
+    const blob = new Blob([buffer], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const styleExcelSheet = (
+    ws: import("exceljs").Worksheet,
+    currencyCols: number[],
+    percentCols: number[] = []
+  ) => {
+    const headerRow = ws.getRow(1);
+    headerRow.font = { bold: true, size: 11, color: { argb: "FF0A0E1A" } };
+    headerRow.fill = {
+      type: "pattern",
+      pattern: "solid",
+      fgColor: { argb: "FFBDD7EE" },
+    };
+    headerRow.height = 22;
+    headerRow.alignment = { vertical: "middle" };
+
+    ws.columns.forEach((col, idx) => {
+      const colNo = idx + 1;
+      let maxLen = String(col.header || "").length + 3;
+      col.eachCell?.({ includeEmpty: false }, (cell, rowNo) => {
+        if (rowNo === 1) return;
+        const valLen = String(cell.value ?? "").length + 3;
+        if (valLen > maxLen) maxLen = valLen;
+        if (currencyCols.includes(colNo) && typeof cell.value === "number") {
+          cell.numFmt = "₹#,##0.00";
+        } else if (percentCols.includes(colNo) && typeof cell.value === "number") {
+          cell.numFmt = "0.00%";
+        }
+      });
+      col.width = Math.min(Math.max(maxLen, 10), 34);
+    });
+  };
+
+  const addExcelTotalsRow = (
+    ws: import("exceljs").Worksheet,
+    totals: Record<string, number>,
+    colCount: number
+  ) => {
+    const row = ws.addRow(totals);
+    row.font = { bold: true, size: 11, color: { argb: "FF0A0E1A" } };
+    row.height = 20;
+    for (let c = 1; c <= colCount; c++) {
+      const cell = row.getCell(c);
+      cell.fill = {
+        type: "pattern",
+        pattern: "solid",
+        fgColor: { argb: "FFD9D9D9" },
+      };
+      cell.border = {
+        top: { style: "thin", color: { argb: "FF808080" } },
+        bottom: { style: "double", color: { argb: "FF808080" } },
+      };
+    }
+  };
+
+  const handleDownloadDetailExcel = async () => {
+    if (filteredInvoices.length === 0) {
+      toast.info("No invoice records to export.");
+      return;
+    }
+    try {
+      setExportingExcel("detail");
+      const ExcelJS = (await import("exceljs")).default;
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet("PreFinishingInvoice");
+
+      ws.columns = [
+        { header: "Invoice No", key: "invoiceNo" },
+        { header: "Date", key: "date" },
+        { header: "Party Name", key: "partyName" },
+        { header: "Party Bill No", key: "partyBillNo" },
+        { header: "Party Challan No", key: "partyChallanNo" },
+        { header: "Invoice Type", key: "invoiceType" },
+        { header: "Net Amount", key: "netAmount" },
+        { header: "Broker Name", key: "brokerName" },
+        { header: "Lot No", key: "lotNo" },
+        { header: "Product SKU", key: "productSku" },
+        { header: "Return Sr No", key: "returnSrNo" },
+        { header: "HSN Code", key: "hsnCode" },
+        { header: "Process Name", key: "processName" },
+        { header: "Received Qty", key: "receivedQty" },
+        { header: "Process Rate", key: "processRate" },
+        { header: "Short Qty", key: "shortQty" },
+        { header: "Short Qty Rate", key: "shortQtyRate" },
+        { header: "Total Amount", key: "totalAmount" },
+        { header: "Add Amount", key: "addAmount" },
+        { header: "Less Amount", key: "lessAmount" },
+        { header: "GST %", key: "gstPct" },
+        { header: "Total GST", key: "totalGst" },
+        { header: "TDS Amount", key: "tdsAmount" },
+        { header: "TCS Amount", key: "tcsAmount" },
+        { header: "Round Off", key: "roundOff" },
+        { header: "Remark", key: "remark" },
+        { header: "Uploaded Document", key: "uploadedDocument" },
+      ];
+
+      const detailTotals = {
+        netAmount: 0,
+        receivedQty: 0,
+        processRate: 0,
+        shortQty: 0,
+        shortQtyRate: 0,
+        totalAmount: 0,
+        addAmount: 0,
+        lessAmount: 0,
+        totalGst: 0,
+        tdsAmount: 0,
+        tcsAmount: 0,
+        roundOff: 0,
+      };
+
+      for (const inv of filteredInvoices) {
+        const items =
+          Array.isArray(inv.items) && inv.items.length > 0 ? inv.items : [null];
+        const b = inv.addLessBreakdown;
+        const dateStr = fmtDate(inv.invoiceDate);
+
+        items.forEach((item, idx) => {
+          const challan =
+            item?.partyChallanNo ||
+            (Array.isArray(inv.partyChallanNos)
+              ? inv.partyChallanNos[idx] ?? inv.partyChallanNos[0] ?? ""
+              : "");
+          const netAmtVal = idx === 0 ? Number(inv.netAmount || 0) : null;
+          const receivedQtyVal = Number(item?.qty || 0);
+          const processRateVal = Number(item?.rate || 0);
+          const shortQtyVal = Number(item?.shortQty || 0);
+          const shortQtyRateVal = Number(item?.shortQtyRate || 0);
+          const totalAmtVal = Number(item?.amount ?? inv.subTotal ?? 0);
+          const addAmtVal = Number(b?.addAmount ?? 0);
+          const lessAmtVal = Number(b?.lessAmount ?? 0);
+          const totalGstVal = Number(b?.gstAmount ?? inv.taxAmount ?? 0);
+          const tdsAmtVal = Number(b?.tdsAmount ?? 0);
+          const tcsAmtVal = Number(b?.tcsAmount ?? 0);
+          const roundOffVal = Number(inv.roundOffValue ?? inv.roundOff ?? 0);
+
+          if (netAmtVal !== null) detailTotals.netAmount += netAmtVal;
+          detailTotals.receivedQty += receivedQtyVal;
+          detailTotals.processRate += processRateVal;
+          detailTotals.shortQty += shortQtyVal;
+          detailTotals.shortQtyRate += shortQtyRateVal;
+          detailTotals.totalAmount += totalAmtVal;
+          detailTotals.addAmount += addAmtVal;
+          detailTotals.lessAmount += lessAmtVal;
+          detailTotals.totalGst += totalGstVal;
+          detailTotals.tdsAmount += tdsAmtVal;
+          detailTotals.tcsAmount += tcsAmtVal;
+          detailTotals.roundOff += roundOffVal;
+
+          ws.addRow({
+            invoiceNo: idx === 0 ? inv.pfivNo || "" : "",
+            date: dateStr,
+            partyName: idx === 0 ? inv.partyName || "" : "",
+            partyBillNo: idx === 0 ? inv.partyBillNo || "" : "",
+            partyChallanNo: challan,
+            invoiceType: idx === 0 ? inv.invoiceType || "" : "",
+            netAmount: netAmtVal,
+            brokerName: idx === 0 ? inv.brokerName || "" : "",
+            lotNo: item?.lotNo || "",
+            productSku: item?.productSku || "",
+            returnSrNo: item?.pfrNo || "",
+            hsnCode: item?.hsnCode || "",
+            processName: item?.processName || "",
+            receivedQty: receivedQtyVal,
+            processRate: processRateVal,
+            shortQty: shortQtyVal,
+            shortQtyRate: shortQtyRateVal,
+            totalAmount: totalAmtVal,
+            addAmount: addAmtVal,
+            lessAmount: lessAmtVal,
+            gstPct: Number(b?.gstPercent ?? item?.taxPct ?? 0) / 100,
+            totalGst: totalGstVal,
+            tdsAmount: tdsAmtVal,
+            tcsAmount: tcsAmtVal,
+            roundOff: roundOffVal,
+            remark: inv.remarks || "",
+            uploadedDocument: "",
+          });
+        });
+      }
+
+      styleExcelSheet(ws, [7, 15, 17, 18, 19, 20, 22, 23, 24, 25], [21]);
+      addExcelTotalsRow(
+        ws,
+        {
+          netAmount: Number(detailTotals.netAmount.toFixed(2)),
+          receivedQty: Number(detailTotals.receivedQty.toFixed(2)),
+          processRate: Number(detailTotals.processRate.toFixed(2)),
+          shortQty: Number(detailTotals.shortQty.toFixed(2)),
+          shortQtyRate: Number(detailTotals.shortQtyRate.toFixed(2)),
+          totalAmount: Number(detailTotals.totalAmount.toFixed(2)),
+          addAmount: Number(detailTotals.addAmount.toFixed(2)),
+          lessAmount: Number(detailTotals.lessAmount.toFixed(2)),
+          totalGst: Number(detailTotals.totalGst.toFixed(2)),
+          tdsAmount: Number(detailTotals.tdsAmount.toFixed(2)),
+          tcsAmount: Number(detailTotals.tcsAmount.toFixed(2)),
+          roundOff: Number(detailTotals.roundOff.toFixed(2)),
+        },
+        27
+      );
+      await triggerWorkbookDownload(wb, "PreFinishingInvoice.xlsx");
+      setDownloadBarOpen(false);
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Failed to export Excel (Detail)"
+      );
+    } finally {
+      setExportingExcel(null);
+    }
+  };
+
+  const handleDownloadSkuWiseExcel = async () => {
+    if (filteredInvoices.length === 0) {
+      toast.info("No invoice records to export.");
+      return;
+    }
+    try {
+      setExportingExcel("sku");
+      const ExcelJS = (await import("exceljs")).default;
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet("PreFinishingInvoice(SKU-WISE)");
+
+      ws.columns = [
+        { header: "Lot No", key: "lotNo" },
+        { header: "Product SKU", key: "productSku" },
+        { header: "HSN Code", key: "hsnCode" },
+        { header: "Received Qty", key: "receivedQty" },
+        { header: "Process Rate", key: "processRate" },
+        { header: "Short Qty", key: "shortQty" },
+        { header: "Short Qty Rate", key: "shortQtyRate" },
+        { header: "Process Amount", key: "processAmount" },
+        { header: "Short Amount", key: "shortAmount" },
+      ];
+
+      const skuMap = new Map<
+        string,
+        {
+          lotNo: string;
+          productSku: string;
+          hsnCode: string;
+          receivedQty: number;
+          processAmount: number;
+          shortQty: number;
+          shortAmount: number;
+          rateSum: number;
+          rateCount: number;
+          shortRateSum: number;
+          shortRateCount: number;
+        }
+      >();
+
+      for (const inv of filteredInvoices) {
+        const items = Array.isArray(inv.items) ? inv.items : [];
+        for (const item of items) {
+          const lotNo = String(item.lotNo || "").trim();
+          const productSku = String(item.productSku || "").trim();
+          const hsnCode = String(item.hsnCode || "").trim();
+          const key = `${lotNo}::${productSku}::${hsnCode}`;
+          const qty = Number(item.qty || 0);
+          const rate = Number(item.rate || 0);
+          const shortQty = Number(item.shortQty || 0);
+          const shortQtyRate = Number(item.shortQtyRate || 0);
+          const procAmt = Number(item.grossAmount ?? qty * rate);
+          const shortAmt = Number(item.deductAmount ?? shortQty * shortQtyRate);
+
+          const existing = skuMap.get(key) || {
+            lotNo,
+            productSku,
+            hsnCode,
+            receivedQty: 0,
+            processAmount: 0,
+            shortQty: 0,
+            shortAmount: 0,
+            rateSum: 0,
+            rateCount: 0,
+            shortRateSum: 0,
+            shortRateCount: 0,
+          };
+          existing.receivedQty += qty;
+          existing.processAmount += procAmt;
+          existing.shortQty += shortQty;
+          existing.shortAmount += shortAmt;
+          if (rate > 0) {
+            existing.rateSum += rate;
+            existing.rateCount += 1;
+          }
+          if (shortQtyRate > 0) {
+            existing.shortRateSum += shortQtyRate;
+            existing.shortRateCount += 1;
+          }
+          skuMap.set(key, existing);
+        }
+      }
+
+      const skuTotals = {
+        receivedQty: 0,
+        processRate: 0,
+        shortQty: 0,
+        shortQtyRate: 0,
+        processAmount: 0,
+        shortAmount: 0,
+      };
+
+      for (const row of skuMap.values()) {
+        const procRate =
+          row.receivedQty > 0
+            ? Number((row.processAmount / row.receivedQty).toFixed(2))
+            : row.rateCount > 0
+              ? Number((row.rateSum / row.rateCount).toFixed(2))
+              : 0;
+        const shortRate =
+          row.shortRateCount > 0
+            ? Number((row.shortRateSum / row.shortRateCount).toFixed(2))
+            : 0;
+        const procAmt = Number(row.processAmount.toFixed(2));
+        const shortAmt = Number(row.shortAmount.toFixed(2));
+
+        skuTotals.receivedQty += row.receivedQty;
+        skuTotals.processRate += procRate;
+        skuTotals.shortQty += row.shortQty;
+        skuTotals.shortQtyRate += shortRate;
+        skuTotals.processAmount += procAmt;
+        skuTotals.shortAmount += shortAmt;
+
+        ws.addRow({
+          lotNo: row.lotNo,
+          productSku: row.productSku,
+          hsnCode: row.hsnCode,
+          receivedQty: row.receivedQty,
+          processRate: procRate,
+          shortQty: row.shortQty,
+          shortQtyRate: shortRate,
+          processAmount: procAmt,
+          shortAmount: shortAmt,
+        });
+      }
+
+      styleExcelSheet(ws, [5, 7, 8, 9]);
+      addExcelTotalsRow(
+        ws,
+        {
+          receivedQty: Number(skuTotals.receivedQty.toFixed(2)),
+          processRate: Number(skuTotals.processRate.toFixed(2)),
+          shortQty: Number(skuTotals.shortQty.toFixed(2)),
+          shortQtyRate: Number(skuTotals.shortQtyRate.toFixed(2)),
+          processAmount: Number(skuTotals.processAmount.toFixed(2)),
+          shortAmount: Number(skuTotals.shortAmount.toFixed(2)),
+        },
+        9
+      );
+      await triggerWorkbookDownload(wb, "PreFinishingInvoice_SKU_Wise.xlsx");
+      setDownloadBarOpen(false);
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Failed to export Excel (SKU wise)"
+      );
+    } finally {
+      setExportingExcel(null);
+    }
+  };
+
   return (
     <DashboardLayout fitViewport title="Invoice [ Pre Finishing ]">
       <div className="h-full min-h-0 flex flex-col gap-3 overflow-hidden font-sans min-w-0 w-full">
@@ -371,18 +771,29 @@ export default function PreFinishingInvoiceView() {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() =>
-                router.push(
-                  "/dashboard/production/in-house/pre-finishing/invoice/create"
-                )
-              }
-              className="inline-flex w-full md:w-auto min-h-[40px] min-[425px]:h-11 items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-4 sm:px-5 text-xs min-[425px]:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer shrink-0"
-            >
-              <Plus className="w-4 h-4 stroke-[2.75]" />
-              <span>Create</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setDownloadBarOpen((v) => !v)}
+                className="inline-flex w-full md:w-auto min-h-[40px] min-[425px]:h-11 items-center justify-center gap-1.5 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-4 text-xs min-[425px]:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#262014] cursor-pointer shrink-0"
+              >
+                <Download className="w-4 h-4 text-[#B88728] dark:text-[#E8C16D]" />
+                <span>Download</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  router.push(
+                    "/dashboard/production/in-house/pre-finishing/invoice/create"
+                  )
+                }
+                className="inline-flex w-full md:w-auto min-h-[40px] min-[425px]:h-11 items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-[#E8C16D] dark:bg-[#F5C451] px-4 sm:px-5 text-xs min-[425px]:text-sm font-bold text-[#0A0E1A] dark:text-[#080B11] transition-all shadow-xs hover:bg-[#d4af5a] dark:hover:bg-[#e0b040] active:scale-[0.98] cursor-pointer shrink-0"
+              >
+                <Plus className="w-4 h-4 stroke-[2.75]" />
+                <span>Create</span>
+              </button>
+            </div>
           </div>
         </section>
 
@@ -547,7 +958,10 @@ export default function PreFinishingInvoiceView() {
                               Qty: true,
                               NetAmount: true,
                               Paid: true,
+                              DebitNote: true,
+                              Pending: true,
                               PaymentStatus: true,
+                              DnStatus: true,
                             });
                             setSettingsOpen(false);
                           }}
@@ -868,7 +1282,10 @@ export default function PreFinishingInvoiceView() {
                             Qty: true,
                             NetAmount: true,
                             Paid: true,
+                            DebitNote: true,
+                            Pending: true,
                             PaymentStatus: true,
+                            DnStatus: true,
                           });
                           setSettingsOpen(false);
                         }}
@@ -944,8 +1361,24 @@ export default function PreFinishingInvoiceView() {
                       </span>
                     </th>
                   )}
+                  {visibleCols.DebitNote && (
+                    <th className="py-3 px-3.5 text-right">
+                      <span className="inline-flex items-center justify-end gap-1">
+                        <Calculator className="w-3 h-3" />
+                        <span>Debit Note.</span>
+                      </span>
+                    </th>
+                  )}
+                  {visibleCols.Pending && (
+                    <th className="py-3 px-3.5 text-right">
+                      <span>Pending.</span>
+                    </th>
+                  )}
                   {visibleCols.PaymentStatus && (
                     <th className="py-3 px-3.5 text-center">Payment Status.</th>
+                  )}
+                  {visibleCols.DnStatus && (
+                    <th className="py-3 px-3.5 text-center">DN Status.</th>
                   )}
                   <th className="py-3 px-3.5 text-center w-14">Actions</th>
                 </tr>
@@ -955,7 +1388,7 @@ export default function PreFinishingInvoiceView() {
                 {loading ? (
                   <tr>
                     <td
-                      colSpan={13}
+                      colSpan={16}
                       className="py-16 text-center text-xs text-slate-400"
                     >
                       Loading Pre Finishing Invoices...
@@ -963,7 +1396,7 @@ export default function PreFinishingInvoiceView() {
                   </tr>
                 ) : paginatedInvoices.length === 0 ? (
                   <tr>
-                    <td colSpan={13} className="py-16 text-center">
+                    <td colSpan={16} className="py-16 text-center">
                       <div className="flex flex-col items-center justify-center gap-2 text-slate-400">
                         <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30">
                           <FileText className="w-5 h-5" />
@@ -1092,6 +1525,35 @@ export default function PreFinishingInvoiceView() {
                           </td>
                         )}
 
+                        {visibleCols.DebitNote && (
+                          <td className="py-3 px-3.5 text-right font-semibold text-[#0A0E1A] dark:text-white tabular-nums whitespace-nowrap">
+                            {fmtMoney(
+                              Number(
+                                (row as { debitNoteAmount?: number }).debitNoteAmount ?? 0
+                              )
+                            )}
+                          </td>
+                        )}
+
+                        {visibleCols.Pending && (
+                          <td className="py-3 px-3.5 text-right font-bold text-[#0A0E1A] dark:text-white tabular-nums whitespace-nowrap">
+                            {fmtMoney(
+                              Number(
+                                (row as { pendingAmount?: number }).pendingAmount ??
+                                  Math.max(
+                                    0,
+                                    Number(row.netAmount || 0) -
+                                      Number(row.paidAmount || 0) -
+                                      Number(
+                                        (row as { debitNoteAmount?: number })
+                                          .debitNoteAmount ?? 0
+                                      )
+                                  )
+                              )
+                            )}
+                          </td>
+                        )}
+
                         {visibleCols.PaymentStatus && (
                           <td className="py-3 px-3.5 text-center">
                             <span
@@ -1103,6 +1565,25 @@ export default function PreFinishingInvoiceView() {
                                 }`}
                             >
                               {badge.label}
+                            </span>
+                          </td>
+                        )}
+
+                        {visibleCols.DnStatus && (
+                          <td className="py-3 px-3.5 text-center">
+                            <span
+                              title={
+                                (row as { dnStatus?: string }).dnStatus || "Pending"
+                              }
+                              className={`inline-flex items-center justify-center w-7 h-7 rounded-lg border ${
+                                String(
+                                  (row as { dnStatus?: string }).dnStatus || ""
+                                ).toLowerCase() === "created"
+                                  ? "border-emerald-500/35 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
+                                  : "border-[#E8C16D]/40 bg-[#FFF9EC] text-[#B88728] dark:bg-[#1A160E] dark:text-[#E8C16D]"
+                              }`}
+                            >
+                              <FileText className="w-3.5 h-3.5" />
                             </span>
                           </td>
                         )}
@@ -1183,7 +1664,24 @@ export default function PreFinishingInvoiceView() {
                       )}
                     </td>
                   )}
+                  {visibleCols.DebitNote && (
+                    <td className="py-2.5 px-3 text-right font-mono whitespace-nowrap">
+                      {showAggregations && (
+                        <>
+                          <span className="text-slate-400 mr-1.5 font-sans font-semibold">
+                            Sum.
+                          </span>
+                          {totalDebitNoteAmount.toLocaleString("en-IN", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
+                        </>
+                      )}
+                    </td>
+                  )}
+                  {visibleCols.Pending && <td />}
                   {visibleCols.PaymentStatus && <td />}
+                  {visibleCols.DnStatus && <td />}
                   <td />
                 </tr>
               </tfoot>
@@ -1269,6 +1767,43 @@ export default function PreFinishingInvoiceView() {
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => void confirmDelete()}
       />
+
+      {downloadBarOpen && (
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.12] bg-white/95 dark:bg-[#141A29]/95 backdrop-blur-md shadow-2xl px-3 py-2 flex items-center gap-2">
+          <button
+            type="button"
+            disabled={exportingExcel !== null}
+            onClick={() => void handleDownloadDetailExcel()}
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] hover:border-[#E8C16D] text-xs font-bold text-[#0A0E1A] dark:text-white transition cursor-pointer disabled:opacity-60 whitespace-nowrap"
+          >
+            <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+            <span>
+              {exportingExcel === "detail" ? "Exporting..." : "Excel (Detail)"}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            disabled={exportingExcel !== null}
+            onClick={() => void handleDownloadSkuWiseExcel()}
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-[#FAF8F3] dark:bg-[#0B0F1A] hover:border-[#E8C16D] text-xs font-bold text-[#0A0E1A] dark:text-white transition cursor-pointer disabled:opacity-60 whitespace-nowrap"
+          >
+            <Download className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+            <span>
+              {exportingExcel === "sku" ? "Exporting..." : "Excel (SKU wise)"}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setDownloadBarOpen(false)}
+            aria-label="Close download options"
+            className="grid h-8 w-8 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/[0.08] dark:hover:text-white transition cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
     </DashboardLayout>
   );
 }

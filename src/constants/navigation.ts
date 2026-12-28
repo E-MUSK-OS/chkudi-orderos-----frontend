@@ -343,6 +343,19 @@ export const navItems: NavItem[] = [
                 keywords: ["out side", "job work", "invoice", "jwi", "production"],
               },
               {
+                label: "Discount Debit Note",
+                href: "/dashboard/production/out-side/job-work/discount-debit-note",
+                defaultTimeAgo: "Just now",
+                keywords: [
+                  "out side",
+                  "job work",
+                  "discount debit note",
+                  "debit note",
+                  "jwdn",
+                  "production",
+                ],
+              },
+              {
                 label: "Report",
                 href: "/dashboard/production/out-side/job-work/report",
                 defaultTimeAgo: "Just now",
@@ -450,6 +463,19 @@ export const navItems: NavItem[] = [
                 ],
               },
               {
+                label: "Discount Debit Note",
+                href: "/dashboard/production/in-house/pre-stitching/discount-debit-note",
+                defaultTimeAgo: "Just now",
+                keywords: [
+                  "pre stitching",
+                  "discount debit note",
+                  "debit note",
+                  "psddn",
+                  "in house",
+                  "production",
+                ],
+              },
+              {
                 label: "Status",
                 href: "/dashboard/production/in-house/pre-stitching/status",
                 defaultTimeAgo: "Just now",
@@ -549,6 +575,19 @@ export const navItems: NavItem[] = [
                 ],
               },
               {
+                label: "Discount Debit Note",
+                href: "/dashboard/production/in-house/stitching/discount-debit-note",
+                defaultTimeAgo: "Just now",
+                keywords: [
+                  "stitching",
+                  "discount debit note",
+                  "debit note",
+                  "sddn",
+                  "in house",
+                  "production",
+                ],
+              },
+              {
                 label: "Return Desk",
                 href: "/dashboard/production/in-house/stitching/return-desk",
                 defaultTimeAgo: "Just now",
@@ -635,6 +674,20 @@ export const navItems: NavItem[] = [
                 ],
               },
               {
+                label: "Discount Debit Note",
+                href: "/dashboard/production/in-house/pre-finishing/discount-debit-note",
+                defaultTimeAgo: "Just now",
+                keywords: [
+                  "pre finishing",
+                  "discount debit note",
+                  "debit note",
+                  "ddn",
+                  "pfddn",
+                  "in house",
+                  "production",
+                ],
+              },
+              {
                 label: "Status",
                 href: "/dashboard/production/in-house/pre-finishing/status",
                 defaultTimeAgo: "Just now",
@@ -656,6 +709,7 @@ export const navItems: NavItem[] = [
               { label: "Issue (Pcs Wise)", href: "/dashboard/production/in-house/finishing/issue/pcs-wise", defaultTimeAgo: "Just now", keywords: ["finishing", "issue", "pcs", "pieces", "pcs wise", "production"] },
               { label: "Return", href: "/dashboard/production/in-house/finishing/return", defaultTimeAgo: "Just now", keywords: ["finishing", "return", "production"] },
               { label: "Invoice", href: "/dashboard/production/in-house/finishing/invoice", defaultTimeAgo: "Just now", keywords: ["finishing", "invoice", "production"] },
+              { label: "Discount Debit Note", href: "/dashboard/production/in-house/finishing/discount-debit-note", defaultTimeAgo: "Just now", keywords: ["finishing", "discount debit note", "debit note", "fpddn", "production"] },
               { label: "Return Desk", href: "/dashboard/production/in-house/finishing/return-desk", defaultTimeAgo: "Just now", keywords: ["finishing", "return desk", "scan", "barcode", "production"] },
               { label: "Status", href: "/dashboard/production/in-house/finishing/status", defaultTimeAgo: "Just now", keywords: ["finishing", "status", "lot wise", "party wise", "production"] },
               { label: "Set Making", href: "/dashboard/production/in-house/finishing/set-making", defaultTimeAgo: "Just now", keywords: ["finishing", "set making", "sets", "production"] },

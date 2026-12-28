@@ -932,8 +932,12 @@ export default function CreateMillProcessReturnView() {
               <div className="px-4 py-3 border-t border-[#E7E0D2] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
-                  onClick={() => setItems((prev) => [...prev, makeEmptyItem()])}
-                  className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border border-[#F4D37C]/50 bg-[#F4D37C]/15 text-[#8C6D1F] dark:text-[#F4D37C] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] text-xs font-semibold transition cursor-pointer"
+                  disabled={isEdit}
+                  onClick={() => {
+                    if (isEdit) return;
+                    setItems((prev) => [...prev, makeEmptyItem()]);
+                  }}
+                  className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border border-[#F4D37C]/50 bg-[#F4D37C]/15 text-[#8C6D1F] dark:text-[#F4D37C] hover:bg-[#FFF3D6] dark:hover:bg-[#262014] text-xs font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#F4D37C]/15"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add

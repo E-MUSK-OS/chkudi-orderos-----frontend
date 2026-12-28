@@ -309,7 +309,7 @@ export default function StitchingReturnView() {
                     "/dashboard/production/in-house/stitching/return/create"
                   )
                 }
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#dfb558] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#E8C16D] dark:bg-[#F5C451] hover:bg-[#dfb558] dark:hover:bg-[#e0b040] text-xs font-bold text-[#0A0E1A] dark:text-[#080B11] shadow-xs cursor-pointer transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Create By Manual</span>
@@ -469,64 +469,6 @@ export default function StitchingReturnView() {
                 )}
               </div>
 
-              <div className="relative shrink-0 col-span-1 order-5 lg:order-none" ref={settingsRef}>
-                <button
-                  type="button"
-                  onClick={() => setSettingsOpen((o) => !o)}
-                  title="Table Settings"
-                  className="grid h-10 w-9 place-items-center rounded-full border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] text-[#0A0E1A] dark:text-white hover:border-[#E8C16D] cursor-pointer"
-                >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#B88728] dark:text-[#E8C16D]" />
-                </button>
-
-                {settingsOpen && (
-                  <div className="absolute right-0 mt-1.5 w-52 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#121620] shadow-xl overflow-hidden z-30">
-                    <div className="px-3.5 py-2.5 text-xs font-bold text-[#0A0E1A] dark:text-white border-b border-[#E7E0D2]/70 dark:border-white/[0.08]">
-                      Table Settings
-                    </div>
-                    <div className="p-1.5 space-y-0.5">
-                      <button
-                        type="button"
-                        disabled={!sortConfig}
-                        onClick={() => {
-                          setSortConfig(null);
-                          setSettingsOpen(false);
-                        }}
-                        className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs ${
-                          sortConfig
-                            ? "text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
-                            : "text-slate-400 dark:text-slate-500 cursor-not-allowed"
-                        }`}
-                      >
-                        <ArrowUpDown className="w-3.5 h-3.5 shrink-0" />
-                        <span>Clear All Sorting</span>
-                      </button>
-                      <button
-                        type="button"
-                        disabled={!hasActiveFilters}
-                        onClick={() => {
-                          setSkuFilter("");
-                          setLotFilter("");
-                          setPartyFilter("");
-                          setSourceTypeFilter("");
-                          setDateFilter("");
-                          setGlobalSearch("");
-                          setPage(1);
-                          setSettingsOpen(false);
-                        }}
-                        className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs ${
-                          hasActiveFilters
-                            ? "text-[#0A0E1A] dark:text-white hover:bg-[#FFF9EC] dark:hover:bg-white/[0.05] cursor-pointer"
-                            : "text-slate-400 dark:text-slate-500 cursor-not-allowed"
-                        }`}
-                      >
-                        <Filter className="w-3.5 h-3.5 shrink-0" />
-                        <span>Clear All Filters</span>
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
 
               <button
                 type="button"

@@ -374,7 +374,7 @@ export default function SubStitchingIssueReturnView() {
                   "/dashboard/production/in-house/stitching/sub-stitching/issue-return/create"
                 )
               }
-              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-[#E8C16D] hover:bg-[#dfb558] text-xs font-bold text-[#0A0E1A] shadow-xs cursor-pointer transition-all whitespace-nowrap ml-auto"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-[#E8C16D] dark:bg-[#F5C451] hover:bg-[#dfb558] dark:hover:bg-[#e0b040] text-xs font-bold text-[#0A0E1A] dark:text-[#080B11] shadow-xs cursor-pointer transition-all whitespace-nowrap ml-auto"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create</span>
