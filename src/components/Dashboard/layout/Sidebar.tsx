@@ -436,16 +436,29 @@ export default function Sidebar({
     return null;
   };
 
+  const getAllExpandableKeys = (items: NavItem[], parentKey = ""): string[] => {
+    const keys: string[] = [];
+    for (const item of items) {
+      const key = parentKey ? `${parentKey} > ${item.label}` : item.label;
+      if (item.children?.length) {
+        keys.push(key);
+        keys.push(...getAllExpandableKeys(item.children, key));
+      }
+    }
+    return keys;
+  };
+
   useEffect(() => {
     const activeTrail = findActivePath(visibleNavItems, pathname);
     if (activeTrail && activeTrail.length > 0) {
-      setOpenMenus((prev) => {
-        const next = { ...prev };
-        activeTrail.forEach((menuKey) => {
-          next[menuKey] = true;
-        });
-        return next;
+      const next: Record<string, boolean> = {};
+      for (const k of getAllExpandableKeys(visibleNavItems)) {
+        next[k] = false;
+      }
+      activeTrail.forEach((menuKey) => {
+        next[menuKey] = true;
       });
+      setOpenMenus(next);
     }
   }, [pathname, visibleNavItems]);
 
@@ -454,10 +467,28 @@ export default function Sidebar({
   };
 
   const toggleMenu = (item: NavItem, menuKey: string) => {
-    setOpenMenus((prev) => ({
-      ...prev,
-      [menuKey]: !(prev[menuKey] ?? isMenuActive(item)),
-    }));
+    setOpenMenus((prev) => {
+      const currentlyOpen = prev[menuKey] ?? isMenuActive(item);
+      if (currentlyOpen) {
+        const next = { ...prev, [menuKey]: false };
+        Object.keys(next).forEach((k) => {
+          if (k.startsWith(`${menuKey} > `)) {
+            next[k] = false;
+          }
+        });
+        return next;
+      }
+
+      const next: Record<string, boolean> = {};
+      for (const k of getAllExpandableKeys(visibleNavItems)) {
+        next[k] = false;
+      }
+      const parts = menuKey.split(" > ");
+      parts.forEach((_, idx) => {
+        next[parts.slice(0, idx + 1).join(" > ")] = true;
+      });
+      return next;
+    });
   };
 
   const renderMenu = (items: NavItem[], level = 0, parentKey = "") => {

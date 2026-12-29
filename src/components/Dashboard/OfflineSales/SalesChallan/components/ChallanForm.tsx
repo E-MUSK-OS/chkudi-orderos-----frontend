@@ -249,7 +249,8 @@ const ChallanForm = forwardRef<ChallanFormHandle, ChallanFormProps>(
                 dispatchDate: "1",
                 subCn: q.takaNo || "",
                 remarks: q.takaNo ? `Taka No: ${q.takaNo}` : "",
-                printBarcode: true,
+                printBarcode:
+                  q.printBarcode !== undefined ? Boolean(q.printBarcode) : true,
               };
             })
           );

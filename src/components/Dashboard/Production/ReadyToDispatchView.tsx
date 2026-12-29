@@ -1,13 +1,19 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
+  Calculator,
   Check,
+  ChevronDown,
+  ChevronRight,
   Columns3,
+  FilePlus2,
   Filter,
   RotateCcw,
   Search,
   Truck,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
@@ -41,6 +47,49 @@ const COLUMN_LABELS: Record<ColumnKey, string> = {
   refSource: "Ref Source.",
 };
 
+type AggFn = "Sum" | "Average" | "Minimum" | "Maximum" | "Count" | "Unique" | "Median";
+
+const AGG_FUNCTIONS: { key: AggFn; desc: string }[] = [
+  { key: "Sum", desc: "Total of all values" },
+  { key: "Average", desc: "Mean value" },
+  { key: "Minimum", desc: "Smallest value" },
+  { key: "Maximum", desc: "Largest value" },
+  { key: "Count", desc: "Number of rows" },
+  { key: "Unique", desc: "Count of distinct values" },
+  { key: "Median", desc: "Middle value" },
+];
+
+function computeDateAgg(dates: (string | null | undefined)[], fn: AggFn): string {
+  const valid = dates
+    .map((d) => (d ? new Date(d) : null))
+    .filter((d): d is Date => Boolean(d && !Number.isNaN(d.getTime())));
+  if (fn === "Count") return String(dates.length);
+  if (fn === "Unique") return String(new Set(dates.map((d) => fmtDate(d))).size);
+  if (valid.length === 0) return "-";
+  const sorted = [...valid].sort((a, b) => a.getTime() - b.getTime());
+  if (fn === "Minimum") return fmtDate(sorted[0].toISOString());
+  if (fn === "Maximum") return fmtDate(sorted[sorted.length - 1].toISOString());
+  if (fn === "Median") return fmtDate(sorted[Math.floor(sorted.length / 2)].toISOString());
+  return "-";
+}
+
+function computeNumericAgg(values: number[], fn: AggFn): string {
+  if (fn === "Count") return values.length.toString();
+  if (fn === "Unique") return new Set(values).size.toString();
+  if (values.length === 0) return "0.00";
+  let res = 0;
+  if (fn === "Sum") res = values.reduce((a, b) => a + b, 0);
+  else if (fn === "Average") res = values.reduce((a, b) => a + b, 0) / values.length;
+  else if (fn === "Minimum") res = Math.min(...values);
+  else if (fn === "Maximum") res = Math.max(...values);
+  else if (fn === "Median") {
+    const sorted = [...values].sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    res = sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  }
+  return res.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
 function fmtDate(val?: string | null): string {
   if (!val) return "-";
   const d = new Date(val);
@@ -59,10 +108,12 @@ function fmtQty(n: number | undefined | null): string {
 }
 
 export default function ReadyToDispatchView() {
+  const router = useRouter();
   const [records, setRecords] = useState<ReadyToDispatchRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [dispatchingIds, setDispatchingIds] = useState<Record<string, boolean>>({});
   const [selectedIds, setSelectedIds] = useState<Record<string, boolean>>({});
+  const [barcodeOption, setBarcodeOption] = useState<"With Barcode" | "Without Barcode">("With Barcode");
 
   const [skuFilter, setSkuFilter] = useState("");
   const [partyFilter, setPartyFilter] = useState("");
@@ -74,6 +125,27 @@ export default function ReadyToDispatchView() {
   const [search, setSearch] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [columnsOpen, setColumnsOpen] = useState(false);
+  const [aggOpen, setAggOpen] = useState(false);
+  const [aggActiveCol, setAggActiveCol] = useState<"Date" | "StockInQty" | null>(null);
+  const aggRef = useRef<HTMLDivElement | null>(null);
+  const columnsRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const onDocMouseDown = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (aggRef.current && !aggRef.current.contains(target)) {
+        setAggOpen(false);
+        setAggActiveCol(null);
+      }
+      if (columnsRef.current && !columnsRef.current.contains(target)) {
+        setColumnsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocMouseDown);
+    return () => document.removeEventListener("mousedown", onDocMouseDown);
+  }, []);
+  const [dateAggFn, setDateAggFn] = useState<AggFn | null>(null);
+  const [stockAggFn, setStockAggFn] = useState<AggFn | null>("Sum");
   const [visible, setVisible] = useState<Record<ColumnKey, boolean>>({
     srNo: true,
     date: true,
@@ -143,6 +215,23 @@ export default function ReadyToDispatchView() {
 
   const pageRows = filtered.slice((page - 1) * pageSize, page * pageSize);
 
+  const stockAggDisplay = useMemo(() => {
+    if (!stockAggFn) return null;
+    const vals = filtered.map((r) => Number(r.stockQty || 0));
+    return { label: `${stockAggFn}.`, value: computeNumericAgg(vals, stockAggFn) };
+  }, [filtered, stockAggFn]);
+
+  const dateAggDisplay = useMemo(() => {
+    if (!dateAggFn) return null;
+    return {
+      label: `${dateAggFn}.`,
+      value: computeDateAgg(
+        filtered.map((r) => r.refDate),
+        dateAggFn
+      ),
+    };
+  }, [filtered, dateAggFn]);
+
   const selectedList = useMemo(
     () => Object.keys(selectedIds).filter((id) => selectedIds[id]),
     [selectedIds]
@@ -201,6 +290,26 @@ export default function ReadyToDispatchView() {
     void loadData();
   };
 
+  const handleCreateSalesChallan = () => {
+    const selectedRows = records.filter((r) => Boolean(selectedIds[r.id]));
+    if (selectedRows.length === 0) return;
+    const payload = selectedRows.map((r) => ({
+      sku: r.productSku,
+      passedQty: Number(r.stockQty || 0),
+      originalQty: Number(r.stockQty || 0),
+      finalRate: 0,
+      originalRate: 0,
+      refNo: r.srNo || "",
+      takaNo: r.srNo || "",
+      partyName: r.partyName || "",
+      printBarcode: barcodeOption === "With Barcode",
+    }));
+    if (typeof window !== "undefined") {
+      sessionStorage.setItem("qc_prefill_sales_challan", JSON.stringify(payload));
+    }
+    router.push("/dashboard/sales/sales-challan");
+  };
+
   return (
     <DashboardLayout title="Ready to Dispatch" fitViewport>
       <div className="h-full min-h-0 w-full min-w-0 flex flex-col gap-3 overflow-hidden font-sans">
@@ -257,7 +366,7 @@ export default function ReadyToDispatchView() {
                   <Filter className="h-4 w-4" />
                 </div>
 
-                <label className="relative min-w-0 w-full lg:flex-1 xl:flex-none xl:w-36 2xl:w-40">
+                <label className="relative min-w-0 w-full lg:flex-1 xl:flex-none xl:w-48 2xl:w-56">
                   <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 pointer-events-none" />
                   <input
                     value={skuFilter}
@@ -267,7 +376,7 @@ export default function ReadyToDispatchView() {
                   />
                 </label>
 
-                <label className="relative min-w-0 w-full lg:flex-1 xl:flex-none xl:w-32 2xl:w-36">
+                <label className="relative min-w-0 w-full lg:flex-1 xl:flex-none xl:w-44 2xl:w-52">
                   <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 pointer-events-none" />
                   <input
                     value={partyFilter}
@@ -277,7 +386,7 @@ export default function ReadyToDispatchView() {
                   />
                 </label>
 
-                <div className="min-w-0 w-full lg:flex-1 xl:flex-none xl:w-36">
+                <div className="min-w-0 w-full lg:flex-1 xl:flex-none xl:w-44 2xl:w-48">
                   <ThemeSelectDropdown
                     value={refSourceFilter}
                     onChange={setRefSourceFilter}
@@ -290,7 +399,7 @@ export default function ReadyToDispatchView() {
                   />
                 </div>
 
-                <div className="min-w-0 w-full lg:flex-1 xl:flex-none xl:w-44 2xl:w-48">
+                <div className="min-w-0 w-full lg:flex-1 xl:flex-none xl:w-52 2xl:w-60">
                   <DateRangePicker
                     from={dateRange.start ?? undefined}
                     to={dateRange.end ?? undefined}
@@ -316,10 +425,148 @@ export default function ReadyToDispatchView() {
                 <span>Filters</span>
               </button>
 
-              <div className="relative shrink-0">
+              <div ref={aggRef} className="relative shrink-0">
                 <button
                   type="button"
-                  onClick={() => setColumnsOpen((o) => !o)}
+                  onClick={() => {
+                    setAggOpen((o) => !o);
+                    setColumnsOpen(false);
+                  }}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E7E0D2] bg-white px-3 text-xs font-semibold text-[#0A0E1A] hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white cursor-pointer"
+                >
+                  <Calculator className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+                  <span className="hidden sm:inline">Aggregations</span>
+                  <ChevronDown className="h-3 w-3 text-slate-400" />
+                </button>
+                {aggOpen && (
+                  <div
+                    onMouseLeave={() => setAggActiveCol(null)}
+                    className="absolute right-0 z-50 mt-1.5 w-60 rounded-2xl border border-[#E7E0D2] bg-white p-2 shadow-2xl dark:border-white/[0.1] dark:bg-[#121620]"
+                  >
+                    <div className="flex items-center justify-between px-2 py-1.5 border-b border-[#E7E0D2]/70 dark:border-white/[0.08] mb-1">
+                      <span className="text-xs font-bold text-[#0A0E1A] dark:text-white">
+                        Column Aggregations
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDateAggFn(null);
+                          setStockAggFn(null);
+                        }}
+                        className="text-[11px] font-semibold text-slate-400 hover:text-[#B88728] dark:hover:text-[#E8C16D] cursor-pointer"
+                      >
+                        Clear All
+                      </button>
+                    </div>
+
+                    {/* Date */}
+                    <div
+                      onMouseEnter={() => setAggActiveCol("Date")}
+                      className="relative flex items-center justify-between rounded-xl px-2 py-2 text-xs font-semibold text-[#0A0E1A] hover:bg-[#FFF9EC] dark:text-white dark:hover:bg-white/[0.06] cursor-pointer"
+                    >
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(dateAggFn)}
+                          onChange={(e) => setDateAggFn(e.target.checked ? "Count" : null)}
+                          className="h-3.5 w-3.5 accent-[#E8C16D] cursor-pointer"
+                        />
+                        <span>Date</span>
+                      </label>
+                      <div className="flex items-center gap-1">
+                        {dateAggFn && <span className="h-1.5 w-1.5 rounded-full bg-[#E8C16D]" />}
+                        <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                      </div>
+                      {aggActiveCol === "Date" && (
+                        <div className="absolute right-full top-0 pr-1.5 z-50">
+                          <div className="w-56 rounded-2xl border border-[#E7E0D2] bg-white p-1.5 shadow-2xl dark:border-white/[0.1] dark:bg-[#121620]">
+                            <div className="px-2.5 py-1 text-[11px] font-semibold text-slate-400">
+                              Select Functions
+                            </div>
+                            {AGG_FUNCTIONS.map((f) => (
+                              <button
+                                key={f.key}
+                                type="button"
+                                onClick={() => setDateAggFn(dateAggFn === f.key ? null : f.key)}
+                                className="flex w-full items-start gap-2 rounded-xl px-2.5 py-1.5 text-left hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer"
+                              >
+                                <span className="mt-0.5 w-3.5 shrink-0">
+                                  {dateAggFn === f.key && (
+                                    <Check className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+                                  )}
+                                </span>
+                                <span>
+                                  <div className="text-xs font-semibold text-[#0A0E1A] dark:text-white">
+                                    {f.key}
+                                  </div>
+                                  <div className="text-[10px] text-slate-400">{f.desc}</div>
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* StockInQty */}
+                    <div
+                      onMouseEnter={() => setAggActiveCol("StockInQty")}
+                      className="relative flex items-center justify-between rounded-xl px-2 py-2 text-xs font-semibold text-[#0A0E1A] hover:bg-[#FFF9EC] dark:text-white dark:hover:bg-white/[0.06] cursor-pointer"
+                    >
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(stockAggFn)}
+                          onChange={(e) => setStockAggFn(e.target.checked ? "Sum" : null)}
+                          className="h-3.5 w-3.5 accent-[#E8C16D] cursor-pointer"
+                        />
+                        <span>StockInQty</span>
+                      </label>
+                      <div className="flex items-center gap-1">
+                        {stockAggFn && <span className="h-1.5 w-1.5 rounded-full bg-[#E8C16D]" />}
+                        <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                      </div>
+                      {aggActiveCol === "StockInQty" && (
+                        <div className="absolute right-full top-0 pr-1.5 z-50">
+                          <div className="w-56 rounded-2xl border border-[#E7E0D2] bg-white p-1.5 shadow-2xl dark:border-white/[0.1] dark:bg-[#121620]">
+                            <div className="px-2.5 py-1 text-[11px] font-semibold text-slate-400">
+                              Select Functions
+                            </div>
+                            {AGG_FUNCTIONS.map((f) => (
+                              <button
+                                key={f.key}
+                                type="button"
+                                onClick={() => setStockAggFn(stockAggFn === f.key ? null : f.key)}
+                                className="flex w-full items-start gap-2 rounded-xl px-2.5 py-1.5 text-left hover:bg-[#FFF9EC] dark:hover:bg-white/[0.06] cursor-pointer"
+                              >
+                                <span className="mt-0.5 w-3.5 shrink-0">
+                                  {stockAggFn === f.key && (
+                                    <Check className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+                                  )}
+                                </span>
+                                <span>
+                                  <div className="text-xs font-semibold text-[#0A0E1A] dark:text-white">
+                                    {f.key}
+                                  </div>
+                                  <div className="text-[10px] text-slate-400">{f.desc}</div>
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div ref={columnsRef} className="relative shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setColumnsOpen((o) => !o);
+                    setAggOpen(false);
+                  }}
                   className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E7E0D2] bg-white px-3 text-xs font-semibold text-[#0A0E1A] hover:border-[#E8C16D] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white cursor-pointer"
                 >
                   <Columns3 className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
@@ -495,6 +742,38 @@ export default function ReadyToDispatchView() {
                   })
                 )}
               </tbody>
+              <tfoot className="sticky bottom-0 border-t border-[#E7E0D2] bg-[#FAF7F0] text-xs font-bold text-[#0A0E1A] dark:border-white/[0.08] dark:bg-[#080B11] dark:text-white">
+                <tr>
+                  <td colSpan={2} className="px-3 py-2.5 whitespace-nowrap">
+                    Total. {filtered.length}
+                  </td>
+                  {visible.srNo && <td className="px-3.5 py-2.5" />}
+                  {visible.date && (
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
+                      {dateAggDisplay ? (
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-slate-400">{dateAggDisplay.label}</span>
+                          <span className="font-mono">{dateAggDisplay.value}</span>
+                        </div>
+                      ) : null}
+                    </td>
+                  )}
+                  {visible.productSku && <td className="px-3.5 py-2.5" />}
+                  {visible.stockQty && (
+                    <td className="px-3.5 py-2.5 whitespace-nowrap">
+                      {stockAggDisplay ? (
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-slate-400">{stockAggDisplay.label}</span>
+                          <span className="font-mono tabular-nums">{stockAggDisplay.value}</span>
+                        </div>
+                      ) : null}
+                    </td>
+                  )}
+                  {visible.party && <td className="px-3.5 py-2.5" />}
+                  {visible.refSource && <td className="px-3.5 py-2.5" />}
+                  <td className="px-3 py-2.5" />
+                </tr>
+              </tfoot>
             </table>
           </div>
           <Pagination
@@ -512,6 +791,52 @@ export default function ReadyToDispatchView() {
             className="shrink-0 border-t border-[#E7E0D2]/70 bg-[#FEFAEE]/40 px-3 py-3 dark:border-white/[0.08] dark:bg-[#080B11]/40 sm:px-6"
           />
         </section>
+
+        {/* Floating Selection Action Bar */}
+        {selectedList.length > 0 && (
+          <div className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center px-4">
+            <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-2xl border border-[#E7E0D2] bg-white/95 px-3 py-2 shadow-2xl backdrop-blur-md dark:border-white/[0.12] dark:bg-[#121620]/95">
+              <div className="flex items-center gap-2 px-2 text-xs font-bold text-[#0A0E1A] dark:text-white">
+                <span>{selectedList.length} selected</span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedIds({})}
+                  title="Clear selection"
+                  className="grid h-5 w-5 place-items-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-[#0A0E1A] dark:hover:bg-white/[0.08] dark:hover:text-white cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
+              <div className="h-5 w-px bg-[#E7E0D2] dark:bg-white/[0.1]" />
+
+              <div className="w-40">
+                <ThemeSelectDropdown
+                  value={barcodeOption}
+                  onChange={(val) =>
+                    setBarcodeOption(val === "Without Barcode" ? "Without Barcode" : "With Barcode")
+                  }
+                  options={[
+                    { value: "With Barcode", label: "With Barcode" },
+                    { value: "Without Barcode", label: "Without Barcode" },
+                  ]}
+                  usePortal
+                  className="w-full"
+                  buttonClassName="h-8 w-full justify-between rounded-xl border-[#E7E0D2] bg-[#FAF8F3] px-3 text-xs font-semibold text-[#0A0E1A] dark:border-white/[0.1] dark:bg-[#080B11] dark:text-white"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={handleCreateSalesChallan}
+                className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-[#E7E0D2] bg-[#FAF8F3] px-3 text-xs font-bold text-[#0A0E1A] transition hover:border-[#E8C16D] hover:bg-[#FFF9EC] dark:border-white/[0.12] dark:bg-[#1B2130] dark:text-white dark:hover:border-[#E8C16D]/60 dark:hover:bg-[#232A3D] cursor-pointer"
+              >
+                <FilePlus2 className="h-3.5 w-3.5 text-[#B88728] dark:text-[#E8C16D]" />
+                <span>Create Sales Challan</span>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </DashboardLayout>
   );

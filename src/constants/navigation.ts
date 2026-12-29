@@ -273,7 +273,7 @@ export const navItems: NavItem[] = [
                 keywords: ["out side", "mill process", "invoice", "mpiv", "production"],
               },
               {
-                label: "Debit Note",
+                label: "Discount Debit Note",
                 href: "/dashboard/production/out-side/mill-process/debit-note",
                 defaultTimeAgo: "Just now",
                 keywords: ["out side", "mill process", "debit note", "mpdn", "production"],
@@ -308,7 +308,7 @@ export const navItems: NavItem[] = [
                 keywords: ["out side", "pre job work", "invoice", "pjwi", "production"],
               },
               {
-                label: "Debit Note",
+                label: "Discount Debit Note",
                 href: "/dashboard/production/out-side/pre-job-work/debit-note",
                 defaultTimeAgo: "Just now",
                 keywords: ["out side", "pre job work", "debit note", "pjwdn", "production"],
@@ -964,6 +964,13 @@ export const navItems: NavItem[] = [
         defaultTimeAgo: "1h ago",
       },
       {
+        label: "Ready to Dispatch",
+        href: "/dashboard/sales/ready-to-dispatch",
+        defaultTimeAgo: "Just now",
+        isCore: true,
+        keywords: ["ready to dispatch", "dispatch", "sales", "stock"],
+      },
+      {
         label: "Sales Challan",
         href: "/dashboard/sales/sales-challan",
         defaultTimeAgo: "4h ago",
@@ -993,6 +1000,12 @@ export const navItems: NavItem[] = [
     label: "Purchase",
     icon: ShoppingBag,
     children: [
+      {
+        label: "Indent",
+        href: "/dashboard/purchase/indent",
+        defaultTimeAgo: "Just now",
+        keywords: ["purchase", "indent", "reorder", "stock", "low stock"],
+      },
       {
         label: "Material",
         children: [
@@ -1040,7 +1053,7 @@ export const navItems: NavItem[] = [
         ],
       },
       {
-        label: "Finish Goods",
+        label: "Product",
         children: [
           {
             label: "Order",
@@ -1048,12 +1061,18 @@ export const navItems: NavItem[] = [
             defaultTimeAgo: "1h ago",
           },
           {
-            label: "Purchase Challan",
+            label: "Indraft",
+            href: "/dashboard/purchase/finish-goods/indraft",
+            defaultTimeAgo: "Just now",
+            keywords: ["purchase", "finish goods", "indraft", "pfid", "product"],
+          },
+          {
+            label: "Challan",
             href: "/dashboard/purchase/finish-goods/challan",
             defaultTimeAgo: "20h ago",
           },
           {
-            label: "Purchase Invoice",
+            label: "Invoice",
             href: "/dashboard/purchase/finish-goods/invoice",
             defaultTimeAgo: "8h ago",
             isCore: true,
