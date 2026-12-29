@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Activity,
   Building2,
   Loader2,
+  LogIn,
   Package,
   Receipt,
   ShoppingCart,
@@ -12,6 +14,10 @@ import {
 } from "lucide-react";
 import Modal from "@/components/ui/Modal";
 import { masterAdminService } from "@/services/masterAdmin.service";
+import {
+  getFirstAllowedRoute,
+  setCurrentUserPermissions,
+} from "@/utils/pagePermissions";
 import { toast } from "sonner";
 
 interface Props {
@@ -28,9 +34,27 @@ type TabKey =
   | "logs";
 
 export default function SuperAdminDetailModal({ superAdminId, onClose }: Props) {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [impersonatingId, setImpersonatingId] = useState<string | null>(null);
   const [data, setData] = useState<any>(null);
   const [tab, setTab] = useState<TabKey>("overview");
+
+  const handleImpersonateTeamUser = async (u: any) => {
+    try {
+      setImpersonatingId(u.id);
+      const res = await masterAdminService.impersonate(u.id);
+      localStorage.setItem("masterAdminSupportMode", "1");
+      setCurrentUserPermissions(res.user);
+      toast.success(`Switched to ${u.fullName} (Support Mode).`);
+      onClose();
+      router.push(getFirstAllowedRoute(res.user) || "/dashboard");
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to login as user.");
+    } finally {
+      setImpersonatingId(null);
+    }
+  };
 
   useEffect(() => {
     if (!superAdminId) {
@@ -185,6 +209,7 @@ export default function SuperAdminDetailModal({ superAdminId, onClose }: Props) 
                           <th className="px-3 py-2">Email</th>
                           <th className="px-3 py-2">Role</th>
                           <th className="px-3 py-2">Status</th>
+                          <th className="px-3 py-2 text-right">Action</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#E7E0D2] dark:divide-white/[0.06]">
@@ -201,11 +226,23 @@ export default function SuperAdminDetailModal({ superAdminId, onClose }: Props) 
                                     ? "Active"
                                     : "Inactive"}
                               </td>
+                              <td className="px-3 py-2 text-right">
+                                <button
+                                  type="button"
+                                  disabled={!u.isActive || u.isLocked || impersonatingId === u.id}
+                                  onClick={() => handleImpersonateTeamUser(u)}
+                                  title="Login As User (Support Mode)"
+                                  className="inline-flex items-center gap-1 rounded-lg border border-[#E8C16D]/60 bg-[#FEFAEE] dark:bg-[#080B11] px-2.5 py-1 text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] disabled:opacity-40 transition-colors cursor-pointer"
+                                >
+                                  <LogIn className="h-3 w-3" />
+                                  <span>{impersonatingId === u.id ? "Switching..." : "Login As"}</span>
+                                </button>
+                              </td>
                             </tr>
                           ))
                         ) : (
                           <tr>
-                            <td colSpan={4} className="px-3 py-4 text-center text-slate-500">
+                            <td colSpan={5} className="px-3 py-4 text-center text-slate-500">
                               No team users.
                             </td>
                           </tr>

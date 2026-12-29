@@ -34,6 +34,17 @@ interface SupportScrollPayload {
   yPct: number;
 }
 
+interface ClickDescriptor {
+  id?: string;
+  tagName: string;
+  role?: string;
+  ariaLabel?: string;
+  text?: string;
+  matchIndex: number;
+  xPct: number;
+  yPct: number;
+}
+
 interface SupportLiveCursorProps {
   isSupportSender: boolean;
   supportActive: boolean;
@@ -110,6 +121,76 @@ function applyNativeFieldValue(el: FormFieldEl, payload: SupportInputPayload) {
   if (el instanceof HTMLSelectElement) {
     el.dispatchEvent(new Event("change", { bubbles: true }));
   }
+}
+
+const CLICK_TARGET_SELECTOR =
+  'button, [role="button"], [role="combobox"], [role="listbox"], [role="option"], [role="menuitem"], [role="tab"], [aria-haspopup], summary, label';
+
+function isDynamicId(id: string) {
+  return !id || id.startsWith("radix-") || id.startsWith(":r");
+}
+
+function getClickableCandidates(tagName: string, role?: string, ariaLabel?: string, text?: string) {
+  const selector = role ? `[role="${CSS.escape(role)}"]` : tagName;
+  const all = Array.from(document.querySelectorAll<HTMLElement>(selector));
+  return all.filter((node) => {
+    if (ariaLabel && node.getAttribute("aria-label") !== ariaLabel) return false;
+    if (text) {
+      const nodeText = (node.textContent || "").trim().slice(0, 80);
+      if (nodeText !== text) return false;
+    }
+    return true;
+  });
+}
+
+function describeClickTarget(el: HTMLElement, clientX: number, clientY: number): ClickDescriptor {
+  const tagName = el.tagName.toLowerCase();
+  const role = el.getAttribute("role") || undefined;
+  const ariaLabel = el.getAttribute("aria-label") || undefined;
+  const text = (el.textContent || "").trim().slice(0, 80) || undefined;
+  const candidates = getClickableCandidates(tagName, role, ariaLabel, text);
+  const matchIndex = candidates.indexOf(el);
+
+  return {
+    id: !isDynamicId(el.id) ? el.id : undefined,
+    tagName,
+    role,
+    ariaLabel,
+    text,
+    matchIndex,
+    xPct: window.innerWidth ? (clientX / window.innerWidth) * 100 : 0,
+    yPct: window.innerHeight ? (clientY / window.innerHeight) * 100 : 0,
+  };
+}
+
+function findClickTarget(desc: ClickDescriptor): HTMLElement | null {
+  if (desc.id) {
+    const byId = document.getElementById(desc.id);
+    if (byId) return byId;
+  }
+
+  const candidates = getClickableCandidates(
+    desc.tagName,
+    desc.role,
+    desc.ariaLabel,
+    desc.text
+  );
+  if (candidates.length > 0) {
+    if (desc.matchIndex >= 0 && desc.matchIndex < candidates.length) {
+      return candidates[desc.matchIndex];
+    }
+    return candidates[0];
+  }
+
+  if (window.innerWidth && window.innerHeight) {
+    const x = (desc.xPct / 100) * window.innerWidth;
+    const y = (desc.yPct / 100) * window.innerHeight;
+    const atPoint = document.elementFromPoint(x, y);
+    if (atPoint instanceof HTMLElement) {
+      return (atPoint.closest(CLICK_TARGET_SELECTOR) as HTMLElement | null) || atPoint;
+    }
+  }
+  return null;
 }
 
 /**
@@ -221,8 +302,29 @@ export default function SupportLiveCursor({
       } satisfies SupportInputPayload);
     };
 
+    const handleClick = (e: MouseEvent) => {
+      const raw = e.target;
+      if (!(raw instanceof HTMLElement)) return;
+      if (raw.closest('[data-support-bar="true"]')) return;
+      const clickable =
+        (raw.closest(CLICK_TARGET_SELECTOR) as HTMLElement | null) || raw;
+      if (
+        clickable instanceof HTMLInputElement ||
+        clickable instanceof HTMLTextAreaElement ||
+        clickable instanceof HTMLSelectElement ||
+        clickable.closest("a[href]")
+      ) {
+        return;
+      }
+      socket.emit(
+        "support:click",
+        describeClickTarget(clickable, e.clientX, e.clientY)
+      );
+    };
+
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("mousedown", handleMouseDown, { passive: true });
+    document.addEventListener("click", handleClick, { capture: true, passive: true });
     document.addEventListener("scroll", handleScroll, { capture: true, passive: true });
     document.addEventListener("input", handleInput, { capture: true, passive: true });
     document.addEventListener("change", handleInput, { capture: true, passive: true });
@@ -230,6 +332,7 @@ export default function SupportLiveCursor({
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mousedown", handleMouseDown);
+      document.removeEventListener("click", handleClick, { capture: true });
       document.removeEventListener("scroll", handleScroll, { capture: true });
       document.removeEventListener("input", handleInput, { capture: true });
       document.removeEventListener("change", handleInput, { capture: true });
@@ -307,16 +410,25 @@ export default function SupportLiveCursor({
       applyNativeFieldValue(targetEl, payload);
     };
 
+    const onClick = (payload: ClickDescriptor) => {
+      if (!payload) return;
+      const targetEl = findClickTarget(payload);
+      if (!targetEl) return;
+      targetEl.click();
+    };
+
     socket.on("support:cursor", onCursor);
     socket.on("support:navigate", onNavigate);
     socket.on("support:scroll", onScroll);
     socket.on("support:input", onInput);
+    socket.on("support:click", onClick);
 
     return () => {
       socket.off("support:cursor", onCursor);
       socket.off("support:navigate", onNavigate);
       socket.off("support:scroll", onScroll);
       socket.off("support:input", onInput);
+      socket.off("support:click", onClick);
       if (clickTimerRef.current) clearTimeout(clickTimerRef.current);
     };
   }, [isSupportSender, supportActive, router]);
