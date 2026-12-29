@@ -1,9 +1,10 @@
 "use client";
 
 import { ReactNode, useState, useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ShieldAlert } from "lucide-react";
+import { ShieldAlert, ArrowLeft } from "lucide-react";
+import { masterAdminService } from "@/services/masterAdmin.service";
 
 import Sidebar from "./Sidebar";
 import Header from "./Header";
@@ -36,6 +37,57 @@ export default function DashboardLayout({
   fitViewport = false,
 }: DashboardLayoutProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [hasMasterBackup, setHasMasterBackup] = useState(false);
+  const [liveSupportBanner, setLiveSupportBanner] = useState<{
+    active: boolean;
+    supportName?: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const isMasterTab =
+        localStorage.getItem("masterAdminSupportMode") === "1";
+      setHasMasterBackup(isMasterTab);
+
+      if (!isMasterTab) {
+        masterAdminService
+          .getSupportStatus()
+          .then((status) => {
+            if (status?.active) setLiveSupportBanner(status);
+          })
+          .catch(() => {});
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (hasMasterBackup) return;
+    const onSupportStatus = (payload: {
+      active?: boolean;
+      supportName?: string;
+    }) => {
+      setLiveSupportBanner(payload?.active ? { active: true, supportName: payload.supportName } : null);
+    };
+    socket.on("support:session_status", onSupportStatus);
+    return () => {
+      socket.off("support:session_status", onSupportStatus);
+    };
+  }, [hasMasterBackup]);
+
+  const handleReturnToMasterAdmin = async () => {
+    try {
+      const res = await masterAdminService.exitImpersonation();
+      localStorage.removeItem("masterAdminSupportMode");
+      if (res?.user) {
+        setCurrentUserPermissions(res.user);
+      }
+      router.push("/master-admin");
+    } catch {
+      localStorage.removeItem("masterAdminSupportMode");
+      router.push("/login");
+    }
+  };
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
@@ -145,6 +197,16 @@ export default function DashboardLayout({
       window.removeEventListener("online", refreshCurrentUser);
     };
   }, []);
+
+  useEffect(() => {
+    if (
+      currentUser?.role === "MASTER_ADMIN" &&
+      typeof window !== "undefined" &&
+      localStorage.getItem("masterAdminSupportMode") !== "1"
+    ) {
+      router.replace("/master-admin");
+    }
+  }, [currentUser, router]);
 
   const allowed = isRouteAllowed(pathname, currentUser);
   const lastTrackedPathRef = useRef<string | null>(null);
@@ -285,6 +347,28 @@ export default function DashboardLayout({
         />
 
         <section className="flex min-w-0 flex-1 flex-col h-[100dvh] overflow-hidden">
+          {hasMasterBackup ? (
+            <div className="shrink-0 bg-[#E8C16D] text-[#0A0E1A] px-4 py-1.5 flex items-center justify-between text-xs font-bold">
+              <span>
+                Support Mode: Viewing as {currentUser?.fullName || currentUser?.email || "SuperAdmin"}
+              </span>
+              <button
+                type="button"
+                onClick={handleReturnToMasterAdmin}
+                className="inline-flex items-center gap-1 rounded-lg bg-[#0A0E1A] text-white px-2.5 py-1 text-[11px] font-bold hover:opacity-90 cursor-pointer"
+              >
+                <ArrowLeft className="h-3 w-3" />
+                <span>Return to Master Admin</span>
+              </button>
+            </div>
+          ) : liveSupportBanner?.active ? (
+            <div className="shrink-0 bg-emerald-600 text-white px-4 py-1.5 flex items-center justify-center gap-2 text-xs font-bold">
+              <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
+              <span>
+                {liveSupportBanner.supportName || "NetuOrderOS Support"} is currently viewing your workspace for live support.
+              </span>
+            </div>
+          ) : null}
           <Header
             title={title}
             sidebarCollapsed={sidebarCollapsed}

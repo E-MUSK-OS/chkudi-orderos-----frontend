@@ -53,6 +53,14 @@ export const rackStructureService = {
     );
   },
 
+  async bulkDelete(ids: string[]) {
+    return api.post<{
+      success: boolean;
+      message: string;
+      data: { deletedCount: number };
+    }>(`${BASE_PATH}/bulk-delete`, { ids });
+  },
+
   async downloadBlankTemplate() {
     const res = await fetchWithAuth(`${API_BASE_URL}${BASE_PATH}/blank-template`, {
       method: "GET",

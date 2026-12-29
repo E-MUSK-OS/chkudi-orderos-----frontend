@@ -40,7 +40,7 @@ export function verifyClientActionPermission(endpoint: string, method: string): 
   if (isSafeEndpoint) return true;
 
   const user = getCurrentUser();
-  if (!user || user.role === "SUPERADMIN") return true;
+  if (!user || user.role === "SUPERADMIN" || user.role === "MASTER_ADMIN") return true;
 
   const currentPath = window.location.pathname;
   const activeSlug = getSlugFromPathname(currentPath);

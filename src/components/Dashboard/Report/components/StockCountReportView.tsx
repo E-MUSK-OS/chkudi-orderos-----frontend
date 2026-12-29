@@ -13,7 +13,7 @@ import {
   Trash2,
   UserCheck,
 } from "lucide-react";
-import { format } from "date-fns";
+import { endOfDay, format, startOfDay } from "date-fns";
 import { toast } from "sonner";
 import * as XLSX from "xlsx";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";
@@ -193,13 +193,6 @@ export default function StockCountReportView() {
   const [loading, setLoading] = useState(true);
   const [sessions, setSessions] = useState<StockCountSession[]>([]);
   const [staffUsers, setStaffUsers] = useState<Array<{ id: string; name: string }>>([]);
-  const [summary, setSummary] = useState({
-    totalSessions: 0,
-    completedSessions: 0,
-    totalProductsCounted: 0,
-    totalDurationSeconds: 0,
-    avgDurationSeconds: 0,
-  });
 
   const [startDate, setStartDate] = useState<Date | undefined>(undefined);
   const [endDate, setEndDate] = useState<Date | undefined>(undefined);
@@ -217,8 +210,8 @@ export default function StockCountReportView() {
       setLoading(true);
       const res = await getStockCountReport(
         {
-          startDate: startDate ? format(startDate, "yyyy-MM-dd") : undefined,
-          endDate: endDate ? format(endDate, "yyyy-MM-dd") : undefined,
+          startDate: startDate ? startOfDay(startDate).toISOString() : undefined,
+          endDate: endDate ? endOfDay(endDate).toISOString() : undefined,
           staffUserId: selectedStaffId || undefined,
           status: selectedStatus || undefined,
         },
@@ -226,7 +219,6 @@ export default function StockCountReportView() {
       );
       setSessions(res.data?.sessions || []);
       setStaffUsers(res.data?.staffUsers || []);
-      if (res.data?.summary) setSummary(res.data.summary);
     } catch (err: any) {
       toast.error(err?.message || "Failed to load stock count report.");
     } finally {
@@ -248,6 +240,28 @@ export default function StockCountReportView() {
         (s.warehouseName || "").toLowerCase().includes(q),
     );
   }, [sessions, searchQuery]);
+
+  const summary = useMemo(() => {
+    const completed = filteredSessions.filter((s) => s.status === "COMPLETED");
+    const totalDurationSeconds = completed.reduce(
+      (sum, s) => sum + Number(s.durationSeconds || 0),
+      0,
+    );
+    const totalProductsCounted = filteredSessions.reduce(
+      (sum, s) => sum + Number(s.productsCounted || 0),
+      0,
+    );
+    return {
+      totalSessions: filteredSessions.length,
+      completedSessions: completed.length,
+      totalProductsCounted,
+      totalDurationSeconds,
+      avgDurationSeconds:
+        completed.length > 0
+          ? Math.round(totalDurationSeconds / completed.length)
+          : 0,
+    };
+  }, [filteredSessions]);
 
   const totalPages = Math.max(1, Math.ceil(filteredSessions.length / pageSize));
   const safePage = Math.min(page, totalPages);

@@ -387,6 +387,11 @@ function EditVariantForm({
     [allVariants]
   );
 
+  const rackOptions = useMemo(
+    () => buildMergedOptions("rackaddress", [], dropdownData?.savedOptions),
+    [dropdownData]
+  );
+
   const resolvedColorAttrId = useMemo(
     () => resolveAttributeId(["colour", "color"], attributes, product, allVariants),
     [attributes, product, allVariants]
@@ -2745,13 +2750,14 @@ function EditVariantForm({
                 )}
 
                 <div className="space-y-1.5">
-                  <label className={LABEL_CLASS}>Rack Address</label>
-                  <input aria-label="Rack Address"
-                    type="text"
+                  <DropdownWithOther
+                    label="Rack Address"
                     value={editRackAddress}
-                    onChange={(e) => setEditRackAddress(e.target.value)}
-                    placeholder="e.g. RACK-A1"
-                    className={INPUT_CLASS}
+                    options={rackOptions}
+                    onChange={(val) => setEditRackAddress(val)}
+                    placeholder="Select Rack Address..."
+                    fieldKey="rackaddress"
+                    allowOther={true}
                   />
                 </div>
               </div>

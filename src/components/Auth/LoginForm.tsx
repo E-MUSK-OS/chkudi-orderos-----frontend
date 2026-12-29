@@ -45,10 +45,20 @@ export default function LoginForm() {
           ? new URLSearchParams(window.location.search)
           : null;
       const target = params?.get("redirect");
-      const safeTarget =
-        target && target.startsWith("/") && !target.startsWith("//")
+      const storedUser =
+        typeof window !== "undefined" ? localStorage.getItem("user_permissions") : null;
+      let isMaster = false;
+      try {
+        isMaster = storedUser ? JSON.parse(storedUser)?.role === "MASTER_ADMIN" : false;
+      } catch {}
+      const fallbackRoute = isMaster ? "/master-admin" : "/dashboard";
+      const safeTarget = isMaster
+        ? target && target.startsWith("/master-admin")
           ? target
-          : "/dashboard";
+          : "/master-admin"
+        : target && target.startsWith("/") && !target.startsWith("//")
+          ? target
+          : fallbackRoute;
       router.replace(safeTarget);
     };
     attemptAutoLogin();
@@ -76,7 +86,14 @@ export default function LoginForm() {
 
     const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
     const target = params?.get("redirect");
-    const safeTarget = target && target.startsWith("/") && !target.startsWith("//") ? target : "/dashboard";
+    const isMaster = user?.role === "MASTER_ADMIN";
+    const safeTarget = isMaster
+      ? target && target.startsWith("/master-admin")
+        ? target
+        : "/master-admin"
+      : target && target.startsWith("/") && !target.startsWith("//")
+        ? target
+        : "/dashboard";
 
     router.push(safeTarget);
   };

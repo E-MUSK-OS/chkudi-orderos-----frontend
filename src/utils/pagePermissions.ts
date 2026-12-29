@@ -76,7 +76,7 @@ export function isRouteAllowed(
   }
 
   // Super Admin has unrestricted access to all pages
-  if (user.role === "SUPERADMIN") return true;
+  if (user.role === "SUPERADMIN" || user.role === "MASTER_ADMIN") return true;
 
   // Extract relative subPath under /dashboard
   let subPath = cleanPath;
@@ -397,7 +397,7 @@ export function isNavItemAllowed(
   if (item.href === "/dashboard/user-history") {
     return user.role === "SUPERADMIN" || user.role === "ADMIN";
   }
-  if (user.role === "SUPERADMIN") return true;
+  if (user.role === "SUPERADMIN" || user.role === "MASTER_ADMIN") return true;
 
   // Check based on href first if present
   if (item.href) {
@@ -427,7 +427,7 @@ export function isNavItemAllowed(
   if (label === "sales" || label.includes("offline sales")) return allowed.some((p) => p.startsWith("sales") || p === "challan");
   if (label.includes("purchase")) return allowed.some((p) => p.startsWith("purchase"));
   if (label.includes("manage users")) {
-    if (user.role === "SUPERADMIN") return true;
+    if (user.role === "SUPERADMIN" || user.role === "MASTER_ADMIN") return true;
     if (allowed.includes("ALL")) return true;
     if (user.rights) {
       try {

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import * as XLSX from "xlsx";
 import {
   Download,
   Edit3,
@@ -64,8 +65,32 @@ export default function RackStructurePage() {
   const [deletingItem, setDeletingItem] = useState<RackStructure | null>(null);
   const [deleting, setDeleting] = useState(false);
 
+  const [selectedItemsMap, setSelectedItemsMap] = useState<
+    Record<string, RackStructure>
+  >({});
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
+  const [bulkDeleting, setBulkDeleting] = useState(false);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const tableContainerRef = useRef<HTMLDivElement>(null);
+  const selectAllRef = useRef<HTMLInputElement>(null);
+
+  const selectedList = useMemo(
+    () => Object.values(selectedItemsMap),
+    [selectedItemsMap]
+  );
+  const selectedCount = selectedList.length;
+  const allPageSelected =
+    items.length > 0 && items.every((item) => Boolean(selectedItemsMap[item.id]));
+  const somePageSelected = items.some((item) =>
+    Boolean(selectedItemsMap[item.id])
+  );
+
+  useEffect(() => {
+    if (selectAllRef.current) {
+      selectAllRef.current.indeterminate = somePageSelected && !allPageSelected;
+    }
+  }, [somePageSelected, allPageSelected]);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -147,12 +172,102 @@ export default function RackStructurePage() {
       setDeleting(true);
       const res = await rackStructureService.remove(deletingItem.id);
       toast.success(res.message || "Rack deleted.");
+      setSelectedItemsMap((prev) => {
+        if (!prev[deletingItem.id]) return prev;
+        const next = { ...prev };
+        delete next[deletingItem.id];
+        return next;
+      });
       setDeletingItem(null);
       fetchItems();
     } catch (err: any) {
       toast.error(err?.message || "Failed to delete rack.");
     } finally {
       setDeleting(false);
+    }
+  };
+
+  const toggleSelectRow = (item: RackStructure) => {
+    setSelectedItemsMap((prev) => {
+      const next = { ...prev };
+      if (next[item.id]) {
+        delete next[item.id];
+      } else {
+        next[item.id] = item;
+      }
+      return next;
+    });
+  };
+
+  const toggleSelectAllPage = () => {
+    setSelectedItemsMap((prev) => {
+      const next = { ...prev };
+      if (allPageSelected) {
+        for (const item of items) {
+          delete next[item.id];
+        }
+      } else {
+        for (const item of items) {
+          next[item.id] = item;
+        }
+      }
+      return next;
+    });
+  };
+
+  const clearSelection = () => {
+    setSelectedItemsMap({});
+  };
+
+  const handleDownloadSelectedSheet = () => {
+    if (selectedList.length === 0) return;
+    try {
+      const rows = selectedList.map((item, idx) => ({
+        "No.": idx + 1,
+        "Rack Address": item.rackAddress,
+        "Rack Capacity": Number(item.capacity ?? 0),
+        "Stored Units": Number(Number(item.storedUnits ?? 0).toFixed(3)),
+        "Free Space": Number(Number(item.freeSpace ?? 0).toFixed(3)),
+      }));
+
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws["!cols"] = [
+        { wch: 8 },
+        { wch: 24 },
+        { wch: 16 },
+        { wch: 16 },
+        { wch: 16 },
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Rack Structure");
+      const dateStr = new Date().toISOString().slice(0, 10);
+      XLSX.writeFile(wb, `rack-structure-selected-${dateStr}.xlsx`);
+      toast.success(`Downloaded sheet for ${selectedList.length} rack(s).`);
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to download sheet.");
+    }
+  };
+
+  const handleConfirmBulkDelete = async () => {
+    const ids = Object.keys(selectedItemsMap);
+    if (ids.length === 0) return;
+    try {
+      setBulkDeleting(true);
+      const res = await rackStructureService.bulkDelete(ids);
+      toast.success(
+        res.message || `${ids.length} rack(s) deleted successfully.`
+      );
+      setSelectedItemsMap({});
+      setBulkDeleteOpen(false);
+      if (items.every((item) => Boolean(selectedItemsMap[item.id])) && page > 1) {
+        setPage(page - 1);
+      } else {
+        fetchItems();
+      }
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to delete selected racks.");
+    } finally {
+      setBulkDeleting(false);
     }
   };
 
@@ -272,13 +387,65 @@ export default function RackStructurePage() {
 
         {/* Table Card matching BankVoucherTable */}
         <section className="flex-1 min-h-0 flex flex-col max-h-[65dvh] lg:max-h-none rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] shadow-sm overflow-hidden">
+          {selectedCount > 0 && (
+            <div className="shrink-0 flex flex-wrap items-center justify-between gap-2.5 border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FFF8E6] dark:bg-[#1A160E] px-4 py-2.5">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex items-center rounded-full bg-[#E8C16D]/30 dark:bg-[#E8C16D]/20 px-2.5 py-0.5 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+                  {selectedCount} selected
+                </span>
+                <button
+                  type="button"
+                  onClick={clearSelection}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0A0E1A] dark:hover:text-white cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                  <span>Clear</span>
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleDownloadSelectedSheet}
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[#E8C16D]/70 dark:border-[#E8C16D]/40 bg-white dark:bg-[#080B11] px-3.5 text-xs font-bold text-[#6A4D1D] dark:text-[#E8C16D] hover:bg-[#FDF2D1] dark:hover:bg-[#E8C16D] dark:hover:text-[#0A0E1A] transition-colors cursor-pointer shadow-xs"
+                >
+                  <FileSpreadsheet className="h-3.5 w-3.5 shrink-0" />
+                  <span>Download Sheet ({selectedCount})</span>
+                </button>
+
+                {canDelete && (
+                  <button
+                    type="button"
+                    onClick={() => setBulkDeleteOpen(true)}
+                    disabled={bulkDeleting}
+                    className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-red-600 hover:bg-red-700 dark:bg-rose-600 dark:hover:bg-rose-500 px-3.5 text-xs font-bold text-white transition-colors cursor-pointer shadow-xs disabled:opacity-60"
+                  >
+                    <Trash2 className="h-3.5 w-3.5 shrink-0" />
+                    <span>Delete Selected ({selectedCount})</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
           <div
             ref={tableContainerRef}
             className="flex-1 min-h-0 w-full overflow-auto custom-scrollbar"
           >
-            <table className="w-full min-w-[680px] border-collapse text-left font-sans">
+            <table className="w-full min-w-[720px] border-collapse text-left font-sans">
               <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
  <tr>
+ <th className="px-3 py-2.5 sm:py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] w-12 text-center">
+ <input
+ ref={selectAllRef}
+ type="checkbox"
+ checked={allPageSelected}
+ onChange={toggleSelectAllPage}
+ disabled={items.length === 0 || loading}
+ aria-label="Select all racks on this page"
+ className="h-4 w-4 rounded border-[#D4C5A3] dark:border-white/20 accent-[#B88728] dark:accent-[#E8C16D] cursor-pointer align-middle disabled:opacity-50"
+ />
+ </th>
  <th className="px-4 py-2.5 sm:py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] w-20 text-left">
  No.
  </th>
@@ -302,7 +469,7 @@ export default function RackStructurePage() {
                 {loading ? (
                   <tr>
                     <td
-                      colSpan={6}
+                      colSpan={7}
                       className="py-16 text-center text-[#8B7D65] dark:text-slate-400"
                     >
                       <div className="inline-flex items-center gap-2">
@@ -314,7 +481,7 @@ export default function RackStructurePage() {
                 ) : items.length === 0 ? (
                   <tr>
                     <td
-                      colSpan={6}
+                      colSpan={7}
                       className="py-16 text-center text-[#8B7D65] dark:text-slate-400"
                     >
                       No rack structures found. Click{" "}
@@ -325,6 +492,7 @@ export default function RackStructurePage() {
                 ) : (
                   items.map((item, idx) => {
                     const rowNo = (page - 1) * limit + idx + 1;
+                    const isSelected = Boolean(selectedItemsMap[item.id]);
                     const actions = [
                       ...(canUpdate
                         ? [
@@ -353,8 +521,21 @@ export default function RackStructurePage() {
                     return (
                       <tr
                         key={item.id}
-                        className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03] transition-colors"
+                        className={`transition-colors ${
+                          isSelected
+                            ? "bg-[#FFF8E6] dark:bg-[#E8C16D]/[0.08]"
+                            : "hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03]"
+                        }`}
                       >
+                        <td className="px-3 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-center">
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={() => toggleSelectRow(item)}
+                            aria-label={`Select ${item.rackAddress}`}
+                            className="h-4 w-4 rounded border-[#D4C5A3] dark:border-white/20 accent-[#B88728] dark:accent-[#E8C16D] cursor-pointer align-middle"
+                          />
+                        </td>
                         <td className="px-4 py-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left font-semibold tabular-nums">
                           {rowNo}
                         </td>
@@ -412,6 +593,7 @@ export default function RackStructurePage() {
               {!loading && (
                 <tfoot className="sticky bottom-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] shadow-[0_-1px_0_0_#E7E0D2] dark:shadow-[0_-1px_0_0_rgba(255,255,255,0.08)] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-slate-100">
                   <tr>
+                    <td className="px-3 py-3 sm:py-3.5 border-r border-[#F0EAE0] dark:border-white/[0.06]" />
                     <td className="px-4 py-3 sm:py-3.5.5 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left whitespace-nowrap">
                       Total. {summary.totalRacks}
                     </td>
@@ -511,6 +693,38 @@ export default function RackStructurePage() {
           >
             {deleting && <Loader2 className="h-4 w-4 animate-spin" />}
             <span>Delete</span>
+          </button>
+        </div>
+      </Modal>
+
+      <Modal
+        open={bulkDeleteOpen}
+        onClose={() => {
+          if (!bulkDeleting) setBulkDeleteOpen(false);
+        }}
+        size="sm"
+        title="Delete Selected Racks"
+        description={`Are you sure you want to delete ${selectedCount} selected rack(s)? This action cannot be undone.`}
+        icon={<Trash2 className="h-5 w-5 text-red-500" />}
+        contentClassName="!w-[calc(100vw-24px)] !max-w-[360px] sm:!max-w-md !max-h-[82dvh] sm:!max-h-[90vh]"
+      >
+        <div className="flex justify-end gap-2.5 pt-2">
+          <button
+            type="button"
+            onClick={() => setBulkDeleteOpen(false)}
+            disabled={bulkDeleting}
+            className="inline-flex h-10 sm:h-11 items-center justify-center rounded-2xl border border-[#E2E5EA] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-slate-200 hover:bg-[#F8F8F8] dark:hover:bg-white/[0.08] cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={handleConfirmBulkDelete}
+            disabled={bulkDeleting}
+            className="inline-flex h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl bg-red-600 hover:bg-red-700 dark:bg-rose-600 dark:hover:bg-rose-500 px-5 text-xs sm:text-sm font-bold text-white cursor-pointer disabled:opacity-60"
+          >
+            {bulkDeleting && <Loader2 className="h-4 w-4 animate-spin" />}
+            <span>Delete ({selectedCount})</span>
           </button>
         </div>
       </Modal>
