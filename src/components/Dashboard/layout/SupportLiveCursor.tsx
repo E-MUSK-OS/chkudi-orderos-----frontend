@@ -120,7 +120,6 @@ function applyNativeFieldValue(el: FormFieldEl, payload: SupportInputPayload) {
 export default function SupportLiveCursor({
   isSupportSender,
   supportActive,
-  supportName = "NetuOrderOS Support",
 }: SupportLiveCursorProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -326,9 +325,6 @@ export default function SupportLiveCursor({
     return null;
   }
 
-  const isDifferentPage =
-    remoteCursor.pathname && remoteCursor.pathname !== pathname;
-
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
       <div
@@ -356,15 +352,6 @@ export default function SupportLiveCursor({
             strokeLinejoin="round"
           />
         </svg>
-        <div className="ml-4 -mt-1 inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-md whitespace-nowrap border border-white/80">
-          <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-          <span>{supportName}</span>
-          {isDifferentPage && (
-            <span className="opacity-85 font-medium">
-              ({remoteCursor.pathname})
-            </span>
-          )}
-        </div>
       </div>
     </div>
   );

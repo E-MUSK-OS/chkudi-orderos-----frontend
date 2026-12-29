@@ -362,13 +362,6 @@ export default function DashboardLayout({
                 <span>Return to Master Admin</span>
               </button>
             </div>
-          ) : liveSupportBanner?.active ? (
-            <div className="shrink-0 bg-emerald-600 text-white px-4 py-1.5 flex items-center justify-center gap-2 text-xs font-bold">
-              <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
-              <span>
-                {liveSupportBanner.supportName || "NetuOrderOS Support"} is currently viewing your workspace for live support.
-              </span>
-            </div>
           ) : null}
           <Header
             title={title}
