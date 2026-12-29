@@ -10,6 +10,7 @@ import Sidebar from "./Sidebar";
 import Header from "./Header";
 import LogoutModal from "./LogoutModal";
 import DynamicActionShield from "./DynamicActionShield";
+import SupportLiveCursor from "./SupportLiveCursor";
 import { authService } from "@/services/auth/auth.service";
 import { userHistoryService } from "@/components/Dashboard/UserHistory/services/userHistory.service";
 import { clientConfigurationService } from "@/components/Dashboard/Settings/Configuration/services/clientConfiguration.service";
@@ -377,7 +378,10 @@ export default function DashboardLayout({
             setLogoutOpen={setLogoutModalOpen}
           />
 
-          <div className={`flex-1 min-h-0 overflow-x-hidden px-3 sm:px-5 md:px-8 pt-4 sm:pt-6 lg:pt-8 [webkit-overflow-scrolling:touch] ${fitViewport ? "overflow-y-hidden" : "overflow-y-auto custom-scrollbar"}`}>
+          <div
+            data-support-scroll="main"
+            className={`flex-1 min-h-0 overflow-x-hidden px-3 sm:px-5 md:px-8 pt-4 sm:pt-6 lg:pt-8 [webkit-overflow-scrolling:touch] ${fitViewport ? "overflow-y-hidden" : "overflow-y-auto custom-scrollbar"}`}
+          >
             <div className={`w-full max-w-full min-w-0 pb-4 sm:pb-6 lg:pb-8 ${fitViewport ? "h-full min-h-0 overflow-hidden" : ""}`}>
               {!allowed ? (
                 <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-6">
@@ -410,6 +414,12 @@ export default function DashboardLayout({
       <LogoutModal
         open={logoutModalOpen}
         onClose={() => setLogoutModalOpen(false)}
+      />
+
+      <SupportLiveCursor
+        isSupportSender={hasMasterBackup}
+        supportActive={Boolean(liveSupportBanner?.active)}
+        supportName={liveSupportBanner?.supportName}
       />
     </main>
   );
