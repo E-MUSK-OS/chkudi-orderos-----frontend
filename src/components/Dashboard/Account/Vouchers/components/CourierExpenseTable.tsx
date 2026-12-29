@@ -389,7 +389,7 @@ export default function CourierExpenseTable({
           }`}
         >
           <thead className="sticky top-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] select-none">
-            <tr className="divide-x divide-[#F0EAE0] dark:divide-white/[0.06] whitespace-nowrap">
+            <tr className="whitespace-nowrap">
               {orderedColumns.map((col) => {
                 const isSorted = col.sortKey && sortField === col.sortKey;
                 const isPinned = pinnedColumns[col.key];
@@ -472,7 +472,7 @@ export default function CourierExpenseTable({
               sortedRecords.map((rec, idx) => (
                 <tr
                   key={rec.id}
-                  className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03] transition-colors divide-x divide-[#F0EAE0] dark:divide-white/[0.06]"
+                  className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03] transition-colors"
                 >
                   {orderedColumns.map((col) => renderBodyCell(col, rec, idx))}
                 </tr>
@@ -487,7 +487,7 @@ export default function CourierExpenseTable({
 
           {showAggregations && !loading && sortedRecords.length > 0 && (
             <tfoot className="sticky bottom-0 z-20 bg-[#FEFAEE]/95 dark:bg-[#080B11] border-t border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-semibold text-[#0A0E1A] dark:text-slate-100">
-              <tr className="divide-x divide-[#F0EAE0] dark:divide-white/[0.06]">
+              <tr>
                 {orderedColumns.map((col, idx) => {
                   const pin = getPinStyleAndClass(col.key, "foot");
                   if (idx === 0) {

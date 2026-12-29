@@ -1063,6 +1063,18 @@ export const navItems: NavItem[] = [
             href: "/dashboard/purchase/finish-goods/debit-note",
             defaultTimeAgo: "1h ago",
           },
+          {
+            label: "Purchase Analysis",
+            href: "/dashboard/purchase/finish-goods/purchase-analysis",
+            defaultTimeAgo: "Just now",
+            keywords: ["purchase", "analysis", "finish goods", "party", "month", "sku", "challan"],
+          },
+          {
+            label: "Product Mapping Details",
+            href: "/dashboard/purchase/finish-goods/product-mapping-details",
+            defaultTimeAgo: "Just now",
+            keywords: ["product", "mapping", "details", "party", "sku", "finish goods"],
+          },
         ],
       },
     ],
@@ -1163,6 +1175,24 @@ export const navItems: NavItem[] = [
             href: "/dashboard/report/account/sales-report",
             defaultTimeAgo: "1h ago",
             keywords: ["sales", "report", "invoice", "gst", "account"],
+          },
+        ],
+      },
+      {
+        label: "Return",
+        icon: RotateCcw,
+        children: [
+          {
+            label: "Return Summary",
+            href: "/dashboard/report/return/return-summary",
+            defaultTimeAgo: "Just now",
+            keywords: ["return", "summary", "marketplace", "webstore", "report"],
+          },
+          {
+            label: "Return Analysis",
+            href: "/dashboard/report/return/return-analysis",
+            defaultTimeAgo: "Just now",
+            keywords: ["return", "analysis", "sku", "reason", "month", "state", "claim", "report"],
           },
         ],
       },

@@ -353,28 +353,28 @@ export default function SalesStockForecastingView() {
             <table className="w-full min-w-[1180px] border-collapse text-left font-sans">
               <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
  <tr>
- <th rowSpan={2} className="py-2.5 sm:py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-4 text-left">
  Product SKU
  </th>
- <th rowSpan={2} className="py-2.5 sm:py-3 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left">
  Category
  </th>
- <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left">
  Total Sale
  </th>
- <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left">
  Avg Sale/Day
  </th>
- <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left">
  Stock
  </th>
- <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left">
  In Prod.
  </th>
- <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left">
  Stock Days
  </th>
- <th colSpan={6} className="py-2.5 sm:py-3 px-3 text-left border-b border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th colSpan={6} className="py-2.5 sm:py-3 px-3 text-left border-b">
  Required In &hellip;
  </th>
  <th rowSpan={2} className="py-2.5 sm:py-3 px-3 text-left">
@@ -385,7 +385,7 @@ export default function SalesStockForecastingView() {
  {HORIZONS.map((h) => (
  <th
  key={h}
- className="py-2.5 sm:py-3 px-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]"
+ className="py-2.5 sm:py-3 px-2.5 text-left"
  >
  {h} Days
  </th>
@@ -416,7 +416,7 @@ export default function SalesStockForecastingView() {
                           onClick={() => toggleExpand(row.id)}
                           className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03] transition-colors cursor-pointer"
                         >
-                          <td className="py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+                          <td className="py-3 px-4 text-left">
                             <div className="flex items-start gap-2.5">
                               <span className="mt-0.5 text-slate-400 dark:text-slate-500">
                                 {isExpanded ? (
@@ -437,29 +437,29 @@ export default function SalesStockForecastingView() {
                             </div>
                           </td>
 
-                          <td className="py-3 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+                          <td className="py-3 px-3 text-left">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEFAEE] dark:bg-white/[0.06] text-[#6A4D1D] dark:text-slate-200 border border-[#E7E0D2] dark:border-white/[0.08]">
                               {row.category}
                             </span>
                           </td>
 
-                          <td className="py-3 px-3 text-left font-bold text-[#0A0E1A] dark:text-white border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-3 text-left font-bold text-[#0A0E1A] dark:text-white">
                             {row.totalSale}
                           </td>
 
-                          <td className="py-3 px-3 text-left font-medium text-slate-700 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-3 text-left font-medium text-slate-700 dark:text-slate-300">
                             {row.avgSalePerDay.toFixed(2)}
                           </td>
 
-                          <td className="py-3 px-3 text-left font-bold text-[#0A0E1A] dark:text-white border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-3 text-left font-bold text-[#0A0E1A] dark:text-white">
                             {row.stock}
                           </td>
 
-                          <td className="py-3 px-3 text-left font-medium text-slate-700 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-3 text-left font-medium text-slate-700 dark:text-slate-300">
                             {row.inProd}
                           </td>
 
-                          <td className="py-3 px-3 text-left font-semibold border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-3 text-left font-semibold">
                             <span
                               className={
                                 row.stockDays <= 0
@@ -478,7 +478,7 @@ export default function SalesStockForecastingView() {
                             return (
                               <td
                                 key={h}
-                                className="py-3 px-2.5 text-left font-bold border-r border-[#F0EAE0] dark:border-white/[0.06]"
+                                className="py-3 px-2.5 text-left font-bold"
                               >
                                 <span
                                   className={
@@ -502,8 +502,8 @@ export default function SalesStockForecastingView() {
                         {isExpanded && (
                           <>
                             <tr className="bg-[#F7F5F0]/80 dark:bg-[#080B11]/70 text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                              <td className="py-2 px-4 pl-10 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left" />
-                              <td className="py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+                              <td className="py-2 px-4 pl-10 text-left" />
+                              <td className="py-2 px-3 text-left">
                                 <div className="inline-flex items-center gap-1.5">
                                   <TrendingUp size={12} className="text-[#B88728] dark:text-[#E8C16D]" />
                                   <span>Size-wise Details</span>
@@ -512,25 +512,25 @@ export default function SalesStockForecastingView() {
                                   </span>
                                 </div>
                               </td>
-                              <td className="py-2 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                              <td className="py-2 px-3 text-left">
                                 Sale
                               </td>
-                              <td className="py-2 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                              <td className="py-2 px-3 text-left">
                                 Avg/Day
                               </td>
-                              <td className="py-2 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                              <td className="py-2 px-3 text-left">
                                 Stock
                               </td>
-                              <td className="py-2 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                              <td className="py-2 px-3 text-left">
                                 In Prod.
                               </td>
-                              <td className="py-2 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                              <td className="py-2 px-3 text-left">
                                 Stock Days
                               </td>
                               {HORIZONS.map((h) => (
                                 <td
                                   key={h}
-                                  className="py-2 px-2.5 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]"
+                                  className="py-2 px-2.5 text-left"
                                 >
                                   {h} D
                                 </td>
@@ -543,8 +543,8 @@ export default function SalesStockForecastingView() {
                                 key={s.id}
                                 className="bg-[#FCFBF9] dark:bg-[#0B101C]/80 hover:bg-[#FEFAEE]/40 dark:hover:bg-white/[0.02]"
                               >
-                                <td className="py-2.5 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left" />
-                                <td className="py-2.5 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+                                <td className="py-2.5 px-4 text-left" />
+                                <td className="py-2.5 px-3 text-left">
                                   <div className="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
                                     <span>Size.</span>
                                     <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full text-[11px] font-bold border border-[#E7E0D2] dark:border-white/[0.15] bg-white dark:bg-white/[0.06] text-[#0A0E1A] dark:text-white">
@@ -552,19 +552,19 @@ export default function SalesStockForecastingView() {
                                     </span>
                                   </div>
                                 </td>
-                                <td className="py-2.5 px-3 text-left font-semibold text-[#0A0E1A] dark:text-slate-200 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-2.5 px-3 text-left font-semibold text-[#0A0E1A] dark:text-slate-200">
                                   {s.sale}
                                 </td>
-                                <td className="py-2.5 px-3 text-left text-slate-600 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-2.5 px-3 text-left text-slate-600 dark:text-slate-300">
                                   {s.avgPerDay.toFixed(2)}
                                 </td>
-                                <td className="py-2.5 px-3 text-left font-semibold text-[#0A0E1A] dark:text-slate-200 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-2.5 px-3 text-left font-semibold text-[#0A0E1A] dark:text-slate-200">
                                   {s.stock}
                                 </td>
-                                <td className="py-2.5 px-3 text-left text-slate-600 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-2.5 px-3 text-left text-slate-600 dark:text-slate-300">
                                   {s.inProd}
                                 </td>
-                                <td className="py-2.5 px-3 text-left font-medium border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-2.5 px-3 text-left font-medium">
                                   <span
                                     className={
                                       s.stockDays <= 0
@@ -582,7 +582,7 @@ export default function SalesStockForecastingView() {
                                   return (
                                     <td
                                       key={h}
-                                      className="py-2.5 px-2.5 text-left font-semibold border-r border-[#F0EAE0] dark:border-white/[0.06]"
+                                      className="py-2.5 px-2.5 text-left font-semibold"
                                     >
                                       <span
                                         className={

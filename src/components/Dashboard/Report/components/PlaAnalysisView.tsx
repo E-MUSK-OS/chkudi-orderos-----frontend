@@ -251,9 +251,9 @@ export default function PlaAnalysisView() {
 
         {/* Filter Bar Card matching BankVoucherFilters */}
         <div className="shrink-0 relative rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0F1626] border border-[#E7E0D2] dark:border-white/[0.08] p-3 sm:p-4 shadow-sm">
-          <div className="flex flex-col gap-2.5 xl:flex-row xl:items-center xl:justify-between">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:flex xl:items-center gap-2.5 flex-1 min-w-0">
-              <div className="w-full xl:w-52 shrink-0">
+          <div className="flex flex-col md:flex-row md:flex-wrap xl:flex-nowrap md:items-center gap-2.5 xl:justify-between">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:contents gap-2.5 flex-1 min-w-0">
+              <div className="w-full md:w-[calc(50%-5px)] xl:w-52 shrink-0">
                 <ThemeSelectDropdown
                   value={marketplace}
                   onChange={(val) => {
@@ -274,7 +274,7 @@ export default function PlaAnalysisView() {
                 />
               </div>
 
-              <div className="w-full xl:w-64 shrink-0">
+              <div className="w-full md:w-[calc(50%-5px)] xl:w-64 shrink-0">
                 <ThemeSelectDropdown
                   value={webstore}
                   onChange={(val) => {
@@ -293,7 +293,7 @@ export default function PlaAnalysisView() {
                 />
               </div>
 
-              <div className="w-full sm:col-span-2 lg:col-span-1 xl:w-auto min-w-0">
+              <div className="w-full sm:col-span-2 md:flex-1 xl:flex-none xl:w-auto min-w-0">
                 <DateRangePicker
                   from={parseFilterDate(startDate)}
                   to={parseFilterDate(endDate)}
@@ -311,19 +311,19 @@ export default function PlaAnalysisView() {
                   }}
                   placeholder="Select Date Range"
                   className="w-full"
-                  triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 h-10 sm:h-11 py-0 px-3 text-xs sm:text-sm rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
+                  triggerClassName="w-full sm:w-full min-w-0 sm:min-w-0 xl:w-auto xl:min-w-[240px] h-10 sm:h-11 py-0 px-3 text-xs sm:text-sm rounded-2xl border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11]"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 shrink-0">
+            <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-end gap-2 w-full sm:w-auto md:ml-auto shrink-0">
               <button
                 type="button"
                 onClick={() => runSearch(1, pageSize)}
                 disabled={loading}
                 title="Search"
                 aria-label="Search PLA Analysis"
-                className="inline-flex h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm shrink-0 disabled:opacity-50 whitespace-nowrap"
+                className="inline-flex w-full sm:w-auto h-10 sm:h-11 items-center justify-center gap-2 rounded-2xl bg-[#E8C16D] hover:bg-[#d8b05c] active:scale-[0.97] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all cursor-pointer shadow-sm sm:shrink-0 disabled:opacity-50 whitespace-nowrap"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -339,7 +339,7 @@ export default function PlaAnalysisView() {
                 disabled={loading}
                 title="Reset"
                 aria-label="Reset filters"
-                className="inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.15] bg-white dark:bg-[#080B11] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 transition-all hover:border-rose-400/60 hover:bg-rose-50/50 dark:hover:bg-rose-500/10 cursor-pointer shrink-0 disabled:opacity-50 whitespace-nowrap"
+                className="inline-flex w-full sm:w-auto h-10 sm:h-11 items-center justify-center gap-1.5 rounded-2xl border border-[#E7E0D2] dark:border-white/[0.15] bg-white dark:bg-[#080B11] px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 transition-all hover:border-rose-400/60 hover:bg-rose-50/50 dark:hover:bg-rose-500/10 cursor-pointer sm:shrink-0 disabled:opacity-50 whitespace-nowrap"
               >
                 <X className="h-4 w-4" />
                 <span>Reset</span>

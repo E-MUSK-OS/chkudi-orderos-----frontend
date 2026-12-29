@@ -458,10 +458,10 @@ export default function ProductRateReportView() {
               <table className="w-full min-w-[780px] border-collapse text-left font-sans">
                 <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
  <tr>
- <th className="py-2.5 sm:py-3 px-4 w-16 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-4 w-16 text-left">
  No.
  </th>
- <th className="py-2.5 sm:py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ <th className="py-2.5 sm:py-3 px-4 text-left">
  <button
  type="button"
  onClick={() => handleToggleSort("masterSku")}
@@ -479,10 +479,10 @@ export default function ProductRateReportView() {
  )}
  </button>
  </th>
- <th className="py-2.5 sm:py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ <th className="py-2.5 sm:py-3 px-4 text-left">
  Sizes.
  </th>
- <th className="py-2.5 sm:py-3 px-4 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-4 text-left">
  <button
  type="button"
  onClick={() => handleToggleSort("avgDealerRate")}
@@ -500,7 +500,7 @@ export default function ProductRateReportView() {
  )}
  </button>
  </th>
- <th className="py-2.5 sm:py-3 px-4 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-4 text-left">
  <button
  type="button"
  onClick={() => handleToggleSort("avgRetailRate")}
@@ -541,19 +541,19 @@ export default function ProductRateReportView() {
                         key={row.id}
                         className="hover:bg-[#FEFAEE]/60 dark:hover:bg-white/[0.03] transition-colors"
                       >
-                        <td className="py-3 px-4 text-left text-slate-500 dark:text-slate-400 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                        <td className="py-3 px-4 text-left text-slate-500 dark:text-slate-400">
                           {(page - 1) * pageSize + idx + 1}
                         </td>
-                        <td className="py-3 px-4 font-bold text-[#0A0E1A] dark:text-white border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+                        <td className="py-3 px-4 font-bold text-[#0A0E1A] dark:text-white text-left">
                           {row.masterSku}
                         </td>
-                        <td className="py-3 px-4 text-slate-600 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+                        <td className="py-3 px-4 text-slate-600 dark:text-slate-300 text-left">
                           {row.sizes.join(", ")}
                         </td>
-                        <td className="py-3 px-4 text-left font-semibold text-[#0A0E1A] dark:text-slate-100 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                        <td className="py-3 px-4 text-left font-semibold text-[#0A0E1A] dark:text-slate-100">
                           {fmtRate(row.avgDealerRate)}
                         </td>
-                        <td className="py-3 px-4 text-left font-semibold text-slate-500 dark:text-slate-300 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                        <td className="py-3 px-4 text-left font-semibold text-slate-500 dark:text-slate-300">
                           {fmtRate(row.avgRetailRate)}
                         </td>
                         <td className="py-3 px-4 text-left">
@@ -579,13 +579,13 @@ export default function ProductRateReportView() {
  <tr>
  <th
  rowSpan={2}
- className="py-2.5 sm:py-3 px-4 w-14 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]"
+ className="py-2.5 sm:py-3 px-4 w-14 text-left"
  >
  No.
  </th>
  <th
  rowSpan={2}
- className="py-2.5 sm:py-3 px-4 min-w-[280px] border-r border-[#F0EAE0] dark:border-white/[0.06] text-left"
+ className="py-2.5 sm:py-3 px-4 min-w-[280px] text-left"
  >
  <button
  type="button"
@@ -608,7 +608,7 @@ export default function ProductRateReportView() {
  <th
  key={sz}
  colSpan={2}
- className="py-2.5 sm:py-3 px-3 text-left border-b border-r border-[#F0EAE0] dark:border-white/[0.06]"
+ className="py-2.5 sm:py-3 px-3 text-left border-b"
  >
  {sz}
  </th>
@@ -617,10 +617,10 @@ export default function ProductRateReportView() {
  <tr className="text-xs sm:text-sm">
  {allSizes.map((sz) => (
  <React.Fragment key={sz}>
- <th className="py-2.5 sm:py-3 px-3 text-left whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-3 text-left whitespace-nowrap">
  Dealer Rate.
  </th>
- <th className="py-2.5 sm:py-3 px-3 text-left whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-3 text-left whitespace-nowrap">
  Retail Rate.
  </th>
  </React.Fragment>
@@ -652,10 +652,10 @@ export default function ProductRateReportView() {
                       <React.Fragment key={row.id}>
                         {/* Parent Master SKU Row */}
                         <tr className="bg-[#FEFAEE]/45 dark:bg-white/[0.03] hover:bg-[#FEFAEE]/80 dark:hover:bg-white/[0.05] transition-colors">
-                          <td className="py-3 px-4 text-left text-slate-500 dark:text-slate-400 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                          <td className="py-3 px-4 text-left text-slate-500 dark:text-slate-400">
                             {(page - 1) * pageSize + idx + 1}
                           </td>
-                          <td className="py-3 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+                          <td className="py-3 px-4 text-left">
                             <div className="flex items-center justify-between gap-3">
                               <span className="font-bold text-[#0A0E1A] dark:text-white">
                                 {row.masterSku}
@@ -673,10 +673,10 @@ export default function ProductRateReportView() {
                             const cell = row.rateBySize?.[sz];
                             return (
                               <React.Fragment key={sz}>
-                                <td className="py-3 px-3 text-left font-semibold text-[#0A0E1A] dark:text-slate-100 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-3 px-3 text-left font-semibold text-[#0A0E1A] dark:text-slate-100 whitespace-nowrap">
                                   {cell ? fmtRate(cell.dealerRate) : "-"}
                                 </td>
-                                <td className="py-3 px-3 text-left font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                <td className="py-3 px-3 text-left font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
                                   {cell ? fmtRate(cell.retailRate) : "-"}
                                 </td>
                               </React.Fragment>
@@ -690,18 +690,18 @@ export default function ProductRateReportView() {
                             key={child.id}
                             className="hover:bg-[#FEFAEE]/30 dark:hover:bg-white/[0.02] transition-colors"
                           >
-                            <td className="py-2.5 px-4 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left" />
-                            <td className="py-2.5 px-4 pl-7 text-xs text-slate-600 dark:text-slate-400 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+                            <td className="py-2.5 px-4 text-left" />
+                            <td className="py-2.5 px-4 pl-7 text-xs text-slate-600 dark:text-slate-400 text-left">
                               {child.productSku}
                             </td>
                             {allSizes.map((sz) => {
                               const cell = child.rateBySize?.[sz];
                               return (
                                 <React.Fragment key={sz}>
-                                  <td className="py-2.5 px-3 text-left text-xs text-slate-700 dark:text-slate-200 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                  <td className="py-2.5 px-3 text-left text-xs text-slate-700 dark:text-slate-200 whitespace-nowrap">
                                     {cell ? fmtRate(cell.dealerRate) : "-"}
                                   </td>
-                                  <td className="py-2.5 px-3 text-left text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                                  <td className="py-2.5 px-3 text-left text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
                                     {cell ? fmtRate(cell.retailRate) : "-"}
                                   </td>
                                 </React.Fragment>
@@ -820,16 +820,16 @@ export default function ProductRateReportView() {
                     <table className="w-full min-w-[480px] border-collapse text-left font-sans">
                       <thead className="sticky top-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
  <tr>
- <th className="py-2.5 sm:py-3 px-3 w-12 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-3 w-12 text-left">
  No.
  </th>
- <th className="py-2.5 sm:py-3 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+ <th className="py-2.5 sm:py-3 px-3 text-left">
  Size
  </th>
- <th className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-3 text-left">
  Dealer Rate (₹)
  </th>
- <th className="py-2.5 sm:py-3 px-3 text-left border-r border-[#F0EAE0] dark:border-white/[0.06]">
+ <th className="py-2.5 sm:py-3 px-3 text-left">
  Retail Rate (₹)
  </th>
  <th className="py-2.5 sm:py-3 px-3 text-left w-24">Is Default</th>
@@ -841,13 +841,13 @@ export default function ProductRateReportView() {
                             key={item.size}
                             className="bg-white dark:bg-[#0F1626] hover:bg-[#FEFAEE]/40 dark:hover:bg-white/[0.02]"
                           >
-                            <td className="py-2.5 px-3 text-left text-slate-500 dark:text-slate-400 border-r border-[#F0EAE0] dark:border-white/[0.06]">
+                            <td className="py-2.5 px-3 text-left text-slate-500 dark:text-slate-400">
                               {idx + 1}
                             </td>
-                            <td className="py-2.5 px-3 font-bold text-[#0A0E1A] dark:text-white border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+                            <td className="py-2.5 px-3 font-bold text-[#0A0E1A] dark:text-white text-left">
                               {item.size}
                             </td>
-                            <td className="py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+                            <td className="py-2 px-3 text-left">
                               <input aria-label="Enter number"
                                 type="number"
                                 step="0.01"
@@ -859,7 +859,7 @@ export default function ProductRateReportView() {
                                 className="w-full min-w-[90px] h-10 sm:h-11 px-3 rounded-xl border border-[#E7E0D2] dark:border-white/[0.1] bg-white dark:bg-[#080B11] text-right text-xs font-semibold text-[#0A0E1A] dark:text-white outline-none focus:ring-2 focus:ring-[#E8C16D]/40 focus:border-[#E8C16D]"
                               />
                             </td>
-                            <td className="py-2 px-3 border-r border-[#F0EAE0] dark:border-white/[0.06] text-left">
+                            <td className="py-2 px-3 text-left">
                               <input aria-label="Enter number"
                                 type="number"
                                 step="0.01"

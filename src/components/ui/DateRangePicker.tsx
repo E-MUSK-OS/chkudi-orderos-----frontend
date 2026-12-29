@@ -157,14 +157,14 @@ export default function DateRangePicker({
       </PopoverTrigger>
 
       <PopoverContent
-        align={align ?? (isMobile ? "center" : "end")}
+        align={isMobile ? "center" : (align ?? "end")}
         sideOffset={6}
         className={cn(
-          "w-fit max-w-[calc(100vw-24px)] max-h-[min(var(--available-height,calc(100dvh-160px)),520px)] md:max-h-none overflow-y-auto overflow-x-auto border border-[#E7E0D2] bg-white shadow-2xl rounded-2xl sm:rounded-3xl dark:bg-[#0F1626] dark:border-white/[0.08] dark:shadow-black/50 custom-scrollbar",
-          compact ? "p-2 sm:p-2.5" : "p-2 sm:p-3"
+          "w-[calc(100vw-48px)] max-w-[308px] sm:w-fit sm:max-w-none max-h-[min(var(--available-height,calc(100dvh-160px)),520px)] md:max-h-none overflow-y-auto overflow-x-hidden border border-[#E7E0D2] bg-white shadow-2xl rounded-2xl sm:rounded-3xl dark:bg-[#0F1626] dark:border-white/[0.08] dark:shadow-black/50 custom-scrollbar",
+          compact ? "p-1.5 sm:p-2.5" : "p-2 sm:p-3"
         )}
       >
-        <div className="flex justify-center">
+        <div className="flex justify-center w-full">
           <Calendar
             fixedSize={false}
             mode="range"
@@ -172,7 +172,7 @@ export default function DateRangePicker({
             numberOfMonths={isMobile ? 1 : 2}
             selected={range}
             onSelect={handleSelect}
-            className={compact ? "p-0.5 [--cell-size:32px] sm:[--cell-size:33px]" : undefined}
+            className={compact ? "p-0 [--cell-size:26px] min-[375px]:[--cell-size:30px] sm:[--cell-size:33px]" : undefined}
             classNames={
               compact
                 ? {

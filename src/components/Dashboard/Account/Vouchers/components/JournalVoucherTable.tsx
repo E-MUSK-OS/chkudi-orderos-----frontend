@@ -392,7 +392,7 @@ export default function JournalVoucherTable({
  <button
  type="button"
  onClick={() => onSortChange(col.sortKey!)}
- className="inline-flex items-center gap-1 cursor-pointer hover:opacity-80 py-2.5 sm:py-3"
+ className="inline-flex items-center gap-1 cursor-pointer hover:opacity-80"
  >
  <span>{col.label}</span>
  <span
