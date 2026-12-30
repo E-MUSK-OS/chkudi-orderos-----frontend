@@ -335,7 +335,7 @@ export default function ViewFinishingReturnPage({ id }: { id: string }) {
                 <div className="border border-slate-200 rounded-lg overflow-x-auto">
                   <table className="w-full text-center border-collapse">
                     <thead>
-                      <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                      <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-b border-slate-200">
                         <th className="py-1.5 px-2">Size</th>
                         {sizeBreakdown.entries.map(([size]) => (
                           <th key={size} className="py-1.5 px-2 border-l border-slate-200">
@@ -370,7 +370,7 @@ export default function ViewFinishingReturnPage({ id }: { id: string }) {
             <div className="py-5 overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs border border-slate-200">
                 <thead>
-                  <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                  <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-b border-slate-200">
                     <th className="py-2 px-2.5 text-center border-r border-slate-200">Sr.</th>
                     <th className="py-2 px-2.5 border-r border-slate-200">Bar Code</th>
                     <th className="py-2 px-2.5 text-center border-r border-slate-200">Size.</th>

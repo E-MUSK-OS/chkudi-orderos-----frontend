@@ -329,7 +329,7 @@ export default function ViewMaterialIssueOrderModal({
           </div>
           <table className="w-full text-left border-collapse text-[11.5px] font-sans">
             <thead>
- <tr className="bg-slate-100 text-slate-700 font-bold border-y border-slate-200 border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-y border-slate-200 border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
  <th className="py-2.5 sm:py-3 px-3 w-12 text-left">Sr.</th>
  <th className="py-2.5 sm:py-3 px-3 text-left">Material Name.</th>
  <th className="py-2.5 sm:py-3 px-3 w-28 text-left">Color.</th>

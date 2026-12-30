@@ -1022,7 +1022,7 @@ export default function CreateStitchingIssueView() {
                                     }
                                     window.print();
                                   }}
-                                  className="inline-flex items-center justify-center h-6 w-7 rounded-lg border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] text-[#B88728] dark:text-[#E8C16D] hover:border-[#E8C16D] cursor-pointer"
+                                  className="inline-flex items-center justify-center h-6 w-7 rounded-lg border border-[#F5E6BE] dark:border-white/[0.12] bg-white dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] hover:border-[#E8C16D] cursor-pointer"
                                 >
                                   <Printer className="w-3.5 h-3.5" />
                                 </button>
@@ -1658,7 +1658,7 @@ export default function CreateStitchingIssueView() {
                     <div className="max-h-60 overflow-y-auto custom-scrollbar">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                          <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
+                          <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-slate-200 dark:border-white/[0.08] text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
                             <th className="py-2 px-2.5 text-center w-10">No.</th>
                             <th className="py-2 px-2 text-center w-12">
                               Select.

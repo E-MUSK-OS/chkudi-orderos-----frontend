@@ -477,7 +477,7 @@ export default function OutSideJobWorkChallanView() {
           <div className="min-h-0 flex-1 overflow-auto">
             <table className="w-full min-w-[1160px] text-sm border-collapse">
               <thead className="sticky top-0 z-10">
-                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-xs uppercase tracking-wider font-bold text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-xs lg:text-sm uppercase tracking-wider font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
                   <th className="px-3 py-3 text-left w-10">No.</th>
                   <th className="px-2 py-3 text-center w-9">
                     <input

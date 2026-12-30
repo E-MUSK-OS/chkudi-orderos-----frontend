@@ -146,7 +146,7 @@ export default function OutSideJobWorkDiscountDebitNoteViewPage({
             <section className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[900px] text-xs">
                 <thead>
-                  <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[11px] font-bold text-[#B88728] dark:text-[#E8C16D]">
+                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
                     <th className="py-2.5 px-3">No.</th>
                     <th className="py-2.5 px-3">Product SKU.</th>
                     <th className="py-2.5 px-3">Lot No &amp; Party Challan No.</th>

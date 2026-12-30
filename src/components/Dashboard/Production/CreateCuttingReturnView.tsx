@@ -1636,7 +1636,7 @@ export default function CreateCuttingReturnView() {
                         <table className="w-full text-left border-collapse font-sans">
                           <thead>
  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
- <th className="py-2.5 sm:py-3 px-3 text-left text-[#6A4D1D] dark:text-white">
+ <th className="py-2.5 sm:py-3 px-3 text-left text-[#6A4D1D] dark:text-[#E8C16D]">
  Production Target
  </th>
  {sizeCols.map((sz) => (
@@ -1645,7 +1645,7 @@ export default function CreateCuttingReturnView() {
  className={`py-2.5 sm:py-3 px-3 text-left ${
  colTotals[sz] > 0
  ? "text-emerald-600 dark:text-emerald-400"
- : "text-[#6A4D1D] dark:text-slate-300"
+ : "text-[#6A4D1D] dark:text-[#E8C16D]"
  }`}
  >
  {sz}
@@ -1934,7 +1934,7 @@ export default function CreateCuttingReturnView() {
 
                       <div className="max-h-64 overflow-y-auto overflow-x-auto rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] custom-scrollbar">
                         <table className="w-full text-left border-collapse font-sans">
-                          <thead className="sticky top-0 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-slate-200 whitespace-nowrap">
+                          <thead className="sticky top-0 bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
  <tr>
  <th className="py-2.5 sm:py-3 px-3 text-left w-12">
  No.

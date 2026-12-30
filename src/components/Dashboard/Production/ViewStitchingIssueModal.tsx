@@ -429,7 +429,7 @@ export default function ViewStitchingIssueModal({ id }: { id: string }) {
                 <div className="overflow-hidden rounded-lg border border-slate-200">
                   <table className="w-full text-center text-[11px] border-collapse">
                     <thead>
-                      <tr className="bg-slate-100 font-bold text-slate-700 border-b border-slate-200">
+                      <tr className="bg-[#FEFAEE] font-bold text-[#6A4D1D] border-b border-slate-200">
                         <th className="py-1.5 px-2.5">Size</th>
                         {sizeBreakdown.entries.map(([sz]) => (
                           <th key={sz} className="py-1.5 px-2.5">
@@ -489,7 +489,7 @@ export default function ViewStitchingIssueModal({ id }: { id: string }) {
                   <div className="overflow-hidden rounded-lg border border-slate-200">
                     <table className="w-full text-left text-[11px] border-collapse">
                       <thead>
-                        <tr className="bg-slate-100 font-bold text-slate-700 border-b border-slate-200">
+                        <tr className="bg-[#FEFAEE] font-bold text-[#6A4D1D] border-b border-slate-200">
                           <th className="py-2 px-3 w-14">Sr.</th>
                           <th className="py-2 px-3">Bar Code</th>
                           <th className="py-2 px-3">Bundle No.</th>

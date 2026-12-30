@@ -728,7 +728,7 @@ export default function CreateMillProcessReturnView() {
               <div className="overflow-auto flex-1 min-h-0">
                 <table className="w-full min-w-[1320px] text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs lg:text-sm font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                       <th className="py-2.5 px-2.5 text-left w-10">No.</th>
                       <th className="py-2.5 px-2.5 text-left w-48">
                         Design &amp; Material Name.
@@ -1120,7 +1120,7 @@ export default function CreateMillProcessReturnView() {
                     </div>
                     <table className="w-full text-xs border-collapse">
                       <thead>
-                        <tr className="border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#8C6D1F] dark:text-[#F4D37C]">
+                        <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#6A4D1D] dark:text-[#E8C16D]">
                           <th className="py-2 px-3 text-left w-10">No.</th>
                           <th className="py-2 px-2 text-center w-14">Select.</th>
                           <th className="py-2 px-2 text-left">MPO No. / Process</th>
@@ -1236,20 +1236,20 @@ export default function CreateMillProcessReturnView() {
             <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto">
               <table className="w-full min-w-[1040px] text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D]">
-                    <th colSpan={4} className="py-2 px-2 text-center border-r border-[#E7E0D2] dark:border-white/[0.08]">
+                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+                    <th colSpan={4} className="py-2 px-2 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
                       Issue Taka
                     </th>
-                    <th colSpan={7} className="py-2 px-2 text-center border-r border-[#E7E0D2] dark:border-white/[0.08]">
+                    <th colSpan={7} className="py-2 px-2 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
                       Return Taka
                     </th>
                     <th colSpan={2} className="py-2 px-2" />
                   </tr>
-                  <tr className="bg-[#FAF8F3]/70 dark:bg-[#0B0F1A]/80 border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                  <tr className="bg-[#FEFAEE]/70 dark:bg-[#080B11]/80 border-b border-[#F5E6BE] dark:border-white/[0.08] text-[10px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                     <th className="py-2 px-2 text-left">STN No.</th>
                     <th className="py-2 px-2 text-left">Original Taka No.</th>
                     <th className="py-2 px-2 text-right">Pending Issue Qty</th>
-                    <th className="py-2 px-2 text-right border-r border-[#E7E0D2] dark:border-white/[0.08]">
+                    <th className="py-2 px-2 text-right border-r border-[#F5E6BE] dark:border-white/[0.08]">
                       Base Rate
                     </th>
                     <th className="py-2 px-2 text-left">Design SKU</th>
@@ -1258,7 +1258,7 @@ export default function CreateMillProcessReturnView() {
                     <th className="py-2 px-2 text-right w-20">Return Qty</th>
                     <th className="py-2 px-2 text-right w-20">Pending Qty</th>
                     <th className="py-2 px-2 text-right w-20">Short Qty</th>
-                    <th className="py-2 px-2 text-right w-16 border-r border-[#E7E0D2] dark:border-white/[0.08]">
+                    <th className="py-2 px-2 text-right w-16 border-r border-[#F5E6BE] dark:border-white/[0.08]">
                       Short %
                     </th>
                     <th className="py-2 px-2 text-right w-20">Final Rate</th>
@@ -1532,7 +1532,7 @@ export default function CreateMillProcessReturnView() {
             <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto">
               <table className="w-full min-w-[820px] text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#B88728] dark:text-[#E8C16D]">
+                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#6A4D1D] dark:text-[#E8C16D]">
                     <th className="py-2.5 px-3 text-left w-10">No.</th>
                     <th className="py-2.5 px-2 text-left w-48">Particulars</th>
                     <th className="py-2.5 px-2 text-left w-64">Service Provider Name</th>

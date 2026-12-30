@@ -587,7 +587,7 @@ export default function OutSideJobWorkReportView() {
             ) : filtered.length === 0 ? (
               <table className="w-full min-w-[1100px] text-sm border-collapse">
                 <thead className="sticky top-0 z-10">
-                  <tr className="border-b border-[#EFE9DC] dark:border-white/[0.08] bg-[#FAF8F3] dark:bg-[#131B2E] text-xs font-semibold text-[#111827] dark:text-white">
+                  <tr className="border-b border-[#EFE9DC] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#131B2E] text-xs lg:text-sm font-semibold text-[#111827] dark:text-[#E8C16D]">
                     <th className="px-4 py-3 text-left w-1/2 border-r border-[#EFE9DC] dark:border-white/[0.06]">
                       Order Details
                     </th>
@@ -610,7 +610,7 @@ export default function OutSideJobWorkReportView() {
             ) : (
               <table className="w-full min-w-[1100px] text-sm border-collapse">
                 <thead className="sticky top-0 z-10">
-                  <tr className="border-b border-[#EFE9DC] dark:border-white/[0.08] bg-[#FAF8F3] dark:bg-[#131B2E] text-xs font-bold text-[#111827] dark:text-white">
+                  <tr className="border-b border-[#EFE9DC] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#131B2E] text-xs lg:text-sm font-bold text-[#111827] dark:text-[#E8C16D]">
                     <th
                       colSpan={7}
                       className="px-4 py-2.5 text-left border-r border-[#EFE9DC] dark:border-white/[0.08]"
@@ -621,7 +621,7 @@ export default function OutSideJobWorkReportView() {
                       Return Details
                     </th>
                   </tr>
-                  <tr className="border-b border-[#EFE9DC] dark:border-white/[0.08] bg-[#FAF8F3]/60 dark:bg-[#0F1626] text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">
+                  <tr className="border-b border-[#EFE9DC] dark:border-white/[0.08] bg-[#FEFAEE]/60 dark:bg-[#080B11] text-xs lg:text-sm font-semibold text-[#6B7280] dark:text-[#9CA3AF]">
                     <th className="px-3 py-2.5 w-8"></th>
                     <th className="px-3 py-2.5 text-left">Order No.</th>
                     <th className="px-3 py-2.5 text-left">Date.</th>
@@ -728,7 +728,7 @@ export default function OutSideJobWorkReportView() {
                               <div className="rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-hidden">
                                 <table className="w-full text-[11px] border-collapse">
                                   <thead>
-                                    <tr className="bg-[#FAF8F3] dark:bg-[#131B2E] text-[#6B7280] dark:text-[#9CA3AF] border-b border-[#EFE9DC] dark:border-white/[0.06]">
+                                    <tr className="bg-[#FEFAEE] dark:bg-[#131B2E] text-[#6B7280] dark:text-[#9CA3AF] border-b border-[#EFE9DC] dark:border-white/[0.06]">
                                       <th className="px-3 py-1.5 text-left">
                                         Source
                                       </th>

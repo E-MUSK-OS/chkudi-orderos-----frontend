@@ -644,7 +644,7 @@ export default function PreJobWorkReportView() {
                 ))}
               </colgroup>
               <thead className="sticky top-0 z-10">
-                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-xs lg:text-sm font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
                   <th className="px-3 py-3 text-center w-10" />
                   <th className="px-3 py-3 text-left font-bold">Party Name.</th>
                   <th className="px-3 py-3 text-left font-bold">Design SKU.</th>
@@ -789,7 +789,7 @@ export default function PreJobWorkReportView() {
                                   </div>
                                   <table className="w-full text-[11px] border-collapse">
                                     <thead>
-                                      <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-[10px] uppercase text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[10px] uppercase text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
                                         <th className="px-2.5 py-2 text-left">
                                           No.
                                         </th>
@@ -849,7 +849,7 @@ export default function PreJobWorkReportView() {
                                   </div>
                                   <table className="w-full text-[11px] border-collapse">
                                     <thead>
-                                      <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-[10px] uppercase text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[10px] uppercase text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
                                         <th className="px-2.5 py-2 text-left">
                                           No.
                                         </th>

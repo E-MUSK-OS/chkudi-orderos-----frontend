@@ -1220,7 +1220,7 @@ export default function PreStitchingStatusView() {
                     {visibleCols.sku && (
                       <th
                         onClick={() => toggleSort("sku")}
-                        className={`py-3 px-3 cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white ${
+                        className={`py-3 px-3 cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white ${
                           pinnedCols.sku
                             ? "sticky left-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11]"
                             : ""
@@ -1237,7 +1237,7 @@ export default function PreStitchingStatusView() {
                     {visibleCols.lotNo && (
                       <th
                         onClick={() => toggleSort("lotNo")}
-                        className={`py-3 px-3 cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white ${
+                        className={`py-3 px-3 cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white ${
                           pinnedCols.lotNo
                             ? "sticky left-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11]"
                             : ""
@@ -1254,7 +1254,7 @@ export default function PreStitchingStatusView() {
                     {visibleCols.issueDate && (
                       <th
                         onClick={() => toggleSort("issueDate")}
-                        className="py-3 px-3 cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Issue Date.
                         {sortConfig?.key === "issueDate" && (
@@ -1267,7 +1267,7 @@ export default function PreStitchingStatusView() {
                     {visibleCols.lastReturnDate && (
                       <th
                         onClick={() => toggleSort("lastReturnDate")}
-                        className="py-3 px-3 cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Last Return Date.
                         {sortConfig?.key === "lastReturnDate" && (
@@ -1280,7 +1280,7 @@ export default function PreStitchingStatusView() {
                     {visibleCols.issueQty && (
                       <th
                         onClick={() => toggleSort("issueQty")}
-                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Issue Qty.
                         {sortConfig?.key === "issueQty" && (
@@ -1293,7 +1293,7 @@ export default function PreStitchingStatusView() {
                     {visibleCols.returnedQty && (
                       <th
                         onClick={() => toggleSort("returnedQty")}
-                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Returned Qty.
                         {sortConfig?.key === "returnedQty" && (
@@ -1306,7 +1306,7 @@ export default function PreStitchingStatusView() {
                     {visibleCols.shortQty && (
                       <th
                         onClick={() => toggleSort("shortQty")}
-                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Short Qty.
                         {sortConfig?.key === "shortQty" && (
@@ -1319,7 +1319,7 @@ export default function PreStitchingStatusView() {
                     {visibleCols.pendingQty && (
                       <th
                         onClick={() => toggleSort("pendingQty")}
-                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Pending Qty.
                         {sortConfig?.key === "pendingQty" && (
@@ -1332,7 +1332,7 @@ export default function PreStitchingStatusView() {
                     {visibleCols.readyForStitching && (
                       <th
                         onClick={() => toggleSort("readyForStitching")}
-                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Ready for Stitching.
                         {sortConfig?.key === "readyForStitching" && (
@@ -1345,7 +1345,7 @@ export default function PreStitchingStatusView() {
                     {visibleCols.issuedInStitching && (
                       <th
                         onClick={() => toggleSort("issuedInStitching")}
-                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Issued In Stitching.
                         {sortConfig?.key === "issuedInStitching" && (

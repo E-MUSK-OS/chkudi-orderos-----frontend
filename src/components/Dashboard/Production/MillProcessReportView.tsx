@@ -574,7 +574,7 @@ export default function MillProcessReportView() {
           <div className="w-full min-w-0 flex-1 min-h-0 overflow-auto">
             <table className="w-full min-w-[1320px] text-sm border-collapse">
               <thead className="sticky top-0 z-10">
-                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                   <th className="py-3 px-3 text-center w-10" />
                   <th className="py-3 px-3 text-left">Party Name.</th>
                   <th className="py-3 px-3 text-left">Design SKU.</th>
@@ -683,7 +683,7 @@ export default function MillProcessReportView() {
                                   </div>
                                   <table className="w-full text-[11px] border-collapse">
                                     <thead>
-                                      <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#B88728] dark:text-[#E8C16D]">
+                                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#6A4D1D] dark:text-[#E8C16D]">
                                         <th className="py-2 px-3 text-left">No.</th>
                                         <th className="py-2 px-2.5 text-left">Date.</th>
                                         <th className="py-2 px-2.5 text-left">Exp. Req. Date.</th>
@@ -723,7 +723,7 @@ export default function MillProcessReportView() {
                                   </div>
                                   <table className="w-full text-[11px] border-collapse">
                                     <thead>
-                                      <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#B88728] dark:text-[#E8C16D]">
+                                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#6A4D1D] dark:text-[#E8C16D]">
                                         <th className="py-2 px-3 text-left">No.</th>
                                         <th className="py-2 px-2 text-left">Date.</th>
                                         <th className="py-2 px-2 text-right">Consumed Qty.</th>

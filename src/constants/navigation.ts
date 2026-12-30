@@ -1138,6 +1138,46 @@ export const navItems: NavItem[] = [
     icon: BarChart3,
     children: [
       {
+        label: "Production",
+        children: [
+          {
+            label: "Lot Status",
+            href: "/dashboard/report/production/lot-status",
+            defaultTimeAgo: "Just now",
+            keywords: ["report", "production", "lot status", "pipeline", "cutting", "stitching", "finishing"],
+          },
+          {
+            label: "Cost Report",
+            children: [
+              {
+                label: "Lot Wise",
+                href: "/dashboard/report/production/cost-report/lot-wise",
+                defaultTimeAgo: "Just now",
+                keywords: ["report", "production", "cost report", "lot wise", "fabric", "trim", "process"],
+              },
+              {
+                label: "SKU Wise",
+                href: "/dashboard/report/production/cost-report/sku-wise",
+                defaultTimeAgo: "Just now",
+                keywords: ["report", "production", "cost report", "sku wise", "fabric", "trim", "process"],
+              },
+              {
+                label: "Set SKU Wise",
+                href: "/dashboard/report/production/cost-report/set-sku-wise",
+                defaultTimeAgo: "Just now",
+                keywords: ["report", "production", "cost report", "set sku wise", "set making"],
+              },
+            ],
+          },
+          {
+            label: "Department Status",
+            href: "/dashboard/report/production/department-status",
+            defaultTimeAgo: "Just now",
+            keywords: ["report", "production", "department status", "cutting", "pre stitching", "stitching", "finishing"],
+          },
+        ],
+      },
+      {
         label: "Amazon",
         href: "/dashboard/report/amazon",
         defaultTimeAgo: "1h ago",

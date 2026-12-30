@@ -495,7 +495,7 @@ export default function CreateMillProcessOrderView() {
               <div className="overflow-auto flex-1 min-h-0">
                 <table className="w-full min-w-[1140px] text-sm border-collapse">
                   <thead className="sticky top-0 z-10">
-                    <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs lg:text-sm font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                       <th className="py-2.5 px-2.5 text-left w-10">No.</th>
                       <th className="py-2.5 px-2.5 text-left w-48">Design Material.</th>
                       <th className="py-2.5 px-2.5 text-left w-28">Color.</th>
@@ -693,7 +693,7 @@ export default function CreateMillProcessOrderView() {
                 <div className="overflow-auto flex-1 min-h-0">
                   <table className="w-full min-w-[540px] text-sm border-collapse">
                     <thead className="sticky top-0 z-10">
-                      <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs lg:text-sm font-bold uppercase text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                         <th className="py-2.5 px-2.5 text-left w-10">No.</th>
                         <th className="py-2.5 px-2.5 text-left">Design Material.</th>
                         <th className="py-2.5 px-2.5 text-left">Material Name.</th>
@@ -752,7 +752,7 @@ export default function CreateMillProcessOrderView() {
                 <div className="overflow-auto flex-1 min-h-0">
                   <table className="w-full min-w-[520px] text-sm border-collapse">
                     <thead className="sticky top-0 z-10">
-                      <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                      <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs lg:text-sm font-bold uppercase text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                         <th className="py-2.5 px-2.5 text-left w-10">No.</th>
                         <th className="py-2.5 px-2.5 text-left">Material Name.</th>
                         <th className="py-2.5 px-2.5 text-right">Required Qty.</th>

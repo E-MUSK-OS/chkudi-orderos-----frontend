@@ -461,7 +461,7 @@ export default function ViewCuttingReturnModal({ id }: { id: string }) {
                 <div className="border border-slate-200 rounded-md overflow-hidden">
                   <table className="w-full text-left border-collapse text-[11px] font-sans">
                     <thead>
- <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-b border-slate-200 text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
  <th className="py-2.5 sm:py-3 px-2 border-r border-slate-200 text-left">
  Size
  </th>
@@ -526,7 +526,7 @@ export default function ViewCuttingReturnModal({ id }: { id: string }) {
             {viewMode === "return" ? (
               <table className="w-full border-collapse text-[11.5px] border border-slate-200 text-left font-sans">
                 <thead>
- <tr className="bg-slate-100 text-slate-700 font-bold border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
  <th className="py-2.5 sm:py-3 px-3 border border-slate-200 text-left w-16">
  Sr.
  </th>
@@ -568,7 +568,7 @@ export default function ViewCuttingReturnModal({ id }: { id: string }) {
             ) : (
               <table className="w-full border-collapse text-[11.5px] border border-slate-200 text-left font-sans">
                 <thead>
- <tr className="bg-slate-100 text-slate-700 font-bold border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
+ <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold tracking-wider text-[#6A4D1D] dark:text-[#E8C16D]">
  <th className="py-2.5 sm:py-3 px-2 border border-slate-200 text-left w-10">
  Sr.
  </th>
@@ -591,7 +591,7 @@ export default function ViewCuttingReturnModal({ id }: { id: string }) {
  writingMode: "vertical-rl",
  transform: "rotate(180deg)",
  }}
- className="inline-block whitespace-nowrap text-[11px] font-bold text-slate-700"
+ className="inline-block whitespace-nowrap text-[11px] font-bold text-[#6A4D1D]"
  >
  {op}
  </div>

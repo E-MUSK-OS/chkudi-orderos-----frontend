@@ -265,7 +265,7 @@ export default function ViewPreFinishingReturnModal({ id }: { id: string }) {
               <div className="sm:col-span-5 space-y-2 text-[11px]">
                 <div className="border border-slate-200 rounded-lg overflow-x-auto">
                   <table className="w-full text-center border-collapse">
-                    <thead><tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                    <thead><tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-b border-slate-200">
                       <th className="py-1.5 px-2">Size</th>
                       {sizeBreakdown.entries.map(([size]) => <th key={size} className="py-1.5 px-2 border-l border-slate-200">{size}</th>)}
                       <th className="py-1.5 px-2 border-l border-slate-200">Total</th>
@@ -285,7 +285,7 @@ export default function ViewPreFinishingReturnModal({ id }: { id: string }) {
             <div className="py-5 overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-100 text-slate-700 font-bold border-y border-slate-200">
+                  <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-y border-slate-200">
                     <th className="py-2 px-3">Product SKU.</th>
                     <th className="py-2 px-3 text-right">Issue Qty.</th>
                     <th className="py-2 px-3 text-right">Receive Qty.</th>

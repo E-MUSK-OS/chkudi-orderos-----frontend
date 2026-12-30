@@ -405,7 +405,7 @@ export default function CreateOutSideJobWorkChallanView() {
             <div className="overflow-x-auto flex-1">
             <table className="w-full text-xs border-collapse">
               <thead>
-                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-[11px] uppercase tracking-wider font-bold text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[11px] uppercase tracking-wider font-bold text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
                   <th className="px-3 py-3 text-left w-10">No.</th>
                   <th className="px-3 py-3 text-left">Order No.</th>
                   <th className="px-3 py-3 text-left">Lot No.</th>
@@ -720,7 +720,7 @@ export default function CreateOutSideJobWorkChallanView() {
               <div className="rounded-2xl border border-[#E7E0D2] bg-[#FAF8F4] dark:border-white/[0.08] dark:bg-[#121620] overflow-hidden">
                 <table className="w-full text-xs border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#B88728] dark:text-[#E8C16D]">
+                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[10px] font-bold uppercase text-[#6A4D1D] dark:text-[#E8C16D]">
                       <th className="py-2 px-3 text-center w-10">No.</th>
                       <th className="py-2 px-2 text-center w-8" />
                       <th className="py-2 px-3 text-left">Order No.</th>

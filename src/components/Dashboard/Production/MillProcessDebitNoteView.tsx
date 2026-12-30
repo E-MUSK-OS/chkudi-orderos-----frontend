@@ -453,7 +453,7 @@ export default function MillProcessDebitNoteView() {
           <div className="flex-1 min-h-0 overflow-auto">
             <table className="w-full min-w-[1100px] text-sm border-collapse">
               <thead className="sticky top-0 z-10">
-                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                   <th className="py-3 px-3 text-left w-12">No.</th>
                   {visible.dnNo && <th className="py-3 px-3 text-left w-40">DN No.</th>}
                   {visible.date && <th className="py-3 px-3 text-left w-28">Date.</th>}

@@ -1111,7 +1111,7 @@ export default function StitchingWorkerRemunerationView() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#E7E0D2] dark:border-white/[0.08] text-slate-500">
+                  <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] text-[#6A4D1D]">
                     <th className="py-2 px-2">Lot No.</th>
                     <th className="py-2 px-2">SKU</th>
                     <th className="py-2 px-2">Source</th>

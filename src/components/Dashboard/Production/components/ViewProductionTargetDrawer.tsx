@@ -308,7 +308,7 @@ export default function ViewProductionTargetDrawer({
                 <div className="sm:col-span-7 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#080B11] overflow-hidden flex flex-col justify-between min-h-[210px]">
                   <table className="w-full text-left border-collapse text-xs font-sans">
                     <thead>
- <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-slate-200 divide-x divide-[#E7E0D2]/60 dark:divide-white/[0.06]">
+ <tr className="border-b border-[#F5E6BE] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-[#080B11] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] divide-x divide-[#E7E0D2]/60 dark:divide-white/[0.06]">
  <th className="py-2.5 sm:py-3 px-2.5 text-left w-12">No.</th>
  <th className="py-2.5 sm:py-3 px-2.5 text-left">Size</th>
  <th className="py-2.5 sm:py-3 px-2.5 text-left w-24">Qty</th>

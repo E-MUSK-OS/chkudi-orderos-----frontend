@@ -375,7 +375,7 @@ export default function ViewPreJobWorkReturnPage({
                 </div>
                 <table className="w-full text-[11px] border-collapse">
                   <thead>
-                    <tr className="bg-slate-100 text-slate-700 font-bold">
+                    <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold">
                       <th className="py-2 px-2.5 text-left w-10">Sr.</th>
                       <th className="py-2 px-2.5 text-left">PJWO No.</th>
                       <th className="py-2 px-2.5 text-left">

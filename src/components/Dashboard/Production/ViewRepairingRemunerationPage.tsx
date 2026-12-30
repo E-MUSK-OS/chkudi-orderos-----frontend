@@ -260,7 +260,7 @@ export default function ViewRepairingRemunerationPage({ id }: { id: string }) {
                 </h2>
                 <table className="w-full border-collapse border border-slate-300 text-xs">
                   <thead>
-                    <tr className="bg-slate-100 text-slate-800">
+                    <tr className="bg-[#FEFAEE] text-slate-800">
                       <th className="border border-slate-300 px-3 py-2 text-left w-12">
                         Sr.
                       </th>

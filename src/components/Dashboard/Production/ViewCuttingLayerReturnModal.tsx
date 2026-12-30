@@ -111,19 +111,19 @@ export default function ViewCuttingLayerReturnModal({ id }: { id: string }) {
               <table className="w-full border-collapse border border-[#E7E0D2] dark:border-white/[0.08] text-left font-sans">
                 <thead>
  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm">
- <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ <th className="px-2 py-2.5 sm:py-3 border border-[#F5E6BE] dark:border-white/[0.08] text-left">
  Batch
  </th>
- <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ <th className="px-2 py-2.5 sm:py-3 border border-[#F5E6BE] dark:border-white/[0.08] text-left">
  Lot &amp; SKU
  </th>
- <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ <th className="px-2 py-2.5 sm:py-3 border border-[#F5E6BE] dark:border-white/[0.08] text-left">
  Size
  </th>
- <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ <th className="px-2 py-2.5 sm:py-3 border border-[#F5E6BE] dark:border-white/[0.08] text-left">
  Layers
  </th>
- <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ <th className="px-2 py-2.5 sm:py-3 border border-[#F5E6BE] dark:border-white/[0.08] text-left">
  Pcs
  </th>
  </tr>
@@ -160,19 +160,19 @@ export default function ViewCuttingLayerReturnModal({ id }: { id: string }) {
                 <table className="w-full border-collapse border border-[#E7E0D2] dark:border-white/[0.08] text-left font-sans">
                   <thead>
  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm">
- <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ <th className="px-2 py-2.5 sm:py-3 border border-[#F5E6BE] dark:border-white/[0.08] text-left">
  Material
  </th>
- <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ <th className="px-2 py-2.5 sm:py-3 border border-[#F5E6BE] dark:border-white/[0.08] text-left">
  Issued
  </th>
- <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ <th className="px-2 py-2.5 sm:py-3 border border-[#F5E6BE] dark:border-white/[0.08] text-left">
  Used
  </th>
- <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ <th className="px-2 py-2.5 sm:py-3 border border-[#F5E6BE] dark:border-white/[0.08] text-left">
  Return
  </th>
- <th className="px-2 py-2.5 sm:py-3 border border-[#E7E0D2] dark:border-white/[0.08] text-left">
+ <th className="px-2 py-2.5 sm:py-3 border border-[#F5E6BE] dark:border-white/[0.08] text-left">
  Wastage
  </th>
  </tr>

@@ -377,7 +377,7 @@ export default function ViewMillProcessInvoicePage({ id }: { id: string }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-[11px] border-collapse">
                   <thead>
-                    <tr className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold">
+                    <tr className="bg-[#FEFAEE] border-b border-slate-200 text-[#6A4D1D] font-bold">
                       <th className="py-2 px-2.5 text-left w-10">Sr.</th>
                       <th className="py-2 px-2.5 text-left">Design Id / Name.</th>
                       <th className="py-2 px-2.5 text-left">Process Name.</th>

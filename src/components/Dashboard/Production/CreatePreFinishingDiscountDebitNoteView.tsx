@@ -502,28 +502,28 @@ export default function CreatePreFinishingDiscountDebitNoteView() {
             <div className="flex-1 min-h-0 overflow-auto custom-scrollbar">
               <table className="w-full text-left border-collapse min-w-[1120px] text-xs sm:text-sm">
                 <thead>
-                  <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[11px] sm:text-sm font-bold text-[#B88728] dark:text-[#E8C16D]">
-                    <th colSpan={5} className="py-2 px-3 text-center border-r border-[#E7E0D2] dark:border-white/[0.08]">
+                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
+                    <th colSpan={5} className="py-2 px-3 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
                       Product Details.
                     </th>
-                    <th colSpan={3} className="py-2 px-3 text-center border-r border-[#E7E0D2] dark:border-white/[0.08]">
+                    <th colSpan={3} className="py-2 px-3 text-center border-r border-[#F5E6BE] dark:border-white/[0.08]">
                       Invoice Details.
                     </th>
                     <th colSpan={4} className="py-2 px-3 text-center">
                       Discount Details.
                     </th>
                   </tr>
-                  <tr className="bg-[#FEFAEE] dark:bg-[#0B0F1A] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
+                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                     <th className="py-2.5 px-3 w-10">No.</th>
                     <th className="py-2.5 px-3">Product SKU & Lot.</th>
                     <th className="py-2.5 px-3">Return No & Process.</th>
                     <th className="py-2.5 px-3">Party Challan No.</th>
-                    <th className="py-2.5 px-3 border-r border-[#E7E0D2] dark:border-white/[0.08]">
+                    <th className="py-2.5 px-3 border-r border-[#F5E6BE] dark:border-white/[0.08]">
                       HSN Code.
                     </th>
                     <th className="py-2.5 px-3 text-right">Qty.</th>
                     <th className="py-2.5 px-3 text-right">Rate.</th>
-                    <th className="py-2.5 px-3 text-right border-r border-[#E7E0D2] dark:border-white/[0.08]">
+                    <th className="py-2.5 px-3 text-right border-r border-[#F5E6BE] dark:border-white/[0.08]">
                       Amount.
                     </th>
                     <th className="py-2.5 px-3 text-right">Qty.</th>

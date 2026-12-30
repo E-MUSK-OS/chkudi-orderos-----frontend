@@ -377,7 +377,7 @@ export default function OutSideJobWorkOrderView() {
           <div className="min-h-0 flex-1 overflow-auto rounded-t-2xl sm:rounded-t-3xl">
             <table className="w-full min-w-[1160px] text-sm border-collapse">
               <thead className="sticky top-0 z-10">
-                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-xs lg:text-sm font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
                   <th className="px-3 py-3 text-center font-bold w-12">
                     No.
                   </th>

@@ -1099,7 +1099,7 @@ export default function CreateFinishingInvoiceView() {
                   <div className="max-h-60 overflow-auto overscroll-x-contain custom-scrollbar">
                     <table className="w-full min-w-[430px] text-left border-collapse text-xs">
                       <thead>
-                        <tr className="bg-[#FEFAEE] dark:bg-[#0F1626] border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
+                        <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D] sticky top-0 z-10">
                           <th className="py-2 px-2.5 text-center w-10">No.</th>
                           <th className="py-2 px-2 w-10 text-center">
                             <CircleSelectButton

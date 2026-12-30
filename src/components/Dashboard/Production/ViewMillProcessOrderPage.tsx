@@ -503,7 +503,7 @@ export default function ViewMillProcessOrderPage({ id }: { id: string }) {
                         >
                           <table className="w-full text-[11px] border-collapse">
                             <thead>
-                              <tr className="bg-slate-50 border-b border-slate-200 text-slate-500">
+                              <tr className="bg-[#FEFAEE] border-b border-slate-200 text-[#6A4D1D]">
                                 <th className="py-1.5 px-2.5 text-left font-bold">#</th>
                                 <th className="py-1.5 px-2.5 text-center font-bold">
                                   Taka No.

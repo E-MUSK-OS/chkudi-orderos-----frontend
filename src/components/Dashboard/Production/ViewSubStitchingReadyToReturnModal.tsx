@@ -386,7 +386,7 @@ export default function ViewSubStitchingReadyToReturnModal({
             <div className="overflow-hidden rounded-lg border border-slate-200">
               <table className="w-full text-left text-[11px] border-collapse">
                 <thead>
-                  <tr className="bg-slate-100 font-bold text-slate-700 border-b border-slate-200">
+                  <tr className="bg-[#FEFAEE] font-bold text-[#6A4D1D] border-b border-slate-200">
                     <th className="py-2 px-3 w-12">Sr.</th>
                     <th className="py-2 px-3">Bundle No.</th>
                     <th className="py-2 px-3">Lot No.</th>

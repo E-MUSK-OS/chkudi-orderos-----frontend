@@ -547,8 +547,8 @@ export default function CreateStitchingWorkerRemunerationView({
           <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-x-auto">
             <table className="w-full border-collapse text-xs">
               <thead>
-                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08]">
-                  <th className="sticky left-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] border-r border-[#E7E0D2] dark:border-white/[0.08] p-3 text-left min-w-[165px] align-top">
+                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08]">
+                  <th className="sticky left-0 z-20 bg-[#FEFAEE] dark:bg-[#080B11] border-r border-[#F5E6BE] dark:border-white/[0.08] p-3 text-left min-w-[165px] align-top">
                     <div className="text-sm font-extrabold text-[#6A4D1D] dark:text-[#E8C16D] uppercase">
                       BUNDLE DETAILS
                     </div>
@@ -561,14 +561,14 @@ export default function CreateStitchingWorkerRemunerationView({
                   {processes.map((proc, pIdx) => (
                     <th
                       key={proc.processName}
-                      className="border-r border-[#E7E0D2] dark:border-white/[0.08] p-3 min-w-[340px] align-top font-normal"
+                      className="border-r border-[#F5E6BE] dark:border-white/[0.08] p-3 min-w-[340px] align-top font-normal"
                     >
                       <div className="flex items-center justify-center gap-2 mb-2.5">
-                        <span className="inline-flex items-center gap-1 text-sm font-extrabold text-[#0A0E1A] dark:text-white">
+                        <span className="inline-flex items-center gap-1 text-sm font-extrabold text-[#0A0E1A] dark:text-[#E8C16D]">
                           <TrendingUp className="w-3.5 h-3.5 text-sky-400" />
                           <span>{proc.processName}</span>
                         </span>
-                        <div className="inline-flex items-center h-7 px-2 rounded-lg border border-[#E7E0D2] dark:border-white/[0.12] bg-white dark:bg-[#0F1626] gap-1">
+                        <div className="inline-flex items-center h-7 px-2 rounded-lg border border-[#F5E6BE] dark:border-white/[0.12] bg-white dark:bg-[#080B11] gap-1">
                           <span className="text-slate-400">₹</span>
                           <input
                             type="number"
@@ -589,7 +589,7 @@ export default function CreateStitchingWorkerRemunerationView({
                         <div className="col-span-3 text-right pr-8">QTY</div>
                       </div>
 
-                      <label className="mt-2 flex items-center justify-center gap-1.5 text-sm font-bold text-slate-500 dark:text-slate-300 cursor-pointer">
+                      <label className="mt-2 flex items-center justify-center gap-1.5 text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={Boolean(applyAllBundles[proc.processName])}

@@ -471,7 +471,7 @@ export default function RepairingIssueView() {
           <div className="flex-1 min-h-0 min-w-0 overflow-auto custom-scrollbar">
             <table className="w-full min-w-[1180px] text-sm border-collapse">
               <thead>
-                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-sm font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-sm font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                   <th className="py-3 px-3 text-left w-11">No.</th>
                   <th className="py-3 px-2 text-center w-10">
                     <input
@@ -807,7 +807,7 @@ export default function RepairingIssueView() {
             </div>
             <div className="overflow-x-auto rounded-xl border border-[#E7E0D2] dark:border-white/[0.08]">
               <table className="w-full text-xs">
-                <thead className="bg-[#FAF8F3] dark:bg-[#0B0F1A] text-[10px] uppercase text-[#8C6D1F] dark:text-[#F4D37C]">
+                <thead className="bg-[#FEFAEE] dark:bg-[#080B11] text-[10px] uppercase text-[#6A4D1D] dark:text-[#E8C16D]">
                   <tr>
                     <th className="py-2 px-3 text-left">Size</th>
                     <th className="py-2 px-3 text-right">Qty</th>

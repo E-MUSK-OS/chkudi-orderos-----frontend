@@ -530,7 +530,7 @@ export default function StitchingWorkerRemunerationViewPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse border border-slate-300 text-[11px]">
                     <thead>
-                      <tr className="bg-slate-100 text-slate-800">
+                      <tr className="bg-[#FEFAEE] text-slate-800">
                         <th
                           rowSpan={2}
                           className="border border-slate-300 px-2.5 py-2 text-left font-extrabold uppercase w-20"
@@ -544,13 +544,13 @@ export default function StitchingWorkerRemunerationViewPage() {
                             className="border border-slate-300 px-2.5 py-1.5 text-center font-extrabold uppercase"
                           >
                             {p.processName}{" "}
-                            <span className="font-semibold text-slate-600 ml-1">
+                            <span className="font-semibold text-[#6A4D1D] ml-1">
                               RATE: {fmtMoney(p.rate)}
                             </span>
                           </th>
                         ))}
                       </tr>
-                      <tr className="bg-slate-50 text-slate-600 text-[10px]">
+                      <tr className="bg-[#FEFAEE] text-[#6A4D1D] text-[10px]">
                         {reportData.processes.map((p) => (
                           <React.Fragment key={p.processName}>
                             <th className="border border-slate-300 px-2 py-1 text-left font-bold">
@@ -611,7 +611,7 @@ export default function StitchingWorkerRemunerationViewPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse border border-slate-300 text-[11px]">
                     <thead>
-                      <tr className="bg-slate-100 text-slate-800">
+                      <tr className="bg-[#FEFAEE] text-slate-800">
                         <th
                           rowSpan={2}
                           className="border border-slate-300 px-2.5 py-2 text-left font-extrabold uppercase"
@@ -624,13 +624,13 @@ export default function StitchingWorkerRemunerationViewPage() {
                             className="border border-slate-300 px-2.5 py-1.5 text-center font-extrabold uppercase"
                           >
                             {p.processName}{" "}
-                            <span className="font-semibold text-slate-600 ml-1">
+                            <span className="font-semibold text-[#6A4D1D] ml-1">
                               RATE: {fmtMoney(p.rate)}
                             </span>
                           </th>
                         ))}
                       </tr>
-                      <tr className="bg-slate-50 text-slate-600 text-[10px]">
+                      <tr className="bg-[#FEFAEE] text-[#6A4D1D] text-[10px]">
                         {reportData.processes.map((p) => (
                           <th
                             key={p.processName}

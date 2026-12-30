@@ -462,7 +462,7 @@ export default function CreatePreJobWorkOrderView() {
             >
               <table className="w-full min-w-[1050px] text-sm border-collapse">
                 <thead className="sticky top-0 z-10">
-                  <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs lg:text-sm font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                     <th className="px-2.5 py-2.5 text-center w-12">
                       No.
                     </th>
@@ -698,7 +698,7 @@ export default function CreatePreJobWorkOrderView() {
               <div className="min-h-0 flex-1 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-auto">
                 <table className="w-full text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-xs lg:text-sm font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
                       <th className="px-2.5 py-2 text-center font-semibold w-10">
                         No.
                       </th>
@@ -777,7 +777,7 @@ export default function CreatePreJobWorkOrderView() {
               <div className="min-h-0 flex-1 rounded-xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-auto">
                 <table className="w-full text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF7F0] dark:bg-[#080B11] text-xs font-bold uppercase tracking-wider text-[#B88728] dark:text-[#E8C16D] border-b border-[#E7E0D2] dark:border-white/[0.08]">
+                    <tr className="bg-[#FEFAEE] dark:bg-[#080B11] text-xs lg:text-sm font-bold uppercase tracking-wider text-[#6A4D1D] dark:text-[#E8C16D] border-b border-[#F5E6BE] dark:border-white/[0.08]">
                       <th className="px-2.5 py-2 text-center font-semibold w-10">
                         No.
                       </th>

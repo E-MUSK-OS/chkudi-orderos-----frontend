@@ -1063,7 +1063,7 @@ export default function PreFinishingStatusView() {
                     {visibleCols.sku && (
                       <th
                         onClick={() => toggleSort("sku")}
-                        className={`py-3 px-3 cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white ${
+                        className={`py-3 px-3 cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white ${
                           pinnedCols.sku
                             ? "sticky left-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11]"
                             : ""
@@ -1080,7 +1080,7 @@ export default function PreFinishingStatusView() {
                     {visibleCols.lotNo && (
                       <th
                         onClick={() => toggleSort("lotNo")}
-                        className={`py-3 px-3 cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white ${
+                        className={`py-3 px-3 cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white ${
                           pinnedCols.lotNo
                             ? "sticky left-0 z-10 bg-[#FEFAEE] dark:bg-[#080B11]"
                             : ""
@@ -1097,7 +1097,7 @@ export default function PreFinishingStatusView() {
                     {visibleCols.issueDate && (
                       <th
                         onClick={() => toggleSort("issueDate")}
-                        className="py-3 px-3 cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Issue Date.
                         {sortConfig?.key === "issueDate" && (
@@ -1110,7 +1110,7 @@ export default function PreFinishingStatusView() {
                     {visibleCols.lastReturnDate && (
                       <th
                         onClick={() => toggleSort("lastReturnDate")}
-                        className="py-3 px-3 cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Last Return Date.
                         {sortConfig?.key === "lastReturnDate" && (
@@ -1123,7 +1123,7 @@ export default function PreFinishingStatusView() {
                     {visibleCols.issueQty && (
                       <th
                         onClick={() => toggleSort("issueQty")}
-                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Issue Qty.
                         {sortConfig?.key === "issueQty" && (
@@ -1136,7 +1136,7 @@ export default function PreFinishingStatusView() {
                     {visibleCols.returnedQty && (
                       <th
                         onClick={() => toggleSort("returnedQty")}
-                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Returned Qty.
                         {sortConfig?.key === "returnedQty" && (
@@ -1149,7 +1149,7 @@ export default function PreFinishingStatusView() {
                     {visibleCols.shortQty && (
                       <th
                         onClick={() => toggleSort("shortQty")}
-                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Short Qty.
                         {sortConfig?.key === "shortQty" && (
@@ -1162,7 +1162,7 @@ export default function PreFinishingStatusView() {
                     {visibleCols.pendingQty && (
                       <th
                         onClick={() => toggleSort("pendingQty")}
-                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Pending Qty.
                         {sortConfig?.key === "pendingQty" && (
@@ -1175,7 +1175,7 @@ export default function PreFinishingStatusView() {
                     {visibleCols.readyForFinishing && (
                       <th
                         onClick={() => toggleSort("readyForFinishing")}
-                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Ready for Finishing.
                         {sortConfig?.key === "readyForFinishing" && (
@@ -1188,7 +1188,7 @@ export default function PreFinishingStatusView() {
                     {visibleCols.issuedInFinishing && (
                       <th
                         onClick={() => toggleSort("issuedInFinishing")}
-                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#B88728] dark:hover:text-white"
+                        className="py-3 px-3 text-right cursor-pointer select-none hover:text-[#6A4D1D] dark:hover:text-white"
                       >
                         Issued In Finishing.
                         {sortConfig?.key === "issuedInFinishing" && (

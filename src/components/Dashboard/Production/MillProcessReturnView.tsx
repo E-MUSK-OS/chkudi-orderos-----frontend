@@ -468,7 +468,7 @@ export default function MillProcessReturnView() {
           <div className="flex-1 min-h-0 overflow-auto">
             <table className="w-full min-w-[1440px] text-sm border-collapse">
               <thead>
-                <tr className="bg-[#FAF7F0] dark:bg-[#080B11] border-b border-[#E7E0D2] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#B88728] dark:text-[#E8C16D] whitespace-nowrap">
+                <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#6A4D1D] dark:text-[#E8C16D] whitespace-nowrap">
                   <th className="py-3 px-3 text-left w-10">No.</th>
                   <th className="py-3 px-2 text-center w-9">
                     <input
@@ -780,7 +780,7 @@ export default function MillProcessReturnView() {
             <div className="rounded-2xl border border-[#E7E0D2] dark:border-white/[0.08] overflow-hidden">
               <table className="w-full text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#FAF8F3] dark:bg-[#0B0F1A] border-b border-[#E7E0D2] dark:border-white/[0.08] text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                  <tr className="bg-[#FEFAEE] dark:bg-[#080B11] border-b border-[#F5E6BE] dark:border-white/[0.08] text-[11px] font-bold text-[#6A4D1D] dark:text-[#E8C16D]">
                     <th className="py-2.5 px-4 text-left">Party Name / Invoice No.</th>
                     <th className="py-2.5 px-4 text-center w-20">Edit</th>
                     <th className="py-2.5 px-4 text-center w-20">View</th>

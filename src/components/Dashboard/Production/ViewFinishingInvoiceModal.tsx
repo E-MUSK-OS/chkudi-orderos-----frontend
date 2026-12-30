@@ -360,7 +360,7 @@ export default function ViewFinishingInvoiceModal({ id }: { id: string }) {
             <div className="py-5">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-100 text-slate-700 font-bold border-y border-slate-200">
+                  <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-y border-slate-200">
                     <th className="py-2 px-3">Sr.</th>
                     <th className="py-2 px-3">Product &amp; Lot.</th>
                     <th className="py-2 px-3">Process Name.</th>

@@ -309,7 +309,7 @@ export default function ViewInHouseJobWorkOrderPage({ id }: { id: string }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs border border-slate-200">
                   <thead>
-                    <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                    <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-b border-slate-200">
                       <th className="w-12 py-2 px-3 text-center border-r border-slate-200">Sr.</th>
                       <th className="py-2 px-3 border-r border-slate-200">Design SKU.</th>
                       <th className="w-24 py-2 px-3 border-r border-slate-200">Color.</th>
@@ -360,7 +360,7 @@ export default function ViewInHouseJobWorkOrderPage({ id }: { id: string }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs border border-slate-200">
                   <thead>
-                    <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                    <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-b border-slate-200">
                       <th className="py-2 px-3 border-r border-slate-200">Design SKU.</th>
                       <th className="py-2 px-3 border-r border-slate-200">Material SKU.</th>
                       <th className="w-24 py-2 px-3 border-r border-slate-200">Color.</th>
@@ -403,7 +403,7 @@ export default function ViewInHouseJobWorkOrderPage({ id }: { id: string }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs border border-slate-200">
                   <thead>
-                    <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                    <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-b border-slate-200">
                       <th className="py-2 px-3 border-r border-slate-200">Material SKU.</th>
                       <th className="w-36 py-2 px-3 text-right border-r border-slate-200">Required Qty.</th>
                       <th className="w-36 py-2 px-3 text-right">Issue Qty.</th>

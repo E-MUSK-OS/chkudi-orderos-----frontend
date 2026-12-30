@@ -273,7 +273,7 @@ export default function ViewFinishingBundleIssueModal({ id }: { id: string }) {
                 <div className="border border-slate-200 rounded-lg overflow-hidden">
                   <table className="w-full text-center border-collapse">
                     <thead>
-                      <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                      <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-b border-slate-200">
                         <th className="py-1.5 px-2">Size</th>
                         {sizeBreakdown.entries.filter(([sz]) => sz !== "Total").map(([sz]) => <th key={sz} className="py-1.5 px-2 border-l border-slate-200">{sz}</th>)}
                         <th className="py-1.5 px-2 border-l border-slate-200">Total</th>
@@ -295,7 +295,7 @@ export default function ViewFinishingBundleIssueModal({ id }: { id: string }) {
             <div className="py-5">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-100 text-slate-700 font-bold border-y border-slate-200">
+                  <tr className="bg-[#FEFAEE] text-[#6A4D1D] font-bold border-y border-slate-200">
                     <th className="py-2 px-3">Product SKU.</th>
                     <th className="py-2 px-3">Process Name.</th>
                     <th className="py-2 px-3 text-right">Issue Qty.</th>
