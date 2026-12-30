@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { socket } from "@/lib/socket";
 import {
   Bell,
   Building2,
@@ -317,6 +318,8 @@ export default function MasterAdminPanel({
       const res = await masterAdminService.impersonate(row.id);
       localStorage.setItem("masterAdminSupportMode", "1");
       setCurrentUserPermissions(res.user);
+      if (socket.connected) socket.disconnect();
+      socket.connect();
       toast.success(`Switched to ${row.fullName} (Support Mode).`);
       router.push("/dashboard");
     } catch (err: any) {

@@ -70,9 +70,17 @@ export default function DashboardLayout({
     }) => {
       setLiveSupportBanner(payload?.active ? { active: true, supportName: payload.supportName } : null);
     };
+    const requestStatus = () => {
+      if (socket.connected) {
+        socket.emit("support:request_status");
+      }
+    };
     socket.on("support:session_status", onSupportStatus);
+    socket.on("connect", requestStatus);
+    requestStatus();
     return () => {
       socket.off("support:session_status", onSupportStatus);
+      socket.off("connect", requestStatus);
     };
   }, [hasMasterBackup]);
 
@@ -83,6 +91,8 @@ export default function DashboardLayout({
       if (res?.user) {
         setCurrentUserPermissions(res.user);
       }
+      if (socket.connected) socket.disconnect();
+      socket.connect();
       router.push("/master-admin");
     } catch {
       localStorage.removeItem("masterAdminSupportMode");

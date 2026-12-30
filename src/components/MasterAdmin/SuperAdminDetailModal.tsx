@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Modal from "@/components/ui/Modal";
 import { masterAdminService } from "@/services/masterAdmin.service";
+import { socket } from "@/lib/socket";
 import {
   getFirstAllowedRoute,
   setCurrentUserPermissions,
@@ -46,6 +47,8 @@ export default function SuperAdminDetailModal({ superAdminId, onClose }: Props) 
       const res = await masterAdminService.impersonate(u.id);
       localStorage.setItem("masterAdminSupportMode", "1");
       setCurrentUserPermissions(res.user);
+      if (socket.connected) socket.disconnect();
+      socket.connect();
       toast.success(`Switched to ${u.fullName} (Support Mode).`);
       onClose();
       router.push(getFirstAllowedRoute(res.user) || "/dashboard");
