@@ -65,6 +65,27 @@ export function mapMyntraApiOrderToUi(
     ? (rawNormalized as Order["status"])
     : "OPEN";
 
+  const rawLines: Record<string, unknown>[] = Array.isArray(item.orderLineIds) && item.orderLineIds.length > 0
+    ? (item.orderLineIds as unknown as Record<string, unknown>[])
+    : Array.isArray(item.rawPayload)
+      ? (item.rawPayload as Record<string, unknown>[])
+      : Array.isArray((item.rawPayload as Record<string, unknown> | undefined)?.orderLineIds)
+        ? ((item.rawPayload as Record<string, unknown>).orderLineIds as Record<string, unknown>[])
+        : Array.isArray((item.rawPayload as Record<string, unknown> | undefined)?.orderLines)
+          ? ((item.rawPayload as Record<string, unknown>).orderLines as Record<string, unknown>[])
+          : [];
+
+  const isFlagTrue = (val: unknown) =>
+    val === true || val === 1 || (typeof val === "string" && ["true", "1", "yes"].includes(val.trim().toLowerCase()));
+
+  const hasLineTagRequired = rawLines.some(
+    (l) =>
+      isFlagTrue(l?.tagloopRequired) ||
+      isFlagTrue(l?.tagLoopRequired) ||
+      isFlagTrue(l?.isTagLoopRequired) ||
+      isFlagTrue(l?.tag_loop_required)
+  );
+
   return {
     id: index + 1,
     orderId: item.sellerOrderId,
@@ -78,7 +99,10 @@ export function mapMyntraApiOrderToUi(
     store: item.warehouse || "",
     status: normalizedStatus === "PICKING" && !item.picklistId && !item.packetId ? "OPEN" : normalizedStatus,
     tagLoopRequired: Boolean(
-      item.tagLoopRequired ?? item.rawPayload?.tagLoopRequired ?? item.rawPayload?.tagloopRequired
+      isFlagTrue(item.tagLoopRequired) ||
+        isFlagTrue((item.rawPayload as Record<string, unknown> | undefined)?.tagLoopRequired) ||
+        isFlagTrue((item.rawPayload as Record<string, unknown> | undefined)?.tagloopRequired) ||
+        hasLineTagRequired
     ),
     picklistId: item.picklistId || null,
     packetId: item.packetId || null,
@@ -88,7 +112,9 @@ export function mapMyntraApiOrderToUi(
       (typeof item.rawPayload?.assignedTag === "string"
         ? item.rawPayload.assignedTag
         : null),
-    orderLineIds: Array.isArray(item.orderLineIds) ? item.orderLineIds : [],
+    orderLineIds: Array.isArray(item.orderLineIds)
+      ? item.orderLineIds
+      : (rawLines as unknown as Order["orderLineIds"]),
     rawPayload:
       item.rawPayload && typeof item.rawPayload === "object"
         ? item.rawPayload

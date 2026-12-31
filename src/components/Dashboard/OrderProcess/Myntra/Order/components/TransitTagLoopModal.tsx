@@ -35,18 +35,57 @@ export default function TransitTagLoopModal({
   const [selectedLoopId, setSelectedLoopId] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const tagRequiredCount = useMemo(
-    () =>
-      selectedOrders.reduce(
-        (sum, o) =>
-          sum +
-          (o.tagLoopRequired === true && !o.assignedTag
-            ? o.orderLineIds?.filter(l => l.tagloopRequired || l.tagLoopRequired || l.isTagLoopRequired).length || o.items || 1
-            : 0),
-        0
-      ),
-    [selectedOrders]
-  );
+  const tagRequiredCount = useMemo(() => {
+    const isTruthyFlag = (val: unknown) => {
+      if (val === true || val === 1) return true;
+      if (typeof val === "string") {
+        const norm = val.trim().toLowerCase();
+        return norm === "true" || norm === "1" || norm === "yes";
+      }
+      return false;
+    };
+
+    const hasRealAssignedTag = (val: unknown) => {
+      const s = String(val ?? "").trim();
+      if (!s) return false;
+      const upper = s.toUpperCase();
+      return upper !== "-" && upper !== "--" && upper !== "N/A" && upper !== "NA" && upper !== "NULL" && upper !== "UNDEFINED";
+    };
+
+    return selectedOrders.reduce((sum, o) => {
+      if (hasRealAssignedTag(o.assignedTag)) return sum;
+      const rawObj =
+        o.rawPayload && typeof o.rawPayload === "object" && !Array.isArray(o.rawPayload)
+          ? (o.rawPayload as Record<string, unknown>)
+          : undefined;
+      const linesToCheck: unknown[] =
+        Array.isArray(o.orderLineIds) && o.orderLineIds.length > 0
+          ? o.orderLineIds
+          : Array.isArray(o.rawPayload)
+            ? o.rawPayload
+            : Array.isArray(rawObj?.orderLineIds)
+              ? (rawObj.orderLineIds as unknown[])
+              : Array.isArray(rawObj?.orderLines)
+                ? (rawObj.orderLines as unknown[])
+                : [];
+      const taggedLinesCount = linesToCheck.filter((l) => {
+        const line = (l && typeof l === "object" ? l : {}) as Record<string, unknown>;
+        return (
+          isTruthyFlag(line.tagloopRequired) ||
+          isTruthyFlag(line.tagLoopRequired) ||
+          isTruthyFlag(line.isTagLoopRequired) ||
+          isTruthyFlag(line.tag_loop_required)
+        );
+      }).length;
+      const orderNeedsTag =
+        isTruthyFlag(o.tagLoopRequired) ||
+        isTruthyFlag(rawObj?.tagLoopRequired) ||
+        isTruthyFlag(rawObj?.tagloopRequired) ||
+        taggedLinesCount > 0;
+      if (!orderNeedsTag) return sum;
+      return sum + (taggedLinesCount || o.items || 1);
+    }, 0);
+  }, [selectedOrders]);
 
   useEffect(() => {
     if (!open) {

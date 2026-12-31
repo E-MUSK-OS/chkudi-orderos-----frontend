@@ -41,6 +41,8 @@ import {
   downloadMergedInvoicesPdf,
   downloadMergedLabelsPdf,
 } from "./utils/myntraDocumentPdf";
+import { productService } from "@/components/Dashboard/Products/ManageProducts/services/product.service";
+import { getMarketplaceAccounts } from "@/services/marketplaceAccount/marketplaceAccount.service";
 
 const getDateRangeBounds = (range: { from?: Date; to?: Date }) => {
   const fromStart = range.from
@@ -891,14 +893,73 @@ const Order = () => {
     toast.success(`Downloaded ${targetOrders.length} order(s) with all details.`);
   };
 
+  const productDescMapRef = useRef<Map<string, string> | null>(null);
+  const myntraAccountNameRef = useRef<string | null>(null);
+
+  const getMyntraAccountName = async (): Promise<string> => {
+    if (myntraAccountNameRef.current !== null) return myntraAccountNameRef.current;
+    try {
+      const res = await getMarketplaceAccounts();
+      const accounts = Array.isArray(res?.data) ? res.data : [];
+      const myntraAcc = accounts.find((a) =>
+        String(a?.marketplace?.marketplaceName || a?.marketplace?.marketplaceCode || "")
+          .toUpperCase()
+          .includes("MYNTRA")
+      );
+      const accName = String(
+        myntraAcc?.displayName || myntraAcc?.sellerName || myntraAcc?.sellerCode || ""
+      ).trim();
+      myntraAccountNameRef.current = accName || "MYNT";
+      return myntraAccountNameRef.current;
+    } catch {
+      return "MYNT";
+    }
+  };
+
+  const getProductDescriptionMap = async (): Promise<Map<string, string>> => {
+    if (productDescMapRef.current) return productDescMapRef.current;
+    const map = new Map<string, string>();
+    try {
+      const token =
+        typeof window !== "undefined" ? localStorage.getItem("accessToken") ?? "" : "";
+      const res = await productService.getAll(token);
+      const products = Array.isArray(res?.data) ? res.data : [];
+      const addKey = (k: unknown, desc: string) => {
+        const key = String(k ?? "").trim().toUpperCase();
+        if (key && desc && !map.has(key)) map.set(key, desc);
+      };
+      for (const p of products) {
+        const desc = String(p.description || p.productName || "").trim();
+        if (!desc) continue;
+        addKey(p.myntraSku, desc);
+        addKey(p.sku, desc);
+        addKey(p.masterSku, desc);
+        const variants = Array.isArray(p.variants) ? p.variants : [];
+        for (const v of variants) {
+          addKey(v.myntraSku, desc);
+          addKey(v.variantSku, desc);
+        }
+      }
+      productDescMapRef.current = map;
+    } catch {
+      // Fall back to order-level description fields if products fail to load
+    }
+    return map;
+  };
+
   const handleRowPicklistPdf = async (groupOrders: OrderType[]) => {
     if (groupOrders.length === 0) return;
-    downloadMyntraRowPicklistPDF(groupOrders);
+    const [descMap, accountName] = await Promise.all([
+      getProductDescriptionMap(),
+      getMyntraAccountName(),
+    ]);
+    downloadMyntraRowPicklistPDF(groupOrders, descMap, accountName);
     toast.success("Downloaded Picklist PDF.");
   };
 
   const handleRowPicklistCsv = async (groupOrders: OrderType[]) => {
     if (groupOrders.length === 0) return;
+    const descMap = await getProductDescriptionMap();
     const esc = (v: unknown) => {
       const s = String(v ?? "");
       return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -912,7 +973,7 @@ const Order = () => {
       "expiryDates",
     ];
 
-    const rows = extractPicklistLineRows(groupOrders).map((r) => [
+    const rows = extractPicklistLineRows(groupOrders, descMap).map((r) => [
       r.binBarcode,
       r.myntraSkuCode,
       r.sellerSkuCode,

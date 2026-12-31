@@ -35,7 +35,7 @@ const PicklistOrdersModal = ({ picklist, onClose }: PicklistOrdersModalProps) =>
           : undefined
       }
       icon={<Layers className="h-5 w-5" />}
-      size="lg"
+      size="xl"
       footer={
         <div className="flex items-center justify-end">
           <Button type="button" variant="outline" onClick={onClose}>

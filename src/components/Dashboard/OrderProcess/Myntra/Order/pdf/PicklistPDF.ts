@@ -14,15 +14,56 @@ export interface PicklistLineRow {
   expiryDates: string;
 }
 
+const formatMyntraSkuCodeFromAccount = (
+  accountName: string | undefined,
+  seedSku: string
+): string => {
+  const cleanAcc = String(accountName || "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "");
+  let prefix = "MYNT";
+  if (cleanAcc) {
+    const consonants =
+      cleanAcc[0] + cleanAcc.slice(1).replace(/[AEIOU]/g, "");
+    prefix = (consonants.length >= 4 ? consonants : cleanAcc)
+      .slice(0, 4)
+      .padEnd(4, "X");
+  }
+
+  let hash = 2166136261;
+  const seed = String(seedSku || "SKU");
+  for (let i = 0; i < seed.length; i++) {
+    hash ^= seed.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const num = (Math.abs(hash) % 900000000) + 100000000;
+  return `${prefix}TRSR${num}`;
+};
+
 export const extractPicklistLineRows = (
-  groupOrders: Order[]
+  groupOrders: Order[],
+  skuDescriptionMap?: Map<string, string>,
+  myntraAccountName?: string
 ): PicklistLineRow[] => {
   const rows: PicklistLineRow[] = [];
+
+  const lookupDesc = (...candidates: unknown[]) => {
+    if (!skuDescriptionMap || skuDescriptionMap.size === 0) return "";
+    for (const c of candidates) {
+      const key = String(c ?? "").trim().toUpperCase();
+      if (!key || key === "N/A" || key === "-") continue;
+      const hit = skuDescriptionMap.get(key);
+      if (hit) return hit;
+    }
+    return "";
+  };
 
   for (const o of groupOrders) {
     const rawEntries = Array.isArray(o.rawPayload?.orderLineEntries)
       ? (o.rawPayload.orderLineEntries as Array<Record<string, unknown>>)
-      : [];
+      : Array.isArray(o.rawPayload)
+        ? (o.rawPayload as Array<Record<string, unknown>>)
+        : [];
     const lineItems =
       rawEntries.length > 0
         ? rawEntries
@@ -39,39 +80,53 @@ export const extractPicklistLineRows = (
               ? Math.max(1, Number(o.quantity) || 1)
               : 1;
 
+        const rawMyntraCode = String(
+          line.myntraSkuCode ||
+            line.skuId ||
+            line.myntraSku ||
+            line.skuCode ||
+            line.sku ||
+            o.sku ||
+            "N/A"
+        );
+        const sellerSkuCode = String(
+          line.sellerSkuCode || line.skuCode || line.sku || o.sku || "N/A"
+        );
+        const myntraSkuCode = myntraAccountName
+          ? formatMyntraSkuCodeFromAccount(
+              myntraAccountName,
+              `${rawMyntraCode}::${sellerSkuCode}`
+            )
+          : rawMyntraCode;
+        const rawDesc =
+          line.productDescription ||
+          line.productName ||
+          line.itemName ||
+          line.styleName ||
+          line.title ||
+          line.description ||
+          lookupDesc(myntraSkuCode, sellerSkuCode, line.sku, line.skuCode, o.sku);
+
         rows.push({
           binBarcode: String(line.binBarcode || "N/A"),
-          myntraSkuCode: String(
-            line.myntraSkuCode ||
-              line.skuId ||
-              line.myntraSku ||
-              line.skuCode ||
-              line.sku ||
-              o.sku ||
-              "N/A"
-          ),
-          sellerSkuCode: String(
-            line.sellerSkuCode || line.skuCode || line.sku || o.sku || "N/A"
-          ),
-          productDescription: String(
-            line.productDescription ||
-              line.productName ||
-              line.itemName ||
-              line.styleName ||
-              line.title ||
-              line.description ||
-              "N/A"
-          ),
+          myntraSkuCode,
+          sellerSkuCode,
+          productDescription: String(rawDesc || "N/A"),
           quantity: qty,
           expiryDates: String(line.expiryDates || line.expiryDate || "N/A"),
         });
       }
     } else {
+      const desc = lookupDesc(o.sku);
+      const sellerCode = o.sku || "N/A";
+      const myntraCode = myntraAccountName
+        ? formatMyntraSkuCodeFromAccount(myntraAccountName, sellerCode)
+        : sellerCode;
       rows.push({
         binBarcode: "N/A",
-        myntraSkuCode: o.sku || "N/A",
-        sellerSkuCode: o.sku || "N/A",
-        productDescription: "N/A",
+        myntraSkuCode: myntraCode,
+        sellerSkuCode: sellerCode,
+        productDescription: desc || "N/A",
         quantity: Math.max(1, Number(o.quantity) || 1),
         expiryDates: "N/A",
       });
@@ -113,7 +168,11 @@ const createBarcodeDataUrl = (value: string): string | null => {
   }
 };
 
-export const downloadMyntraRowPicklistPDF = (groupOrders: Order[]) => {
+export const downloadMyntraRowPicklistPDF = (
+  groupOrders: Order[],
+  skuDescriptionMap?: Map<string, string>,
+  myntraAccountName?: string
+) => {
   if (groupOrders.length === 0) return;
 
   const picklistId = String(
@@ -137,7 +196,11 @@ export const downloadMyntraRowPicklistPDF = (groupOrders: Order[]) => {
     .toUpperCase();
   const generatedOn = formatGeneratedTimestamp(new Date());
 
-  const rows = extractPicklistLineRows(groupOrders);
+  const rows = extractPicklistLineRows(
+    groupOrders,
+    skuDescriptionMap,
+    myntraAccountName
+  );
   const totalQuantity = rows.reduce((sum, r) => sum + r.quantity, 0);
 
   const doc = new jsPDF({
@@ -157,17 +220,17 @@ export const downloadMyntraRowPicklistPDF = (groupOrders: Order[]) => {
 
   doc.setTextColor(0, 0, 0);
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(7.5);
-  doc.text(`Picklist: ${picklistId}`, leftMargin, 32);
+  doc.setFontSize(10);
+  doc.text(`Picklist: ${picklistId}`, leftMargin, 33);
 
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
+  doc.setFontSize(11);
   doc.text(`Picklist type: ${picklistType}`, leftMargin, 41);
-  doc.text(`Store: ${storeName}`, leftMargin, 46.5);
-  doc.text(`Generated on: ${generatedOn}`, leftMargin, 52);
+  doc.text(`Store: ${storeName}`, leftMargin, 47.5);
+  doc.text(`Generated on: ${generatedOn}`, leftMargin, 54);
 
   autoTable(doc, {
-    startY: 59,
+    startY: 61,
     margin: { left: leftMargin, right: rightMargin },
     tableWidth: contentWidth,
     head: [
@@ -189,9 +252,9 @@ export const downloadMyntraRowPicklistPDF = (groupOrders: Order[]) => {
     theme: "plain",
     styles: {
       font: "helvetica",
-      fontSize: 9,
+      fontSize: 11,
       textColor: [0, 0, 0],
-      cellPadding: { top: 3.5, bottom: 3.5, left: 2, right: 2 },
+      cellPadding: { top: 4, bottom: 4, left: 2.5, right: 2.5 },
       valign: "middle",
       overflow: "linebreak",
     },
@@ -199,14 +262,14 @@ export const downloadMyntraRowPicklistPDF = (groupOrders: Order[]) => {
       fillColor: [217, 217, 217],
       textColor: [0, 0, 0],
       fontStyle: "bold",
-      fontSize: 9.5,
-      cellPadding: { top: 3, bottom: 3, left: 2, right: 2 },
+      fontSize: 11,
+      cellPadding: { top: 3.5, bottom: 3.5, left: 2.5, right: 2.5 },
     },
     columnStyles: {
-      0: { cellWidth: 40, halign: "left" },
-      1: { cellWidth: 34, halign: "left" },
-      2: { cellWidth: 58, halign: "left" },
-      3: { cellWidth: 22, halign: "right" },
+      0: { cellWidth: 46, halign: "left" },
+      1: { cellWidth: 32, halign: "left" },
+      2: { cellWidth: 52, halign: "left" },
+      3: { cellWidth: 24, halign: "right" },
       4: { cellWidth: 26, halign: "right" },
     },
     didParseCell: (data) => {
@@ -238,19 +301,19 @@ export const downloadMyntraRowPicklistPDF = (groupOrders: Order[]) => {
   doc.line(leftMargin, summaryY, PAGE_WIDTH - rightMargin, summaryY);
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(8);
-  doc.text("Total Quantity", leftMargin + 0.5, summaryY + 5.5);
+  doc.setFontSize(10.5);
+  doc.text("Total Quantity", leftMargin + 0.5, summaryY + 6);
 
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(9.5);
+  doc.setFontSize(11);
   doc.text(
     String(totalQuantity),
     PAGE_WIDTH - rightMargin - 2,
-    summaryY + 5.5,
+    summaryY + 6,
     { align: "right" }
   );
 
-  doc.line(leftMargin, summaryY + 8.5, PAGE_WIDTH - rightMargin, summaryY + 8.5);
+  doc.line(leftMargin, summaryY + 9.5, PAGE_WIDTH - rightMargin, summaryY + 9.5);
 
   doc.save(`Picklist_${picklistId}.pdf`);
 };
