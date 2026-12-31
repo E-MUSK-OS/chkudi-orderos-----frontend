@@ -108,7 +108,7 @@ const OrderDetailsModal = ({ order, onClose }: OrderDetailsModalProps) => {
       return "PACKED";
     }
     if (codes.includes("WP") || codes.includes("ACCEPTED")) {
-      return "ACCEPTED";
+      return liveRecord.status || "OPEN";
     }
     if (codes.includes("AP")) {
       return liveRecord.status || "OPEN";

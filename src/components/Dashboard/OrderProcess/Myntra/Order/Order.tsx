@@ -630,24 +630,30 @@ const Order = () => {
     return Boolean(result.isConfirmed);
   };
 
+  const pickingPending = useRef(false);
   const moveToPicking = async () => {
     if (!selectedRows.length) return;
-    const acceptedOrders = orders.filter(
+    const pickingOrders = orders.filter(
       (order) =>
         selectedRows.includes(order.id) &&
         (order.status === "OPEN" || order.status === "PRIORITY")
     );
-    if (acceptedOrders.length === 0) return;
+    if (pickingPending.current || pickingOrders.length === 0) return;
+    if (pickingOrders.some(o => o.onHold || o.packetId)) {
+      toast.error("Deselect held or already packed orders before picking.");
+      return;
+    }
 
     const confirmed = await confirmStageTransition({
       title: "Move to In Picking?",
-      text: `Are you sure you want to accept & dispatch ${acceptedOrders.length} selected order(s) and move them to In Picking?`,
+      text: `Validate ${pickingOrders.length} selected order(s) with Myntra and create picklists?`,
       confirmText: "Yes, Move to Picking",
     });
-    if (!confirmed) return;
+    if (!confirmed || pickingPending.current) return;
 
     try {
-      const ids = acceptedOrders.map((o) => o.orderId);
+      pickingPending.current = true;
+      const ids = pickingOrders.map((o) => o.orderId);
       const statusRes = await myntraOrderService.updateOrdersStatus(
         ids,
         "PICKING"
@@ -655,27 +661,22 @@ const Order = () => {
       const picklistMap = statusRes?.picklistAssignments || {};
       setOrders((prev) =>
         prev.map((order) =>
-          selectedRows.includes(order.id) &&
+          Object.hasOwn(picklistMap, order.orderId) &&
           (order.status === "OPEN" || order.status === "PRIORITY")
-            ? {
-                ...order,
-                status: "PICKING",
-                picklistId:
-                  picklistMap[order.orderId] || order.picklistId || null,
-              }
+            ? { ...order, status: "PICKING", picklistId: picklistMap[order.orderId] }
             : order
         )
       );
       setSelectedRows([]);
-      toast.success(
-        `Accepted & moved ${ids.length} order(s) to In Picking.`
-      );
+      toast.success(`Moved ${Object.keys(picklistMap).length} order(s) to In Picking.`);
+      if (statusRes.failures?.length) {
+        toast.error(statusRes.failures.map(f => `${f.sellerOrderId} - ${f.message}`).join("\n"));
+      }
+      await loadLiveMyntraOrders();
     } catch (err: unknown) {
-      toast.error(
-        err instanceof Error
-          ? err.message
-          : "Failed to accept & move selected orders to In Picking."
-      );
+      toast.error(err instanceof Error ? err.message : "Failed to move orders to In Picking.");
+    } finally {
+      pickingPending.current = false;
     }
   };
 
@@ -933,7 +934,7 @@ const Order = () => {
   };
 
   const handleGeneratePicklist = async () => {
-    const pickingOrders = orders.filter((order) => order.status === "PICKING");
+    const pickingOrders = orders.filter(order => order.status === "PICKING" && order.picklistId && !order.onHold);
     const targetOrders =
       selectedRows.length > 0
         ? pickingOrders.filter((order) => selectedRows.includes(order.id))
@@ -945,10 +946,15 @@ const Order = () => {
     }
 
     try {
-      const { fileName } = await downloadMyntraOrderPicklistExcel(targetOrders);
-      toast.success(
-        `Generated Myntra Picklist (${targetOrders.length} order(s)) → ${fileName}`
-      );
+      const lists = new Map<string, OrderType[]>();
+      for (const order of targetOrders) {
+        if (!order.picklistId) continue;
+        const group = lists.get(order.picklistId) ?? [];
+        group.push(order);
+        lists.set(order.picklistId, group);
+      }
+      for (const group of lists.values()) await downloadMyntraOrderPicklistExcel(group);
+      toast.success(`Downloaded ${lists.size} Myntra picklist(s).`);
     } catch {
       toast.error("Failed to generate Myntra Picklist.");
     }
@@ -963,6 +969,10 @@ const Order = () => {
 
     if (targetOrders.length === 0) return;
 
+    if (targetOrders.some(o => o.onHold || !o.picklistId)) {
+      toast.error("Only released orders with a picklist can be dispatched.");
+      return;
+    }
     setPendingTransitOrders(targetOrders);
     setIsTransitModalOpen(true);
   };

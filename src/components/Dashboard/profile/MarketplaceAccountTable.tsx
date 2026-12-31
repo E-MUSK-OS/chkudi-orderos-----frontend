@@ -122,7 +122,12 @@ export default function MarketplaceAccountTable({
                 </td>
 
                 <td className="px-5 py-3.5 text-left">
-                  {account.connectionStatus === "CONNECTED" ? (
+                  {account.marketplace.marketplaceCode === "SNAPDEAL" && account.connectionStatus !== "NOT_CONNECTED" ? (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button variant="secondary" fullWidth={false} size="sm" onClick={() => onConnect(account)}>Manage</Button>
+                      <span className="text-xs">{account.connectionStatus === "CONNECTED" ? "Connected" : "Check access"}</span>
+                    </div>
+                  ) : account.connectionStatus === "CONNECTED" ? (
                     <Button
                       variant="secondary"
                       fullWidth={false}

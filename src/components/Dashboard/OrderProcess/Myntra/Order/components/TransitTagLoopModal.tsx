@@ -40,8 +40,8 @@ export default function TransitTagLoopModal({
       selectedOrders.reduce(
         (sum, o) =>
           sum +
-          (o.tagLoopRequired === true
-            ? Math.max(1, Math.floor(Number(o.quantity) || 1))
+          (o.tagLoopRequired === true && !o.assignedTag
+            ? o.orderLineIds?.filter(l => l.tagloopRequired || l.tagLoopRequired || l.isTagLoopRequired).length || o.items || 1
             : 0),
         0
       ),
@@ -131,10 +131,12 @@ export default function TransitTagLoopModal({
         ids,
         effectiveLoopId
       );
-      toast.success(
-        `Dispatched & shipped ${ids.length} order(s) to In Transit.`
-      );
-      onConfirmed(ids, rtdRes.processedOrders || []);
+      const completed = rtdRes.processedOrders.map(o => o.sellerOrderId);
+      toast.success(`Marked ${completed.length} order(s) ready to ship.`);
+      if (rtdRes.failures?.length) {
+        toast.error(rtdRes.failures.map(f => `${f.sellerOrderId} - ${f.message}`).join("\n"));
+      }
+      onConfirmed(completed, rtdRes.processedOrders);
       onClose();
     } catch (err: unknown) {
       toast.error(

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
 
@@ -21,6 +21,21 @@ import DeleteConfirmModal from "./DeleteConfirmModal";
 import MarketplaceConnectionModal from "./marketplaceConnection/MarketplaceConnectionModal";
 
 export default function MarketplaceAccounts() {
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const outcome = url.searchParams.get("snapdeal");
+    if (!outcome) return;
+    url.searchParams.delete("snapdeal");
+    window.history.replaceState(window.history.state, "", url);
+    document.getElementById("marketplace-accounts")?.scrollIntoView();
+    if (outcome === "verified") toast.success("Snapdeal authorization complete. Check the seller row for status.");
+    else if (outcome === "mismatch") toast.error("The authorized seller email did not match.");
+    else if (outcome === "denied") toast.error("Snapdeal denied access. Check partner credentials and consent.");
+    else if (outcome === "duplicate") toast.error("This Snapdeal seller is already connected.");
+    else if (outcome === "session") toast.error("Sign in again and restart Snapdeal authorization.");
+    else toast.error("Snapdeal authorization failed or expired. Please try again.");
+  }, []);
+
   const {
     marketplaces,
     accounts,
@@ -151,7 +166,7 @@ export default function MarketplaceAccounts() {
 
   return (
     <>
-      <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] bg-white p-5 sm:p-6 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
+      <section id="marketplace-accounts" className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] bg-white p-5 sm:p-6 shadow-sm dark:border-white/[0.08] dark:bg-[#0F1626]">
         {/* Header */}
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

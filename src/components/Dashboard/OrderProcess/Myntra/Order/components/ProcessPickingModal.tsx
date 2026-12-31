@@ -158,15 +158,11 @@ export default function ProcessPickingModal({
       setIsProcessing(true);
       const ids = selectedOrders.map((o) => o.orderId);
       const effectiveLoopId = tagRequiredCount > 0 ? selectedLoopId || null : null;
-      await myntraOrderService.updateOrdersStatus(ids, "PICKING");
       const res = await myntraOrderService.processPicking(ids, effectiveLoopId);
-      setProcessedResults(res.processedOrders || []);
-      onProcessed(ids, res.processedOrders || []);
-      toast.success(
-        `Accepted & moved ${res.processedCount} order(s) to In Picking${
-          effectiveLoopId ? " with TagLoop assigned" : ""
-        }.`
-      );
+      setProcessedResults(res.processedOrders);
+      onProcessed(res.processedOrders.map(o => o.sellerOrderId), res.processedOrders);
+      toast.success(`Marked ${res.processedCount} order(s) ready to ship.`);
+      if (res.failures?.length) toast.error(res.failures.map(f => f.message).join("\n"));
     } catch (err: unknown) {
       const msg =
         err instanceof Error ? err.message : "Failed to process picking orders.";

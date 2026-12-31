@@ -519,7 +519,7 @@ export async function downloadMyntraOrderPicklistExcel(targetOrders: Order[]) {
 
     if (groupOrders.length === 0) continue;
 
-    const aggregatedMap: Record<string, { myntraSku: string; qty: number }> = {};
+    const aggregatedMap: Record<string, { myntraSku: string; qty: number }> = Object.create(null);
 
     for (const order of groupOrders) {
       const rawParts = String(order.sku || "")
@@ -537,12 +537,14 @@ export async function downloadMyntraOrderPicklistExcel(targetOrders: Order[]) {
           aggregatedMap[key].qty += qty;
         }
       } else {
-        for (const skuVal of rawParts) {
+        for (const [index, skuVal] of rawParts.entries()) {
+          const line = order.orderLineIds?.[index];
+          const units = Math.max(1, Number(line?.quantity ?? line?.qty) || 1);
           const key = skuVal.toLowerCase();
           if (!aggregatedMap[key]) {
-            aggregatedMap[key] = { myntraSku: skuVal, qty: 1 };
+            aggregatedMap[key] = { myntraSku: skuVal, qty: units };
           } else {
-            aggregatedMap[key].qty += 1;
+            aggregatedMap[key].qty += units;
           }
         }
       }
@@ -601,7 +603,7 @@ export async function downloadMyntraOrderPicklistExcel(targetOrders: Order[]) {
 
   const workbook = new ExcelJS.Workbook();
   const now = new Date();
-  const picklistNo = `PL${Date.now()}`;
+  const picklistNo = targetOrders[0].picklistId;
 
   workbook.views = [
     {

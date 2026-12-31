@@ -1509,6 +1509,12 @@ export const navItems: NavItem[] = [
         isCore: true,
       },
       {
+        label: "Snapdeal",
+        icon: Store,
+        href: "/dashboard/settings/snapdeal",
+        isCore: true,
+      },
+      {
         label: "Myntra SP-API",
         icon: Store,
         href: "/dashboard/settings/myntra",
@@ -1549,6 +1555,15 @@ export const standalonePages: SearchPageItem[] = [
     icon: PlusCircle,
     defaultTimeAgo: "Just now",
     keywords: ["create bank voucher", "new bank voucher", "bank voucher", "payment", "receipt"],
+  },
+  {
+    id: "snapdeal-integration",
+    defaultTimeAgo: "",
+    title: "Snapdeal seller accounts",
+    path: "Settings > Snapdeal",
+    href: "/dashboard/settings/snapdeal",
+    icon: Store,
+    keywords: ["snapdeal", "marketplace", "connect seller", "inventory", "pricing", "sync history"],
   },
   {
     id: "amazon-integration",

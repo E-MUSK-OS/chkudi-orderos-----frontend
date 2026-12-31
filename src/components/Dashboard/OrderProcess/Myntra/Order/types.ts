@@ -2,8 +2,13 @@ export interface MyntraOrderLineEntry {
   orderLineId?: string | number;
   id?: string | number;
   skuCode?: string;
+  quantity?: number;
+  qty?: number;
   sku?: string;
   status_code?: string;
+  tagloopRequired?: boolean;
+  tagLoopRequired?: boolean;
+  isTagLoopRequired?: boolean;
   warehouse?: string;
 }
 

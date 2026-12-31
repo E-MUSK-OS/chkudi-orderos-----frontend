@@ -1,6 +1,8 @@
 import { api } from "@/services/api";
 import type { MyntraOrderLineEntry, Order } from "../types";
 
+type OrderFailure = { sellerOrderId: string; message: string };
+
 export interface MyntraOrderApiRecord {
   id: string;
   userId: string;
@@ -73,10 +75,10 @@ export function mapMyntraApiOrderToUi(
     items: item.itemsCount || 1,
     quantity: item.quantity || 1,
     processStartTime: formattedProcessStart,
-    store: item.warehouse || "WH1",
-    status: normalizedStatus,
+    store: item.warehouse || "",
+    status: normalizedStatus === "PICKING" && !item.picklistId && !item.packetId ? "OPEN" : normalizedStatus,
     tagLoopRequired: Boolean(
-      item.tagLoopRequired ?? item.rawPayload?.tagLoopRequired
+      item.tagLoopRequired ?? item.rawPayload?.tagLoopRequired ?? item.rawPayload?.tagloopRequired
     ),
     picklistId: item.picklistId || null,
     packetId: item.packetId || null,
@@ -176,6 +178,7 @@ export const myntraOrderService = {
     updatedCount: number;
     status: string;
     picklistAssignments?: Record<string, string>;
+    failures?: OrderFailure[];
   }> {
     const res = await api.patch<{
       success: boolean;
@@ -183,6 +186,7 @@ export const myntraOrderService = {
         updatedCount: number;
         status: string;
         picklistAssignments?: Record<string, string>;
+        failures?: OrderFailure[];
       };
     }>(
       "/myntra-orders/status",
@@ -217,12 +221,14 @@ export const myntraOrderService = {
     } | null
   ): Promise<{
     processedCount: number;
+    failures?: OrderFailure[];
     processedOrders: ProcessedPickingOrderResult[];
   }> {
     const res = await api.post<{
       success: boolean;
       data: {
         processedCount: number;
+        failures?: OrderFailure[];
         processedOrders: ProcessedPickingOrderResult[];
       };
     }>(

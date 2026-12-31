@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import type { MarketplaceAccount } from "@/services/marketplaceAccount/marketplaceAccount.types";
 import { disconnectMarketplace } from "@/services/marketplaceAccount/marketplaceAccount.service";
 
+import SnapdealForm from "./SnapdealForm";
 import MarketplaceFormRenderer from "./MarketplaceFormRenderer";
 import { MARKETPLACE_LOGOS } from "@/constants/marketplaces";
 
@@ -31,6 +32,7 @@ export default function MarketplaceConnectionModal({
     return null;
   }
 
+  const isSnapdeal = account.marketplace.marketplaceCode === "SNAPDEAL";
   const isAmazon = account.marketplace.marketplaceCode === "AMAZON";
   const isMyntra = account.marketplace.marketplaceCode === "MYNTRA";
   const isConnected = account.connectionStatus === "CONNECTED" || (!isAmazon && !!account.connection);
@@ -68,9 +70,9 @@ export default function MarketplaceConnectionModal({
       open={open}
       onClose={onClose}
       size="xl"
-      title={`Connect ${account.marketplace.marketplaceName}`}
-      description={isAmazon ? "Private Amazon India seller setup" : "Configure your marketplace credentials to enable order synchronization."}
-      footer={
+      title={`${isSnapdeal && account.connectionStatus !== "NOT_CONNECTED" ? "Manage" : "Connect"} ${account.marketplace.marketplaceName}`}
+      description={isSnapdeal ? "Manage authorization for this Snapdeal seller." : isAmazon ? "Private Amazon India seller setup" : "Configure your marketplace credentials to enable order synchronization."}
+      footer={isSnapdeal ? null :
         <div className="flex justify-end gap-3">
           <Button
             variant="outline"
@@ -139,13 +141,15 @@ export default function MarketplaceConnectionModal({
         </div>
 
         {/* Dynamic Marketplace Form */}
-        <MarketplaceFormRenderer
+        {isSnapdeal ? (
+          open && <SnapdealForm key={account.id} account={account} onSuccess={onSuccess} onClose={onClose} />
+        ) : <MarketplaceFormRenderer
           account={account}
           connecting={connecting}
           setConnecting={setConnecting}
           onSuccess={onSuccess}
           onClose={onClose}
-        />
+        />}
       </div>
     </Modal>
   );
