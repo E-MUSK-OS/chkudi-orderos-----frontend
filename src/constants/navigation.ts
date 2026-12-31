@@ -1175,6 +1175,24 @@ export const navItems: NavItem[] = [
             defaultTimeAgo: "Just now",
             keywords: ["report", "production", "department status", "cutting", "pre stitching", "stitching", "finishing"],
           },
+          {
+            label: "Barcode List",
+            href: "/dashboard/report/production/barcode-list",
+            defaultTimeAgo: "Just now",
+            keywords: ["report", "production", "barcode list", "bundle barcode", "product barcode", "missing barcode"],
+          },
+          {
+            label: "Lot Report",
+            href: "/dashboard/report/production/lot-report",
+            defaultTimeAgo: "Just now",
+            keywords: ["report", "production", "lot report", "cutting", "stitching", "finishing", "stock in"],
+          },
+          {
+            label: "Production Report",
+            href: "/dashboard/report/production/production-report",
+            defaultTimeAgo: "Just now",
+            keywords: ["report", "production", "production report", "category", "master sku", "lot", "size"],
+          },
         ],
       },
       {
