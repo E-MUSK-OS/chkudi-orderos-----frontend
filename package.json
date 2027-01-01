@@ -20,6 +20,7 @@
     "@types/jsbarcode": "^3.11.4",
     "@types/pdf-parse": "^1.1.5",
     "@types/qrcode.react": "^1.0.5",
+    "@xyflow/react": "^13.1.0",
     "@zxing/browser": "^0.2.1",
     "@zxing/library": "^0.23.0",
     "axios": "^1.18.1",

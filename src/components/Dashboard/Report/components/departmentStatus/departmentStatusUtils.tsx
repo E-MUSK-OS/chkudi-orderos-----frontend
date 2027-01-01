@@ -167,7 +167,7 @@ export function appendDepartmentSheet(wb: ExcelJS.Workbook, dept: DepartmentBuck
         "Short Qty",
         "Pending Qty",
         `Ready for ${nextDept}`,
-        `Issued In ${nextDept}`,
+        dept.name === "Finishing" ? "Stock In" : `Issued In ${nextDept}`,
       ];
 
   const headerRow = ws.addRow(headers);

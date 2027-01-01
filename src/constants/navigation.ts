@@ -1138,6 +1138,34 @@ export const navItems: NavItem[] = [
     icon: BarChart3,
     children: [
       {
+        label: "Inventory",
+        children: [
+          {
+            label: "Material Stock",
+            children: [
+              {
+                label: "Fresh",
+                href: "/dashboard/report/inventory/material-stock/fresh",
+                defaultTimeAgo: "Just now",
+                keywords: ["report", "inventory", "material stock", "fresh"],
+              },
+              {
+                label: "Remnant",
+                href: "/dashboard/report/inventory/material-stock/remnant",
+                defaultTimeAgo: "Just now",
+                keywords: ["report", "inventory", "material stock", "remnant"],
+              },
+              {
+                label: "Party",
+                href: "/dashboard/report/inventory/material-stock/party",
+                defaultTimeAgo: "Just now",
+                keywords: ["report", "inventory", "material stock", "party"],
+              },
+            ],
+          },
+        ],
+      },
+      {
         label: "Production",
         children: [
           {
@@ -1182,6 +1210,12 @@ export const navItems: NavItem[] = [
             keywords: ["report", "production", "barcode list", "bundle barcode", "product barcode", "missing barcode"],
           },
           {
+            label: "Production History",
+            href: "/dashboard/report/production/production-history",
+            defaultTimeAgo: "Just now",
+            keywords: ["report", "production", "production history", "barcode", "canvas", "timeline", "bundle"],
+          },
+          {
             label: "Lot Report",
             href: "/dashboard/report/production/lot-report",
             defaultTimeAgo: "Just now",
@@ -1192,6 +1226,18 @@ export const navItems: NavItem[] = [
             href: "/dashboard/report/production/production-report",
             defaultTimeAgo: "Just now",
             keywords: ["report", "production", "production report", "category", "master sku", "lot", "size"],
+          },
+          {
+            label: "Lot Life Cycle",
+            href: "/dashboard/report/production/lot-life-cycle",
+            defaultTimeAgo: "Just now",
+            keywords: ["report", "production", "lot life cycle", "cutting", "layering", "bundling", "stitching", "finishing"],
+          },
+          {
+            label: "Cutting Balance Fabrics",
+            href: "/dashboard/report/production/cutting-balance-fabrics",
+            defaultTimeAgo: "Just now",
+            keywords: ["report", "production", "cutting", "balance", "fabrics", "material", "lot"],
           },
         ],
       },

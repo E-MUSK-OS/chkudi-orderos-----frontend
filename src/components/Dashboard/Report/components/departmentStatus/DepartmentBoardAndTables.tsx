@@ -286,7 +286,9 @@ export function StageTable({ deptName, items }: { deptName: string; items: Depar
           <th className="py-2.5 px-3 text-right">Short Qty.</th>
           <th className="py-2.5 px-3 text-right">Pending Qty.</th>
           <th className="py-2.5 px-3 text-right">Ready for {nextDept}.</th>
-          <th className="py-2.5 px-3 text-right">Issued In {nextDept}.</th>
+          <th className="py-2.5 px-3 text-right">
+            {nextDept === "Stock-In" ? "Stock In." : `Issued In ${nextDept}.`}
+          </th>
         </tr>
       </thead>
       <tbody className="divide-y divide-[#E7E0D2]/60 dark:divide-white/[0.05]">
