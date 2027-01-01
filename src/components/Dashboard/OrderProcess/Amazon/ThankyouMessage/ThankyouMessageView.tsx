@@ -195,6 +195,7 @@ export default function ThankyouMessageView() {
     initialCache?.rows ?? []
   );
   const prefetchedHistoryRef = useRef<Promise<GetBatchHistoryResponse> | null>(null);
+  const fetchAbortRef = useRef<AbortController | null>(null);
   const latestAuthRef = useRef<{
     msaUser: MarketingSaasUser | null;
     waUser: WhatsAppMessagingUser | null;
@@ -217,9 +218,11 @@ export default function ThankyouMessageView() {
   // UI-only row selection for Send Message
   const [selectedRowIds, setSelectedRowIds] = useState<Set<string>>(new Set());
 
-  // Pagination
+  // Pagination (table view + date-wise overview cards)
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
+  const [overviewPage, setOverviewPage] = useState(1);
+  const [overviewLimit, setOverviewLimit] = useState(12);
 
   // Sync Marketing SaaS & WhatsApp Messaging connection state across tabs/modules
   useEffect(() => {
@@ -344,6 +347,10 @@ export default function ThankyouMessageView() {
       }
     ) => {
       const silent = Boolean(options?.silent);
+      fetchAbortRef.current?.abort();
+      const abortController = new AbortController();
+      fetchAbortRef.current = abortController;
+
       try {
         if (!silent) {
           setIsLoadingData(true);
@@ -359,155 +366,177 @@ export default function ThankyouMessageView() {
               count: 0,
             }));
 
-        const [historyRes, saasOrders] = await Promise.all([
-          historyPromise,
-          marketingSaasService.fetchMyOrders(
-            user.role === "ADMIN" ? user.id : undefined
-          ),
-        ]);
+        let cachedBatchList: AmazonBatchHistoryItem[] | null = null;
+        let cachedMaps: {
+          batchMetaMap: Map<string, { batchId: string; batchLabel: string; batchDate: string; batchSortOrder: number }>;
+          orderToBatchMap: Map<string, { batchId: string; batchLabel: string; batchDate: string; batchSortOrder: number }>;
+          orderToAsinMap: Map<string, string>;
+          skuToAsinMap: Map<string, string>;
+        } | null = null;
 
-        const batchList = Array.isArray(historyRes?.data) ? historyRes.data : [];
-        setBatches(batchList);
+        const ensureBatchMaps = async () => {
+          if (cachedMaps && cachedBatchList) return { batchList: cachedBatchList, ...cachedMaps };
+          const historyRes = await historyPromise;
+          const batchList = Array.isArray(historyRes?.data) ? historyRes.data : [];
+          setBatches(batchList);
 
-        const batchMetaMap = new Map<
-          string,
-          {
-            batchId: string;
-            batchLabel: string;
-            batchDate: string;
-            batchSortOrder: number;
-          }
-        >();
+          const batchMetaMap = new Map<string, { batchId: string; batchLabel: string; batchDate: string; batchSortOrder: number }>();
+          const orderToBatchMap = new Map<string, { batchId: string; batchLabel: string; batchDate: string; batchSortOrder: number }>();
+          const orderToAsinMap = new Map<string, string>();
+          const skuToAsinMap = new Map<string, string>();
 
-        const orderToBatchMap = new Map<
-          string,
-          {
-            batchId: string;
-            batchLabel: string;
-            batchDate: string;
-            batchSortOrder: number;
-          }
-        >();
+          batchList.forEach((b, idx) => {
+            const batchLabel =
+              b.batchNumber ||
+              b.pdfFileName?.replace(/\.pdf$/i, "") ||
+              `Batch ${idx + 1}`;
+            const batchDate = b.batchDate || b.createdAt;
+            const meta = {
+              batchId: b.id,
+              batchLabel,
+              batchDate,
+              batchSortOrder: idx,
+            };
+            batchMetaMap.set(b.id, meta);
 
-        const orderToAsinMap = new Map<string, string>();
-        const skuToAsinMap = new Map<string, string>();
-
-        batchList.forEach((b, idx) => {
-          const batchLabel =
-            b.batchNumber ||
-            b.pdfFileName?.replace(/\.pdf$/i, "") ||
-            `Batch ${idx + 1}`;
-          const batchDate = b.batchDate || b.createdAt;
-          const meta = {
-            batchId: b.id,
-            batchLabel,
-            batchDate,
-            batchSortOrder: idx,
-          };
-          batchMetaMap.set(b.id, meta);
-
-          if (b.results && Array.isArray(b.results)) {
-            b.results.forEach((item) => {
-            const ordKey = normalizeOrderId(item.orderNumber);
-            const awbKey = normalizeOrderId(item.awb);
-            if (ordKey && !orderToBatchMap.has(ordKey)) {
-              orderToBatchMap.set(ordKey, meta);
-            }
-            if (awbKey && !orderToBatchMap.has(awbKey)) {
-              orderToBatchMap.set(awbKey, meta);
-            }
-            const itemAsin = String(item.asin || item.items?.[0]?.asin || "").trim();
-            const itemSku = normalizeOrderId(item.sellerSku || item.items?.[0]?.sku);
-            if (itemAsin) {
-              if (ordKey && !orderToAsinMap.has(ordKey)) {
-                orderToAsinMap.set(ordKey, itemAsin);
-              }
-              if (awbKey && !orderToAsinMap.has(awbKey)) {
-                orderToAsinMap.set(awbKey, itemAsin);
-              }
-              if (itemSku && !skuToAsinMap.has(itemSku)) {
-                skuToAsinMap.set(itemSku, itemAsin);
-              }
+            if (b.results && Array.isArray(b.results)) {
+              b.results.forEach((item) => {
+                const ordKey = normalizeOrderId(item.orderNumber);
+                const awbKey = normalizeOrderId(item.awb);
+                if (ordKey && !orderToBatchMap.has(ordKey)) {
+                  orderToBatchMap.set(ordKey, meta);
+                }
+                if (awbKey && !orderToBatchMap.has(awbKey)) {
+                  orderToBatchMap.set(awbKey, meta);
+                }
+                const itemAsin = String(item.asin || item.items?.[0]?.asin || "").trim();
+                const itemSku = normalizeOrderId(item.sellerSku || item.items?.[0]?.sku);
+                if (itemAsin) {
+                  if (ordKey && !orderToAsinMap.has(ordKey)) {
+                    orderToAsinMap.set(ordKey, itemAsin);
+                  }
+                  if (awbKey && !orderToAsinMap.has(awbKey)) {
+                    orderToAsinMap.set(awbKey, itemAsin);
+                  }
+                  if (itemSku && !skuToAsinMap.has(itemSku)) {
+                    skuToAsinMap.set(itemSku, itemAsin);
+                  }
+                }
+              });
             }
           });
-        }
-      });
 
-      const enriched: BatchEnrichedSaasRow[] = (saasOrders || []).map((ord) => {
-        const resolvedAsin =
-          (ord.asin && String(ord.asin).trim()) ||
-          orderToAsinMap.get(normalizeOrderId(ord.orderId)) ||
-          skuToAsinMap.get(normalizeOrderId(ord.sku)) ||
-          null;
+          cachedBatchList = batchList;
+          cachedMaps = { batchMetaMap, orderToBatchMap, orderToAsinMap, skuToAsinMap };
+          return { batchList, ...cachedMaps };
+        };
 
-        if (ord.batchId) {
-          const directMeta = batchMetaMap.get(ord.batchId);
-          if (directMeta) {
+        const enrichOrders = (
+          saasOrders: MarketingSaasOrderRecord[],
+          maps: Awaited<ReturnType<typeof ensureBatchMaps>>
+        ) => {
+          const { batchList, batchMetaMap, orderToBatchMap, orderToAsinMap, skuToAsinMap } = maps;
+          const enriched: BatchEnrichedSaasRow[] = (saasOrders || []).map((ord) => {
+            const resolvedAsin =
+              (ord.asin && String(ord.asin).trim()) ||
+              orderToAsinMap.get(normalizeOrderId(ord.orderId)) ||
+              skuToAsinMap.get(normalizeOrderId(ord.sku)) ||
+              null;
+            const fallbackDate = ord.orderPlacedDate || ord.orderPlaceDate || ord.uploadDate || "";
+
+            if (ord.batchId) {
+              const directMeta = batchMetaMap.get(ord.batchId);
+              if (directMeta) {
+                return {
+                  ...ord,
+                  asin: resolvedAsin,
+                  ...directMeta,
+                };
+              }
+              return {
+                ...ord,
+                asin: resolvedAsin,
+                batchId: ord.batchId,
+                batchLabel: `Batch (${ord.batchId})`,
+                batchDate: fallbackDate,
+                batchSortOrder: batchList.length,
+              };
+            }
+
+            const match = orderToBatchMap.get(normalizeOrderId(ord.orderId));
+            if (match) {
+              return {
+                ...ord,
+                asin: resolvedAsin,
+                ...match,
+              };
+            }
             return {
               ...ord,
               asin: resolvedAsin,
-              ...directMeta,
+              batchId: "__unassigned__",
+              batchLabel: "Direct / Other SaaS Uploads",
+              batchDate: fallbackDate,
+              batchSortOrder: batchList.length + 1,
             };
+          });
+          enriched.sort((a, b) => a.batchSortOrder - b.batchSortOrder);
+          return enriched;
+        };
+
+        let firstPaintDone = false;
+        const saasOrders = await marketingSaasService.fetchMyOrders(
+          user.role === "ADMIN" ? user.id : undefined,
+          {
+            signal: abortController.signal,
+            onPageChunk: async (ordersSoFar) => {
+              if (abortController.signal.aborted) return;
+              const maps = await ensureBatchMaps();
+              if (abortController.signal.aborted) return;
+              const enriched = enrichOrders(ordersSoFar, maps);
+              setRows(enriched);
+              if (!firstPaintDone) {
+                firstPaintDone = true;
+                if (!silent) {
+                  setSelectedRowIds(new Set());
+                  setPage(1);
+                  setIsLoadingData(false);
+                }
+              }
+            },
           }
-          return {
-            ...ord,
-            asin: resolvedAsin,
-            batchId: ord.batchId,
-            batchLabel: `Batch (${ord.batchId})`,
-            batchDate: ord.orderPlaceDate || "",
-            batchSortOrder: batchList.length,
+        );
+
+        if (abortController.signal.aborted) return;
+        const maps = await ensureBatchMaps();
+        const enriched = enrichOrders(saasOrders, maps);
+        setRows(enriched);
+
+        if (typeof window !== "undefined" && latestAuthRef.current.waUser) {
+          const token = localStorage.getItem("accessToken") || "";
+          thankyouPageCache = {
+            authToken: token,
+            msaUser: user,
+            waUser: latestAuthRef.current.waUser,
+            orderOsUsername: latestAuthRef.current.orderOsUsername,
+            batches: maps.batchList,
+            rows: enriched,
           };
         }
-
-        const match = orderToBatchMap.get(normalizeOrderId(ord.orderId));
-        if (match) {
-          return {
-            ...ord,
-            asin: resolvedAsin,
-            ...match,
-          };
+      } catch (err: unknown) {
+        if (abortController.signal.aborted) return;
+        if (!silent) {
+          const msg =
+            err instanceof Error
+              ? err.message
+              : "Failed to load Marketing SaaS batch details.";
+          toast.error(msg);
         }
-        return {
-          ...ord,
-          asin: resolvedAsin,
-          batchId: "__unassigned__",
-          batchLabel: "Direct / Other SaaS Uploads",
-          batchDate: ord.orderPlaceDate || "",
-          batchSortOrder: batchList.length + 1,
-        };
-      });
-
-      enriched.sort((a, b) => a.batchSortOrder - b.batchSortOrder);
-      setRows(enriched);
-      if (!silent) {
-        setSelectedRowIds(new Set());
-        setPage(1);
+      } finally {
+        if (!silent && !abortController.signal.aborted) {
+          setIsLoadingData(false);
+        }
       }
-
-      if (typeof window !== "undefined" && latestAuthRef.current.waUser) {
-        const token = localStorage.getItem("accessToken") || "";
-        thankyouPageCache = {
-          authToken: token,
-          msaUser: user,
-          waUser: latestAuthRef.current.waUser,
-          orderOsUsername: latestAuthRef.current.orderOsUsername,
-          batches: batchList,
-          rows: enriched,
-        };
-      }
-    } catch (err: unknown) {
-      if (!silent) {
-        const msg =
-          err instanceof Error
-            ? err.message
-            : "Failed to load Marketing SaaS batch details.";
-        toast.error(msg);
-      }
-    } finally {
-      if (!silent) {
-        setIsLoadingData(false);
-      }
-    }
   }, []);
 
   const bothAccountsLinked = Boolean(msaUser && waUser);
@@ -600,6 +629,19 @@ export default function ThankyouMessageView() {
       return groupMs >= fromMs && groupMs <= toMs;
     });
   }, [allDateGroups, overviewDateRange]);
+
+  useEffect(() => {
+    setOverviewPage(1);
+  }, [overviewDateRange]);
+
+  const overviewTotalPages = Math.max(
+    1,
+    Math.ceil(filteredDateGroups.length / overviewLimit)
+  );
+  const paginatedDateGroups = useMemo(() => {
+    const start = (overviewPage - 1) * overviewLimit;
+    return filteredDateGroups.slice(start, start + overviewLimit);
+  }, [filteredDateGroups, overviewPage, overviewLimit]);
 
   const activeDateGroup = useMemo(() => {
     if (!selectedDateKey) return null;
@@ -1192,7 +1234,9 @@ export default function ThankyouMessageView() {
           </div>
         ) : !selectedDateKey ? (
           /* Date-Wise Sections View (groups all batches of the same date together) */
-          isLoadingData ? (
+          <div className="space-y-4 sm:space-y-5">
+            <div className="border-t border-[#E7E0D2] dark:border-white/[0.08]" />
+            {isLoadingData ? (
               <div className="grid grid-cols-1 min-[425px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 xl:gap-5">
                 {[1, 2, 3, 4].map((i) => (
                   <div
@@ -1216,72 +1260,95 @@ export default function ThankyouMessageView() {
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 min-[425px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 xl:gap-5">
-                {filteredDateGroups.map((dateGroup) => {
-                  const datePhoneSet = new Set<string>();
-                  dateGroup.rows.forEach((r) => {
-                    if (r.phoneNumber && r.phoneNumber.trim()) {
-                      datePhoneSet.add(r.phoneNumber.trim());
-                    }
-                  });
-                  const batchNamesSummary = dateGroup.batches
-                    .map((b) => b.batchLabel)
-                    .join(", ");
+              <section className="rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] shadow-sm overflow-hidden flex flex-col">
+                <div className="p-3.5 sm:p-5 grid grid-cols-1 min-[425px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 xl:gap-5">
+                  {paginatedDateGroups.map((dateGroup) => {
+                    const datePhoneSet = new Set<string>();
+                    dateGroup.rows.forEach((r) => {
+                      if (r.phoneNumber && r.phoneNumber.trim()) {
+                        datePhoneSet.add(r.phoneNumber.trim());
+                      }
+                    });
+                    const batchNamesSummary = dateGroup.batches
+                      .map((b) => b.batchLabel)
+                      .join(", ");
 
-                  return (
-                    <button
-                      key={dateGroup.dateKey}
-                      type="button"
-                      onClick={() => handleOpenDateGroup(dateGroup.dateKey, "ALL")}
-                      className="group text-left flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] p-4 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E8C16D] hover:shadow-md dark:hover:border-[#F5C451]/50 dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] cursor-pointer"
-                    >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
-                            <Calendar className="h-5 w-5" />
-                          </span>
-                          <span className="inline-flex items-center gap-1 rounded-lg border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-[#080B11] px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                            <Layers className="h-3 w-3 text-[#B88728] dark:text-[#E8C16D]" />
-                            <span>
-                              {dateGroup.batches.length} Batch
-                              {dateGroup.batches.length === 1 ? "" : "es"}
+                    return (
+                      <button
+                        key={dateGroup.dateKey}
+                        type="button"
+                        onClick={() => handleOpenDateGroup(dateGroup.dateKey, "ALL")}
+                        className="group text-left flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-[#E7E0D2] dark:border-white/[0.08] bg-[#FAF8F5]/50 dark:bg-[#080B11]/60 p-4 sm:p-5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E8C16D] hover:bg-white hover:shadow-md dark:hover:border-[#F5C451]/50 dark:hover:bg-[#0B0F17] dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] cursor-pointer"
+                      >
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#FFF9EC] dark:bg-[#1A160E] text-[#B88728] dark:text-[#E8C16D] border border-[#E8C16D]/30 shrink-0">
+                              <Calendar className="h-5 w-5" />
                             </span>
-                          </span>
+                            <span className="inline-flex items-center gap-1 rounded-lg border border-[#E7E0D2] dark:border-white/[0.08] bg-white dark:bg-[#0F1626] px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                              <Layers className="h-3 w-3 text-[#B88728] dark:text-[#E8C16D]" />
+                              <span>
+                                {dateGroup.batches.length} Batch
+                                {dateGroup.batches.length === 1 ? "" : "es"}
+                              </span>
+                            </span>
+                          </div>
+
+                          <div className="min-w-0">
+                            <h3 className="text-sm sm:text-base font-black text-[#0A0E1A] dark:text-white truncate group-hover:text-[#B88728] dark:group-hover:text-[#E8C16D] transition-colors">
+                              {dateGroup.dateLabel}
+                            </h3>
+                            <p
+                              className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate"
+                              title={batchNamesSummary}
+                            >
+                              {batchNamesSummary}
+                            </p>
+                          </div>
                         </div>
 
-                        <div className="min-w-0">
-                          <h3 className="text-sm sm:text-base font-black text-[#0A0E1A] dark:text-white truncate group-hover:text-[#B88728] dark:group-hover:text-[#E8C16D] transition-colors">
-                            {dateGroup.dateLabel}
-                          </h3>
-                          <p
-                            className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate"
-                            title={batchNamesSummary}
-                          >
-                            {batchNamesSummary}
-                          </p>
-                        </div>
-                      </div>
+                        <div className="mt-4 pt-3 border-t border-[#E7E0D2] dark:border-white/[0.08] flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 text-xs font-bold">
+                            <span className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/40 px-2 py-0.5 text-emerald-700 dark:text-emerald-300">
+                              {dateGroup.rows.length} Orders
+                            </span>
+                            <span className="text-slate-500 dark:text-slate-400 font-medium">
+                              {datePhoneSet.size} Phones
+                            </span>
+                          </div>
 
-                      <div className="mt-4 pt-3 border-t border-[#E7E0D2] dark:border-white/[0.08] flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 text-xs font-bold">
-                          <span className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/40 px-2 py-0.5 text-emerald-700 dark:text-emerald-300">
-                            {dateGroup.rows.length} Orders
-                          </span>
-                          <span className="text-slate-500 dark:text-slate-400 font-medium">
-                            {datePhoneSet.size} Phones
+                          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#B88728] dark:text-[#E8C16D] group-hover:translate-x-0.5 transition-transform">
+                            <span>View</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
                           </span>
                         </div>
+                      </button>
+                    );
+                  })}
+                </div>
 
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#B88728] dark:text-[#E8C16D] group-hover:translate-x-0.5 transition-transform">
-                          <span>View</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            )
+                {/* Pagination Footer matching Bank Voucher */}
+                <div className="shrink-0">
+                  <Pagination
+                    page={overviewPage}
+                    totalPages={overviewTotalPages}
+                    total={filteredDateGroups.length}
+                    limit={overviewLimit}
+                    options={[8, 12, 16, 24]}
+                    itemName="dates"
+                    isLoading={isLoadingData}
+                    variant="theme"
+                    className="border-t border-[#F1E8D0] dark:border-white/[0.08] bg-[#FEFAEE] dark:bg-none dark:bg-[#080B11] px-4 sm:px-6 py-3 sm:py-3.5"
+                    onPageChange={setOverviewPage}
+                    onLimitChange={(newLimit) => {
+                      setOverviewLimit(newLimit);
+                      setOverviewPage(1);
+                    }}
+                  />
+                </div>
+              </section>
+            )}
+          </div>
         ) : (
           <>
             {/* Filter & Action Toolbar Card */}

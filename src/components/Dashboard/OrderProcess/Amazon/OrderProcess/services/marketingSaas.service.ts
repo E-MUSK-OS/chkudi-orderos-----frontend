@@ -22,6 +22,8 @@ export interface MarketingSaasOrderRecord {
   sku: string;
   asin?: string | null;
   orderPlaceDate: string;
+  orderPlacedDate?: string;
+  uploadDate?: string;
   userId?: string | null;
   batchId?: string | null;
 }
@@ -296,7 +298,16 @@ export const marketingSaasService = {
     return summary;
   },
 
-  async fetchMyOrders(userId?: string): Promise<MarketingSaasOrderRecord[]> {
+  async fetchMyOrders(
+    userId?: string,
+    options?: {
+      onPageChunk?: (
+        ordersSoFar: MarketingSaasOrderRecord[],
+        meta: { loadedPages: number; totalPages: number; done: boolean }
+      ) => void;
+      signal?: AbortSignal;
+    }
+  ): Promise<MarketingSaasOrderRecord[]> {
     const fetchPage = async (pageNum: number) => {
       const params = new URLSearchParams({
         page: String(pageNum),
@@ -314,6 +325,7 @@ export const marketingSaasService = {
           headers: {
             ...getOrderOsAuthHeaders(),
           },
+          signal: options?.signal,
         }
       );
 
@@ -331,18 +343,42 @@ export const marketingSaasService = {
       ...(firstPayload.data?.orders || []),
     ];
     const totalPages = firstPayload.data?.pagination?.totalPages || 1;
+    let loadedPages = 1;
 
-    if (totalPages > 1) {
+    options?.onPageChunk?.([...allOrders], {
+      loadedPages,
+      totalPages,
+      done: totalPages <= 1,
+    });
+
+    if (totalPages > 1 && !options?.signal?.aborted) {
       const remainingPages = Array.from(
         { length: totalPages - 1 },
         (_, idx) => idx + 2
       );
-      const CONCURRENCY = 6;
+      const CONCURRENCY = 8;
       for (let i = 0; i < remainingPages.length; i += CONCURRENCY) {
+        if (options?.signal?.aborted) break;
         const chunk = remainingPages.slice(i, i + CONCURRENCY);
-        const payloads = await Promise.all(chunk.map((p) => fetchPage(p)));
-        for (const payload of payloads) {
-          allOrders.push(...(payload.data?.orders || []));
+        const settled = await Promise.allSettled(chunk.map((p) => fetchPage(p)));
+        let added = false;
+        for (const result of settled) {
+          if (result.status === "fulfilled") {
+            const pageOrders = result.value.data?.orders || [];
+            if (pageOrders.length > 0) {
+              allOrders.push(...pageOrders);
+              added = true;
+            }
+          }
+        }
+        loadedPages += chunk.length;
+        const done = i + CONCURRENCY >= remainingPages.length;
+        if (added || done) {
+          options?.onPageChunk?.([...allOrders], {
+            loadedPages: Math.min(loadedPages, totalPages),
+            totalPages,
+            done,
+          });
         }
       }
     }
