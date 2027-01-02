@@ -166,22 +166,24 @@ export default function TransitTagLoopModal({
       setIsSubmitting(true);
       const ids = selectedOrders.map((o) => o.orderId);
       const effectiveLoopId = tagRequiredCount > 0 ? selectedLoopId || null : null;
-      const rtdRes = await myntraOrderService.processPicking(
+      const rtdRes = await myntraOrderService.dispatchPackets(
         ids,
         effectiveLoopId
       );
-      const completed = rtdRes.processedOrders.map(o => o.sellerOrderId);
-      toast.success(`Marked ${completed.length} order(s) ready to ship.`);
-      if (rtdRes.failures?.length) {
-        toast.error(rtdRes.failures.map(f => `${f.sellerOrderId} - ${f.message}`).join("\n"));
+      const completed = (rtdRes.orders || []).map((o) => o.sellerOrderId);
+      if (completed.length > 0) {
+        toast.success(`Moved ${completed.length} order(s) to In Dispatch.`);
       }
-      onConfirmed(completed, rtdRes.processedOrders);
+      if (rtdRes.failures?.length) {
+        toast.error(rtdRes.failures.map((f) => `${f.sellerOrderId} - ${f.message}`).join("\n"));
+      }
+      onConfirmed(completed, rtdRes.orders);
       onClose();
     } catch (err: unknown) {
       toast.error(
         err instanceof Error
           ? err.message
-          : "Myntra API rejected Move to Transit."
+          : "Myntra API rejected Move to Dispatch."
       );
     } finally {
       setIsSubmitting(false);
@@ -192,8 +194,8 @@ export default function TransitTagLoopModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="Assign TagLoop & Move to In Transit"
-      description={`Select a TagLoop for ${selectedOrders.length} selected order(s) before marking Ready to Ship.`}
+      title="Assign TagLoop & Move to Dispatch"
+      description={`Select a TagLoop for ${selectedOrders.length} selected order(s) before marking Ready to Dispatch.`}
       icon={<Tag className="h-5 w-5" />}
       size="md"
       footer={

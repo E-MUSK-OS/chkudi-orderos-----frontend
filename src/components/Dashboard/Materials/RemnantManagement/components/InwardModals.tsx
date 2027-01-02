@@ -335,12 +335,12 @@ export function BasketLabelModal({ basket, onClose }: BasketLabelModalProps) {
 
         <div
           id="basket-label-print-area"
-          className="w-full max-w-[280px] rounded-2xl border border-[#E7E0D2] bg-white p-5 text-[#0A0E1A] shadow-2xl"
+          className="w-full max-w-[384px] rounded-2xl border border-[#E7E0D2] bg-white p-5 text-[#0A0E1A] shadow-2xl"
         >
           <div className="flex flex-col items-center mb-3">
             <svg
               viewBox={`0 0 ${totalWidth} 42`}
-              className="w-48 h-12"
+              className="w-64 h-12"
               aria-label="Basket Barcode"
             >
               {bars.map((b, i) => (

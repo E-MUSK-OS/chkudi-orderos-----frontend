@@ -10,6 +10,7 @@ import {
   Layers,
   Printer,
   PackageOpen,
+  PackageCheck,
   AlertCircle,
   Boxes,
   Search,
@@ -30,13 +31,14 @@ interface Props {
   onDateRangeChange?: (range: { from?: Date; to?: Date }) => void;
   onClearFilters?: () => void;
 
-  status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT";
-  onStatusChange: (status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT") => void;
+  status: "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT";
+  onStatusChange: (status: "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT") => void;
 
   counts: {
     OPEN: number;
     PRIORITY: number;
     PICKING: number;
+    DISPATCH: number;
     TRANSIT: number;
   };
   selectedRows: number[];
@@ -46,6 +48,8 @@ interface Props {
   onDownloadAll?: () => void;
   onGeneratePicklist: () => void;
   onProcess?: () => void;
+  onMoveToTransit?: () => void;
+  isMovingToTransit?: boolean;
 }
 
 const Toolbar = ({
@@ -70,6 +74,8 @@ const Toolbar = ({
   onDownloadAll,
   onGeneratePicklist,
   onProcess,
+  onMoveToTransit,
+  isMovingToTransit = false,
 }: Props) => {
   const statusCards = [
     {
@@ -109,6 +115,18 @@ const Toolbar = ({
         "border-purple-200 dark:border-purple-900/40 bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300",
     },
     {
+      key: "DISPATCH" as const,
+      label: "In Dispatch",
+      count: counts.DISPATCH,
+      icon: <PackageCheck className="h-4 w-4" />,
+      badge: "Dispatch",
+      hoverBorder: "hover:border-sky-300 dark:hover:border-sky-500/50",
+      iconStyle:
+        "bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border-sky-200/60 dark:border-sky-900/40",
+      badgeStyle:
+        "border-sky-200 dark:border-sky-900/40 bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300",
+    },
+    {
       key: "TRANSIT" as const,
       label: "In Transit",
       count: counts.TRANSIT,
@@ -125,7 +143,7 @@ const Toolbar = ({
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Status Stage Cards matching VMS Dashboard */}
-      <div className="grid grid-cols-1 min-[425px]:grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
+      <div className="grid grid-cols-1 min-[425px]:grid-cols-2 gap-3 md:gap-4 xl:grid-cols-5">
         {statusCards.map((card) => {
           const isActive = status === card.key;
           return (
@@ -279,14 +297,14 @@ const Toolbar = ({
             </div>
           )}
 
-          {status === "TRANSIT" && (
+          {(status === "DISPATCH" || status === "TRANSIT") && (
             <>
               <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full min-w-0 lg:max-w-lg flex-initial">
                 <SearchBar
                   value={search}
                   onChange={onSearch}
                   placeholder="Search by Packet ID, Order ID, Tracking ID..."
-                  ariaLabel="Search transit packets"
+                  ariaLabel="Search packets"
                   className="w-full min-w-0 flex-1"
                 />
               </div>
@@ -401,7 +419,40 @@ const Toolbar = ({
                 className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
               >
                 <ArrowRight className="h-4 w-4" />
-                <span>Move to Transit ({selectedRows.length})</span>
+                <span>Move to Dispatch ({selectedRows.length})</span>
+              </button>
+            </div>
+          )}
+
+          {status === "DISPATCH" && (
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto">
+              {onDownloadAll && (
+                <button
+                  type="button"
+                  disabled={counts.DISPATCH === 0}
+                  onClick={onDownloadAll}
+                  className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-[#E8C16D] dark:border-[#E8C16D]/40 bg-[#FFF9EC] dark:bg-[#1A160E] px-4 text-xs sm:text-sm font-bold text-[#0A0E1A] dark:text-[#E8C16D] transition-all shadow-xs hover:bg-[#FFF3D6] dark:hover:bg-[#251F14] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
+                >
+                  <Download className="h-4 w-4 text-[#B88728] dark:text-[#E8C16D]" />
+                  <span>
+                    Download All (
+                    {selectedRows.length > 0 ? selectedRows.length : counts.DISPATCH})
+                  </span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                disabled={selectedRows.length === 0 || isMovingToTransit}
+                onClick={onMoveToTransit || (() => {})}
+                className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
+              >
+                <ArrowRight className="h-4 w-4" />
+                <span>
+                  {isMovingToTransit
+                    ? "Moving to Transit..."
+                    : `Move to Transit (${selectedRows.length})`}
+                </span>
               </button>
             </div>
           )}

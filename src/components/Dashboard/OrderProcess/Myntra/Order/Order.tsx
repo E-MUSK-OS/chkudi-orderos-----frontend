@@ -117,8 +117,9 @@ const Order = () => {
   const [transitPacketStatus, setTransitPacketStatus] = useState<string>("ALL");
   const [dateRange, setDateRange] = useState<{ from?: Date; to?: Date }>({});
   const [status, setStatus] = useState<
-    "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT"
+    "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT"
   >("OPEN");
+  const [isMovingToTransit, setIsMovingToTransit] = useState(false);
   const [activeSection, setActiveSection] = useState<
     "ORDERS" | "RETURNS" | "CANCEL"
   >("ORDERS");
@@ -469,7 +470,7 @@ const Order = () => {
       }
 
       if (
-        (status === "PICKING" || status === "TRANSIT") &&
+        (status === "PICKING" || status === "DISPATCH" || status === "TRANSIT") &&
         !matchesOrderType(order, pickingOrderType)
       ) {
         return false;
@@ -533,10 +534,17 @@ const Order = () => {
       return true;
     });
 
+    const dispatchOrders = orders.filter((o) => {
+      if (o.status !== "DISPATCH") return false;
+      if (status === "DISPATCH" && !matchesOrderType(o, pickingOrderType)) return false;
+      return true;
+    });
+
     return {
       OPEN: orders.filter((o) => o.status === "OPEN").length,
       PRIORITY: orders.filter((o) => o.status === "PRIORITY").length,
       PICKING: pickingOrders.length,
+      DISPATCH: dispatchOrders.length,
       TRANSIT: transitOrders.length,
     };
   }, [orders, status, transitDateBounds, pickingOrderType, transitPacketStatus]);
@@ -698,7 +706,7 @@ const Order = () => {
       return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
     };
 
-    if (status === "TRANSIT") {
+    if (status === "TRANSIT" || status === "DISPATCH") {
       const transitHeaders = [
         "CGST",
         "Destination Pincode",
@@ -1057,7 +1065,7 @@ const Order = () => {
         const details = resultMap.get(order.orderId);
         return {
           ...order,
-          status: "TRANSIT",
+          status: "DISPATCH",
           packetId: details?.packetId || order.packetId || null,
           trackingNumber: details?.trackingNumber || order.trackingNumber || null,
           assignedTag: details?.assignedTag || order.assignedTag || null,
@@ -1065,6 +1073,53 @@ const Order = () => {
       })
     );
     setSelectedRows([]);
+  };
+
+  const handleMoveDispatchToTransit = async () => {
+    if (!selectedRows.length || isMovingToTransit) return;
+    const targetOrders = orders.filter(
+      (order) => selectedRows.includes(order.id) && order.status === "DISPATCH"
+    );
+    if (targetOrders.length === 0) return;
+
+    const missingTracking = targetOrders.filter((o) => !o.trackingNumber);
+    if (missingTracking.length > 0) {
+      toast.error("Selected order(s) do not have a tracking number yet.");
+      return;
+    }
+
+    try {
+      setIsMovingToTransit(true);
+      const succeededIds = new Set<string>();
+      const errors: string[] = [];
+
+      for (const order of targetOrders) {
+        try {
+          await myntraOrderService.readyToShipTracking(order.trackingNumber!);
+          succeededIds.add(order.orderId);
+        } catch (err) {
+          errors.push(
+            `${order.orderId}: ${err instanceof Error ? err.message : "Ready to Ship failed."}`
+          );
+        }
+      }
+
+      if (succeededIds.size > 0) {
+        setOrders((prev) =>
+          prev.map((order) =>
+            succeededIds.has(order.orderId) ? { ...order, status: "TRANSIT" } : order
+          )
+        );
+        setSelectedRows([]);
+        toast.success(`Moved ${succeededIds.size} order(s) to In Transit.`);
+      }
+
+      if (errors.length > 0) {
+        toast.error(errors.join("\n"));
+      }
+    } finally {
+      setIsMovingToTransit(false);
+    }
   };
 
   const handleDispatchProcessed = (
@@ -1401,11 +1456,28 @@ const Order = () => {
                     className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] active:scale-[0.98] cursor-pointer"
                   >
                     <ArrowRight className="h-4 w-4" />
-                    <span>Move to Transit ({selectedRows.length})</span>
+                    <span>Move to Dispatch ({selectedRows.length})</span>
                   </button>
                 )}
 
-                {status === "TRANSIT" && counts.TRANSIT > 0 && (() => {
+                {status === "DISPATCH" && selectedRows.length > 0 && (
+                  <button
+                    type="button"
+                    disabled={isMovingToTransit}
+                    onClick={handleMoveDispatchToTransit}
+                    className="inline-flex h-10 sm:h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-transparent bg-[#E8C16D] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[#0A0E1A] transition-all shadow-xs hover:bg-[#d4af5a] disabled:opacity-50 active:scale-[0.98] cursor-pointer"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                    <span>
+                      {isMovingToTransit
+                        ? "Moving to Transit..."
+                        : `Move to Transit (${selectedRows.length})`}
+                    </span>
+                  </button>
+                )}
+
+                {(status === "TRANSIT" || status === "DISPATCH") &&
+                  (status === "TRANSIT" ? counts.TRANSIT : counts.DISPATCH) > 0 && (() => {
                   const transitOrders = filteredOrders;
                   const activeTransit =
                     selectedRows.length > 0
@@ -1719,6 +1791,8 @@ const Order = () => {
               onDownloadAll={handleDownloadAllOpenOrders}
               onGeneratePicklist={handleGeneratePicklist}
               onProcess={moveToTransit}
+              onMoveToTransit={handleMoveDispatchToTransit}
+              isMovingToTransit={isMovingToTransit}
             />
           </div>
 

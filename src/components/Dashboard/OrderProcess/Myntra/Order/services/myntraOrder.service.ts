@@ -57,8 +57,8 @@ export function mapMyntraApiOrderToUi(
     ? `${dayMonthYearStr} - ${timeStr}`
     : "—";
 
-  const allowedStatuses = ["OPEN", "PRIORITY", "PICKING", "TRANSIT", "CANCELLED"] as const;
-  const rawNormalized = item.status === "DISPATCH" ? "PICKING" : item.status;
+  const allowedStatuses = ["OPEN", "PRIORITY", "PICKING", "DISPATCH", "TRANSIT", "CANCELLED"] as const;
+  const rawNormalized = item.status;
   const normalizedStatus = allowedStatuses.includes(
     rawNormalized as (typeof allowedStatuses)[number]
   )
@@ -267,6 +267,45 @@ export const myntraOrderService = {
       getToken()
     );
     return res.data;
+  },
+
+  async dispatchPackets(
+    sellerOrderIds: string[],
+    tagLoopId?: string | null
+  ): Promise<{
+    orders: ProcessedPickingOrderResult[];
+    failures?: OrderFailure[];
+  }> {
+    const res = await api.post<{
+      success: boolean;
+      data: {
+        orders: ProcessedPickingOrderResult[];
+        failures?: OrderFailure[];
+      };
+    }>(
+      "/myntra-orders/dispatch-packets",
+      {
+        action: "PREPARE",
+        sellerOrderIds,
+        tagLoopId: tagLoopId || null,
+      },
+      getToken()
+    );
+    return res.data || { orders: [] };
+  },
+
+  async readyToShipTracking(
+    trackingNumber: string
+  ): Promise<{ status: string }> {
+    const res = await api.put<{
+      success: boolean;
+      data: { status: string };
+    }>(
+      `/myntra-orders/partner/v4/trackingNumber/${encodeURIComponent(trackingNumber)}/readyToShip`,
+      {},
+      getToken()
+    );
+    return res.data || { status: "TRANSIT" };
   },
 
   async fetchDocuments(

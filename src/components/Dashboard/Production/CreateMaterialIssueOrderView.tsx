@@ -14,7 +14,7 @@ import {
   Trash2,
   User,
   UserPlus,
-  X,  
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/Dashboard/layout/DashboardLayout";

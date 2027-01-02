@@ -32,7 +32,9 @@ const OrderTable = ({
   pagination,
 }: Props) => {
   const isPicking = status === "PICKING";
+  const isDispatch = status === "DISPATCH";
   const isTransit = status === "TRANSIT";
+  const isPacketView = isDispatch || isTransit;
   const showDispatchCols = false;
   const [selectedPicklist, setSelectedPicklist] =
     React.useState<PicklistSelection | null>(null);
@@ -146,7 +148,7 @@ const OrderTable = ({
                   Download Picklist
                 </th>
               </tr>
-            ) : isTransit ? (
+            ) : isPacketView ? (
               <tr>
                 <th className="w-12 min-w-[44px] px-2.5 sm:px-4 py-2.5 sm:py-3 text-left whitespace-nowrap">
                   <div className="flex items-center justify-start">
@@ -318,11 +320,13 @@ const OrderTable = ({
                   );
                 })
               )
-            ) : isTransit ? (
+            ) : isPacketView ? (
               orders.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">
-                    No transit packets match your current search or filter.
+                    {isDispatch
+                      ? "No ready-to-ship packets match your current search or filter."
+                      : "No transit packets match your current search or filter."}
                   </td>
                 </tr>
               ) : (

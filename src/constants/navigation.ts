@@ -1163,6 +1163,12 @@ export const navItems: NavItem[] = [
               },
             ],
           },
+          {
+            label: "Party Stock",
+            href: "/dashboard/report/inventory/party-stock",
+            defaultTimeAgo: "Just now",
+            keywords: ["report", "inventory", "party stock"],
+          },
         ],
       },
       {

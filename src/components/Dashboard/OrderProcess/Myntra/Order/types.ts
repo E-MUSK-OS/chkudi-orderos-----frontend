@@ -24,7 +24,7 @@ export interface Order {
   processStartTime: string;
   store: string;
 
-  status: "OPEN" | "PRIORITY" | "PICKING" | "TRANSIT" | "CANCELLED";
+  status: "OPEN" | "PRIORITY" | "PICKING" | "DISPATCH" | "TRANSIT" | "CANCELLED";
   tagLoopRequired?: boolean;
   picklistId?: string | null;
   packetId?: string | null;
